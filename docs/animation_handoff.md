@@ -1886,7 +1886,7 @@ session lived in the session's scratchpad and are gone; everything that matters 
        off, case with and without the clapper, tile taken) at 2x; every still loads, no missing file; export holds the washhouse
        paintings and none of the review ones; validator 0 errors; units 69/69; smoke and the full playthrough: see the end of this entry.
      - Higgsfield credits: about 36 left. Not deployed.
-     - Smoke (43 scenes) and playthrough: RUNNING when this was written.
+     - Smoke 43/43 (in two halves, plus a new game) and the full playthrough to the ending: passed.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
