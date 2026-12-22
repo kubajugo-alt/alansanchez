@@ -1819,6 +1819,15 @@ session lived in the session's scratchpad and are gone; everything that matters 
      lantern looks the same unlit with the old frames at that moment (checked by swapping them back); unit 69 of 69;
      smoke tr3, intro, bench pass; validate.mjs 0 errors.
 
+100. **Approved and deployed: fixes 1-3** (the user: "Approve all and deploy"). `FIXES_ON = ['clocks', 'monster']` in
+   js/story/core.js, so Ferreira's clocks at 03:12 and the sea-monster tile show for every player; Tomás at 51 was
+   already in. Manifests rebuilt. PR 30 merged (`7f31c649`). Smoke on the `git archive` export (own port, no `.env`, no
+   Game II, no art/review except candidates): intro, bench, tr3, shopjobs pass; Ferreira, street, Carmo no errors.
+   **Deployed:** Netlify `6b2af3be1739f73410228938` (the first upload, `6b2ae7b72528a1f35ab08313`, stayed in state "new"
+   for 50 minutes and never built; a fresh upload went through in 90 s). Live: page 200, `/.env` 404,
+   `art/review/tomas80` 404; index.html, core/ch1/ch2/sprites/morphs.js, the three layers, Tomás's frames, his still and
+   offline.json byte-identical to the export; live smoke bench, tr3 pass; Ferreira, street, Carmo no errors.
+
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
 Much of this is out of date (Alan's and Inês's walks, the phases, the deploy steps' test scripts). Kept for the
