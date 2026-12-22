@@ -1928,7 +1928,7 @@ session lived in the session's scratchpad and are gone; everything that matters 
      - **Checked:** all 20 rooms shot in the game, and 12 states (night shop, tavern and street, open drawer, washed stone, line cast
        off, case with and without the clapper, tile taken) at 2x; every still loads, no missing file; export holds the washhouse
        paintings and none of the review ones; validator 0 errors; units 69/69; smoke and the full playthrough: see the end of this entry.
-     - Higgsfield credits: about 36 left. Not deployed.
+     - Higgsfield credits: about 36 left. Deployed with entry 107.
      - Smoke 43/43 (in two halves, plus a new game) and the full playthrough to the ending: passed.
 107. **The repaint brought together with fixes 1-3, and deployed** (2026-12-22, the user: "Deploy Game I"). Another session's
      entries 98-100 went live while this one was testing, so master was merged in here first (this branch's entries 98-103 are now
@@ -1938,7 +1938,13 @@ session lived in the session's scratchpad and are gone; everything that matters 
      - **Sea-monster tile:** `scripts/street_monster.py` rerun on the new street, less softened (blur 0.45).
      - **Tomás's still:** the repaint with the approved head at 51, `scripts/repaint_tomas_still.py` (the source with that head:
        `git show f9e5e60c:art/stills/still_tr3_tomas.jpg`).
-     - @@DEPLOY@@
+     - **Checked:** both validators 0 errors, units 69/69; on the `git archive` export: smoke intro, bench, tr3, shopjobs, finale, and
+       `play.mjs` `{"won":true}` (148 steps).
+     - **Deployed** from branch `claude/awesome-knuth-u7vrhe` (holds all of master `f9e5e60c`; its PR #31 not merged yet: merge it before
+       any other deploy, or the old paintings go back up). Netlify `6b2afb283be68a687ec91b0d`; the first upload, `6b2aea3bd79b9d4d41e3ef14`,
+       stuck in "new" and was skipped, as in entry 100. Live: page 200, `/.env` 404; every painting, still and layer, Tomás's
+       frames, the changed js and offline.json byte-equal; live smoke bench, tr3, shopjobs pass. Game II not deployed.
+     - Don't run `build-manifest.mjs` in the middle of a merge: git lists a conflicted file three times, so offline.json does too.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
