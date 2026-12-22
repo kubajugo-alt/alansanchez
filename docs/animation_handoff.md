@@ -1851,6 +1851,25 @@ session lived in the session's scratchpad and are gone; everything that matters 
    - **Tied to the paintings:** the quay's boats are cut-out layers over a filmed water loop, and every room has occluders and
      hotspots measured on it. Anything resized needs those redone (`layers`, `occluders`, `hotspots`, js/story/sea.js).
      Rooms with variants (shop, ferreira, tavern, bedroom) must be composited from one repaint so they still match.
+102. **The whole set repainted in oil: 82 candidates, nothing in the game yet** (2026-12-22, the user: "Repaint all in oil";
+     they were promised a look at every picture before any goes in). In `art/review/repaint/`: 34 room paintings (2560x1440,
+     every variant included) and 48 cut scenes (1920x1080), with before/after sheets in `sheets/` and Alan at his real size in six
+     rooms (`sheets/00_alan_at_scale.jpg`). Repainted from the live site's files on Higgsfield, then finished by
+     `scripts/repaint_build.py` (raw PNGs in, finished pictures out, about 15 s): each is matched to its original's light, colour
+     and contrast; the quay joins two repaints (phone box from one, boats from the other); a room's variants (drawer, magnifier,
+     guitar) are its new base with only the changed part laid in; `shop_night` and `tavern_night` are the new day rooms under the
+     old night's light; the newspaper keeps its original lettering (the repaint wrote "Neveeiro no sono dia").
+     - Scale changed: phone box and boats bigger (cais); lantern, kettle, boots smaller (cabin); scales half height (antiques);
+       cups bigger (shop); chair and crucifix smaller (cold_open). Pillar stripes gone (cistern and its trailer still).
+     - Caught and redone: invented clocks (cistern bell, porthole, rosette, tavern sign, globe), Maria's put-out lamp lit again,
+       two people painted into `still_tr5_cistern`. Clue clocks keep their hands (`still_shelf` 5:25).
+     - Not repainted: the seven intimate stills (cop bed/cuffed/shelf/smoke, guitar_bed, ze_bunk, ze_kiss), six unused stills,
+       the object close-ups. The title has a candidate, but entry 82 left the title alone: ask.
+     - Checked: average brightness within 5 of 255 of each original; rooms shift 0-2 px (the quay apart), so hotspots hold except
+       on the resized things; all 82 looked at. The game itself is untouched.
+     - To install once approved: `art/bg`, `art/bg2x`, `art/stills`; recut the layers cut from paintings (`scripts/swing_cut.py`
+       and the antiques, boat, cabin, cistern, convent, police, shop ones); new boxes for the cabin lantern, quay boats, phone
+       box and scales in `js/story/ch3.js`/`ch4.js`; then manifest, validate, units, smoke, playthrough.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
