@@ -1870,6 +1870,23 @@ session lived in the session's scratchpad and are gone; everything that matters 
      - To install once approved: `art/bg`, `art/bg2x`, `art/stills`; recut the layers cut from paintings (`scripts/swing_cut.py`
        and the antiques, boat, cabin, cistern, convent, police, shop ones); new boxes for the cabin lantern, quay boats, phone
        box and scales in `js/story/ch3.js`/`ch4.js`; then manifest, validate, units, smoke, playthrough.
+103. **The repainted set is in the game** (2026-12-22, the user: "Install all 82", title included). `scripts/repaint_install.py`
+     (once, from the old state; the paintings before it are in git at 162abb79) put the 82 in `art/bg` (1280), `art/bg2x` (2560) and
+     `art/stills` (now 1920x1080; the seven intimate stills and Duarte's two keep their size and style); `title.jpg` is 1920 wide.
+     - **The washhouse** shows two taller-tank paintings that weren't among the 82: repainted the same way, and moved from
+       `art/review/bg` to `art/bg` + `art/bg2x` (`lavadouro_tall_smalltowel`, `_notowel`; `BG2X`, `.gitattributes`, main.js).
+     - **Layers:** everything cut from a painting was re-cut from the new one at twice the scene's size (`k: 0.5` in the room's
+       `layers`): lanterns, signs, lamps, pendulum, weights, the bell. New outlines for the cabin lantern (whole lantern now, not
+       just its glass) and the quay (only the near boat bobs; before, a rough cut of two). `scripts/repaint_variants.py`: the open
+       filing drawer, the washed stone and the clapper in the case repainted with their rooms; the desk phone without its receiver
+       built from the new painting. `scripts/swing_cut.py` still works, but at 1x: use the two new scripts.
+     - **Rooms:** phone box outline and hotspot, boats hotspot, cabin lantern's flame and light (ch4.js); `cais_depth.png` patched
+       for the bigger phone box and boat.
+     - **Checked:** all 20 rooms shot in the game, and 12 states (night shop, tavern and street, open drawer, washed stone, line cast
+       off, case with and without the clapper, tile taken) at 2x; every still loads, no missing file; export holds the washhouse
+       paintings and none of the review ones; validator 0 errors; units 69/69; smoke and the full playthrough: see the end of this entry.
+     - Higgsfield credits: about 36 left. Not deployed.
+     - Smoke (43 scenes) and playthrough: RUNNING when this was written.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
