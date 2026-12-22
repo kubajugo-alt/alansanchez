@@ -1,6 +1,6 @@
 # The final books against the games
 
-The three final PDFs ("book edition") compared with Game I, Game II and their bibles. A list only: nothing in the games or the books has been changed.
+The three final PDFs ("book edition") compared with Game I, Game II and their bibles. **Changed in the games since** (the user, 2026-12-22: "Update the games"): nos. 1, 4, 5, 6, 9, 10, 16, 18, and the bibles for no. 20. No. 8 stays: the drawer is painted in Rui's office, which is on the second floor in the book too. The table below shows how things stood before.
 
 How it was checked: every page of Books I and III was read, and every changed passage of Book II; each was then compared with the dialogue, the readable documents and the bibles. The points in "Fix first" were checked again on both sides. The games were not played for this, and paintings were looked at only where the list says so.
 
@@ -161,9 +161,6 @@ There is no third game; these are clashes with the first two and their bibles.
 
 ---
 
-## 6. Our own notes that are out of date
+## 6. Our own notes
 
-- `docs/STORY.md` says the novel has neither the twin nor Bastos's flat, and that Lacerda goes under with the ledger. None of that is true now.
-- `sequel/docs/BIBLE.md` still lists Vasco's month, the suit and blazer, Saturday's radio, receipt and rescue, and Sunday's late start as differences. The book now has them all.
-- Both say the novels bring Inês from Setúbal alone.
-- `docs/novel_additions.md` and `docs/brief_novel_amendments.md` describe the previous drafts.
+Both bibles were brought up to date with the changes above. `docs/novel_additions.md` and `docs/brief_novel_amendments.md` describe the previous drafts.

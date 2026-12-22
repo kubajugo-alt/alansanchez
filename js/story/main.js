@@ -200,7 +200,7 @@
       Sound.cue({ id: 'main_theme', vol: 'low' }, { sticky: true }); // the paintings between chapters: the main theme, low
       await S.paint('still_intro', () => say('narr_intro_1'), { zoom: [1.0, 1.16], pan: [[0.4, 0.55], [0.6, 0.5]] });
       const painted = S.mariaPaintings && await S.mariaPaintings();
-      if (!painted && S.coldOpen) await S.coldOpen(); // fallback: Madragoa, 04:01, staged in a room
+      if (!painted && S.coldOpen) await S.coldOpen(); // fallback: Madragoa, 06:01, staged in a room
       Sound.cue({ id: 'main_theme', vol: 'low' }, { sticky: true });
       if (S.introCity && G.hasArt('still:still_newspaper')) await S.introCity();
       else await S.paint('still_intro', async () => { await say('narr_intro_2'); await say('narr_intro_tiles'); }, { zoom: [1.08, 1.16], pan: [[0.55, 0.5], [0.6, 0.5]] });

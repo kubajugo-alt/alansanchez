@@ -1181,7 +1181,8 @@ The final Novel II is the authority for facts. These were weighed against it and
 - **The deaths:** one a month since December, seven survivors on Doña Pino's list, Pepe in May, no Agustín (the novel: four survivors; Pepe on Wednesday night, Agustín on Friday). The man in Venezuela is Antonio here, Tomás in the novel.
 - **The discs:** one a month from 20 December to 17 May (the novel: one in December, then one a day in the week itself).
 - **The cave:** noon light (14:05) onto seven floor sockets in a lower chamber, with the telling for its order (the novel: a sunrise beam along a channel in the roof).
-- **Vasco's month** on the island (the novel: a week).
 - **Alan learns Elena's name on Tuesday** (the novel: later in the week); that she was Carmen's friend, and what she found, still wait.
-- **The cream suit** is ruined by the port and he wears the blazer twice; the fax comes to the hotel, not a copy shop; Yeray sleeps at the bar on Friday; Saturday's radio, receipt and rescue at La Isleta are the game's; Sunday's drive leaves at night.
-- **Inês** is Brazilian, as in Game I (the novels: Setúbal).
+- **The fax** comes to the hotel, not a copy shop; Yeray sleeps at the bar on Friday; Alan reads the founders' letter on Saturday (the novel: Friday, on the sea wall); Montesdeoca's mass receipts are from San Nicolás and he carries thirty (the novel: one slip, from the cathedral).
+- **Inês** is a Black Brazilian woman, as in Game I. The final novels have her born in Salvador and in Setúbal from the age of ten.
+
+The novel's final edition now shares Vasco's month, the ruined suit and the borrowed blazer, folio twelve, Saturday's radio, receipt and rescue, and leaving at eight on Sunday. The full comparison: `docs/inconsistencies_books_games.md` in the repository's root.

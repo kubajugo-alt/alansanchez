@@ -17,7 +17,7 @@ nine; Joaquim raised him), and `narr_look_recorder` says "one lesson to a box" (
 Professor Fernando Bastos (died Saturday 11 November 1995, day 5 of the fog), retired schoolmaster: sea myths, drowned cities, the occult.
 (Rui's recorded line, "a retired teacher up in Graça", stays true.) A founder's descendant who spent forty years
 studying his own family's legend without believing it. On the morning of Saturday 11 November, "a collector" visited him with a gift:
-a tile, on the morning of the day he died (a tile drowns a sleeper at the next turning: rule 4). He fought sleep, and drowned in his bed at 15:38, at the top of the highest hill in Lisbon.
+a tile, on the morning of the day he died (a tile drowns a sleeper at the next turning: rule 4). He fought sleep, and drowned in his bed at 13:28, at the top of the highest hill in Lisbon.
 
 His flat is where the magic is explained properly: the sea as the oldest force, the debt every seafaring people kept to
 it, and what a bell baptised in the sea really is: the Brotherhood rang it to call back their drowned, and the
@@ -194,7 +194,8 @@ marks the beats where he means it (STORY.md, Alan's humour, rule 4). **About 70 
 | bastos_tape_1 | Bastos | [lecturing, warm, precise] Bells were baptised, ladies and gentlemen, like children. Holy water, a name, godparents. And then they were rung against the storm. A bell says no to the sea, on our behalf. |
 | bastos_tape_2 | Bastos | But in 1754 a brotherhood of widows and shipowners had a bell baptised in the sea itself. Not to keep the sea out. To call to it. They wanted their drowned back. |
 | bastos_tape_3 | Bastos | [beat] And the sea answered. It always answers. It came on the first of November, in three waves, up the river and into the Baixa. It did not bring their husbands home. It came to collect more. |
-| bastos_tape_4 | Bastos | So a bell baptised in the sea is not a shield. It is a summons. The godparent speaks for it, and the water obeys the godparent's family. And whoever rings it again, hoping for the dead, will get the same answer. |
+| bastos_tape_4 | Bastos | So a bell baptised in the sea is not a shield. It is a summons. The godparent speaks for it, and the water obeys the godparent's family. |
+| bastos_tape_4b | Bastos | Until it is rung. Then it is a bell like any other, and a bell answers the hand that rings it, and nobody else. Whoever rings it hoping for the dead will get the same answer. Write that down; it will be on the examination. |
 | bastos_tape_5 | Bastos | And how do you undo a baptism? You renounce. Whatever was promised in the bell's name, the bell itself must take back. [beat] That is all for today. Read chapter four. |
 | ines_tape_wave | Inês | [quietly] They rang it to get their husbands back. And the sea came for the whole city instead. |
 | alan_tapes_after | Alan | He makes it sound like a lecture. Which is worse, somehow. It means it's on the exam. |

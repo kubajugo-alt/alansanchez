@@ -1,4 +1,4 @@
-// The Drowned Bell — cold open: Madragoa, 04:01. Maria Coutinho's last minute, before the title.
+// The Drowned Bell — cold open: Madragoa, 06:01. Maria Coutinho's last minute, before the title.
 // Non-interactive: she wakes, finds the tile on her pillow, grips the list in her apron, and the
 // river comes up through the floorboards.
 (function () {
@@ -99,7 +99,7 @@
   const paint = S.paint;
   const MARIA = ['still_madragoa', 'still_maria_sleep', 'still_maria_tile', 'still_maria_list', 'still_maria_water']; // still_maria_dawn is optional
 
-  // Madragoa, 04:01: Maria Coutinho's last minute. Returns false (and plays nothing) if the paintings are missing.
+  // Madragoa, 06:01: Maria Coutinho's last minute. Returns false (and plays nothing) if the paintings are missing.
   S.mariaPaintings = async function () {
     if (!MARIA.every(has)) return false;
     const A = Snd();

@@ -2327,3 +2327,12 @@ the Sea, one glimpse only, no line gives it a voice; the Sea is never funny.
    - **Checked:** validator 0 errors; unit tests 69/69; smoke (prologue, Thursday, Casa de Colón, belfry); the full playthrough
      to the ending (132 steps, no errors; the last page splits were made while it ran and were looked at on their own);
      every changed close-up seen at 1280x720, none running off its page.
+
+168. **The final book's facts put into the game** (2026-12-22, the user: "Update the games"; Game I's part is its entry 99, the list
+   `docs/inconsistencies_books_games.md` in the root). Not deployed.
+   - Carmen missed the dinner and came at the end, as `narr_th_mango_4` always said: `carmen_f_1`, `carmen_f_dinner`.
+   - Only the three founders who sailed knew what they were casting: `ines_th_call_6b`, and Fermín's oath at the altar,
+     `fermin_founders_3b` (both new).
+   - The bibles' list of differences cut to what still differs. The discs, the deaths and the noon lock stay (the user's).
+   - 2 lines changed, 2 new, in `scripts/voice_redo.txt` (one was waiting already: 57 from entries 167 and 168).
+   - **Checked:** validator 0 errors; unit tests 69/69. Full playthrough: running at the time of this commit.

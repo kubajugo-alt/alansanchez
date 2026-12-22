@@ -31,3 +31,17 @@ guitar_visit_2
 narr_look_vasco
 narr_no_floor
 narr_turned_away
+narr_maria_1
+narr_maria_3
+narr_cold_open
+rui_times
+rui_1955
+celeste_1955_1
+alan_jc
+alan_jc_click
+ze_card
+narr_post
+alan_read_coutinho
+lacerda_toss
+bastos_tape_4
+bastos_tape_4b

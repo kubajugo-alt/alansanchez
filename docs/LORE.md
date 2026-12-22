@@ -228,7 +228,7 @@ player can learn.
 | The cistern      | The vault under the Carmo where the bell hangs over seawater; the bell's font  | The baptismal water never drained. It's the Sea's door into Lisbon                                                           | Only reachable through Tomás's grate                  |
 | The blue tiles   | Cistern clay kneaded with the baptismal seawater: "a little piece of the font" | The water goes where the font is. A tile on a pillow is a summons; that night, at a turning, the room floods                 | Bronze breaks them. Founder bronze breaks them clean  |
 | The fog          | A novena: nine days of fog, like nine days of prayer                           | Begun by a godparent at the cistern. It marks the Sea's attention on the city. On the tenth day the bell can ring            | Lifts when the novena is broken or the bell renounced |
-| The turnings     | The moments the Tagus tide changes direction                                   | The river is the sea at Lisbon, so the Sea can only enter at the turn. That's why deaths come at fixed hours (04:01, 18:25…) | Predictable. Ferreira's tide clock gives the schedule |
+| The turnings     | The moments the Tagus tide changes direction                                   | The river is the sea at Lisbon, so the Sea can only enter at the turn. That's why deaths come at fixed hours (06:01, 18:23…: two minutes before the turn) | Predictable. Ferreira's tide clock gives the schedule |
 | The locked rooms | Every victim drowns behind a locked door with seawater in their lungs          | The water doesn't come through doors. It comes up from below, through the stone                                              | None; get the tile out of the room first              |
 
 **Why the turnings matter for play.** They give the game its clock.
@@ -257,7 +257,7 @@ real and what the game invents, so nobody mistakes one for the other.
 | 1962                  | Pedro Sanches, fisherman, goes out off Cascais one morning and never comes back. Alan is four                                                  | Fiction                               |
 | 1988                  | The Chiado fire; Lacerda rebuilds his shop exactly as it was                                                                                   | Fire real; the shop is fiction        |
 | Sun 5 Nov 1995        | Vicente drowns Joaquim and begins the novena. The fog comes in on Monday night; Tuesday 7 November is fog day 1                                | Fiction                               |
-| Wed 15 Nov 1995       | Fog day 9. Maria Coutinho drowns at the 04:01 turning, before dawn. The game begins at 11:00; the rite is at the 00:35 turning, after midnight | Fiction                               |
+| Wed 15 Nov 1995       | Fog day 9. Maria Coutinho drowns at 06:01, two minutes before the turning, before dawn. The game begins at 11:00; the rite is at the 00:35 turning, after midnight | Fiction                               |
 | Thu 16 Nov 1995       | An ordinary Thursday: the tenth dawn, and the fog lifts. Alan waits for Vasco in the casting pit                                               | Fiction                               |
 
 ## How it ends

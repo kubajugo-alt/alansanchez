@@ -39,7 +39,7 @@ them without checking the code and the user.
   Saves, input locks, GL context loss and touch examine made robust (entry 50).
 
 ### Open, in the order I'd suggest
-**Y. 30 lines to re-record** after the final novel (entry 98; `scripts/voice_redo.txt`): captions only until then. Do this before
+**Y. 44 lines to re-record** after the final novel (entries 98 and 99; `scripts/voice_redo.txt`): captions only until then. Do this before
    a deploy, or Bastos's last tape and Tomás's 1955 play silent.
 **Z. The Ludo board (entry 67):** 75 runs of Alan's movement (and Teixeira's pairs) waiting for the user's decisions on
    https://claude.ai/artifact/N278871yDs6XcuU5RqW5ip; apply them with `scripts/ludo_apply.py` (read the board's
@@ -1813,6 +1813,21 @@ session lived in the session's scratchpad and are gone; everything that matters 
      `docs/brief_novel_amendments.md` is the brief for a Claude session that makes those amendments in the .docx files.
    - **Kept different**, for the user to rule on: Lacerda throwing the ledger away (novel: he reads it and drowns with it); Inês from Salvador (novels: Setúbal).
    - **Checked:** validator 0 errors; unit tests 69/69; smoke (intro, finale, epilogue). The full playthrough reaches the ending (148 steps).
+
+99. **The final books' facts put into the game** (2026-12-22, the user attached the three final PDFs: "please list inconsistencies
+   between them and the games", then "Update the games"). The list is `docs/inconsistencies_books_games.md`; done here are the
+   points it said the book was right about. Game II's part is its entry 168. Not deployed.
+   - **Times of death:** Bastos 13:28, Maria 06:01, the clock for Zé 18:23, each two minutes *before* a turning (13:30, 06:03,
+     18:25). Ferreira's 03:12 and every clock of his are unchanged. `S.tideRows` (js/story/docs.js) is rebuilt round the
+     book's turnings, so a day has three or four; the Diário, the tide card, the deductions page and Lacerda's tags follow.
+     His J.C. clock ran on and stopped at 00:35 (`narr_post`).
+   - **The rule that saves them is now on Bastos's tape** (`bastos_tape_4`, `bastos_tape_4b` new, the notebook's Sea page): a bell
+     answers the hand that rings it. Inês's whisper had credited him with something he never said.
+   - Lacerda no longer claims to have written the rite; Zé's father was lost at sea in 1961; Rui knows the 1955 case; Celeste
+     told the police about a man and a boy.
+   - **Left alone:** the drawer (painted in Rui's office), and everything the list marks "your call".
+   - 13 lines changed, 1 new, in `scripts/voice_redo.txt` (captions only; old takes in `audio/voice_stale/`, cues deleted).
+   - **Checked:** validator 0 errors; unit tests 69/69; the Diário, deductions page, tide card, clocks and genealogy looked at. Full playthrough: running at the time of this commit.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

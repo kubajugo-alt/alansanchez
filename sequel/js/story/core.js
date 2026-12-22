@@ -311,7 +311,7 @@
   S.callThu = async () => {
     await say('ines_call_thu_1', 'alan_call_thu_1', 'ines_call_thu_2');
     S.sfx('paper_shuffle', 0.2); await S.T(window.FAST ? 10 : 700);
-    await say('ines_call_thu_3', 'ines_th_call_4', 'alan_call_thu_2', 'ines_th_call_5', 'ines_th_call_6', 'alan_call_thu_3', 'ines_th_call_7', 'ines_th_call_8', 'alan_th_call_4');
+    await say('ines_call_thu_3', 'ines_th_call_4', 'alan_call_thu_2', 'ines_th_call_5', 'ines_th_call_6', 'alan_call_thu_3', 'ines_th_call_6b', 'ines_th_call_7', 'ines_th_call_8', 'alan_th_call_4');
     await S.T(window.FAST ? 10 : 1400);
     await say('ines_th_call_9', 'alan_th_call_5', 'ines_call_thu_4');
   };

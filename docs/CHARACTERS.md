@@ -115,17 +115,18 @@ St. Augustine, knowing only that Joaquim once told her to.)
 
 |        |                                                                                                               |
 |--------|---------------------------------------------------------------------------------------------------------------|
-| Born   | 1961, Salvador, Bahia; 34 in 1995                                                                             |
+| Born   | 1961, Salvador, Bahia; in Setúbal from the age of ten; 34 in 1995                                             |
 | Work   | Shop assistant since 1990; doctoral candidate, Faculdade de Letras                                            |
 | Thesis | *The Widows of 1755*, five years in progress; after the cistern she tears up 200 pages and writes about the bell-founders (Novel III)                                                           |
 | Look   | Black blazer over a band tee, high-waisted jeans, heels, gold hoops                                           |
 | Voice  | Precise, quick, teasing; ElevenLabs Taciana                                                                   |
 
-**Backstory.** Her father worked at a chemical works, her mother
-cleaned offices. She was the first in her family at
+**Backstory** (the final novels'). Her grandmother brought her up in
+Salvador until she was ten; then Setúbal, where her father mended nets.
+A scholarship took her to Lisbon. She was the first in her family at
 university and has never quite believed she's allowed to be there. In
-1990, broke, she answered a handwritten card in the shop window. Joaquim
-hired her in five minutes and spent five years treating her as the
+1990 she came into the shop for a book on the earthquake, and stayed.
+Joaquim hired her on the spot and spent five years treating her as the
 granddaughter who listened. He told her about Amália, about books, never
 about bells. She loved him.
 
@@ -543,7 +544,8 @@ Rui's mother, Zé's godmother. Widow of a docker killed on the quay in
 **Backstory.** Celeste has washed the neighbourhood's linen for
 fifty-five years and knows everyone's secrets by their sheets. At dawn
 in 1955, hanging washing early, she saw Joaquim come up from the Carmo
-soaked to the chest, carrying a boy. She never told the police. She
+soaked to the chest, carrying a boy. She told the police a man and a
+boy, not who they were, and refused to sign the ministry's version. She
 raised Rui at the stone tanks and buried her husband when Rui was
 twenty-two.
 
