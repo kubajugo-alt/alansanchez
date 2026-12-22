@@ -361,9 +361,9 @@
     // the shop sign and the bracket lantern stir on their hooks (scripts/swing_cut.py)
     layers: [
       ...['', '_night'].map(n => ({ when: () => S.streetNight() === !!n, n })).flatMap(({ when, n }) => [
-        { img: 'street_sign' + n + '_under', x: 1140, y: 256, when }, { img: 'street_lantern' + n + '_under', x: 1105, y: n ? 280 : 297, when },
-        { img: 'street_sign' + n, x: 1147, y: 263, when, pivot: [1190, 266], swing: t => 1.6 * Math.sin(t * 0.8) },
-        { img: 'street_lantern' + n, x: 1112, y: n ? 287 : 304, when, pivot: [1132, n ? 287 : 304], swing: t => 1.2 * Math.sin(t * 0.9 + 0.6) },
+        { img: 'street_sign' + n + '_under', x: 1139, y: 255, k: 0.5, when }, { img: 'street_lantern' + n + '_under', x: 1104, y: n ? 279 : 296, k: 0.5, when },
+        { img: 'street_sign' + n, x: 1147, y: 263, k: 0.5, when, pivot: [1190, 266], swing: t => 1.6 * Math.sin(t * 0.8) },
+        { img: 'street_lantern' + n, x: 1112, y: n ? 287 : 304, k: 0.5, when, pivot: [1132, n ? 287 : 304], swing: t => 1.2 * Math.sin(t * 0.9 + 0.6) },
       ]),
     ],
     animBack(g, t) {
@@ -504,7 +504,7 @@
     ],
     entries: { default: [160, 655, 'e'], map: [160, 655, 'e'] },
     async enter() { S.copFace(); }, // (the curator's withdrawn complaint is now Alan's question: alan_ask_theft)
-    layers: [{ img: 'police_drawer', x: 0, y: 0, when: () => F().drawer_open, full: true }, { img: 'police_cradle', x: 0, y: 0, full: true, when: () => S.copOnDuty() }], // the desk phone with its receiver lifted: Teixeira has it
+    layers: [{ img: 'police_drawer', x: 1006, y: 452, k: 0.5, when: () => F().drawer_open }, { img: 'police_cradle', x: 796, y: 340, k: 0.5, when: () => S.copOnDuty() }], // the desk phone with its receiver lifted: Teixeira has it
     // Rui and the officer stand behind the desk: the desk and what's on it are traced
     occluders: [{ y: 600, polys: [
       [[320, 397], [945, 397], [945, 426], [930, 428], [930, 606], [336, 606], [336, 428], [320, 426]],
@@ -654,9 +654,9 @@
     // (cut from the day and the night paintings; at night the left lantern is out)
     layers: [
       ...['', '_night'].map(n => ({ when: () => (F().ch >= 5) === !!n, n })).flatMap(({ when, n }) => [
-        { img: 'tavern_lantern_l' + n + '_under', x: 417, y: 46, when }, { img: 'tavern_lantern_r' + n + '_under', x: n ? 946 : 947, y: 56, when },
-        { img: 'tavern_lantern_l' + n, x: 427, y: 56, when, pivot: [453, 58], swing: t => 1.3 * Math.sin(t * 1.05), over: n ? null : (g, t) => FX.flame(g, t, 452, 195, 16, 1) },
-        { img: 'tavern_lantern_r' + n, x: n ? 956 : 957, y: 66, when, pivot: [985, 68], swing: t => 1.1 * Math.sin(t * 0.9 + 1.7), over: (g, t) => FX.flame(g, t, 983, 176, 17, 3) },
+        { img: 'tavern_lantern_l' + n + '_under', x: 416, y: 45, k: 0.5, when }, { img: 'tavern_lantern_r' + n + '_under', x: n ? 945 : 946, y: 55, k: 0.5, when },
+        { img: 'tavern_lantern_l' + n, x: 427, y: 56, k: 0.5, when, pivot: [453, 58], swing: t => 1.3 * Math.sin(t * 1.05), over: n ? null : (g, t) => FX.flame(g, t, 452, 195, 16, 1) },
+        { img: 'tavern_lantern_r' + n, x: n ? 956 : 957, y: 66, k: 0.5, when, pivot: [985, 68], swing: t => 1.1 * Math.sin(t * 0.9 + 1.7), over: (g, t) => FX.flame(g, t, 983, 176, 17, 3) },
       ]),
     ],
     animBack(g, t) {

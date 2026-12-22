@@ -98,7 +98,7 @@
     entries: { default: [140, 640, 'e'], convent: [140, 640, 'e'] },
     layers: [
       { img: 'cistern_plate', x: 0, y: 0, full: true },
-      { img: 'cistern_bell', x: 0, y: 0, full: true, pivot: [652, 0], swing: t => 0.4 * Math.sin(t * 0.6) + S.bellShudder(t) },
+      { img: 'cistern_bell', x: 524, y: 0, k: 0.5, pivot: [652, 0], swing: t => 0.4 * Math.sin(t * 0.6) + S.bellShudder(t) },
     ],
     animBack(g, t) {
       const im = G.bgImage();

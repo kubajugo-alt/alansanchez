@@ -16,7 +16,7 @@
       { x: 1158, y: 440, rgb: '255,150,90', kind: 'candle', seed: 3, glow: 60, ga: 0.25, power: 0.18, reach: 360, shadow: false },
     ],
     entries: { default: [70, 670, 'e'], map: [70, 670, 'e'] },
-    layers: [{ img: 'convent_stone', x: 0, y: 0, full: true, when: () => F().stone_washed }],
+    layers: [{ img: 'convent_stone', x: 14, y: 88, k: 0.5, when: () => F().stone_washed }],
     animBack(g, t) {
       FX.masked(g, G.mask(), m => {
         FX.drawClouds(m, S.dayClouds, t, 9, -20, 0.9);
@@ -313,9 +313,9 @@
     ] }],
     layers: [
       { img: 'antiques_clock', x: 539, y: 218 },
-      { img: 'antiques_weights', x: 543, y: 228 },
-      { img: 'antiques_pendulum', x: 544, y: 224, pivot: [571, 228], swing: t => 2.4 * Math.sin(t * Math.PI) },
-      { img: 'antiques_case_tongue', x: 0, y: 0, full: true, when: () => !F().grabbed }, // the tongue on the velvet (after the swap, its identical twin)
+      { img: 'antiques_weights', x: 543, y: 228, k: 0.5 },
+      { img: 'antiques_pendulum', x: 544, y: 224, k: 0.5, pivot: [571, 228], swing: t => 2.4 * Math.sin(t * Math.PI) },
+      { img: 'antiques_case_tongue', x: 668, y: 276, k: 0.5, when: () => !F().grabbed }, // the tongue on the velvet (after the swap, its identical twin)
       { img: 'antiques_case', x: 686, y: 291, when: () => F().grabbed }, // lifted without a swap: bare velvet, until he notices
       { img: 'antiques_photo', x: 372, y: 322 }, // Afonso and the boy, in a frame on the counter (every state)
     ],

@@ -30,7 +30,7 @@
     },
     animFg(g, t) { S.drawSplash(g, t); },
     // the pendant lamp sways on its cord (scripts/swing_cut.py)
-    layers: [{ img: 'lav_lamp_under', x: 683, y: 58 }, { img: 'lav_lamp', x: 691, y: 66, pivot: [730, 66], swing: t => 1.2 * Math.sin(t * 0.7) }],
+    layers: [{ img: 'lav_lamp_under', x: 682, y: 57, k: 0.5 }, { img: 'lav_lamp', x: 691, y: 66, k: 0.5, pivot: [730, 66], swing: t => 1.2 * Math.sin(t * 0.7) }],
     animBack(g, t) {
       const im = G.bgImage();
       S.seaLoop(g, 'lavadouro'); // the basins' and the tank's water loop, if it has one (js/story/sea.js; made from the painting shown, the taller tank)

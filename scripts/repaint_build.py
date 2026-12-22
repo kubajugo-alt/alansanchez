@@ -9,7 +9,7 @@ RAW, OUT = sys.argv[1:3]; ONLY = sys.argv[3:]
 isstill = lambda n: n.startswith('still_')
 size = lambda n: (1920, 1080) if isstill(n) else (2560, 1440)
 def rd(p): return cv2.imread(p).astype(np.float32)
-def orig(n): return cv2.resize(rd(f"{ROOT}/art/{'stills' if isstill(n) else 'bg'}/{n}.jpg"), size(n), interpolation=cv2.INTER_CUBIC).clip(0, 255)
+def orig(n): return cv2.resize(rd(f"{ROOT}/{'art/review/bg' if '_tall_' in n else 'art/stills' if isstill(n) else 'art/bg'}/{n}.jpg"), size(n), interpolation=cv2.INTER_CUBIC).clip(0, 255)
 def raw(n, sz=None):
     f = sorted(glob.glob(f'{RAW}/{n}__*.png'), key=os.path.getmtime)
     return cv2.resize(rd(f[-1]), sz or size(n), interpolation=cv2.INTER_AREA)
@@ -42,6 +42,7 @@ def cais():
 VAR = {  # variant: (base, where it may differ, 1280 px boxes)
     'shop_drawer_nomag': ('shop', [(196, 408, 350, 540)]), 'shop_nomag': ('shop', [(262, 408, 350, 456)]), 'shop_drawer': ('shop', [(196, 464, 300, 540)]),
     'ferreira_drawer': ('ferreira', [(540, 455, 765, 550)]), 'ferreira_drawer_empty': ('ferreira', [(540, 455, 765, 550)]),
+    'lavadouro_tall_smalltowel': ('lavadouro', [(832, 396, 1290, 730)]), 'lavadouro_tall_notowel': ('lavadouro', [(832, 396, 1290, 730)]),
     'tavern_noguitar': ('tavern', [(695, 128, 815, 375)])}
 SRC = {'shop_nomag': 'shop_drawer_nomag', 'shop_drawer': 'shop_drawer_nomag'}
 done = {}
