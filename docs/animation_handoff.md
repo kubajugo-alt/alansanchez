@@ -39,8 +39,7 @@ them without checking the code and the user.
   Saves, input locks, GL context loss and touch examine made robust (entry 50).
 
 ### Open, in the order I'd suggest
-**Y. 44 lines to re-record** after the final novel (entries 98 and 99; `scripts/voice_redo.txt`): captions only until then. Do this before
-   a deploy, or Bastos's last tape and Tomás's 1955 play silent.
+**Y. Done** (entry 100): the 44 lines from entries 98 and 99 are recorded.
 **Z. The Ludo board (entry 67):** 75 runs of Alan's movement (and Teixeira's pairs) waiting for the user's decisions on
    https://claude.ai/artifact/N278871yDs6XcuU5RqW5ip; apply them with `scripts/ludo_apply.py` (read the board's
    `decisions` collection first). The user's rules for Ludo: hydra only, the improve pass always, the free 1.5x upscale
@@ -1828,6 +1827,13 @@ session lived in the session's scratchpad and are gone; everything that matters 
    - **Left alone:** the drawer (painted in Rui's office), and everything the list marks "your call".
    - 13 lines changed, 1 new, in `scripts/voice_redo.txt` (captions only; old takes in `audio/voice_stale/`, cues deleted).
    - **Checked:** validator 0 errors; unit tests 69/69; the Diário, deductions page, tide card, clocks and genealogy looked at. The full playthrough reaches the ending (148 steps).
+
+100. **The final books' lines recorded** (2026-12-22, the user: "Try recording again"; the payment had gone through). All 44 lines
+   of entries 98 and 99 (Game II: 57, its entry 169), same voices, `scripts/generate-voices.mjs`; mouth cues by Rhubarb;
+   the ids taken off `scripts/voice_redo.txt` (one older line, not from these entries, is still on it). `bastos_last_1`
+   came out 11 dB quieter than his others and was raised 10 dB.
+   - **Checked:** each take's length against its text and its level; validator 0 errors; unit tests 69/69; smoke (cold
+     open, Bastos's flat). The takes were not listened to by a person.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
