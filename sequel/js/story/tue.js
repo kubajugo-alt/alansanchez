@@ -851,7 +851,7 @@
       if (!S.discreet()) await S.paint('still_love_1', async () => { await T(window.FAST ? 10 : 1500); await say('narr_love_1b'); await T(1200); }, { zoom: [1.0, 1.1] });
       else { await G.fade(true); await say('narr_love_1_discreet'); }
       S.sfx('water_lap', 0.25); await T(window.FAST ? 10 : 1500);
-      await say('narr_t_end_2');
+      await say('alan_t_rules', 'narr_t_end_2');
       G.endStill();
       await S.startWed();
     });

@@ -1,7 +1,5 @@
 # Alan Sanches II: The Shortest Night
 
-Oct 25, 2026 · @Kuba
-
 ## Prologue: The Longest Night
 
 *Gran Canaria. The twenty-first of December, 1995. The winter solstice.*
@@ -46,8 +44,6 @@ Paco did not look up from the chairs. "There's cloud on the road, doctora," he s
 
 "There's always cloud on the road," said Elena, and she smiled at him, and went out into the cold.
 
----
-
 The Renault 4 was older than some of her students. It started on the second try, which for December was a good omen.
 
 She sat for a moment with the engine running and the heater roaring uselessly, and looked back up the mountain. Above her, on the ridge, the lights of the dig camp were still on. As she watched, they went out, one by one, until only a single window was lit.
@@ -77,8 +73,6 @@ The air in the car was stale and too warm. She reached across and wound the wind
 "Smells like mountains," she said. "Good."
 
 Then the car went into the cloud, and the world went grey.
-
----
 
 It happened all at once, the way it always did. One moment there was moonlight and pine trees, and the next there was nothing but grey, pressing against the windscreen like wet wool. The headlights lit a wall a few metres ahead and showed her nothing beyond it. She slowed to a crawl, and leaned forward over the wheel, and drove by memory.
 
@@ -136,8 +130,6 @@ She kept her finger on the glass, at the point of the triangle, pointing down. P
 
 Then there was only the dark, and the sound of the surf.
 
----
-
 In the morning the sun came up over the island the way it does in winter, low and bright and clean, and the sea of cloud below the mountains burned off by ten o'clock.
 
 A goatherd found the car.
@@ -156,7 +148,7 @@ The younger one looked up and down the barranco. Red rock. Dust. A lizard on a s
 
 "There's no water in this barranco," he said.
 
-The older officer lit a cigarette and looked at the car for a long time.
+The older officer lit a cigarette and looked at the car.
 
 "Then it went somewhere," he said.
 
@@ -210,11 +202,9 @@ Vasco paused with his hand on the door of the Land Rover. "He asked me to."
 
 "Of course he did," said Alan, and climbed in.
 
----
+They had been together for seven months.
 
-They had been together for eight months.
-
-Alan sometimes said the number to himself in the shop, under his breath, as he shelved books, the way you might press on a bruise to see if it still hurt. Eight months. Before Vasco, his longest relationship had been with a Swedish architect who had lasted eleven weeks and left behind a toothbrush and a strong opinion about Alan's kitchen. Before that there had been a lot of men, and none of them had stayed, and that had been the arrangement Alan liked best. Nobody stayed. Nobody noticed when you were late.
+Alan sometimes said the number to himself in the shop, under his breath, as he shelved books, the way you might press on a bruise to see if it still hurt. Seven months. Before Vasco, his longest relationship had been with a Swedish architect who had lasted eleven weeks and left behind a toothbrush and a strong opinion about Alan's kitchen. Before that there had been a lot of men, and none of them had stayed, and that had been the arrangement Alan liked best. Nobody stayed. Nobody noticed when you were late.
 
 Vasco noticed when he was late.
 
@@ -226,11 +216,9 @@ Tell me first. Not after.
 
 And never to settle a fight.
 
-Alan had agreed at once. They had seemed like small conditions. In eight months he hadn't needed them. He had found, rather to his alarm, that he didn't want anyone else. He wanted the coffee by the bed.
+Alan had agreed at once. They had seemed like small conditions. In all that time he hadn't needed them. He had found, rather to his alarm, that he didn't want anyone else. He wanted the coffee by the bed.
 
 That was the problem.
-
----
 
 The road from the airport ran north along the coast, past cement works and banana plantations under grey netting and long white stretches of nothing, with the sea on the right, flat and pewter-coloured, and the island rising on the left, brown and steep and creased like a crumpled paper bag.
 
@@ -254,8 +242,6 @@ Vasco laughed. "It never rains. It's the panza de burro."
 
 Vasco heard it. He was quiet for a moment. Then he reached over and put his hand on Alan's knee, on the split seam, and left it there for the rest of the drive.
 
----
-
 The hotel was on Las Canteras, a long curve of golden beach on the far side of Las Palmas, with a stone promenade running the length of it and a reef a few hundred metres out that broke the Atlantic into lazy, harmless waves. The hotel was not a good hotel. It had a lobby with rattan chairs and potted palms and a faded poster for the Fiestas de San Juan, and a lift that announced each floor with a sound like a sneeze. The expedition had booked it because it was cheap and the owner sponsored the dig.
 
 Behind the reception desk stood a woman of about thirty-five in a crisp navy uniform, with her hair pulled back in a bun so tight it looked structural. Her name badge said NIEVES.
@@ -276,11 +262,9 @@ There were four jackets in the box. One was a ski anorak. One was a blazer with 
 
 Alan put it on. The sleeves stopped a good two inches above his wrists.
 
-Nieves looked at him for a long moment.
+Nieves looked at him.
 
 "Very elegant," she said, in a voice like a closing door.
-
----
 
 There was an hour before the reception. Vasco went up to shower, and Alan went out to find a telephone.
 
@@ -308,9 +292,7 @@ Alan bought a newspaper.
 
 Chano shrugged and went back to his football. "The sea's in a bad mood," he said. "My knees can tell."
 
----
-
-The phone rang twice in a bookshop in Lisbon, in the Rua dos Remédios, and then Inês Carvalho picked up and said, without preamble:
+The phone rang twice in a bookshop in Lisbon, in the Rua de São Miguel, and then Inês Carvalho picked up and said, without preamble:
 
 "Pessoa has been sick on the Eça de Queirós."
 
@@ -324,7 +306,7 @@ The phone rang twice in a bookshop in Lisbon, in the Rua dos Remédios, and then
 
 "You could close the shop."
 
-"I could, but then I would have to write my thesis." He could hear her lighting a cigarette. "Well?"
+"I could, but then I would have to write my thesis." He could hear her eating something. Probably his biscuits. "Well?"
 
 Alan looked out of the phone box. Across the promenade the beach was emptying in the evening. Families were folding umbrellas. A group of young surfers, local boys, were coming in out of the water with their boards under their arms, their wetsuits peeled down to the waist, their hair bleached into stiff gold ropes by the salt, laughing about something. One of them shook his head like a dog and the water flew off him in a bright spray.
 
@@ -351,8 +333,6 @@ There was a pause on the line.
 "I'm wearing a German's jacket."
 
 "I don't want to know," said Inês, and the money ran out.
-
----
 
 El Museo Canario was in Vegueta, the old town, in a long building of pale stone and dark wooden balconies around a courtyard, two streets back from the cathedral. It was the oldest part of Las Palmas. The streets were narrow and cobbled, and the houses were painted ochre and blue and green, with heavy studded doors and iron lamps, and everywhere there were palm trees, and on every corner, it seemed to Alan, a little shrine with a candle in it.
 
@@ -387,8 +367,6 @@ Baute was looking at the skulls again.
 "When I was a boy," he said, "my grandmother used to take me up to the burial caves above her village. She'd tell me their names. Not the real ones. Nobody remembers the real ones. She gave them names, so they'd have names. 'This is Tamara. This is Guayasén. Say good morning.'" He touched the clay pendant at his throat, lightly, with two fingers. "There's a hotel there now. With a swimming pool. You'd like it. Everybody likes it."
 
 Then someone called his name from across the hall, and he excused himself with a small bow, and was gone, and Alan was left with a glass of warm white wine and the feeling of having been told something important in a language he didn't speak.
-
----
 
 Vasco was across the room, surrounded.
 
@@ -440,15 +418,13 @@ Carmen held out the packet. Coronas, the local brand, crushed almost flat. He to
 
 "And what does he see?"
 
-Carmen looked at him for a long moment. Something moved behind her eyes, something tired and guarded, and then it was gone.
+Carmen looked at him. Something moved behind her eyes, something tired and guarded, and then it was gone.
 
 "Ask him," she said. She stood up, and ground her cigarette out on the step with the heel of her boot. "Welcome to Gran Canaria. Don't swim after dark."
 
 "Why does everybody keep saying that?"
 
 But she had already gone back inside.
-
----
 
 It was after nine when they got back to the hotel, and Vasco was still talking.
 
@@ -490,7 +466,7 @@ It reached the sand.
 
 And then the smell reached him.
 
-Alan had smelled it once before in his life, eight months ago, in the dark, at the bottom of a cistern under Lisbon, up to his chest in black water, with a dead man's hand on his shoulder and something enormous in the dark beyond the light of his torch. Something that had looked at him, and known him for what he was, the blood of the men who had made the bells, and withdrawn.
+Alan had smelled it once before in his life, seven months ago, in the dark, at the bottom of a cistern under Lisbon, up to his knees in black water, with his grandfather's lantern held high behind him and a man in a robe going under in front of him. And below that man, for one moment, where the floor should have been, something enormous, turning away. It had not looked at him. He had told himself so every night since. It had not needed to look, a small cold voice in him answered, to know whose blood had rung the bell.
 
 Salt. Cold stone. Rust. Old, deep water that had never seen the sun.
 
@@ -513,8 +489,6 @@ And he thought about Vasco's face if he said it. How the light would go out of i
 Vasco looked at him a moment longer. Then he smiled, and put his arm around Alan's shoulders, and turned him gently away from the sea.
 
 Behind them, the mist lay along the waterline like something sleeping, and did not move again.
-
----
 
 He called Inês again from the phone box at midnight, while Vasco was in the shower. It took all the rest of Chano's coins.
 
@@ -550,8 +524,6 @@ He didn't answer.
 
 "Then you'll want something to do instead," said Alan, and the line went dead.
 
----
-
 When he got back to the room, Vasco was lying on the bed in a towel, reading his notebook and frowning at it, with his glasses on the end of his nose.
 
 The balcony doors were open. The ceiling fan turned slowly overhead, stirring the warm air and doing nothing about it. From outside came the soft hush of the waves, back to normal now, as if nothing had happened.
@@ -580,7 +552,7 @@ Alan laughed. It came out of him too suddenly, too loud, like something escaping
 
 Alan took off the terrible jacket.
 
-It was easy. That was the thing about it. That was the thing he could never quite explain to Inês, or to himself, about the eight months. It was easy, and it was funny, and it was familiar, and familiar had always been the word that frightened him most.
+It was easy. That was the thing about it. That was the thing he could never quite explain to Inês, or to himself, about the seven months. It was easy, and it was funny, and it was familiar, and familiar had always been the word that frightened him most.
 
 Vasco knew exactly where the sunburn was, and was careful of it, and then, when Alan complained about being treated like an invalid, deliberately not careful of it. Alan knew exactly which spot under Vasco's left shoulder blade made him laugh, and which made him stop laughing. Halfway through, the lift down the corridor sneezed, very loudly, and they both lost it completely, and lay there shaking with laughter with their foreheads pressed together, and then stopped laughing, and didn't need to say anything.
 
@@ -590,7 +562,7 @@ Alan lay awake.
 
 He listened to the sea through the open balcony doors. He listened to Vasco's breathing, slow and even. He listened for the other sound, the one under the waves, and couldn't tell if he heard it or not.
 
-Eight months. A bed by the sea. A man who loved him, asleep with an arm across his chest, as if he might otherwise float away.
+Seven months. A bed by the sea. A man who loved him, asleep with an arm across his chest, as if he might otherwise float away.
 
 This was everything he had ever been afraid of.
 
@@ -623,8 +595,6 @@ Vasco laughed softly, and the hand went away, and the door closed.
 Alan lay in the grey light and listened to the Land Rover start in the street below, and pull away, and fade into the sound of the sea.
 
 Then he drank the terrible coffee, which was terrible, and went to see the island.
-
----
 
 He went first to La Isleta, because Chano told him to.
 
@@ -672,8 +642,6 @@ Across the harbour, a big grey salvage boat was tied up at the commercial quay, 
 
 Alan didn't notice it. Nobody did.
 
----
-
 He walked back through the city along the beach, in the grey heat, with his shirt sticking to his back, and somewhere around the middle of Las Canteras he realised he had made up his mind.
 
 He would tell Vasco tonight. Properly. He would sit him down, and pour him a drink, and say it plainly.
@@ -681,8 +649,6 @@ He would tell Vasco tonight. Properly. He would sit him down, and pour him a dri
 And before that, he would find out what he could. So that when he said it, it would sound less like a man who was frightened of the sea, and more like a man who knew something.
 
 It was the kind of decision that felt brave at the time.
-
----
 
 He went to the cathedral, because cathedrals were where bells were, and bells, in Alan's experience, were where trouble was.
 
@@ -708,8 +674,6 @@ The old man turned the glasses on him.
 
 The old man looked at him for a long moment through the glasses. Then he held out the ring of keys.
 
----
-
 The bell chamber was at the top of a hundred and twelve stone steps, which Don Fermín climbed behind him one at a time, stopping on every landing to tell Alan that he would die on the next one.
 
 It was a square stone room open to the sky on four sides through tall arched windows, with heavy black beams across the ceiling and pigeon feathers everywhere. Through the windows Alan could see the whole of the old town laid out below him, the red-tiled roofs and the little courtyards and the palm trees, and beyond them the grey sea, and above it all the flat grey lid of the panza.
@@ -730,9 +694,9 @@ Don Fermín, who had been sitting on a wooden chest in the corner getting his br
 
 The old man was very still for a moment. Then he got up off the chest, slowly, and went to the largest of the four bells, and beckoned.
 
-It was a big bell, bigger than a man, dark bronze gone green at the lip. Around its shoulder ran a band of raised letters, and below that a frieze of leaves and shells, and below that, almost hidden in the shadow of the waist, a small cast mark: a shield, and on the shield a bell, and around the bell a ring of tiny letters.
+It was a big bell, bigger than a man, dark bronze gone green at the lip. Around its shoulder ran a band of raised letters, and below that a frieze of leaves and shells, and below that, almost hidden in the shadow of the waist, a small cast mark: a shield, and on the shield an S beneath a bell, and around the shield a ring of tiny letters.
 
-Alan knew it before he could read it. He had seen it on a bell in Lisbon, at the bottom of a flooded tower, eight months ago. He had seen it on the frontispiece of his grandfather's books. He had seen it in his dreams.
+Alan knew the mark inside the shield before he could read the letters. He had seen it in the clay at the bottom of a pit in the cloister of the Sé, and on the cover of his grandfather's ledger, and in the lowest of four bronze waves on a bell hanging over black water, seven months ago. He had never seen it on a shield. He had seen it in his dreams.
 
 *SANCHES ME FEZ. LISBOA. 1751.*
 
@@ -754,8 +718,6 @@ He held it out.
 
 Alan took it. It was light, and dry, and it felt heavier than the bell.
 
----
-
 He opened it in the plaza, sitting on the edge of a fountain between two of the bronze dogs, with his skinned hand stinging.
 
 Inside the oilcloth were four sheets of thick paper, folded together, covered on both sides in a small, cramped, brown handwriting that had faded in places almost to nothing. It was Portuguese, but the Portuguese of two and a half centuries ago, with long s's like f's and abbreviations he didn't know and whole words that had worn away at the folds.
@@ -769,8 +731,6 @@ And further down, a word that made the back of his neck go cold despite the heat
 He sat there for a long time.
 
 Then he went and found a copy shop in Triana with a fax machine, and paid an outrageous sum to send all eight pages to a bookshop in Lisbon, along with a careful drawing of the founder's mark on the bell, and on the cover sheet he wrote: *Inês. Sorry. Can you read this? It's urgent. A.*
-
----
 
 It was the middle of the afternoon when he got to the museum, and the courtyard was full of crates.
 
@@ -793,8 +753,6 @@ The man with the trolley saw him reading and moved between him and the crate, no
 "And the discs?"
 
 The man shrugged. "I just carry them."
-
----
 
 He found Carmen in the archive.
 
@@ -828,7 +786,7 @@ Carmen put the pen down.
 
 She said it too fast. She was already turning away from him as she said it, turning her whole chair round to the shelves behind her, so that by the time she finished she had her back to him, and was pulling a box off a shelf that she didn't need.
 
-Alan looked at the back of her head for a long moment.
+Alan looked at the back of her head.
 
 On the corner of her desk, under the ashtray, there was a photograph in a cheap plastic frame, turned face down.
 
@@ -854,23 +812,19 @@ At home, in her flat, on the table by the door, there was an answering machine w
 
 She lit another cigarette. It took her three tries.
 
----
-
 Chano was waiting for him at the kiosk with a newspaper and a theory.
 
 "You've been to the museum," he said. "You saw Montesdeoca's van."
 
 "How do you —"
 
-"Everyone saw Montesdeoca's van. Montesdeoca's van is very big." Chano lowered his voice. "You know what he wants? He wants to build a hotel in Artenara. A big one. Guanche-themed. With a cave restaurant. Waiters in goatskins. You understand? And the only thing in his way is that dig. Because if the cave's important, he can't build. But if somebody proves the cave's not important…"
+"Everyone saw Montesdeoca's van. Montesdeoca's van is very big." Chano lowered his voice. "You know what he wants? He wants to build a hotel in Artenara. A big one. Guanche-themed. With a cave restaurant. Waiters in goatskins. You understand? And the only thing in his way is that dig. Because if the cave's important, he can't build. But if somebody proves the cave's not important..."
 
 He let it hang in the air, and sold a woman a lottery ticket.
 
 Alan stood by the phone box with his newspaper and thought about a man in a white guayabera with a gold watch and a cigar he wasn't allowed to light, nodding along as Vasco explained the light, as if he understood every word.
 
 It made sense. It was neat. It was the kind of explanation that a man who was frightened of something much larger would very much like to be true.
-
----
 
 Vasco didn't get back until after ten.
 
@@ -893,8 +847,6 @@ Alan sat there for a while in the light of the bedside lamp, looking at him. The
 Tomorrow, he thought. Tomorrow, at the dinner. After his presentation. When he's happy.
 
 It was the kind of decision that felt kind at the time.
-
----
 
 On the other side of the city, in La Isleta, in a small blue house three streets back from the harbour, a fisherman called Pepe Santana went to bed at half past ten, as he had every night for fifty years.
 
@@ -934,8 +886,6 @@ Alan stood at the kiosk with his coins in his hand and felt the morning heat go 
 
 But Alan was already walking.
 
----
-
 Doña Pino was not on the quay. Don Lolo was, alone on his upturned crate, mending the same net, with the same unlit cigarette, and when Alan asked where she was he took the cigarette out of his mouth and pointed with it up the hill, to a little white church with a tin bell.
 
 She was sitting in the back pew in her black dress, with a missal open on her knee.
@@ -966,13 +916,11 @@ She looked at him then, properly, with her black, sharp eyes.
 
 "You know something about this," she said. "I saw it on Tuesday. You looked at my helmet like it was a letter addressed to you."
 
-Alan sat in the cool of the little church and thought of the cistern under Lisbon. The black water at his chest. The thing in the dark beyond his torch, enormous, patient, considering him. Knowing him, somehow, for the blood of the bell-makers. And then, as if it had decided something, withdrawing.
+Alan sat in the cool of the little church and thought of the cistern under Lisbon. The black water at his knees. The thing far down below the floor, enormous, patient, turning away. It had not looked at him. He had been sure of that, in Lisbon, at Christmas, at Easter. He was less sure of it now.
 
 It had let him go. And now it was here.
 
 "Yes," he said. "I think I do."
-
----
 
 He went to the archive with Abreu Galindo under his arm.
 
@@ -990,6 +938,14 @@ She looked at him for a long moment over the sunglasses. Then she told him.
 
 They were the island's own priestesses, she said. Young unmarried women, living apart, in sacred enclosures, on the cliffs and in the mountains. They bathed in the sea at dawn, for the island's sake. They kept the rites for rain, and for the sun, and for the dead. The Spanish chroniclers called them vestals, because that was the only word they had. When the island fell, they vanish from every record. Not killed, not baptised, not married off. Just gone, between one page and the next.
 
+"An island people," said Alan. "They must have fished."
+
+"Never from a boat." Carmen tapped ash. "That's the strangest thing about us. Our ancestors came here across the sea, from Africa, two thousand years ago or more. And then they never got into a boat again. Not once. When the Europeans came, there wasn't a single boat on the whole island. You can see Tenerife from here on a clear day. Nobody ever crossed."
+
+"Why not?"
+
+"The historians have been arguing about it for five hundred years. Lost the skill, no wood, no need." She shrugged. "The grandmothers have a different answer. They say the sea wanted us, when we first came. It tried to take us back. And we learned to shut it out with the sun, up in the mountains, and the price was that we would never go back on the water. Only to the shore. Only at dawn, with the sun watching." She looked at him over the sunglasses. "That's what the harimaguadas were doing, every morning, in the sea. Keeping the bargain."
+
 "And when did it fall?" said Alan.
 
 "It took five years. People think it was quick. It wasn't." She counted it off on her fingers, bored and precise, like a woman reciting her own address. "June 1478, Juan Rejón lands at the mouth of the Guiniguada and builds a stockade, on Saint John's day. That's your old lady's helmet. Then five years of war in the mountains. In April 1483 the last of our people are up at Ansite, in the south. Bentejuí, the last war chief, and the faycán of Telde, the high priest, walk to the edge of a cliff together and throw themselves off it rather than surrender. Atis Tirma, they shouted. For my land. The rest come down and are baptised. End of story."
@@ -1004,11 +960,11 @@ Carmen went very still.
 
 She looked at the face-down photograph on the corner of her desk. Then she lit another cigarette from the end of the first.
 
-"There's a story," she said. "Rayco used to tell it. Dr. Baute. He taught me, twenty years ago, at the university. He'd tell it at the end of term, with the lights off." She blew smoke at the ceiling. "That in the last spring of the war, when the Castilian ships came round to the north coast, the harimaguadas went down to the shore at night and called the sea up against them. And it came. And it didn't stop. It took the ships, and then the coast, and then our own villages. And the women went up into the mountains, to a cave where the sun comes in through the roof, and shut it out again. With the light."
+"There's a story," she said. "Rayco used to tell it. Dr. Baute. He taught me, twenty years ago, at the university. He'd tell it at the end of term, with the lights off." She blew smoke at the ceiling. "That in the last spring of the war, when the Castilian ships came round to the north coast, the harimaguadas broke the bargain. They went up to the cave and opened it, and then they went to the cliffs at night and called the sea up against them. And it came. And it didn't stop. It took the ships, and then the coast, and then our own villages. And the women went up into the mountains, to a cave where the sun comes in through the roof, and shut it out again. With the light."
 
 "Risco Caído," said Alan.
 
-"Where your boyfriend is spending his week, yes." She tapped ash. "It's a fairy tale. It's what you tell students when you want them to feel something about five hundred years ago. The old women in Artenara used to say the cave holds the sea down. My grandmother said it. Everybody's grandmother said it."
+"Where your boyfriend is spending his week, yes." She tapped ash. "It's a fairy tale. It's what you tell students when you want them to feel something about five hundred years ago. And the grandmothers' bargain is what you tell children to keep them out of the water. The old women in Artenara used to say the cave holds the sea down. My grandmother said it. Everybody's grandmother said it."
 
 "Do you believe it?"
 
@@ -1032,8 +988,6 @@ Then she stubbed her cigarette out and stood up.
 
 But she said it quietly, and she didn't turn her back.
 
----
-
 He called Inês from Chano's phone box, because he couldn't not.
 
 "I haven't finished the letter," she said, before he could speak. "It's two hundred and forty years old and someone wrote it with a chicken. But I've found something else."
@@ -1052,15 +1006,19 @@ Alan leaned his forehead against the glass.
 
 "And here?"
 
-Inês was quiet for a long time.
+Inês was quiet.
 
 "Here," she said, "I'd keep away from the water."
-
----
 
 Casa de Colón was two minutes' walk from the cathedral, down a narrow street of old ochre houses: the old governors' palace, where Columbus was supposed to have stayed in 1492 while they mended the *Pinta*'s rudder. It had a stone doorway carved like lace, and inside, one courtyard opening onto another, with dark wooden balconies all round and palm trees in the middle and, for reasons nobody had ever explained to Alan's satisfaction, two large green parrots in a cage, who watched him come in and said something rude in Spanish.
 
 Mercedes Quintana was in the library on the first floor, at a long table under a window, with a magnifying glass in one hand and a pencil in the other. She was in her sixties, small and straight-backed, in a grey cardigan in thirty-degree heat, with her grey hair in a bun and a pair of half-moon glasses on a chain. She looked at him over them exactly the way Carmen did. He wondered if they taught it at the university.
+
+On the wall behind her hung an old map of the Atlantic, brown and cracked under its glass. The Canaries were seven fat blots off the bulge of Africa, and just to the west of them, drawn in the same ink with the same confidence, was a much larger island that was not there at all. *Atlántida*, said the curling letters.
+
+She saw him looking.
+
+"Fifteen-nineties," she said. "Every cartographer of the period had one. Plato has a great deal to answer for."
 
 "Carmen Trujillo sent me," said Alan.
 
@@ -1114,13 +1072,11 @@ Alan thought of Pepe Santana in his bed in La Isleta, with the window shut. Pull
 
 "Because it's doing it again," he said.
 
-Mercedes Quintana looked at him over her glasses for a long time. Then she sat down at her table, and picked up her magnifying glass, and bent over her work.
+Mercedes Quintana looked at him over her glasses. Then she sat down at her table, and picked up her magnifying glass, and bent over her work.
 
 "Then I would stay out of the low places, Señor Sanches," she said, without looking up. "And I would be very careful on Saint John's night."
 
 In the courtyard below, one of the parrots laughed.
-
----
 
 He walked back along Las Canteras at noon, in the grey, damp heat, and he could not stop looking at the sea.
 
@@ -1150,15 +1106,13 @@ Derek lowered the camcorder, looking at him. Something in Alan's voice had got t
 
 "The dinner?"
 
-"At the museum. Mister Montesdeoca invited us." Gail had brightened up. "He owns our hotel. He's ever so nice. He came round all the tables at breakfast. He said there's going to be a talk about the cave, and some old bones."
+"At the museum. Mister Montesdeoca invited us." Gail had brightened up. "He owns our hotel. He's ever so nice. He came round all the tables at breakfast. He's opening a new one in the south next year, the Atlántida. He showed us the brochure. It's got a wave machine. He said there's going to be a talk about the cave, and some old bones."
 
 "There's a Portuguese doctor doing the talk," said Derek. "Supposed to be very clever."
 
 "He is," said Alan.
 
 And he went back to the hotel to try to find a jacket.
-
----
 
 He had a plan. It wasn't a very good plan, but he had it the way you have a fever.
 
@@ -1172,8 +1126,6 @@ He did not, at any point, consider simply telling Vasco what he had seen and ask
 
 He noticed that he didn't consider it. He noticed it the way you notice a stone in your shoe, and walk on.
 
----
-
 His suitcase had arrived. It was standing in the middle of the lobby when he came in, with a label on the handle that said MADRID in red, and on top of it, folded with great precision, was the borrowed navy jacket from the lost and found.
 
 Nieves looked at him from behind the desk.
@@ -1183,8 +1135,6 @@ Nieves looked at him from behind the desk.
 He changed into the cream linen suit. It was creased from Madrid, and smelled faintly of the port, which had leaked a little, but it was his, and it fitted, and when he looked at himself in the mirror he looked, for the first time since he'd landed, like a man who knew what he was doing.
 
 This was a lie, but it was a well-cut one.
-
----
 
 The hall of the Museo Canario had been transformed. There were round tables with white cloths and candles, under the gaze of the skulls. There was a lectern, and a screen, and a slide projector humming on a trolley. There were waiters in white jackets, and the string quartet was back, playing Boccherini now, and about eighty people in their best summer clothes were finding their names on little cards.
 
@@ -1200,15 +1150,13 @@ Alan went up and kissed him on the cheek.
 
 "I'll cough."
 
-"And Alan." Vasco's hand stayed on his collar. "Thank you for being here. I know it's been boring for you. I know I've been… gone. Tonight's the last big thing. After tonight, I'll be better. I promise."
+"And Alan." Vasco's hand stayed on his collar. "Thank you for being here. I know it's been boring for you. I know I've been... gone. Tonight's the last big thing. After tonight, I'll be better. I promise."
 
 Alan looked at him, at the nervous, happy, exhausted face, and felt the plan sitting in his chest like something swallowed.
 
 He could still not do it. He could sit at table seven, between a German professor and the woman in pearls, and listen to Vasco talk about the light, and cough at twenty minutes, and go home, and tell him. Just tell him.
 
 "Break a leg," said Alan, and went to find his seat.
-
----
 
 Vasco began at half past nine.
 
@@ -1235,8 +1183,6 @@ He walked straight into the guard's chair.
 The guard woke up with a shout. The chair went over. Derek went over the chair. The camcorder flew out of his hands and skidded across the floor under table nine, and Derek went after it on his hands and knees, apologising in loud, slow English to the legs of the guests, and the guard went after Derek, and three waiters went after the guard, and for a moment every head in the room was turned to the far corner.
 
 Alan stood up and walked out of the side door.
-
----
 
 The back stairs were dark and smelled of floor polish. He went up them two at a time, with his heart going like a drum, past a landing and a fire extinguisher and a framed photograph of a nineteenth-century doctor with magnificent whiskers, and along a corridor of closed doors with names on them.
 
@@ -1270,8 +1216,6 @@ There it was. Alan felt the plan snap back into place with a click. Montesdeoca'
 
 He was reaching up to take the map off its pins when the light came on.
 
----
-
 Rayco Baute was standing in the doorway.
 
 Behind him, in the corridor, stood the guard in the grey uniform, red in the face. And behind the guard, because the noise in the hall had settled and somebody had seen the side door open and somebody else had asked where the Portuguese doctor's friend had gone, were Ignacio Montesdeoca, and the woman in pearls, and two of the professors, and Gail, with her hand over her mouth.
@@ -1286,7 +1230,7 @@ Baute looked at the file. He looked at the map. He looked at the photograph of T
 
 Then he smiled.
 
-It was the kindest smile Alan had ever seen, and it was the worst thing that had happened to him in eight months.
+It was the kindest smile Alan had ever seen, and it was the worst thing that had happened to him since the Carmo.
 
 "Señor Sanches," he said gently. "You've found my office. I'm so sorry, I should have given you a tour. The rest of the museum is much more interesting." He came forward, and closed the file, quite calmly, and tucked it under his arm. "Shall we go back down? I believe the dessert is mango."
 
@@ -1301,8 +1245,6 @@ Vasco did not move.
 He was standing in the corridor with his notes in his hand, and he was looking at Alan, and his face had no expression on it at all. It was the face of a man in a church who has just heard something terrible in confession and has been trained, for many years, not to let anything show.
 
 Then he turned and went back down the stairs.
-
----
 
 The dessert was mango.
 
@@ -1319,8 +1261,6 @@ At eleven o'clock, as the waiters began to clear and the quartet put away their 
 She didn't say anything. She didn't need to. She lowered her sunglasses, slowly, onto the bridge of her nose, and looked at him over the top of them.
 
 Then she pushed them back up and went out into the night.
-
----
 
 They took a taxi back to the hotel and neither of them said anything in the taxi.
 
@@ -1390,7 +1330,7 @@ And he told him.
 
 He told him all of it, there in the grey light, in the wrong order, too fast, the way you tell something you've been carrying for too long. The black mist coming in against the wind. The smell of the cistern. The helmet in Doña Pino's net, and the old fisherman drowned in his bed in La Isleta, and the list of names in her missal with the line through them. The tide on the steps at noon. The bell in Santa Ana with his family's mark on it, and the sealed letter, and the fax to Inês.
 
-Vasco listened without moving. When it was done, he was quiet for a long time.
+Vasco listened without moving. When it was done, he was quiet.
 
 "Tuesday," he said at last.
 
@@ -1410,7 +1350,7 @@ Alan opened his mouth, and closed it.
 
 Vasco stood up. He went to the window and stood with his back to the room, looking out at the dark sea. He was in his shorts, with his shoulders hunched, and he looked, suddenly, much older than thirty-nine, and much younger.
 
-"Do you know what I've been doing for eight months?" he said to the window. "I've been waiting. Every morning. I make the coffee and I put it by the bed, and I wait for you to decide whether you're staying. Every single morning. I can see you deciding. You wake up and you look at the coffee, and you look at me, and I can see you thinking: is this the day I go?"
+"Do you know what I've been doing since January?" he said to the window. "I've been waiting. Every morning. I make the coffee and I put it by the bed, and I wait for you to decide whether you're staying. Every single morning. I can see you deciding. You wake up and you look at the coffee, and you look at me, and I can see you thinking: is this the day I go?"
 
 "That's not true."
 
@@ -1458,8 +1398,6 @@ On the bedside table, Vasco's coffee cup from yesterday morning was still standi
 
 There was no coffee by the bed this morning.
 
----
-
 He didn't go to La Isleta. He didn't go to the cathedral, or the phone box.
 
 He went and sat on the sea wall.
@@ -1476,7 +1414,7 @@ He thought about Lorenzo, whom he had never met, standing in an empty flat in Ro
 
 He thought about the coffee by the bed.
 
-He thought about the fact that Vasco was right. That was the worst of it. Vasco was right about all of it. Every morning for eight months Alan had woken up and looked at the coffee and wondered, very quietly, at the back of his mind, whether this was the day. Not because he wanted to go. Because he was so frightened of how much he wanted to stay.
+He thought about the fact that Vasco was right. That was the worst of it. Vasco was right about all of it. Every morning since January Alan had woken up and looked at the coffee and wondered, very quietly, at the back of his mind, whether this was the day. Not because he wanted to go. Because he was so frightened of how much he wanted to stay.
 
 And Vasco had seen it. Every single morning. And made the coffee anyway.
 
@@ -1534,8 +1472,6 @@ She looked at him then. Properly. And Alan saw, for the first time, that she was
 
 "Go home, Señor Sanches," she said quietly. "Before Sunday."
 
----
-
 Back on the sea wall, late in the afternoon, Alan thought about Artenara, and the mountain, and the long white road going up through the cloud. He could hire a car. He could be there in two hours.
 
 And say what?
@@ -1543,8 +1479,6 @@ And say what?
 *I'm sorry. I'm scared. I'm scared of the sea and I'm scared of you, and I'm much more scared of you.*
 
 He didn't hire a car.
-
----
 
 The sun went down at nine. He couldn't see it go, under the panza, but he felt it: the grey light going dull, and then bruised, and then orange from the streetlights coming on along the promenade.
 
@@ -1614,8 +1548,6 @@ The barman laughed, and poured another, and leaned on the counter.
 
 "Everything's complicated," said Rafa. "Drink your rum."
 
----
-
 He meant to have two. Then he would go back to the hotel, and sleep, and in the morning he would hire a car and drive up the mountain and say something to Vasco. He didn't know what. He would think of something on the way up.
 
 He had three.
@@ -1642,8 +1574,6 @@ It was Alan. Three quarters, chin on hand, at the counter. A dozen lines, no mor
 
 "Drawing's never fair," said Rafa. "That's what it's for."
 
----
-
 At the far end of the counter, a young man was drinking alone.
 
 Alan had noticed him when he came in, without noticing him, the way you notice furniture. He was about Rafa's age, slim, with short dark hair, and a T-shirt grey with dust, and he was drinking beer quickly, one after another, with a kind of grim determination, as if he were trying to put out a fire. He had been talking to Rafa when Alan came in. Now, as the bar filled up, he had begun to talk to anyone.
@@ -1664,8 +1594,6 @@ Alan heard bits of it. He wasn't listening. He was watching Rafa's hands.
 
 Someone at the tables called for Rafa. He came back up the bar, past Alan, and touched Alan's shoulder as he went, very lightly, and Alan felt it all the way down his arm, and didn't hear anything else at all.
 
----
-
 The first time he tried to leave was at eleven.
 
 He stood up, and put money on the counter, and said, "I should go."
@@ -1679,8 +1607,6 @@ He stood up, and put money on the counter, and said, "I should go."
 And Alan stood there with his money on the counter, and couldn't think of a single reason. Nobody needed him to be up early. Nobody was waiting for him. There was no coffee by the bed.
 
 "One more," he said, and sat back down.
-
----
 
 The second time was at midnight.
 
@@ -1698,8 +1624,6 @@ He hung up. He went back to the counter.
 
 "He's not even answering his radio," he said, to nobody, and Rafa, who had been watching him from the other end of the bar, poured him another rum without being asked, and didn't say anything, and that was somehow worse and better than anything he could have said.
 
----
-
 The young man at the end of the bar left at about one. He went past Alan on his way to the door, unsteady, and stopped for a moment, and looked at him, as if he were trying to remember where he'd seen him before. He had a nice face, Alan thought, vaguely. An unhappy face.
 
 Then he went out into the street, and was gone.
@@ -1714,8 +1638,6 @@ Alan should have asked. Later, he would think about this moment more than any of
 
 Rafa looked at him for a moment. Then he picked up the napkin he'd been drawing on while Yeray talked, and turned it over, and drew something on the back, and put it in his pocket.
 
----
-
 The third time was at two, when the domino players had gone, and the radio was off, and Rafa was putting the chairs up on the tables.
 
 Alan stood up. He put money on the counter.
@@ -1724,7 +1646,7 @@ Alan stood up. He put money on the counter.
 
 Rafa put the last chair up. He came round the end of the bar, wiping his hands on the towel, and stood in front of Alan, very close. He was a little shorter than Alan, and he had to tilt his head back slightly, and he did, and looked at him, and smiled, the wide, easy smile.
 
-"I'm just talking," said Alan. "I'm just… I just needed somewhere to sit. I'm not —"
+"I'm just talking," said Alan. "I'm just... I just needed somewhere to sit. I'm not —"
 
 "I know," said Rafa. "Me too."
 
@@ -1750,21 +1672,21 @@ He thought: *I'm thirty-eight years old, and I have never once in my life stayed
 
 "No," he said.
 
-And then, because some part of him still wanted to be caught, still wanted Rafa to hear it, he said it again, quieter, with a pause in front of it that anyone could have heard.
+And then he said it again, quieter, with a pause in front of it that anyone could have heard.
 
-"…No."
+"...No."
 
 Rafa looked at him for a long moment, with his head a little on one side, the way he had looked at Yeray.
 
 Then he reached up and took the pencil from behind his ear, and put it in his pocket, and took Alan's hand in his blackened fingers, and led him to the stairs.
-
----
 
 The studio was one room under the roof, hot from the day, with a big window open onto the dark rooftops of Vegueta and the two towers of the cathedral black against the orange sky. It smelled of turpentine and coffee and the sea. There were canvases stacked against every wall, and sketchbooks on every surface, and a mattress on the floor under the window with a white sheet on it, and the white sheet glowed in the light from the street.
 
 Rafa didn't make the coffee.
 
 And Alan, who had been so careful all week, so careful of Vasco's happiness, so careful of his sunburn, so careful of the words he didn't say, wasn't careful at all.
+
+The narrator of this story drew her veil more than once in Lisbon, to spare the people behind it. She will not draw it here to spare Alan.
 
 It was nothing like the hotel. That was what he would remember. Nothing was familiar. Nothing was easy, or known. Rafa was young and quick and laughing and completely unafraid, of Alan, of himself, of anything, and for an hour, in the hot dark under the roof, with the bells of Santa Ana striking the quarters a hundred metres away, Alan was twenty-three again, and nobody knew his name, and nobody would notice if he was late, and there was nothing he could lose.
 
@@ -1779,8 +1701,6 @@ Through the open window, the bells of Santa Ana struck three. His family's bell,
 He lay there and listened to it ring, and the sound went on in the dark long after the striking stopped, the way a bell does, humming, remembering, and it seemed to him that it was asking him something, over and over, in a language he had always understood and always pretended not to.
 
 He didn't answer it.
-
----
 
 On the other side of the city, on the third floor of a block of flats in Guanarteme, two streets back from Las Canteras, a retired lifeguard called Agustín Ramos was asleep in his armchair in front of the television.
 
@@ -1864,8 +1784,6 @@ And Alan had heard it. He had heard every word of it, last night, at the bar, an
 
 The clue had been in front of him the whole time, while he was busy lying.
 
----
-
 "There's coffee," said Rafa from the mattress, sleepily. "Real coffee. I promised."
 
 He made it on a gas ring in the corner, in an old aluminium pot, barefoot, in his shorts, yawning, with his hair standing up on one side. It was very good coffee. They drank it at the table by the window, with the sketchbook between them.
@@ -1882,9 +1800,9 @@ And then, because there was nothing else left to do with the morning, and becaus
 
 Rafa didn't move.
 
-"There is," said Alan. "His name's Vasco. We've been together eight months. He's up on the mountain at Artenara, on the dig. Yeray's dig. We had a fight yesterday morning, and he left, and I came out last night to be someone who didn't have anything to lose. And I lied to you. I'm sorry. You asked me straight, and you deserved a straight answer, and I didn't give you one."
+"There is," said Alan. "His name's Vasco. We've been together seven months. He's up on the mountain at Artenara, on the dig. Yeray's dig. We had a fight yesterday morning, and he left, and I came out last night to be someone who didn't have anything to lose. And I lied to you. I'm sorry. You asked me straight, and you deserved a straight answer, and I didn't give you one."
 
-Rafa looked at him for a long moment. Then he looked down at his coffee.
+Rafa looked at him. Then he looked down at his coffee.
 
 "I know," he said.
 
@@ -1901,8 +1819,6 @@ Then Rafa got up, and went to the foot of the mattress, and picked up the charco
 "I can't."
 
 "Take it. It's yours. It's not mine. I just saw it." He put it into Alan's hands. "It's the last time you'll look that young. You should have something to remember it by."
-
----
 
 He walked back to the hotel through the Saturday morning streets with the drawing rolled up under his arm, and the napkin in his pocket.
 
@@ -1924,8 +1840,6 @@ Nieves looked down at the pigeonhole for his room. It was empty. She looked at i
 
 "No," she said. "Nothing, señor." And then, after a pause, in a lower voice: "There's coffee in the machine. It's still terrible. I'll bring you some."
 
----
-
 The room was exactly as he had left it, and exactly as Vasco had left it the morning before. The bed unmade on one side. Vasco's good jacket on the back of the chair, shoulders squared. Vasco's watch on the bedside table, forgotten.
 
 And on the tiles by Vasco's side of the bed, a footprint.
@@ -1939,8 +1853,6 @@ He thought, for no reason he could name, of his father. Pedro Sanches, who had g
 He knelt down and touched the footprint. It was cold, and his fingertips came away tasting of salt.
 
 By the time Nieves knocked with the coffee, it had dried, and there was nothing there at all.
-
----
 
 He called Inês from the phone box at eleven, with the last of his change.
 
@@ -1986,9 +1898,11 @@ He opened them again.
 
 "I'm in a phone box."
 
-"You know about the voyage. Now listen to what they found. A lock. That's the word they use, *fechadura*. A lock the old priestesses of the island made, the native women, in fourteen eighty-three, to hold the Sea. With a capital S. The same Sea, Alan. The one from the cistern. They say the priestesses called it, to drown the Castilian ships, and it came, and it didn't stop. It took the ships and then the coast and then their own villages. And the priestesses shut it out again, with the sun. With light. In a cave."
+"You know about the voyage. Now listen to what they found. A lock. That's the word they use, *fechadura*. A lock the island's people made, long before anyone remembers, to hold the Sea. With a capital S. The same Sea, Alan. The one from the cistern. They say that in fourteen eighty-three the priestesses opened it themselves and called it, to drown the Castilian ships, and it came, and it didn't stop. It took the ships and then the coast and then their own villages. And the priestesses shut it out again, with the sun. With light. In a cave."
 
 Alan's hand was tight on the receiver.
+
+"And there's a line near the beginning," said Inês, "that I had to read three times. 'We came because of the drowned city the Greeks wrote of, beyond the Pillars, which called the Sea and could not send it back, and was not seen again. The people of these islands knew what it did. That is why they made their lock, and why they never went upon the water.'" A pause. "Alan. I think they mean Atlantis."
 
 "And there's a part about how the priestesses shut it," Inês went on. "I'll read it to you. I've translated it. 'To shut the door again, one must stand in its water, at the door, at the first sunrise of the turning, and set the stones while it rises. The last of the priestesses did this. She set the stones, and the Sea withdrew. And it drew her down with it as it went, and she was not seen again.'"
 
@@ -2012,8 +1926,6 @@ The pips went. The money was running out.
 
 The line went dead.
 
----
-
 Chano had a newspaper for him, and a face.
 
 "Another one," he said, and turned the paper round on the counter. A short column on page six. *Ex-socorrista hallado muerto en su domicilio.* Former lifeguard found dead at home. Agustín Ramos, seventy-one. Guanarteme. Natural causes.
@@ -2024,11 +1936,9 @@ Chano had a newspaper for him, and a face.
 
 Chano stared at him.
 
-"Fifty-eight," he said slowly. "In a rip. Everybody knows that story. It's why he became a lifeguard." He looked at Alan for a long moment. "How did you know?"
+"Fifty-eight," he said slowly. "In a rip. Everybody knows that story. It's why he became a lifeguard." He looked at Alan. "How did you know?"
 
 Alan didn't answer. He was looking at the beach. At the tide on the fourth step. At the families laying out their towels around the bonfires for tomorrow night.
-
----
 
 He tried. Later, he would need to know that he had tried.
 
@@ -2041,8 +1951,6 @@ He went to the car-hire office in Triana, and every car on the island was booked
 He would take the bus in the morning. Seven o'clock. He would be at the dig by ten. He would find Vasco, and tell him everything, and they would deal with Baute together. Tomorrow. First thing.
 
 It was the most reasonable decision he had made all week, and he hated it.
-
----
 
 The sea came into La Isleta at seven in the evening.
 
@@ -2070,13 +1978,11 @@ She was soaked. Her hair was wet. Her black dress was wet. She was coughing, lon
 
 "Fifty-five years," he said, to Alan, in the first full sentence Alan had ever heard him speak. "And she still hasn't forgiven me for the first one."
 
----
-
 Later, when the water had begun, slowly, impossibly, to sink back down into the drains it had come from, and the neighbours had come with towels and soup and opinions, and Doña Pino had been put in dry clothes and had refused to go to the hospital in terms that made a young doctor go red to the ears, Alan sat by her bed.
 
 She had her missal on her knee. She opened it to the inside cover, and looked at the names. Two crossed out. Two not.
 
-"Tomás," she said, "is in Venezuela. Maybe it can't reach Venezuela. Maybe it can. God knows." She looked at her own name for a long moment. "And me."
+"Tomás," she said, "is in Venezuela. Maybe it can't reach Venezuela. Maybe it can. God knows." She looked at her own name. "And me."
 
 "It came back for you," said Alan. "And it'll come again."
 
@@ -2086,9 +1992,9 @@ She had her missal on her knee. She opened it to the inside cover, and looked at
 
 She went very still.
 
-He told her. Not all of it. The cistern. The black water at his chest. The thing in the dark that had looked at him, and known his blood, and backed away. The bells. His family.
+He told her. Not all of it. The cistern. The black water round his knees. The thing far below the floor that had turned away without looking at him, and that he had told himself, every night since, had not seen whose blood he was. The bells. His family.
 
-When he had finished, Doña Pino was quiet for a long time. Then she took a pen from the table beside the bed, an old fountain pen, and unscrewed it, and held it out to him, and held out the missal, open at the names.
+When he had finished, Doña Pino was quiet. Then she took a pen from the table beside the bed, an old fountain pen, and unscrewed it, and held it out to him, and held out the missal, open at the names.
 
 He took them.
 
@@ -2097,8 +2003,6 @@ At the bottom of the list, under her name, in the same blue ink that had gone pu
 Doña Pino looked at it. Then she took the missal back, and closed it, and held it against her chest.
 
 "Now God knows too," she said. "Go home, Portuguese. Go to bed. Say your prayers."
-
----
 
 He went back to the hotel. He lay down on the bed in his clothes, on his side, on the side that was his, facing Vasco's side, and Vasco's watch on the bedside table, and the place on the tiles where the footprint had been.
 
@@ -2140,8 +2044,6 @@ Alan would make a joke about this, thought Vasco. Something about heaven, and be
 
 The cloud didn't answer.
 
----
-
 The camp was a scatter of green canvas tents, a long trestle table under a tarpaulin covered in finds trays and labels and brushes, a petrol generator that coughed all night and was off now, and a folding table by the cliff edge where the radio sat in its metal case with its long aerial pointing at the sky.
 
 Vasco went to the radio. He stood looking at it for a while.
@@ -2155,8 +2057,6 @@ The radio was switched off. He looked at the little dead dial, and felt somethin
 "Off," he said. "Good. I don't want to talk to him either."
 
 He didn't touch it.
-
----
 
 The expedition files were on the finds table, in a row of grey box files, and he went through them because he needed something to do with his hands.
 
@@ -2174,13 +2074,11 @@ On the last chart, for the summer solstice, she had drawn the beam's track in re
 
 *Puerta.* Door.
 
-Vasco looked at it for a long time.
+Vasco looked at it.
 
 "Good hand," he said quietly. "Better than mine."
 
 He put the charts in his bag.
-
----
 
 His own notebook was in the bag too. He took it out and looked at it, because he couldn't help it.
 
@@ -2193,8 +2091,6 @@ If you held the page up to the light you could still read it.
 *I'm sorry.*
 
 It wasn't for the cave.
-
----
 
 Yeray was at the camping stove, making coffee, and he looked terrible.
 
@@ -2248,8 +2144,6 @@ A Portuguese man in Rafa's bar. Funny. Sad underneath.
 
 He told himself he was not thinking about Alan.
 
----
-
 Cave 6 was a hundred metres along the cliff, reached by a narrow path cut into the rock, with a rope fixed to iron pins for a handrail.
 
 You came to it round a buttress, and it was nothing. A small square doorway in the cliff, barely higher than a man, dark inside. You had to stoop to go in.
@@ -2286,8 +2180,6 @@ He looked at one of the remaining discs. It was black, and perfect, and in it, i
 
 "I look like a man who hasn't slept," he told it.
 
----
-
 He spent the morning on it.
 
 He didn't decide to. It was what he did when he was unhappy; it was what he had always done. When Lorenzo was gone, when the Church was gone, when there was nothing left to hold on to, there was always a building, and a light, and a question.
@@ -2304,7 +2196,7 @@ His chalk crosses didn't follow her line. They were off it. Five or six centimet
 
 The beam was off its path.
 
-Vasco stood back and looked at the chalk marks for a long time.
+Vasco stood back and looked at the chalk marks.
 
 Then he climbed the ladder again, to the two discs that were left, and very carefully, with his fingertips, he turned one.
 
@@ -2317,8 +2209,6 @@ Vasco stood on the ladder with his hand on the disc and his heart going very fas
 The discs weren't decoration. They weren't offerings, or ornaments. They were mirrors, set at angles in the channel, to catch the light coming in and steer it. To hold the beam on its path across the triangles, day after day, year after year, exactly where the priestesses wanted it.
 
 And with five of them gone, the light was falling wherever it liked.
-
----
 
 He sat on the floor of the cave with Elena's charts spread around him and worked it out.
 
@@ -2342,13 +2232,11 @@ The angle of the Earth's tilt. The latitude of the Tropic of Cancer, where the s
 
 And then, because he was thorough, and because Elena Suárez had drawn a second line on her last chart and written a word beside it, he worked out the other thing. Where the beam would land if the seventh disc were turned to a different angle. Not at random. Precisely. To one particular spot on the cave floor, at the foot of the great triangle, where the arrows all converged and pointed down.
 
-He got that number too. He looked at it for a long time.
+He got that number too. He looked at it.
 
 Then he tore the corner off the chart where he had written it, and folded it very small, and put it in his mouth, and chewed it, and swallowed it, the way he had seen old priests in the archives of the Patriarchate do with things that should never have been written down.
 
 It was in his head now. It was the only place it was.
-
----
 
 He stood up. He stood in the middle of the cave and looked at it, the whole of it, all at once, the way he had been trained to look at a church when he first walked in. Not the details. The shape. What the building was for.
 
@@ -2380,8 +2268,6 @@ And Vasco had said: you could have just asked me. He had said: go home.
 
 He went out of the cave so fast he cracked his head on the low doorway and didn't feel it.
 
----
-
 He ran along the cliff path to the camp, with one hand on the rope, and went straight to the radio.
 
 He switched it on. Nothing happened.
@@ -2390,7 +2276,7 @@ He switched it off and on again. The dial stayed dead. No hum. No light. He knel
 
 The fuse holder was empty.
 
-He knelt there on the hot rock and looked at it for a long time.
+He knelt there on the hot rock and looked at it.
 
 "The fuse is gone," he said quietly.
 
@@ -2422,7 +2308,7 @@ It was better than Yeray's. It was very good coffee, black and strong, with some
 
 "Rayco."
 
-"You were right. That's what I wanted to tell you. Whatever happens now. You were right about bells, and you were right about the light." He turned his cup in his cracked hands. "This is ours. The priestesses made it. Every summer for five hundred years the sun has come through that hole in the roof and said the same prayer, word by word, across the wall, and the sea has stayed down."
+"You were right. That's what I wanted to tell you. Whatever happens now. You were right about bells, and you were right about the light." He turned his cup in his cracked hands. "This is ours. Our people made it, before anyone could write it down. Every summer for two thousand years the sun has come through that hole in the roof and said the same prayer, word by word, across the wall, and the sea has stayed down."
 
 Vasco set his cup on the rock.
 
@@ -2432,7 +2318,7 @@ Rayco didn't deny it. He didn't even look surprised. He looked, if anything, rel
 
 "Rayco," said Vasco quietly. "What's in the vault?"
 
-Rayco was silent for a long moment. Down below, a single hawk was circling over the white, very small.
+Rayco was silent. Down below, a single hawk was circling over the white, very small.
 
 "In 1966," he said, "I was twenty-six years old. I had a new degree from the University of La Laguna and no power at all. None. I was a boy with a piece of paper." His voice was soft and level, the voice he used to explain things to sponsors. "My grandmother's village was a place called Tasarte, on the west coast. Above it there was a hill, and in the hill there were caves, and in the caves were our dead. My people. Canarios. Five hundred years of them. My grandmother used to take me up there when I was small and tell me their names. Not their real names. She made them up. So they'd have names."
 
@@ -2461,8 +2347,6 @@ He thought of Alan, in the grey light on Friday morning, saying: *the sea is com
 Rayco smiled at him, gently, as if he were very young.
 
 "Mine will."
-
----
 
 Vasco stood up. He walked to the edge of the rock and looked down at the cloud, because he couldn't look at Rayco's face any more.
 
@@ -2502,8 +2386,6 @@ Rayco nodded slowly. He picked up the thermos, and screwed the cap back on, and 
 
 "I thought you'd say that," he said. "You're a better man than me." He smiled, very tiredly. "It's very inconvenient."
 
----
-
 Vasco stood up.
 
 "I'm going down to Las Palmas," he said. "Now. I'm going to tell Carmen, and the museum, and the Guardia Civil, and anyone else who'll listen. And then I'm going to find Alan."
@@ -2532,8 +2414,6 @@ Footsteps on the road behind him. Two sets. One slow, one quicker.
 
 Vasco tried to say something. He wanted to say: *you hurt her.* He didn't get as far as the words.
 
----
-
 He woke on stone steps, in the dark, with a headache like an iron band round his skull and the taste of cinnamon in his mouth.
 
 Above him was a rectangle of blazing blue sky, crossed with iron bars. A grille, rusted and studded, set into a low doorway in the rock, with a shiny new brass padlock hanging from it like an earring on a corpse. And on the other side of the bars, looking down at him, two faces: Rayco's, tired and grave, and Yeray's, grey, unable to meet his eyes.
@@ -2547,8 +2427,6 @@ Vasco got up onto his elbows. It took a long time.
 "Your word's under a hotel, Rayco," he said.
 
 Rayco flinched, as if he had been struck. Then he turned away, and Vasco heard his footsteps going back up the cleft, and Yeray's, slower, stopping once, and then going on. And then nothing.
-
----
 
 He had a torch. It was a small pocket torch, the kind you use for reading inscriptions in dark chapels, and the battery was not new.
 
@@ -2582,8 +2460,6 @@ And Alan. Somewhere down there under the cloud, with the sea coming in.
 
 "Think," said Vasco aloud, to the dark. "You have until Monday. Think."
 
----
-
 He didn't panic. He was a little surprised by that. He had always assumed he would. But he had spent nine years in the Church, and the Church teaches you one thing above all, which is what to do when you are frightened and alone in a dark stone room: you look at the walls.
 
 He looked at the walls.
@@ -2592,7 +2468,7 @@ The torch was too weak to light the back of the granary. It made a small yellow 
 
 Pick marks. The rock was covered in them, the chisel marks of whoever had cut this room nine hundred years ago. And in one place, low on the left-hand wall, half hidden behind the last crate, something else: a carving, very old, very worn, almost smoothed away. A serpent. Its body coiled round and round on itself in a tight spiral, and its head at the centre, with its mouth open.
 
-Vasco crouched and looked at it for a long moment. He counted the coils without meaning to. Seven.
+Vasco crouched and looked at it. He counted the coils without meaning to. Seven.
 
 He didn't say anything. He didn't know what to say. He would think about it later, if there was a later. He stood up and went on.
 
@@ -2606,8 +2482,6 @@ If both bottom anchors came out, the grille would still hang from the lintel and
 
 And the battery would not last. An hour, perhaps. Less. He turned the torch off, to save it, and sat in the dark, and thought about what he had to dig with.
 
----
-
 He had almost nothing. A notebook. A pencil. A pocket torch with a dying battery.
 
 And in his shirt pocket, where he always kept it, there was a small silver trowel.
@@ -2618,7 +2492,7 @@ Lorenzo had given it to him on his twenty-seventh birthday. On the terrace of a 
 
 "For the day you find something worth keeping," he'd said.
 
-Vasco looked at it for a long moment.
+Vasco looked at it.
 
 "I thought I had," he said quietly, to nobody.
 
@@ -2639,8 +2513,6 @@ Then, underneath it, small, he scratched one more thing. A single letter.
 *A.*
 
 He didn't know why. He didn't know if it was a signature or a message or a prayer. He only knew that it was the most he could say, after Friday, and that he needed to say it somewhere.
-
----
 
 Then he knelt at the threshold, turned off the torch, and began to dig out the first anchor.
 
@@ -2684,7 +2556,7 @@ The water lapped at his thighs.
 
 He thought of Alan. Alan on the promenade on Tuesday, white to the lips, saying *sunburn.* Alan in his cream linen suit, caught behind a desk with his hand on a map, looking like a schoolboy and a thief. Alan on Friday morning in the grey light, telling him everything, too fast, in the wrong order, too late, and Vasco not listening, because he was too frightened of what it meant that Alan had kept it from him.
 
-Alan, whose blood it had known in the black water under Lisbon, and backed away from, and would not back away from twice.
+Alan, who was afraid that the thing under Lisbon had known his blood, and let him go, and would not let him go twice.
 
 Alan, who might be on a plane by tomorrow lunchtime, because Vasco had told him to go.
 
@@ -2695,8 +2567,6 @@ Or who might not.
 Some time after that, the first anchor came out of the threshold with a small, wet, grinding sound, and lay in his palm like a pulled tooth.
 
 He felt along the bottom of the frame for the second one, and began again, in the dark.
-
----
 
 Fifty kilometres away and a thousand metres down, under the grey lid of the panza, in a hotel room on Las Canteras, Alan Sanches was lying on his side on the bed, in his clothes, with a rolled-up drawing on the pillow beside him, staring at a telephone that did not ring.
 
@@ -2726,17 +2596,17 @@ He had meant to say the bus station. The seven o'clock bus to Artenara. He had d
 
 The taxi pulled away along Las Canteras. On the beach the bonfires stood in their long line in the grey, waiting for tonight, with their straw figures on top in their hats. The tide was on the fifth step. Nobody was looking at it.
 
----
-
 Gando airport at half past six on a Sunday in June was full of people going home. Sunburnt Germans in sandals. Sunburnt English in socks. Families with sleeping children draped over their shoulders and plastic bags full of duty-free rum. A queue of pensioners from Manchester in matching T-shirts that said WHAT HAPPENS IN GRAN CANARIA.
 
 Alan stood in the queue for the Iberia desk with his suitcase and his ticket.
 
 It moved slowly. He had time to think, which was the last thing he wanted.
 
-He thought about his grandfather. Joaquim Sanches, who had been a bell founder in Lisbon, the last of them, and who had run. Alan had found out about it eight months ago, in the dark, under the city: how his grandfather had seen the Sea come once, as a young man, and had not stayed to face it. He had taken his wife and his son and got on a boat, and gone as far away from the Sea as a man can go, and spent the rest of his life pretending none of it had happened. He had been a kind man and a frightened one, and he had left his grandson nothing but a name and a box of old books and a habit.
+He thought about his grandfather. Joaquim Sanches, bookseller, the last of the bell-hand until there was only Alan, who had stood in a cistern under the Carmo with the tongue of the Drowned Bell in his hand, and run. *I had the tongue in my hand and the bell before me, and I ran.* Four lines in a ledger. Alan had been carrying them about for seven months like a family excuse. We are people who run. It is in the blood. Nobody argues with blood.
 
-The habit was standing in the queue at the Iberia desk with a suitcase.
+The queue shuffled forward a metre, and stopped, and because there was nothing else to do in it, he let himself have the rest. The part the ledger had left out. An altar boy of eleven with the water at his chin, and the lantern gone out. A man of forty-three throwing down the thing he had waited his whole life to hold, and putting the boy on his shoulders, and running up the steps with him into the dark; and then, at the top, going back down alone for the tongue. Joaquim had written down that he ran. In forty years he had never once written down what he had been carrying when he did.
+
+The family excuse was standing in the queue at the Iberia desk with a suitcase, and nobody on its shoulders at all.
 
 Alan looked down at his hands on the handle. Founder's hands, Don Fermín had said. The men who make bells understand the things that hang.
 
@@ -2766,8 +2636,6 @@ He picked up his suitcase, and turned, and walked back through the crowd, past t
 
 Behind him, the woman at the Iberia desk looked at the empty space where he had been, and shrugged, and said to nobody in particular, "It's June."
 
----
-
 By the time he got back into the city, it was half past nine, and the bus to Artenara had gone at seven.
 
 He stood at the bus station with his suitcase and his useless ticket, and he thought, quite calmly, *Chano.*
@@ -2790,8 +2658,6 @@ Chano didn't even pause.
 
 "I'm beginning to," said Alan.
 
----
-
 The Land Rover was parked outside the pharmacy, half on the pavement, an ancient square thing the colour of dried mud, with a roof rack and a dented wing and a sticker on the back window that said NUCLEAR? NO GRACIAS, faded almost to nothing.
 
 Alan left his suitcase with the pharmacist, who looked at him as if he were mad, and went up three flights of stairs, and stood outside a door with a brass knocker in the shape of a hand, and knocked.
@@ -2810,7 +2676,7 @@ She stopped closing the door.
 
 "I've been an idiot all week," said Alan. "I broke into the wrong office. I suspected the wrong man. I lied to the man I love because I thought I was protecting him, and then I lied to someone else to punish myself for it. I've been doing everything on my own because I'm frightened of needing anyone, and I've got every single thing wrong, and two people have drowned in their beds, and Vasco is up on that mountain with Rayco Baute, and I can't reach him, and I've just come back from the airport." He took a breath. "And I need your help. I can't do it on my own. I've never been able to do anything on my own. I've just been very good at pretending."
 
-Carmen looked at him through the gap for a long time.
+Carmen looked at him through the gap.
 
 "Baute," she said finally.
 
@@ -2825,8 +2691,6 @@ The door closed.
 He stood on the landing and thought, well, that's that, then.
 
 Then he heard the chain come off, and the door opened again, all the way.
-
----
 
 The flat was small and full of books and smelled of smoke. There were ashtrays on every surface. There were papers on the floor, and on the sofa, and on the table, and on the table by the door there was an answering machine, an old grey one, with a cassette in it, and a small red light on the top that was blinking. Slowly. Steadily. As it had blinked, Alan understood, every day for six months.
 
@@ -2876,8 +2740,6 @@ The red light stopped blinking. It went steady, and then it went out.
 
 Carmen sat on the arm of the sofa with her hands over her face. She didn't make any sound at all. Alan stood beside her, and after a while he put his hand on her shoulder, and she let him, and they stayed like that for a long time, in the small smoky room, with the sound of the city getting ready for its party coming up from the street.
 
----
-
 When she took her hands away from her face, she was Carmen again. She stood up, and went into the bedroom, and came out a minute later in her rust-coloured shirt and khaki trousers and desert boots, buckling her belt, with her car keys on their carabiner, and her sunglasses back on top of her head, and an old canvas satchel in her hand.
 
 She tipped the satchel out onto the table.
@@ -2886,7 +2748,7 @@ A notebook, with a battered green cover, swollen with damp. And a photograph, a 
 
 "The Guardia gave me her things," said Carmen. "In January. They gave me the photographs too, because I asked, and because the sergeant was my cousin. I've had this notebook in this bag for six months. I've never opened it." She pushed it across the table at him. "You open it."
 
-Alan picked up the photograph first. He looked at the triangle on the windscreen for a long time. He had seen it before. On Thursday, in the museum, behind Vasco's head, on the screen, in gold. The same shape, cut a hundred times into the wall of a cave.
+Alan picked up the photograph first. He looked at the triangle on the windscreen. He had seen it before. On Thursday, in the museum, behind Vasco's head, on the screen, in gold. The same shape, cut a hundred times into the wall of a cave.
 
 He opened the notebook.
 
@@ -2925,8 +2787,6 @@ When he had finished, Carmen lit a cigarette. It took her four tries this time. 
 She looked at him for a long moment over the top of the sunglasses, which she had lowered without seeming to notice.
 
 "You are an idiot," she said. But it sounded different this time.
-
----
 
 He called the hotel from her phone. He asked for Nieves, and Nieves was on the desk now, and he asked her whether there were any messages from Dr. Teles.
 
@@ -2977,8 +2837,6 @@ Elena had read it right. And Vasco would have read it too. Of course he would. H
 "Carmen," said Alan, and his own voice sounded strange to him. "It'll be coming for him."
 
 Carmen was already picking up her keys.
-
----
 
 The Land Rover took three attempts to start, which Carmen said was a good day.
 
@@ -3052,8 +2910,6 @@ The water was at Alan's waist. He had both hands braced against the dashboard. T
 
 And she drove up through the black.
 
----
-
 They came out of the cloud the way a swimmer comes up out of the sea.
 
 One moment there was nothing but black and roaring and cold. The next, all at once, there was air.
@@ -3081,8 +2937,6 @@ And somewhere down there, in the dark, under the cloud, the Sea was coming in.
 Carmen started the engine. It took two tries.
 
 "Twenty minutes," she said.
-
----
 
 The camp was dark when they got there. No lantern. No fire. The tents stood in the starlight like grey stones, and the museum's Land Rover was parked by the finds table with its doors hanging open.
 
@@ -3150,10 +3004,6 @@ He stood on his toes on the top step, with his face pressed to the bars, breathi
 
 Yeray dropped the bread and ran.
 
----
-
----
-
 At the end of the cleft there was a lantern on the ground, and a grille set into the rock, and Yeray, bent double in front of it, driving the point of a pick into the stone under the bottom of the grille and heaving on the handle, and shouting, over and over, the same words: "Come on. Come on. Come on."
 
 Behind the grille there was water.
@@ -3192,10 +3042,6 @@ Alan put his forehead down against Vasco's, and stayed there.
 
 Behind them, Yeray had sat down on the stone with the pick across his knees, and was crying, and Carmen was standing over him with one hand on his shoulder, not saying anything at all.
 
----
-
----
-
 They went into the granary for the discs.
 
 It was dry. Bone dry, dusty, smelling of old stone, as if no water had ever been in it. Five wooden crates stood along the left-hand wall with their lids off, and in each, nested in straw, wrapped in a white cloth, a disc of obsidian. Carmen wrapped them in her field jacket and held them against her chest.
@@ -3208,9 +3054,7 @@ And under it, small, a letter.
 
 *A.*
 
-Alan stood and looked at the letter for a long time.
-
----
+Alan stood and looked at the letter.
 
 They came up out of the cleft into the starlight and the clean cold air, and Alan wrapped Vasco in the blanket from the back of the Land Rover and sat with his arms round him on a rock at the edge of the camp, and Carmen lit the camping stove and made coffee, and Yeray stood a little way off, in the dark, not coming closer, as if he didn't think he was allowed.
 
@@ -3250,7 +3094,7 @@ Vasco didn't need to look at his watch. "Seven twelve."
 
 Alan reached into his pocket. The watch in his pocket was still going. Vasco's watch, from the bedside table in the hotel. He held it out.
 
-Vasco looked at it for a long moment.
+Vasco looked at it.
 
 "You brought my watch," he said.
 
@@ -3278,8 +3122,6 @@ Alan went cold, colder than the water.
 
 Alan put his arm round him, and held on.
 
----
-
 They talked about Montesdeoca, because Vasco wanted Alan to understand, and it was easier than talking about anything else.
 
 Vasco told them about Tasarte. The hill above the village, and the caves, and the bulldozers in August 1966, and the bones in a skip, and the boy at the bottom of the hill with a cardboard box under his bed for a year. And the site manager, a charming young man of twenty-eight, who had given the boy a cigarette, and told him not to take it personally, and who now bought display cases for the museum, and shook his hand at dinners, and didn't remember.
@@ -3303,8 +3145,6 @@ Then Yeray, who had been standing at the edge of the light all this time, said, 
 Vasco got up. He swayed, and Alan caught him, and he stood, with the blanket round his shoulders.
 
 "Then we'd better go," he said. "I'd like to talk to him first. Before the sun."
-
----
 
 The path to Cave 6 ran along the cliff in the dark, with the rope for a handrail, and the sea of cloud below them lit silver by the stars.
 
@@ -3372,9 +3212,9 @@ Rayco smiled at him, very gently, the way you smile at a child who has had a bad
 
 Rayco looked at him, for the first time, properly. The bookseller. The boyfriend. The man caught behind his desk in a cream linen suit with his hand on a map.
 
-"It doesn't come where it's called," said Alan. "It goes where it wants, and it takes whatever's in its way. A man in Lisbon tried to point it eight months ago. Vicente Lacerda. He had a reason too. A very good one. He'd lost someone he loved. And when it came, it took him, and it took half the people standing on the shore, and it had me too, and it let me go, because of whose blood I've got. I don't think it'll do that twice." He took a step forward, through the water. "It doesn't listen, Dr. Baute. It's not a weapon. It's not even angry. It's just the sea."
+"It doesn't come where it's called," said Alan. "It goes where it wants, and it takes whatever's in its way. A man in Lisbon tried to point it seven months ago. Vicente Lacerda. He had a reason too. A very good one. He'd lost someone he loved. He stood in its water and told it what to do, and it did what he told it, right up to the end, and he was quite certain it was his. I watched it close over his head while he was still telling it so." He took a breath. "It let me go. I don't know why. I don't think it'll do that twice." He took a step forward, through the water. "It doesn't listen, Dr. Baute. It's not a weapon. It's not even angry. It's just the sea."
 
-Rayco looked at him for a long moment. Something moved behind his dark eyes.
+Rayco looked at him. Something moved behind his dark eyes.
 
 Then the water in the cave rose.
 
@@ -3383,8 +3223,6 @@ It rose all at once, not slowly any more: a surge, a swell, like a wave coming u
 Above them, in the slot in the roof, the grey had gone to pearl.
 
 "Twenty minutes," said Vasco. "Twenty minutes to sunrise. Alan. The discs."
-
----
 
 There were six empty sockets along the lip of the channel, and five discs in Carmen's jacket, and there was a ladder, an old wooden one, leaning against the wall below the slot, with its feet already under the water.
 
@@ -3408,7 +3246,7 @@ And it was quiet.
 
 The breathing sound under the floor had stopped. The cave was perfectly still. The water lay round his legs, black and cold, and did not pull, and did not surge, and did nothing at all. It only held him. The way it had held him in the vault. The way something very large holds very still when it is looking at you.
 
-It knew him. He felt it know him. He felt it remember the cistern, and the torch, and the black water at his chest, and the moment it had tasted his blood and backed away. It was not backing away now. It was only waiting, the way it had waited in the cistern, for him to slip.
+It knew him. He felt it know him, the way you feel a stranger look at the back of your neck in a crowd. Whatever had not troubled to look at him under the Carmo was looking at him now. It was not turning away. It was only waiting, the way it had waited under that hill for two hundred and forty years, for him to slip.
 
 *And it drew her down with it as it went.*
 
@@ -3419,8 +3257,6 @@ Alan reached up into the channel, with the cold water at his thighs and the cold
 On the wall across the cave, very faint in the grey, something shifted. A smudge of paler grey, in the place where the beam would be when the sun came. It moved a little, and settled.
 
 "Next," said Vasco. "Socket four."
-
----
 
 They did it one by one, in the order Vasco called. Socket four. Socket three. Socket six.
 
@@ -3443,8 +3279,6 @@ Alan looked down from the ladder.
 Rayco Baute had stood up from his camp stool. The water was at his waist. He was holding the sixth disc against his chest in both hands, the way Vasco had held the other in the channel in the vault, and he was not looking at any of them. He was looking out of the low doorway of the cave, at the sky.
 
 At the sea of cloud.
-
----
 
 It had been white all night under the stars, white and silver and still, with the bonfires glowing orange beneath it along the coast.
 
@@ -3481,8 +3315,6 @@ His hands were shaking.
 "I'm sorry," he said. "I'm so sorry. Take it. Please. Quickly."
 
 Alan reached down and took it.
-
----
 
 "Socket one," said Vasco. "The near end. The first one the light touches. Flat face to the sky. Tilt it towards me. More. There. Stop."
 
@@ -3554,8 +3386,6 @@ Dead centre.
 
 Twenty-three degrees. Twenty-six minutes. The tilt of the world.
 
----
-
 For a moment nothing happened.
 
 The cave was gold. Every triangle on every wall was lit, all at once, every cut line of every one of them blazing gold and black, as if the whole room had been written on in fire. The water lay round Alan, still, up to his chin, black, and the gold light lay on it, and it did not move.
@@ -3609,8 +3439,6 @@ Alan saw it. He thought, afterwards, that they all saw it. Something very large.
 The surface of the sea closed over it, flat and shining, and the cloud closed over the sea.
 
 Nobody said anything. Nobody ever said anything about it, afterwards, to anyone. Not one of them.
-
----
 
 The sun climbed. The sea of cloud lay below it, white again, from edge to edge. In the north-east, over the city, the black stain was sinking back down through the white, thinning, fading, like ink dissolving in water, until there was nothing left over Las Palmas but the ordinary, flat, harmless grey of the panza de burro, the donkey's belly, the cloud that comes every June.
 
@@ -3676,7 +3504,7 @@ Above them a hawk was turning, very high, in the blue. Below them the cloud lay 
 
 Alan closed his eyes.
 
-"I told myself it couldn't be you," said Vasco. "I told myself there are a great many Portuguese men in Las Palmas. I lay in that channel in the dark all night, and I told myself that over and over. And I knew. Of course I knew." He was quiet for a moment. "And then you came down the steps into the water to get me. And I thought, if he tells me, he'll tell me before I ask. And if he doesn't, he'll wait until I do."
+"I told myself it couldn't be you," said Vasco. "I told myself there are a great many Portuguese men in Las Palmas. I sat in that granary in the dark all night, and I told myself that over and over. And I knew. Of course I knew." He was quiet for a moment. "And then you came down the steps into the water to get me. And I thought, if he tells me, he'll tell me before I ask. And if he doesn't, he'll wait until I do."
 
 He looked at Alan.
 
@@ -3708,15 +3536,13 @@ Alan looked at it.
 
 Alan took it. It was warm from Vasco's pocket. He closed his hand round it, and put it in his own, and his hand stayed on it there, through the wet cloth, for a long time.
 
----
-
 Yeray had the fuse.
 
 He produced it from the pocket of his shorts, wrapped in a twist of paper, and held it out to Carmen without a word, and she looked at it, and then at him, and then took it and walked to the camp and put it back in the radio and switched it on.
 
 The radio hummed. The dial lit up.
 
-She called the museum, and the museum called the Guardia Civil, and Carmen spoke to someone in the Guardia Civil who turned out, after some confusion, to be her cousin, the sergeant, the one who had given her the photographs in January. She talked to him for a long time, in a low voice, with her back to the others.
+She called the museum, and the museum called the Guardia Civil, and Carmen spoke to someone in the Guardia Civil who turned out, after some confusion, to be her cousin, the sergeant, the one who had given her the photographs in January. She talked to him at length, in a low voice, with her back to the others.
 
 When she switched off, she went over to Rayco, who was still sitting on the rock with his hat in his hands.
 
@@ -3744,8 +3570,6 @@ Alan caught them.
 
 "Bring it back to the flat," she said. "Calle Perdomo. Above the pharmacy. Fill the radiator at the bottom of the hill. It doesn't have a left wing mirror any more. Don't let it see you hating it."
 
----
-
 The Guardia came at nine, in a white Land Rover that was even older than Carmen's, two young officers who looked at Rayco Baute with a mixture of confusion and awe, as if they had been sent to arrest a mountain. He went with them quietly. He shook Vasco's hand at the door of the car, and held it, and didn't let go for a long moment.
 
 "You'll make a fine director one day," he said. "Of something. Don't let them put you in a museum."
@@ -3753,8 +3577,6 @@ The Guardia came at nine, in a white Land Rover that was even older than Carmen'
 Then he got in, and Carmen got in beside him, and Yeray, who had made the first real decision of his life the evening before, with a pick, in front of a grille, got in the front, and the white Land Rover went away down the dirt road towards Artenara in a cloud of red dust.
 
 And Alan and Vasco were alone on the mountain.
-
----
 
 They drove down in the afternoon.
 
@@ -3770,7 +3592,7 @@ At the bottom of the cloud, where it thinned and broke, and the grey city began 
 
 And left it there.
 
-Alan drove with Vasco's hand on his. Down through the last of the cloud, out into the grey afternoon, through the potato terraces and the vines and the banana plantations, towards the city. He didn't say anything for a long time. He didn't want to say anything that might make the hand move.
+Alan drove with Vasco's hand on his. Down through the last of the cloud, out into the grey afternoon, through the potato terraces and the vines and the banana plantations, towards the city. He didn't say anything. He didn't want to say anything that might make the hand move.
 
 Then, at last, because he had promised himself he would never again not say a thing because he was afraid of the answer, he said:
 
@@ -3784,8 +3606,6 @@ Vasco looked out of the window at the grey city coming up to meet them. At the l
 
 And his hand stayed on Alan's on the gearstick, all the way down.
 
----
-
 The city was having its birthday.
 
 The streets were full of people, and music, and smoke from food stalls, and flags, and brass bands, and children with sparklers, and old men in their best suits, and young men in nothing much at all. Five hundred and eighteen years since Juan Rejón had come up the Guiniguada ravine and planted a flag in the mud and called it a city, on the morning of San Juan, on the morning the sun turns back.
@@ -3794,15 +3614,13 @@ Nobody knew how nearly it hadn't had a five hundred and nineteenth.
 
 Nieves was behind the desk in the lobby when they came in. She looked at them both. At Vasco's forehead, and the blanket he was still wearing, and Alan's suit, which had been through rum and turpentine and a flooded granary and a flooded cave and would never, he suspected, be the same again.
 
-She looked at them for a long time.
+She looked at them.
 
 Then her eyebrow went up. All the way up. As far as it would go.
 
 And she smiled. Alan had never seen her smile. It transformed her entirely.
 
 "Welcome back, Dr. Teles," she said. "Señor Sanches. There are no messages. I burned the one there was." She held out their key. "There is fresh coffee in the machine. I made it myself. It is still terrible."
-
----
 
 Chano was at his kiosk on the corner, selling the last of the fireworks, and he waved a box of rockets at them as they came out onto the promenade at dusk.
 
@@ -3819,8 +3637,6 @@ Chano nodded, satisfied, as if this were exactly what he had predicted all along
 "My cousin's husband's brother," he said, "was out on his boat at sunrise this morning. Off Agaete. Fishing. And he swears to God, on his mother's grave, that he saw San Borondón." He crossed himself. "The island. The one that's only there sometimes. He says it came up out of the sea at sunrise, right there off the coast, green, with trees on it, and mountains, and then the sun came up and it was gone." He shrugged. "Of course, he's a liar. Everybody knows he's a liar. But still." He looked out at the sea. "Strange day."
 
 "Strange day," agreed Alan.
-
----
 
 They watched the fireworks from the balcony of the hotel room.
 
@@ -3843,8 +3659,6 @@ It wasn't forgiveness. Neither of them pretended it was.
 It was a choice.
 
 And afterwards, Vasco didn't fall asleep at once, the way he usually did. He lay awake, with his head on Alan's chest, and Alan lay awake with his hand in Vasco's hair, and they listened to the sea together until the grey light came.
-
----
 
 In the morning, when Alan woke up, Vasco had already gone down to the lobby.
 

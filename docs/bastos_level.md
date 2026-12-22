@@ -14,10 +14,10 @@ nine; Joaquim raised him), and `narr_look_recorder` says "one lesson to a box" (
 
 ## The idea
 
-Professor Henrique Bastos (died Friday 27 October 1995, day 5 of the fog), retired anthropologist at the University of Lisbon: sea myths, drowned cities, the occult.
+Professor Fernando Bastos (died Saturday 11 November 1995, day 5 of the fog), retired schoolmaster: sea myths, drowned cities, the occult.
 (Rui's recorded line, "a retired teacher up in Graça", stays true.) A founder's descendant who spent forty years
-studying his own family's legend without believing it. On the morning of Friday 27 October, "a collector" visited him with a gift:
-a tile, on the morning of the day he died (a tile drowns a sleeper at the next turning: rule 4). He fought sleep, and drowned in his bed at 15:38, at the top of the highest hill in Lisbon.
+studying his own family's legend without believing it. On the morning of Saturday 11 November, "a collector" visited him with a gift:
+a tile, on the morning of the day he died (a tile drowns a sleeper at the next turning: rule 4). He fought sleep, and drowned in his bed at 13:28, at the top of the highest hill in Lisbon.
 
 His flat is where the magic is explained properly: the sea as the oldest force, the debt every seafaring people kept to
 it, and what a bell baptised in the sea really is: the Brotherhood rang it to call back their drowned, and the
@@ -55,7 +55,7 @@ the flat is only the living room (his death is already told elsewhere).
    and that renouncing undoes a baptism.
    **The recording riddle** (a close-up of the recorder): nothing is threaded. Put a lesson reel on the left spindle,
    lead the tape through the head to the empty take-up reel on the right, press Play. Out of order: an Alan line.
-4. **The missing last reel**: the box "27 de Outubro" is empty, with a small rose drawn on its label, the same motif as
+4. **The missing last reel**: the box "11 de Novembro" is empty, with a small rose drawn on its label, the same motif as
    the Iemanjá book. Bastos hid the reel from the collector in Iemanjá's toy boat on the shelf. Take it from the boat,
    thread it, play it: the morning he died, up to "I am going to lie down. Only for a minute."
 
@@ -89,11 +89,11 @@ marks the beats where he means it (STORY.md, Alan's humour, rule 4). **About 70 
 
 | Id | Speaker | Line |
 |---|---|---|
-| ines_bastos_1 | Inês | Bastos. Alan, the second name on your list. Henrique Bastos? He taught anthropology for thirty years. Sea myths, drowned cities, the occult. I quoted him in my thesis. Twice. |
+| ines_bastos_1 | Inês | Bastos. The teacher in Graça, the one who died in his siesta. Alan, look at the tag: 'Professor F. Bastos'. Fernando Bastos? He was a schoolmaster for thirty years, and he gave every evening of it to the sea. Myths, drowned cities, the occult. I quoted him in my thesis. Twice. |
 | alan_bastos_1 | Alan | A professor of drowning. And they drowned him. At the top of a hill. |
 | ines_bastos_2 | Inês | If anyone in Lisbon knew what that bell is, it was him. And I'm coming. A professor's library, and you expect me to mind the till? |
 | alan_bastos_2 ★ | Alan | Pessoa can mind the till. He's been in training for it all his life. |
-| ines_hint_bastos | Inês | (hint) Henrique Bastos, in Graça. Let's go and read his books before somebody else does. |
+| ines_hint_bastos | Inês | Fernando Bastos, in Graça. Let's go and read his books before somebody else does. |
 
 ### Arrival
 
@@ -194,11 +194,12 @@ marks the beats where he means it (STORY.md, Alan's humour, rule 4). **About 70 
 | bastos_tape_1 | Bastos | [lecturing, warm, precise] Bells were baptised, ladies and gentlemen, like children. Holy water, a name, godparents. And then they were rung against the storm. A bell says no to the sea, on our behalf. |
 | bastos_tape_2 | Bastos | But in 1754 a brotherhood of widows and shipowners had a bell baptised in the sea itself. Not to keep the sea out. To call to it. They wanted their drowned back. |
 | bastos_tape_3 | Bastos | [beat] And the sea answered. It always answers. It came on the first of November, in three waves, up the river and into the Baixa. It did not bring their husbands home. It came to collect more. |
-| bastos_tape_4 | Bastos | So a bell baptised in the sea is not a shield. It is a summons. The godparent speaks for it, and the water obeys the godparent's family. And whoever rings it again, hoping for the dead, will get the same answer. |
+| bastos_tape_4 | Bastos | So a bell baptised in the sea is not a shield. It is a summons. The godparent speaks for it, and the water obeys the godparent's family. |
+| bastos_tape_4b | Bastos | Until it is rung. Then it is a bell like any other, and a bell answers the hand that rings it, and nobody else. Whoever rings it hoping for the dead will get the same answer. Write that down; it will be on the examination. |
 | bastos_tape_5 | Bastos | And how do you undo a baptism? You renounce. Whatever was promised in the bell's name, the bell itself must take back. [beat] That is all for today. Read chapter four. |
 | ines_tape_wave | Inês | [quietly] They rang it to get their husbands back. And the sea came for the whole city instead. |
 | alan_tapes_after | Alan | He makes it sound like a lecture. Which is worse, somehow. It means it's on the exam. |
-| ines_tape_missing | Inês | The last reel's empty. Look at the label: "vinte e sete de Outubro". The day he died. |
+| ines_tape_missing | Inês | The last box is empty. Look at the label: "onze de Novembro". The day he died. |
 
 ### The recorder (the recording riddle)
 
@@ -217,9 +218,9 @@ marks the beats where he means it (STORY.md, Alan's humour, rule 4). **About 70 
 | narr_look_empty_box | Narrator | The box is empty. Under the date, in pencil, a small drawing of a rose. |
 | ines_hint_reel | Inês | There's a rose drawn on the empty box. He labelled his books the same way, Alan. |
 | alan_tape_found (no joke) | Alan | [pause] In the little boat. He gave it to Iemanjá to keep. The collector was looking for a seal, not for manners. |
-| bastos_last_1 | Bastos | [tired, calm] Twenty-seventh of October. Midday. This morning a collector came with a gift. A tile. A bell under three waves. Very old. Very fine. |
+| bastos_last_1 | Bastos | [tired, calm] Eleventh of November. Midday. This morning a collector came with a gift. A tile. A bell in the waves. Very old. Very fine. |
 | bastos_last_2 | Bastos | I know what it is now, and I must not sleep. Forty years I have written about the sea, and it has come to correct my footnotes. |
-| bastos_last_3 | Bastos | If anyone hears this: four families cast that bell. Ferreira, Bastos, Coutinho, Sanches. Ferreira went on Tuesday. Find the Sanches boy. Tell him the bell must say no. |
+| bastos_last_3 | Bastos | If anyone hears this: four families cast that bell. Ferreira, Bastos, Coutinho, Sanches. Ferreira went on Wednesday. Find the Sanches boy. Tell him the bell must say no. |
 | bastos_last_4 | Bastos | [very tired, quiet] I have hidden this where he will not look. And now I am going to lie down. Only for a minute. |
 | narr_tape_end | Narrator | The tape ran on for a minute more, recording an empty room. |
 | alan_after_tape (no joke) | Alan | [long pause] He knew my name. A stranger at the top of a hill, and his last words were for me. |

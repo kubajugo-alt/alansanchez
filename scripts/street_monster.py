@@ -47,7 +47,7 @@ def main():
         # the wall's light across the spot (fog, shade), as its low frequencies, carried onto the panel
         shade = cv2.GaussianBlur(region.astype(np.float32).mean(2), (0, 0), 25); shade /= shade.mean()
         q = np.clip(q * shade[..., None], 0, 255)
-        q = cv2.GaussianBlur(q, (0, 0), 0.9)            # as soft as the painted tiles round it
+        q = cv2.GaussianBlur(q, (0, 0), 0.45)           # as crisp as the repainted tiles round it (log 107)
         q = q * 0.88 + region.astype(np.float32) * 0.12  # a little of the wall's own grime and brushwork through the glaze
         a = np.full(q.shape[:2], 255, np.uint8); a[:1, :] = a[-1:, :] = 180; a[:, :1] = a[:, -1:] = 180
         cv2.imwrite(os.path.join(ROOT, f'art/layers/{out}.webp'), np.dstack([q.astype(np.uint8), a]), [cv2.IMWRITE_WEBP_QUALITY, 92])

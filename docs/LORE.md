@@ -228,7 +228,7 @@ player can learn.
 | The cistern      | The vault under the Carmo where the bell hangs over seawater; the bell's font  | The baptismal water never drained. It's the Sea's door into Lisbon                                                           | Only reachable through Tomás's grate                  |
 | The blue tiles   | Cistern clay kneaded with the baptismal seawater: "a little piece of the font" | The water goes where the font is. A tile on a pillow is a summons; that night, at a turning, the room floods                 | Bronze breaks them. Founder bronze breaks them clean  |
 | The fog          | A novena: nine days of fog, like nine days of prayer                           | Begun by a godparent at the cistern. It marks the Sea's attention on the city. On the tenth day the bell can ring            | Lifts when the novena is broken or the bell renounced |
-| The turnings     | The moments the Tagus tide changes direction                                   | The river is the sea at Lisbon, so the Sea can only enter at the turn. That's why deaths come at fixed hours (04:01, 18:25…) | Predictable. Ferreira's tide clock gives the schedule |
+| The turnings     | The moments the Tagus tide changes direction                                   | The river is the sea at Lisbon, so the Sea can only enter at the turn. That's why deaths come at fixed hours (06:01, 18:23…: two minutes before the turn) | Predictable. Ferreira's tide clock gives the schedule |
 | The locked rooms | Every victim drowns behind a locked door with seawater in their lungs          | The water doesn't come through doors. It comes up from below, through the stone                                              | None; get the tile out of the room first              |
 
 **Why the turnings matter for play.** They give the game its clock.
@@ -254,13 +254,11 @@ real and what the game invents, so nobody mistakes one for the other.
 | After 1755            | The founders cut out the tongue and bind the bell with their blood. The Lacerdas decide the ringing was interrupted                            | Fiction                               |
 | 1955                  | Afonso Lacerda tries to finish the ringing. Joaquim runs with Tomás. Afonso drowns; Vicente, 12, watches. Celeste sees Joaquim come up at dawn | Fiction                               |
 | 1956                  | Joaquim deposits the Brotherhood's papers with the Sé                                                                                          | Fiction                               |
-| 1967                  | Pedro Sanches is lost at sea in the colonial wars                                                                                              | War real; Pedro fiction               |
+| 1962                  | Pedro Sanches, fisherman, goes out off Cascais one morning and never comes back. Alan is four                                                  | Fiction                               |
 | 1988                  | The Chiado fire; Lacerda rebuilds his shop exactly as it was                                                                                   | Fire real; the shop is fiction        |
-| 1995, ten days before | Vicente drowns Joaquim and begins the novena. The fog comes on Monday 23 October (fog day 1)                                                   | Fiction                               |
-| Mon 30 Oct 1995       | Fog day 8. Maria Coutinho drowns at the 04:01 turning, before dawn                                                                             | Fiction                               |
-| Tue 31 Oct 1995       | Fog day 9, the eve of All Saints'. The game begins at 11:00; the rite is at the 00:35 turning, just after midnight                             | Fiction                               |
-| Wed 1 Nov 1995        | All Saints' Day, the 240th anniversary of the earthquake: the tenth dawn, and the fog lifts                                                    | Fiction                               |
-| Thu 2 Nov 1995        | Alan waits for Vasco in the casting pit                                                                                                        | Fiction                               |
+| Sun 5 Nov 1995        | Vicente drowns Joaquim and begins the novena. The fog comes in on Monday night; Tuesday 7 November is fog day 1                                | Fiction                               |
+| Wed 15 Nov 1995       | Fog day 9. Maria Coutinho drowns at 06:01, two minutes before the turning, before dawn. The game begins at 11:00; the rite is at the 00:35 turning, after midnight | Fiction                               |
+| Thu 16 Nov 1995       | An ordinary Thursday: the tenth dawn, and the fog lifts. Alan waits for Vasco in the casting pit                                               | Fiction                               |
 
 ## How it ends
 
@@ -369,36 +367,39 @@ founders, tiles, fog or turnings, it doesn't happen.
 
 ## Sequel hooks
 
-The same Sea lies on both sides of the Atlantic, and the Lisbon bell was
-the last of four. Items marked **(proposal)** are new in this document.
+The same Sea lies on both sides of the Atlantic. Novels II and III settled
+most of what this section once proposed; what follows is their version. (The
+earlier proposal had four sister bells cast in 1751-54 and an arranged marriage
+between the Solanas and the founders. Novel III rules both out.)
 
-**The sister bells.** The same founder families cast three earlier bells
-along the old sea road to the Americas, each baptised in seawater with a
-local godparent family:
+**The true bells.** The founders were making them by 1538, about a dozen in
+all, noted "true" in the foundry ledger. A true bell is one the Sea can hear.
+Nobody knew what the note meant.
 
-| Cast | City                       | Godparents                          |
-|------|----------------------------|-------------------------------------|
-| 1751 | Las Palmas de Gran Canaria | The Quintanas                       |
-| 1752 | Santo Domingo              | The Peraltas                        |
-| 1753 | St. Augustine, Florida     | The Solanas, Alan's mother's family |
-| 1754 | Lisbon                     | The Lacerdas                        |
+| Bell | What is known |
+|---|---|
+| Santo Domingo, 1538 | The cathedral's great bell, a Sanches. Rung without stopping by a frightened boy in January 1586, and the Sea took it as a gift (Novel III) |
+| Las Palmas, 1751 | Brought from Lisbon by three founders, in the ship's hold, for Santa Ana. The first of the widows' commission; they came to study the lock (Novel II) |
+| Lisbon, 1754-55 | The Drowned Bell: baptised in the sea, the Lacerdas godparents. Un-rung by Alan in 1995 (Novel I) |
+| St. Augustine | "A little old Spanish bell" in the Castillo's watchtower, tied up for years. It rings by itself on 23 October 1996 (the end of Novel III). Who cast it is open |
 
-**Why four (proposal).** One bell calls the drowned of one harbour.
-Four, rung in order along the route, call the whole Atlantic: every soul
-lost on the crossing. Lisbon was meant to ring last. The founders' order
-of casting, which Abílio knows, is also the order of ringing.
+**What the Sea does.** It learns people, remembers them, keeps accounts, and
+strikes first at whoever knows how to send it away. In Lisbon its bell was
+un-rung; in Gran Canaria it was shut out; in Santo Domingo it is only asked to
+wait.
 
-**What Pell wants (proposal).** Ambrose Pell is a salvor, and he doesn't
-want the dead back. He wants what drowned with them: the gold of the
-fleets. Where Vicente asked the Sea for his father, Pell wants to ask it
-for its treasure. Grief made the first game's villain; greed makes the
-sequel's, and the Sea keeps bargains with both to the letter.
+**What founder blood does, abroad.** Besides ringing and un-ringing, the blood
+of the family who made a bell can carry the Sea: it can *ride* a Sanches, as
+it rides the descendants of Catalina Bran (Novel III). There is only one
+Sanches left.
 
-**A child of both bloods.** Eleanor's grandmother sent her to Lisbon in
-1957 to marry into a founder line. A child of a godparent family and a
-founder family could do what no Lacerda or Sanches can alone: both
-command the bell and ring it. That child is Alan. **(proposal: this is
-why the Solanas want him, and why Eleanor kept him away.)**
+**Alan's mother.** She knows nothing of the bells but one instruction from
+Joaquim: if the bell in the watchtower ever rings, call whichever Sanches is
+left. Alan spent the summers of his boyhood with her.
+
+**Pell (open).** Ambrose Pell, the salvor, is seen in Novel II (his boat) and
+not at all in Novel III. His marriage to Alan's mother, and what he wants, are
+proposals no book confirms.
 
 **The oldest layer.** The serpent mark under the Sé appears again under
 each sister bell's church. Whoever cut it came before the founders,

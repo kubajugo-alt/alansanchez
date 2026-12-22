@@ -59,7 +59,13 @@ for (const [f, src] of Object.entries(SRC)) {
     }
   });
 }
-for (const id of Object.keys(LINES)) if (!VOICE.has(id)) errors.push(`js/lines.js: '${id}' has no audio/voice/${id}.mp3`);
+// lines whose text changed after they were recorded, or new ones, wait in scripts/voice_redo.txt (old takes in
+// audio/voice_stale/) and play as captions until they are recorded: a warning, as in Game II's validator
+const REDO = new Set((fs.existsSync(path.join(ROOT, 'scripts/voice_redo.txt')) ? fs.readFileSync(path.join(ROOT, 'scripts/voice_redo.txt'), 'utf8') : '').split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')));
+const toRecord = Object.keys(LINES).filter(id => !VOICE.has(id) && REDO.has(id));
+if (toRecord.length) warnings.push(`${toRecord.length} lines to re-record, listed in scripts/voice_redo.txt (captions only until then)`);
+for (const id of Object.keys(LINES)) if (!VOICE.has(id) && !REDO.has(id)) errors.push(`js/lines.js: '${id}' has no audio/voice/${id}.mp3`);
+for (const id of REDO) if (VOICE.has(id)) warnings.push(`scripts/voice_redo.txt: '${id}' has its recording again (take it off the list)`);
 const unused = Object.keys(LINES).filter(id => !used.has(id));
 // ids built at run time (prefix + number) count as used when their prefix appears in the code
 const ALL = Object.values(SRC).join('\n');

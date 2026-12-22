@@ -1,5 +1,7 @@
 # The Drowned Bell: story bible (complete, Oct 19 2026)
 
+> **Superseded.** A compilation from October. The story was since brought into line with the final novels (dates, Bastos, Zé's age, Alan's father, the finale): where this differs from STORY.md, CHARACTERS.md and LORE.md, that is right and this is not.
+
 This file joins the game's three reference documents, as of the current build:
 
 1. **Story Bible v2** (docs/STORY.md): premise, tone, lore, cast, locations, the five chapters as built, endings, items, flags and the production decisions. Its "Production decisions" section records choices that are canon for the game as shipped.

@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `afd3b72c` (Netlify `6af51495ae15791d2f9aa5ef`, entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-97; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-107; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -39,6 +39,7 @@ them without checking the code and the user.
   Saves, input locks, GL context loss and touch examine made robust (entry 50).
 
 ### Open, in the order I'd suggest
+**Y. Done** (entry 103): the 44 lines from entries 101 and 102 are recorded.
 **Z. The Ludo board (entry 67):** 75 runs of Alan's movement (and Teixeira's pairs) waiting for the user's decisions on
    https://claude.ai/artifact/N278871yDs6XcuU5RqW5ip; apply them with `scripts/ludo_apply.py` (read the board's
    `decisions` collection first). The user's rules for Ludo: hydra only, the improve pass always, the free 1.5x upscale
@@ -1827,6 +1828,123 @@ session lived in the session's scratchpad and are gone; everything that matters 
    for 50 minutes and never built; a fresh upload went through in 90 s). Live: page 200, `/.env` 404,
    `art/review/tomas80` 404; index.html, core/ch1/ch2/sprites/morphs.js, the three layers, Tomás's frames, his still and
    offline.json byte-identical to the export; live smoke bench, tr3 pass; Ferreira, street, Carmo no errors.
+
+101. **The game brought into line with the final novel** (2026-12-22, the user attached the three final novels: "Compare
+   the updated novels to the game bibles and the games themselves (and all the dialogues and events in them) and try to
+   make the game bibles and gameplay consistent with the books"). Game II's part is its entry 167. Not deployed.
+   - **The calendar** (js/story/docs.js, js/lines.js, js/story/bastos.js): Joaquim dies on Sunday 5 November 1995, fog
+     day 1 is Tuesday 7, the game is **Wednesday 15 November**, the tenth dawn an ordinary Thursday. It was 31 October to
+     All Saints'. Maria drowned that same morning (day 9, 04:01); the tide rows, the Diário, the deductions page and the
+     label on Bastos's last reel follow. Ferreira's 03:12, Bastos's 15:38 and every clock are unchanged.
+   - **People:** Prof. Bastos is Fernando, a retired schoolmaster; Zé is 45; the genealogy page (Augusto Ferreira,
+     Fernando Bastos, Pedro lost at sea in 1962, Joaquim on Alan: "Raised by me. Knows nothing. Let him sleep.");
+     Tomás's 1955 (water at his chin, carried on Joaquim's shoulders, Joaquim went back for the tongue alone).
+   - **New lines:** `alan_let_him_sleep` (after the genealogy, ch4.js), `narr_no_floor` and `narr_turned_away` (after
+     Lacerda goes under, ch5.js: the thing below turns away and never looks at Alan, which Game II rests on).
+   - **30 lines wait to be recorded** (27 changed, 3 new; `scripts/voice_redo.txt`, new here). Their old takes are in `audio/voice_stale/` (kept
+     out of the export by `.gitattributes`) and they play as captions until
+     `node scripts/generate-voices.mjs $(grep -v '^#' scripts/voice_redo.txt)`; their lip-sync cues are deleted and
+     need making again after. `scripts/validate.mjs` now warns about such lines where it failed, as Game II's does.
+   - **Bible:** docs/STORY.md (dates, ages, cast; V.4 rewritten to the finale as it plays, which it no longer
+     described; "Where the game differs from the novel, on purpose"), docs/CHARACTERS.md (Pedro, Eleanor, Inês's and
+     Vasco's dates), docs/LORE.md (the history table; the sequel section rewritten from Novels II and III: the "true"
+     bells, what founder blood does abroad), docs/bastos_level.md. `bible_full.md` and `script_full.md` marked superseded.
+   - **Protected** (the user, the same day: "Vasco's twin ... of the bell and the visit at the teacher's apartment - I
+     don't want to lose these"): both play as before. `docs/novel_additions.md` (Game II's additions are in it too) is the overview the user asked for,
+     "so that the novel could be adjusted": what each adds, where it goes in the book, what else has to move.
+     `docs/brief_novel_amendments.md` is the brief for a Claude session that makes those amendments in the .docx files.
+   - **Kept different**, for the user to rule on: Lacerda throwing the ledger away (novel: he reads it and drowns with it); Inês from Salvador (novels: Setúbal).
+   - **Checked:** validator 0 errors; unit tests 69/69; smoke (intro, finale, epilogue). The full playthrough reaches the ending (148 steps).
+
+102. **The final books' facts put into the game** (2026-12-22, the user attached the three final PDFs: "please list inconsistencies
+   between them and the games", then "Update the games"). The list is `docs/inconsistencies_books_games.md`; done here are the
+   points it said the book was right about. Game II's part is its entry 168. Not deployed.
+   - **Times of death:** Bastos 13:28, Maria 06:01, the clock for Zé 18:23, each two minutes *before* a turning (13:30, 06:03,
+     18:25). Ferreira's 03:12 and every clock of his are unchanged. `S.tideRows` (js/story/docs.js) is rebuilt round the
+     book's turnings, so a day has three or four; the Diário, the tide card, the deductions page and Lacerda's tags follow.
+     His J.C. clock ran on and stopped at 00:35 (`narr_post`).
+   - **The rule that saves them is now on Bastos's tape** (`bastos_tape_4`, `bastos_tape_4b` new, the notebook's Sea page): a bell
+     answers the hand that rings it. Inês's whisper had credited him with something he never said.
+   - Lacerda no longer claims to have written the rite; Zé's father was lost at sea in 1961; Rui knows the 1955 case; Celeste
+     told the police about a man and a boy.
+   - **Left alone:** the drawer (painted in Rui's office), and everything the list marks "your call".
+   - 13 lines changed, 1 new, in `scripts/voice_redo.txt` (captions only; old takes in `audio/voice_stale/`, cues deleted).
+   - **Checked:** validator 0 errors; unit tests 69/69; the Diário, deductions page, tide card, clocks and genealogy looked at. The full playthrough reaches the ending (148 steps).
+
+103. **The final books' lines recorded** (2026-12-22, the user: "Try recording again"; the payment had gone through). All 44 lines
+   of entries 101 and 102 (Game II: 57, its entry 169), same voices, `scripts/generate-voices.mjs`; mouth cues by Rhubarb;
+   the ids taken off `scripts/voice_redo.txt`, which is now empty. `bastos_last_1`
+   came out 11 dB quieter than his others and was raised 10 dB.
+   - **Checked:** each take's length against its text and its level; validator 0 errors; unit tests 69/69; smoke (cold
+     open, Bastos's flat). The takes were not listened to by a person.
+
+104. **Repainting the rooms and cut scenes: a trial, nothing in the game** (2026-12-22, the user: "review all the backgrounds and cut
+   scenes ... upgrade their quality and consistency - all of them ... keep the aesthetic ... without weird textures", then "I
+   meant Game 1", then "fix any weird inconsistencies in these rooms and make the scale of the objects ... reasonable,
+   compared to the character sprites"). This lifts the rule that the paintings never change for this work; each still needs
+   the user's approval before it goes in.
+   - **Method:** Higgsfield `generate_image`, model `auto` with `use_case: edit` (Seedream 5.5), 2k (2720x1536, 1.5 credits; 4k
+     looks no better at 2560), the painting as the reference, a prompt that forbids moving anything. Whole-picture shift
+     against the original: 0 to 1 px in shop, tavern and cabin, up to 4 in police. `upscale_image` was worse: it invents texture.
+     It comes back a little brighter: match tones to the original before use.
+   - **Trial pictures:** `art/review/repaint_trial/` (shop, police, tavern, cais, cabin, two stills).
+   - **Scale, measured with Alan pasted in at each room's own `scale`:** wrong are the quay's phone box (his height) and boats,
+     the cabin's lantern, kettle and boots, Lacerda's candlestick (about 85 cm) and longcase clock (about 2.8 m), the shop's
+     cups (tiny), Maria's chair and crucifix. The rest is in proportion. In the trial the phone box hardly grew: do it apart.
+   - **Tied to the paintings:** the quay's boats are cut-out layers over a filmed water loop, and every room has occluders and
+     hotspots measured on it. Anything resized needs those redone (`layers`, `occluders`, `hotspots`, js/story/sea.js).
+     Rooms with variants (shop, ferreira, tavern, bedroom) must be composited from one repaint so they still match.
+105. **The whole set repainted in oil: 82 candidates, nothing in the game yet** (2026-12-22, the user: "Repaint all in oil";
+     they were promised a look at every picture before any goes in). In `art/review/repaint/`: 34 room paintings (2560x1440,
+     every variant included) and 48 cut scenes (1920x1080), with before/after sheets in `sheets/` and Alan at his real size in six
+     rooms (`sheets/00_alan_at_scale.jpg`). Repainted from the live site's files on Higgsfield, then finished by
+     `scripts/repaint_build.py` (raw PNGs in, finished pictures out, about 15 s): each is matched to its original's light, colour
+     and contrast; the quay joins two repaints (phone box from one, boats from the other); a room's variants (drawer, magnifier,
+     guitar) are its new base with only the changed part laid in; `shop_night` and `tavern_night` are the new day rooms under the
+     old night's light; the newspaper keeps its original lettering (the repaint wrote "Neveeiro no sono dia").
+     - Scale changed: phone box and boats bigger (cais); lantern, kettle, boots smaller (cabin); scales half height (antiques);
+       cups bigger (shop); chair and crucifix smaller (cold_open). Pillar stripes gone (cistern and its trailer still).
+     - Caught and redone: invented clocks (cistern bell, porthole, rosette, tavern sign, globe), Maria's put-out lamp lit again,
+       two people painted into `still_tr5_cistern`. Clue clocks keep their hands (`still_shelf` 5:25).
+     - Not repainted: the seven intimate stills (cop bed/cuffed/shelf/smoke, guitar_bed, ze_bunk, ze_kiss), six unused stills,
+       the object close-ups. The title has a candidate, but entry 82 left the title alone: ask.
+     - Checked: average brightness within 5 of 255 of each original; rooms shift 0-2 px (the quay apart), so hotspots hold except
+       on the resized things; all 82 looked at. The game itself is untouched.
+     - To install once approved: `art/bg`, `art/bg2x`, `art/stills`; recut the layers cut from paintings (`scripts/swing_cut.py`
+       and the antiques, boat, cabin, cistern, convent, police, shop ones); new boxes for the cabin lantern, quay boats, phone
+       box and scales in `js/story/ch3.js`/`ch4.js`; then manifest, validate, units, smoke, playthrough.
+106. **The repainted set is in the game** (2026-12-22, the user: "Install all 82", title included). `scripts/repaint_install.py`
+     (once, from the old state; the paintings before it are in git at 162abb79) put the 82 in `art/bg` (1280), `art/bg2x` (2560) and
+     `art/stills` (now 1920x1080; the seven intimate stills and Duarte's two keep their size and style); `title.jpg` is 1920 wide.
+     - **The washhouse** shows two taller-tank paintings that weren't among the 82: repainted the same way, and moved from
+       `art/review/bg` to `art/bg` + `art/bg2x` (`lavadouro_tall_smalltowel`, `_notowel`; `BG2X`, `.gitattributes`, main.js).
+     - **Layers:** everything cut from a painting was re-cut from the new one at twice the scene's size (`k: 0.5` in the room's
+       `layers`): lanterns, signs, lamps, pendulum, weights, the bell. New outlines for the cabin lantern (whole lantern now, not
+       just its glass) and the quay (only the near boat bobs; before, a rough cut of two). `scripts/repaint_variants.py`: the open
+       filing drawer, the washed stone and the clapper in the case repainted with their rooms; the desk phone without its receiver
+       built from the new painting. `scripts/swing_cut.py` still works, but at 1x: use the two new scripts.
+     - **Rooms:** phone box outline and hotspot, boats hotspot, cabin lantern's flame and light (ch4.js); `cais_depth.png` patched
+       for the bigger phone box and boat.
+     - **Checked:** all 20 rooms shot in the game, and 12 states (night shop, tavern and street, open drawer, washed stone, line cast
+       off, case with and without the clapper, tile taken) at 2x; every still loads, no missing file; export holds the washhouse
+       paintings and none of the review ones; validator 0 errors; units 69/69; smoke and the full playthrough: see the end of this entry.
+     - Higgsfield credits: about 36 left. Deployed with entry 107.
+     - Smoke 43/43 (in two halves, plus a new game) and the full playthrough to the ending: passed.
+107. **The repaint brought together with fixes 1-3, and deployed** (2026-12-22, the user: "Deploy Game I"). Another session's
+     entries 98-100 went live while this one was testing, so master was merged in here first (this branch's entries 98-103 are now
+     101-106). Its three fixes were made for the old paintings:
+     - **Clocks at 03:12:** `scripts/ferreira_clocks.py` now has each face's hub, half width and half height as repainted (most are
+       oval), instead of guesses refined to circles: hands on the hubs, numerals kept. `ferreira_0312.webp` rebuilt.
+     - **Sea-monster tile:** `scripts/street_monster.py` rerun on the new street, less softened (blur 0.45).
+     - **Tomás's still:** the repaint with the approved head at 51, `scripts/repaint_tomas_still.py` (the source with that head:
+       `git show f9e5e60c:art/stills/still_tr3_tomas.jpg`).
+     - **Checked:** both validators 0 errors, units 69/69; on the `git archive` export: smoke intro, bench, tr3, shopjobs, finale, and
+       `play.mjs` `{"won":true}` (148 steps).
+     - **Deployed** from branch `claude/awesome-knuth-u7vrhe` (holds all of master `f9e5e60c`; its PR #31 not merged yet: merge it before
+       any other deploy, or the old paintings go back up). Netlify `6b2afb283be68a687ec91b0d`; the first upload, `6b2aea3bd79b9d4d41e3ef14`,
+       stuck in "new" and was skipped, as in entry 100. Live: page 200, `/.env` 404; every painting, still and layer, Tomás's
+       frames, the changed js and offline.json byte-equal; live smoke bench, tr3, shopjobs pass. Game II not deployed.
+     - Don't run `build-manifest.mjs` in the middle of a merge: git lists a conflicted file three times, so offline.json does too.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

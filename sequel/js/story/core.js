@@ -311,7 +311,7 @@
   S.callThu = async () => {
     await say('ines_call_thu_1', 'alan_call_thu_1', 'ines_call_thu_2');
     S.sfx('paper_shuffle', 0.2); await S.T(window.FAST ? 10 : 700);
-    await say('ines_call_thu_3', 'ines_th_call_4', 'alan_call_thu_2', 'ines_th_call_5', 'ines_th_call_6', 'alan_call_thu_3', 'ines_th_call_7', 'ines_th_call_8', 'alan_th_call_4');
+    await say('ines_call_thu_3', 'ines_th_call_4', 'alan_call_thu_2', 'ines_th_call_5', 'ines_th_call_6', 'alan_call_thu_3', 'ines_th_call_6b', 'ines_th_call_7', 'ines_th_call_8', 'alan_th_call_4');
     await S.T(window.FAST ? 10 : 1400);
     await say('ines_th_call_9', 'alan_th_call_5', 'ines_call_thu_4');
   };
@@ -387,8 +387,8 @@
     [f => f.fermin_letter, 'Wed. Santa Ana has a bell with our mark on it. 1751. The founders were here. A sealed letter "for the next founder who comes". (Faxed to Inês: 18th-century Portuguese, faded.)'],
     [f => f.pepe_known, 'Thu. Pepe Santana, fisherman, drowned in his bed in La Isleta. Dry sheets, window shut, door locked. Lungs full of the sea.'],
     [f => f.pino_list, 'Thu. Doña Pino\'s list: the seven the sea gave back from the <i>Virgen del Pino</i>, 1971. Five crossed out, one a month since Christmas. "The sea is taking back its debts."'],
-    [f => f.lore_carmen, 'Thu. Carmen: the Harimaguadas called the sea on the Castilians in 1483 and shut it out again at the cave. The grandmothers in Artenara say the cave "holds the sea down".'],
-    [f => f.inquiry_read, 'Thu. Casa de Colón, the 1484 inquiry: the sea rose black against the wind, came every night for three months, went back at noon on Saint John\'s day. "Nadie preguntó a las mujeres."'],
+    [f => f.lore_carmen, 'Thu. Carmen: the islanders shut the sea out with the sun, up at the cave, and the price was never to go on the water. In 1483 the Harimaguadas broke the bargain: they opened it and called the sea on the Castilians, and it wouldn\'t stop, and they shut it out again. The grandmothers in Artenara say the cave "holds the sea down".'],
+    [f => f.inquiry_read, 'Thu. Casa de Colón, the 1484 inquiry: the sea rose black against the wind, came every night for three months, went back on Saint John\'s morning. "Nadie preguntó a las mujeres."'],
     [f => f.called_thu, 'Thu. Inês: the foundry ledger. 1751, "to study the lock". 1755, "We did what we learned in the Canaries." And the Sea knows my blood.'],
     [f => f.saw_map, 'Thu. Baute\'s desk: a photograph of a bulldozed burial ground, 1966, and a map of the south coast resorts, circled. Montesdeoca\'s resorts. (It\'s Montesdeoca?)'],
     [f => f.suitcase_done, 'Thu. The tide on the third step at noon. Montesdeoca\'s contract will be in Baute\'s office, one floor up from the dinner. Find it while Vasco talks. (Don\'t ask Vasco.)'],

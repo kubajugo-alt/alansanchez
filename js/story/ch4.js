@@ -8,6 +8,7 @@
     await say('ines_genealogy');
     await G.closeup(S.genealogyPages());
     await joke('alan_genealogy');
+    await say('alan_let_him_sleep'); // no joke, no score
     await posed('read', () => say('alan_read_coutinho'));
     F().genealogy_read = true;
     if (F().saw_jc_clock) { await say('alan_jc_click', 'ines_time'); if (F().met_celeste) await say('alan_celeste_sweaters'); }
@@ -39,10 +40,10 @@
       FX.birds(g, t, { y0: 80, y1: 200, n: 3, period: 15, color: 'rgba(230,232,235,0.8)', size: 11 });
       g.save(); g.globalAlpha = 0.35; g.beginPath(); g.rect(330, 470, 100, 140); g.clip(); FX.water(g, t * 0.5, 330, 470, 100, 140, '255,200,130'); g.restore(); // lamp light shivering on the wet cobbles
     },
-    // the moored boats bob and roll a little (scripts/swing_cut.py)
+    // the near boat bobs and rolls a little (scripts/repaint_install.py)
     layers: [
-      { img: 'cais_boats_under', x: 692, y: 370 },
-      { img: 'cais_boats', x: 697, y: 375, pivot: [970, 560], bob: t => 1.5 * Math.sin(t * 0.9), swing: t => 0.3 * Math.sin(t * 0.9 + 0.8) },
+      { img: 'cais_boats_under', x: 862, y: 272, k: 0.5 },
+      { img: 'cais_boats', x: 868, y: 278, k: 0.5, pivot: [1040, 580], bob: t => 1.5 * Math.sin(t * 0.9), swing: t => 0.3 * Math.sin(t * 0.9 + 0.8) },
     ],
     animBack(g, t) {
       const im = G.bgImage(), sea = S.seaLoop(g, 'cais'); // the river's loop, if it has one (js/story/sea.js); else the canvas ripple below
@@ -52,7 +53,7 @@
     },
     // street furniture on the promenade, each hiding whoever walks behind it
     occluders: [
-      { y: 497, polys: [[[96, 240], [211, 240], [213, 497], [96, 497]]] },                                   // telephone box
+      { y: 500, polys: [[[84, 216], [100, 203], [148, 191], [190, 203], [212, 225], [212, 474], [217, 478], [217, 490], [190, 503], [113, 499], [87, 455]]] },                                   // telephone box
       { y: 550, polys: [[[266, 220], [292, 220], [292, 420], [312, 480], [312, 552], [248, 552], [248, 480], [266, 420]]] }, // harbour clock post
       { y: 468, polys: [[[373, 225], [386, 225], [386, 400], [394, 440], [394, 468], [362, 468], [362, 440], [372, 400]]] },            // gas lamp
       { y: 469, polys: [[[316, 424], [366, 424], [366, 470], [316, 470]]] },                                 // crate
@@ -72,10 +73,10 @@
     ],
     hotspots: [
       { name: 'Harbour clock', rect: [224, 30, 96, 525], look: 'narr_look_harbourclock' },
-      { name: 'Telephone box', rect: [96, 245, 117, 256], at: [230, 520], face: 'w', look: 'narr_look_phonebox', use: () => S.quayPhone(), items: { vasco_card: () => S.quayPhone() } },
+      { name: 'Telephone box', rect: [84, 191, 133, 312], at: [230, 520], face: 'w', look: 'narr_look_phonebox', use: () => S.quayPhone(), items: { vasco_card: () => S.quayPhone() } },
       { name: 'Crates', rect: [0, 395, 160, 213], look: 'narr_look_crates' },
       { name: 'Gulls', rect: [500, 400, 260, 130], look: 'alan_npc_gulls' },
-      { name: 'Fishing boats', rect: [565, 300, 680, 320], at: [1000, 702], face: 'e', look: 'narr_look_boats', exit: 'boat', entry: 'cais', locked: () => F().ze_saved },
+      { name: 'Fishing boats', rect: [555, 280, 690, 340], at: [1000, 702], face: 'e', look: 'narr_look_boats', exit: 'boat', entry: 'cais', locked: () => F().ze_saved },
       { name: 'Way out', rect: [0, 660, 60, 56], at: [30, 690], exit: 'map', entry: 'cais', locked: () => F().ch === 4 && !F().ch4_done, lockedLine: () => F().ze_saved ? 'alan_ring_first' : 'celeste_hint_boat' },
     ],
     async enter(entry) {
@@ -273,9 +274,9 @@
     name: 'The cabin', bg: 'cabin',
     sway: t => Math.sin(t * 0.7) * 0.0025 + Math.sin(t * 0.31 + 1) * 0.001, // below decks, the same swell, gentler
     layers: [{ img: 'cabin_notile', x: 0, y: 0, full: true, when: () => F().ze_saved || F().tile_held },
-      // the lantern swings against the roll, its flame with it (scripts/swing_cut.py)
-      { img: 'cabin_lantern_under', x: 188, y: 200 },
-      { img: 'cabin_lantern', x: 199, y: 211, pivot: [220, 211], swing: t => -2 * Math.sin(t * 0.7), over: (g, t) => FX.flame(g, t, 218, 244, 12, 4) }],
+      // the lantern swings against the roll, its flame with it (scripts/repaint_install.py)
+      { img: 'cabin_lantern_under', x: 190, y: 152, k: 0.5 },
+      { img: 'cabin_lantern', x: 197, y: 160, k: 0.5, pivot: [221, 163], swing: t => -2 * Math.sin(t * 0.7), over: (g, t) => FX.flame(g, t, 221, 234, 10, 4) }],
     animFg(g, t) { S.drawStrike(g, t); },
     animBack(g, t) {
       FX.sway(g, G.bgImage(), [738, 165, 122, 225], t * 0.44, 1.4, 0); // the oilskins swinging with the swell
@@ -290,7 +291,7 @@
     scale: [500, 330, 716, 420],
     light: { ambient: 'rgb(170,150,130)', base: 0.66, flickerShade: 0.25 },
     lights: [
-      { x: 213, y: 224, rgb: '255,185,100', kind: 'flame', seed: 4, glow: 110, ga: 0.3, power: 0.6, reach: 800, floor: [213, 520], height: 300 },
+      { x: 221, y: 226, rgb: '255,185,100', kind: 'flame', seed: 4, glow: 110, ga: 0.3, power: 0.6, reach: 800, floor: [213, 520], height: 300 },
       { x: 528, y: 80, rgb: '210,215,222', power: 0.25, reach: 700, rim: 0.5, floor: [528, 500], height: 400 }, // hatch light
     ],
     entries: { default: [520, 620, 'e'], boat: [520, 620, 'e'] },

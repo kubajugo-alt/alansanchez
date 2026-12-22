@@ -12,27 +12,16 @@ import cv2, numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'art/bg2x/ferreira.jpg')          # the 2x upscale of the painting (art/bg2x, approved)
 OUT = os.path.join(ROOT, 'art/layers/ferreira_0312.webp')
-# each wall clock's face, by eye on a 1600x900 view: (x, y, radius); refined to the painted face below
-GUESS = [(375, 110, 40), (530, 105, 45), (722, 110, 52), (937, 118, 35), (1073, 95, 22), (1205, 85, 37), (1380, 97, 42),
-         (1530, 95, 30), (282, 70, 14), (1270, 180, 15), (260, 240, 25), (343, 240, 25), (437, 215, 22), (637, 245, 25),
-         (790, 260, 18), (833, 188, 22), (1024, 225, 15), (1137, 212, 18), (260, 355, 20), (420, 325, 20), (508, 365, 33),
-         (587, 330, 20), (647, 355, 18), (722, 400, 28), (780, 340, 18), (838, 320, 20), (900, 395, 27), (992, 355, 22),
-         (1075, 312, 33), (255, 463, 17), (325, 425, 20), (392, 420, 20), (450, 465, 17), (585, 435, 15), (815, 430, 16),
-         (1120, 425, 18), (1250, 655, 22)]
-K = 2560 / 1600
+# each wall clock's face in the 2026-12-22 repaint, in px of the 2x painting: hub x, y, half width, half height (most are
+# oval), read off the painted hands (log 107)
+FACES = [(603, 195, 63, 63), (854, 178, 83, 85), (1155, 185, 87, 90), (1501, 205, 57, 60), (1719, 147, 38, 39), (1929, 146, 61, 68),
+         (2209, 160, 75, 79), (2457, 170, 59, 60), (446, 105, 20, 23), (2031, 288, 21, 26), (415, 391, 37, 45), (551, 386, 43, 45),
+         (701, 347, 36, 47), (1022, 395, 40, 53), (1266, 417, 22, 27), (1335, 304, 40, 48), (1642, 360, 30, 36), (1820, 339, 34, 41),
+         (416, 568, 26, 33), (673, 531, 32, 43), (810, 595, 52, 68), (938, 543, 26, 35), (1036, 576, 24, 31), (1155, 634, 33, 55),
+         (1248, 554, 26, 35), (1345, 513, 37, 47), (1446, 637, 43, 50), (1589, 574, 35, 42), (1723, 506, 54, 70), (409, 739, 23, 33),
+         (517, 691, 29, 41), (625, 682, 35, 45), (717, 758, 17, 33), (936, 693, 21, 22), (1308, 685, 21, 26), (1793, 679, 25, 33),
+         (1998, 1054, 39, 43)]
 HOUR, MINUTE = (3 + 12 / 60) / 12 * 360, 12 / 60 * 360     # 03:12: 96 and 72 degrees from twelve
-
-
-def refine(gray, x, y, r):
-    # the strongest circle near the guess, within a third of its radius
-    pad = int(r * 1.6); x0, y0 = max(0, x - pad), max(0, y - pad)
-    crop = cv2.GaussianBlur(gray[y0:y + pad, x0:x + pad], (0, 0), 1.5)
-    cs = cv2.HoughCircles(crop, cv2.HOUGH_GRADIENT, dp=1, minDist=r, param1=60, param2=18, minRadius=int(r * 0.7), maxRadius=int(r * 1.3))
-    if cs is None: return x, y, r, False
-    best = min(cs[0], key=lambda c: math.hypot(c[0] + x0 - x, c[1] + y0 - y) + abs(c[2] - r) * 0.5)
-    bx, by, br = best[0] + x0, best[1] + y0, best[2]
-    if math.hypot(bx - x, by - y) > r * 0.45: return x, y, r, False
-    return int(round(bx)), int(round(by)), int(round(br)), True
 
 
 def hand(img, cx, cy, ang, length, width, tail, col):
@@ -46,17 +35,14 @@ def hand(img, cx, cy, ang, length, width, tail, col):
 
 def main():
     im = cv2.imread(SRC); H, W = im.shape[:2]
-    gray = cv2.cvtColor(cv2.convertScaleAbs(im, alpha=2.2, beta=10), cv2.COLOR_BGR2GRAY)
     out = im.copy(); alpha = np.zeros((H, W), np.float32); faces = []
-    for gx, gy, gr in GUESS:
-        x, y, r, ok = refine(gray, int(gx * K), int(gy * K), int(gr * K))
-        faces.append((x, y, r, ok))
-        R = int(r * 0.70)                                     # the hands live inside the ring of numerals
-        disc = np.zeros((H, W), np.uint8); cv2.circle(disc, (x, y), R, 255, -1)
+    for x, y, r, ry in FACES:
+        faces.append((x, y, r, True))
+        disc = np.zeros((H, W), np.uint8); cv2.ellipse(disc, (x, y), (int(r * 0.70), int(ry * 0.70)), 0, 0, 360, 255, -1)   # the hands live inside the numerals
         lum = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(np.float32)
         face_v = np.median(lum[disc > 0])
         # the painted hands: clearly darker than the face around them, inside the disc
-        dark = ((lum < face_v * 0.72) & (disc > 0)).astype(np.uint8) * 255
+        dark = ((lum < face_v * 0.80) & (disc > 0)).astype(np.uint8) * 255
         dark = cv2.dilate(dark, np.ones((5, 5), np.uint8))
         hp = (dark > 0) & (lum < face_v * 0.6)                 # the old hands' own ink: the darkest of their pixels
         col = np.percentile(im[hp], 12, axis=0) if hp.sum() > 20 else np.array([18, 20, 24])
@@ -70,7 +56,7 @@ def main():
         cv2.circle(hands, (x, y), max(2, int(r * 0.055)), tuple(int(v) for v in col), -1, cv2.LINE_AA); cv2.circle(m, (x, y), max(2, int(r * 0.055)), 255, -1, cv2.LINE_AA)
         mf = cv2.GaussianBlur(m.astype(np.float32) / 255, (0, 0), 0.9)[..., None]   # as soft as the painted lines
         out = (out * (1 - mf) + hands * mf).astype(np.uint8)
-        a = np.zeros((H, W), np.float32); cv2.circle(a, (x, y), int(r * 0.74), 1, -1)
+        a = np.zeros((H, W), np.float32); cv2.ellipse(a, (x, y), (int(r * 0.76), int(ry * 0.76)), 0, 0, 360, 1, -1)
         alpha = np.maximum(alpha, cv2.GaussianBlur(a, (0, 0), 2))
     rgba = np.dstack([out, (alpha * 255).astype(np.uint8)])
     cv2.imwrite(OUT, rgba, [cv2.IMWRITE_WEBP_QUALITY, 92])

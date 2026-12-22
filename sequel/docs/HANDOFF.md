@@ -102,7 +102,7 @@ Safari/iOS or Firefox here; on iOS, Add to Home Screen first.
    (kneel, hand on the wall, sit and slumped, dig, coffee) and an npc pose hook for his actions when he isn't the player
    (the rim on Monday, the bed, the bars). Every action starts and ends on the standing painting; a held object stays
    in one hand (the user's rules, entry 133-134).
-5. **Small contradictions in the lines** (entry 131, not fixed; each change means a re-record): `mercedes_read_6` "at
+5. **Small contradictions in the lines** (entry 131; `mercedes_read_6`, `alan_su_lolo` and `chano_s_tasarte_2` settled in entry 167, the rest not fixed; each change means a re-record): `mercedes_read_6` "at
    the rising of the sun" (1483 is noon now); `lolo_s_talk_3` "this afternoon" before one o'clock and `alan_su_lolo`
    "Saturday morning" (Vasco can send only after 14:04); `pino_s_missal` "Two crossed out. Two not." (her list: seven,
    five struck); `chano_th_pepe_6` "Now two." (five); Montesdeoca 25 in 1966 (`chano_s_tasarte_2`) against 28
@@ -2290,3 +2290,54 @@ the Sea, one glimpse only, no line gives it a voice; the Sea is never funny.
    offline.json byte-equal to the export; live smoke prologue, lobby pass on the second run. (Three deploys running, the
    first live smoke run straight after has died on `page.goto`'s 30 s limit through the session's proxy and the next
    has passed: the test's limit on a cold page, not the game; Game I's has not done it.)
+
+167. **The game brought into line with the final novel** (2026-12-22, the user attached the three final novels: "Compare the
+   updated novels to the game bibles and the games themselves (and all the dialogues and events in them) and try to make
+   the game bibles and gameplay consistent with the books"). Game I's part is its entry 101. Not deployed.
+   - **The lock** is the islanders' own, two thousand years old, and in 1483 the women broke a bargain (never on the
+     water), opened it themselves and called the Sea. Carmen tells it on Thursday (`alan_th_boats_1`–`carmen_th_boats_3`,
+     new; `carmen_th_legend_2`), Baute says "our people made it", folio 12, the inquiry (ships San Pedro, Santa Clara,
+     Magdalena; sunrise, as `mercedes_read_6` always said), the notebook and the fax agree. The granary stays nine hundred.
+   - **Atlantis** planted and paid: the old map on Casa de Colón's wall (already in the painting; a new hotspot,
+     `alan_look_colon_map`, `mercedes_map`), Montesdeoca's Atlántida "with a wave machine", and the founders' letter on
+     Saturday (`ines_call_sat_9`, `_13`, played again with new text; the fax page).
+   - **The founders:** three, with the bell in the ship's hold. The mark is a shield with an S beneath one bell, as in
+     Game I: the lines, the caption and **`art/closeups/rubbing.jpg` retouched** (it showed an S between two bells and
+     "cast in Lisbon and in Las Palmas"). An object close-up, not a room painting; **for the user to approve**. The old
+     one is in git (`git show d7f3ff20:sequel/art/closeups/rubbing.jpg`). Approved by the user, 2026-12-22.
+   - **Alan:** seven months with Vasco, coffee since January; under the Carmo the water was at his knees and the thing
+     turned away without looking; his grandfather was a bookseller who ran with an altar boy on his shoulders (the Iberia
+     queue). The two rules are heard on Tuesday night (`alan_t_rules`, new), before he breaks them. He says "No" to Rafa
+     twice whichever answer is picked, and Rafa says so.
+   - **Reveals put back in their place:** Carmen no longer gives Elena's "it's a door" away on Friday, nor Alan the
+     mirrors on Tuesday. Elena's last note breaks off, as Alan says it does. "Tasarte, agosto 1966" on the photograph.
+   - **Old contradictions closed:** three of "Open" item 5's (`alan_su_lolo`, `chano_s_tasarte_2` with
+     `vasco_rock_tasarte_3`, and `mercedes_read_6`, which was right); Yeray's "every new moon"; the padlock at Christmas;
+     the fax's noon.
+   - **54 lines changed or new**, all in `scripts/voice_redo.txt`: captions only until re-recorded; old takes in
+     `audio/voice_stale/`, their lip-sync cues and `tts_text.json` entries deleted.
+   - **Bibles:** docs/BIBLE.md and docs/story-bible.md (the bargain, 1483, the founders, Joaquim, Pell now open, a
+     section on Novel III, "Beats taken from the final novel", "Where the game differs from the novel, on purpose"),
+     CAVE6.md, DEATHS.md (Elena 45). `docs/novel/the-shortest-night.md` is now the final text.
+   - **Kept different on purpose** (all in the bible's list): a death and a disc a month, the noon cave, Vasco's month,
+     the ruined suit, Elena's name on Tuesday, Inês from Brazil.
+   - **For the novelist** (the user: "if we made such changes in other games, list them here too"): `docs/novel_additions.md`
+     lists what this game adds to Novel II, where it would go and what else would have to move.
+   - The fax, folio 12 and Elena's notebook had outgrown their paper; each has one more page now.
+   - **Checked:** validator 0 errors; unit tests 69/69; smoke (prologue, Thursday, Casa de Colón, belfry); the full playthrough
+     to the ending (132 steps, no errors; the last page splits were made while it ran and were looked at on their own);
+     every changed close-up seen at 1280x720, none running off its page.
+
+168. **The final book's facts put into the game** (2026-12-22, the user: "Update the games"; Game I's part is its entry 102, the list
+   `docs/inconsistencies_books_games.md` in the root). Not deployed.
+   - Carmen missed the dinner and came at the end, as `narr_th_mango_4` always said: `carmen_f_1`, `carmen_f_dinner`.
+   - Only the three founders who sailed knew what they were casting: `ines_th_call_6b`, and Fermín's oath at the altar,
+     `fermin_founders_3b` (both new).
+   - The bibles' list of differences cut to what still differs. The discs, the deaths and the noon lock stay (the user's).
+   - 2 lines changed, 2 new, in `scripts/voice_redo.txt` (one was waiting already: 57 from entries 167 and 168).
+   - **Checked:** validator 0 errors; unit tests 69/69. The full playthrough reaches the ending (132 steps, no errors).
+
+169. **The final book's lines recorded** (2026-12-22, the user: "Try recording again"). The 57 lines of entries 167 and 168, same
+   voices, with mouth cues; their ids are off `scripts/voice_redo.txt` (the older ids there were left alone).
+   - **Checked:** length and level of each take; validator 0 errors; unit tests 69/69; smoke (prologue, Friday). The takes
+     were not listened to by a person.

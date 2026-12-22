@@ -35,7 +35,7 @@
 
   // ---------------------------------------------------------------- art the engine preloads
   // the room paintings with a 2x upscale (art/bg2x/: engine.js uses them on screens drawn above 1280 px)
-  window.BG2X = ['antiques', 'bastos', 'bedroom', 'bedroom_after_cop', 'bedroom_after_guitar', 'boat', 'cabin', 'cais', 'cistern', 'cold_open', 'convent', 'convent_night', 'ferreira', 'ferreira_drawer', 'ferreira_drawer_empty', 'lavadouro', 'map', 'police', 'se_cloister', 'se_cloister_morning', 'se_museum', 'se_store', 'se_tower', 'shop', 'shop_drawer', 'shop_drawer_nomag', 'shop_night', 'shop_nomag', 'street', 'street_night', 'tavern', 'tavern_night', 'tavern_noguitar'];
+  window.BG2X = ['antiques', 'bastos', 'bedroom', 'bedroom_after_cop', 'bedroom_after_guitar', 'boat', 'cabin', 'cais', 'cistern', 'cold_open', 'convent', 'convent_night', 'ferreira', 'ferreira_drawer', 'ferreira_drawer_empty', 'lavadouro', 'lavadouro_tall_smalltowel', 'lavadouro_tall_notowel', 'map', 'police', 'se_cloister', 'se_cloister_morning', 'se_museum', 'se_store', 'se_tower', 'shop', 'shop_drawer', 'shop_drawer_nomag', 'shop_night', 'shop_nomag', 'street', 'street_night', 'tavern', 'tavern_night', 'tavern_noguitar'];
   window.STILLS = ['still_intro', 'still_madragoa', 'still_maria_sleep', 'still_maria_tile', 'still_maria_list', 'still_maria_water', 'still_maria_dawn',
     'still_newspaper', 'still_1755', 'still_1955_a', 'still_1955_b', 'still_1955_c', 'still_city_morning', 'still_drawer', 'still_shop_after',
     'still_phone', 'still_amalia_box', 'still_tavern_full', 'still_quay_sweater', 'still_abilio_ring', 'still_shelf', 'still_ze_kiss', 'still_ze_bunk', 'still_cop_shelf', 'still_guitar_bed', 'still_cop_bed', 'still_cigarettes'].concat(window.EXTRA_STILLS || []);
@@ -200,7 +200,7 @@
       Sound.cue({ id: 'main_theme', vol: 'low' }, { sticky: true }); // the paintings between chapters: the main theme, low
       await S.paint('still_intro', () => say('narr_intro_1'), { zoom: [1.0, 1.16], pan: [[0.4, 0.55], [0.6, 0.5]] });
       const painted = S.mariaPaintings && await S.mariaPaintings();
-      if (!painted && S.coldOpen) await S.coldOpen(); // fallback: Madragoa, 04:01, staged in a room
+      if (!painted && S.coldOpen) await S.coldOpen(); // fallback: Madragoa, 06:01, staged in a room
       Sound.cue({ id: 'main_theme', vol: 'low' }, { sticky: true });
       if (S.introCity && G.hasArt('still:still_newspaper')) await S.introCity();
       else await S.paint('still_intro', async () => { await say('narr_intro_2'); await say('narr_intro_tiles'); }, { zoom: [1.08, 1.16], pan: [[0.55, 0.5], [0.6, 0.5]] });
@@ -336,12 +336,12 @@
     // 22 Oct (art/sprites, js/sprites.js); the first version and its ?bath=old switch are gone
     {
       S.BATH_NEW = true;
-      // ...with the tank built taller (art/review/bg/lavadouro_tall_*.jpg: Canva's taller tank pasted into the painting,
+      // ...with the tank built taller (art/bg/lavadouro_tall_*.jpg: Canva's taller tank pasted into the painting,
       // the rest of the room as it was; Celeste's towel on its corner, smaller, gone once Alan has taken it):
       // the room's picture, and the tank's outline that hides whoever is behind it
       const R = S.ROOMS.lavadouro, occ = R && (R.occluders || []).find(o => o.y === 680);
       if (R && occ) {
-        const T0 = '../review/bg/lavadouro_tall_smalltowel', T1 = '../review/bg/lavadouro_tall_notowel';
+        const T0 = 'lavadouro_tall_smalltowel', T1 = 'lavadouro_tall_notowel';
         R.bg = T0; R.bgs = (R.bgs || []).concat(T1); R.bgFn = () => S.bathTowelTaken ? T1 : T0; R.depth = 'lavadouro_depth';
         occ.polys = [[[842, 401], [1000, 401], [1250, 409], [1280, 419], [1280, 692], [876, 692], [862, 666], [843, 640]]];
         // its edge on the floor, for who is in front of it: the left wall's foot, from the back corner (843, 563) to the

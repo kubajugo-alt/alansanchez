@@ -349,7 +349,7 @@
     if (!f.saw_mark) return say('fermin_belfry_look');
     if (!f.fermin_letter) {
       // the founders from Lisbon who "came to look at the mountain, not the sea"; the chest; the oilcloth packet under black wax
-      await say('fermin_founders_1', 'fermin_founders_2', 'fermin_founders_3', 'fermin_founders_4', 'alan_w_founders_q');
+      await say('fermin_founders_1', 'fermin_founders_2', 'fermin_founders_3', 'fermin_founders_3b', 'fermin_founders_4', 'alan_w_founders_q');
       // (out of the chest by the wall: an oilcloth packet, sealed in black wax with the same mark)
       S.sfx('drawer_open', 0.4); await T(window.FAST ? 10 : 900);
       await say('alan_w_wax', 'fermin_letter_1', 'fermin_letter_2');

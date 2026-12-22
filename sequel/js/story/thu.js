@@ -44,7 +44,8 @@
     const f = F();
     if (!f.lore_carmen) {
       await say('carmen_th_1', 'alan_th_carmen_1', 'carmen_th_rude', 'carmen_th_sit',
-        'alan_th_carmen_2', 'carmen_th_harimaguadas', 'carmen_th_harimaguadas_2', 'carmen_th_harimaguadas_3',
+        'alan_th_carmen_2', 'carmen_th_harimaguadas', 'carmen_th_harimaguadas_2', 
+        'alan_th_boats_1', 'carmen_th_boats_1', 'alan_th_boats_2', 'carmen_th_boats_2', 'carmen_th_boats_3', 'carmen_th_harimaguadas_3',   // (the bargain: the final novel)
         'alan_th_carmen_3', 'carmen_th_conquest', 'carmen_th_conquest_2', 'carmen_th_ansite', 'carmen_th_ansite_2', 'carmen_th_ansite_3',
         'alan_th_carmen_4');
       await T(window.FAST ? 10 : 1000);   // (she goes very still)
@@ -102,6 +103,7 @@
     ],
     hotspots: [
       { name: 'Parrot', rect: [315, 210, 80, 140], at: [360, 650], look: 'alan_look_parrot', use: 'parrot_squawk' },
+      { name: 'Old map', rect: [396, 183, 52, 153], at: [430, 650], look: 'alan_look_colon_map' },
       { name: 'Shelves', rect: [340, 80, 520, 300], at: [600, 640], look: 'alan_look_colon_shelves' },
       { name: 'Balcony', rect: [860, 120, 260, 280], at: [980, 640], look: 'alan_look_colon_balcony' },
       { name: 'To the city', rect: [20, 250, 110, 320], at: [70, 650], exit: 'colon_out', entry: 'colon', look: 'alan_look_tomap', kind: 'exit' },
@@ -145,6 +147,7 @@
     const f = F();
     if (!f.mercedes_met) {
       f.mercedes_met = true;
+      await say('alan_look_colon_map', 'mercedes_map');   // (the framed map on the wall behind the parrot: Atlántida)
       await say('alan_th_merc_look', 'alan_th_mercedes_1', 'mercedes_1', 'alan_th_mercedes_2', 'mercedes_2',
         'mercedes_3', 'alan_th_mercedes_3', 'alan_th_mercedes_4');
       return S.readInquiryAloud();

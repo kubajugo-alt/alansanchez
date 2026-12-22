@@ -13,7 +13,7 @@
   // ---------------------------------------------------------------- the paper, one a day from Chano's kiosk
   const PAPERS = {
     // (Tuesday's plants two things early: Montesdeoca's south-coast plans and the weather; the user, 2026-10-29)
-    1: ['Montesdeoca anuncia un nuevo hotel en el sur', 'Ignacio Montesdeoca, owner of the Hotel Cristina, presents plans for a 600-room resort at Meloneras, "with a waterfall". Also: Las Palmas turns 518; bonfire permits for San Juan. The weather: panza de burro until further notice.'],
+    1: ['Montesdeoca anuncia un nuevo hotel en el sur', 'Ignacio Montesdeoca, owner of the Hotel Cristina, presents plans for the Atlántida, a 600-room resort at Meloneras, "with a wave machine". Also: Las Palmas turns 518; bonfire permits for San Juan. The weather: panza de burro until further notice.'],
     2: ['El Museo Canario recibe a sus mecenas', 'The Risco Caído expedition welcomes "a specialist from Lisbon". Hotelier Ignacio Montesdeoca promises new display cases.'],
     3: ['Un mes sin respuestas', 'A month after José "Pepe" Santana, 72, a La Isleta fisherman and one of seven survivors of the trawler Virgen del Pino (1971), was found drowned in his bed, his floor dry, his son asks why the police closed the file in a day.'],
     4: ['Mareas a deshoras en Las Canteras', 'The harbour master cannot explain tides arriving at the wrong hours. Surfers report "waves coming in backwards".'],
@@ -40,7 +40,7 @@
 
   // ---------------------------------------------------------------- the bell and the founders
   S.readInscription = async function () {
-    await G.closeup([photo('rubbing', `Santa Ana · the north bell. The founders' mark: the S between two bells. The same as the stone in Lisbon. The same as Grandfather's ledger.`)]);
+    await G.closeup([photo('rubbing', `Santa Ana · the north bell. The founders' mark: a shield, and on it an S beneath a bell. The same S as in the clay under the Sé. The same as on Grandfather's ledger.`)]);
     await say('alan_look_inscription');
   };
   S.readLetter = async function () {
@@ -50,8 +50,10 @@
   };
   S.readFax = async function () {
     await G.closeup([
-      page(`<h3>FAX · Livraria Sanches, Lisboa · 22.VI.96</h3><p><i>Alan, here it is. Third time through, with Bastos's dictionary and two coffees. — I.</i></p><p>To the next founder who comes. We came to learn the lock in the mountain, because we are to cast a bell for the widows and we are afraid of what it may call. The women of the island called the Sea in the year '83 and it would not be aimed. They shut it out with the sun.</p>`),
-      page(`<p>Know these rules, as they were told to us. <b>The Sea strikes first at whoever understands the lock.</b> <b>It comes for every soul that was taken back from it.</b> It may be shut out again only at a turning, from inside its own water, at the door, while the sun rises.</p><p>The last of the women set the stones with her own hands, standing in the water. When the door shut, <b>she went down with it.</b> No one held her.</p><p>We have cast our first bell here, under her lock. God keep it silent. <i>— S., F., B., C., Las Palmas, 1751</i></p>`),
+      page(`<h3>FAX · Livraria Sanches, Lisboa · 22.VI.96</h3><p><i>Alan, here it is. With Bastos's dictionary and two coffees. — I.</i></p><p>To the next founder who comes. We came to learn the lock in the mountain, because we are to cast a bell for the widows and we are afraid of what it may call. The people of these islands made it, before writing. In the year '83 the women opened it themselves and called the Sea, and it would not be aimed. They shut it out again with the sun.</p>`),
+      page(`<p>We came because of <b>the drowned city the Greeks wrote of,</b> beyond the Pillars, which called the Sea and could not send it back, and was not seen again. That is why they made their lock, and why they never went upon the water.</p>`),
+      page(`<p>Know these rules, as they were told to us. <b>The Sea strikes first at whoever understands the lock.</b> <b>It comes for every soul that was taken back from it.</b> It may be shut out again only at a turning, from inside its own water, at the door, with the sun at its height.</p>`),
+      page(`<p>The last of the women set the stones with her own hands, standing in the water. When the door shut, <b>she went down with it.</b> No one held her.</p><p>If the door is opened in your time, it will want our blood above all, for it knows the hands that bound it once. If one must stand in the water, <b>pray God it is not you.</b></p><p>We have hung our bell here, under her lock. God keep it silent. <i>— Bartolomeu Sanches, and two more. Las Palmas, 1751</i></p>`),
     ]);
     if (!F().fax_read) { F().fax_read = true; await say('alan_read_fax_1', 'alan_read_fax_2'); }
     else await say('alan_look_fax');
@@ -72,15 +74,15 @@
   };
   S.readInquiry = async function () {
     await G.closeup([
-      page(`<h3>Pesquisa · 1484 · fol. 11</h3><p>Into the loss of the caravels <i>Santa Clara</i>, <i>La Gallega</i> and <i>San Telmo</i>, and of the camp before Gáldar.</p><p>Juan de Quintana, master of the <i>Santa Clara</i>, sworn: that on the eve of the equinox of March the sea rose black <b>against the wind</b>; that women in white sang on the cliffs; that the sea came every night thereafter into low places and beds, for three months; that at noon on the day of Saint John it went back, and did not come again.</p>`),
-      page(`<h3>fol. 13</h3><p>The bishop declared it a miracle of the Baptist.</p><p>Juan de Quintana, pulled from the water by a Canario fisherman, died in his bed eleven days after giving this testimony. He was found drowned.</p><p style="font-family:'Homemade Apple',cursive;text-align:right;margin-top:2em">Nadie preguntó a las mujeres.</p><p style="font-size:0.8em;opacity:0.7">1505: requested by the Holy Office, which searched one year for "las brujas del 83", and found no one.</p>`),
+      page(`<h3>Información de testigos · 1484 · fol. 11</h3><p>Into the loss of the caravels <i>San Pedro</i>, <i>Santa Clara</i> and <i>Magdalena</i>, and of the camp before Gáldar.</p><p>Juan de Quintana, master of the <i>Santa Clara</i>, sworn: that on the eve of the equinox of March the sea rose black <b>against the wind</b>; that women in white sang on the cliffs; that the sea came every night thereafter into low places and beds, for three months; that on the morning of Saint John, at the rising of the sun, it went back, and did not come again.</p>`),
+      page(`<h3>fol. 13</h3><p>The bishop declared it a miracle of the Baptist.</p><p>Juan de Quintana, pulled from the water by a Canario, a fisherman off the rocks, died in his bed eleven days after giving this testimony. He was found drowned.</p><p style="font-family:'Homemade Apple',cursive;text-align:right;margin-top:2em">Nadie preguntó a las mujeres.</p><p style="font-size:0.8em;opacity:0.7">1505: requested by the Holy Office, which searched one year for "las brujas del 83", and found no one.</p>`),
     ]);
     F().inquiry_read = true;
   };
   S.readBauteDesk = async function () {
     await G.closeup([
-      photo('baute_1966', `On the back, in ink: <i>Abuela's hill. They put them in the skip.</i>`),
-      photo('map_south', `The south coast: six hotels circled in red. Four of the six are Montesdeoca's.`),
+      photo('baute_1966', `On the back, in ink: <i>Tasarte, agosto 1966. Abuela's hill. They put them in the skip.</i>`),
+      photo('map_south', `The south coast: six hotels circled in red. Two of the six are Montesdeoca's.`),
     ]);
     F().saw_map = true;
   };
@@ -112,7 +114,8 @@
   S.readElena = async function () {
     await G.closeup([
       photo('elena_notebook', `E. Suárez · Cueva 6 · 1995. Seven circles, the floor of the chamber under the cave; one shaded empty.`),
-      page(`<p>Not a calendar. The triangles are arrows: all of them point <b>down</b>. The discs are not ornaments, they are mirrors: at noon each throws the sun back up onto its own triangle. Six moons and the sun. <b>That is the lock.</b></p><p>To close it: every disc back in its own socket, the sun flat in the middle, at noon on the turning. To open it: the sun turned to face the sun. Send him back.</p><p>The door is in the floor.</p><p><i>Whoever closes it has to be in the water. Ask C. if the grandmothers' saying has a second half.</i></p>`),
+      page(`<p>Not a calendar. The triangles are arrows: all of them point <b>down</b>. The discs are not ornaments, they are mirrors: at noon each throws the sun back up onto its own triangle. Six moons and the sun. <b>That is the lock.</b></p>`),
+      page(`<p>To close it: every disc back in its own socket, the sun flat in the middle, at noon on the turning. To open it: the sun turned to face the sun. Send him back.</p><p>The door is in the floor.</p><p><i>Ask C. if the grandmothers' saying has a second half. And someone has to stand in the water while it rises —</i></p>`),
     ]);
     F().elena_read = true;
   };

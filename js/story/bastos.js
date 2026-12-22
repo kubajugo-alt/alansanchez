@@ -165,7 +165,7 @@
         if (s === 'rack') {
           if (onLeft || hand) return show();
           if (lastReel()) { hand = 'last'; return show(); }
-          if (F().bastos_lessons) return show('The lessons. Heard them. The 27th’s box is empty.');
+          if (F().bastos_lessons) return show('The lessons. Heard them. The 11th’s box is empty.');
           hand = 'lesson'; return show();
         }
         if (s === 'left') {
@@ -220,7 +220,7 @@
     sfx('relay_click', 0.7);
     await onTape('bastos_tape_1', 'bastos_tape_2', 'bastos_tape_3');
     S.sea('baptism');
-    await onTape('bastos_tape_4', 'bastos_tape_5');
+    await onTape('bastos_tape_4', 'bastos_tape_4b', 'bastos_tape_5');
     S.sea('summons'); S.sea('renounce');
     F().bastos_lessons = true;
     await say('ines_tape_wave', 'alan_tapes_after', 'ines_tape_missing');
@@ -239,7 +239,7 @@
     ['rules', 'Every people that lived by the sea knew it as someone, older than its gods, and knew its rules: it answers when called; it collects what is owed; it warns first; it obeys whoever holds the right thing.'],
     ['debt', 'Every people that lived by the sea kept a debt to it. Bells were how Europe paid the instalments. (Bastos)'],
     ['baptism', 'The Brotherhood baptised the bell in the sea to call back their drowned. The sea answered by coming itself: the three waves of 1 November 1755. Not the dead. It came to collect more.'],
-    ['summons', 'A bell baptised in the sea is a summons, not a shield. The godparent’s family commands the water. Whoever rings it again, hoping for the dead, gets the same answer.'],
+    ['summons', 'A bell baptised in the sea is a summons, not a shield. The water obeys the godparent’s family, until the bell is rung. Then it answers the hand that rings it, and nobody else.'],
     ['renounce', 'A baptism is undone by renouncing. The bell itself must take it back.'],
     ['collector', 'A “collector” gave Bastos a tile the morning he died. He hid his last tape from him in Iemanjá’s boat. His last words: find the Sanches boy. The bell must say no.'],
   ];

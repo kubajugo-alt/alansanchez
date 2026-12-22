@@ -31,9 +31,9 @@
 
   S.genealogyPages = () => [
     { img: PAPER, cls: 'doc-hand', html: `<p style="font-family:'IM Fell English',serif;text-align:center">The Founders · 1755</p>
-      <p>Ferreira — … — Ferreira, clockmaker, Baixa</p><p>Bastos — … — Bastos, teacher, Graça</p>
-      <p>Coutinho — … — Maria Coutinho, fishwife, Madragoa. Her son José, no father registered, fisherman, the <u>Maria Fé</u>, Cais do Sodré. I have told Maria. I have not told the boy. <i>J.S., 1994</i></p>
-      <p>Sanches — … — Joaquim — son, d. 1967 — Alan.</p>` },
+      <p>Ferreira — … — Augusto Ferreira, clockmaker, Baixa. Never married. The last.</p><p>Bastos — … — Fernando Bastos, schoolmaster, retired, Graça. A daughter, d. 1971. The last.</p>
+      <p>Coutinho — … — Maria Coutinho, fishwife, Madragoa. Her son, José. Father lost at sea, 1961. Fisherman, the <u>Maria Fé</u>, Cais do Sodré. I have told Maria. I have not told the boy. <i>J.S., 1994</i></p>
+      <p>Sanches — … — Joaquim — Pedro, lost at sea 1962 — Alan. Raised by me. Knows nothing.</p><p style="margin-top:.8em"><i>Let him not know. Let him sleep.</i></p>` },
   ];
 
   S.readFile55 = async function () {
@@ -46,23 +46,28 @@
     await say('alan_look_file');
   };
 
-  // Ferreira's table of turnings for the ten days of the fog
+  // Ferreira's table of turnings for the ten days of the fog. Novel I fixes these: Wed 8 at 03:14, Sat 11 at 13:30,
+  // Wed 15 (today) at 06:03, 12:15 and 18:25, and tonight's 00:35. The rest are spread evenly between them (about
+  // 6 h 20 min apart), so a day has three turnings or four. Each death comes two minutes before one.
   S.tideRows = () => {
-    const rows = [];
-    let t = 3 * 60 + 12 - 50; // day 1, drifting ~50 min later each day
-    for (let d = 1; d <= 10; d++) {
-      const day = []; let base = (t + (d - 1) * 50) % (24 * 60);
-      for (let k = 0; k < 4; k++) day.push((base + k * 372) % (24 * 60));
-      rows.push(day);
-    }
-    const fix = { 2: [192], 5: [938], 8: [241], 9: [1105], 10: [35] }; // 03:12, 15:38, 04:01, 18:25, 00:35
-    for (const d in fix) { const r = rows[d - 1]; r[0] = fix[d][0]; for (let k = 1; k < 4; k++) r[k] = (r[0] + k * 372) % 1440; r.sort((a, b) => a - b); }
+    const at = (day, h, m) => (day - 1) * 1440 + h * 60 + m;
+    const [ferreira, bastos, maria] = [at(2, 3, 14), at(5, 13, 30), at(9, 6, 3)];
+    const turns = [];
+    const spread = (from, to, n) => { for (let k = 0; k < n; k++) turns.push(Math.round(from + (to - from) * k / n)); };
+    for (let t = ferreira - 380; t >= 0; t -= 380) turns.unshift(t);
+    spread(ferreira, bastos, 13); spread(bastos, maria, 14);
+    turns.push(maria, at(9, 12, 15), at(9, 18, 25), at(10, 0, 35), at(10, 6, 47), at(10, 12, 59), at(10, 19, 11));
+    const rows = Array.from({ length: 10 }, () => []);
+    for (const t of turns) rows[Math.floor(t / 1440)].push(t % 1440);
     return rows;
   };
+  // the turning each death came just before: row (day - 1) -> [minutes, who, when]
+  const DEATHS = { 1: [194, 'Ferreira', '03:12'], 4: [810, 'Bastos', '13:28'], 8: [363, 'M. Coutinho', '06:01'] };
+  // a row's cells, padded to four; mark: ring the turning a death came before
+  const tideCells = (r, i, mark) => [0, 1, 2, 3].map(k => `<td class="${mark && DEATHS[i] && DEATHS[i][0] === r[k] ? 'circled' : ''}">${r[k] === undefined ? '' : hm(r[k])}</td>`).join('');
   const hm = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
   S.readTideCard = async function () {
-    const circ = new Set(F().ze_believes ? ['192', '938', '241'] : []);
-    const rows = S.tideRows().map((r, i) => `<tr><th>${i + 1}</th>${r.map(m => `<td class="${circ.has(String(m)) ? 'circled' : ''}">${hm(m)}</td>`).join('')}</tr>`).join('');
+    const rows = S.tideRows().map((r, i) => `<tr><th>${i + 1}</th>${tideCells(r, i, F().ze_believes)}</tr>`).join('');
     await G.closeup([{ img: PAPER, cls: '', html: `<h3 style="font-family:'IM Fell English',serif">Viragens da maré</h3><table class="doc-table"><tr><th>dia</th><th colspan="4">turnings</th></tr>${rows}</table>
       <p class="doc-hand" style="margin-top:0.8em">The river keeps strange hours in fog. — F.</p>` }]);
     await say('alan_look_tidecard');
@@ -75,7 +80,7 @@
   ]);
   S.readNotebook = () => G.closeup([
     { img: PAPER, cls: 'doc-hand', html: `<p>milk · coffee · sardines (P.)</p><p><i>Sonnet XIV (unfinished)</i><br>The fog sits on the city like a cat…</p><p style="margin-top:2em">Mãe — 001 904 82? …</p>${F().vasco_thursday ? '<p>Dr. V. Teles — Sé, quintas (card)</p>' : ''}` },
-    ...(F().sketched_tile ? [{ img: PAPER, cls: 'doc-hand', html: `<p>The tile: a bell under three waves. Blue on white.</p><svg viewBox="0 0 120 110" style="display:block;width:55%;margin:0.5em auto" fill="none" stroke="#2f3f78" stroke-width="2.4" stroke-linecap="round"><path d="M42 20 Q42 8 60 8 Q78 8 78 20 L86 58 L34 58 Z"/><path d="M30 58 L90 58"/><circle cx="60" cy="64" r="4"/><path d="M10 80 q10-8 20 0 t20 0 t20 0 t20 0 t20 0"/><path d="M10 92 q10-8 20 0 t20 0 t20 0 t20 0 t20 0"/><path d="M10 104 q10-8 20 0 t20 0 t20 0 t20 0 t20 0"/></svg>` }] : []),
+    ...(F().sketched_tile ? [{ img: PAPER, cls: 'doc-hand', html: `<p>The tile: a bell in the waves. Blue on white.</p><svg viewBox="0 0 120 110" style="display:block;width:55%;margin:0.5em auto" fill="none" stroke="#2f3f78" stroke-width="2.4" stroke-linecap="round"><path d="M42 20 Q42 8 60 8 Q78 8 78 20 L86 58 L34 58 Z"/><path d="M30 58 L90 58"/><circle cx="60" cy="64" r="4"/><path d="M10 80 q10-8 20 0 t20 0 t20 0 t20 0 t20 0"/><path d="M10 92 q10-8 20 0 t20 0 t20 0 t20 0 t20 0"/><path d="M10 104 q10-8 20 0 t20 0 t20 0 t20 0 t20 0"/></svg>` }] : []),
     ...(F().tongue_sketched ? [{ img: PAPER, cls: 'doc-hand', html: `<p>Lacerda's glass case. 'Not for sale.'</p><svg viewBox="0 0 160 70" style="display:block;width:70%;margin:0.6em auto" fill="none" stroke="#3a3428" stroke-width="2.2" stroke-linecap="round"><circle cx="14" cy="35" r="6"/><path d="M20 35 L28 35"/><rect x="28" y="14" width="40" height="42" rx="7"/><path d="M36 15 L36 55 M60 15 L60 55"/><path d="M68 28 L78 30 L78 40 L68 42"/><path d="M78 32 L140 33 M78 38 L140 37"/><rect x="140" y="29" width="10" height="12" rx="4"/></svg><p>Loop, drum of a bob, collar, long shank, knob. Green in the dents.</p>${F().knows_twin ? '<p>A. says: <i>founders pour twice.</i> The twin is in the Sé reserve. Same pour, same marks. Never rung.</p>' : ''}` }] : []),
     ...(F().founder_order ? [{ img: PAPER, cls: 'doc-hand', html: `<p>Ferreira 1611</p><p>Bastos 1648</p><p>Coutinho 1702</p><p>Sanches 1739</p><p>— ring last to first —</p>` }] : []),
     ...((F().lore || []).length ? [{ img: PAPER, cls: 'doc-hand', html: `<p style="font-family:'IM Fell English',serif;text-align:center">The Bell</p>` +
@@ -106,11 +111,11 @@
     { img: PAPER, cls: 'doc-hand', html: `<div style="font-size:0.62em;line-height:1.45">${S.LYRICS_PT}</div>` },
     { img: PAPER, cls: 'doc-hand', html: `<div style="font-size:0.62em;line-height:1.45">${S.LYRICS_EN}<p style="text-align:right;margin-top:.6em">D.</p></div>` },
   ]);
-  // the Diário de Notícias: weather, football, and a week of tides. Fog day 1 is Monday 23 October 1995,
-  // so today, the ninth day, is Tuesday 31 (the tenth dawn is 1 November, All Saints')
-  const FOG_DAY1 = 23, WEEKDAY = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+  // the Diário de Notícias: weather, football, and a week of tides. The fog came on the night of Monday 6 November
+  // 1995 (Novel I), so day 1 is Tuesday 7 and today, the ninth day, is Wednesday 15 (the tenth dawn is Thursday 16)
+  const FOG_DAY1 = 7, WEEKDAY = ['Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom', 'Seg'];
   S.readPaper = () => {
-    const rows = S.tideRows().slice(0, 9).map((r, i) => `<tr><th>${WEEKDAY[i % 7]} ${i + FOG_DAY1}</th>${r.map(m => `<td>${hm(m)}</td>`).join('')}</tr>`).join('');
+    const rows = S.tideRows().slice(0, 9).map((r, i) => `<tr><th>${WEEKDAY[i % 7]} ${i + FOG_DAY1}</th>${tideCells(r, i)}</tr>`).join('');
     return G.closeup([{ img: PAPER, cls: '', html: `<h3 style="font-family:'IM Fell English',serif;letter-spacing:.08em">DIÁRIO DE NOTÍCIAS</h3>
       <p style="font-size:.75em;margin:.2em 0 .6em">NEVOEIRO CONTINUA SOBRE A CIDADE · Benfica empata em Setúbal · O tempo: frio, nevoeiro cerrado</p>
       <h4 style="margin:.2em 0">Marés · preia-mar e baixa-mar, Cais do Sodré</h4><table class="doc-table">${rows}</table>` }]);
@@ -118,10 +123,9 @@
   // the deduction, in Alan's notebook: the three deaths against the tide table
   S.deductionPage = () => {
     const rows = S.tideRows().slice(0, 9);
-    const deaths = { 1: 192, 4: 938, 7: 241 }; // Ferreira 03:12 (day 2, Tue 24), Bastos 15:38 (day 5, Fri 27), Maria 04:01 (day 8, Mon 30)
-    const html = rows.map((r, i) => `<tr><th>${i + FOG_DAY1}</th>${r.map(m => `<td class="${deaths[i] === m ? 'circled' : ''}">${hm(m)}</td>`).join('')}<td style="font-family:'Homemade Apple',cursive;font-size:.8em">${{ 1: 'Ferreira', 4: 'Bastos', 7: 'M. Coutinho' }[i] || ''}</td></tr>`).join('');
+    const html = rows.map((r, i) => `<tr><th>${i + FOG_DAY1}</th>${tideCells(r, i, true)}<td style="font-family:'Homemade Apple',cursive;font-size:.8em">${DEATHS[i] ? `${DEATHS[i][1]} ${DEATHS[i][2]}` : ''}</td></tr>`).join('');
     return G.closeup([{ img: PAPER, cls: '', html: `<h3 class="doc-hand" style="margin:0">turnings vs. deaths</h3><table class="doc-table">${html}</table>
-      <p class="doc-hand" style="margin-top:.6em">03:12 · 15:38 · 04:01 — every one on a turning.</p>` }]);
+      <p class="doc-hand" style="margin-top:.6em">every one two minutes before a turning.</p>` }]);
   };
   // Ferreira's drawer: a brass four-wheel combination lock. Resolves true when it opens.
   S.drawerLock = function () {
@@ -202,6 +206,6 @@
 
   S.showPhoto = () => G.closeup([{ img: 'close:close_photo1934', cls: 'wide' }]);
   S.showPorthole = () => G.closeup([{ img: 'close:close_porthole', cls: 'square' }]);
-  S.showClocks = () => G.closeup([{ img: 'close:close_clocks', cls: 'land', html: `<div class="doc-tags"><span style="left:11%;top:79%">F. 03:12</span><span style="left:33.5%;top:79%">B. 15:38</span><span style="left:56%;top:79%">C. 04:01</span><span style="left:79%;top:79%">J.C. 18:25</span></div>` }]);
+  S.showClocks = () => G.closeup([{ img: 'close:close_clocks', cls: 'land', html: `<div class="doc-tags"><span style="left:11%;top:79%">F. 03:12</span><span style="left:33.5%;top:79%">B. 13:28</span><span style="left:56%;top:79%">C. 06:01</span><span style="left:79%;top:79%">J.C. 18:23</span></div>` }]);
   S.showBellMark = (text) => G.closeup([{ img: 'close:close_bronze', cls: 'land', html: `<div class="doc-engrave">${text}</div>` }], { auto: 2600 });
 })();

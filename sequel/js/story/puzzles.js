@@ -88,7 +88,7 @@
       intro: 'The Castilians wrote it down. Carmen told it the other way. Same spring, same sea.',
       rows: ['<i>"Women in white singing on the cliffs."</i><br>They were {a}.',
         '<i>"The sea rose black against the wind."</i><br>Not weather: {b}.',
-        '<i>"A miracle of the Baptist,"</i> at noon on Saint John\'s day.<br>It was {c}, at the turn of the year.',
+        '<i>"A miracle of the Baptist,"</i> on Saint John\'s morning.<br>It was {c}, at the turn of the year.',
         '<i>"It did not come again."</i><br>Because {d}.'],
       blanks: { a: ['history', 'harimaguadas'], b: ['history', 'called'], c: ['history', 'magec'], d: ['history', 'cueva'] } },
     { id: 'case_thu', title: 'Who is taking the discs?', done: 'case_thu',
@@ -243,7 +243,7 @@
 
   // ---------------------------------------------------------------- Alan's notes for what's new
   S.NOTES.push(
-    [f => f.folio12, 'Thu. Folio 12, struck from the inquiry: Pedro, a Canario fisherman of Gáldar. The women called it and it would not be aimed; they shut it with Magec at the cave. Nobody asked the women, and the one man who answered for them was taken out.'],
+    [f => f.folio12, 'Thu. Folio 12, struck from the inquiry: Pedro, a Canario fisherman of Gáldar. The women opened the cave and called it, and it would not be aimed; they shut it again with Magec. Nobody asked the women, and the one man who answered for them was taken out.'],
     [f => f.receipt_read, 'Sat. In the lining of the blazer: a mass for the dead of Tasarte, 1966, paid every year. I. M.'],
     [f => f.tasarte_told, 'Sat. Chano: Tasarte, 1966. Montesdeoca\'s bulldozers, Baute\'s grandmother\'s people in the skip. Six hotels circled: targets.'],
     [f => f.vnote_read, 'Sat. Vasco\'s note from Tuesday: the camp listens on Canal 9, on the hour.'],
@@ -251,7 +251,7 @@
     [f => f.radio_lie, 'Sat. From Santa Ana\'s tower, on Lolo\'s radio: Baute says Vasco took the guagua down after the cave. The guagua goes at seven in the morning. He\'s lying.'],
     [f => f.next_known, 'Sat. Doña Pino is next. La Isleta, on the high tide: 19:04.'],
   );
-  { const n = S.NOTES.find(x => /Doña Pino\\'s list|Doña Pino's list/.test(x[1])); if (n) n[1] += ' (Antonio\'s in Caracas. Manuel lives up the hill in Tamaraceite.)'; }
+  { const n = S.NOTES.find(x => /Doña Pino\\'s list|Doña Pino's list/.test(x[1])); if (n) n[1] += ' (Antonio\'s in Venezuela.)'; }
 
   // ---------------------------------------------------------------- Inês, "What now?", for the new steps
   const hint = S.hint;
@@ -295,7 +295,7 @@
     await say('mercedes_folio_2', 'mercedes_folio_3', 'mercedes_folio_4', 'mercedes_folio_5', 'alan_th_folio');
     f.folio12 = true;
   };
-  S.readFolio12 = () => G.closeup([page(`<h3>Pesquisa · 1484 · fol. 12</h3><p>Pedro, Canario, fisherman of Gáldar, baptised, sworn: that he pulled the master Juan de Quintana from the sea on the fourth night.</p><p>That the women in white did not call the sea upon the Castilians alone, but called it, and it would not be aimed, and on the third night it took his own village.</p><p>That they shut it out with Magec, at the cave of the light above Artenara, at noon on the day of the turn. And that the sea will want back the ones he took from it.</p><p style="font-size:0.85em;opacity:0.75">(Struck through, the whole folio, in another ink. In the margin of fol. 13: <i>Nadie preguntó a las mujeres.</i>)</p>`)]);
+  S.readFolio12 = () => G.closeup([page(`<h3>Información de testigos · 1484 · fol. 12</h3><p>Pedro, Canario, fisherman of Gáldar, baptised, sworn: that he pulled the master Juan de Quintana from the sea on the fourth night, from the rocks, having no boat, as none of his people had.</p><p>That the women in white went up and opened the cave, and called the sea upon the ships; and it would not be aimed, and on the third night it took his own village.</p>`), page(`<p>That they shut it out again with Magec, at the cave of the light above Artenara, at noon on the day of the turn. And that the sea will want back the ones he took from it.</p><p style="font-size:0.85em;opacity:0.75">(Struck through, the whole folio, in another ink. In the margin of fol. 13: <i>Nadie preguntó a las mujeres.</i>)</p>`)]);
   // the case: Gail's news gives the last piece (the contract upstairs); then he builds it
   const gdThu = S.gdThu;
   S.gdThu = async function () {

@@ -284,7 +284,7 @@
     fkey: { name: "Key to Ferreira's shop", look: 'alan_look_fkey' },
     tidecard: { name: "Ferreira's tide card", look: () => S.readTideCard() },
     vkey: { name: 'Vitrine key', look: 'alan_look_vkey' },
-    bkey: { name: "Spare key: Prof. H. Bastos, Graça", icon: () => 'key', look: 'alan_spare_bastos' },
+    bkey: { name: "Spare key: Prof. F. Bastos, Graça", icon: () => 'key', look: 'alan_spare_bastos' },
     tongue: { name: () => F().blood ? 'Bell tongue (blooded)' : 'Bell tongue', icon: () => F().blood ? 'tongue_wet' : 'tongue',
       look: () => say(F().blood ? 'alan_look_tongue_wet' : 'alan_look_tongue') },
     knife: { name: "Zé's knife", look: 'alan_look_knife', with: { tongue: () => G.room && G.room.id === 'cistern' ? S.cutPalm() : say('alan_blood_later') } },
