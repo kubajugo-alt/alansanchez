@@ -1810,6 +1810,7 @@ session lived in the session's scratchpad and are gone; everything that matters 
    - **Protected** (the user, the same day: "Vasco's twin ... of the bell and the visit at the teacher's apartment - I
      don't want to lose these"): both play as before. `docs/novel_additions.md` (Game II's additions are in it too) is the overview the user asked for,
      "so that the novel could be adjusted": what each adds, where it goes in the book, what else has to move.
+     `docs/brief_novel_amendments.md` is the brief for a Claude session that makes those amendments in the .docx files.
    - **Kept different**, for the user to rule on: Lacerda throwing the ledger away (novel: he reads it and drowns with it); Inês from Salvador (novels: Setúbal).
    - **Checked:** validator 0 errors; unit tests 69/69; smoke (intro, finale, epilogue). The full playthrough reaches the ending (148 steps).
 

@@ -35,15 +35,15 @@ The games have scenes the final novels don't. All of them stay in the games. Thi
 | Ch. 10 | Vasco's gift of the bronze fragment can stay. It makes the loan the second thing he gives Alan that day. |
 | Ch. 11 | The swap: the twin replaces the weight, and the lump-on-velvet paragraph goes. |
 | Ch. 12 | Vasco rings to warn Alan about the man asking at the Sé. It's stronger now: he has lent him something and still doesn't ask. |
-| Ch. 16 | Nothing has to change: Lacerda still learns he has been robbed when the note crosses the river. In the game he knows sooner: at a quarter past five he looks at the bronze on the velvet and smiles. "It was the wrong tongue. He could wait." |
+| Ch. 11, end | The novel already has this beat: at a quarter past five Lacerda looks at "a lump of brass sitting on blue velvet", and smiles. It becomes a bronze tongue, the wrong one. |
 | Epilogue | The tongue lies on the press "where for a hundred years a two-kilo lump of brass had sat". Reword. In the pit on Thursday, add the truth and the exchange. |
 
 **The decision: when he learns of the twin.** In the book he climbs the tower *before* he sees the case, and goes to the Chiado once.
 
-- **Simplest:** Abílio brings up the twin by himself in Chapter 10, as gossip about Joaquim and a sack. In Chapter 11 Alan sees the velvet, understands, goes back to Vasco, and returns for the music box and the swap.
-- **As in the game:** a first visit to Lacerda, then the tower and the reserve, then a second visit. It is cleaner as a puzzle, but means dividing Chapter 11.
+- **Simplest:** he borrows the twin on the way down from the tower, before he has seen the case. He knows from the ledger that the rite needs the tongue, and asks Abílio where it is. Abílio only knows where its twin is. Alan borrows that, as better than nothing, then finds the real one on Lacerda's velvet with its double already in his jacket, where the brass weight is now. No extra trip, and the only new scene is the reserve.
+- **As in the game:** a first visit to Lacerda, then the tower and the reserve, then a second visit. It is cleaner as a puzzle, but means dividing Chapter 11 on an afternoon that has no spare time.
 
-I'd take the first: Chapter 10 keeps its place and only one scene, the reserve, is new.
+I'd take the first. The brief for the amendments (`docs/brief_novel_amendments.md`) is written that way.
 
 ## 2. The schoolmaster's flat: Professor Bastos in Graça
 
