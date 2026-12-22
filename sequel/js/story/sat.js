@@ -159,7 +159,7 @@
     await T(2000);
     await say('ines_call_sat_2', 'alan_call_sat_2', 'ines_call_sat_2b', 'ines_call_sat_2c', 'alan_call_sat_2b');
     await T(1200);
-    await say('ines_call_sat_3', 'alan_call_sat_3', 'ines_call_sat_4', 'ines_call_sat_5', 'ines_call_sat_6', 'ines_call_sat_7', 'alan_call_sat_4',
+    await say('ines_call_sat_3', 'alan_call_sat_3', 'ines_call_sat_4', 'ines_call_sat_5', 'ines_call_sat_6', 'ines_call_sat_7', 'alan_call_sat_4', 'ines_call_sat_9', 'ines_call_sat_13',
       'alan_call_sat_read', 'ines_call_sat_you', 'alan_call_sat_rules', 'ines_call_sat_last');
     await T(800);
     await say('ines_call_sat_11', 'ines_call_sat_12', 'ines_call_sat_16', 'alan_call_sat_5', 'ines_call_sat_17', 'alan_call_sat_6');

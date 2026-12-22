@@ -751,6 +751,7 @@
     await sinking; await take; await drag;
     F().sinkAt = [x1, y1];
     await G.wait(window.FAST ? 20 : 900);
+    await say('narr_no_floor', 'narr_turned_away'); // Novel I, and what Novel II's cave remembers
     // the water lets go of everything else
     F().ringing = false; F().sinkAt = null;
     if (F().water) sfx('water_drain', 0.9);

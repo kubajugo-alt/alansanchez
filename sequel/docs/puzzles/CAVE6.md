@@ -131,7 +131,8 @@ explain why he removed the disks one by one, each month starting in December".
 
 **The telling.** The Artenara grandmothers keep a telling (a *romance* said at the hearth, never written) of how the
 women put the Sea back to bed: not in one night but over half a year, one stone a moon, from the winter turning to the
-summer turning. Each verse is a moon and a stone. Said in order, it locks; said backwards, word by word at the same
+summer turning. *(Since the final novel: this is the first making of the lock, two thousand years ago, by the island's
+people. In 1483 the women, who knew it by heart, opened the lock themselves and set the stones again.)* Each verse is a moon and a stone. Said in order, it locks; said backwards, word by word at the same
 moons, it unlocks. That is why Baute, who had it from his grandmother in Tasarte, took the discs out **one a month,
 from the night of 20 December**: he was unsaying it at the moons the women said it, in their order. Nobody else knew
 which disc went when: Yeray carried them down in a sack, and the transfer sheets only say "disco de obsidiana".

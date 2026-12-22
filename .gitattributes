@@ -17,3 +17,5 @@ art/review/stills/still_duarte_bed_laugh.jpg -export-ignore
 sequel/ export-ignore
 # Mex Slots (mex/) is a standalone toy, not part of either game
 mex/ export-ignore
+# old takes of lines whose words have changed (scripts/voice_redo.txt)
+audio/voice_stale/** export-ignore

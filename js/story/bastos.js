@@ -165,7 +165,7 @@
         if (s === 'rack') {
           if (onLeft || hand) return show();
           if (lastReel()) { hand = 'last'; return show(); }
-          if (F().bastos_lessons) return show('The lessons. Heard them. The 27th’s box is empty.');
+          if (F().bastos_lessons) return show('The lessons. Heard them. The 11th’s box is empty.');
           hand = 'lesson'; return show();
         }
         if (s === 'left') {

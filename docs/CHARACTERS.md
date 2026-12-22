@@ -29,7 +29,7 @@ current build disagree, the build wins.
 **The timeline that holds it together.** Joaquim born 1912, Amália two
 years later. Joaquim marries 1935. Pedro born 1937. Celeste born 1925. Vicente born
 1943, Tomás 1944: both boys are in the cistern in 1955. Alan born 1958.
-Pedro dies 1967; Eleanor goes home to St. Augustine. Inês born 1962. Vasco born 1957. Joaquim dies ten days
+Pedro, a fisherman, is lost off Cascais in 1962; Eleanor goes home to St. Augustine. Inês born 1961. Vasco born 1957. Joaquim dies ten days
 before the game.
 
 ## Alan Sanches
@@ -38,15 +38,16 @@ before the game.
 |--------|----------------------------------------------------------------------------------------------------------------|
 | Born   | 1958, Lisbon; 37 in 1995                                                                                       |
 | Work   | Owner of Livraria Sanches, Alfama, since Joaquim stepped back; the last Sineiro                                |
-| Family | Father Pedro (d. 1967); mother Eleanor Solana, American, from St. Augustine; raised by his grandfather Joaquim |
+| Family | Father Pedro, fisherman (lost 1962); mother Eleanor Solana, American, from St. Augustine; raised by his grandfather Joaquim |
 | Look   | Leather jacket, a cream suit for occasions, a cigarette when idle                                              |
 | Voice  | Laid-back, quick, warm; ElevenLabs Roger                                                                       |
 
 **Backstory.** Alan's first name is his mother's doing: "Alan" is
 Eleanor's American choice, and it marked him as foreign in every Alfama
-classroom. His father Pedro died in 1967, when
-Alan was nine. Within months Eleanor left Lisbon and left him with
-Joaquim, above the shop. She sent cards, then fewer. He has her number
+classroom. His father Pedro was a fisherman, who went out off Cascais one
+morning in 1962, when Alan was four, and never came back; Alan can't remember
+his face. Eleanor went home, and left him with Joaquim, above the shop. He
+spent the summers of his boyhood with her in Florida, and then he didn't. He has her number
 and hasn't called in two years.
 
 Joaquim raised him kindly and from a distance. He taught Alan books,
@@ -62,7 +63,7 @@ Alfama knows. Nobody has heard him say it.
 
 **Psychology.**
 
-- **Wound:** abandonment at nine, twice in one year: his father by
+- **Wound:** abandonment at four, twice over: his father by
   death, his mother by choice. The lesson he drew: people leave, so
   don't need them.
 
@@ -107,21 +108,24 @@ the Chiado." He ends calling his mother at dawn and waiting on a ladder.
 the Solanas. Her coldness was protection, and in Game 3 he hears it from
 her.
 
+(No novel confirms this paragraph. In Novel III she rings Alan about a bell in
+St. Augustine, knowing only that Joaquim once told her to.)
+
 ## Inês Carvalho
 
 |        |                                                                                                               |
 |--------|---------------------------------------------------------------------------------------------------------------|
-| Born   | 1962, Salvador, Bahia; 33 in 1995                                                                             |
-| Work   | Shop assistant since 1989; doctoral candidate, Faculdade de Letras                                            |
-| Thesis | *The Widows of 1755*, six years in progress                                                                   |
+| Born   | 1961, Salvador, Bahia; 34 in 1995                                                                             |
+| Work   | Shop assistant since 1990; doctoral candidate, Faculdade de Letras                                            |
+| Thesis | *The Widows of 1755*, five years in progress; after the cistern she tears up 200 pages and writes about the bell-founders (Novel III)                                                           |
 | Look   | Black blazer over a band tee, high-waisted jeans, heels, gold hoops                                           |
 | Voice  | Precise, quick, teasing; ElevenLabs Taciana                                                                   |
 
 **Backstory.** Her father worked at a chemical works, her mother
 cleaned offices. She was the first in her family at
 university and has never quite believed she's allowed to be there. In
-1989, broke, she answered a handwritten card in the shop window. Joaquim
-hired her in five minutes and spent six years treating her as the
+1990, broke, she answered a handwritten card in the shop window. Joaquim
+hired her in five minutes and spent five years treating her as the
 granddaughter who listened. He told her about Amália, about books, never
 about bells. She loved him.
 
@@ -178,7 +182,7 @@ hiding in his life and finish her own.
 |-----------|-------------------------------------------------------------------------------------------|
 | Born      | 1957, Braga; 38 in 1995                                                                   |
 | Work      | Curator of the Sé treasury and director of the cloister dig, employed by the Patriarchate |
-| Education | Seminary from 12 to 20; history at Coimbra; nine years in Rome, doctorate on bell baptism |
+| Education | Seminary from 12 to 20; history at Coimbra; Rome, the Gregorian (1983–87), doctorate on bell baptism |
 | Family    | Notary father, a mother at Mass every morning, four older sisters; only Teresa knows      |
 | Voice     | Warm, quick, breathless when excited about the past                                       |
 
@@ -190,8 +194,10 @@ of celibacy to hide something he'd never been allowed to name.
 
 In Rome, digging in the catacombs and at Ravenna, he loved a man for the
 first time: Lorenzo, a restorer. When the Patriarchate offered him the
-Sé in 1990, he came home and left Lorenzo behind. He has never forgiven
-himself, and never told his mother.
+Sé, he came home in 1987 and left Lorenzo behind. He has never forgiven
+himself, and never told his mother. (The novels: nine years without a word to
+Lorenzo by 1996, so he left Rome in 1987, after four years at the Gregorian,
+1983-87.)
 
 **Psychology.**
 
@@ -307,7 +313,7 @@ and his father.
 |------------|--------------------------------------------------------------------------|
 | Born       | 1912, Alfama; drowned ten days before the game, aged 83                  |
 | Work       | Bookseller, founder of Livraria Sanches; the Sineiro before Alan         |
-| Family     | Wife Graça; son Pedro (d. 1967); grandson Alan                           |
+| Family     | Wife Graça; son Pedro (lost 1962); grandson Alan                           |
 | Present as | His ledger, his cipher, his 1955 page, the fado, other people's memories |
 
 **Backstory.** As a boy Joaquim rang the Sé bells beside Abílio and fell
@@ -505,7 +511,7 @@ Maria Coutinho, the cold-open victim; Celeste's godson.
 **Backstory.** His father was lost at sea when he was a boy **(new)**,
 and his mother raised him on fish sold from a basket. He took the boat
 at sixteen. He has had men before, discreetly, never anyone from the
-quay **(new)**. Before dawn yesterday (Monday 30 October) his mother
+quay **(new)**. Before dawn this morning (Wednesday 15 November) his mother
 drowned in a locked room, and a blue tile appeared in his bunk. He didn't know he was a founder.
 
 **Psychology.** Wound: the sea took his father and now his mother.
@@ -624,29 +630,31 @@ last words weren't a prayer to the sea but a release for his son.
 "Vicente, let it go." He is the proof that the Lacerdas could have
 stopped, and the reason the finale works.
 
-### Pedro Sanches (1937–1967)
+### Pedro Sanches (1937–1962)
 
 Alan's father, Joaquim's only son. Warm, restless, the one Sanches who
 wanted to leave Lisbon; he met Eleanor when she came to Lisbon as a
-young woman. He served in the navy during the colonial wars and was lost
-at sea off Guinea in 1967, when Alan was nine. No body came home. The
+young woman. He became a fisherman, went out off Cascais one morning in
+1962, when Alan was four, and never came back. No body came home. The
 sea took the Sineiro's son without any bell at all, and Joaquim read it
 as a judgement **(new)**. His silence about it is part of what Alan
 inherited.
 
 ### Eleanor Solana
 
-Alan's mother, an American from St. Augustine, Florida. Her mother's mother
-sent her to Lisbon in 1957 to marry into a founder line and bear "a
-child of both bloods". She fell in love with Pedro anyway. When he died,
-she understood what the Solanas wanted from her son, and she left Alan
-with Joaquim to keep him out of their reach, knowing he would hate her
-for it. Her coldness was protection.
+Alan's mother, an American from St. Augustine, Florida. She met Pedro in
+Lisbon in 1957, and when he was lost she went home and left Alan with
+Joaquim; he spent his boyhood summers with her. She knew nothing of the
+bells except one thing Joaquim told her: if the bell in the Castillo's
+watchtower ever rang, she was to call whichever Sanches was left. She
+thought he was a crazy old man (Novel III). *The older idea, that her
+grandmother sent her to marry a founder and that her coldness was
+protection, is ruled out by Novel III.*
 
-She went back to St. Augustine, where she lives in 1995, and in the
-sequel she is married to Ambrose Pell. Alan has her number and hasn't
+She lives in St. Augustine in 1995. (Her marriage to Ambrose Pell is an old
+proposal; no novel has it.) Alan has her number and hasn't
 called in two years. The dawn phone call is the start of a
-reconciliation; in Game 3 he hears the truth from her. **Fix in the
+reconciliation. **Fix in the
 bible:** the cast table gave her number in the wrong city; it should be
 St. Augustine.
 
@@ -703,10 +711,10 @@ piece Alan uncovers moves him from avoidance to commitment.
 | Abílio    | Company                                      | Nothing; he shouts everything               | The founders' order                                       |
 | Teixeira  | Permission                                   | That he's never done this before            | The Ferreira key                                          |
 | Duarte    | Someone who listens                          | That he never waits for anyone              | The song, Amália's message, the lyrics sheet              |
-| Zé        | To be left alone, and not to be              | That he's had men before                    | His knife, a sardine, Lacerda's jacket                    |
+| Zé        | To be left alone, and not to be              | That he's had men before                    | His knife, a sardine                                      |
 
-**Settled:** Pedro was lost at sea in the colonial wars; Eleanor's
-version is protective, and she lives in St. Augustine in 1995; Alan is
+**Settled:** Pedro was a fisherman, lost off Cascais in 1962 (the novels; this
+replaces the colonial wars); Eleanor lives in St. Augustine in 1995; Alan is
 his legal name, chosen by his mother. **Still open:** which **(new)**
 details above you want to keep.
 
@@ -723,5 +731,5 @@ wherever it refers to Celeste.
 used it in anger, she says "Alan Sanches" instead.  
 3. Alan's mother lives in St. Augustine, Florida. Fix any reference to
 her number or home being anywhere else.  
-4. Alan's father Pedro was lost at sea in the colonial wars in 1967. Fix
-any line that contradicts this.
+4. Alan's father Pedro, a fisherman, was lost off Cascais in 1962, when Alan
+was four (the novels). Fix any line that contradicts this.

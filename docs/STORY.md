@@ -8,7 +8,7 @@ v2 grows the game from three chapters and nine rooms to five chapters and fourte
 
 The main changes:
 
-- **Lore holes closed.** The blood rule, the purpose of the tongue, why Lacerda spared Alan, why the ledger distracts him and why the 1955 fog ended are now explained and planted early (see Lore).
+- **Lore holes closed.** The blood rule, the purpose of the tongue, why Lacerda spared Alan, and why the 1955 fog ended are now explained and planted early (see Lore).
 
 - **Every v1 seed is paid off.** The 1955 drawer, Ferreira's clocks, the music box, Rui's mother, Tomás's "Yes. I know.", "fools twice over", the phone number, the sea-monster tile and Pessoa all now lead somewhere.
 
@@ -40,11 +40,11 @@ This pass records the game as it is built; no story was invented. The walkthroug
 
 - **Chapter II.** Ferreira's desk drawer (lock 0312) holds the tide card; the bath and the laundry remark recorded; Celeste's Maria and cream-suit beat; Rui's news about the withdrawn complaint.
 
-- **Chapters IV and V.** Zé's romance, Rosa's dig and the quay after the boat; the required calls to Rui and Vasco; the cistern lines as played (the ledger's last page, Lacerda's father, he doesn't fight the water); a clean rite now costs three marks; no Rui with coffees at dawn.
+- **Chapters IV and V.** Zé's romance, Rosa's dig and the quay after the boat; the required calls to Rui and Vasco; the cistern lines as played (rewritten since: Lacerda throws the ledger away and races Alan for the hand on the bell; V.4); a clean rite now costs three marks; no Rui with coffees at dawn.
 
 - **Endings.** The epilogue order as built (post-credits pictures before the phone call); the vignette texts; Thursday without the twin.
 
-- **The date.** The date is fixed as Tuesday 31 October 1995: fog day 1 is Monday 23 October, Maria drowns at 04:01 on Monday 30 (day 8), and the game ends at dawn on Wednesday 1 November, All Saints' Day, the anniversary of 1755. The Diário's tide rows read Seg 23 to Ter 31.
+- **The date (moved to the final novel's).** Joaquim dies on Sunday 5 November 1995 and the fog comes in on the Monday night. Fog day 1 is Tuesday 7 November; the game is day 9, **Wednesday 15 November 1995**, and Maria drowned at 04:01 that same morning. It ends at dawn on **Thursday 16 November, an ordinary Thursday**, with no feast and no funeral. (Until this change the game ran on 31 October and ended on All Saints' Day.) 1755 keeps its All Saints'. The Diário's tide rows read Ter 7 to Qua 15.
 
 - **Tables.** Cast (Vasco, Teixeira, Duarte added), Locations (nineteen rooms), Structure, map unlocks, Items (twenty-six, the magnifier on the desk, the brass weight gone), Flags, Alan's line tables (retired ids replaced: alan_wake, alan_wheel_wrong, alan_glacier; lacerda_mine and alan_answers are retired and rui_coffee_back no longer plays; alan_ledger plays again, after narr_reading and before narr_still), Production decisions 4, 12 and 14 corrected, 15 to 18 added. Humour rule 7: Lacerda's threat about Vasco is cut from the build.
 
@@ -58,7 +58,7 @@ He is the last of the Sineiros, the bell-founder line whose blood keeps an ancie
 
 **Logline:** a man who never leaves his shop has one day to finish what his grandfather started, before the sea walks into Lisbon a second time.
 
-**The day at a glance:** the game runs from 11:00 on the ninth day, Tuesday 31 October 1995, to dawn on the tenth, Wednesday 1 November, All Saints' Day. The river "turns" (slack water) four times a day, and the murders happen at the turnings. The two that matter are 18:25 (Zé Coutinho's death, if Alan is late) and 00:35 (high water, when the cistern opens and Lacerda performs the rite).
+**The day at a glance:** the game runs from 11:00 on the ninth day, Wednesday 15 November 1995, to dawn on the tenth, Thursday 16 November. The river "turns" (slack water) four times a day, and the murders happen at the turnings. The two that matter are 18:25 (Zé Coutinho's death, if Alan is late) and 00:35 (high water, when the cistern opens and Lacerda performs the rite).
 
 ## Tone and style
 
@@ -166,8 +166,8 @@ Only a founder can ring the bell, forward or backward. Any founder who knows the
 | 1936    | Joaquim marries "a sensible woman", Alan's grandmother Graça. Their son, Alan's father, is born in 1937.                                                                                                                                                                                                                                                                 |
 | 1955    | The tongue resurfaces in an estate sale. Afonso Lacerda raises the fog. Joaquim (43) and altar boy Tomás (11) go down into the cistern. Afonso drowns in his own water in the struggle. Joaquim has the tongue and the bell in front of him, and runs. Vicente, Afonso's son (12), watches. The fog lifts on the tenth dawn. Police file the drownings as "unexplained". |
 | 1956 on | Tomás swears to keep the Carmo grate locked and becomes its priest. Joaquim hides the tongue and never speaks of it. He deposits the Brotherhood's papers and the tongue's unconsecrated twin in the Sé reserve, on Abílio's advice.                                                                                                                                                                                                                                                     |
-| 1958    | Alan is born. His father dies when Alan is nine; his mother goes home to St. Augustine, Florida. Joaquim raises him above the shop.                                                                                                                                                                                                                                                           |
-| 1995    | Vicente Lacerda (52) kills Joaquim (83) and takes the tongue. Nine days of fog, from Monday 23 October. Alan is 37. Today is the ninth day, Tuesday 31 October; the tenth dawn is All Saints' Day.                                                                                                                                                                                                                                                      |
+| 1958    | Alan is born. His father Pedro, a fisherman, goes out off Cascais one morning in 1962, when Alan is four, and never comes back. His mother goes home to St. Augustine, Florida; Joaquim raises him above the shop, and he spends the summers of his boyhood with her.                                                                                                                                                                                                                                                           |
+| 1995    | Vicente Lacerda (52) kills Joaquim (83) and takes the tongue. He dies on Sunday 5 November. Nine days of fog, from Tuesday 7 November. Alan is 37. Today is the ninth day, Wednesday 15 November; the tenth dawn is Thursday 16 November.                                                                                                                                                                                                                                                      |
 
 ## Cast
 
@@ -191,7 +191,7 @@ Eleven speaking roles in the v2 plan: seven returning, four new. The build adds 
 | Character                  | Role                                                           | Voice (to audition)                | Wants                                               | Secret or wound                                                                          | Arc                                                                                                                        |
 |----------------------------|----------------------------------------------------------------|------------------------------------|-----------------------------------------------------|------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------|
 | Dona Celeste Mendonça (70) | Rui's mother; washerwoman at the Alfama lavadouro; Zé's godmother | Older, earthy, warm female         | For Rui to eat properly; for the river to calm down | Saw Joaquim and the boy come up from the Carmo at dawn in 1955 and never told the police | Lore source (II): the river breathes, the tiles are "the sea in clay", bronze breaks them. Leads Alan to Zé's boat (IV).   |
-| Zé Coutinho (34)           | Fisherman at Cais do Sodré; son of victim Maria Coutinho       | Gruff, low male                    | To be left alone with his grief                     | Didn't know he was a founder. A tile appeared in his bunk this morning.                  | Saved at the 18:25 turning (IV); a fierce moment in the cabin, with Zé in charge. Gives Alan his knife and a sardine. Pulls a cream linen jacket from the Tagus (post-credits). |
+| Zé Coutinho (45)           | Fisherman at Cais do Sodré; son of victim Maria Coutinho       | Gruff, low male                    | To be left alone with his grief                     | Didn't know he was a founder. A tile appeared in his bunk this morning.                  | Saved at the 18:25 turning (IV); a fierce moment in the cabin, with Zé in charge. Gives Alan his knife and a sardine. Pulls a cream linen jacket from the Tagus (post-credits). |
 | Sr. Abílio (81)            | Last hand bell-ringer at the Sé cathedral                      | Loud, cracked old male             | Someone to talk to who isn't a bell                 | Rang with Joaquim as boys; deaf from sixty years of bells                                | Reads notes Alan writes in his notebook; explains the founders' blood, shows him the four founder bells and the order they were cast, and reads the sketch of the tongue (III). |
 | Sr. Ferreira (posthumous)  | Clockmaker, first victim                                       | (none; his notes are read by Alan) | (none)                                              | Made locks for all four founder families and for Lacerda's glass case                    | His sealed workshop is a room in Ch. II. His tide clock and his tide card reveal the pattern.                              |
 
@@ -201,7 +201,7 @@ Eleven speaking roles in the v2 plan: seven returning, four new. The build adds 
 |----------------------------|----------------------------------------------------------------|------------------------------------|-----------------------------------------------------|------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------|
 | Dr. Vasco Teles            | Curator of the Sé treasury, digging the Sanches casting pit in the cloister | Jarnathan, warm            | Someone who cares about his work                    | Saw Inês in the glass of a find tray during the heist and said nothing; withdrew his own complaint | Robbed by charm (I); lends Alan the twin and nearly kisses him (III); a phone call before the cistern (V); Thursday, the truth and the reserve (epilogue). |
 | Officer Teixeira           | Constable at the Judiciária, on the phone to his mother        | Erby, nerdy                        | Permission                                          | Has never done anything his mother wouldn't approve of                                    | Guards the evidence bag and is flirted round to the wall (I); brings the Ferreira key to the shop (II), and Alan may take him upstairs. |
-| Prof. Henrique Bastos (posthumous) | Retired anthropologist (Univ. of Lisbon), sea myths and the occult; second founder victim | Paulo Silva, European Portuguese, on tape | (none) | Studied his own family's legend for forty years without believing it | Explains the bell on his lecture tapes; his last tape names "the Sanches boy" (II.3b). |
+| Prof. Fernando Bastos (posthumous) | Retired schoolmaster (history, thirty years), sea myths and drowned cities; widower, his daughter died in 1971; second founder victim | Paulo Silva, European Portuguese, on tape | (none) | Studied his own family's legend for forty years without believing it | Explains the bell on his lecture tapes; his last tape names "the Sanches boy" (II.3b). |
 | Duarte                     | Amália's guitarist at the Taberna da Saudade                   | (his own lines, "guitar")          | Someone who listens                                 | Never waits for anyone                                                                    | Won't play for the song until Alan listens (I); brings Amália's message to the shop, and Alan may take him upstairs; his song "Meu Lindo Guarda-Livros" (III). |
 
 ## Locations
@@ -536,11 +536,11 @@ While Alan is at the station after the heist, he can also ask about the Sé (**a
 
 Full script, objects and myths: `docs/bastos_level.md` (approved). Code: `js/story/bastos.js`.
 
-On Ferreira's key board, beside Lacerda's vitrine spare, hangs a spare tagged "Prof. H. Bastos · Graça" (**alan_spare_bastos**: "The second name on Grandfather's list. Ferreira cut his keys too."). Back in the shop, Inês sees it and recognises the name: Henrique Bastos, the anthropologist she quoted in her thesis (**ines_bastos_1**), and she's coming (**ines_bastos_2**). The map gains "Graça · Prof. Bastos". Inês is in the flat with Alan (talking to her gives the flat's hints) and back in the shop afterwards.
+On Ferreira's key board, beside Lacerda's vitrine spare, hangs a spare tagged "Prof. F. Bastos · Graça" (**alan_spare_bastos**: "The second name on Grandfather's list. Ferreira cut his keys too."). Back in the shop, Inês sees it and recognises the name: Fernando Bastos, the retired schoolmaster she quoted in her thesis (**ines_bastos_1**), and she's coming (**ines_bastos_2**). The map gains "Graça · Prof. Bastos". Inês is in the flat with Alan (talking to her gives the flat's hints) and back in the shop afterwards.
 
 The flat: a bright top-floor study and living room, fog in the windows, the collection knocked off its shelves by someone looking for "the old seal". **Puzzle II-F: the collection.** Eight objects, each with the book whose spine carries its drawn motif (a close-up: objects above, books below; pick one of each). Wrong pairs: **alan_match_wrong_1..3** in turn. Right: Inês reads the myth, Alan answers. Gran Canaria before the conquest (the Tara idol and a pintadera; the harimaguadas struck the sea until it answered; "a mark is a name the sea can read"), Ys, Rán ("the sea does not kill, it collects"), the Japanese tide jewels, Utnapishtim, Matsya, Deucalion ("every flood ends in a bargain"), Iemanjá (Inês's avó: "you don't bargain with Iemanjá"). The glass case by the desk stays locked (**ines_bastos_case_locked**: "A man who files the sea by its book spines doesn't hide his key under the mat."). With the last book back, a small brass key slides from its pages (**narr_bastos_case**). Then, before the tapes, Inês puts the eight together (**ines_sea_1..7**, **alan_sea_1..4**): eight peoples who never met wrote down the same thing: the sea is someone, older than any god they gave it, and it keeps rules. Call it and it answers; it doesn't kill, it collects what's owed; it warns first; it obeys whoever holds the right thing. Alan, quiet: "...And we've had nine days of fog." Inês: "That's the warning, Alan. We're in the dream part." The key opens the case (**alan_bastos_case_open**): his last index card, "Every people that lived by the sea kept a debt to it."
 
-**Puzzle II-G: the recording riddle.** The recorder close-up: nothing threaded. A reel from the rack onto the left spindle, the tape through the head, onto the take-up reel, Play (out of order: **alan_thread_wrong_1..3**). The lecture tapes (Bastos's own voice): bells baptised like children and rung against the storm; the Brotherhood had theirs baptised **in the sea, to call back their drowned**; the sea answered by coming itself, in the three waves of 1 November 1755: "It did not bring their husbands home. It came to collect more." A bell baptised in the sea is a summons, not a shield; the godparent's family commands the water; whoever rings it again, hoping for the dead, gets the same answer; a baptism is undone by renouncing. The box "27 de Outubro" is empty, a rose drawn on its label: the reel is hidden in Iemanjá's boat on the shelf. His last tape (midday on Friday 27 October): a collector came with a gift, a tile, a bell under three waves; "Find the Sanches boy. Tell him the bell must say no."; "And now I am going to lie down. Only for a minute." (He died in bed in his siesta at 15:38, as Rui says.) The notebook gains a page, **The Sea**. Flag: bastos_done; the shop's Chapter II end waits for it. In Chapter III, with the tapes heard, Alan asks Tomás only who stood godparent (**alan_ask_tomas_godparent**), and Tomás answers with **tomas_godparents**. (If Alan has not taken the spare, Inês's hint: **ines_hint_spares**.)
+**Puzzle II-G: the recording riddle.** The recorder close-up: nothing threaded. A reel from the rack onto the left spindle, the tape through the head, onto the take-up reel, Play (out of order: **alan_thread_wrong_1..3**). The lecture tapes (Bastos's own voice): bells baptised like children and rung against the storm; the Brotherhood had theirs baptised **in the sea, to call back their drowned**; the sea answered by coming itself, in the three waves of 1 November 1755: "It did not bring their husbands home. It came to collect more." A bell baptised in the sea is a summons, not a shield; the godparent's family commands the water; whoever rings it again, hoping for the dead, gets the same answer; a baptism is undone by renouncing. The box "11 de Novembro" is empty, a rose drawn on its label: the reel is hidden in Iemanjá's boat on the shelf. His last tape (midday on Saturday 11 November): a collector came with a gift, a tile, a bell under three waves; "Find the Sanches boy. Tell him the bell must say no."; "And now I am going to lie down. Only for a minute." (He died in bed in his siesta at 15:38, as Rui says.) The notebook gains a page, **The Sea**. Flag: bastos_done; the shop's Chapter II end waits for it. In Chapter III, with the tapes heard, Alan asks Tomás only who stood godparent (**alan_ask_tomas_godparent**), and Tomás answers with **tomas_godparents**. (If Alan has not taken the spare, Inês's hint: **ines_hint_spares**.)
 
 ### II.4 The shop
 
@@ -730,13 +730,15 @@ Then the chapter card's Lacerda beat (below). When Alan comes back in with two c
 
 17:15–18:25. Alan discovers there is one more founder, that Lacerda already knows, and that he has an hour. Rooms: shop, cais, boat (deck and cabin). The harbour clock advances at each major step (17:40, 18:05, 18:20, 18:25); it is a dramatic clock, not a real-time fail.
 
-**narr_ch4_card**: "Every family keeps a page it doesn't read. The Sanches family had kept theirs for two hundred years, stuck shut with salt."
+**narr_ch4_card**: "Every family keeps a page it doesn't read. The Sanches family had kept theirs shut for forty years, stuck with salt."
 
 ### IV.1 The shop
 
 If Duarte stayed, Alan comes back in with two coffees and finds him charming Inês (III.5). Inês has steamed the back pages apart. They are the founders' genealogy: four lines traced from 1755, most ending in the nineteenth century, a few kept alive in Joaquim's hand (**ines_genealogy**). The Coutinho entry is the last thing he wrote:
 
 > Maria Coutinho, fishwife, Madragoa. Her son José, no father registered, fisherman, the *Maria Fé*, Cais do Sodré. I have told Maria. I have not told the boy. J.S., 1994.
+
+Under the Sanches line, in the same hand, Joaquim has written of Alan: "Raised by me. Knows nothing. / Let him not know. Let him sleep." **alan_let_him_sleep**: "\[reading, quietly\] 'Raised by me. Knows nothing. Let him not know. Let him sleep.' \[pause\] Thirty-seven years. I thought it was just who I was." (the final novel). The other founders on the page: Augusto Ferreira; Fernando Bastos, whose daughter died in 1971.
 
 With saw_jc_clock set: **alan_jc_click**: "J.C. José Coutinho. Lacerda has a clock for him, and it says twenty-five past six." **ines_time**: "It's twenty past five, Alan." If Alan met Celeste in II.2, he adds: "Maria's boy. Celeste washes his sweaters. Zé." Without the clock: **alan_jc_unknown** ("The next turning is twenty-five past six.").
 
@@ -916,31 +918,31 @@ Stone steps end on a ledge above black-green water. The Drowned Bell hangs on a 
 
 - Talking to him while watched: **lacerda_patient** ("Patient.").
 
-**Puzzle V-B: the rite.** Five steps, each drawing on a different chapter.
+**Puzzle V-B: the rite.** Five steps, each drawing on a different chapter. (This is the finale as it plays: the author's rewrite, in which the ledger doesn't distract Lacerda. The older version, where he knelt and read it to the end, is gone; the novel keeps something nearer to that one, see "Where the game differs from the novel".)
 
-1.  **Distract him (ledger, Ch. I).** Inês: "Give him the ledger, Alan. The last page. He's waited forty years for it." (**ines_page**) On it, in Joaquim's hand: "Afonso Lacerda's last words, as the water rose, were for his son: 'Vicente, let it go.' J. S." Give the ledger to Lacerda: **alan_offer**: "You want the founders? Here. Every line you missed. Two hundred years. In my grandfather's hand." **lacerda_cant**: "Cipher. Of course. Joaquim, you careful old man." **alan_seven**: "The rite's in cipher. The founders' names aren't. Start at the back." Lacerda kneels on the drowned step with his torch, reading, his back to the bell (**lacerda_ledger**, **lacerda_read_1**, **lacerda_read_2**). He reaches the last page (**lacerda_read_father**): "'Afonso Lacerda's last words, as the water rose, were for his son.' '...Vicente, let it go.'" Then, barely audible (**lacerda_read_after**): "...He never said that to me. He said it to Joaquim." Inês, low (**ines_page_this**): "That's the page, Alan. The one about his father." Only then is Lacerda distracted (lacerda_distracted) and the bell can be struck. He is a collector before he is a killer.
+1.  **The ledger (Ch. I).** Give it to him and he has no use for it: **lacerda_toss**: "\[turning it over, bored\] Joaquim's diary. I wrote the rite he was hiding from, Senhor Sanches. I don't need his book. I need his hand." It goes into the water.
 
-2.  **Free Inês (knife, Ch. IV).** **alan_ask_lamp**: "I can't strike what I can't see, and I need both hands. Let her hold the lantern." **lacerda_lamp_ok**, not looking up: "By all means. Cut her loose. The water answers to me, Senhor Sanches. Where would she go?" Use the knife on the ropes. **ines_free**: "You took your time." **alan_cat**: "I had a cat to bribe."
+2.  **Free Inês (knife, Ch. IV).** **alan_ask_lamp** / **lacerda_lamp_ok**: he lets it happen, sure the water is his. **ines_free**: "You took your time." **alan_cat**: "I had a cat to bribe." Then, under her breath, the rule from Bastos's tapes: **ines_whisper**: "\[low, fast\] Bastos, Alan. It obeys the hand on the bell. Not him. Yours."
 
-3.  **Light the bell (lantern, Ch. V).** Give the lantern to Inês. She takes it out along the walkway and holds it up (**ines_lantern**: "I've got it. Go on, Alan. Ring."); the four foundry marks appear in the carved waves (**narr_bell_lit**). Without the light, using the bell gives "Too dark, and I need both hands."
+3.  **Light the bell (lantern, Ch. V).** Give the lantern to Inês. She takes it out along the walkway and holds it up (**ines_lantern**); the four foundry marks appear in the carved waves (**narr_bell_lit**).
 
-4.  **Blood on the bronze (rite, Ch. III).** Use the knife on Alan (or on the tongue). **ines_no**: "Alan..." **alan_papercut**: "Paper cut. I've had worse from Camões." The tongue is now wet; its icon and name change ("Bell tongue (blooded)").
+4.  **Blood on the bronze (rite, Ch. III).** Use the knife on Alan (or on the tongue). **ines_no**, **alan_papercut**: "Paper cut. I've had worse from Camões." The tongue is now wet; its icon and name change ("Bell tongue (blooded)").
 
-5.  **Ring it backward (order, Ch. III).** Use the tongue on the four marks: Sanches, Coutinho, Bastos, Ferreira. Alan walks out to the bell's platform to strike.
+5.  **Ring it backward (order, Ch. III).** Sanches, Coutinho, Bastos, Ferreira, from the bell's platform.
 
-**The water meter during step 5.** The first correct strike makes a sound like a breath drawn in (**alan_strike_1**: "Last to first, Grandfather."). Lacerda assumes the founding order and hears what he wants to hear: "Good. I can feel it in the stone." / "Yes... yes. The river is listening." / "One more, Senhor Sanches. One more, and it is mine."
+**The race during step 5.** The first right strike (**alan_strike_1**: "Last to first, Grandfather.") tells Lacerda what this is. **lacerda_ferreira**: "\[very still\] Ferreira first, I said." He calls the water; it rises to his hand, turns to the bell and sinks back. **lacerda_listening**: "\[slowly\] ...It's listening to you. \[beat\] Then I'll take the hand." He comes along the walkway on a swell of the water, a stage nearer at each strike, or on his own if Alan waits. After the second, Inês stands in his way (**ines_block**: "\[planting herself, lantern high\] You'll have to go through me." **lacerda_gladly**: "Gladly.") and the water flings her into the pool, where she keeps the lantern up and lit. After the third he sends the water at Alan's ankles (**lacerda_take**), and it stops. If he reaches the platform before the fourth, he has the hand, and the water takes Alan.
 
-| Event                                                                    | Waterline                                                       |
-|--------------------------------------------------------------------------|-----------------------------------------------------------------|
-| Each of the first three correct strikes                                  | +1                                                              |
-| A wrong strike (the bell rings forward; the city's bells answer faintly) | +2 (**alan_wrong_strike**: "Wrong number." **lacerda_lovely**: "Lovely. Again.") |
-| Six marks reached                                                        | The water takes Alan; restart from step 5 with steps 1–4 kept   |
+| Event | Waterline |
+|---|---|
+| Each of the first three correct strikes | +1 |
+| A wrong strike (**alan_wrong_strike**: "Wrong number." **lacerda_lovely**: "Lovely. Again.") | +2 |
+| Six marks reached, or Lacerda on the platform | The water takes Alan; restart from step 5 with steps 1–4 kept |
 
-A clean rite costs three marks, so the player can make exactly one mistake. Inês calls out the next step if the player hesitates for 20 seconds (hint, not an answer: "Last to first, Alan. Who came last?").
+A clean rite costs three marks, so there is room for one mistake.
 
-**The silence.** **alan_ringback**: "I never rang anyone back in my life, Grandfather. Let's start with you." On the fourth strike the bell un-rings (**narr_ring**): the sound is pulled backward out of the air. **lacerda_realise**: "That was... backward. You rang it backward. All of it!" He doesn't fight it. He goes back to the ledger. **narr_renounce**: "The bell renounced the sea. And the sea, like any creditor, went looking for the man who had signed for the debt." The water rises around Lacerda alone, to his knees, his chest, his mouth, and he goes under with the ledger in his hands (**narr_end_1**). **narr_reading**: "He didn't fight the water. He was still reading." **alan_ledger**, quietly, after a silence (no joke, no score): "Some books should go with their readers." The fog is drawn down the steps like a breath, and the water stops obeying (**narr_silence**); five seconds of nothing, then the theme.
+**The silence.** **alan_ringback**: "I never rang anyone back in my life, Grandfather. Let's start with you." On the fourth strike the bell un-rings (**narr_ring**): the sound is pulled backward out of the air. **lacerda_come**: "\[to the water\] Come. \[beat\] Come. COME!" Nothing answers him. **narr_renounce**: "The bell renounced the sea. And the sea, like any creditor, went looking for the man who had signed for the debt." **alan_let_go**: "\[quietly\] Let it go, Vicente." (his father's last words, from the ledger's last page). He goes under (**narr_end_1**).
 
-**narr_still**: "The water goes still, and clear. The bell hangs silent, tongueless again. The tongue lies on the ledge, cold at last. Alan pockets it anyway. Old habit." **ines_end**: "Alan... the fog. Can you feel it? It's lifting." **alan_end**: "Come on. Let's go and see what the city looks like." On the way up she asks why he smells of tar and a fisherman's sweater (**gag_ines_2**).
+Then the water clears, as in the novel. **narr_no_floor**: "For a moment the black water went clear, and there was no floor. The steps went down below it, one, two, three, and kept on going down." **narr_turned_away**: "And far, far below, something enormous, which had listened for two hundred and forty years at a door in a cellar, heard it close. It did not look at him. It turned away." **It never looked at Alan**: he doesn't know why it let him go, and Game II builds on that. The water stands no higher than his knees. The fog is drawn down the steps like a breath (**narr_silence**); five seconds of nothing, then the theme. **narr_still**, **ines_end**: "Alan... the fog. Can you feel it? It's lifting." **alan_end**: "Come on. Let's go and see what the city looks like." On the way up she asks why he smells of tar and a fisherman's sweater (**gag_ines_2**).
 
 ### V.5 Up into the tenth morning
 
@@ -980,18 +982,18 @@ A sequence of paintings with narration, the morning of the tenth day, each dippi
 
 3.  **The shop.** The bronze tongue sits on the bookbinding press, holding down the Camões nobody bought. "It was only visiting. It had an appointment at the Sé, on Thursday." Inês is writing page forty-one (**narr_epi_shop2**).
 
-4.  **The telephone** (after the vignettes and the post-credits pictures, below). Alan opens his notebook to the number he was afraid to call. **narr_call**: "His mother answered on the second ring. He said, 'Mãe, it's me,' and then, for once, he didn't make a joke."
+4.  **The telephone** (after the vignettes and the post-credits pictures, below). Alan opens his notebook to the number he was afraid to call. **narr_call**: "(his mother answers before it can ring a second time; he doesn't make a joke)"
 
 ### Optional vignettes
 
-Played after still 3 if their flags are set. The order in the build: the city, the Judiciária, the shop, the box, the full Taberna, the quay, Zé's net (post-credits), Abílio's bells, the fifth clock (post-credits), the phone call, Thursday.
+Played after still 3 if their flags are set. The order in the build: the city, the Judiciária, the shop, the box, the full Taberna, the quay, Abílio's bells, the fifth clock (post-credits), the phone call, Thursday.
 
 | Flag                               | Vignette                                                                                                                           |
 |------------------------------------|------------------------------------------------------------------------------------------------------------------------------------|
 | amalia_box (with rui_called)       | Rui returns the music box to Amália "from the estate of an unknown person". She winds it and doesn't sing along.                   |
 | amalia_night                       | That evening the Taberna is full, and for the first time in her life Amália sings "O Sino Afogado" to a full room. Alan buys the ginjinhas. |
 | ze_saved (always set)              | Celeste on the quay, handing Zé a clean sweater, and asking, very innocently, whether the bookseller would be needing his boat rocked again. Zé goes the colour of a boiled prawn, and does not say no. |
-| founder_order with no wrong strike | At noon Abílio rings the Sé bells "for no reason at all", and the whole Alfama hears a city that is very much awake.                |
+| founder_order with no wrong strike | At nine o'clock Abílio rings the Sé bells "for no reason at all", and the whole Alfama hears a city that is very much awake.                |
 
 ### Thursday (if Alan made the Thursday date with Vasco)
 
@@ -1001,11 +1003,9 @@ After the phone call, the last scene of the game: Thursday morning in the cloist
 
 ### Post-credits
 
-These two pictures play in silence before the phone call, among the vignettes (see the order above).
+This picture plays in silence before the phone call, among the vignettes. (The jacket in Zé's net, **ze_back**, was cut at the author's request and does not play.)
 
-Dawn on the Tagus. Zé hauls in his net and finds a cream linen jacket tangled in it, heavy with water and empty. He looks at it for a long time. **ze_back**: "\[pause\] Not mine to keep. Tell Alan he left it on my bunk. He can come and fetch it himself."
-
-Cut to Antiguidades Lacerda, shuttered. On the shelf, the clock tagged "J.C. 18:25" has stopped at 18:25. Beside it, a clock nobody has wound starts to tick (**narr_post**). Its tag is face-down.
+Antiguidades Lacerda, shuttered. On the shelf, the clock tagged "J.C. 18:25" has stopped at 18:25. Beside it, a clock nobody has wound starts to tick (**narr_post**). Its tag is face-down.
 
 This hook seeds the sequel (the Brotherhood was never only the Lacerdas) without contradicting the ending: the bell beneath Lisbon is silenced forever.
 
@@ -1122,7 +1122,6 @@ Story state stays as plain flags on F(). The table lists the story flags in the 
 | vasco_called       | Phone call to Vasco (V.1, with the card)               | Shop door                                               |
 | amalia_night       | Night visit (V.2, optional)                            | Epilogue vignette                                       |
 | confessed, has_lantern | Tomás's confession (V.3)                           | The grate                                               |
-| lacerda_distracted | Ledger given (V.4 step 1)                              | Safe to free Inês and strike the bell                   |
 | ines_free          | Knife on ropes (step 2)                                | Lantern can be given                                    |
 | bell_lit           | Lantern to Inês (step 3)                               | Marks visible                                           |
 | blood              | Knife on Alan (step 4)                                 | Strikes count                                           |
@@ -1208,7 +1207,7 @@ Everything Claude Code needs to build v2, by discipline. Anything existing must 
 | Ledger          | Cipher pages (gibberish in Joaquim's hand); decoded pages 1–3; genealogy page (from Ch. IV)                                                                                                                                                                                                                   | Page flip                                                                            |
 | 1955 file       | Typed police report, case 55/114, stamp "INEXPLICADO", photo of a tile                                                                                                                                                                                                                                        | Read only                                                                            |
 | The list        | Four names in Joaquim's handwriting on folded paper                                                                                                                                                                                                                                                           | Read only                                                                            |
-| Tide card       | Ferreira's handwritten table: days 1–10 of the fog, four turnings a day. Fixed values: day 2 03:12; day 5 15:38; day 8 04:01; day 9 18:25; day 10 00:35. Fill the rest at roughly 6 h 12 min intervals, drifting about 50 min later each day; Ferreira's margin note: "The river keeps strange hours in fog." | Read only; after IV.4, the three death times are circled in Alan's pen               |
+| Tide card       | Ferreira's handwritten table: days 1–10 of the fog, four turnings a day. Fixed values: day 2 03:12; day 5 15:38; day 9 04:01 and 18:25; day 10 00:35. Fill the rest at roughly 6 h 12 min intervals, drifting about 50 min later each day; Ferreira's margin note: "The river keeps strange hours in fog." | Read only; after IV.4, the three death times are circled in Alan's pen               |
 | Tide clock      | Brass face with an hour dial and a tide dial ("turning" marked)                                                                                                                                                                                                                                               | Plays once when wound                                                                |
 | Photograph      | Amália and Joaquim, 1934; music box clearly visible on the shelf                                                                                                                                                                                                                                              | Read only                                                                            |
 | Notebook        | Pages: tile sketch; founder order (written as bells are read); the phone number                                                                                                                                                                                                                               | Opens from inventory                                                                 |
@@ -1230,7 +1229,7 @@ Existing characters need new states; new characters need full sets.
 | Lacerda       | walk to back room, wind music box, kneel reading ledger, sink (6-frame cutscene)                                                                                                   | Suit and robe exist                                                                                          |
 | Pessoa        | asleep on desk, asleep on radiator, asleep on machine, jump down, eat sardine                                                                                                      | —                                                                                                            |
 | Celeste (new) | idle, talk, wring sheet, walk, stand with basket, shout up                                                                                                                         | 70, stout, black widow's dress, apron, sleeves rolled, headscarf, red forearms                               |
-| Zé (new)      | idle, talk, walk, burst from hatch, hammer swing, sit grieving, toss sardine                                                                                                       | 34, broad, stubble, navy wool sweater, yellow oilskin trousers, rubber boots, black mourning armband         |
+| Zé (new)      | idle, talk, walk, burst from hatch, hammer swing, sit grieving, toss sardine                                                                                                       | 45, built like a door, stubble, navy wool sweater, yellow oilskin trousers, rubber boots, black mourning armband         |
 | Abílio (new)  | idle, shouting talk, read notebook, point up at bells                                                                                                                              | 81, thin and stooped, grey work coat, flat cap, huge hands, a hearing aid that whistles                      |
 
 ### Audio
@@ -1301,11 +1300,22 @@ Existing characters need new states; new characters need full sets.
 
 ## Continuity and implementation
 
+### Where the game differs from the novel, on purpose
+
+The final novel (*Alan Sanches I: The Drowned Bell*) is the authority for facts. These differences were weighed against it and kept, because they are the author's own decisions for the game, or because paintings and puzzles rest on them. Don't "correct" them without asking.
+
+- **The twin clapper and Vasco's reserve (III, epilogue), and Prof. Bastos's flat (II.3b).** Protected: the user, 2026-12-22, "I don't want to lose these". The novel has neither (a brass weight from the bookbinding press; Bastos only a name on the list), and may be adjusted to the game: `docs/novel_additions.md`.
+- **Lacerda and the ledger.** In the game he throws it away and races for the hand on the bell (V.4); in the novel he reads it and goes under with it.
+- **Inês** is a Black Brazilian woman from Salvador in the game (author's decision, CHARACTERS.md); the novels say Setúbal.
+- **The paintings:** the red velvet in Lacerda's case, Alan's desk drawer, the 1934 photograph.
+- **Alan smokes** when left idle; **Zé's grandfather** is the drowned dockworker of 1955; Alan reads the ledger open at its last page; Inês telephones the quay; Rui brings no coffee at dawn.
+- **The flings** with Teixeira, Duarte and Zé, and the reserve on Thursday, play as the author asked for them.
+
 ### Continuity checklist
 
-- Today is the ninth day, Tuesday 31 October 1995 (fog day 1 was Monday 23). The rite happens at the 00:35 turning, just into Wednesday 1 November; the fog lifts at the tenth dawn, All Saints' Day.
+- Today is the ninth day, Wednesday 15 November 1995 (fog day 1 was Tuesday 7; Joaquim died on Sunday 5). The rite happens at the 00:35 turning, just into Thursday 16 November; the fog lifts at the tenth dawn, an ordinary Thursday.
 
-- Today's turnings: 18:25 (Zé) and 00:35 (the rite). Deaths: Ferreira 03:12 (day 2, Tue 24), Bastos 15:38 (day 5, Fri 27), Maria Coutinho 04:01 (day 8, Mon 30), each on a turning.
+- Today's turnings: 18:25 (Zé) and 00:35 (the rite). Deaths: Ferreira 03:12 (day 2, Wed 8), Bastos 15:38 (day 5, Sat 11), Maria Coutinho 04:01 (day 9, Wed 15, this morning), each on a turning.
 
 - The key is 7. The plaintext header is THE BROTHERHOOD RANG THE DROWNED BELL; the rite and Joaquim's page are separate decoded pages.
 
@@ -1313,7 +1323,7 @@ Existing characters need new states; new characters need full sets.
 
 - Founder order, first to last: Ferreira 1611, Bastos 1648, Coutinho 1702, Sanches 1739. The rite is last to first.
 
-- Ages in 1995: Alan 37, Lacerda 52, Tomás 51, Amália 81, Celeste 70, Abílio 81, Zé 34. Joaquim died at 83.
+- Ages in 1995: Alan 37, Lacerda 52, Tomás 51, Amália 81, Celeste 70, Abílio 81, Zé 45. Joaquim died at 83.
 
 - Only bronze from the bell breaks a tile. Only a founder's blooded hand rings the bell, either way.
 

@@ -312,7 +312,7 @@
     await say('narr_q_5', 'narr_q_6', 'alan_q_1');
     await G.dialog([
       { line: 'alan_someone_no', run: async () => { f.lie = 'no'; await T(900); await say('alan_someone_no2'); }, bye: true },
-      { line: 'alan_someone_no2', label: '…No.', run: () => { f.lie = 'no2'; }, bye: true },
+      { line: 'alan_someone_no2', label: '…No.', run: async () => { f.lie = 'no2'; await T(900); await say('alan_someone_no'); }, bye: true },
     ]);
     f.rafa_night = true;
     await T(1800);   // (Rafa looks at him a long moment, the way he looked at Yeray; then he takes his hand, and the stairs)

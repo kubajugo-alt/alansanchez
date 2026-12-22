@@ -757,7 +757,7 @@
     for (let i = 0; i < 9; i++) setTimeout(() => sfx('hour'), window.FAST ? 0 : 400 + i * 1500);
     await G.say('narr_thursday', { offscreen: true });
     await T(window.FAST ? 20 : 1200);
-    await G.say('narr_thursday_2', { offscreen: true }); // All Souls': the Sé tolls for the dead at nine
+    await G.say('narr_thursday_2', { offscreen: true }); // an ordinary Thursday: the Sé strikes nine
     await T(window.FAST ? 20 : 1500);
     // the debt: the truth about the twin, and the tongue that rang, only bronze now
     if (F().twin_lent) {

@@ -8,6 +8,7 @@
     await say('ines_genealogy');
     await G.closeup(S.genealogyPages());
     await joke('alan_genealogy');
+    await say('alan_let_him_sleep'); // no joke, no score
     await posed('read', () => say('alan_read_coutinho'));
     F().genealogy_read = true;
     if (F().saw_jc_clock) { await say('alan_jc_click', 'ines_time'); if (F().met_celeste) await say('alan_celeste_sweaters'); }

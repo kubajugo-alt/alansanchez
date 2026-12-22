@@ -1,0 +1,33 @@
+# Lines whose text changed after their audio was recorded (or new lines): captions only until re-recorded with
+#   node scripts/generate-voices.mjs $(grep -v '^#' scripts/voice_redo.txt)
+# Old takes are in audio/voice_stale/. Empty this file once done.
+narr_look_bell
+alan_look_sketch
+bastos_last_1
+bastos_last_3
+ines_tape_missing
+ines_bastos_1
+ines_hint_bastos
+alan_spare_bastos
+narr_look_keyboard_bastos
+narr_look_ze
+celeste_boat
+celeste_ze
+celeste_after_ze
+lacerda_msg3
+narr_ch4_card
+alan_let_him_sleep
+tomas_ran
+guitar_flirt_1
+gag_ines_1
+narr_look_desk
+alan_unlock
+narr_call
+narr_vig_abilio
+narr_vig_box
+narr_epi_city_2
+narr_thursday_2
+guitar_visit_2
+narr_look_vasco
+narr_no_floor
+narr_turned_away

@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `afd3b72c` (Netlify `6af51495ae15791d2f9aa5ef`, entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-97; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-98; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -39,6 +39,8 @@ them without checking the code and the user.
   Saves, input locks, GL context loss and touch examine made robust (entry 50).
 
 ### Open, in the order I'd suggest
+**Y. 30 lines to re-record** after the final novel (entry 98; `scripts/voice_redo.txt`): captions only until then. Do this before
+   a deploy, or Bastos's last tape and Tomás's 1955 play silent.
 **Z. The Ludo board (entry 67):** 75 runs of Alan's movement (and Teixeira's pairs) waiting for the user's decisions on
    https://claude.ai/artifact/N278871yDs6XcuU5RqW5ip; apply them with `scripts/ludo_apply.py` (read the board's
    `decisions` collection first). The user's rules for Ludo: hydra only, the improve pass always, the free 1.5x upscale
@@ -1784,6 +1786,32 @@ session lived in the session's scratchpad and are gone; everything that matters 
      Game I's export `{"won":true}` (148 steps). Netlify `6af51495ae15791d2f9aa5ef`. Live: page 200, `/.env` 404,
      geometry.js, actor.js, speech.js, stills.js, saves.js, audio.js and offline.json byte-equal to the export; live
      smoke intro, shopjobs pass. Game II deployed with it (its 166).
+
+98. **The game brought into line with the final novel** (2026-12-22, the user attached the three final novels: "Compare
+   the updated novels to the game bibles and the games themselves (and all the dialogues and events in them) and try to
+   make the game bibles and gameplay consistent with the books"). Game II's part is its entry 167. Not deployed.
+   - **The calendar** (js/story/docs.js, js/lines.js, js/story/bastos.js): Joaquim dies on Sunday 5 November 1995, fog
+     day 1 is Tuesday 7, the game is **Wednesday 15 November**, the tenth dawn an ordinary Thursday. It was 31 October to
+     All Saints'. Maria drowned that same morning (day 9, 04:01); the tide rows, the Diário, the deductions page and the
+     label on Bastos's last reel follow. Ferreira's 03:12, Bastos's 15:38 and every clock are unchanged.
+   - **People:** Prof. Bastos is Fernando, a retired schoolmaster; Zé is 45; the genealogy page (Augusto Ferreira,
+     Fernando Bastos, Pedro lost at sea in 1962, Joaquim on Alan: "Raised by me. Knows nothing. Let him sleep.");
+     Tomás's 1955 (water at his chin, carried on Joaquim's shoulders, Joaquim went back for the tongue alone).
+   - **New lines:** `alan_let_him_sleep` (after the genealogy, ch4.js), `narr_no_floor` and `narr_turned_away` (after
+     Lacerda goes under, ch5.js: the thing below turns away and never looks at Alan, which Game II rests on).
+   - **30 lines wait to be recorded** (27 changed, 3 new; `scripts/voice_redo.txt`, new here). Their old takes are in `audio/voice_stale/` (kept
+     out of the export by `.gitattributes`) and they play as captions until
+     `node scripts/generate-voices.mjs $(grep -v '^#' scripts/voice_redo.txt)`; their lip-sync cues are deleted and
+     need making again after. `scripts/validate.mjs` now warns about such lines where it failed, as Game II's does.
+   - **Bible:** docs/STORY.md (dates, ages, cast; V.4 rewritten to the finale as it plays, which it no longer
+     described; "Where the game differs from the novel, on purpose"), docs/CHARACTERS.md (Pedro, Eleanor, Inês's and
+     Vasco's dates), docs/LORE.md (the history table; the sequel section rewritten from Novels II and III: the "true"
+     bells, what founder blood does abroad), docs/bastos_level.md. `bible_full.md` and `script_full.md` marked superseded.
+   - **Protected** (the user, the same day: "Vasco's twin ... of the bell and the visit at the teacher's apartment - I
+     don't want to lose these"): both play as before. `docs/novel_additions.md` (Game II's additions are in it too) is the overview the user asked for,
+     "so that the novel could be adjusted": what each adds, where it goes in the book, what else has to move.
+   - **Kept different**, for the user to rule on: Lacerda throwing the ledger away (novel: he reads it and drowns with it); Inês from Salvador (novels: Setúbal).
+   - **Checked:** validator 0 errors; unit tests 69/69; smoke (intro, finale, epilogue). The full playthrough: see the pull request.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

@@ -17,7 +17,7 @@ four). Five were lost.
 
 | Moon | Disc out | Who | Age | Where | Found |
 |---|---|---|---|---|---|
-| Dec 1995 | waxing gibbous | Dr. Elena Suárez | 41 | the barranco below Artenara | in her Renault 4, doors locked, lungs full of seawater (as now) |
+| Dec 1995 | waxing gibbous | Dr. Elena Suárez | 45 | the barranco below Artenara | in her Renault 4, doors locked, lungs full of seawater (as now) |
 | Jan 1996 | last quarter | Juan Afonso, the trawler's mate | 76 | Agaete | in his bed, the window shut, a little sand in the sheets |
 | Feb | waxing crescent | Tomás Rivero | 73 | Arguineguín | in his van on the dry harbour wall, the windows wound up |
 | Mar | waning gibbous | Andrés Ojeda | 78 | Gáldar | in his chair in front of the radio, the radio still on |
