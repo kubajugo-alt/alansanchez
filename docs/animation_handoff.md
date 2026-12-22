@@ -1804,6 +1804,21 @@ session lived in the session's scratchpad and are gone; everything that matters 
    - **Checked:** in Chromium at pixel ratio 2, Ferreira lit and the street, with and without `?fixes`, no page
      errors; validate.mjs 0 errors.
 
+99. **Father Tomás at 51, design A** (2026-12-22, the user: "Tomás A"). All 8 frames redrawn with Canva from each old
+   frame plus design A as a face reference (same pose, cassock, rosary, broom, lantern), then fitted by
+   scripts/tomas51_fit.py: plain ground keyed out (enclosed ground too, one-pixel edge pulled in), scaled and placed for
+   the best outline overlap with the old frame (0.93-0.96), then moved onto the old head-band centre and feet line
+   (at most 10 px) so js/sprites.js's ax and fy still hold; only `top` updated. Old frames kept in art/review/tomas80/.
+   js/morphs.js: his 16 mesh pairs rebuilt (`FORCE=1 scripts/morphs.py` on his three frame sets; the same 16 as before).
+   js/similar.js unchanged (his one pair still holds; a full rerun would also change other characters' pairs, left
+   alone). The chapter IV still art/stills/still_tr3_tomas.jpg: only his head and collar replaced (a Canva repaint of
+   the whole still, blended in through a soft ellipse; the rest is the original's pixels; the old one is in
+   art/review/tomas80/). build-manifest.mjs rerun: offline.json and index.html's ?v= hashes now cover entries 98-99.
+   Not in the game behind a switch: the frames replace the old ones on this branch; nothing deployed.
+   - **Checked:** Carmo by day (sweeping) and at night (lantern) in Chromium at pixel ratio 2, no errors; the night
+     lantern looks the same unlit with the old frames at that moment (checked by swapping them back); unit 69 of 69;
+     smoke tr3, intro, bench pass; validate.mjs 0 errors.
+
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
 Much of this is out of date (Alan's and Inês's walks, the phases, the deploy steps' test scripts). Kept for the

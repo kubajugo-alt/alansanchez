@@ -3348,7 +3348,7 @@ window.SPRITES = {
   "h": 720,
   "ax": 138.8,
   "fy": 723.0,
-  "top": 3.0
+  "top": 4
  },
  "tomas_kneel": {
   "w": 330,
@@ -3356,7 +3356,7 @@ window.SPRITES = {
   "h": 720,
   "ax": 259.2,
   "fy": 578.2,
-  "top": 3.0
+  "top": 9
  },
  "tomas_night": {
   "w": 371,
@@ -3364,7 +3364,7 @@ window.SPRITES = {
   "h": 720,
   "ax": 146.1,
   "fy": 733.1,
-  "top": 3.0
+  "top": 4
  },
  "tomas_night_talk": {
   "w": 407,
@@ -3372,7 +3372,7 @@ window.SPRITES = {
   "h": 720.0,
   "ax": 182.1,
   "fy": 729.5,
-  "top": 3.0
+  "top": 10
  },
  "tomas_sweep": {
   "w": 365,
@@ -3380,7 +3380,7 @@ window.SPRITES = {
   "h": 720.0,
   "ax": 132.3,
   "fy": 681.0,
-  "top": 3.0
+  "top": 26
  },
  "tomas_sweepL": {
   "w": 432,
@@ -3388,7 +3388,7 @@ window.SPRITES = {
   "h": 720.0,
   "ax": 149.9,
   "fy": 652.0,
-  "top": 3.0
+  "top": 16
  },
  "tomas_sweepR": {
   "w": 430,
@@ -3396,7 +3396,7 @@ window.SPRITES = {
   "h": 720.0,
   "ax": 112.6,
   "fy": 624.0,
-  "top": 3.0
+  "top": 17
  },
  "tomas_talk": {
   "w": 336,
@@ -3404,7 +3404,7 @@ window.SPRITES = {
   "h": 720.0,
   "ax": 137.4,
   "fy": 723.4,
-  "top": 3.0
+  "top": 11
  },
  "vasco": {
   "w": 233,
