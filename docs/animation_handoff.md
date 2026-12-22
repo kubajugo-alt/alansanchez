@@ -1830,10 +1830,27 @@ session lived in the session's scratchpad and are gone; everything that matters 
 
 100. **The final books' lines recorded** (2026-12-22, the user: "Try recording again"; the payment had gone through). All 44 lines
    of entries 98 and 99 (Game II: 57, its entry 169), same voices, `scripts/generate-voices.mjs`; mouth cues by Rhubarb;
-   the ids taken off `scripts/voice_redo.txt` (one older line, not from these entries, is still on it). `bastos_last_1`
+   the ids taken off `scripts/voice_redo.txt`, which is now empty. `bastos_last_1`
    came out 11 dB quieter than his others and was raised 10 dB.
    - **Checked:** each take's length against its text and its level; validator 0 errors; unit tests 69/69; smoke (cold
      open, Bastos's flat). The takes were not listened to by a person.
+
+101. **Repainting the rooms and cut scenes: a trial, nothing in the game** (2026-12-22, the user: "review all the backgrounds and cut
+   scenes ... upgrade their quality and consistency - all of them ... keep the aesthetic ... without weird textures", then "I
+   meant Game 1", then "fix any weird inconsistencies in these rooms and make the scale of the objects ... reasonable,
+   compared to the character sprites"). This lifts the rule that the paintings never change for this work; each still needs
+   the user's approval before it goes in.
+   - **Method:** Higgsfield `generate_image`, model `auto` with `use_case: edit` (Seedream 5.5), 2k (2720x1536, 1.5 credits; 4k
+     looks no better at 2560), the painting as the reference, a prompt that forbids moving anything. Whole-picture shift
+     against the original: 0 to 1 px in shop, tavern and cabin, up to 4 in police. `upscale_image` was worse: it invents texture.
+     It comes back a little brighter: match tones to the original before use.
+   - **Trial pictures:** `art/review/repaint_trial/` (shop, police, tavern, cais, cabin, two stills).
+   - **Scale, measured with Alan pasted in at each room's own `scale`:** wrong are the quay's phone box (his height) and boats,
+     the cabin's lantern, kettle and boots, Lacerda's candlestick (about 85 cm) and longcase clock (about 2.8 m), the shop's
+     cups (tiny), Maria's chair and crucifix. The rest is in proportion. In the trial the phone box hardly grew: do it apart.
+   - **Tied to the paintings:** the quay's boats are cut-out layers over a filmed water loop, and every room has occluders and
+     hotspots measured on it. Anything resized needs those redone (`layers`, `occluders`, `hotspots`, js/story/sea.js).
+     Rooms with variants (shop, ferreira, tavern, bedroom) must be composited from one repaint so they still match.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
