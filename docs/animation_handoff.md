@@ -1785,6 +1785,25 @@ session lived in the session's scratchpad and are gone; everything that matters 
      geometry.js, actor.js, speech.js, stills.js, saves.js, audio.js and offline.json byte-equal to the export; live
      smoke intro, shopjobs pass. Game II deployed with it (its 166).
 
+98. **Visual review, and fixes 1 and 2 behind `?fixes`; Tomás candidates** (2026-12-22, the user: "review the visual
+   layer of the game (environments and character design) and propose re-designs where it makes sense", then "Fix 1 to 3
+   first"). Review page with 6 proposals: https://claude.ai/artifact/1WvrRLAuC5xc4FbGKrvQ99. Approval page for 1-3:
+   https://claude.ai/artifact/9Y7DverSyh8LGbzpFf3fUD. art/bg unchanged throughout.
+   - **`S.fix(name)`** (js/story/core.js): art fixes awaiting approval show only with `?fixes` in the address; once
+     approved, add the name to `FIXES_ON` and every player sees it.
+   - **Fix 1, Ferreira's clocks at 03:12** (`fix('clocks')`): scripts/ferreira_clocks.py takes the painted hands
+     (10:10, noon) out of 37 wall-clock faces in art/bg2x/ferreira.jpg (cv2.inpaint inside each face) and draws 03:12
+     hands in the old hands' ink -> art/layers/ferreira_0312.webp, full frame at 2x, a layer of ROOMS.ferreira (all
+     three paintings share the wall). The tide clock is left alone. Police tape: already painted across the door glass;
+     none added (asked the user).
+   - **Fix 2, the sea-monster azulejo** (`fix('monster')`): a Canva-painted 4x3 panel of a sea monster holding a bell
+     (art/review/fixes/sea_monster_panel.jpg); scripts/street_monster.py turns the bell cobalt and maps its white and blue
+     onto the facade's tiles, day and night -> art/layers/street_monster(_night).webp at the hotspot [300,230,120,90].
+   - **Fix 3, Tomás at 51**: three Canva candidates from his standing sprite (A greying, B spectacles, C bearded),
+     waiting for the user's pick before the 8 frames are redrawn.
+   - **Checked:** in Chromium at pixel ratio 2, Ferreira lit and the street, with and without `?fixes`, no page
+     errors; validate.mjs 0 errors.
+
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
 Much of this is out of date (Alan's and Inês's walks, the phases, the deploy steps' test scripts). Kept for the
