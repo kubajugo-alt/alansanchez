@@ -2304,7 +2304,7 @@ the Sea, one glimpse only, no line gives it a voice; the Sea is never funny.
    - **The founders:** three, with the bell in the ship's hold. The mark is a shield with an S beneath one bell, as in
      Game I: the lines, the caption and **`art/closeups/rubbing.jpg` retouched** (it showed an S between two bells and
      "cast in Lisbon and in Las Palmas"). An object close-up, not a room painting; **for the user to approve**. The old
-     one is in git (`git show d7f3ff20:sequel/art/closeups/rubbing.jpg`).
+     one is in git (`git show d7f3ff20:sequel/art/closeups/rubbing.jpg`). Approved by the user, 2026-12-22.
    - **Alan:** seven months with Vasco, coffee since January; under the Carmo the water was at his knees and the thing
      turned away without looking; his grandfather was a bookseller who ran with an altar boy on his shoulders (the Iberia
      queue). The two rules are heard on Tuesday night (`alan_t_rules`, new), before he breaks them. He says "No" to Rafa
