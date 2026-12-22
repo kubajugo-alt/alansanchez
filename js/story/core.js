@@ -19,6 +19,10 @@
     }
   };
   const S = window.S = { G, F, say, ROOMS: {}, LINE_POSE: {} };
+  // art fixes waiting for the user's approval (the visual review, Dec 2026): on only with ?fixes in the address;
+  // FIXES_ON lists the ones approved, which every player sees
+  const FIXES_ON = [];
+  S.fix = name => FIXES_ON.includes(name) || /[?&]fixes\b/.test(location.search);
   // who Alan is talking to on a line, when it isn't the last to speak to him and he doesn't call them by name
   // (speech.js addressee): an npc id, or false to keep the way he's facing (he can't look at her)
   S.LINE_TO = { alan_key_deny_3: false };
