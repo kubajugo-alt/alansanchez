@@ -702,6 +702,8 @@
     music: () => ({ id: 'ferreira_workshop', vol: lit() ? 1 : 'low' }), ambience: () => F().tide_wound ? 'ferreira' : null, floor: 'wood', // in the dark, quieter
     walk: [[0, 615], [1280, 615], [1280, 716], [0, 716]],
     scale: [615, 335, 716, 382],
+    // every wall clock stopped at 03:12, as the story says (the painting shows 10:10): scripts/ferreira_clocks.py
+    layers: [{ img: 'ferreira_0312', x: 0, y: 0, w: 1280, h: 720, when: () => S.fix('clocks') }],
     light: () => lit() ? { ambient: 'rgb(180,140,95)', base: 0.48, flickerShade: 0.25 } : { ambient: 'rgb(70,70,85)', base: 0.35 },
     lights: () => lit() ? [
       { x: 523, y: 372, rgb: '255,190,110', kind: 'flame', seed: 6, glow: 160, ga: 0.32, power: 0.8, reach: 900, rim: 0.7, floor: [523, 620], height: 260 },
