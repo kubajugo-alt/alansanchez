@@ -1827,7 +1827,7 @@ session lived in the session's scratchpad and are gone; everything that matters 
      told the police about a man and a boy.
    - **Left alone:** the drawer (painted in Rui's office), and everything the list marks "your call".
    - 13 lines changed, 1 new, in `scripts/voice_redo.txt` (captions only; old takes in `audio/voice_stale/`, cues deleted).
-   - **Checked:** validator 0 errors; unit tests 69/69; the Diário, deductions page, tide card, clocks and genealogy looked at. Full playthrough: running at the time of this commit.
+   - **Checked:** validator 0 errors; unit tests 69/69; the Diário, deductions page, tide card, clocks and genealogy looked at. The full playthrough reaches the ending (148 steps).
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

@@ -2335,4 +2335,4 @@ the Sea, one glimpse only, no line gives it a voice; the Sea is never funny.
      `fermin_founders_3b` (both new).
    - The bibles' list of differences cut to what still differs. The discs, the deaths and the noon lock stay (the user's).
    - 2 lines changed, 2 new, in `scripts/voice_redo.txt` (one was waiting already: 57 from entries 167 and 168).
-   - **Checked:** validator 0 errors; unit tests 69/69. Full playthrough: running at the time of this commit.
+   - **Checked:** validator 0 errors; unit tests 69/69. The full playthrough reaches the ending (132 steps, no errors).
