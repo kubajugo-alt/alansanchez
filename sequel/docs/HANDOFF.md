@@ -2293,7 +2293,7 @@ the Sea, one glimpse only, no line gives it a voice; the Sea is never funny.
 
 167. **The game brought into line with the final novel** (2026-12-22, the user attached the three final novels: "Compare the
    updated novels to the game bibles and the games themselves (and all the dialogues and events in them) and try to make
-   the game bibles and gameplay consistent with the books"). Game I's part is its entry 98. Not deployed.
+   the game bibles and gameplay consistent with the books"). Game I's part is its entry 101. Not deployed.
    - **The lock** is the islanders' own, two thousand years old, and in 1483 the women broke a bargain (never on the
      water), opened it themselves and called the Sea. Carmen tells it on Thursday (`alan_th_boats_1`–`carmen_th_boats_3`,
      new; `carmen_th_legend_2`), Baute says "our people made it", folio 12, the inquiry (ships San Pedro, Santa Clara,
@@ -2328,7 +2328,7 @@ the Sea, one glimpse only, no line gives it a voice; the Sea is never funny.
      to the ending (132 steps, no errors; the last page splits were made while it ran and were looked at on their own);
      every changed close-up seen at 1280x720, none running off its page.
 
-168. **The final book's facts put into the game** (2026-12-22, the user: "Update the games"; Game I's part is its entry 99, the list
+168. **The final book's facts put into the game** (2026-12-22, the user: "Update the games"; Game I's part is its entry 102, the list
    `docs/inconsistencies_books_games.md` in the root). Not deployed.
    - Carmen missed the dinner and came at the end, as `narr_th_mango_4` always said: `carmen_f_1`, `carmen_f_dinner`.
    - Only the three founders who sailed knew what they were casting: `ines_th_call_6b`, and Fermín's oath at the altar,

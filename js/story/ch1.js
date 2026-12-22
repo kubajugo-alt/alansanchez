@@ -360,6 +360,9 @@
     entries: { default: [545, 640, 's'], shop: [370, 600, 's'], tavern: [1075, 628, 's'], map: [545, 640, 's'] },
     // the shop sign and the bracket lantern stir on their hooks (scripts/swing_cut.py)
     layers: [
+      // the sea-monster azulejo holding the bell (the painting had only patterned tiles there): scripts/street_monster.py
+      { img: 'street_monster', x: 300, y: 230, w: 120, h: 90, when: () => S.fix('monster') && !S.streetNight() },
+      { img: 'street_monster_night', x: 300, y: 230, w: 120, h: 90, when: () => S.fix('monster') && S.streetNight() },
       ...['', '_night'].map(n => ({ when: () => S.streetNight() === !!n, n })).flatMap(({ when, n }) => [
         { img: 'street_sign' + n + '_under', x: 1139, y: 255, k: 0.5, when }, { img: 'street_lantern' + n + '_under', x: 1104, y: n ? 279 : 296, k: 0.5, when },
         { img: 'street_sign' + n, x: 1147, y: 263, k: 0.5, when, pivot: [1190, 266], swing: t => 1.6 * Math.sin(t * 0.8) },
