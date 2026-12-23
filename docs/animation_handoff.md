@@ -2160,6 +2160,8 @@ session lived in the session's scratchpad and are gone; everything that matters 
    - **57 lines** voiced, Alan's 22 with lip-sync cues.
    - **Checked:** screenshots of every outside in every light and every door; the passages by clicks from the grate to the cistern; old saves (nave, cistern,
      a death); `validate.mjs`, `unit.mjs`; `play.mjs` follows the new route and won (162 steps, with the recorder step as corrected in 18f9fcdf).
+   - **116 to 118 together:** each branch's own playthrough won (160 and 162 steps); on the merged game every outside door, Bastos's stairs, the gate into the cistern and the
+     lines at the start of Chapters II and III were clicked through; smoke passed 43 scenes, `story_hints` clean. No full playthrough of the merged game, by the user's wish.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
