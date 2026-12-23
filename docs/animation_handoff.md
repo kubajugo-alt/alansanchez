@@ -2004,8 +2004,9 @@ session lived in the session's scratchpad and are gone; everything that matters 
    - **Animation runs (Ludo.ai):** 77 in `scripts/ludo_cast.json` and `ludo_cast2.json`; keyframes on one canvas by `scripts/ludo_compose.py`; settings and
      wiring per run in `scripts/cast_plan.py`; `scripts/cast_fit.py fit` / `install` writes the frames, `js/sprites.js` and `js/story/cast.js`, which
      `S.applyCast()` (`main.js`) puts in. Without that script tag the game plays with its paintings only. A run the budget skips or a stop cuts off goes on
-     where it was: run the same `batch` again. 68 wirings in, about 710 frames, 33 MB. Looked at and left out (`off` or a note in `cast_plan.py`): `du_visit_gesture`,
-     `celeste_sheet_down`, `lac_talk_hand`, `mender1_mend` (faces, the sheet or the crate go wrong on the way). About a dozen smaller ones still to come.
+     where it was: run the same `batch` again. 76 wirings in, about 790 frames, 36 MB. Looked at and left out (`off` or a note in `cast_plan.py`): `du_visit_gesture`,
+     `celeste_sheet_down`, `lac_talk_hand`, `mender1_mend` (faces, the sheet or the crate go wrong on the way),
+     `lino_walk_cycle`, `lino_carry_cycle` (uneven steps), `cards_turn_to_listen` (one usable frame). All runs are back; Ludo has 21.91 credits left.
    - **Story wiring:** Rui walks out by himself; the cat leaps and walks to the radiator and to the sardine; Lino comes round the bar; the blow
      with the clapper (`S.swing`: ready, back, strike; on the tile bent low); Celeste wrings and talks where she stands; Tomás's hands empty after the
      lantern; Vasco climbs out of the pit like Alan (`S.climbOut`); Duarte plays on through the song; the lunge and the tug (`ch5.js`).
@@ -2028,6 +2029,14 @@ session lived in the session's scratchpad and are gone; everything that matters 
      without a set), `AUDIT=<file>` on `smoke.mjs`/`play.mjs` with `lipsync_audit.mjs` (what was really on screen at each line).
    - **Checked:** `lipsync_live.mjs`: 23 speakers, all 1230 lines move the mouth (Bastos's 10 are a recording, nobody on screen); playthrough won, 148 steps; smoke 43 scenes
      of Game I and all of Game II pass; validator 0 errors, unit tests 69/69; Amália and Teixeira filmed with their recordings running.
+114. **Duarte's new song, and both singers' mouths** (2026-12-23, the user sent the recording and its words: "we need to replace duarte's song with this one").
+   Not deployed. "Rima para Livreiro" (3:00) takes the place of "Meu Lindo Guarda-Livros" in `S.duarteSong` (`visits.js`): the title card, new English captions
+   timed from the recording (`docs/MUSIC.md`), -23 LUFS like the rest; the old files are gone (git has them). The lyrics sheet Duarte gives him is Amália's
+   fado, as in the book, and stays.
+   - **Singing mouths:** a recorded song moved nobody's lips. `scripts/song_cues.py` makes `js/songcues.js` from the sung words; `actor.sings = {el, cues}` drives
+     the mouth (`js/engine/faces.js`, synced to Game II). Amália's `sing3`-`sing5` got mouths of their own (`mouth_own.py`); with the recording she uses the
+     `amalia_sing4` painting, not its Ludo run, whose lips move at random.
+   - **Checked** with `scripts/tests/song_live.mjs` (both songs, real time).
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

@@ -92,6 +92,7 @@
     performers.forEach(([a, v]) => { a.perform = v; });
     const now = () => song && song.el ? song.el.currentTime : (performance.now() - t0) / 1000;
     const t0 = performance.now();
+    if (am && song && window.SONG_CUES) am.sings = { el: song.el, cues: SONG_CUES.o_sino_afogado }; // her mouth follows the recording
     let beat = 0;
     const tick = setInterval(() => {
       const t = now(); beat++;
@@ -100,7 +101,7 @@
       // Amália, to the room: the sway in the verses, arms open in the choruses, the shawl clutched on the sad lines
       if (am) {
         am.dir = 'w';
-        const four = (am.c.frames.poses || {}).sing4 ? 'sing4' : 'amalia_sing4'; // (a run of its own where it's in)
+        const four = !song && (am.c.frames.poses || {}).sing4 ? 'sing4' : 'amalia_sing4'; // (the run's lips are its own: with the recording, the painting, whose mouth follows the words)
         const k = song && (t < 19 || t > 160) ? 'amalia_idle2' // the guitars' bars: she listens, her mouth closed
           : mourn ? pick(['amalia_sing5', 'amalia_sing4'], beat >> 3)
           : chorus || peak ? pick(['amalia_sing3', 'amalia_sing4', 'amalia_sing3'], beat >> 2)
@@ -146,7 +147,7 @@
       if (slides) slides.stop();
       clearInterval(tick);
       performers.forEach(([a]) => { a.perform = 0; });
-      if (am) am.pose = null; if (gui) gui.pose = null; if (cards) { cards.idleIdx = 0; cards.idleT = 6; cards.pose = null; }
+      if (am) { am.pose = null; am.sings = null; } if (gui) gui.pose = null; if (cards) { cards.idleIdx = 0; cards.idleT = 6; cards.pose = null; }
       if (p) p.pose = null;
     }
     if (song) sfx('applause_tavern', 0.5); // the room comes back to itself

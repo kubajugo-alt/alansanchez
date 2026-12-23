@@ -27149,5 +27149,59 @@ window.FACES = {
   ],
   "eyes": [],
   "ok": true
+ },
+ "amalia_sing3": {
+  "box": [
+   211,
+   57,
+   45,
+   48
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "amalia_sing4": {
+  "box": [
+   117,
+   58,
+   51,
+   53
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "amalia_sing5": {
+  "box": [
+   123,
+   58,
+   51,
+   50
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
  }
 };

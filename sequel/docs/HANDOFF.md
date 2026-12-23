@@ -2354,3 +2354,4 @@ the Sea, one glimpse only, no line gives it a voice; the Sea is never funny.
 
 172. **Engine files synced from Game I** (2026-12-23, Game I's entry 113). `js/engine/actor.js` (a talk loop uses only the paintings that have mouths),
    `faces.js` and `speech.js` (the speaker's mouths are asked for before the line starts). Not deployed. **Checked:** validator 0 errors, unit tests 69/69, smoke all pass.
+   Later the same day, again from Game I (its entry 114): `faces.js` moves a singer's mouth to a recorded song (`actor.sings`); Game II sets it nowhere.

@@ -1,6 +1,6 @@
 # Music
 
-The score is 26 recorded tracks plus two recorded songs: Amália's fado "O Sino Afogado" (`audio/music/o_sino_afogado.mp3`) and Duarte's "Meu Lindo Guarda-Livros". The player is in `js/audio.js`. The rooms and story scenes choose what plays.
+The score is 26 recorded tracks plus two recorded songs: Amália's fado "O Sino Afogado" (`audio/music/o_sino_afogado.mp3`) and Duarte's "Rima para Livreiro". The player is in `js/audio.js`. The rooms and story scenes choose what plays.
 
 ## Files
 
@@ -42,7 +42,7 @@ Voice lines are about -21 LUFS and play at unity. The music bus runs at 0.5 × t
 | lavadouro | Lavadouro (public washhouse) |
 | main_theme | Main Theme |
 | map_lisbon | Map of Lisbon |
-| meu_lindo_guarda_livros | Meu Lindo Guarda-Livros (Duarte's song) |
+| rima_para_livreiro | Rima para Livreiro (Duarte's song) |
 | police_station | Police station |
 | quay_cais_do_sodre | Quay, Cais do Sodré |
 | se_bell_tower | Sé bell tower |
@@ -119,7 +119,7 @@ Voice lines are about -21 LUFS and play at unity. The music bus runs at 0.5 × t
 | Fado in the taberna (with its painting slideshow) | `ch1.js` S.giveGinja → `fado.js` | O Sino Afogado (recorded song) |
 | Teixeira's visit (arrival, upstairs, Inês and the key) | `visits.js` S.visitCop | alan_theme |
 | Duarte's visit, accept: the build-up upstairs | `visits.js` S.visitGuitar | alan_theme |
-| Duarte's visit, accept: afterwards, he plays to Alan | `visits.js` S.duarteSong | Meu Lindo Guarda-Livros (recorded song, in full) |
+| Duarte's visit, accept: afterwards, he plays to Alan | `visits.js` S.duarteSong | Rima para Livreiro (recorded song, in full) |
 | Duarte's visit, decline: his melody on the stool | `visits.js` S.visitGuitar | tavern_night; the song never plays |
 | The Sé heist | `se.js` S.cloisterMusic, S.fixShirt | alan_theme, crossfading (4 s) into vasco_theme at the shirt buttons |
 | Vasco: the Chapter III cameo, the reserve and the twin, Thursday, the reserve on Thursday | `se.js` | vasco_theme |
@@ -140,38 +140,42 @@ Voice lines are about -21 LUFS and play at unity. The music bus runs at 0.5 × t
 
 ## Duarte's song: caption timings
 
-The captions are English only, one line at a time, in the same style as the fado (`G.lyrics`). The times are seconds of the recording. They were read from a faster-whisper transcription of the Portuguese (word timestamps), checked against the cue times embedded in the downloaded file and against vocal-band energy and onsets, then corrected by hand.
+"Rima para Livreiro" replaced "Meu Lindo Guarda-Livros" on 2026-12-23 (the user's recording, 3:00). The captions are English only, one line at a time, in the same style as the fado (`G.lyrics`); the rhymes for "livreiro" (cheiro, inteiro, primeiro, verdadeiro) stay in Portuguese with the English beside them, since they are the point. The times are seconds of the recording, from a faster-whisper transcription (word timestamps, `scripts/songs/rima_para_livreiro.json`), which matched the written lyrics line by line.
+
+Both singers' mouths follow their recordings: `python3 scripts/song_cues.py` turns the words in `scripts/songs/` into `js/songcues.js`; the scene hands them to the singer (`actor.sings = {el, cues}`). `scripts/tests/song_live.mjs` plays both songs through and checks it.
 
 | Time (s) | Caption |
 |---|---|
-| 12.2 | The accountant of Rua do Sol |
-| 16.5 | has ledger eyes that never get it wrong; |
-| 21.0 | he balances my spending, checks my accounts, |
-| 25.2 | and I end up owing him a kiss, interest-free. |
-| 29.0 | (blank) |
-| 29.8 | Oh, my handsome bookkeeper, close the shop up slowly, |
-| 34.4 | for I've brought my passion with no receipt to sign. |
-| 38.7 | If the artist tunes his guitar, there's a terrible to-do: |
-| 42.8 | he wants to touch his fingers; I want his heart. |
-| 48.5 | (blank) |
-| 50.4 | The musician, poor thing, has ink on his hand, |
-| 54.8 | and swears he's painting a portrait of his love; |
-| 59.1 | but when he smiles, he loses his way, |
-| 63.2 | and out comes a sonnet that doesn't add up. |
-| 67.2 | (blank) |
-| 67.9 / 72.8 / 77.0 / 81.2 | the chorus again, all four lines |
-| 86.2 | (blank) |
-| 87.2 | One asks him for a portrait, another asks for the key; |
-| 91.5 | the handsome boy works out who pays the best. |
-| 95.6 | I say: "My darling, don't be so serious: |
-| 100.0 | some accounts close better in private, my love." |
-| 105.8 | (blank: instrumental) |
-| 111.8 | Oh, my handsome bookkeeper, leave the account open, |
-| 117.1 | for I've a few sums I'd rather settle myself. |
-| 121.2 | If the artist knocks at the door, let him wait in the hall: |
-| 125.2 | today the book is mine… and I've come to collect love. |
-| 129.3 | (blank) |
-| 129.9 | Close the shop, my dear, but don't close your smile; |
-| 138.0 | there's a balance between us that's paid with good sense… |
-| 146.6 | or with no sense at all. |
-| 150.0 | (end) |
+| 15.7 | In the shop where the door has a bell |
+| 19.4 | lives a boy who hides himself in paper; |
+| 22.8 | he tidies the novels, but he runs from his fate, |
+| 26.3 | and keeps his heart in a penny book of ballads. |
+| 30.9 | (blank) |
+| 31.7 | Oh, my handsome bookseller, you said there was no rhyme; |
+| 37.8 | I found “cheiro”, scent; I found “inteiro”, whole, up there on the stairs. |
+| 44.9 | I found “primeiro”, first, and “verdadeiro”, true, between the dust and the coffee; |
+| 51.9 | I'm back on Tuesday and on Friday, and the rest is a matter of faith. |
+| 59.8 | He's thirty-seven years old and he asks for andante, |
+| 64.4 | he makes every kiss into one more joke; |
+| 68.1 | he always leaves a minute too soon, |
+| 71.6 | for fear of being left alone on the quay. |
+| 75.5 | I carry twelve strings, and I never needed them all |
+| 79.2 | until the bookseller set me tuning; |
+| 82.9 | down below, Inês turns the radio right up, |
+| 86.6 | and the bell of the bed begins to ring. |
+| 90.8 | (blank) |
+| 92.1 | They say there's a drowned bell in the river |
+| 98.4 | that rings for those who don't know how to stay; |
+| 104.8 | (blank) |
+| 106.4 | don't run away, bookseller, for the Tejo is cold, |
+| 113.2 | and I have a rhyme that is only for you. |
+| 120.0 | (blank) |
+| 137.0 | Oh, my handsome bookseller, don't say now that there isn't one; |
+| 144.6 | the rhyme was “inteiro”, whole, and whole I'm staying here. |
+| 151.2 | Close the shop up slowly, leave the bell unrung, |
+| 157.8 | for I didn't come to buy a book: |
+| 162.4 | I came to teach you how to stay. |
+| 166.6 | (blank) |
+| 168.1 | A rhyme for bookseller? There always is one. |
+| 172.6 | You only have to keep looking. |
+| 175.8 | (blank) |

@@ -491,63 +491,63 @@
     G.autosave();
   };
 
-  // ---------------------------------------------------------------- "Meu Lindo Guarda-Livros"
+  // ---------------------------------------------------------------- "Rima para Livreiro"
   // The accept path only: afterwards, on the floor of Alan's room, Duarte plays him the song he
   // wrote about him. Diegetic: the score stops, nothing ducks it, it plays in full, and he plays
-  // along to it (his frames step with the recording's loudness, the warp sways him with it).
+  // along to it (his frames step with the recording's loudness, the warp sways him with it) and
+  // sings it (his mouth from js/songcues.js). The rhymes for "livreiro" stay in Portuguese, glossed.
   // Captions in English, a line at a time, timed from the recording (docs/MUSIC.md).
-  const SONG_CHORUS = [
-    "Oh, my handsome bookkeeper, close the shop up slowly,",
-    "for I've brought my passion with no receipt to sign.",
-    "If the artist tunes his guitar, there's a terrible to-do:",
-    "he wants to touch his fingers; I want his heart.",
-  ];
-  S.GUARDA_LIVROS_LYRICS = [
-    [12.2, "The accountant of Rua do Sol"],
-    [16.5, "has ledger eyes that never get it wrong;"],
-    [21.0, "he balances my spending, checks my accounts,"],
-    [25.2, "and I end up owing him a kiss, interest-free."],
-    [29.0, ''],
-    [29.8, SONG_CHORUS[0]], [34.4, SONG_CHORUS[1]], [38.7, SONG_CHORUS[2]], [42.8, SONG_CHORUS[3]],
-    [48.5, ''],
-    [50.4, "The musician, poor thing, has ink on his hand,"],
-    [54.8, "and swears he's painting a portrait of his love;"],
-    [59.1, "but when he smiles, he loses his way,"],
-    [63.2, "and out comes a sonnet that doesn't add up."],
-    [67.2, ''],
-    [67.9, SONG_CHORUS[0]], [72.8, SONG_CHORUS[1]], [77.0, SONG_CHORUS[2]], [81.2, SONG_CHORUS[3]],
-    [86.2, ''],
-    [87.2, "One asks him for a portrait, another asks for the key;"],
-    [91.5, "the handsome boy works out who pays the best."],
-    [95.6, "I say: “My darling, don't be so serious:"],
-    [100.0, "some accounts close better in private, my love.”"],
-    [105.8, ''],
-    [111.8, "Oh, my handsome bookkeeper, leave the account open,"],
-    [117.1, "for I've a few sums I'd rather settle myself."],
-    [121.2, "If the artist knocks at the door, let him wait in the hall:"],
-    [125.2, "today the book is mine… and I've come to collect love."],
-    [129.3, ''],
-    [129.9, "Close the shop, my dear, but don't close your smile;"],
-    [138.0, "there's a balance between us that's paid with good sense…"],
-    [146.6, "or with no sense at all."],
-    [150.0, ''],
+  S.RIMA_LYRICS = [
+    [15.7, "In the shop where the door has a bell"],
+    [19.4, "lives a boy who hides himself in paper;"],
+    [22.8, "he tidies the novels, but he runs from his fate,"],
+    [26.3, "and keeps his heart in a penny book of ballads."],
+    [30.9, ''],
+    [31.7, "Oh, my handsome bookseller, you said there was no rhyme;"],
+    [37.8, "I found “cheiro”, scent; I found “inteiro”, whole, up there on the stairs."],
+    [44.9, "I found “primeiro”, first, and “verdadeiro”, true, between the dust and the coffee;"],
+    [51.9, "I'm back on Tuesday and on Friday, and the rest is a matter of faith."],
+    [59.8, "He's thirty-seven years old and he asks for andante,"],
+    [64.4, "he makes every kiss into one more joke;"],
+    [68.1, "he always leaves a minute too soon,"],
+    [71.6, "for fear of being left alone on the quay."],
+    [75.5, "I carry twelve strings, and I never needed them all"],
+    [79.2, "until the bookseller set me tuning;"],
+    [82.9, "down below, Inês turns the radio right up,"],
+    [86.6, "and the bell of the bed begins to ring."],
+    [90.8, ''],
+    [92.1, "They say there's a drowned bell in the river"],
+    [98.4, "that rings for those who don't know how to stay;"],
+    [104.8, ''],
+    [106.4, "don't run away, bookseller, for the Tejo is cold,"],
+    [113.2, "and I have a rhyme that is only for you."],
+    [120.0, ''],
+    [137.0, "Oh, my handsome bookseller, don't say now that there isn't one;"],
+    [144.6, "the rhyme was “inteiro”, whole, and whole I'm staying here."],
+    [151.2, "Close the shop up slowly, leave the bell unrung,"],
+    [157.8, "for I didn't come to buy a book:"],
+    [162.4, "I came to teach you how to stay."],
+    [166.6, ''],
+    [168.1, "A rhyme for bookseller? There always is one."],
+    [172.6, "You only have to keep looking."],
+    [175.8, ''],
   ];
   S.duarteSong = async function () {
     const d = G.npc('npc_guitar');
     Sound.cue(null); // the love scene's music gives way; after the song, the room's own, quietly
-    const song = Sound.playSong(Sound.trackUrl('meu_lindo_guarda_livros'), 1.5); // up front, where the voices sit
-    G.card('My Handsome Bookkeeper', '“Meu Lindo Guarda-Livros”  ·  Duarte', 4200); // (not awaited: the guitar has started)
+    const song = Sound.playSong(Sound.trackUrl('rima_para_livreiro'), 1.5); // up front, where the voices sit
+    G.card('A Rhyme for a Bookseller', '“Rima para Livreiro”  ·  Duarte', 4200); // (not awaited: the guitar has started)
     // his playing: the floor frames advance with the music, faster as it swells, held in the quiet bars
     const frames = [2, 4, 2, 4, 2, 3, 2, 4, 2, 4, 2, 1].map(n => 'guitar_floor' + n).filter(k => window.SPRITES[k]);
     let ph = 0, fi = 0;
-    if (d) d.perform = 1;
+    if (d) { d.perform = 1; if (window.SONG_CUES) d.sings = { el: song.el, cues: SONG_CUES.rima_para_livreiro }; }
     const iv = d && frames.length ? setInterval(() => {
       const lv = Sound.songLevel();
       ph += 0.04 + lv * 0.5;
       if (ph >= (/3$/.test(frames[fi]) ? 5 : 1.8)) { ph = 0; fi = (fi + 1) % frames.length; d.pose = frames[fi]; }
     }, window.FAST ? 20 : 120) : null;
-    try { await G.lyrics(song, S.GUARDA_LIVROS_LYRICS, 'guitar'); }
-    finally { if (iv) clearInterval(iv); if (d) { d.perform = 0; d.pose = null; } }
+    try { await G.lyrics(song, S.RIMA_LYRICS, 'guitar'); }
+    finally { if (iv) clearInterval(iv); if (d) { d.perform = 0; d.sings = null; d.pose = null; } }
     await T(900);
   };
 

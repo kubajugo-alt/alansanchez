@@ -233,7 +233,7 @@ Changed (serious findings, log entry 110; not live yet):
 | 82 | Teixeira upstairs | II | depends | The bookshelf, the uniform, his own handcuffs; skipped in Discreet. |  | changed |
 | 83 | Teixeira, the afterwards | II | depends | The two of them after. | [copbed](https://alan-sanchez-drowned-bell.netlify.app/?scene=copbed) | to review |
 | 84 | Duarte upstairs | III | depends | His terms first; skipped in Discreet. |  | changed |
-| 85 | Duarte's song | III | depends | "My Handsome Bookkeeper", with captions, from the floor. |  | to review |
+| 85 | Duarte's song | III | depends | "A Rhyme for a Bookseller" ("Rima para Livreiro"), with captions, from the floor. |  | to review |
 
 Changed (serious findings, log entry 110; not live yet):
 - 82: The bookshelf scene plays in the middle of the room, not at the shelf

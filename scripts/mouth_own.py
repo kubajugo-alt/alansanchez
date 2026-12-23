@@ -8,7 +8,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import face_kit as FK
 from mouth_carry import faces, ROOT
 # frame: middle x, the opening's top and bottom, its half width, where the chin's movement has died away (sprite px), tilt (degrees)
-OWN = {'amalia_sing1': (141, 66, 75, 11, 94, -8), 'amalia_sing2': (211, 69, 80, 9, 101, -8), 'guitar_floor3': (160, 81, 92, 13, 112, -22), 
+OWN = {'amalia_sing1': (141, 66, 75, 11, 94, -8), 'amalia_sing2': (211, 69, 80, 9, 101, -8), 'amalia_sing3': (234, 66, 77, 9, 98, -16), 'amalia_sing4': (143, 68, 82, 11, 103, -32),
+       'amalia_sing5': (149, 68, 79, 11, 100, -27), 'guitar_floor3': (160, 81, 92, 13, 112, -22), 
        'ines_tied_shout': (81, 92, 106, 12, 119, 0), 'ines_tied_struggle': (137, 90, 98, 15, 113, -3), 'vasco_callup': (168, 62, 68, 9, 84, 25),
        'celeste_shout': (147, 62, 80, 9, 99, 0), 'npc_fish_b': (199, 75, 101, 13, 119, 0), 'robe_surge': (298, 63, 75, 9, 89, 0), 'robe_terror': (147, 80, 95, 16, 111, -18),
        'ines_laugh': (125, 81, 92, 20, 108, 0), 'npc_washer1_laugh': (192, 59, 70, 15, 86, 20), 'npc_washer1_howl': (57, 94, 107, 19, 126, -5),

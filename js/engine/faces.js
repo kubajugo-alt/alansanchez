@@ -97,9 +97,13 @@
   }
   // the mouth on screen for this actor now: a patch name, or null for the painting's own mouth
   function mouthOf(a) {
-    const sp = E.speaking, id = sp && sp.actor === a && window.Sound && Sound.voiceId && Sound.voiceId();
-    if (!id || id !== sp.id) { a.lip = null; return null; }
-    const c = cues(a.talkWho || a.ch, id), t = Sound.voiceTime();
+    let c, t;
+    if (a.sings) { c = a.sings.cues; t = a.sings.el.currentTime; } // a recorded song: {el, cues}, set by the story
+    else {
+      const sp = E.speaking, id = sp && sp.actor === a && window.Sound && Sound.voiceId && Sound.voiceId();
+      if (!id || id !== sp.id) { a.lip = null; return null; }
+      c = cues(a.talkWho || a.ch, id); t = Sound.voiceTime();
+    }
     if (!c || t == null) { a.lip = null; return null; }
     let want = at(c, t + LEAD);
     if (want === 'X') want = 'A'; // between words: a relaxed closed mouth (his smile is for when he's quiet)
