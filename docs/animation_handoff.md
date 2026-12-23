@@ -1950,6 +1950,12 @@ session lived in the session's scratchpad and are gone; everything that matters 
      chapter, whether it always plays, a live `?scene=` preview where one exists, and a status column. Keep the numbers fixed; put
      agreed changes under the room's table. Built from the rooms' code, `docs/STORY.md`, the steps of `scripts/tests/play.mjs` and
      `PREVIEW` in `js/story/main.js` (all used but `cop`, the same flirt as `copguard`). No game file changed; nothing deployed.
+109. **The room-by-room review** (2026-12-23, the user: "create an agent for each room that will review each scene in it"). Review only:
+     no game file changed. One agent per room (and one for the opening, transitions, epilogue and documents) filmed the scenes in real time
+     and reported 321 findings: 56 serious, 148 medium, 117 small; 72 need new art, 4 of them serious (scenes 43, 93, 101, 115). All with cause and fix in
+     `docs/scene_review_findings.md`, by room. The serious ones were checked against their film frames or the code. New tools:
+     `scripts/tests/film.mjs` (films a scene with a log of positions, facing and frames) and `scripts/tests/film_sheet.py` (contact sheets).
+     Not judged: smoothness (9-14 fps on this machine), sound, phones. Fixes wait for the user's approval.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

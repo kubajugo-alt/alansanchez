@@ -7,6 +7,7 @@ them (Alan's room and the paintings are placed later); inside a room, scenes run
 - **Plays:** *always* = every full playthrough; *optional* = the player may miss it; *depends* = needs a choice or an earlier scene.
 - **Preview:** opens the live game at that scene (press New Game). It doesn't touch a saved game, except `finale` and `finalerace`: watched to the end screen, they clear it, as finishing the game does. No link = play to it for now.
 - **Status:** to review → changes agreed → changed → approved. Agreed changes are listed under the room's table, by scene number.
+- **Findings** of the 2026-12-23 review (321, by room and scene number): `docs/scene_review_findings.md`.
 
 ## The opening (before the shop)
 
