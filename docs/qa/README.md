@@ -1,0 +1,31 @@
+# QA reports
+
+Made by the `game-qa` agent (`.claude/agents/game-qa.md`): an independent tester that plays, tests and reports, and never changes the game. Ask for it by name, for example "Use game-qa on the live build" or "game-qa: only phase C, on http://localhost:8098/". This page is free of spoilers, because the agent reads it before its blind playthrough. Keep it so.
+
+One folder per run, `<YYYY-MM-DD>_<target>/`: `report_<date>.md`, `defects.json`, `log.md`, `checkpoint.md`, `evidence/`, `tools/`. None of it goes out with the game (`.gitattributes`).
+
+## Targets
+
+| slug | game | live | local | ID prefix |
+|---|---|---|---|---|
+| `drowned-bell` (default) | Alan Sanchez: The Drowned Bell | https://alan-sanchez-drowned-bell.netlify.app/ | `npx http-server -p 8098 -c-1 .` | TDB |
+| `shortest-night` | Alan Sanchez: The Shortest Night | https://alan-sanchez-shortest-night.netlify.app/ | the same in `sequel/`, port 8097 | TSN |
+
+Another game: add a row, or give the address when calling the agent.
+
+Standing checks for `drowned-bell`: Alan's personality, sexuality and background without stereotype; Inês's agency; Vasco's characterisation; Lisbon in 1995 and its history; the rules of the supernatural. The game has a content setting (full or discreet): test both. Its stage is 1280×720, scaled to the window.
+
+## `defects.json`
+
+An array of objects:
+
+```json
+{ "id": "TDB-001", "title": "", "category": "graphics|animation|audio|gameplay|puzzle|narrative|ux|accessibility|technical",
+  "severity": "P0|P1|P2|P3|P4", "classification": "confirmed defect|design concern|subjective observation|unverified hypothesis",
+  "basis": "observed|automated|code", "location": { "chapter": "", "place": "", "subject": "" },
+  "build": "", "environment": "", "preconditions": "", "steps": [""], "expected": "", "actual": "",
+  "frequency": "n/m", "reproduced": true, "impact": "", "evidence": ["evidence/TDB-001/…"],
+  "suspected_cause": "", "recommendation": "", "acceptance_criteria": [""], "effort": "S|M|L", "status": "open", "branch_note": "" }
+```
+
+IDs are never reused: a later run continues after the highest number in earlier registers (looked up after its blind phase) and, for an old issue, keeps its ID and updates `status` (`open`, `fixed`, `regressed`).

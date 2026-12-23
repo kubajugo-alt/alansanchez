@@ -16,3 +16,6 @@ sequel/ export-ignore
 mex/ export-ignore
 # old takes of lines whose words have changed (scripts/voice_redo.txt)
 audio/voice_stale/** export-ignore
+# the project agents and QA reports (docs/qa/README.md) are for the workshop, not the game
+.claude/ export-ignore
+docs/qa/ export-ignore
