@@ -65,10 +65,9 @@
     } finally { G.cutscene = false; }
     await say('alan_thanks', 'tomas_lantern', 'gag_tomas', 'gag_alan_tomas');
     await kneel;
-    F().confessed = true; F().has_lantern = true; give('lantern'); sfx('lantern');
+    F().confessed = true; F().has_lantern = true; give('lantern');
     // the lantern is Alan's now: Tomás's hand is left open and empty, then he goes down on his knees to pray
     { const tm = G.npc('tomas'); if (tm) { tm.crossFade(0.06); tm.set = 'empty'; await G.wait(window.FAST ? 20 : 700); tm.set = 'pray'; await G.wait(window.FAST ? 20 : 1500); } }
-    if (F().rui_called) await say('rui_nothing');
   };
 
   // ================================================================ THE CISTERN
@@ -478,10 +477,11 @@
   // Inês calls out the next step if the player hesitates for 20 seconds (10 once the water has
   // reached the top twice: the restarts count, the water's rules don't change)
   let lastAct = 0, hinted = 0;
+  const said = {};
   S.idleHint = function (t) {
     if (G.isBusy || F().won || !F().finaleIntro || S.dead) { lastAct = t; return; }
-    const wait = (F().cistern_floods || 0) >= 2 ? 10 : 20;
-    if (t - lastAct > wait && t - hinted > wait) { hinted = t; lastAct = t; G.busy(() => say(S.cisternHint())); }
+    const id = S.cisternHint(), n = said[id] || 0, wait = ((F().cistern_floods || 0) >= 2 ? 10 : 20) * 3 ** n; // (the same words again only after a much longer wait)
+    if (t - lastAct > wait && t - hinted > wait) { hinted = t; lastAct = t; said[id] = n + 1; G.busy(() => say(id)); }
   };
   S.cisternHint = () => !F().ines_free ? 'ines_hint_free' : !F().bell_lit ? 'ines_hint_light' : !F().blood ? 'ines_hint_blood' : 'ines_hint_lastfirst';
   const raise = async (n) => {
@@ -533,7 +533,7 @@
   };
   S.toPlatform = async function () {
     const p = G.player;
-    if (p.y < 470) return;
+    if (p.y < 470) { p.dir = 'w'; return; } // (already up there: turned to the bell all the same)
     await p.walkTo(272, 556); await p.walkTo(CAUSEWAY_END[0], CAUSEWAY_END[1]); await p.walkTo(PLATFORM[0], PLATFORM[1]);
     p.dir = 'w';
   };
@@ -566,6 +566,7 @@
     await tween(dur, k => { const e = 1 - (1 - k) ** 3; lac.x = x0 + (x + ox - x0) * e; lac.y = y0 + (y + oy - y0) * e; });
     S.quake(0.4); // the landing
     L.stop = performance.now() / 1000; lac.dir = G.player.x < lac.x ? 'w' : 'e'; lac.pose = 'command'; // (turned to Alan as the spray comes down)
+    if (!G.player.pose && !G.player.walking) G.player.dir = lac.x < G.player.x ? 'w' : 'e'; // and Alan to him
     await tween(fast ? 10 : 200, k => { lac.x = x + ox * (1 - k); lac.y = y + oy * (1 - k); });
     await G.wait(fast ? 20 : 300); lac.pose = null; // (his race set keeps him commanding)
   };
@@ -773,7 +774,7 @@
     const take = S.living('whirl', { x: x1, y: y1, dur: SINK / 0.85 });
     const sinking = (async () => {
       await tween(SINK * 1000, k => { const e = k * k; lac.sink = 0.4 + 0.6 * e; lac.x = x1 + Math.sin(e * 14) * 6 * (1 - e); }); // turned round once, twice, and under
-      lac.visible = false; sfx('splash_4', 0.8); S.splashAt(x1, y1); vortex.end = performance.now();
+      lac.visible = false; S.splashAt(x1, y1); vortex.end = performance.now();
     })();
     await say('narr_end_1');
     await sinking; await take; await drag;

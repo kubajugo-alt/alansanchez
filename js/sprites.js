@@ -2253,8 +2253,7 @@ window.SPRITES = {
   "h": 720.0,
   "ax": 101.5,
   "fy": 723.8,
-  "top": 3.0,
-  "facesLeft": true
+  "top": 3.0
  },
  "npc_phone": {
   "w": 285,

@@ -25,7 +25,7 @@
   S.fix = name => FIXES_ON.includes(name) || /[?&]fixes\b/.test(location.search);
   // who Alan is talking to on a line, when it isn't the last to speak to him and he doesn't call them by name
   // (speech.js addressee): an npc id, or false to keep the way he's facing (he can't look at her)
-  S.LINE_TO = { alan_key_deny_3: false, alan_bench_2: false, alan_mender1_thanks: 'npc_mender1' };
+  S.LINE_TO = { alan_key_deny_3: false, alan_bench_2: false, alan_mender1_thanks: 'npc_mender1', alan_visit_guitar: 'ines' };
   G.lineTo = id => S.LINE_TO[id];
   G.sayChoice = id => say(id); // dialogue choices get the same staging as scripted lines
   // everyone present can react to a line: S.onLine (Inês's) plus any hooks pushed onto S.listeners
@@ -298,6 +298,33 @@
     lantern: { name: "Tomás's lantern", look: 'alan_look_lantern' },
   };
 
+  // Everything carried can be looked at (the tab on its icon, or a right-click): what Alan thinks of it the first time,
+  // and always a vague word about what it might be for, never anything he doesn't know yet. The papers open first.
+  const USES = {
+    notebook: () => S.ch5Hint() ? null : 'alan_use_notebook', sketch: 'alan_use_sketch', bunktile: 'alan_use_bunktile', coins: 'alan_use_coins',
+    key: () => F().got_ledger ? 'alan_use_key2' : 'alan_use_key', magnifier: 'alan_use_magnifier', ginja: () => F().ginja === 2 ? 'alan_use_ginja' : 'alan_look_ginja_one',
+    ledger: () => F().genealogy_read ? 'alan_use_ledger3' : F().decoded ? 'alan_use_ledger2' : F().stone_read ? 'alan_use_ledger' : 'alan_use_ledger0', matches: 'alan_use_matches',
+    glass: () => F().glassHoly ? 'alan_use_holywater' : 'alan_use_glass', coffee: 'alan_use_coffee', file55: 'alan_use_file55', fkey: 'alan_use_fkey',
+    tidecard: () => F().genealogy_read ? 'alan_use_tidecard' : 'alan_use_tidecard0', vkey: 'alan_use_vkey', bkey: 'alan_use_bkey', ckey: 'alan_use_ckey', tongue: () => F().blood ? 'alan_use_tongue_wet' : 'alan_use_tongue',
+    knife: () => F().finaleIntro ? 'alan_use_knife' : 'alan_use_knife0', sardine: 'alan_use_sardine', lantern: 'alan_use_lantern', newspaper: 'alan_use_newspaper', brotherhood_charter: 'alan_use_charter',
+    reserve_key: 'alan_toss_wait', vasco_card: 'alan_use_vasco_card', sanches_fragment: () => F().genealogy_read ? 'alan_use_fragment' : 'alan_use_fragment0', twin: 'alan_use_twin', lyrics_sheet: 'alan_use_lyrics',
+  };
+  const PAPERS = { ledger: () => S.readLedger(true), file55: () => S.readFile55(true), tidecard: () => S.readTideCard(true), newspaper: () => S.readPaper(), brotherhood_charter: () => S.readCharter(true), lyrics_sheet: () => S.readLyrics() };
+  S.inspectItems = function () { // (js/story/main.js, once every item is listed)
+    for (const id in USES) {
+      const it = S.ITEMS[id]; if (!it) continue;
+      const look = it.look, use = USES[id]; it.inspect = PAPERS[id] || id === 'notebook' ? 'Read' : 'Look';
+      it.look = async () => {
+        const hint = typeof use === 'function' ? use() : use, seen = F().looked_at || (F().looked_at = []), k = id + ':' + hint;
+        const again = seen.includes(k); if (!again) seen.push(k);
+        if (again && PAPERS[id]) await PAPERS[id]();
+        else if (id === 'notebook') { await S.readNotebook(); const h = S.ch5Hint(); if (h) await S.posed('write', () => say(h)); else if (!again) await S.posed('write', () => say(F().vasco_thursday ? 'alan_two_numbers' : 'alan_look_notebook')); }
+        else if (!again && look && look !== hint) await (typeof look === 'function' ? look() : say(look));
+        if (hint && !(hint === 'alan_look_ginja_one' && !again)) await say(hint);
+      };
+    }
+  };
+
   // ---------------------------------------------------------------- helpers
   S.posed = async function (pose, fn) {
     const p = G.player; p.pose = p.visible ? pose : null;
@@ -310,6 +337,19 @@
     const p = G.player, want = G.has('lantern') && window.SPRITES.alan_lantern ? 'lantern' : null;
     if (p && p.set !== want && (!p.set || p.set === 'lantern')) p.set = want;
   };
+  S.tideToday = () => { if (F().tide_today_said) return; F().tide_today_said = true; return say('alan_tide_today'); }; // (the clock, the wall and the card all lead to it: said once)
+  // A question answered isn't offered again, in this talk or any later one (topics marked once; per room, kept in the save)
+  { const dialog = G.dialog, key = t => (G.room ? G.room.id : '') + ':' + (t.line || t.label);
+    G.dialog = topics => {
+      const asked = F().asked_topics || (F().asked_topics = []);
+      return dialog(topics.map(t => {
+        if (!t.once) return t;
+        const k = key(t), when = t.when, run = t.run;
+        return Object.defineProperties({}, { ...Object.getOwnPropertyDescriptors(t),
+          when: { value: () => !asked.includes(k) && (!when || when()), enumerable: true },
+          run: { value: async () => { if (!asked.includes(k)) asked.push(k); if (run) await run(); }, enumerable: true } });
+      }));
+    }; }
   S.once = (flag, fn) => async (...a) => { if (F()[flag]) return; F()[flag] = true; await fn(...a); };
   // ★ jokes: Inês scores them when she's in the room, never with the same line twice in a game (the ones used are
   // kept in the save); the cat, the kettle and the counter only in the shop. Out of lines: an eye-roll, no words.
@@ -356,17 +396,17 @@
 
   // ---------------------------------------------------------------- map
   // Pins light up as places are learned; finished places stay visitable.
+  const carmoOpen = () => F().ch >= 5 ? !!(F().ledger_found && (F().rui_called || !F().ines_plan) && F().amalia_night) : !!(F().ch2_done && F().ch <= 3);
   S.PINS = [
-    { id: 'street', x: 1060, y: 330, text: 'Alfama · Livraria Sanches', open: () => true },
+    { id: 'street', x: 1060, y: 330, text: 'Alfama · Livraria Sanches', open: () => !(F().ch >= 5 && carmoOpen()) }, // Chapter V: once the Carmo is open, nowhere else is
     { id: 'police', x: 560, y: 205, text: 'Polícia Judiciária', open: () => F().heard_machine && (F().ch || 1) <= 2 },
     { id: 'lavadouro', x: 1150, y: 415, text: 'Lavadouro do Alfama', open: () => F().drawer_open && (F().ch || 1) <= 4 },
     { id: 'ferreira', x: 600, y: 390, text: 'Relojoaria Ferreira · Baixa', open: () => F().drawer_open && (G.has('fkey') || F().ferreira_open) && (F().ch || 1) <= 3 && !S.ferreiraDone(),
       // shown but locked until Teixeira brings the key round
       waiting: () => F().drawer_open && !G.has('fkey') && !F().ferreira_open && (F().ch || 1) <= 3, waitText: 'Waiting for the key' },
-    { id: 'convent', x: 262, y: 318, text: () => F().ch >= 5 ? 'Convento do Carmo · midnight' : 'Convento do Carmo', open: () => (F().ch2_done && F().ch <= 3) || (F().ledger_found && (F().rui_called || !F().ines_plan)) },
-    { id: 'se_museum', x: 828, y: 352, text: 'Sé de Lisboa · museum', open: () => !!F().ines_plan || (F().ch === 3 && !!F().knows_twin) },
-    { id: 'se_tower', x: 880, y: 262, text: 'Sé de Lisboa · bell tower', open: () => F().decoded && F().ch <= 4,
-      go: () => F().ch === 3 && F().vasco_thursday && !F().vasco_cameo ? 'se_cloister' : 'se_tower' }, // Vasco is in the cloister on the way up
+    { id: 'convent', x: 262, y: 318, text: () => F().ch >= 5 ? 'Convento do Carmo · midnight' : 'Convento do Carmo', open: () => carmoOpen() },
+    // one place on the map: the museum, through it the cloister and the casting pit, and from there the stair up the tower
+    { id: 'se_museum', x: 828, y: 352, text: 'Sé de Lisboa', open: () => !!F().ines_plan || (F().ch === 3 && !!F().knows_twin) || (!!F().decoded && F().ch <= 4) },
     { id: 'antiques', x: 410, y: 440, text: 'Antiguidades Lacerda · Chiado', open: () => F().decoded && !F().has_tongue && (F().chose_chiado || !F().decoded_v6) },
     { id: 'bastos', x: 1010, y: 190, text: 'Graça · Prof. Bastos', open: () => !!F().bastos_known && (F().ch || 1) <= 3 },
     { id: 'cais', x: 250, y: 585, text: 'Cais do Sodré', open: () => (F().genealogy_read || F().ch3_done) && F().ch === 4 },
@@ -379,7 +419,7 @@
     if (f.ch !== 3) return null;
     if (f.chose_chiado && !f.has_tongue) {
       if (!f.tongue_sketched) return 'antiques';
-      if (!f.knows_twin) return 'se_tower';
+      if (!f.knows_twin) return 'se_museum'; // (up the tower, through the museum and the cloister)
     }
     return null;
   };
@@ -401,6 +441,7 @@
     if (!f.heard_msg3) return 'alan_ch5_hint_machine';
     if (!f.rui_called) return 'alan_ch5_hint_rui';
     if (S.vascoCallDue && S.vascoCallDue()) return 'alan_ch5_hint_vasco';
+    if (!f.night_entered && !f.amalia_night) return 'alan_call_amalia_first';
     if (!f.night_entered) return 'alan_ch5_hint_carmo';
     if (!f.confessed) return 'alan_ch5_hint_tomas';
     return 'alan_ch5_hint_grate';

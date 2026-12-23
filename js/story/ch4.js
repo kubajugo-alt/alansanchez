@@ -68,7 +68,7 @@
     ],
     ambient: [
       { id: 'npc_mender1', name: 'Fisherman mending nets', frames: ['npc_mender1', 'npc_mender1_b'], talkFrames: ['npc_mender1_talk', 'npc_mender1'], talk: () => F().ze_saved ? say('mender1_after') : S.chat('chat_mender1', ['mender1_talk_1'], ['mender1_talk_2'])(), x: 650, y: 712, h: 290, look: 'alan_npc_menders', variantHold: [2.4, 3.6] },
-      { id: 'npc_mender2', name: 'Fisherman mending nets', frames: ['npc_mender2', 'npc_mender2_b'], idleHold: [5, 11], variantHold: [2, 4], talkFrames: ['npc_mender2_talk', 'npc_mender2'], talk: () => F().ze_saved ? say('mender2_after') : S.chat('chat_mender2', ['mender2_talk_1', 'alan_mender2_1'], ['mender2_talk_2'])(), x: 835, y: 714, h: 292, look: 'alan_npc_menders' },
+      { id: 'npc_mender2', dir: 'w', at: [744, 722], name: 'Fisherman mending nets', frames: ['npc_mender2', 'npc_mender2_b'], idleHold: [5, 11], variantHold: [2, 4], talkFrames: ['npc_mender2_talk', 'npc_mender2'], talk: () => F().ze_saved ? say('mender2_after') : S.chat('chat_mender2', ['mender2_talk_1', 'alan_mender2_1'], ['mender2_talk_2'])(), x: 835, y: 714, h: 292, look: 'alan_npc_menders' },
       { id: 'npc_fish', name: 'Fishwife', frames: ['npc_fish', 'npc_fish_b'], talkFrames: ['npc_fish_b', 'npc_fish'], talk: () => S.fishTalk(), x: 485, y: 592, h: 282, at: [598, 624], face: 'w', look: 'alan_npc_fish' }, // past the right end of her stall, across the crate from her
     ],
     hotspots: [
@@ -93,15 +93,19 @@
       F().chat_fish = true;
       return say('fish_talk_1', 'alan_fish_1', 'fish_talk_2');
     }
-    if (F().fish_remark) return say('fish_after', 'alan_after_fish');
+    if (F().fish_remark) return S.done();
     await say(F().chat_fish ? 'fish_after' : 'fish_after_first', 'alan_after_fish'); // "browsing again" only if he told her he was browsing
     F().fish_remark = true;
     const p = G.player;
     await say('fish_remark');
     await G.wait(window.FAST ? 20 : 600);
-    await say('mender1_shush', 'fish_huff');
+    const m = G.npc('npc_mender1');
+    if (m) { m.def.flip = true; m.dir = 'w'; } // he turns on his crate to scold her
+    await say('mender1_shush');
+    if (m) { m.def.flip = false; m.dir = 'e'; }
+    await say('fish_huff');
     await G.wait(window.FAST ? 20 : 900);
-    const m = G.npc('npc_mender1'); if (m) { window.Engine.lastPartner = m; p.dir = m.x > p.x ? 'e' : 'w'; } // (his thanks are for the old man, not for her)
+    if (m) { window.Engine.lastPartner = m; p.dir = m.x > p.x ? 'e' : 'w'; } // (his thanks are for the old man, not for her)
     await say('alan_mender1_thanks', 'mender1_nothing');
   };
   S.talkCelesteQuay = async function () {
@@ -240,7 +244,9 @@
     await G.wait(window.FAST ? 20 : 400); sfx('hatch_slam');
     F().ze_awake = true; G.refreshNpcs();
     // he bursts out of the hatch itself, then goes to stand under his bell
-    const ze = G.npc('ze'); ze.x = 640; ze.y = 612; ze.dir = 'w'; ze.pose = 'burst'; p.dir = 'e';
+    const ze = G.npc('ze'); ze.x = 640; ze.y = 612; ze.dir = 'w'; p.dir = 'e';
+    if (!window.FAST) await S.upHatch(ze, 640, 612);
+    ze.pose = 'burst';
     await say('ze_ten'); ze.pose = null;
     await say('ze_who', 'alan_tide_sense');
     ze.walkTo(900, 618).then(() => { ze.dir = 'w'; });
@@ -268,9 +274,8 @@
     const ze = G.npc('ze');
     if (ze) {
       if (!window.FAST && G.player.x < 740) { await G.player.walkTo(760, 690); G.player.dir = 'w'; } // out of Zé's way to the hatch, watching him go by
-      await ze.walkTo(560, 600); ze.visible = false; sfx('hatch_slam');
+      await S.downHatch(ze, { leaveOpen: true }); // he lifts the lids, and down the ladder
     }
-    await G.player.walkTo(560, 625);
     await G.goRoom('cabin', 'boat', { sound: null });
   };
 
@@ -312,7 +317,7 @@
       }
     },
     npcs: [
-      { id: 'ze', x: 740, y: 640, dir: 'w', set: 'calm', name: 'Zé Coutinho', look: 'narr_look_ze', talk: () => F().ze_saved ? say('ze_river', 'ze_river_2') : say('ze_talk_bunk'), // ze_justdo answers alan_ask_tongue
+      { id: 'ze', x: 740, y: 640, dir: 'w', set: 'calm', name: 'Zé Coutinho', look: 'narr_look_ze', talk: () => F().ze_saved ? S.done() : say('ze_talk_bunk'), // ze_justdo answers alan_ask_tongue
         items: { sanches_fragment: () => S.fragmentToZe(), any: () => say(F().ze_saved ? 'alan_fail_09' : 'alan_fail_ze_item') } }, // after the romance he doesn't want Alan off his boat
     ],
     hotspots: [
@@ -466,11 +471,12 @@
       // a quick tumble onto the bunk, the same night
       await G.fade(true); await T(600);
       await G.showStill('still_ze_bunk', async () => {
-        await G.fade(false); sfx('v_alan_groan', 0.45); await T(700); sfx('v_ze_moan', 0.4); await T(900);
+        await G.fade(false); sfx('v_alan_groan', 0.45); await T(1600);
         await G.say('narr_rom_2', { offscreen: true });
       }, { zoom: [1.0, 1.1], pan: [[0.55, 0.55], [0.6, 0.5]], keep: true });
       await G.fade(true); G.endStill();
-      } else { if (ze) ze.visible = false; await G.fade(true); await T(900); }
+      } else { await G.fade(true); if (ze) ze.visible = false; await T(900); }
+      if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(['alan_jacket', 'alan_undress4', 'alan_dress1', 'alan_dress2', 'alan_dress3', 'alan_dress4', 'alan_button', 'ze_shirtless', 'ze_dress', 'ze_suspenders'].map(k => 'spr:' + k));
       // apart again, putting themselves back together (Alan's washhouse frames, played backwards)
       p.x = home; p.dir = 'w'; p.pose = 'jacket'; p.pairWho = p.pairNpc = p.pairKey = null; // nothing on but the jacket held in front
       if (ze) { ze.visible = true; ze.pose = 'ze_shirtless'; }

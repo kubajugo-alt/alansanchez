@@ -66,7 +66,7 @@ const STEPS = [
   use('shop: show Inês the sketch', 'ines', 'sketch', { expect: 'f.knows_brotherhood && f.ines_plan' }),
   ...SHOP_TO_MAP,
   // Puzzle I-D: the Sé
-  mapTo('Sé de Lisboa · museum', 'se_museum'),
+  mapTo('Sé de Lisboa', 'se_museum'),
   look('museum: the panorama', 'Panorama of Lisbon, 1700'),
   look('museum: the alminhas panel', 'Alminhas panel', { expect: 'f.se_exhibits >= 2 && f.se_plan_on' }),
   go('museum: into the cloister', 'Cloister', 'se_cloister'),
@@ -157,7 +157,8 @@ const STEPS = [
   look('antiques: the music box', 'Music box', { expect: 'f.saw_box' }),
   go('antiques: out', 'Leave the shop', 'map'),
   // III.2 the Sé: Vasco on the way up, Abílio, the four bells
-  mapTo('Sé de Lisboa · bell tower', 'se_cloister', { expect: "room === 'se_cloister' && f.vasco_cameo && has('sanches_fragment')" }),
+  mapTo('Sé de Lisboa', 'se_museum'),
+  go('museum: into the cloister (Vasco climbs out with the fragment)', 'Cloister', 'se_cloister', { expect: "room === 'se_cloister' && f.vasco_cameo && has('sanches_fragment')" }),
   use('cloister: up the stair to the bell tower', 'Stair to the bell tower', null, { expect: "room === 'se_tower'" }),
   use('tower: write to Abílio (Joaquim, the blood, the sketch)', 'abilio', 'notebook',
     { answers: ['Joaquim Sanches', "Founders' blood", 'This tongue', 'Goodbye'], expect: 'f.heard_blood && f.knows_twin' }),
@@ -165,10 +166,8 @@ const STEPS = [
   use('tower: magnifier on the second bell', 'Second bell', 'magnifier', { expect: 'f.bell_bastos' }),
   use('tower: magnifier on the third bell', 'Third bell', 'magnifier', { expect: 'f.bell_coutinho' }),
   use('tower: magnifier on the small bell (the order)', 'Small bell', 'magnifier', { expect: 'f.bell_sanches && f.founder_order' }),
-  go('tower: down', 'Stairs down', 'map'),
+  go('tower: down, by the casting pit', 'Stairs down', 'se_cloister'),
   // III.3 step 3: Vasco lends the twin
-  mapTo('Sé de Lisboa · museum', 'se_museum'),
-  go('museum: into the cloister', 'Cloister', 'se_cloister'),
   talk('cloister: ask Vasco for the clapper', 'vasco', ["come to ask you for something"], { expect: "has('twin') && f.twin_lent && room === 'se_museum'" }),
   go('museum: out', 'Way out', 'map'),
   // III.3 step 4: the swap

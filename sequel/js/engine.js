@@ -83,7 +83,9 @@
     return want(key, true);
   }
   // waits for these images (put at the front of the queue); past 0.4 s a small "Loading" note shows
+  const pinned = new Set();
   async function ensure(keys) {
+    keys.forEach(k => pinned.add(k));
     keys = keys.filter(k => SRC[k] && !IMG[k]);
     if (!keys.length) return;
     urgent++; const t0 = performance.now();
@@ -208,6 +210,7 @@
     // (and whoever can still turn up in it: someone who arrives in the middle of a scene must not come in frame by frame)
     const keep = new Set([].concat(...keepIds.map(id => roomAssets(id).concat(roomPeople(id, true).ids.flatMap(coreOf).map(k => 'spr:' + k)))));
     if (E.still) for (const k of stillKeys(E.still.name)) keep.add(k);
+    if (MEM > 600e6) for (const k of pinned) keep.add(k);
     const now = performance.now(), old = Object.keys(IMG).filter(k => SRC[k] && !keep.has(k) && now - (usedAt.get(k) || 0) > 8000)
       .sort((a, b) => (usedAt.get(a) || 0) - (usedAt.get(b) || 0));
     let n = 0;
@@ -219,6 +222,7 @@
   }
   // entering a room: its own frames first, then everything its people can do; then, past the budget, let go of the rest
   async function roomReady(id) {
+    pinned.clear();
     if (bytes < MEM * 0.6) roomMore(id).forEach(k => want(k, true)); // (on a tight budget a pose is fetched when it's wanted)
     await ensure(roomAssets(id));
     for (const k of roomAssets(id)) touch(k);

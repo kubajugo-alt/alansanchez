@@ -326,7 +326,12 @@
     frameKey() {
       const k = this.rawKey(), ok = f => f && E.SPRITES[f] && IMG['spr:' + f];
       if (k && !ok(k) && E.SPRITES[k] && E.want) E.want('spr:' + k, true); // a pose still on its way: fetch it next
-      const F = this.F, key = ok(k) ? k : this.pose && ok(this.cur) && !this.walking ? this.cur : arr(F.idle).concat(arr(F.talk)).find(ok) || (ok(this.cur) ? this.cur : k); // (a set whose paintings aren't in yet: the frame he's in stays)
+      if (k && !ok(k) && E.SPRITES[k] && this.pose && !ok(this.cur) && !window.FAST) {
+        if (this.waitK !== k) { this.waitK = k; this.waitT = E.time; }
+        if (E.time - this.waitT < 4) return k;
+      } else this.waitK = null;
+      const F = this.F, moving = !this.pose && ok(this.cur) && [F.idle].concat(this.walking ? [F.walk, F.frontWalk, F.backWalk, F.walkStart, F.front, F.back] : Object.values(F.loops || {}).map(l => l.frames), this.talking ? [F.talk] : []).some(l => arr(l).flat().includes(this.cur));
+      const key = ok(k) ? k : moving ? this.cur : this.pose && ok(this.cur) && !this.walking ? this.cur : arr(F.idle).concat(arr(F.talk)).find(ok) || (ok(this.cur) ? this.cur : k); // (a set whose paintings aren't in yet: the frame he's in stays)
       return window.FAST ? key : this.between(key, ok);
     }
     // In-betweens (frames.inbetween: { 'from>to': [frame, ...] }, played backwards for 'to>from'): a big
@@ -621,12 +626,16 @@
         // of its frames to the next, no dissolve to smear it
         if (E.SPRITES[key] && E.SPRITES[key].cut && this.prev && E.SPRITES[this.prev] && E.SPRITES[this.prev].cut) this.fadeDur = 0;
         this.fadeT = this.prev ? this.fadeDur : 0;
+        const D = this.drawnAt;
+        if (!mid) { this.prevAt = D && this.prev && !this.walking && Math.hypot(D.x - this.x, D.y - this.y) > 3 ? D : null; if (this.prevAt) D.of = this.prev; }
         this.cur = key;
       }
       this.curFlip = flipped;
       const A = this.place(key, flipped);
       if (!A) return;
       let B = this.prev && this.fadeT > 0 ? this.place(this.prev, this.prevFlip) : null;
+      if (B && this.prevAt && this.prevAt.of === this.prev) { const o = this.prevAt, u = 1 - Math.min(1, Math.max(0, 1 - this.fadeT / this.fadeDur) / 0.5), e = u * u * (3 - 2 * u), k = 1 + (o.h / this.height() - 1) * e; B.x = B.x * k + (o.x - this.x) * e; B.y = B.y * k + (o.y - this.y) * e; B.w *= k; B.h *= k; B.s *= k; }
+      this.drawnAt = { x: this.x, y: this.y, h: this.height() };
       // walking: each step frame flows into the next with the ground covered (when the pair has a morph)
       let walkF = 0;
       if (!B && this.walking && walkOpt(this).blend === 'morph' && window.MORPHS && window.WARP !== false && !window.FAST) {

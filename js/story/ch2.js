@@ -55,7 +55,7 @@
       { id: 'npc_laundry', name: 'Woman with the washing', x: 175, y: 560, h: 236, look: 'alan_npc_laundry', talk: () => S.laundryTalk(), idleHold: [5, 10], variantHold: [2.5, 4.5], // under the hanging sheets
         frames: ['npc_laundry', 'npc_laundry_peg', 'npc_laundry_shake', 'npc_laundry_glance'],
         talkFrames: ['npc_laundry_talk1', 'npc_laundry_talk2', 'npc_laundry_talk3'], },
-      { id: 'npc_washer2', name: 'Odete', x: 640, y: 476, h: 196, look: 'alan_npc_washers', idleHold: [2, 5], variantHold: [1.6, 3], talk: () => S.washersBath(),
+      { id: 'npc_washer2', name: 'Odete', x: 640, y: 476, at: [421, 508], /* (between the two of them, in front of her) */ h: 196, look: 'alan_npc_washers', idleHold: [2, 5], variantHold: [1.6, 3], talk: () => S.washersBath(),
         frames: ['npc_washer2', 'npc_washer2_scrub2', 'npc_washer2_b', 'npc_washer2_scrub2', 'npc_washer2_wring', 'npc_washer2_hips'],
         talkFrames: ['npc_washer2_cackle', 'npc_washer2_beckon', 'npc_washer2_giggle'], poses: { wheeze: 'npc_washer2_wheeze', wink: 'npc_washer2_wink' } },
     ],
@@ -427,6 +427,7 @@
         }
       }
       // where the walk ended: the waist-up paintings at his size there, their cut just under the far rim
+      if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(['spr:alan_bn_reach']);
       p.dir = 'e'; p.x = BEHIND.x; p.y = BEHIND.y; p.h = BEHIND.h; p.sink = 0.0001; p.pose = 'alan_bn_reach'; // reaching down to them
       p.cur = p.prev = null; // (a straight cut: dissolving, the walking figure showed standing on the rim)
       await T(900);
@@ -456,7 +457,8 @@
       const s0 = performance.now(), sms = window.FAST ? 20 : 260;
       for (let u = 0; u < 1;) { u = Math.min(1, (performance.now() - s0) / sms); p.sink = 0.6 * u * u; await G.wait(16); }
       p.visible = false; p.sink = 0.0001; // (no floor shadow on the water)
-      await T(650);
+      const up = window.Engine.ensure && !window.FAST ? window.Engine.ensure(['spr:alan_bn_x_surface']) : null;
+      await T(650); await up;
       swimmer = { y: TANK.y }; p.x = TANK.x; p.y = TANK.y; p.h = TANK.h; p.visible = true; p.dir = 'e'; p.pose = 'alan_bn_x_surface'; // up, blowing water
       await T(700);
       let on = true;
@@ -767,7 +769,7 @@
           if (!F().tide_wound) return say('narr_look_tideclock');
           await S.showTideClock(true);
           if (!F().tide_known) { F().tide_known = true; await say(F().turnings_deduced ? 'alan_clock_agrees' : 'alan_clock_puzzled'); }
-          await say('alan_tide_today');
+          await S.tideToday();
         },
         items: { key: async () => {
           if (F().tide_wound) return S.done();
@@ -789,7 +791,7 @@
           give('tidecard');
           sfx('page');
           await S.readTideCard(); // the close-up introduces it (alan_look_tidecard)
-          await say('alan_tide_today');
+          await S.tideToday();
         } },
       { name: 'Key board', rect: [917, 160, 118, 256], at: [970, 640], face: 'n', when: lit, look: () => say(...(S.bastosKeyHere() && !F().bkeyTaken ? ['narr_look_keyboard', 'narr_look_keyboard_bastos'] : ['narr_look_keyboard'])),
         take: async () => {
@@ -815,8 +817,7 @@
   // and saves that got past the workshop without it get it back from his jacket
   S.ensureTideCard = async function (quiet) {
     if (G.has('tidecard') || F().tidecardTaken || F().ze_believes) return;
-    F().tidecardTaken = true; give('tidecard'); sfx('page');
-    if (!quiet) await say('alan_tide_card');
+    F().tidecardTaken = true; give('tidecard');
   };
   S.checkCh2 = function () {
     const f = F();
@@ -835,13 +836,13 @@
     if (!G.has('tidecard') && !F().tidecardTaken) {
       await G.wait(window.FAST ? 20 : 700);
       G.player.pose = 'reach'; await G.wait(window.FAST ? 20 : 450);
-      F().tidecardTaken = true; give('tidecard'); sfx('page'); G.player.pose = null;
-      await S.readTideCard(); await say('alan_tide_today');
+      F().tidecardTaken = true; give('tidecard'); G.player.pose = null;
+      await S.readTideCard(); await S.tideToday();
     }
   };
   // Puzzle II-D: the newspaper's tide table against Rui's times of death
   S.deduce = async function () {
-    if (F().turnings_deduced) return say('alan_tide_today');
+    if (F().turnings_deduced) return S.done();
     if (!F().deaths_known) return say('alan_deduce_times');
     if (!F().lore_turnings) return say('alan_deduce_why');
     await S.deductionPage();

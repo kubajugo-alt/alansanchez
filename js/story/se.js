@@ -104,7 +104,7 @@
     const key = 'pair_vasco_' + k, p = G.player, v = G.npc('vasco');
     if (!window.SPRITES[key] || !v || !v.visible) return null;
     const keep = { pd: p.dir, vp: v.pose }, at = S.pairSpot(key, v.x, v.y);
-    p.x = at.x; p.y = at.y; p.dir = 'e'; p.pose = key; p.pairWho = v.id; v.visible = false;
+    p.x = at.x; p.y = at.y; p.dir = 'e'; p.pose = key; p.pairWho = v.id; v.visible = false; window.Engine.want && window.Engine.want('spr:' + key, true);
     return () => {
       const o = S.pairPartnerAt(key);
       v.x = o.x;
@@ -179,7 +179,7 @@
     if (F().se_exhibits >= NEED_EX && !F().se_plan_on) return S.inesGo();
     await G.dialog([
       { line: 'alan_ask_ines_se_now', run: () => say(S.hint()) },
-      { line: 'alan_ask_ines_plan', run: () => say(...PLAN) },
+      { line: 'alan_ask_ines_plan', once: true, run: () => say(...PLAN) },
       { line: 'alan_ask_ines_vasco', once: true, run: () => say('ines_vasco') },
       { label: 'Goodbye.', bye: true, run: () => say('ines_bye_se2') }, // she came with him: no minding the shop here
     ]);
@@ -325,7 +325,7 @@
         look: 'narr_look_stair', use: async () => {
           if (!(F().ch >= 3 && F().decoded)) return say('alan_stair_chained');
           if (F().vasco_thursday && !F().stair_beat) { F().stair_beat = true; G.player.dir = 'w'; await say('alan_stair'); }
-          await G.goRoom('se_tower', 'map');
+          await G.goRoom('se_tower', 'se_cloister');
         } },
       { name: 'Museum', rect: [1130, 200, 130, 330], at: [1200, 630], exit: 'se_museum', entry: 'se_cloister' },
     ],
@@ -370,7 +370,7 @@
       ask('alan_ask_pit', 'saw_pit', ['vasco_pit']),
       ask('alan_ask_marks', 'saw_marks', ['vasco_marks', 'alan_relation']),
       ask('alan_ask_frags', 'saw_frags', ['vasco_blood', 'alan_romantic']),
-      { line: 'alan_vasco_flirt', run: () => say('vasco_rope') },
+      { line: 'alan_vasco_flirt', once: true, run: () => say('vasco_rope') },
       { label: 'Goodbye.', bye: true },
     ]);
     if (F().dig_questions >= 3 && !F().in_pit) await S.intoPit();
@@ -402,7 +402,7 @@
     await G.dialog([
       { line: 'alan_shirt_ask', when: () => !F().lanyard_taken, bye: true, run: () => S.fixShirt() },
       { line: 'alan_ask_inscription', when: () => F().lanyard_taken && G.has('reserve_key'), bye: true, run: () => S.inscription() },
-      { line: 'alan_vasco_flirt', run: () => say('vasco_rope') },
+      { line: 'alan_vasco_flirt', once: true, run: () => say('vasco_rope') },
       { label: 'Goodbye.', bye: true },
     ]);
   };
@@ -539,7 +539,7 @@
       if (++miss < 2) continue;
       // he's had enough: up the ladder, towards the reserve, until Alan asks him something real
       miss = 0;
-      if (v) { await v.walkTo(PIT_LADDER + 8, PIT_RIM); v.dir = 'w'; if (window.SPRITES.vasco_climb) v.pose = 'climb'; }
+      if (v) { await v.walkTo(PIT_LADDER + 8, PIT_RIM); v.dir = window.SPRITES.vasco_climb ? 'e' : 'w'; if (window.SPRITES.vasco_climb) v.pose = 'climb'; } // (climb is painted looking back to the left, at Alan)
       await say('vasco_ladder', 'alan_rescue');
       if (v) { v.pose = null; await v.walkTo(866, PIT_RIM); v.dir = 'w'; }
       await say('vasco_rescue');
@@ -680,7 +680,7 @@
   // ---------------------------------------------------------------- documents
   const PAPER = 'close:paper_aged';
   S.readJoaquimCard = () => G.closeup([{ img: PAPER, cls: 'doc-hand', html: `<p style="margin-top:3em">Deposited 1956 by J. Sanches.</p><p>Sealed.</p><p>Not to be exhibited.</p>` }]);
-  S.readCharter = async function () {
+  S.readCharter = async function (quiet) {
     await G.closeup([{ img: PAPER, cls: 'doc-typed', html: `<p style="font-family:'IM Fell English',serif;text-align:center">RULE OF THE BROTHERHOOD OF THE DROWNED BELL<br>Lisbon, 1754</p>
       <p>I. The Sea has taken our husbands, our sons and our ships, and what is taken must be returned.</p>
       <p>II. We have caused a bell to be made, and have baptised it not in the font of the Church but in the font of the Sea, and named it for the Sea.</p>
@@ -688,7 +688,7 @@
       <p>IV. The founders have given their blood to the bronze, that the bell may know its fathers.</p>
       <p>V. Nine days the Sea shall pray. On the tenth, it shall be answered.</p>
       <p>VI. Let no brother sleep at the turning of the tide.</p>` }]);
-    await say('alan_charter_read');
+    if (!quiet) await say('alan_charter_read');
   };
   S.ITEMS.brotherhood_charter = { name: 'Charter of the Brotherhood', look: () => S.readCharter() };
   S.ITEMS.reserve_key = { name: "Dr. Teles's reserve key", look: 'alan_toss_wait' };
@@ -754,8 +754,8 @@
     // two coffees: with an approved carry walk he walks with them (the 'coffees' set), else he holds the pose
     const cs = S.CHARS.alan.frames.sets && S.CHARS.alan.frames.sets.coffees, carry = !!(cs && cs.walk && cs.walk.length);
     const coffees = on => { if (carry) { p.set = on ? 'coffees' : null; p.pose = null; } else p.pose = on && window.SPRITES.alan_coffees ? 'coffees' : null; };
-    coffees(true);
-    await G.fade(false);
+    coffees(true); if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(['alan', 'vasco'].flatMap(c => Object.values(S.CHARS[c].frames.sets[c === 'alan' ? 'coffees' : 'trowel']).flat(3)).filter(k => window.SPRITES[k]).map(k => 'spr:' + k));
+    await T(500); await G.fade(false);
     // Alan comes to the rim and looks down at him
     await p.walkTo(700, 628); p.dir = 'e'; coffees(true);
     await say('alan_romans', 'vasco_closed', 'alan_wait', 'alan_documents', 'vasco_loan');
@@ -775,7 +775,7 @@
     await G.fade(true);
     p.x = 760; p.y = PIT_RIM; p.dir = 'e';
     if (v) { v.x = 860; v.y = PIT_RIM; v.dir = 'w'; }
-    const sat = S.vpair('ladder');
+    const sat = S.vpair('ladder'); if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(['spr:pair_vasco_ladder', 'spr:vasco_stand_up', 'spr:vasco_hand_out']);
     await G.fade(false); await T(800);
     // the Sé strikes nine
     for (let i = 0; i < 9; i++) setTimeout(() => sfx('hour'), window.FAST ? 0 : 400 + i * 1500);
@@ -791,7 +791,7 @@
     }
     else await T(window.FAST ? 20 : 2500);
     if (F().twin_lent && v && window.SPRITES.vasco_stand_up) v.pose = 'stand_up'; // (out of the painting already getting up)
-    if (sat) sat();
+    if (sat) await S.pairOut(v, { pose: null });
     if (F().twin_lent && v) { if (window.SPRITES.vasco_stand_up) v.pose = 'stand_up'; v.x = Math.max(v.x, 905); }
     if (v) v.set = null;
     // he gets up first, and holds out his hand

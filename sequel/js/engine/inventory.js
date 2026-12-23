@@ -32,8 +32,8 @@
       slot.appendChild(c);
       slot.title = itemName(id);
       slot.onclick = e => { e.stopPropagation(); clickItem(id); };
-      if (ITEMS[id] && ITEMS[id].read) { // the notebook: a Read tab on its icon (also the N key and the ✎ button)
-        const rb = document.createElement('button'); rb.className = 'read'; rb.textContent = 'Read'; rb.title = itemName(id) + ' (N)';
+      if (ITEMS[id] && (ITEMS[id].read || ITEMS[id].inspect)) { // a tab on the icon to read it or look at it (the notebook: also the N key and the ✎ button)
+        const rb = document.createElement('button'); rb.className = 'read'; rb.textContent = ITEMS[id].inspect || 'Read'; rb.title = itemName(id) + (ITEMS[id].read ? ' (N)' : '');
         rb.onclick = e => { e.stopPropagation(); readItem(id); };
         slot.appendChild(rb);
       }
@@ -53,7 +53,7 @@
     if (!E.state.inv.includes(id) || !ITEMS[id]) return;
     if (E.busy || E.dialogResolve || E.cutscene) { E.toast('Not now'); return; }
     E.noteInput(); E.selItem = null; renderInv(); invBar.classList.remove('show');
-    E.busy++; try { await E.runHandler(ITEMS[id].read || ITEMS[id].look); } finally { E.busy--; E.updateHover(); }
+    E.busy++; try { await E.runHandler(ITEMS[id].inspect ? ITEMS[id].look : ITEMS[id].read || ITEMS[id].look); } finally { E.busy--; E.updateHover(); }
   }
   async function lookItem(id) {
     E.busy++; try { await E.runHandler(ITEMS[id].look); } finally { E.busy--; }

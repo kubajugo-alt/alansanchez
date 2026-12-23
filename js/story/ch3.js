@@ -43,7 +43,7 @@
       { id: 'ines', x: 1000, y: 652, dir: 'w', name: 'Inês', look: 'narr_look_ines', when: () => !!F().dawn }, // the tenth morning: she came up with him
     ],
     ambient: [
-      { id: 'npc_nun', name: 'A nun', frames: ['npc_nun', 'npc_nun_b'], talkFrames: ['npc_nun_talk', 'npc_nun'], talk: S.chat('chat_nun', ['nun_talk_1', 'alan_nun_1'], ['nun_talk_2']), x: 1112, y: 548, h: 214, dir: 'w', look: 'alan_npc_nun', idleHold: [7, 14], variantHold: [4, 7] },
+      { id: 'npc_nun', name: 'A nun', frames: ['npc_nun', 'npc_nun_b'], talkFrames: ['npc_nun_talk', 'npc_nun'], talk: async () => { const n = G.npc('npc_nun'); if (n) n.def.flip = true; try { await S.chat('chat_nun', ['nun_talk_1', 'alan_nun_1'], ['nun_talk_2'])(); } finally { if (n) n.def.flip = false; } }, /* she turns from the candles to Alan */ x: 1112, y: 548, h: 214, dir: 'w', look: 'alan_npc_nun', idleHold: [7, 14], variantHold: [4, 7] },
     ],
     hotspots: [
       { name: 'Ruined arches', rect: [320, 0, 330, 500], look: 'narr_look_arches' },
@@ -216,7 +216,7 @@
       { x: 590, y: 260, rgb: '230,232,235', power: 0.28, reach: 1100, rim: 0.5, shadow: 0.5, floor: [590, 560], height: 700 },
       { x: 1080, y: 300, rgb: '230,232,235', power: 0.2, reach: 800, rim: 0.4, floor: [1080, 580], height: 700, shadow: false }, // window glow: no hard shadow
     ],
-    entries: { default: [150, 670, 'e'], map: [150, 670, 'e'] },
+    entries: { default: [150, 670, 'e'], map: [150, 670, 'e'], se_cloister: [150, 670, 'e'] },
     layers: [
       { img: 'bell1', x: 0, y: 0, swing: t => 0.25 * Math.sin(t * 0.5), pivot: [405, 20], cut: true },
     ].filter(() => false),
@@ -246,7 +246,7 @@
           await posed('write', () => b.joke ? joke(b.line) : say(b.line));
           if (BELLS.every(x => F()['bell_' + x.id]) && !F().founder_order) await S.orderKnown();
         }, any: 'alan_fail_09' } })),
-      { name: 'Stairs down', rect: [0, 160, 260, 460], at: [80, 680], exit: 'map', entry: 'se_tower' },
+      { name: 'Stairs down', rect: [0, 160, 260, 460], at: [80, 680], exit: 'se_cloister', entry: 'se_tower' },
     ],
     async enter() {
       if (!F().se_entered) { F().se_entered = true; await joke('alan_climb'); sfx('pigeons'); await say('abilio_hello'); }
@@ -382,7 +382,7 @@
             if (!F().case_open) return say('alan_case_locked');
             G.takeItem('twin'); give('tongue'); F().has_tongue = true; F().swapped = true; F().twin_swapped = true;
             // the real one lifted off the velvet, the twin laid where it was
-            const p = G.player; p.dir = 'e'; p.pose = 'reach'; lifted = true; sfx('brass_heavy', 0.5);
+            const p = G.player; p.dir = 'e'; p.pose = 'reach'; lifted = true;
             await G.wait(window.FAST ? 20 : 650); lifted = false; await G.wait(window.FAST ? 20 : 250); p.pose = null;
             await say('alan_swap_twin');
           },
@@ -418,7 +418,7 @@
     if (F().tongue_sketched) return joke('alan_look_case');
     const p = G.player; p.dir = 'n';
     await S.posed('write', () => say('alan_sketch_tongue'));
-    F().tongue_sketched = true; sfx('page'); S.lore && S.lore('case');
+    F().tongue_sketched = true; S.lore && S.lore('case');
   };
   S.grabTongue = async function () {
     // taking it without a swap: he'll notice the velvet

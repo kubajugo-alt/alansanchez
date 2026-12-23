@@ -238,8 +238,7 @@
       await p.walkTo(470, 640);
       // he yawns and stretches facing Inês, wherever her chores have taken her
       if (ines) { p.dir = ines.x > p.x ? 'e' : 'w'; ines.dir = ines.x > p.x ? 'w' : 'e'; }
-      await yawn();
-      await say('ines_wake_look');
+      await say('ines_wake_look');  // (one yawn in the morning is enough: his was upstairs)
       pose('stretch');
       await say('alan_wake_stretch');
       pose(null);
@@ -438,6 +437,7 @@
   loadApproved().then(() => {
     if (review) { const sc = document.createElement('script'); sc.src = 'js/review.js?v=' + Date.now(); document.head.appendChild(sc); }
     if (new URLSearchParams(location.search).get('scene') === 'walklab') { const sc = document.createElement('script'); sc.src = 'js/walklab.js?v=' + Date.now(); document.head.appendChild(sc); }
+    S.inspectItems(); // (js/story/core.js: a Look or Read tab on everything carried)
     G.init(S.CHARS, S.ITEMS, ROOMS, window.SPRITES);
   });
 })();

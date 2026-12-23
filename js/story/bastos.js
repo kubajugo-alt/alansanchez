@@ -40,7 +40,7 @@
   };
   const icon = k => `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${MOTIF[k]}</svg>`;
   const placed = () => F().bastos_m || (F().bastos_m = []);
-  S.ITEMS.ckey = { name: "Prof. Bastos's key (the glass case)", icon: () => 'key', look: 'narr_look_bastos_case' };
+  S.ITEMS.ckey = { name: "Prof. Bastos's key (the glass case)", icon: () => 'key', look: null };
   const allPlaced = () => OBJECTS.every(o => placed().includes(o.k));
 
   // ---------------------------------------------------------------- the shelf close-up

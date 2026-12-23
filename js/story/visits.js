@@ -176,6 +176,7 @@
     G.refreshNpcs(true);
     const dress = k => { p.pose = window.SPRITES['alan_dress' + k] ? 'alan_dress' + k : null; };
     p.x = 640; p.y = 650; p.dir = 'e'; dress(1); p.pairWho = p.pairNpc = p.pairKey = null; pairV = null;
+    if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(Object.keys(window.SPRITES).filter(k => /^alan_dress\d/.test(k) || (state === 'cop_bed' ? /^cop_(bed|side)\d?/ : /^guitar_floor/).test(k)).map(k => 'spr:' + k));
     await T(500); await G.fade(false); await T(900); // let the painting finish fading first
     if (state === 'guitar_floor' && S.duarteSong) await S.duarteSong(); // he plays Alan his song, all of it
     for (const [stage, ...lines] of beats) {
@@ -201,13 +202,13 @@
   }
   // the floor round the shop counter, for whoever comes in from the street or goes out to it: the counter's front corner meets
   // the floor just below the frame (1112, 745), so the way in and out is along the bottom edge, the shoes cut off by the frame
-  const DOOR_WAY = [[905, 722], [965, 748], [1370, 752]];
+  // (S.DOORS.shop in js/story/doors.js has the way)
+  const comeIn = (v, x, y) => S.comeInBy(v, 'street', [[x, y]], { sound: 'door' }); // the door opens, and round the counter
+  const goOut = async (v, ...via) => { for (const q of via) await v.walkTo(...q); return S.leaveBy(v, 'street', { sound: 'door' }); }; // out by the door behind the counter
   const along2 = (a, pts) => { const w = a.walkTo(...pts[0]); a.path.push(...pts.slice(1)); return w; }; // one walk through all the points, no stop between
-  const comeIn = (v, x, y) => { [v.x, v.y] = DOOR_WAY[2]; return along2(v, [DOOR_WAY[1], DOOR_WAY[0], [x, y]]); };
-  const goOut = (v, ...via) => along2(v, [...via, ...DOOR_WAY]);
   async function arrive(who) {
     await G.player.walkTo(716, 618); // in from the street, out of the doorway
-    sfx('door'); await T(400);
+    if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(Object.keys(window.SPRITES).filter(k => (who === 'cop' ? /^cop_(walk6_|visit)/ : /^guitar_(walk6_|visit)/).test(k)).map(k => 'spr:' + k));
     visitor = who; G.refreshNpcs();
     G.player.dir = 'e';
     // in from the door side, a few steps across the front of the counter to the rug
@@ -219,7 +220,6 @@
   const copAfter = () => afterwards('cop_bed', [
     [1, 'phone_key_1', 'alan_key_1'],           // the key turns up in his hat
     [2, 'teixeira_shift'],                       // (phone_key_2/3, alan_key_2/3 no longer play)
-    [() => { sfx('v_alan_chuckle', 0.5); return T(700); }],
     [3, 'alan_persuasive', 'teixeira_keep'],     // ...and the key stays in Alan's pocket
     [() => say('ines_cuff', 'alan_cuff_5')],      // the station is asking after its officer
     [4, 'alan_after_1', 'teixeira_ten'],          // "Ten minutes. Don't go anywhere, Officer." / "Then I'm calling for backup."
@@ -242,11 +242,12 @@
         await say('teixeira_doorkey'); p.pose = 'wink'; await say('alan_raincheck'); p.pose = null;
         if (!G.has('fkey')) give('fkey'); // (he handed it over as he came in)
         const tv = G.npc('npc_phone'); if (tv && !window.FAST) await goOut(tv);
-        sfx('door'); visitor = null; G.refreshNpcs(); G.autosave();
+        visitor = null; G.refreshNpcs(); G.autosave();
         return;
       }
       F().teixeira_scene = true;
-      await beats([null, 'alan_visit_cop'], ['fluster', 'ines_visit_after']);
+      await beats([null, 'alan_visit_cop']); p.dir = 'w'; await T(200); // to Inês, before he's too flustered to turn
+      await beats(['fluster', 'ines_visit_after']);
       const disc = S.discreet(); // Discreet: straight from the arrival to the afterwards
       const v = disc ? await upstairsDark('cop') : await upstairs('cop', [660, 645, 'w'], 236); // he backs up to the bookshelf: where the paintings have him
       if (!disc) { await say('phone_room_1');
@@ -255,7 +256,7 @@
       pairV = v; // Alan crosses to him; nobody jumps (pair, above)
       // a breath, a gasp, a groan as each frame lands (sound only, no caption), never over the breather's own line
       const VOX = { neck: 'v_cop_moan', shelf: 'v_cop_gasp', jacket: 'v_alan_mmm', tshirt: 'v_cop_whimper', buttons: 'v_alan_groan',
-        shelf2: 'v_cop_moan', belt: 'v_cop_gasp', belt2: 'v_alan_mmm', trousers: 'v_cop_whimper', cuffs_a: 'v_alan_chuckle', cuffs_b: 'v_cop_gasp' };
+        belt2: 'v_alan_mmm', trousers: 'v_cop_whimper', cuffs_a: 'v_alan_chuckle', cuffs_b: 'v_cop_gasp' };
       const voice = id => (window.LINES[id] || [])[0]; // who says a line: 'alan' or 'phone' (Teixeira)
       const shelf = (k, ms, over) => {
         const vx = VOX[k], mine = vx && over && voice(over) === (vx.startsWith('v_alan') ? 'alan' : 'phone');
@@ -323,13 +324,13 @@
       await say('duarte_shrug', 'duarte_lyrics_stool');
       if (gv) F().lyrics_at = [Math.round(gv.x), Math.round(gv.y)]; F().lyrics_on_stool = true;
       if (gv && !window.FAST) await goOut(gv);
-      sfx('door'); visitor = null; G.refreshNpcs(); G.autosave();
+      visitor = null; G.refreshNpcs(); G.autosave();
       return;
       }
       F().duarte_scene = true;
       Sound.cue('alan_theme', { sticky: true }); // upstairs: Alan's theme, until Duarte picks up the guitar
       // Alan scarlet; Duarte perfectly at ease
-      await beats([null, 'alan_visit_guitar'], ['fluster', 'ines_visit_after']);
+      await beats([null, 'alan_visit_guitar']); // (Inês said her piece about discussing things when Teixeira called)
       await say('ines_drowning'); await say('alan_schedule'); // the river keeps a timetable
       const disc = S.discreet(); // Discreet: straight from the arrival to the afterwards
       const v = disc ? await upstairsDark('guitar') : await upstairs('guitar', [660, 645, 'w']);
@@ -352,7 +353,7 @@
       sfx('cloth_jacket', 0.35);
       await d('jackets', 300, 'guitar_r6', 'guitar_room_13', 'alan_room_guitar_15'); // his leather; Duarte's buttons
       sfx('v_alan_mmm', 0.4); await d('kiss2', 2400);                     // jackets on the floor, a longer kiss
-      sfx('cloth_shirt', 0.35); sfx('v_duarte_laugh', 0.3); await d('tee', 900);
+      sfx('cloth_shirt', 0.35); await d('tee', 900);
       await d('shirts', 300, 'guitar_room_11', 'alan_room_guitar_11');
       sfx('v_duarte_laugh', 0.4); await d('push', 900);                  // a push in the chest, Alan laughing backwards
       // onto the bed: Alan lying back across it, hands behind his head; Duarte over him, then down on his knees, placed
@@ -420,7 +421,7 @@
       await afterwards('guitar_floor', [
         [1, S.DUARTE_NEW ? 'guitar_room_3r' : 'guitar_room_3'], [2], [3, S.DUARTE_NEW ? 'alan_room_guitar_2r' : 'alan_room_guitar_2'], [4],
         // at the door: the song, written out (a keepsake)
-        [async () => { await say('duarte_lyrics', 'alan_lyrics', 'duarte_lyrics2'); if (!G.has('lyrics_sheet')) { give('lyrics_sheet'); sfx('page'); } }],
+        [async () => { await say('duarte_lyrics', 'alan_lyrics', 'duarte_lyrics2'); if (!G.has('lyrics_sheet')) { give('lyrics_sheet'); } }],
       ], 'guitar_after_1');
     });
     Sound.cue(null);
@@ -445,11 +446,12 @@
     await say('guitar_ines_2');
     await face('teasing', () => say('ines_duarte_2'))();
     sfx('door', 0.3); // he has been standing in the doorway long enough
-    const cups = p.pose; p.pose = null; await p.walkTo(930, 684); p.dir = 'w'; p.pose = cups;
+    const cups = p.pose; p.pose = null; if (cups) p.set = 'coffees'; await p.walkTo(930, 684); p.dir = 'w'; p.set = null; p.pose = cups;
     await say('alan_duarte_ines_1');
+    if (d) d.dir = 'e'; // his thanks are for the bookseller
     await say('guitar_ines_3');
-    if (d && !window.FAST) { await along2(d, [[780, 702], [860, 742], [1000, 752], [1370, 752]]); }
-    sfx('door'); visitor = null; G.refreshNpcs();
+    if (d && !window.FAST) { await goOut(d, [780, 702]); }
+    visitor = null; G.refreshNpcs();
     await G.wait(window.FAST ? 20 : 900);
     await face('amused', () => say('ines_duarte_3'))();
     p.pose = null;
@@ -567,7 +569,7 @@
     await say('teixeira_bye'); if (!G.has('fkey')) give('fkey'); // he gave Alan the Ferreira key when he arrived: now he just slips out
     G.player.dir = 'w'; await say('alan_teixeira_sorry'); // (B8)
     if (v && !window.FAST) await goOut(v);
-    sfx('door'); visitor = null; G.refreshNpcs(); G.autosave();
+    visitor = null; G.refreshNpcs(); G.autosave();
   };
   S.setVisitor = v => { visitor = v; G.refreshNpcs(true); }; // for testing
 
@@ -601,7 +603,7 @@
   ROOMS.shop.hotspots.push({ name: "Duarte's lyrics", get rect() { const [x, y] = F().lyrics_at || [640, 640]; return [x - 40, y - 30, 80, 40]; },
     get at() { const [x, y] = F().lyrics_at || [640, 640]; return [x + 70, Math.min(y + 10, 650)]; }, when: sheetHere,
     look: () => say('duarte_lyrics_stool'),
-    take: async () => { F().lyrics_taken = true; give('lyrics_sheet'); sfx('page'); await S.readLyrics(); } });
+    take: async () => { F().lyrics_taken = true; give('lyrics_sheet'); await S.readLyrics(); } });
   const prevAnim = ROOMS.shop.anim;
   ROOMS.shop.anim = function (g, t) {
     if (prevAnim) prevAnim.call(this, g, t);

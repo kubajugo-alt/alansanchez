@@ -27,7 +27,7 @@
     if (F().genealogy_read) pages.push(...S.genealogyPages());
     return pages;
   };
-  S.readLedger = async function () { await G.closeup(ledgerPages()); await say(F().genealogy_read ? 'alan_look_ledger_genealogy' : F().decoded ? 'alan_look_ledger_decoded' : 'alan_look_ledger'); };
+  S.readLedger = async function (quiet) { await G.closeup(ledgerPages()); if (!quiet) await say(F().genealogy_read ? 'alan_look_ledger_genealogy' : F().decoded ? 'alan_look_ledger_decoded' : 'alan_look_ledger'); };
 
   S.genealogyPages = () => [
     { img: PAPER, cls: 'doc-hand', html: `<p style="font-family:'IM Fell English',serif;text-align:center">The Founders · 1755</p>
@@ -36,14 +36,14 @@
       <p>Sanches — … — Joaquim — Pedro, lost at sea 1962 — Alan. Raised by me. Knows nothing.</p><p style="margin-top:.8em"><i>Let him not know. Let him sleep.</i></p>` },
   ];
 
-  S.readFile55 = async function () {
+  S.readFile55 = async function (quiet) {
     await G.closeup([
       { img: PAPER, cls: 'doc-typed', html: `<div class="stamp">INEXPLICADO</div><p>POLÍCIA JUDICIÁRIA — LISBOA</p><p>PROCESSO 55/114 · NOVEMBRO 1955</p><p>Nevoeiro de nove dias. Dois afogamentos.</p>
         <p>1. Estivador, Alfama. Encontrado na cama, quarto fechado, pulmões com água do mar. Azulejo azul no quarto (sino sob ondas).</p>
         <p>2. A. Lacerda, antiquário. Encontrado na cisterna inundada sob o Convento do Carmo.</p>
         <p>Testemunhas: J. Sanches, livreiro, 43 anos ("encontrou o segundo corpo"). Um menor, acólito, sem nome. Uma lavadeira, recusou assinar.</p><p>Arquivado: INEXPLICADO.</p>` },
     ]);
-    await say('alan_look_file');
+    if (!quiet) await say('alan_look_file');
   };
 
   // Ferreira's table of turnings for the ten days of the fog. Novel I fixes these: Wed 8 at 03:14, Sat 11 at 13:30,
@@ -66,11 +66,11 @@
   // a row's cells, padded to four; mark: ring the turning a death came before
   const tideCells = (r, i, mark) => [0, 1, 2, 3].map(k => `<td class="${mark && DEATHS[i] && DEATHS[i][0] === r[k] ? 'circled' : ''}">${r[k] === undefined ? '' : hm(r[k])}</td>`).join('');
   const hm = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
-  S.readTideCard = async function () {
+  S.readTideCard = async function (quiet) {
     const rows = S.tideRows().map((r, i) => `<tr><th>${i + 1}</th>${tideCells(r, i, F().ze_believes)}</tr>`).join('');
     await G.closeup([{ img: PAPER, cls: '', html: `<h3 style="font-family:'IM Fell English',serif">Viragens da maré</h3><table class="doc-table"><tr><th>dia</th><th colspan="4">turnings</th></tr>${rows}</table>
       <p class="doc-hand" style="margin-top:0.8em">The river keeps strange hours in fog. — F.</p>` }]);
-    await say('alan_look_tidecard');
+    if (!quiet) await say('alan_look_tidecard');
   };
 
   S.readList = () => G.closeup([{ img: PAPER, cls: 'doc-hand', html: `<p>&nbsp;</p><p>Ferreira</p><p>Bastos</p><p>Coutinho</p><p>Sanches</p><p style="text-align:right;font-size:0.8em">— if anything happens to me —</p>` }]);
