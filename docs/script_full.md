@@ -907,7 +907,7 @@ Lines marked † are not referenced by name in the story code: some are built fr
 - **Duarte** (guitar_room_2): [breathless, laughing] Race you to the bed.
 - **Alan** (alan_room_guitar_7): [crouching, patting his shoulder] Why race? Hop on. Express service.
 - **Duarte** (guitar_room_7): [whooping] Giddy up, bookseller!
-- **Duarte** (guitar_after_1): [calling after him, strumming] Bring coffee! And a rhyme for 'bookseller'!
+- **Duarte** (guitar_after_1): [calling after him, strumming] Bring coffee!
 - **Alan** (alan_room_cop_8): [peering round him, appreciative] Officer Teixeira. That is an illegally good arse. I'm going to have to confiscate it.
 - **Officer Teixeira** (phone_room_8): [mortified, tiny, stammering] ...Is there a form?
 - **Officer Teixeira** (phone_room_9): [staring down, nervous, voice wobbling] Senhor... is that even... legal?

@@ -17,9 +17,10 @@ def to(ch, f): return lambda *s: [(ch, f(*s))]
 
 PLAN = {
  # Inês
- 'ines_turn_front': dict(n=9, wire=lambda a: {'viewTurn': {'front': a}, 'turnLR': a[::2] + [k + '~' for k in a[::-2]], 'turnFps': 26}),
- 'ines_talk_a': dict(n=8, wire=ib(20, 'ines>ines_talk')),
- 'ines_talk_b': dict(n=[7, 8], wire=ib(20, 'ines_talk>ines_talk2', 'ines_talk2>ines')),
+ # (the run's first frames swing her further the wrong way before she comes round: from the fifth on only)
+ 'ines_turn_front': dict(n=9, wire=lambda a: {'viewTurn': {'front': a[4:]}, 'turnLR': a[4::2] + [k + '~' for k in a[:3:-2]], 'turnFps': 22}),
+ 'ines_talk_a': dict(off=True, n=8, wire=ib(20, 'ines>ines_talk')),   # turns her head away from the listener first: the way back (b, then a, reversed) serves both ways
+ 'ines_talk_b': dict(n=[7, 8], wire=lambda a, b: ib(20, 'ines_talk>ines_talk2', 'ines_talk2>ines', 'ines>ines_talk')(a, b, b[:1:-1] + a[2::-1])),
  'ines_talk_c': dict(n=[7, 8], wire=ib(20, 'ines_talk>ines_talk4', 'ines_talk4>ines')),
  'ines_idles': dict(n=[8, 8], wire=ib(15, 'ines_idle2>ines', 'ines>ines_idle4')),
  'ines_eyeroll': dict(n=8, wire=ib(18, 'ines>ines_eyeroll')),
@@ -56,7 +57,7 @@ PLAN = {
  'am_sing_clutch': dict(n=10, wire=ib(14, 'amalia_sing4>amalia_sing5')),
  'am_toast_raise': dict(n=9, wire=ib(15, 'amalia_idle2>amalia_toast')),
  # Lino
- 'lino_pour_offer': dict(n=[8, 8], wire=lambda a, b: ib(15, 'npc_lino>npc_lino_b', 'npc_lino_b>npc_lino_talkr')(a, b) | {}),
+ 'lino_pour_offer': dict(n=[8, 8], wire=lambda a, b: ib(15, 'npc_lino>npc_lino_b', 'npc_lino_b>npc_lino_talkr')(a, b[:6]) | {}),   # (the last two raise the glass on the wrong side)
  'lino_wipe': dict(loop=True, n=16, wire=lambda a: {'idle': ['npc_lino', a + a, 'npc_lino_b']}),
  'lino_unhook': dict(n=[8, 12], wire=lambda a, b: {'poses': {'unhook': {'frames': ['lino_reach'] + a + ['lino_reach2'] + b + ['lino_carry1'], 'fps': 12}, 'hang': {'frames': ['lino_carry1'] + b[::-1] + ['lino_reach2'] + a[::-1] + ['lino_reach'], 'fps': 12}}}),
  'lino_carry_to_play': dict(n=10, wire=lambda a: {'poses': {'settle': {'frames': a + ['lino_bass1'], 'fps': 14}}}),
@@ -74,8 +75,8 @@ PLAN = {
  'ze_give_knife': dict(n=9, wire=lambda a: {'poses': {'give': {'frames': a + ['ze_give'], 'fps': 18}}}),
  'ze_toss_sardine': dict(n=[8, 7], wire=lambda a, b: {'poses': {'toss': {'frames': a[:6] + ['ze_toss'] + b + ['ze_talk'], 'fps': 20}}}),
  # Lacerda
- 'lac_robe_surge': dict(n=7, wire=ib(22, 'robe_command>robe_surge')),
- 'lac_robe_command': dict(n=9, wire=ib(20, ('robe_idle>robe_command', 'robe_idle2>robe_command'))),
+ 'lac_robe_surge': dict(n=7, wire=lambda a: ib(22, 'robe_command>robe_surge')(a[3:])),   # (the first three twist him to the front)
+ 'lac_robe_command': dict(n=9, wire=lambda a: ib(20, ('robe_idle>robe_command', 'robe_idle2>robe_command'))(a[3:4])),   # (the others turn his head and raise the wrong hand)
  'lac_robe_lunge': dict(n=9, wire=lambda a: {'poses': {'lungeRun': {'frames': a + ['robe_grab'], 'fps': 20}}}),
  'lac_tug_loop': dict(loop=True, n=16, wire=lambda a: {'poses': {'tug': {'frames': ['pair_lacerda_grab'] + a, 'fps': 11, 'loop': 1}}}),
  # 'lac_talk_hand': the face turns to the front and loses its moustache on the way

@@ -20,7 +20,7 @@
       frames: { idle: ['cop_bed1', 'cop_bed2', 'cop_bed1', 'cop_bed3', 'cop_bed1', 'cop_bed4'], talk: ['cop_bed1', 'cop_bed2'] } };
   }
   S.CHARS.guitar_floor = { scale: 1.0, idleHold: [1.2, 2], variantHold: [0.8, 1.4], frames: { idle: ['guitar_floor1', 'guitar_floor3', 'guitar_floor2', 'guitar_floor4'], talk: ['guitar_floor2', 'guitar_floor4'] } };
-  S.CHARS.guitar_visit = { scale: 1.0, speed: 0.75, frames: { idle: ['guitar_visit'], talk: ['guitar_visit_talk', 'guitar_visit'], walk: strides('guitar') } };
+  S.CHARS.guitar_visit = { scale: 1.0, speed: 0.75, frames: { idle: ['guitar_visit'], talk: ['guitar_visit_talk'], walk: strides('guitar') } };
 
   // who is calling today (only while a visit is playing)
   let visitor = null;

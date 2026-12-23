@@ -893,7 +893,7 @@ window.LINES = {
   guitar_room_2: ['guitar', "[breathless, laughing] Race you to the bed."],
   alan_room_guitar_7: ['alan', "[crouching, patting his shoulder] Why race? Hop on. Express service."],
   guitar_room_7: ['guitar', "[whooping] Giddy up, bookseller!"],
-  guitar_after_1: ['guitar', "[calling after him, strumming] Bring coffee! And a rhyme for 'bookseller'!"],
+  guitar_after_1: ['guitar', "[calling after him, strumming] Bring coffee!"],
   alan_room_cop_8: ['alan', "[peering round him, appreciative] Officer Teixeira. That is an illegally good arse. I'm going to have to confiscate it."],
   phone_room_8: ['phone', "[mortified, tiny, stammering] ...Is there a form?"],
   phone_room_9: ['phone', "[staring down, nervous, voice wobbling] Senhor... is that even... legal?"],

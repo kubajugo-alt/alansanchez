@@ -1130,7 +1130,8 @@ window.SPRITES = {
   "h": 720,
   "ax": 139.0,
   "fy": 726.1,
-  "top": 3.1
+  "top": 3.1,
+  "facesLeft": true
  },
  "ines_act_kettle_b": {
   "w": 256,
@@ -1138,7 +1139,8 @@ window.SPRITES = {
   "h": 720,
   "ax": 140.1,
   "fy": 726.1,
-  "top": 3.1
+  "top": 3.1,
+  "facesLeft": true
  },
  "ines_act_kettle_put": {
   "w": 320,
@@ -3434,7 +3436,8 @@ window.SPRITES = {
   "h": 758.1,
   "ax": 131.3,
   "fy": 792.4,
-  "top": 3
+  "top": 3,
+  "facesLeft": true
  },
  "vasco_deflate": {
   "w": 215,
@@ -3506,7 +3509,8 @@ window.SPRITES = {
   "h": 720,
   "ax": 171.7,
   "fy": 506.5,
-  "top": 3.0
+  "top": 3.0,
+  "facesLeft": true
  },
  "vasco_kneel_down": {
   "w": 302,
@@ -3594,7 +3598,8 @@ window.SPRITES = {
   "h": 720,
   "ax": 138.0,
   "fy": 711.9,
-  "top": 3.0
+  "top": 3.0,
+  "facesLeft": true
  },
  "vasco_walk1": {
   "w": 327,
@@ -3826,7 +3831,8 @@ window.SPRITES = {
   "h": 750.5,
   "ax": 139.3,
   "fy": 784.3,
-  "top": 3
+  "top": 3,
+  "facesLeft": true
  },
  "vasco_stand_up": {
   "w": 297.0,
@@ -3962,7 +3968,8 @@ window.SPRITES = {
   "h": 720.0,
   "ax": 141.6,
   "fy": 714.5,
-  "top": 3.0
+  "top": 3.0,
+  "facesLeft": true
  },
  "vasco_coffee_talk": {
   "w": 360.0,
@@ -5445,70 +5452,6 @@ window.SPRITES = {
   "pfy": 623.0,
   "rigid": true
  },
- "ines_lu_ines_talk_a_a01": {
-  "w": 213,
-  "hh": 770,
-  "h": 760.0,
-  "ax": 124.0,
-  "fy": 767.4,
-  "top": 3.0
- },
- "ines_lu_ines_talk_a_a02": {
-  "w": 220,
-  "hh": 770,
-  "h": 760.0,
-  "ax": 130.0,
-  "fy": 766.6,
-  "top": 3.0
- },
- "ines_lu_ines_talk_a_a03": {
-  "w": 265,
-  "hh": 767,
-  "h": 760.0,
-  "ax": 166.0,
-  "fy": 764.3,
-  "top": 3.0
- },
- "ines_lu_ines_talk_a_a04": {
-  "w": 291,
-  "hh": 766,
-  "h": 760.0,
-  "ax": 192.3,
-  "fy": 763.5,
-  "top": 3.0
- },
- "ines_lu_ines_talk_a_a05": {
-  "w": 330,
-  "hh": 770,
-  "h": 760.0,
-  "ax": 233.6,
-  "fy": 763.4,
-  "top": 3.0
- },
- "ines_lu_ines_talk_a_a06": {
-  "w": 335,
-  "hh": 770,
-  "h": 760.0,
-  "ax": 236.6,
-  "fy": 763.3,
-  "top": 3.0
- },
- "ines_lu_ines_talk_a_a07": {
-  "w": 324,
-  "hh": 771,
-  "h": 760.0,
-  "ax": 225.3,
-  "fy": 764.0,
-  "top": 3.0
- },
- "ines_lu_ines_talk_a_a08": {
-  "w": 314,
-  "hh": 771,
-  "h": 760.0,
-  "ax": 214.0,
-  "fy": 764.0,
-  "top": 3.0
- },
  "vasco_lu_vasco_kneel_down_run_a01": {
   "w": 305,
   "hh": 758,
@@ -6675,7 +6618,8 @@ window.SPRITES = {
   "h": 760.0,
   "ax": 132.0,
   "fy": 796.2,
-  "top": 3.1
+  "top": 3.1,
+  "facesLeft": true
  },
  "vasco_lu_vasco_coffee_sip_run_a02": {
   "w": 264,
@@ -6683,7 +6627,8 @@ window.SPRITES = {
   "h": 760.0,
   "ax": 131.2,
   "fy": 796.2,
-  "top": 3.1
+  "top": 3.1,
+  "facesLeft": true
  },
  "vasco_lu_vasco_coffee_sip_run_a03": {
   "w": 264,
@@ -6691,7 +6636,8 @@ window.SPRITES = {
   "h": 760.0,
   "ax": 131.2,
   "fy": 796.1,
-  "top": 3.1
+  "top": 3.1,
+  "facesLeft": true
  },
  "vasco_lu_vasco_coffee_sip_run_a04": {
   "w": 267,
@@ -6699,7 +6645,8 @@ window.SPRITES = {
   "h": 760.0,
   "ax": 131.9,
   "fy": 795.3,
-  "top": 3.1
+  "top": 3.1,
+  "facesLeft": true
  },
  "vasco_lu_vasco_coffee_sip_run_a05": {
   "w": 268,
@@ -6707,7 +6654,8 @@ window.SPRITES = {
   "h": 760.0,
   "ax": 131.9,
   "fy": 795.3,
-  "top": 3.1
+  "top": 3.1,
+  "facesLeft": true
  },
  "vasco_lu_vasco_coffee_sip_run_a06": {
   "w": 270,
@@ -6715,7 +6663,8 @@ window.SPRITES = {
   "h": 760.0,
   "ax": 132.7,
   "fy": 795.3,
-  "top": 3.1
+  "top": 3.1,
+  "facesLeft": true
  },
  "vasco_lu_vasco_coffee_sip_run_a07": {
   "w": 270,
@@ -6723,7 +6672,8 @@ window.SPRITES = {
   "h": 760.0,
   "ax": 134.3,
   "fy": 795.3,
-  "top": 3.1
+  "top": 3.1,
+  "facesLeft": true
  },
  "alan_lu_ring_strike_a01": {
   "w": 429,
@@ -6924,7 +6874,8 @@ window.SPRITES = {
   "h": 760.0,
   "ax": 136.6,
   "fy": 794.5,
-  "top": 3.1
+  "top": 3.1,
+  "facesLeft": true
  },
  "vasco_lu_vasco_coffee_sip_run_a09": {
   "w": 273,
@@ -6932,7 +6883,8 @@ window.SPRITES = {
   "h": 760.0,
   "ax": 138.2,
   "fy": 794.5,
-  "top": 3.1
+  "top": 3.1,
+  "facesLeft": true
  },
  "vasco_lu_vasco_climb_out_a01": {
   "w": 318,

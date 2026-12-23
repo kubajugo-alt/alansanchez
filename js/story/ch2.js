@@ -51,7 +51,7 @@
       { id: 'npc_washer1', name: 'Washerwoman', x: 300, y: 484, h: 205, look: 'alan_npc_washers', idleHold: [2, 5], variantHold: [1.6, 3], talk: () => S.washersBath(),
         // scrubbing in bouts (its run is the way to scrub2, js/story/cast.js); now and then a rest, or the cloth swung up, slapped down and wrung
         frames: ['npc_washer1', 'npc_washer1_scrub2', 'npc_washer1_rest', 'npc_washer1_scrub2', 'npc_washer1_wring'],
-        talkFrames: ['npc_washer1_giggle', 'npc_washer1_laugh', 'npc_washer1_gossip'], poses: { howl: 'npc_washer1_howl', peek: 'npc_washer1_peek' } },
+        talkFrames: ['npc_washer1_giggle', 'npc_washer1_gossip'], poses: { howl: 'npc_washer1_howl', peek: 'npc_washer1_peek' } },
       { id: 'npc_laundry', name: 'Woman with the washing', x: 175, y: 560, h: 236, look: 'alan_npc_laundry', talk: () => S.laundryTalk(), idleHold: [5, 10], variantHold: [2.5, 4.5], // under the hanging sheets
         frames: ['npc_laundry', 'npc_laundry_peg', 'npc_laundry_shake', 'npc_laundry_glance'],
         talkFrames: ['npc_laundry_talk1', 'npc_laundry_talk2', 'npc_laundry_talk3'], },
@@ -227,7 +227,7 @@
   Object.assign(S.LINE_POSE, { washer1_bath_2: ['npc_washer1', 'howl'], washer2_bath_2: ['npc_washer2', 'wheeze'] });
   Object.assign(S.REACT, {
     washer1_bath_1: [['npc_washer2', 'npc_washer2_cackle']],
-    washer2_bath_1: [['npc_washer1', 'npc_washer1_laugh']],
+    washer2_bath_1: [['npc_washer1', 'npc_washer1_giggle']],
     alan_washers_1: [['npc_washer1', 'npc_washer1_peek'], ['npc_washer2', 'npc_washer2_wink']],
     alan_washers_2: [['npc_washer1', 'npc_washer1_giggle'], ['npc_washer2', 'npc_washer2_giggle']],
     washer2_bath_3: [['npc_washer1', 'npc_washer1_giggle']],

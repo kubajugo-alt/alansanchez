@@ -293,6 +293,7 @@
       // by way of a third painting: the two runs one after the other, every second frame
       const via = (a, m, b, f) => { const x = rev(a + '>' + m), y = rev(m + '>' + b); if (x.length && y.length && !IB[a + '>' + b]) { IB[a + '>' + b] = x.filter((k, i) => i % 2).concat(y.filter((k, i) => i % 2)); fps[a + '>' + b] = f; } };
       if (id === 'abilio') { via('abilio_idle2', 'abilio_shout1', 'abilio_shout2', 22); via('abilio_point', 'abilio_idle2', 'abilio_shout1', 22); via('abilio', 'abilio_idle2', 'abilio_shout1', 22); via('abilio', 'abilio_idle2', 'abilio_shout2', 22); }
+      if (id === 'ines') for (const t of ['ines_talk', 'ines_talk2', 'ines_talk4']) via('ines_idle2', 'ines', t, 22); // spoken to while she reads
       if (id === 'celeste') { via('celeste_idle2', 'celeste', 'celeste_talk', 22); via('celeste_idle2', 'celeste', 'celeste_talk2', 22); }
       // out of a loop at any point: the run from the painting it goes round
       for (const L of Object.values(F.loops || {})) for (const [k, run] of Object.entries(IB)) {

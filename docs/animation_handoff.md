@@ -2037,6 +2037,15 @@ session lived in the session's scratchpad and are gone; everything that matters 
      the mouth (`js/engine/faces.js`, synced to Game II). Amália's `sing3`-`sing5` got mouths of their own (`mouth_own.py`); with the recording she uses the
      `amalia_sing4` painting, not its Ludo run, whose lips move at random.
    - **Checked** with `scripts/tests/song_live.mjs` (both songs, real time).
+115. **Six checks by agents, and their fixes** (2026-12-23, the user asked for one agent each: Alan facing whom he talks to; the others facing him; nobody
+   changing direction between poses; no clothed sprite between poses in the bath and love scenes, no flicker; Duarte's and Teixeira's paths in the bookshop;
+   no sound or phrase twice). Not deployed.
+   - **Duarte's goodbye** is "Bring coffee!" (the user: "Shorten the goodbye"): `guitar_after_1` cut at 1.3 s.
+   - **Direction between poses:** Inês turned her head away from her listener before each line (`ines_talk_a`, off: `ines_talk_b` reversed serves both ways), swung
+     the wrong way at the start of a turn (its first four frames are out), and snapped from profile to front after a walk (`walkStop`/`walkStart` go through her
+     front); spoken to while reading, she comes round by `ines` (`via`, main.js). `facesLeft` on the paintings that look left: Vasco's kneel, trowel and coffee
+     (his sip run's `cast.json` too), Inês's kettle. Out of the loops: `lacerda_idle2`, `npc_washer1_laugh`, `guitar_visit` while he talks. Shorter runs: Lino's
+     offer, the robe's command and surge, the bath's kick (`candidates.json`).
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

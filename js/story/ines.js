@@ -12,6 +12,8 @@
     F.walk = ['ines_walk1', 'ines_pass1', 'ines_walk2', 'ines_pass2'];
     C.frameStep = 0.17; // half a step per frame: her painted stride (~0.34 of her height a step, like Alan's) so the planted foot doesn't skate
   }
+  // out of a walk and into one by way of her face to us (her standing painting is turned a little the other way)
+  if (has('ines_lu_ines_turn_front_a07')) { F.walkStop = 'ines_lu_ines_turn_front_a07'; F.walkStart = ['ines_lu_ines_turn_front_a07', 'ines_lu_ines_turn_front_a05~']; }
   if (has('ines_front')) F.front = ['ines_front'];
   if (has('ines_back')) F.back = ['ines_back'];
   const walk4 = (a, b, c, d, alt) => [a, b, c, d].every(has) ? [a, b, c, d] : alt.every(has) ? alt : null;
