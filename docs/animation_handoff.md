@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-119; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-120; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2166,6 +2166,9 @@ session lived in the session's scratchpad and are gone; everything that matters 
    - **Before:** smoke 57 scenes passed on the export of `b20c5288`; story hints clean; validator 0 errors, unit 69/69.
    - **Live:** the page and the new scripts, voices and paintings match the export byte for byte; a sample of 300 files all answered 200; `/.env`, `/sequel/`, `/docs/qa/` and `/.claude/` 404; two outside doors walked through.
    - The committed `offline.json` listed ten files more than once (built while git still held the merge's conflicts); rebuilt. The live one, built by Netlify, never had them.
+120. **The right item refused when Alan stood in front of the object** (2026-12-23, found by game-qa on the live build; the user: "make the tweak the game qa found"). Not deployed.
+   - `targetAt` in `js/engine/input.js` (shared; copied to Game II): whoever or whatever takes the item in hand wins over Alan, however big it is, unless he has a use for it himself. Entry 115 had done this for small targets only.
+   - **Checked:** `scripts/tests/items_on_alan.mjs` (new) stands him in front of every object that takes an item: 17 were refused in the live version (coffee machine, drawer, Bastos's doors, the Se's reserve, the iron gate...), none now.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

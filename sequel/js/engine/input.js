@@ -15,11 +15,20 @@
 
   function targetAt(x, y) {
     if (!E.room) return null;
-    // a small target that takes the item in hand wins over Alan standing in front of it, unless the item is for himself
-    const mine = (E.room.self && E.room.self.items) || {}, takes = h => E.selItem && h.items && h.items[E.selItem] && !mine[E.selItem] && E.hotArea(h) < 5000;
-    if (E.selItem && E.player.visible && !(E.room.hotspots || []).some(h => (!h.when || h.when()) && takes(h) && E.hitShape(h, x, y))) {
+    // an item in hand, and Alan standing in the way: whoever or whatever takes that item wins over him, however big it is,
+    // unless he has a use for it himself; only then is it "use it on Alan"
+    if (E.selItem && E.player.visible) {
       const b = E.player.bbox();
-      if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) return { kind: 'self', def: { name: 'Alan', items: (E.room.self && E.room.self.items) || {} } };
+      if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) {
+        const mine = (E.room.self && E.room.self.items) || {}, takes = d => d && d.items && d.items[E.selItem];
+        if (!mine[E.selItem]) {
+          const who = E.npcs.filter(a => a.visible && takes(a.def)).sort((p, q) => q.y - p.y).find(a => { const n = a.bbox(); return x >= n.x && x <= n.x + n.w && y >= n.y && y <= n.y + n.h; });
+          if (who) return { kind: 'npc', actor: who, def: who.def };
+          const h = (E.room.hotspots || []).filter(o => (!o.when || o.when()) && takes(o) && E.hitShape(o, x, y)).sort((p, q) => E.hotArea(p) - E.hotArea(q))[0];
+          if (h) return { kind: 'hot', def: h };
+        }
+        return { kind: 'self', def: { name: 'Alan', items: mine } };
+      }
     }
     // the smallest hotspot under the cursor wins, so a box of matches on the bar
     // or a tile on the bunk is never swallowed by the bigger thing around it;

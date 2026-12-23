@@ -2358,3 +2358,4 @@ the Sea, one glimpse only, no line gives it a voice; the Sea is never funny.
    Later the same day, again from Game I (its entry 115): softer light on the figures (`warp.js`, `lights.js`, `actor.js`, `render.js`), no doubled figures without the
    mesh warp, no frame of the last room's painting on entering another (`parallax.js`, `render.js`), a small target that takes the item in hand wins over the player
    (`input.js`), "Visual effects", "Music" and "Voices" say On, Off, Full or Light in the menu (`saves.js`), a song says it can be ended with a click (`speech.js`).
+   Later the same day, again from Game I (its entry 120): whatever takes the item in hand wins over the player standing in front of it, however big it is (`input.js`). Not deployed here.
