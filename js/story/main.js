@@ -264,13 +264,50 @@
   // ---------------------------------------------------------------- approved review frames
   // Gemini frames reach the game only once approved on the review screen (art/review/approvals.json;
   // a reviewer's own decisions, kept in their browser, preview here too)
+  // a room's own figure (Lino, Rosa, the menders): its entry made now, as js/engine/rooms.js makes it on arrival
+  const figure = id => {
+    if (S.CHARS[id]) return S.CHARS[id];
+    const a = Object.values(S.ROOMS).flatMap(r => r.ambient || []).find(x => x.id === id);
+    return a ? S.CHARS[id] = { scale: a.scale || 1, idleHold: a.idleHold || [8, 20], variantHold: a.variantHold || [1.6, 3.2], frames: { idle: a.frames, walk: a.walk, talk: a.talkFrames, poses: a.poses || {}, sets: a.sets } } : null;
+  };
+  // the cast's Ludo runs (js/story/cast.js, made by scripts/cast_fit.py): each part of a run's wiring goes into its
+  // character's frames; what is a list (a walk, an idle, a turn) replaces the one there, what is a table adds to it
+  const mirrored = run => { for (const k of run || []) if (/~$/.test(k) && !window.SPRITES[k]) { const b = k.slice(0, -1), m = window.SPRITES[b]; window.SPRITES[k] = Object.assign({}, m, { src: m.src || 'art/sprites/' + b + '.webp', facesLeft: !m.facesLeft }); } };
+  S.applyCast = () => {
+    for (const c of S.CAST_RUNS || []) {
+      const C = figure(c.char); if (!C) continue;
+      const F = C.frames;
+      for (const [k, v] of Object.entries(c.wire)) F[k] = v && typeof v === 'object' && !Array.isArray(v) ? Object.assign(F[k] || {}, v) : v;
+      // a turn's second half is its first one mirrored, backwards: 'x~' is x again, taken as painted the other way
+      mirrored(F.turnLR);
+    }
+    // Alan from facing right to facing left: his turn to the front, then the same mirrored, backwards
+    const AF = S.CHARS.alan.frames, tf = (AF.viewTurn || {}).front;
+    if (tf && tf.length > 8 && !AF.turnLR) {
+      const half = tf.filter((k, i) => i % 2 === 0); AF.turnLR = half.concat(half.slice().reverse().map(k => k + '~')); AF.turnFps = 30; mirrored(AF.turnLR);
+      for (const s of Object.values(AF.sets || {})) if (s && s.turnLR === undefined) s.turnLR = null; // (never with something in his hands)
+    }
+    for (const id of new Set((S.CAST_RUNS || []).map(c => c.char))) {
+      const F = S.CHARS[id] && S.CHARS[id].frames, IB = F && F.inbetween; if (!IB) continue;
+      const fps = F.ibFps || (F.ibFps = {}), rev = k => { const [a, b] = k.split('>'); return IB[k] || (IB[b + '>' + a] || []).slice().reverse(); };
+      // by way of a third painting: the two runs one after the other, every second frame
+      const via = (a, m, b, f) => { const x = rev(a + '>' + m), y = rev(m + '>' + b); if (x.length && y.length && !IB[a + '>' + b]) { IB[a + '>' + b] = x.filter((k, i) => i % 2).concat(y.filter((k, i) => i % 2)); fps[a + '>' + b] = f; } };
+      if (id === 'abilio') { via('abilio_idle2', 'abilio_shout1', 'abilio_shout2', 22); via('abilio_point', 'abilio_idle2', 'abilio_shout1', 22); via('abilio', 'abilio_idle2', 'abilio_shout1', 22); via('abilio', 'abilio_idle2', 'abilio_shout2', 22); }
+      if (id === 'celeste') { via('celeste_idle2', 'celeste', 'celeste_talk', 22); via('celeste_idle2', 'celeste', 'celeste_talk2', 22); }
+      // out of a loop at any point: the run from the painting it goes round
+      for (const L of Object.values(F.loops || {})) for (const [k, run] of Object.entries(IB)) {
+        const [a, b] = k.split('>'); if (!L.from || (a !== L.from && b !== L.from)) continue;
+        for (const f of L.frames) if (f !== a && f !== b) { const q = a === L.from ? f + '>' + b : a + '>' + f; if (!IB[q]) { IB[q] = run; fps[q] = fps[k]; } }
+      }
+    }
+    if (S.cordFrames) S.cordFrames();
+    // (the notebook: the run into it, then the pencil going for as long as he writes, and the same run back out)
+    const A = S.CHARS.alan.frames, W = A.writeLoop, into = (A.inbetween || {})['alan_side>alan_write'];
+    if (W && into && window.SPRITES.alan_write) A.poses.write = { frames: into.concat('alan_write', W), fps: (A.ibFps || {})['alan_side>alan_write'] || 20, loop: into.length, loopFps: 11, out: into.slice().reverse() };
+  };
   S.applyCandidate = (c, ok) => {
     if (c.meta) window.SPRITES[c.id] = Object.assign({ src: c.src }, c.meta);
-    if (!S.CHARS[c.char]) { // a room's own figure (Lino, Rosa, the menders): its entry made now, as js/engine/rooms.js makes it on arrival
-      const a = Object.values(S.ROOMS).flatMap(r => r.ambient || []).find(x => x.id === c.char);
-      if (!a) return;
-      S.CHARS[c.char] = { scale: a.scale || 1, idleHold: a.idleHold || [8, 20], variantHold: a.variantHold || [1.6, 3.2], frames: { idle: a.frames, walk: a.walk, talk: a.talkFrames, poses: a.poses || {}, sets: a.sets } };
-    }
+    if (!figure(c.char)) return;
     const F = S.CHARS[c.char].frames, W = c.wire || {};
     const live = k => !!window.SPRITES[k] && (!/_ib_/.test(k) || ok(k));
     if (W.walkStart != null && W.walkStart !== false) { // its place in the opening run (true: the first step); the run is kept in order
@@ -340,6 +377,7 @@
         L.poses = Object.assign({}, F.poses, { reach: hold });
       }
     }
+    S.applyCast();
     // Alan's 24-painting walk from the user's sheet (core.js S.WALK24), on review; ?walk=old shows the cycle before it,
     // ?walk=ludo the approved Ludo side walk (walk_side) it takes the place of
     if (!['old', 'ludo'].includes(new URLSearchParams(location.search).get('walk')) && S.WALK24.every(k => window.SPRITES[k])) S.CHARS.alan.frames.walk = S.WALK24.slice();

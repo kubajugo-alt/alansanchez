@@ -25,7 +25,7 @@
   S.fix = name => FIXES_ON.includes(name) || /[?&]fixes\b/.test(location.search);
   // who Alan is talking to on a line, when it isn't the last to speak to him and he doesn't call them by name
   // (speech.js addressee): an npc id, or false to keep the way he's facing (he can't look at her)
-  S.LINE_TO = { alan_key_deny_3: false, alan_mender1_thanks: 'npc_mender1' };
+  S.LINE_TO = { alan_key_deny_3: false, alan_bench_2: false, alan_mender1_thanks: 'npc_mender1' };
   G.lineTo = id => S.LINE_TO[id];
   G.sayChoice = id => say(id); // dialogue choices get the same staging as scripted lines
   // everyone present can react to a line: S.onLine (Inês's) plus any hooks pushed onto S.listeners
@@ -215,7 +215,8 @@
       front: 'alan_front', frontWalk: ['alan_front_walk1', 'alan_front', 'alan_front_walk2', 'alan_front'],
       back: 'alan_back', backWalk: ['alan_back_walk1', 'alan_back', 'alan_back_walk2', 'alan_back'],
       poses: { pair_unbutton: 'pair_unbutton', pair_kiss: 'pair_kiss', pair_brow: 'pair_brow', button: 'alan_button', undress1: 'alan_undress1', undress2: 'alan_undress2', undress3: 'alan_undress3', undress4: 'alan_undress4', jacket: 'alan_jacket', jump: 'alan_jump', undress1b: 'alan_undress1b', uboot: 'alan_undress_boot', ubelt: 'alan_undress_belt', fling: 'alan_fling', jwink: 'alan_jacket_wink', jgrin: 'alan_jacket_grin', hands: 'alan_hands', climb: 'alan_climb', undress2a: 'alan_undress2a', undress2b: 'alan_undress2b', unbutton: 'alan_undress_unbutton', ujeans: 'alan_undress_jeans', tdown: 'alan_trunks_down', tstep: 'alan_trunks_step', jcrouch: 'alan_jump_crouch', jrise: 'alan_jump_rise', jfall: 'alan_jump_fall', wsurface: 'alan_wash_surface', wash4: 'alan_wash4', wash5: 'alan_wash5', wash6: 'alan_wash6', tron: 'alan_trunks_on', drip: 'alan_drip', snap: 'alan_trunks_snap', dboot: 'alan_dress_boot', dfinal: 'alan_dress_final', swim: 'alan_swim', swim2: 'alan_swim2', swimwave: 'alan_swim_wave', wash1: 'alan_wash1', wash2: 'alan_wash2', wash3: 'alan_wash3', flirt: 'alan_flirt', wink: 'alan_wink', swoon: 'alan_swoon', fluster: 'alan_fluster', reach: 'alan_reach', read: 'alan_read', ring: 'alan_ring', pickup: 'alan_pickup', write: 'alan_write',
-        drink: 'alan_drink', wring: 'alan_wring', wobble: 'alan_wobble', untie: 'alan_pull', pull: 'alan_pull', phone: 'alan_phone', cut: 'alan_cutpalm' },
+        drink: 'alan_drink', wring: 'alan_wring', wobble: 'alan_wobble', untie: 'alan_pull', pull: 'alan_pull', phone: 'alan_phone', cut: 'alan_cutpalm',
+        ringReady: 'alan_ring_ready', strike: 'alan_strike', strikeLow: 'alan_strike_low' }, // (his blow with the clapper: S.swing, ch5.js)
       sets: { lantern: { idle: 'alan_lantern', talk: ['alan_lantern'], walk: ['alan_lwalk1', 'alan_lantern', 'alan_lwalk2', 'alan_lantern'],
         // the lantern is painted only in the side views: with it he keeps to them (no front, back, turn or first-step frames, where it vanished)
         front: null, back: null, frontWalk: null, backWalk: null, walkStart: null, walkStop: null, viewTurn: null, turnLR: null } } } },
@@ -224,19 +225,20 @@
       poses: { free: 'ines_free', steam: 'ines_steam', wrists: 'ines_wrists', block: 'ines_block', float: 'ines_float' },
       sets: {
         tied: { idle: ['ines_tied', 'ines_tied_struggle'], talk: ['ines_tied_shout', 'ines_tied_struggle'] },
-        lantern: { idle: 'ines_lantern', talk: ['ines_lantern_talk', 'ines_lantern'], walk: ['ines_lwalk1', 'ines_lwalk2'] },
+        lantern: { idle: 'ines_lantern', talk: ['ines_lantern_talk', 'ines_lantern'], walk: ['ines_lwalk1', 'ines_lwalk2'],
+          front: null, back: null, frontWalk: null, backWalk: null, walkStart: null, walkStop: null, viewTurn: null, turnLR: null }, // (as Alan's: it's in her hand in the side views only)
       } } },
     rui: { scale: 0.96, frames: { idle: ['rui', 'rui_idle2', 'rui_idle3'], talk: ['rui_talk', 'rui_talk2'], walk: S.RUI_WALK || ['rui'], // never his coffee and eye-rubbing frames as steps
       front: 'rui_front', // (no cup in the frames below: at the gate he has no coffee)
-      sets: { gate: { idle: ['rui_smoke', 'rui_idle4'], talk: ['rui_talk3', 'rui_smoke', 'rui_talk4'] }, coffee: { idle: 'rui_coffees', talk: 'rui_coffees' } } } },
+      sets: { gate: { idle: 'rui_smoke', talk: ['rui_talk3', 'rui_smoke', 'rui_talk4'] }, coffee: { idle: 'rui_coffees', talk: 'rui_coffees' } } } },
     amalia: { scale: 0.9, frames: {
       idle: ['amalia', 'amalia_idle2'], talk: ['amalia_talk', 'amalia_idle2'], poses: { toast: 'amalia_toast' },
       sets: { sing: { idle: 'amalia_sing1', talk: ['amalia_sing1', 'amalia_sing2', 'amalia_sing1', 'amalia_idle2'] } } } },
     tomas: { scale: 0.95, frames: {
       idle: 'tomas', talk: 'tomas_talk', poses: { kneel: 'tomas_kneel' },
       loops: { sweep: { frames: ['tomas_sweepL', 'tomas_sweep', 'tomas_sweepR', 'tomas_sweep'], fps: 1.7 } } } },
-    tomas_night: { scale: 0.95, frames: { idle: 'tomas_night', talk: 'tomas_night_talk', poses: { kneel: 'tomas_kneel' },
-      sets: { pray: { idle: 'tomas_kneel', talk: ['tomas_kneel'] } } } }, // after he gives Alan his lantern
+    tomas_night: { scale: 0.95, frames: { idle: 'tomas_night', talk: 'tomas_night_talk2', poses: { kneel: 'tomas_kneel' },
+      sets: { empty: { idle: 'tomas_night_empty', talk: ['tomas_night_empty'] }, pray: { idle: 'tomas_kneel', talk: ['tomas_kneel'] } } } }, // after he gives Alan his lantern
     lacerda: { scale: 1.0, frames: {
       idle: ['lacerda', 'lacerda_idle2', 'lacerda_idle3'], talk: ['lacerda_talk', 'lacerda_talk3', 'lacerda_talk4'], front: 'lacerda_front',
       poses: { wind: 'lacerda_wind', warn: 'lacerda_talk2' }, // talks in the stance he stands in; the squarer finger-wag is a pose of its own
@@ -248,15 +250,17 @@
     celeste: { scale: 0.86, frames: {
       idle: ['celeste', 'celeste_idle2'], talk: ['celeste_talk', 'celeste_talk2'], walk: ['celeste_walkA', 'celeste', 'celeste_walkB', 'celeste'],
       poses: { shout: 'celeste_shout' },
-      sets: { wring: { idle: ['celeste_wring1', 'celeste_wring2'], talk: ['celeste_wring1', 'celeste_wring2'] },
-        basket: { idle: 'celeste_basket', talk: ['celeste_talk', 'celeste_basket'] } } } },
+      sets: { wring: { idle: 'celeste_wring_full', talk: ['celeste_wring_full'] },
+        basket: { idle: 'celeste_basket', talk: ['celeste_basket_talk', 'celeste_basket'] } } } },
     ze: { scale: 1.02, frames: {
       idle: 'ze', talk: ['ze_talk', 'ze_talk2'], walk: ['ze_walkA', 'ze', 'ze_walkB', 'ze'],
-      poses: { burst: 'ze_burst', hammer: 'ze_hammer', toss: 'ze_toss', give: 'ze_give' },
-      sets: { sit: { idle: 'ze_sit', talk: ['ze_sit', 'ze_talk'] } } } },
+      poses: { burst: 'ze_burst', hammer: 'ze_hammer', toss: 'ze_toss', give: 'ze_give', // (the last four: listed so they load with the room)
+        ze_dress: 'ze_dress', ze_strip3: 'ze_strip3', ze_shirtless: 'ze_shirtless', ze_suspenders: 'ze_suspenders' },
+      sets: { calm: { idle: 'ze', talk: ['ze_talk'] }, // once he believes Alan
+         sit: { idle: 'ze_sit', talk: ['ze_sit', 'ze_talk'] } } } },
     abilio: { scale: 0.9, frames: {
-      idle: ['abilio', 'abilio_idle2'], talk: ['abilio_shout1', 'abilio_shout2'], poses: { read: 'abilio_read', point: 'abilio_point' } } },
-    pessoa: { scale: 1, speed: 1.7, frames: {
+      idle: ['abilio_idle2', 'abilio'], talk: ['abilio_shout1', 'abilio_shout2'], poses: { read: 'abilio_read_pad', point: 'abilio_point' } } },
+    pessoa: { scale: 1, speed: 2.5, frames: {
       idle: ['pessoa_sleep', 'pessoa_sleep2'], walk: ['pessoa_walk1', 'pessoa_walk2'],
       poses: { sit: 'pessoa_sit', jump: 'pessoa_jump', eat: 'pessoa_eat' } }, idleHold: [2.2, 3.4], variantHold: [1.8, 2.6] },
   };

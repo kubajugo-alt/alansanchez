@@ -2367,10 +2367,10 @@ window.FACES = {
  },
  "vasco_coffee": {
   "box": [
-   94,
-   46,
-   44,
-   57
+   104.9,
+   50.4,
+   49.4,
+   64.1
   ],
   "mouths": [
    "A",
@@ -3241,10 +3241,10 @@ window.FACES = {
  },
  "vasco_coffee_sip": {
   "box": [
-   160,
-   49,
-   29,
-   13
+   113.4,
+   51.2,
+   32.2,
+   14.4
   ],
   "mouths": [],
   "eyes": [
@@ -4732,10 +4732,10 @@ window.FACES = {
  },
  "npc_phone_door_blush": {
   "box": [
-   114,
-   66,
-   45,
-   58
+   26.5,
+   75.8,
+   49.8,
+   64.2
   ],
   "mouths": [
    "A",
@@ -13531,5 +13531,25 @@ window.FACES = {
   ],
   "ok": true,
   "src": "art/review/candidates/alan_lu_yawn_a03.webp"
+ },
+ "cop_visit_key": {
+  "box": [
+   94.1,
+   45.2,
+   58.7,
+   74.2
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "closed"
+  ],
+  "ok": true
  }
 };

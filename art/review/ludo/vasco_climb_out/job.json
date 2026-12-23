@@ -1,0 +1,55 @@
+{
+ "spec": {
+  "a": "file:vasco_climb_out_a",
+  "b": "file:vasco_climb_out_b",
+  "mid": "file:vasco_climb_out_m",
+  "prompt": "he pushes up on his hands, brings one knee up and kneels",
+  "loop": false,
+  "duration": 3,
+  "frames": 36,
+  "char": "vasco"
+ },
+ "hydra": {
+  "status": "succeeded",
+  "job": "0260d56b-1869-4f59-a9d7-799d0a3679ae",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/50ab92b2ca9d36145cc3caa4b1c0d5ab.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/b5208e225122f1fedef31d571bdeaa80.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/658ea275c07992aed9a0aa0a94bef525.mp3",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 2.75,
+   "loop": false,
+   "out_of_frame": false,
+   "bad_loop": false,
+   "frame_width": 413,
+   "frame_height": 753,
+   "loop_score": 0.3349,
+   "loop_detected": false
+  },
+  "credits": 9
+ },
+ "improve": {
+  "status": "succeeded",
+  "job": "7b8e5948-55b8-48b2-ab11-382c7e87e111",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/76070645a93cbf42c898d0a6f66054ac.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/b3e4b71c6dc402b8ea575049fb5ab782.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/fc02f1169176dbefebb8213643c6000d.mp3",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 2.6666666666666665,
+   "loop": false,
+   "out_of_frame": false,
+   "bad_loop": false,
+   "frame_width": 413,
+   "frame_height": 753,
+   "loop_score": 0.3439,
+   "loop_detected": false
+  },
+  "credits": 3
+ },
+ "model": "hydra"
+}

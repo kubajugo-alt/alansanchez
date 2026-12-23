@@ -1,0 +1,55 @@
+{
+ "spec": {
+  "a": "file:celeste_basket_talk_run_a",
+  "b": "file:celeste_basket_talk_run_b",
+  "mid": null,
+  "prompt": "holding the basket still on her hip, she lifts her free hand off her other hip into an open-palm talking gesture",
+  "loop": false,
+  "duration": 3,
+  "frames": 36,
+  "char": "celeste"
+ },
+ "hydra": {
+  "status": "succeeded",
+  "job": "c9e27d9f-6cfd-41c4-8390-b4c82bc28d0e",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/7e30d03956f90fd961dada7e1a15c96f.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/4613fcd821f56827179d46b8390945a5.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/e736975034452e94beb56799e401f8ad.mp3",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 2.875,
+   "loop": false,
+   "out_of_frame": false,
+   "bad_loop": false,
+   "frame_width": 508,
+   "frame_height": 770,
+   "loop_score": 0.824,
+   "loop_detected": false
+  },
+  "credits": 9
+ },
+ "improve": {
+  "status": "succeeded",
+  "job": "7fbac51e-0f88-451f-9b87-4738d318012c",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/f218a655c9078d00118cdcb17bb29c51.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/c23fbb839692cde821e190f38ccfd310.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/60c25b7d21032acaf3d8901cb5a612e1.mp3",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 2.9166666666666665,
+   "loop": false,
+   "out_of_frame": false,
+   "bad_loop": false,
+   "frame_width": 508,
+   "frame_height": 770,
+   "loop_score": 0.8302,
+   "loop_detected": false
+  },
+  "credits": 3
+ },
+ "model": "hydra"
+}

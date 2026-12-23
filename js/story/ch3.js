@@ -79,7 +79,8 @@
         } },
       { name: 'Iron grate', rect: [790, 588, 450, 108], at: [760, 650], face: 'e', look: 'narr_look_grate', use: async () => {
         await say('alan_grate');
-        if (G.npc('tomas')) await say('tomas_grate');
+        const tm = G.npc('tomas'); // (he turns to Alan at the grate, and back to his sweeping)
+        if (tm) { tm.dir = G.player.x < tm.x ? 'w' : 'e'; await say('tomas_grate'); await G.wait(window.FAST ? 20 : 500); tm.dir = 'w'; }
       } },
       { name: 'Way out', rect: [0, 590, 60, 126], at: [30, 672], exit: 'map', entry: 'convent' },
     ],
@@ -270,7 +271,8 @@
     if (!F().abilio_writing) { F().abilio_writing = true; await joke('alan_write_abilio'); }
     if (S.gossip) await S.gossip('abilio');
     // Alan writes each question (the notebook out the whole time), holds it out, and Abílio reads it
-    const read = async ms => { p.pose = 'reach'; ab.pose = 'read'; await G.wait(window.FAST ? 20 : ms); ab.pose = null; p.pose = 'write'; };
+    const T = ms => G.wait(window.FAST ? 20 : ms);
+    const read = async ms => { p.pose = 'reach'; await T(450); ab.pose = 'read'; await T(ms + 800); ab.pose = null; await T(650); p.pose = 'write'; }; // (he takes the notebook, reads, gives it back)
     p.pose = 'write';
     try { await G.dialog([
       // 'YOURS HAS FOUR FAMILIES' needs him to know Alan is a Sanches: the Joaquim note comes first
@@ -297,7 +299,7 @@
     await read(900);
     await say('abilio_sketch');
     if (ab) ab.pose = 'point';
-    await say('abilio_twin'); if (ab) ab.pose = null;
+    await say('abilio_twin'); if (ab) { ab.pose = null; await G.wait(window.FAST ? 20 : 450); }
     await say('abilio_twin_where');
     F().knows_twin = true; S.lore && S.lore('twin');
     G.player.pose = 'write'; await say('alan_twin_plan');

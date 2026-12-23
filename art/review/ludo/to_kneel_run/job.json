@@ -1,0 +1,12 @@
+{
+ "spec": {
+  "a": "file:to_kneel_run_a",
+  "b": "file:to_kneel_run_b",
+  "mid": null,
+  "prompt": "the priest lowers his empty arm, goes down on both knees and folds his hands in prayer",
+  "loop": false,
+  "duration": 3,
+  "frames": 36,
+  "char": "tomas_night"
+ }
+}

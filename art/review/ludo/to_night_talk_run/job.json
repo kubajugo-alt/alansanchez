@@ -1,0 +1,12 @@
+{
+ "spec": {
+  "a": "file:to_night_talk_run_a",
+  "b": "file:to_night_talk_run_b",
+  "mid": null,
+  "prompt": "the priest speaks gently and opens the hand holding the rosary, the lantern stays raised and still",
+  "loop": false,
+  "duration": 3,
+  "frames": 36,
+  "char": "tomas_night"
+ }
+}

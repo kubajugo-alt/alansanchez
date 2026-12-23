@@ -9,7 +9,7 @@
   // A character's frames (CHARS[ch].frames):
   //   idle: [rest, variant...]  talk: [gesture...]  walk: [8-frame profile cycle]
   //   front / back: standing frames seen from the front / back, frontWalk / backWalk: their cycles
-  //   poses: { name: frame | { frames, fps, hold } }  loops: { name: { frames, fps } }  sets: { name: { idle?, talk? } }
+  //   poses: { name: frame | { frames, fps, hold, loop?, loopFps?, out? } } (loop: goes round from that frame; out: the way out)  loops: { name: { frames, fps } }  sets: { name: { idle?, talk? } }
 //   Ludo runs (Game II): talkFps (talk is one continuous loop, played in order from the line's start), a pose as a run
 //   (plays in to its hold frame, holds while the story runs, plays the rest out), viewTurn { front, back } (side to
 //   that view, reversed for the way back), turnLR (facing right to facing left, mirrored for the other way), turnFps,
@@ -326,7 +326,7 @@
     frameKey() {
       const k = this.rawKey(), ok = f => f && E.SPRITES[f] && IMG['spr:' + f];
       if (k && !ok(k) && E.SPRITES[k] && E.want) E.want('spr:' + k, true); // a pose still on its way: fetch it next
-      const F = this.F, key = ok(k) ? k : arr(F.idle).concat(arr(F.talk)).find(ok) || (ok(this.cur) ? this.cur : k); // (a set whose paintings aren't in yet: the frame he's in stays)
+      const F = this.F, key = ok(k) ? k : this.pose && ok(this.cur) && !this.walking ? this.cur : arr(F.idle).concat(arr(F.talk)).find(ok) || (ok(this.cur) ? this.cur : k); // (a set whose paintings aren't in yet: the frame he's in stays)
       return window.FAST ? key : this.between(key, ok);
     }
     // In-betweens (frames.inbetween: { 'from>to': [frame, ...] }, played backwards for 'to>from'): a big
@@ -382,11 +382,16 @@
       if (this.pose !== this.poseWas) {
         const was = this.poseWas && F.poses && F.poses[this.poseWas];
         this.poseWas = this.pose; this.poseT0 = E.time;
-        this.poseOut = !this.pose && was && was.frames ? { frames: was.frames.slice((was.hold != null ? was.hold : was.frames.length - 1) + 1), fps: was.fps, t0: E.time } : null;
+        this.poseOut = !this.pose && was && was.frames ? { frames: was.out || was.frames.slice((was.hold != null ? was.hold : was.frames.length - 1) + 1), fps: was.fps, t0: E.time } : null;
       }
       if (this.pose) {
         const P = (F.poses && F.poses[this.pose]) || this.pose;
-        if (P && P.frames) { this.runOn = true; this.runStep = 1 / P.fps; return P.frames[Math.min(P.hold != null ? P.hold : P.frames.length - 1, Math.floor((E.time - this.poseT0) * P.fps))]; }
+        if (P && P.frames) {
+          this.runOn = true; this.runStep = 1 / P.fps; const n = P.frames.length, i = Math.floor((E.time - this.poseT0) * P.fps);
+          // (loop: k, a run that goes round from its frame k on, at loopFps if it has one, for as long as the pose is held)
+          if (P.loop != null && i >= n) { const m = n - P.loop, f = P.loopFps || P.fps; this.runStep = 1 / f; return P.frames[P.loop + Math.floor((E.time - this.poseT0 - n / P.fps) * f) % m]; }
+          return P.frames[Math.min(P.hold != null ? P.hold : n - 1, i)];
+        }
       }
       if (this.poseOut) {
         const i = Math.floor((E.time - this.poseOut.t0) * this.poseOut.fps);
@@ -418,7 +423,9 @@
       if (this.loopActive()) { const L = F.loops[this.loop]; return L.frames[Math.floor(E.time * L.fps) % L.frames.length]; }
       const id = arr(F.idle), v = id[this.idleIdx % id.length];
       // an idle variant can be a little action, [frame, frame, ...], played through over its hold
-      return Array.isArray(v) ? v[Math.min(v.length - 1, Math.floor((1 - Math.max(0, this.idleT) / (this.idleDur || 1)) * v.length))] : v;
+      if (!Array.isArray(v)) return v;
+      if (v.length > 6) { this.runOn = true; this.runStep = (this.idleDur || 1) / v.length; } // (one drawn as a run: its frames hand over quickly)
+      return v[Math.min(v.length - 1, Math.floor((1 - Math.max(0, this.idleT) / (this.idleDur || 1)) * v.length))];
     }
     bbox() {
       const h = this.height(), w = h * 0.36;
@@ -558,7 +565,8 @@
       if (this.lrRun && arr(F.turnLR).includes(key)) { const pl = !!sp.facesLeft; flipped = this.lrRun.left ? pl : !pl; }
       if (faceTurn && !this.walking && !window.FAST) this.leanV += (looksLeft ? -1 : 1) * LEAN_TURN; // weight onto the new side
       if (ew) { this.lastLooksLeft = looksLeft; this.lastEW = this.dir; } // (lastEW: his last side facing, for smoke.js)
-      if (this.viaT == null && faceTurn && !this.lrRun && this.cur && !window.FAST && frontOK && key !== fk && this.cur !== fk && !this.pose) this.viaT = E.time;
+      const sf = this.c.seatedFrames, seat = !!sf && (sf.test(key) || sf.test(this.cur || '')); // (kneeling or sitting, he doesn't stand up to turn)
+      if (this.viaT == null && faceTurn && !this.lrRun && this.cur && !window.FAST && frontOK && key !== fk && this.cur !== fk && !this.pose && !seat) this.viaT = E.time;
       if (this.viaT != null) {
         if (E.time - this.viaT < TURN_VIA && frontOK) { key = fk; sp = E.SPRITES[fk]; flipped = !!sp.facesLeft; }
         else { this.viaT = null; this.lastFlip = flipped; this.viaOut = true; } // out of the front view: no second turn
@@ -671,11 +679,8 @@
       const unlit = !!(E.room && E.room.unlit && E.room.unlit.test(key));
       const lights = unlit ? [] : E.lightsOn(this.x, this.y - h * 0.55, h, this);
       if (!sinkPx && !unlit) E.groundShadows(this, comp, U, bw, bh, h, lights, q, kept);
-      // a game can keep its figures as painted (window.FIGURE_LIGHT = false in js/game.js): no light, tint or haze on them,
-      // only their shadow on the floor and what the whole picture gets
-      const plain = unlit || window.FIGURE_LIGHT === false;
-      const shaded = !plain && !window.FAST && window.Warp && window.WARP !== false && window.LIT3D !== false && Warp.ok;
-      const lit = shaded || plain ? comp : E.lightSprite(comp, bwq, bhq, Uq, h * q, lights);
+      const shaded = !unlit && !window.FAST && window.Warp && window.WARP !== false && window.LIT3D !== false && Warp.ok;
+      const lit = shaded || unlit ? comp : E.lightSprite(comp, bwq, bhq, Uq, h * q, lights);
       const LP = shaded ? E.lightParams(Uq, h * q, lights, q) : null;
       // a combined sprite (two people in one painting) is never bent or stretched: no breath, sway or tilt
       const rigid = !!(E.SPRITES[key].rigid || E.SPRITES[key].cut || (B && B.sp.rigid));   // (cut: a frame-by-frame animation, no breathing bend)

@@ -247,17 +247,19 @@
   // between them (frames.climbOut, in once all of it is approved on the Ludo board). While he's in the pit each frame
   // stands on the rim line, sunk to his hands (its meta.rim), so his hands rest on the stone; kneeling on the lip, he comes
   // forward onto the floor at his own size. False (and nothing shown) when it isn't in the game or its frames aren't in.
-  S.climbOut = async function (p) {
-    const seq = (S.CHARS.alan.frames.climbOut || []).filter(k => window.SPRITES[k]), E = window.Engine;
+  // (Vasco the same at his ladder: his runs in js/story/cast.js, his three paintings; from, to: a part of the way only)
+  S.CHARS.vasco.climbSeq = () => { const F = S.CHARS.vasco.frames; return F.climbA && F.climbB && F.climbC ? ['vasco_climb_k1', ...F.climbA, 'vasco_climb_k2', ...F.climbB, 'vasco_climb_k3', ...F.climbC, 'vasco_front'] : []; };
+  S.climbOut = async function (p, X0) {
+    const seq = (p.c.climbSeq ? p.c.climbSeq() : p.c.frames.climbOut || []).filter(k => window.SPRITES[k]), E = window.Engine;
     if (!seq.length || window.FAST) return false;
     if (E.ensure) await Promise.race([E.ensure(seq.map(k => 'spr:' + k)), G.wait(1500)]);
     if (!seq.every(k => E.IMG['spr:' + k])) return false;
-    const X = PIT[0] - 30, LIP = PIT_RIM + 12, FLOOR = PIT[1] + 10, HF = E.scaleAt(FLOOR);
+    const X = X0 || PIT[0] - 30, LIP = PIT_RIM + 12, FLOOR = PIT[1] + 10, HF = E.scaleAt(FLOOR) * (p.c.scale || 1);
     const k3 = seq.findIndex(k => !(window.SPRITES[k].rim > 0)), n = seq.length;
     p._climb = true; p.x = X; p.dir = 's';
     try {
       for (let i = 0; i < n; i++) {
-        const k = seq[i], m = window.SPRITES[k], key = /^alan_climb_k|^alan_front$/.test(k);
+        const k = seq[i], m = window.SPRITES[k], key = /^(alan|vasco)_(climb_k|front$)/.test(k);
         if (m.rim > 0) { p.y = PIT_RIM; p.h = PIT_H; p.sink = m.rim; } // in the pit: the rim cuts him at his hands
         else { const u = (i - k3) / Math.max(1, n - 1 - k3); p.sink = 0; p.y = LIP + (FLOOR - LIP) * u; p.h = PIT_H + (HF - PIT_H) * u; } // on the lip, then forward
         p.crossFade(key ? 0.08 : 0.025); p.pose = k;
@@ -698,6 +700,7 @@
   // Vasco up his ladder and out of the pit, onto the floor by its near edge
   S.vascoOut = async function (v) {
     await v.walkTo(PIT_LADDER, PIT_RIM);
+    if (await S.climbOut(v, PIT_LADDER)) return;
     if (window.SPRITES.vasco_climb) { v.dir = 'w'; v.crossFade(0.1); v.pose = 'climb'; sfx('ladder_creak', 0.4); await T(700); v.crossFade(0.1); v.pose = null; }
     v.x = PIT_LADDER;
     v.y = 626;
@@ -757,14 +760,14 @@
     coffees(false); trowel(false);
     // he comes up the ladder for his coffee
     if (v) {
-      await v.walkTo(PIT_LADDER, PIT_RIM); v.dir = 'w';
-      if (window.SPRITES.vasco_climb) { v.pose = 'climb'; sfx('ladder_creak', 0.4); await T(700); v.pose = null; }
-      v.x = 800; v.y = 630; v.dir = 'w';
+      const E = window.Engine; // (his cup, ready for the moment the two of them part)
+      if (E.ensure && !window.FAST) E.ensure(Object.keys(window.SPRITES).filter(k => /^vasco_(lu_)?coffee/.test(k)).map(k => 'spr:' + k));
+      await S.vascoOut(v); v.dir = 'w'; await v.walkTo(800, 630); v.dir = 'w';
     }
-    await S.withPair('coffee', () => T(1400));
+    await S.withPair('coffee', async () => { await T(1400); if (v && S.CHARS.vasco.frames.sets.coffee) v.set = 'coffee'; });
     if (v && S.CHARS.vasco.frames.sets.coffee) { // cup in hand; a sip
-      v.pose = window.SPRITES.vasco_coffee_sip ? 'coffee_sip' : null; v.set = 'coffee';
-      await T(1300); v.pose = null;
+      v.set = 'coffee'; await T(500); v.pose = window.SPRITES.vasco_coffee_sip ? 'coffee_sip' : null;
+      await T(1700); v.pose = null; await T(600);
     } else if (v && window.SPRITES.vasco_coffee) v.pose = 'coffee';
     // and the two of them sit down in the hole, on the ladder, out of the wind
     await G.fade(true);
@@ -785,11 +788,13 @@
       await say('vasco_thu_catalogue', 'alan_thu_owe');
     }
     else await T(window.FAST ? 20 : 2500);
+    if (F().twin_lent && v && window.SPRITES.vasco_stand_up) v.pose = 'stand_up'; // (out of the painting already getting up)
     if (sat) sat();
+    if (F().twin_lent && v) { if (window.SPRITES.vasco_stand_up) v.pose = 'stand_up'; v.x = Math.max(v.x, 905); }
     if (v) v.set = null;
     // he gets up first, and holds out his hand
     if (F().twin_lent) {
-      if (v && window.SPRITES.vasco_stand_up) { v.pose = 'stand_up'; await T(600); }
+      if (v && window.SPRITES.vasco_stand_up) { await T(600); }
       if (v && window.SPRITES.vasco_hand_out) v.pose = 'hand_out';
       await say('vasco_thu_down');
       if (v) v.pose = null;

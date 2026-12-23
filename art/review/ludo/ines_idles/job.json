@@ -1,0 +1,33 @@
+{
+ "spec": {
+  "a": "file:ines_idles_a",
+  "b": "file:ines_idles_b",
+  "mid": "file:ines_idles_m",
+  "prompt": "she closes the book and hugs it to her chest, then lowers it to her side and lifts her other wrist to look at her watch",
+  "loop": false,
+  "duration": 3,
+  "frames": 36,
+  "char": "ines"
+ },
+ "hydra": {
+  "status": "succeeded",
+  "job": "7775da94-13aa-4738-b2d8-3053a7844cc4",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/559624588f83629f38c4124961ff4114.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/3c036ea9513afb3a13861ce646291d66.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/b8f6a34bb77febc00c3af1a4cbdc862e.mp3",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 2.75,
+   "loop": false,
+   "out_of_frame": false,
+   "bad_loop": false,
+   "frame_width": 323,
+   "frame_height": 779,
+   "loop_score": 0.6293,
+   "loop_detected": false
+  },
+  "credits": 9
+ }
+}

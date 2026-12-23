@@ -1,0 +1,90 @@
+{
+ "char": "guitar_visit",
+ "fits": [
+  [
+   0.975,
+   1.406,
+   48,
+   -4
+  ],
+  [
+   0.975,
+   1.406,
+   48,
+   -4
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "guitar_visit_lu_du_visit_gesture_a01",
+   "guitar_visit_lu_du_visit_gesture_a02",
+   "guitar_visit_lu_du_visit_gesture_a03",
+   "guitar_visit_lu_du_visit_gesture_a04",
+   "guitar_visit_lu_du_visit_gesture_a05",
+   "guitar_visit_lu_du_visit_gesture_a06",
+   "guitar_visit_lu_du_visit_gesture_a07"
+  ]
+ ],
+ "meta": {
+  "guitar_visit_lu_du_visit_gesture_a01": {
+   "w": 283,
+   "hh": 773,
+   "h": 760.0,
+   "ax": 119.9,
+   "fy": 766.6,
+   "top": 3.0
+  },
+  "guitar_visit_lu_du_visit_gesture_a02": {
+   "w": 284,
+   "hh": 773,
+   "h": 760.0,
+   "ax": 120.6,
+   "fy": 766.6,
+   "top": 3.0
+  },
+  "guitar_visit_lu_du_visit_gesture_a03": {
+   "w": 291,
+   "hh": 772,
+   "h": 760.0,
+   "ax": 120.6,
+   "fy": 765.9,
+   "top": 3.0
+  },
+  "guitar_visit_lu_du_visit_gesture_a04": {
+   "w": 302,
+   "hh": 772,
+   "h": 760.0,
+   "ax": 121.4,
+   "fy": 765.9,
+   "top": 3.0
+  },
+  "guitar_visit_lu_du_visit_gesture_a05": {
+   "w": 330,
+   "hh": 772,
+   "h": 760.0,
+   "ax": 120.6,
+   "fy": 765.9,
+   "top": 3.0
+  },
+  "guitar_visit_lu_du_visit_gesture_a06": {
+   "w": 355,
+   "hh": 774,
+   "h": 760.0,
+   "ax": 119.9,
+   "fy": 767.4,
+   "top": 3.0
+  },
+  "guitar_visit_lu_du_visit_gesture_a07": {
+   "w": 360,
+   "hh": 776,
+   "h": 760.0,
+   "ax": 119.1,
+   "fy": 769.6,
+   "top": 3.0
+  }
+ }
+}

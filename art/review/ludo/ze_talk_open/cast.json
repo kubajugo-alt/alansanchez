@@ -1,0 +1,90 @@
+{
+ "char": "ze",
+ "fits": [
+  [
+   0.984,
+   1.422,
+   40,
+   20
+  ],
+  [
+   0.992,
+   1.31,
+   44,
+   64
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "ze_lu_ze_talk_open_a01",
+   "ze_lu_ze_talk_open_a02",
+   "ze_lu_ze_talk_open_a03",
+   "ze_lu_ze_talk_open_a04",
+   "ze_lu_ze_talk_open_a05",
+   "ze_lu_ze_talk_open_a06",
+   "ze_lu_ze_talk_open_a07"
+  ]
+ ],
+ "meta": {
+  "ze_lu_ze_talk_open_a01": {
+   "w": 282,
+   "hh": 771,
+   "h": 760.0,
+   "ax": 165.7,
+   "fy": 763.5,
+   "top": 3.1
+  },
+  "ze_lu_ze_talk_open_a02": {
+   "w": 318,
+   "hh": 775,
+   "h": 760.0,
+   "ax": 177.7,
+   "fy": 763.8,
+   "top": 3.2
+  },
+  "ze_lu_ze_talk_open_a03": {
+   "w": 341,
+   "hh": 781,
+   "h": 760.0,
+   "ax": 182.0,
+   "fy": 764.9,
+   "top": 3.2
+  },
+  "ze_lu_ze_talk_open_a04": {
+   "w": 347,
+   "hh": 782,
+   "h": 760.0,
+   "ax": 181.8,
+   "fy": 764.2,
+   "top": 3.2
+  },
+  "ze_lu_ze_talk_open_a05": {
+   "w": 361,
+   "hh": 786,
+   "h": 760.0,
+   "ax": 187.8,
+   "fy": 764.4,
+   "top": 3.2
+  },
+  "ze_lu_ze_talk_open_a06": {
+   "w": 375,
+   "hh": 789,
+   "h": 760.0,
+   "ax": 193.6,
+   "fy": 764.5,
+   "top": 3.2
+  },
+  "ze_lu_ze_talk_open_a07": {
+   "w": 407,
+   "hh": 792,
+   "h": 760.0,
+   "ax": 193.4,
+   "fy": 764.6,
+   "top": 3.2
+  }
+ }
+}

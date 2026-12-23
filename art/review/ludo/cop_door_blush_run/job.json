@@ -1,0 +1,55 @@
+{
+ "spec": {
+  "a": "file:cop_door_blush_run_a",
+  "b": "file:cop_door_blush_run_b",
+  "mid": null,
+  "prompt": "embarrassed, he hunches his shoulders and brings his free hand up to hold the phone receiver with both hands, feet still",
+  "loop": false,
+  "duration": 3,
+  "frames": 36,
+  "char": "npc_phone_door"
+ },
+ "hydra": {
+  "status": "succeeded",
+  "job": "68ecf0fc-152f-4453-b7a2-c3eceafeefb7",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/8048f37043f3024e9392d08691b32478.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/bcfd8f4d591afd25e78db7f26d041655.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/3d88b7d6b6ccafdb8afbd1d8c2ed8afe.mp3",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 3,
+   "loop": false,
+   "out_of_frame": false,
+   "bad_loop": false,
+   "frame_width": 398,
+   "frame_height": 773,
+   "loop_score": 0.5877,
+   "loop_detected": false
+  },
+  "credits": 9
+ },
+ "improve": {
+  "status": "succeeded",
+  "job": "1c82e0af-742a-428d-9f8d-39b0adea0cc1",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/0a0c0d372ce5f7d4e0c2e21678d29b48.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/5ef9922d63261dcae92b35fe575b5336.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/8792d10b614a23c1b499ce11956e3f12.mp3",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 2.9166666666666665,
+   "loop": false,
+   "out_of_frame": false,
+   "bad_loop": false,
+   "frame_width": 398,
+   "frame_height": 773,
+   "loop_score": 0.5756,
+   "loop_detected": false
+  },
+  "credits": 3
+ },
+ "model": "hydra"
+}

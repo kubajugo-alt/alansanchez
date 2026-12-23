@@ -15,7 +15,7 @@
     lights: [
       { x: 800, y: 168, rgb: '200,215,255', level: t => S.moonLevel(t), glow: 90, ga: 0.2, power: 0.35, reach: 1500, rim: 0.6, shadow: 0.5, floor: [800, 470], height: 900 },
       { x: 990, y: 640, rgb: '90,255,160', kind: 'pulse', seed: 0, glow: 175, ga: 0.22, power: 0.4, reach: 650, rim: 0.7, floor: [990, 640], height: 200 },
-      { actor: 'tomas', off: [0.25, -0.73], offs: { tomas_night_talk: [-0.21, -0.36] }, rgb: '255,190,110', kind: 'flame', seed: 9, glow: 75, ga: 0.38, power: 0.55, reach: 520, rim: 0.7, height: 160, when: () => !F().confessed }, // out once he has given it to Alan
+      { actor: 'tomas', off: [0.25, -0.73], rgb: '255,190,110', kind: 'flame', seed: 9, glow: 75, ga: 0.38, power: 0.55, reach: 520, rim: 0.7, height: 160, when: () => !F().confessed }, // out once he has given it to Alan
       { actor: 'alan', off: [0.152, -0.44], offs: { alan_lantern: [0.152, -0.44], alan_lwalk1: [0.15, -0.391], alan_lwalk2: [0.181, -0.42] }, rgb: '255,190,110', kind: 'flame', seed: 11, glow: 70, ga: 0.35, power: 0.5, reach: 500, rim: 0.7, height: 160, when: () => F().has_lantern },
       { x: 1158, y: 440, rgb: '255,140,80', kind: 'candle', seed: 5, glow: 55, ga: 0.25, power: 0.15, reach: 300, shadow: false },
     ],
@@ -31,7 +31,7 @@
       for (let i = 0; i < 3; i++) FX.wisps(g, t + i * 1.3, 900 + i * 90, 640, { n: 5, rise: 120, spread: 30, rgb: '120,255,180', a: 0.06, size: 26, speed: 0.12 });
     },
     npcs: [
-      { id: 'tomas', ch: 'tomas_night', x: 430, y: 600, dir: 'e', set: () => F().confessed ? 'pray' : null, name: 'Father Tomás', look: 'narr_look_tomas_night', talk: () => S.tomasConfession(), when: () => !F().won,
+      { id: 'tomas', ch: 'tomas_night', x: 430, y: 600, dir: 'w', set: () => F().confessed ? 'pray' : null, name: 'Father Tomás', look: 'narr_look_tomas_night', talk: () => S.tomasConfession(), when: () => !F().won,
         items: { any: 'alan_fail_07' } },
       { id: 'rui', x: 120, y: 600, dir: 'e', set: 'gate', name: 'Rui', when: () => F().rui_called && !F().won, look: 'narr_look_rui', talk: () => F().gag_rui ? say('rui_nothing', 'alan_rui_gate') : (F().gag_rui = true, say(F().teixeira_scene ? 'gag_rui_b' : 'gag_rui', 'gag_alan_rui')) },
     ],
@@ -66,7 +66,8 @@
     await say('alan_thanks', 'tomas_lantern', 'gag_tomas', 'gag_alan_tomas');
     await kneel;
     F().confessed = true; F().has_lantern = true; give('lantern'); sfx('lantern');
-    { const tm = G.npc('tomas'); if (tm) tm.set = 'pray'; } // the lantern is Alan's now; Tomás kneels to pray
+    // the lantern is Alan's now: Tomás's hand is left open and empty, then he goes down on his knees to pray
+    { const tm = G.npc('tomas'); if (tm) { tm.crossFade(0.06); tm.set = 'empty'; await G.wait(window.FAST ? 20 : 700); tm.set = 'pray'; await G.wait(window.FAST ? 20 : 1500); } }
     if (F().rui_called) await say('rui_nothing');
   };
 
@@ -502,7 +503,7 @@
     if (!window.FAST) await G.player.walkTo(1010, 646);
     G.player.dir = 'e'; G.player.pose = 'reach'; sfx('rope_cut'); // close to her, and turned to her
     await G.wait(window.FAST ? 20 : 700); G.player.pose = null;
-    F().ines_free = true; ines.set = null; ines.pose = 'wrists'; ines.def.fixedDir = false;
+    F().ines_free = true; ines.idleIdx = 0; ines.set = null; ines.pose = 'free'; ines.def.fixedDir = false; // (the ropes drop off her as she straightens)
     await say('ines_free', 'alan_cat');
     await say('ines_whisper'); // Bastos's rule: the sea obeys the hand on the bell
     ines.pose = null;
@@ -544,7 +545,8 @@
   let raceAt = 0;
   // he doesn't walk: he rides a swell of the water along the walkway, robe flying, and the room shakes. The swell is
   // smaller each time (the sea slipping away from him); the last step, onto the platform, is a lunge with no water at all
-  const FINALE_FRAMES = ['robe_walk1', 'robe_pass1', 'robe_command', 'robe_grab', 'robe_surge', 'robe_terror', 'robe_lunge', 'ines_block', 'ines_float', 'alan_pull'].map(k => 'spr:' + k);
+  const FINALE_FRAMES = ['robe_walk1', 'robe_pass1', 'robe_command', 'robe_grab', 'robe_surge', 'robe_terror', 'robe_lunge', 'ines_block', 'ines_float', 'alan_pull', 'pair_lacerda_grab', 'alan_ring_ready', 'alan_ring', 'alan_strike']
+    .concat(Object.keys(window.SPRITES).filter(k => /^lacerda_robe_lu_|^alan_lu_(ring_|lac_tug)/.test(k))).map(k => 'spr:' + k);
   const CREST = [0.42, 0.42, 0.32, 0.22];
   const RISE = ['water_rise_2', 'water_rise_2', 'water_rise_3', 'water_rise_4'];
   const tween = (ms, f) => new Promise(res => { const t0 = performance.now(), step = () => { const k = Math.min(1, (performance.now() - t0) / ms); f(k); if (k < 1) requestAnimationFrame(step); else res(); }; step(); });
@@ -553,28 +555,42 @@
     lac.def.fixedDir = false; lac.dir = x < lac.x ? 'w' : 'e';
     const st = Math.min(3, F().lac_stage || 1), fast = window.FAST;
     lac.pose = 'surge';
-    // gathering: a quarter second drifting back as the swell rises under him
+    // gathering: a third of a second drifting back as the swell rises under him (the crouch of his run)
     const ax = lac.x, ay = lac.y, bx = x > ax ? -8 : 8;
     const L = S.living('surge', { actor: lac, s: CREST[st] });
     sfx(RISE[st], 0.9, 0.85 + st * 0.08); // pitched up as the swells get smaller
-    await tween(fast ? 10 : 250, k => { lac.x = ax + bx * k; });
+    await tween(fast ? 10 : 330, k => { lac.x = ax + bx * k; });
     S.quake(1); // the launch
     const x0 = lac.x, y0 = lac.y, d = Math.hypot(x - x0, y - y0), dur = fast ? 40 : Math.max(500, d * 2.6);
     const ox = (x - x0) / (d || 1) * 6, oy = (y - y0) / (d || 1) * 6; // carried 6 px past, then settling back
     await tween(dur, k => { const e = 1 - (1 - k) ** 3; lac.x = x0 + (x + ox - x0) * e; lac.y = y0 + (y + oy - y0) * e; });
     S.quake(0.4); // the landing
-    L.stop = performance.now() / 1000; lac.pose = 'command';
+    L.stop = performance.now() / 1000; lac.dir = G.player.x < lac.x ? 'w' : 'e'; lac.pose = 'command'; // (turned to Alan as the spray comes down)
     await tween(fast ? 10 : 200, k => { lac.x = x + ox * (1 - k); lac.y = y + oy * (1 - k); });
     await G.wait(fast ? 20 : 300); lac.pose = null; // (his race set keeps him commanding)
   };
   // the last step, onto the platform: no swell, a lunge, and he has Alan's arm
   S.lungeTo = async function (lac, x, y) {
     await G.ensure(FINALE_FRAMES);
-    lac.def.fixedDir = false; lac.dir = x < lac.x ? 'w' : 'e'; lac.pose = 'lunge';
+    lac.def.fixedDir = false; lac.dir = x < lac.x ? 'w' : 'e';
+    // he ends where the painting of the two of them has him with Alan's sleeve in his hands, Alan keeping his feet
+    const P = 'pair_lacerda_grab', tug = !window.FAST && window.SPRITES[P] && S.CHARS.alan.frames.poses.tug && G.player.x > x;
+    if (tug) { x -= S.pairSpot(P, x, y).x - G.player.x; }
+    lac.pose = S.CHARS.lacerda_robe.frames.poses.lungeRun ? 'lungeRun' : 'lunge';
     const x0 = lac.x, y0 = lac.y;
-    await tween(window.FAST ? 10 : 350, k => { const e = 1 - (1 - k) ** 2; lac.x = x0 + (x - x0) * e; lac.y = y0 + (y - y0) * e; });
-    lac.pose = 'grab'; lac.dir = 'e';
-    const p = G.player; p.dir = lac.x < p.x ? 'w' : 'e'; p.pose = 'pull'; // braced, pulling back against him
+    await tween(window.FAST ? 10 : 480, k => { const e = 1 - (1 - k) ** 2; lac.x = x0 + (x - x0) * e; lac.y = y0 + (y - y0) * e; });
+    lac.dir = 'e';
+    if (tug) return S.tugOn(lac);
+    lac.pose = 'grab'; const p = G.player; p.dir = lac.x < p.x ? 'w' : 'e'; p.pose = 'pull'; // braced, pulling back against him
+  };
+  // the two of them hauling on Alan's sleeve, painted as one and played by Alan (as the other pairs are), until tugOff
+  S.tugOn = function (lac) {
+    const p = G.player, at = S.pairSpot('pair_lacerda_grab', lac.x, lac.y);
+    p.x = at.x; p.y = at.y; p.dir = 'e'; p.pairWho = lac.id; p.pairNpc = lac; p.pairKey = 'pair_lacerda_grab'; p.crossFade(0.1); p.pose = 'tug'; lac.visible = false;
+  };
+  S.tugOff = function (lac) {
+    const p = G.player; if (p.pairKey !== 'pair_lacerda_grab') return;
+    p.pairWho = p.pairNpc = p.pairKey = null; p.crossFade(0.1); p.pose = null; p.dir = 'w'; p.x = PLATFORM[0]; p.y = PLATFORM[1]; if (lac) { lac.visible = true; lac.dir = 'e'; }
   };
   S.lacAdvance = async function (to) {
     const lac = G.npc('lacerda'); if (!lac || S.dead) return;
@@ -607,26 +623,35 @@
     if (!F().race || F().won || S.dead || G.isBusy) { raceAt = t; return; }
     if (t - raceAt > (window.FAST ? 6 : RACE_GAP)) { raceAt = t; G.busy(() => S.lacAdvance((F().lac_stage || 0) + 1)); }
   };
+  // Alan's blow with the clapper (the bell here, the tile in Zé's cabin): raised over the shoulder, then down; it returns as
+  // it lands. swingDone lets him hold the blow a moment before he straightens up
+  S.swing = async function (blow) {
+    const p = G.player, w = ms => G.wait(window.FAST ? 10 : ms), P = S.CHARS.alan.frames.poses;
+    if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(Object.keys(window.SPRITES).filter(k => /^alan_(ring|ring_ready|strike|strike_low)$|^alan_lu_ring_/.test(k)).map(k => 'spr:' + k));
+    if (P.ringReady && p.pose !== P[blow] && p.pose !== blow) { p.pose = 'ringReady'; await w(260); }
+    p.pose = 'ring'; await w(620);
+    if (P[blow]) { p.crossFade(0.04); p.pose = blow; await w(260); }   // (a blow is quick: no picture over picture)
+  };
+  S.swingDone = () => { const p = G.player, k = p.pose; setTimeout(() => { if (p.pose === k) { p.crossFade(0.08); p.pose = null; } }, window.FAST ? 0 : 320); };
   S.strike = async function (id) {
     if (!F().bell_lit) return say('alan_too_dark');
     if (!F().blood) return say('alan_need_blood');
     if (!id) return say('narr_bell_lit');
     await G.ensure(FINALE_FRAMES); // his commanding poses, before anything needs them
     await S.toPlatform();
-    const p = G.player; p.pose = 'ring';
-    await G.wait(window.FAST ? 20 : 450);
+    const p = G.player; await S.swing('strike');
     const struck = F().struck || (F().struck = []);
     const want = ORDER[struck.length];
     const PITCH = { sanches: 1.18, coutinho: 1.06, bastos: 0.94, ferreira: 0.84 };
     // every strike is a plain bell note; only after the fourth is the sound drawn back in (S.silence)
     sfx('bell_forward', 1, PITCH[id] || 1);
     if (id !== want) {
-      S.bellHit('wrong'); p.pose = null; F().struck_wrong = true;
+      S.bellHit('wrong'); S.swingDone(); F().struck_wrong = true;
       await say('narr_wrong_strike', 'alan_wrong_strike', 'lacerda_lovely'); // the founders' order: what he wants
       return raise(2);
     }
     struck.push(id); F().strikes = (F().strikes || 0) + 1;
-    S.bellHit('back'); p.pose = null;
+    S.bellHit('back'); S.swingDone();
     if (struck.length === 4) { F().race = false; await say('alan_ringback'); return S.silence(); }
     if (await raise(1)) return;
     const lac = G.npc('lacerda');
@@ -672,7 +697,7 @@
     F()._flooded = !!step5;
     await G.busy(async () => {
       const lac = G.npc('lacerda');
-      if (lac) { lac.set = null; lac.pose = 'lunge'; }
+      if (lac && G.player.pairKey !== 'pair_lacerda_grab') { lac.set = null; lac.def.fixedDir = false; lac.dir = G.player.x < lac.x ? 'w' : 'e'; lac.pose = 'lunge'; }
       Sound.cue('bell_motif'); // game over
       await say('lacerda_death');
       sfx('splash');
@@ -704,7 +729,7 @@
       if (ines) { ines.x = LAMP_SPOT[0]; ines.y = LAMP_SPOT[1]; ines.dir = 'e'; ines.def.fixedDir = false; }
     }
     F().water = 0; F().strikes = 0; F().struck = []; F().race = false; F().lac_stage = 0; F().ines_afloat = false;
-    { const lac = G.npc('lacerda'); if (lac) { lac.set = null; lac.pose = null; } const i = G.npc('ines'); if (i) i.rot = 0; G.player.pose = null; }
+    { const lac = G.npc('lacerda'); S.tugOff(lac); if (lac) { lac.set = null; lac.pose = null; } const i = G.npc('ines'); if (i) i.rot = 0; G.player.pose = null; }
     await G.fade(false);
   };
   document.getElementById('btn-retry').onclick = () => S.retryCistern();
@@ -716,7 +741,7 @@
     const wait = ms => G.wait(fast ? 10 : ms);
     // he reaches the platform and has Alan's arm; he holds it until the water tears him off
     if (Math.hypot(lac.x - CAUSEWAY_END[0], lac.y - CAUSEWAY_END[1]) > 8) await S.lungeTo(lac, CAUSEWAY_END[0], CAUSEWAY_END[1]);
-    else { lac.pose = 'grab'; p.pose = 'pull'; }
+    else if (p.pose !== 'tug') { lac.pose = 'grab'; p.pose = 'pull'; }
     // the fourth note's ring is drawn back into the bronze: the rings and the ripples close in, the bell shudders more
     // and more, and stops dead at the last suck-in; the narrator waits for the sound to start, and after it, a silence
     F().ringing = true; await wait(700);
@@ -736,7 +761,7 @@
     sfx('water_rise', 0.9);
     await letGo;
     await wait(Math.max(0, 1100 - (performance.now() - dragAt))); // the arms at their height
-    lac.pose = 'terror'; p.pose = null; lac.def.fixedDir = false;
+    S.tugOff(lac); lac.pose = 'terror'; p.pose = null; lac.def.fixedDir = false;
     { const x0 = lac.x, y0 = lac.y, x1 = x0 - 20, y1 = y0 + 46; // backwards and down, off the stone
       await tween(fast ? 40 : 650, k => { const e = k * k * k; lac.x = x0 + (x1 - x0) * e; lac.y = y0 + (y1 - y0) * e; }); }
     S.splashAt(lac.x, lac.y, true); S.quake(1);
@@ -765,7 +790,7 @@
     await say('narr_silence');
     F().won = true;
     await say('narr_still');
-    ines.set = null; ines.def.fixedDir = false;
+    ines.set = 'lantern'; ines.def.fixedDir = false; // (she keeps the lantern to the end of the scene)
     if (F().ines_afloat) { // she swims to the floor's edge, lantern up, and hauls herself out
       F().ines_afloat = false; const x0 = ines.x, y0 = ines.y, [x1, y1] = [500, 552];
       await tween(window.FAST ? 20 : 2000, k => { const e = k * k * (3 - 2 * k); ines.x = x0 + (x1 - x0) * e; ines.y = y0 + (y1 - y0) * e + Math.sin(k * 9) * 2; });

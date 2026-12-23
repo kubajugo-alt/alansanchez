@@ -7,7 +7,8 @@
 
   // side-on strides for walking in (until painted, the standing frame glides)
   const strides = k => window.SPRITES[k + '_walk1'] ? [k + '_walk1', k + '_walk2'] : [k + '_visit'];
-  S.CHARS.cop_visit = { scale: 1.0, speed: 0.8, frames: { idle: ['cop_visit'], talk: ['cop_visit_talk', 'cop_visit'], walk: strides('cop') } };
+  S.CHARS.cop_visit = { scale: 1.0, speed: 0.8, frames: { idle: ['cop_visit'], talk: ['cop_visit_talk', 'cop_visit'], walk: strides('cop'), poses: { key: 'cop_visit_key' } } };
+  S.LINE_POSE.teixeira_key_first = ['npc_phone', 'key']; // Ferreira's key, held out
   // after the paintings: the officer cuffed on the bed, Duarte on the floor with his guitar (small looping idles)
   S.CHARS.cop_bed = { scale: 1.0, idleHold: [1.6, 2.6], variantHold: [0.9, 1.6], frames: { idle: ['cop_side1', 'cop_side2', 'cop_side3', 'cop_side4'], talk: ['cop_side2', 'cop_side1'] } };
   // the bed pose (approved; ?copbed=old for the old one on the floor): Teixeira up on the bed against the pillows, legs along the mattress,
@@ -307,7 +308,8 @@
       // the opening bars of Amália's fado, the guitarra alone (the synth tune if the recording is missing)
       // his melody on the stool, under the empty-tavern tune (his own song is only ever for Alan's room)
       Sound.cue('tavern_night', { sticky: true });
-      const play = ['npc_guitar', 'npc_guitar_b'].filter(k => window.SPRITES[k]);
+      const L = ((S.CHARS.npc_guitar || {}).frames || {}).loops, play = ['npc_guitar', 'npc_guitar_b'].filter(k => window.SPRITES[k]);
+      if (gv && L && L.play) { S.CHARS.guitar_visit.frames.poses = { play: { frames: L.play.frames, fps: L.play.fps, loop: 0 } }; play.splice(0, 2, 'play'); }
       let pi = 0; const iv = gv && play.length ? setInterval(() => { gv.pose = play[pi++ % play.length]; }, window.FAST ? 20 : 900) : null;
       try { await T(window.FAST ? 20 : 6000); await G.say('narr_melody', { offscreen: true }); await T(window.FAST ? 20 : 3000); }
       finally { if (iv) clearInterval(iv); if (gv) gv.pose = null; }
@@ -536,13 +538,13 @@
     const song = Sound.playSong(Sound.trackUrl('meu_lindo_guarda_livros'), 1.5); // up front, where the voices sit
     G.card('My Handsome Bookkeeper', '“Meu Lindo Guarda-Livros”  ·  Duarte', 4200); // (not awaited: the guitar has started)
     // his playing: the floor frames advance with the music, faster as it swells, held in the quiet bars
-    const frames = ['guitar_floor1', 'guitar_floor3', 'guitar_floor2', 'guitar_floor4'].filter(k => window.SPRITES[k]);
+    const frames = [2, 4, 2, 4, 2, 3, 2, 4, 2, 4, 2, 1].map(n => 'guitar_floor' + n).filter(k => window.SPRITES[k]);
     let ph = 0, fi = 0;
     if (d) d.perform = 1;
     const iv = d && frames.length ? setInterval(() => {
       const lv = Sound.songLevel();
       ph += 0.04 + lv * 0.5;
-      if (ph >= 1) { ph = 0; fi = (fi + 1) % frames.length; d.pose = frames[fi]; }
+      if (ph >= (/3$/.test(frames[fi]) ? 5 : 1.8)) { ph = 0; fi = (fi + 1) % frames.length; d.pose = frames[fi]; }
     }, window.FAST ? 20 : 120) : null;
     try { await G.lyrics(song, S.GUARDA_LIVROS_LYRICS, 'guitar'); }
     finally { if (iv) clearInterval(iv); if (d) { d.perform = 0; d.pose = null; } }

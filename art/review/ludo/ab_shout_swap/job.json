@@ -1,0 +1,55 @@
+{
+ "spec": {
+  "a": "file:ab_shout_swap_a",
+  "b": "file:ab_shout_swap_b",
+  "mid": null,
+  "prompt": "Still shouting, the old man drops his spread arms and raises one finger up beside his face; feet stay planted",
+  "loop": false,
+  "duration": 3,
+  "frames": 36,
+  "char": "abilio"
+ },
+ "hydra": {
+  "status": "succeeded",
+  "job": "2a30bf2e-13f8-4dca-8cf6-8bacd734fdd3",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/9f9d888514d14e33bc29b60a1a288541.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/d4439d41fd94633e92bfd18e4bfe9774.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/256115bfda449147144291b4a89541fb.mp3",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 2.9166666666666665,
+   "loop": false,
+   "out_of_frame": false,
+   "bad_loop": false,
+   "frame_width": 556,
+   "frame_height": 794,
+   "loop_score": 0.4945,
+   "loop_detected": false
+  },
+  "credits": 9
+ },
+ "improve": {
+  "status": "succeeded",
+  "job": "33bbad9f-0074-42cf-a2ea-ac0665c14fa4",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/12dee0c75cc5a886c169b3dc5eec6f0d.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/174db0faf27e8457c5555b1ad302eb8c.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/c2bbe75104f28bf3de7c8aac9f5befb9.mp3",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 2.9166666666666665,
+   "loop": false,
+   "out_of_frame": false,
+   "bad_loop": false,
+   "frame_width": 556,
+   "frame_height": 794,
+   "loop_score": 0.463,
+   "loop_detected": false
+  },
+  "credits": 3
+ },
+ "model": "hydra"
+}

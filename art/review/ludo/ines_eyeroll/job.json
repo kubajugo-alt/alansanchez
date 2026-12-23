@@ -1,0 +1,33 @@
+{
+ "spec": {
+  "a": "file:ines_eyeroll_a",
+  "b": "file:ines_eyeroll_b",
+  "mid": null,
+  "prompt": "she lowers the book to her side, rolls her eyes and raises her other hand, palm out",
+  "loop": false,
+  "duration": 3,
+  "frames": 36,
+  "char": "ines"
+ },
+ "hydra": {
+  "status": "succeeded",
+  "job": "e711f831-ac4a-431d-8fce-14d7a85ccabc",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/f2e0aadeca74f07baac86203bd6b51d8.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/3d9613fa9859db96a2553967004b6134.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/a7f98854b49ca853d75a999e50bf262b.mp3",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 2.7083333333333335,
+   "loop": false,
+   "out_of_frame": false,
+   "bad_loop": false,
+   "frame_width": 319,
+   "frame_height": 778,
+   "loop_score": 0.6142,
+   "loop_detected": false
+  },
+  "credits": 9
+ }
+}

@@ -44,19 +44,19 @@
     occluders: [{ y: 500, polys: [[[160, 383], [300, 375], [1068, 375], [1068, 484], [160, 484]]] }, // from the far edge of the water: they stand behind the basins, hands in
       { y: 680, when: () => !swimmer && !onTank, polys: [[[839, 453], [1011, 446], [1160, 452], [1280, 470], [1280, 680], [874, 680], [860, 650], [842, 600]]] }], // the big tank and its towel (the basket is gone: Alan washes in that corner)
     npcs: [
-      { id: 'celeste', x: 600, y: 610, dir: 'e', set: 'wring', when: () => F().ch < 4, name: 'Dona Celeste', look: 'narr_look_celeste', talk: () => S.talkCeleste(),
+      { id: 'celeste', x: 500, y: 610, dir: 'e', set: 'wring', loop: 'wring', when: () => F().ch < 4, name: 'Dona Celeste', look: 'narr_look_celeste', talk: () => S.talkCeleste(),
         items: { sketch: () => S.celesteTile(), notebook: () => S.celesteTile(), file55: () => S.celeste1955(), any: 'alan_fail_06' } },
     ],
     ambient: [
-      { id: 'npc_washer1', name: 'Washerwoman', x: 300, y: 484, h: 205, look: 'alan_npc_washers', idleHold: [5, 11], variantHold: [2.4, 4.5], talk: () => S.washersBath(),
-        // scrubbing; now and then a rest, a wring, or the big overhead wring (lifted up and brought down again)
-        frames: ['npc_washer1', 'npc_washer1_scrub2', 'npc_washer1_wring', 'npc_washer1_rest', ['npc_washer1_wring', 'npc_washer1_lift', 'npc_washer1_b', 'npc_washer1_lift', 'npc_washer1_wring']],
+      { id: 'npc_washer1', name: 'Washerwoman', x: 300, y: 484, h: 205, look: 'alan_npc_washers', idleHold: [2, 5], variantHold: [1.6, 3], talk: () => S.washersBath(),
+        // scrubbing in bouts (its run is the way to scrub2, js/story/cast.js); now and then a rest, or the cloth swung up, slapped down and wrung
+        frames: ['npc_washer1', 'npc_washer1_scrub2', 'npc_washer1_rest', 'npc_washer1_scrub2', 'npc_washer1_wring'],
         talkFrames: ['npc_washer1_giggle', 'npc_washer1_laugh', 'npc_washer1_gossip'], poses: { howl: 'npc_washer1_howl', peek: 'npc_washer1_peek' } },
       { id: 'npc_laundry', name: 'Woman with the washing', x: 175, y: 560, h: 236, look: 'alan_npc_laundry', talk: () => S.laundryTalk(), idleHold: [5, 10], variantHold: [2.5, 4.5], // under the hanging sheets
-        frames: ['npc_laundry', 'npc_laundry_peg', 'npc_laundry_shake', 'npc_laundry_glance', ['npc_laundry_shake', 'npc_laundry_peg', 'npc_laundry']],
+        frames: ['npc_laundry', 'npc_laundry_peg', 'npc_laundry_shake', 'npc_laundry_glance'],
         talkFrames: ['npc_laundry_talk1', 'npc_laundry_talk2', 'npc_laundry_talk3'], },
-      { id: 'npc_washer2', name: 'Odete', x: 500, y: 476, h: 196, look: 'alan_npc_washers', idleHold: [6, 12], variantHold: [2.4, 4.5], talk: () => S.washersBath(),
-        frames: ['npc_washer2', 'npc_washer2_scrub2', 'npc_washer2_slap', 'npc_washer2_b', 'npc_washer2_wring', 'npc_washer2_hips'],
+      { id: 'npc_washer2', name: 'Odete', x: 640, y: 476, h: 196, look: 'alan_npc_washers', idleHold: [2, 5], variantHold: [1.6, 3], talk: () => S.washersBath(),
+        frames: ['npc_washer2', 'npc_washer2_scrub2', 'npc_washer2_b', 'npc_washer2_scrub2', 'npc_washer2_wring', 'npc_washer2_hips'],
         talkFrames: ['npc_washer2_cackle', 'npc_washer2_beckon', 'npc_washer2_giggle'], poses: { wheeze: 'npc_washer2_wheeze', wink: 'npc_washer2_wink' } },
     ],
     hotspots: [
@@ -258,7 +258,7 @@
       const shocked = on => {
         for (const [id, k] of SHOCK) {
           const w = G.npc(id);
-          if (w && w.visible && window.SPRITES[k]) { if (on && id === 'celeste') w.set = null; w.pose = on ? k : null; }
+          if (w && w.visible && window.SPRITES[k]) { if (on && id === 'celeste') { w.set = null; w.loop = null; } w.pose = on ? k : null; }
         }
       };
       // jacket, tee, boots, belt, jeans, down to the trunks
@@ -378,7 +378,7 @@
     await G.busy(async () => {
       // the whole undressing, painting by painting, ready before it starts (asked for as he speaks): one still on its way
       // showed him dressed for a moment
-      const art = window.Engine.ensure && !window.FAST ? window.Engine.ensure(Object.keys(window.SPRITES).filter(k => /^alan_bn_|^(npc_washer1|npc_washer2|npc_laundry|celeste)_shock$/.test(k)).map(k => 'spr:' + k)) : null;
+      const art = window.Engine.ensure && !window.FAST ? window.Engine.ensure(Object.keys(window.SPRITES).filter(k => /^alan_(lu_)?bn_|^(npc_washer1|npc_washer2|npc_laundry|celeste)_shock$/.test(k)).map(k => 'spr:' + k)) : null;
       await say('alan_bath_1'); await art;
       p.dir = 'e';
       // every painting dissolves into the next (the user: "a smooth crossfade between the frames"); off at the end
@@ -390,7 +390,7 @@
       const shocked = on => {
         for (const [id, k] of SHOCK) {
           const w = G.npc(id);
-          if (w && w.visible && window.SPRITES[k]) { if (on && id === 'celeste') w.set = null; w.pose = on ? k : null; }
+          if (w && w.visible && window.SPRITES[k]) { if (on && id === 'celeste') { w.set = null; w.loop = null; } w.pose = on ? k : null; }
         }
       };
       // the order and holds of the user's board (art/review board/bath, 2026-10-21), with an in-between painting
@@ -602,11 +602,11 @@
   S.wringSheet = async function () {
     if (F().met_celeste) return S.done();
     const c = G.npc('celeste'), p = G.player;
-    const W = ['pair_wring_1', 'pair_wring_2', 'pair_wring_3', 'pair_wring_2'];
+    const W = (S.CHARS.alan.frames.pairRun || {})['pair_wring_1>pair_wring_3'] ? ['pair_wring_1', 'pair_wring_3'] : ['pair_wring_1', 'pair_wring_2', 'pair_wring_3', 'pair_wring_2'];
     if (W.every(k => window.SPRITES[k])) {
-      // Celeste backs off a step to stretch the sheet out (keeping the two of them clear of the big tank), Alan takes the other end
-      const cx = c.x - 100, at = S.pairSpot(W[0], cx, c.y);
-      await Promise.all([c.walkTo(cx, c.y), p.walkTo(at.x, at.y)]); p.dir = 'w'; c.dir = 'e';
+      // Celeste stays where she is (clear of the big tank), Alan takes the other end
+      const at = S.pairSpot(W[0], c.x, c.y);
+      await p.walkTo(at.x, at.y); p.dir = 'w'; c.dir = 'e';
       // the two of them as one painting, Celeste on the left: the sheet twists tighter and back, one frame dissolving into the next.
       // The painting stands on Alan's feet, with Celeste's painted feet where she stood
       const t0 = performance.now();
@@ -615,21 +615,23 @@
       const twist = (async () => {
         for (let i = 1; on; i++) {
           await G.wait(window.FAST ? 20 : 750);
-          if (on) { await S.pairStep(W[i % W.length]); if (i % W.length === 2) sfx('wring', 0.5); }
+          if (on) { await S.pairStep(W[i % W.length]); if (i % W.length === W.length >> 1) sfx('wring', 0.5); }
         }
       })();
       sfx('wring');
       await joke('alan_wring');
       if (!window.FAST) await G.wait(Math.max(0, 3200 - (performance.now() - t0))); // at least one full turn of the sheet
       on = false; await twist;
-      p.pose = W[0]; await G.wait(window.FAST ? 20 : 500);
-      c.set = null; await S.pairOut(c, { dir: 'w' });
+      if (p.pose !== W[0]) await S.pairStep(W[0]);
+      await G.wait(window.FAST ? 20 : 400);
+      c.loop = null; await S.pairOut(c, { dir: 'w' });
+      await G.wait(window.FAST ? 20 : 250); c.set = null; await G.wait(window.FAST ? 20 : 750); // she lets the sheet down, then talks
     } else {
       await p.walkTo(c.x + 170, c.y); p.dir = 'w'; c.dir = 'e';
       p.pose = 'wring'; c.set = 'wring'; wringing = performance.now();
       sfx('wring');
       await joke('alan_wring');
-      wringing = null; p.pose = null; c.set = null;
+      wringing = null; p.pose = null; c.set = null; c.loop = null;
     }
     await say('celeste_hello');
     // Maria Coutinho first, and the gentleman in the cream suit; then she's met

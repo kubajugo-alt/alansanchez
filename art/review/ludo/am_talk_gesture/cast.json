@@ -1,0 +1,99 @@
+{
+ "char": "amalia",
+ "fits": [
+  [
+   0.98,
+   1.408,
+   12,
+   -8
+  ],
+  [
+   0.98,
+   1.408,
+   12,
+   -8
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "amalia_lu_am_talk_gesture_a01",
+   "amalia_lu_am_talk_gesture_a02",
+   "amalia_lu_am_talk_gesture_a03",
+   "amalia_lu_am_talk_gesture_a04",
+   "amalia_lu_am_talk_gesture_a05",
+   "amalia_lu_am_talk_gesture_a06",
+   "amalia_lu_am_talk_gesture_a07",
+   "amalia_lu_am_talk_gesture_a08"
+  ]
+ ],
+ "meta": {
+  "amalia_lu_am_talk_gesture_a01": {
+   "w": 248,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 95.3,
+   "fy": 762.3,
+   "top": 3.0
+  },
+  "amalia_lu_am_talk_gesture_a02": {
+   "w": 280,
+   "hh": 769,
+   "h": 760.0,
+   "ax": 92.3,
+   "fy": 762.3,
+   "top": 3.0
+  },
+  "amalia_lu_am_talk_gesture_a03": {
+   "w": 313,
+   "hh": 769,
+   "h": 760.0,
+   "ax": 92.3,
+   "fy": 762.3,
+   "top": 3.0
+  },
+  "amalia_lu_am_talk_gesture_a04": {
+   "w": 371,
+   "hh": 767,
+   "h": 760.0,
+   "ax": 95.3,
+   "fy": 761.5,
+   "top": 3.0
+  },
+  "amalia_lu_am_talk_gesture_a05": {
+   "w": 387,
+   "hh": 767,
+   "h": 760.0,
+   "ax": 91.6,
+   "fy": 761.5,
+   "top": 3.0
+  },
+  "amalia_lu_am_talk_gesture_a06": {
+   "w": 390,
+   "hh": 766,
+   "h": 760.0,
+   "ax": 92.3,
+   "fy": 761.5,
+   "top": 3.0
+  },
+  "amalia_lu_am_talk_gesture_a07": {
+   "w": 390,
+   "hh": 766,
+   "h": 760.0,
+   "ax": 93.1,
+   "fy": 761.5,
+   "top": 3.0
+  },
+  "amalia_lu_am_talk_gesture_a08": {
+   "w": 387,
+   "hh": 764,
+   "h": 760.0,
+   "ax": 96.8,
+   "fy": 760.7,
+   "top": 3.0
+  }
+ }
+}

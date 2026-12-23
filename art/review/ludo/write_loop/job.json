@@ -1,0 +1,55 @@
+{
+ "spec": {
+  "a": "file:write_loop_a",
+  "b": null,
+  "mid": null,
+  "prompt": "writes in the small notebook with short pen strokes, glances up once, then writes again, feet still",
+  "loop": true,
+  "duration": 3,
+  "frames": 36,
+  "char": "alan"
+ },
+ "hydra": {
+  "status": "succeeded",
+  "job": "cf114615-4d5b-4372-938d-fc3da10b1e73",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/85fac912fe21f582fff8db5ad056b3d2.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/b318b626b55c390fd1d1bf281882f47c.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/debfe718563183bdc0bdd65228c79606.wav",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 2.125,
+   "loop": true,
+   "out_of_frame": false,
+   "bad_loop": false,
+   "frame_width": 286,
+   "frame_height": 775,
+   "loop_score": 0.9475,
+   "loop_detected": true
+  },
+  "credits": 9
+ },
+ "improve": {
+  "status": "succeeded",
+  "job": "5bb89bfc-4ef9-4330-9e9b-6a1f63de70f8",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/831c138e0cce2f895885c20a1d420d24.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/b4a6da95328c2751ef24ce444571924d.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/ed083a4a517cdef3e517099e86841f25.wav",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 2.0833333333333335,
+   "loop": true,
+   "out_of_frame": false,
+   "bad_loop": false,
+   "frame_width": 286,
+   "frame_height": 775,
+   "loop_score": 0.9411,
+   "loop_detected": true
+  },
+  "credits": 2.8
+ },
+ "model": "hydra"
+}

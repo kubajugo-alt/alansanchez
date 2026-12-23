@@ -1,0 +1,33 @@
+{
+ "spec": {
+  "a": "file:ines_talk_b_a",
+  "b": "file:ines_talk_b_b",
+  "mid": "file:ines_talk_b_m",
+  "prompt": "she raises one finger to make a point, then lowers her hand and folds both arms around the book",
+  "loop": false,
+  "duration": 3,
+  "frames": 36,
+  "char": "ines"
+ },
+ "hydra": {
+  "status": "succeeded",
+  "job": "df54caf3-7f08-44a5-9864-f9daede23afc",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/68d03ab5dcada5d7e92df46265dfd5ea.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/505345fa5c8e2e8fcbf88d78aa96e795.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/7dfccae54877d48fa9517d7bf5e8d8f7.mp3",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 2.6666666666666665,
+   "loop": false,
+   "out_of_frame": false,
+   "bad_loop": false,
+   "frame_width": 354,
+   "frame_height": 778,
+   "loop_score": 0.6593,
+   "loop_detected": false
+  },
+  "credits": 9
+ }
+}

@@ -2350,5 +2350,4 @@ the Sea, one glimpse only, no line gives it a voice; the Sea is never funny.
 171. **Engine files synced from Game I** (2026-12-23, Game I's entry 110). `js/engine.js` (`evict()` keeps the frames of everyone who can appear in
    the room), `js/engine/actor.js` (`clipY`; a figure whose next frame isn't loaded keeps the one it has) and `css/style.css` (the engraved name's
    place and size; Game II doesn't use it). Not deployed. **Checked:** validator 0 errors, unit tests 69/69, smoke all pass.
-   Later the same day, again from Game I (its entry 111): `actor.js` can leave figures as painted (`window.FIGURE_LIGHT = false`, which only Game I
-   sets; nothing changes here) and `engine.js` loads the in-between runs of a room's own extras.
+   Later the same day, again from Game I (its entry 111): `engine.js` loads the in-between runs of a room's own extras.

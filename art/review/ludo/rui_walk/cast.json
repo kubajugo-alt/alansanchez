@@ -1,0 +1,136 @@
+{
+ "char": "rui",
+ "fits": [
+  [
+   0.994,
+   1.394,
+   52,
+   -12
+  ],
+  [
+   0.994,
+   1.394,
+   52,
+   -12
+  ]
+ ],
+ "at": [
+  0,
+  36
+ ],
+ "segs": [
+  [
+   "rui_lu_rui_walk_a01",
+   "rui_lu_rui_walk_a02",
+   "rui_lu_rui_walk_a03",
+   "rui_lu_rui_walk_a04",
+   "rui_lu_rui_walk_a05",
+   "rui_lu_rui_walk_a06",
+   "rui_lu_rui_walk_a07",
+   "rui_lu_rui_walk_a08",
+   "rui_lu_rui_walk_a09",
+   "rui_lu_rui_walk_a10",
+   "rui_lu_rui_walk_a11",
+   "rui_lu_rui_walk_a12"
+  ]
+ ],
+ "meta": {
+  "rui_lu_rui_walk_a01": {
+   "w": 319,
+   "hh": 768,
+   "h": 760.0,
+   "ax": 169.2,
+   "fy": 763.6,
+   "top": 3.0
+  },
+  "rui_lu_rui_walk_a02": {
+   "w": 320,
+   "hh": 762,
+   "h": 760.0,
+   "ax": 171.5,
+   "fy": 762.1,
+   "top": 3.0
+  },
+  "rui_lu_rui_walk_a03": {
+   "w": 324,
+   "hh": 752,
+   "h": 760.0,
+   "ax": 174.5,
+   "fy": 763.6,
+   "top": 3.0
+  },
+  "rui_lu_rui_walk_a04": {
+   "w": 327,
+   "hh": 763,
+   "h": 760.0,
+   "ax": 176.8,
+   "fy": 764.4,
+   "top": 3.0
+  },
+  "rui_lu_rui_walk_a05": {
+   "w": 328,
+   "hh": 755,
+   "h": 760.0,
+   "ax": 176.8,
+   "fy": 761.4,
+   "top": 3.0
+  },
+  "rui_lu_rui_walk_a06": {
+   "w": 328,
+   "hh": 767,
+   "h": 760.0,
+   "ax": 174.5,
+   "fy": 752.3,
+   "top": 3.0
+  },
+  "rui_lu_rui_walk_a07": {
+   "w": 329,
+   "hh": 768,
+   "h": 760.0,
+   "ax": 172.3,
+   "fy": 756.8,
+   "top": 3.0
+  },
+  "rui_lu_rui_walk_a08": {
+   "w": 330,
+   "hh": 768,
+   "h": 760.0,
+   "ax": 170.7,
+   "fy": 760.6,
+   "top": 3.0
+  },
+  "rui_lu_rui_walk_a09": {
+   "w": 327,
+   "hh": 766,
+   "h": 760.0,
+   "ax": 166.2,
+   "fy": 765.1,
+   "top": 3.0
+  },
+  "rui_lu_rui_walk_a10": {
+   "w": 316,
+   "hh": 758,
+   "h": 760.0,
+   "ax": 158.6,
+   "fy": 765.9,
+   "top": 3.0
+  },
+  "rui_lu_rui_walk_a11": {
+   "w": 357,
+   "hh": 747,
+   "h": 760.0,
+   "ax": 199.5,
+   "fy": 762.1,
+   "top": 3.0
+  },
+  "rui_lu_rui_walk_a12": {
+   "w": 344,
+   "hh": 737,
+   "h": 760.0,
+   "ax": 191.2,
+   "fy": 753.8,
+   "top": 3.0
+  }
+ },
+ "step": 0.0365
+}

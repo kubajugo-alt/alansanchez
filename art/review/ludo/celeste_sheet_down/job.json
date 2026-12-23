@@ -1,0 +1,12 @@
+{
+ "spec": {
+  "a": "file:celeste_sheet_down_a",
+  "b": "file:celeste_sheet_down_b",
+  "mid": null,
+  "prompt": "she lets the wet sheet drop out of her hands to the ground and puts both hands on her hips",
+  "loop": false,
+  "duration": 3,
+  "frames": 36,
+  "char": "celeste"
+ }
+}

@@ -47,11 +47,15 @@ if (!scenes.length) {
   scenes = [...m.matchAll(/^\s{4}(\w+): \{/gm)].map(x => x[1]).concat(['tr1', 'tr2', 'tr3', 'tr4', 'tr5', '']);
 }
 let bad = 0;
-for (const s of scenes) {
-  const r = await run(s);
-  if (r.result !== 'done' || r.errs.length) bad++;
-  console.log((r.result === 'done' && !r.errs.length ? 'PASS' : 'FAIL'), r.scene, r.result, r.errs.slice(0, 5).join(' | '));
-}
+// two scenes at a time, each in its own page (JOBS=1: one after the other, as over a slow line)
+const queue = scenes.slice();
+await Promise.all(Array.from({ length: +process.env.JOBS || 2 }, async () => {
+  while (queue.length) {
+    const r = await run(queue.shift());
+    if (r.result !== 'done' || r.errs.length) bad++;
+    console.log((r.result === 'done' && !r.errs.length ? 'PASS' : 'FAIL'), r.scene, r.result, r.errs.slice(0, 5).join(' | '));
+  }
+}));
 console.log(bad ? bad + ' failing' : 'all passed');
 await browser.close();
 process.exit(bad ? 1 : 0);

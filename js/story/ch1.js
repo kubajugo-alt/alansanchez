@@ -16,7 +16,7 @@
   });
 
   // ================================================================ BOOKSHOP
-  const PESSOA_AT = S.PESSOA_AT = { desk: [250, 452, 'w'], radiator: [765, 362, 'w'], machine: [1015, 372, 'w'], floor: [700, 600, 'e'] };
+  const PESSOA_AT = S.PESSOA_AT = { desk: [250, 452, 'w'], radiator: [765, 362, 'e'], machine: [1015, 372, 'w'], floor: [700, 600, 'e'] };
   const MAG_RECT = [278, 414, 62, 32]; // the brass magnifying glass on the desk, right of where Pessoa sleeps
   // the ledger comes out of grandfather's open drawer only when Alan takes it; then the drawer shuts
   async function takeLedger() {
@@ -173,17 +173,28 @@
   }
   S.pessoaToRadiator = async function () {
     const p = G.npc('pessoa'); if (!p) return;
-    p.pose = 'jump'; sfx('cat_land'); await G.wait(window.FAST ? 20 : 350); p.pose = null;
-    p.h = 40; p.x = 350; p.y = 560; // down beside the desk, not inside it
-    await p.walkTo(735, 545);
-    p.pose = 'jump'; await G.wait(window.FAST ? 20 : 300); p.pose = null;
-    const r = PESSOA_AT.radiator; p.x = r[0]; p.y = r[1]; p.h = 46; p.dir = 'w';
+    const w = ms => G.wait(window.FAST ? 20 : ms), r = PESSOA_AT.radiator;
+    p.pose = 'sit'; await w(1100); // awake, up, a look at the dark lamp
+    p.dir = 'e'; await catLeap(p, 350, 560, 40); // down beside the desk, not inside it
+    p.pose = null; await p.walkTo(735, 545);
+    p.pose = 'sit'; await w(450);
+    await catLeap(p, r[0], r[1], 46);
+    p.pose = 'sit'; await w(700); p.pose = null; // (and down to sleep)
   };
+  // one leap: stretched out the whole way, along an arc; the paws land, and only then does the painting change
+  async function catLeap(p, x, y, h) {
+    p.crossFade(0.05); p.pose = 'jump';
+    const run = ((S.CHARS.pessoa.frames.inbetween || {})['pessoa_sit>pessoa_jump'] || []).length;
+    if (run) await G.wait(window.FAST ? 0 : run / 16 * 1000);
+    const x0 = p.x, y0 = p.y, h0 = p.h, up = 26 + Math.max(0, y0 - y) * 0.12, t0 = performance.now(), ms = window.FAST ? 20 : 260 + Math.hypot(x - x0, y - y0) * 0.6;
+    await new Promise(done => { const step = () => { const k = Math.min(1, (performance.now() - t0) / ms); p.x = x0 + (x - x0) * k; p.y = y0 + (y - y0) * k - Math.sin(k * Math.PI) * up; p.h = h0 + (h - h0) * k; if (k < 1) requestAnimationFrame(step); else done(); }; step(); });
+    sfx('cat_land', 0.6); p.crossFade(0.01); // (a cut as the paws touch down)
+  }
   S.feedPessoa = async function () {
     if (F().ch < 5) return say('alan_fail_09');
     const p = G.npc('pessoa'); G.takeItem('sardine');
-    p.pose = 'jump'; sfx('cat_chirp'); await G.wait(window.FAST ? 20 : 400);
-    p.x = 900; p.y = 640; p.h = 58; p.pose = 'eat'; sfx('cat_eat'); // on the floor in front of the counter
+    sfx('cat_chirp'); p.pose = 'sit'; await G.wait(window.FAST ? 20 : 900);
+    p.dir = 'w'; await catLeap(p, 900, 640, 58); p.pose = 'eat'; sfx('cat_eat'); // on the floor in front of the counter
     F().ledger_found = true; give('ledger');
     await say('alan_pessoa');
     // Inês left it open at the last page: Afonso Lacerda's last words (it pays off in the cistern)
@@ -689,9 +700,9 @@
         items: { ginja: () => S.giveGinja(), any: 'alan_fail_08' } },
     ],
     ambient: [
-      { id: 'npc_lino', name: 'Senhor Lino', frames: ['npc_lino', 'npc_lino_b'], talkFrames: ['npc_lino_talk', 'npc_lino_b'], talk: () => S.talkLino(), items: { coins: () => S.buyGinja() }, x: 1160, y: 520, h: 360, dir: 'w', at: [1226, 655], face: 'w', look: 'alan_npc_lino', when: () => F().ch < 5, idleHold: [2.5, 5], variantHold: [1.6, 3] },
+      { id: 'npc_lino', name: 'Senhor Lino', frames: ['npc_lino', 'npc_lino_b'], talkFrames: ['npc_lino_talkr', 'npc_lino_b'], talk: () => S.talkLino(), items: { coins: () => S.buyGinja() }, x: 1160, y: 520, h: 360, dir: 'w', at: [1226, 655], face: 'w', look: 'alan_npc_lino', when: () => F().ch < 5, idleHold: [2.5, 5], variantHold: [2.6, 3.4] },
       { id: 'npc_cards', name: 'Sueca players', anim: { seated: true }, frames: ['npc_cards', 'npc_cards_b'], talkFrames: ['npc_cards_b', 'npc_cards'], talk: S.chat('chat_cards', ['cards_talk_1', 'alan_cards_1'], ['cards_talk_2']), x: 355, y: 610, h: 292, look: 'alan_npc_cards', when: () => F().ch < 5, variantHold: [0.9, 1.5] },
-      { id: 'npc_guitar', name: 'Duarte', anim: { seated: true }, frames: ['npc_guitar', 'npc_guitar_b'], talkFrames: ['npc_guitar_talk1', 'npc_guitar_talk2', 'npc_guitar_talk3'], x: 676, y: 606, h: 326, at: [812, 648], face: 'w', look: 'alan_npc_guitar', talk: () => S.flirtGuitar(), when: () => F().ch < 5 && !F().duarte_scene }, // gone for good once he has visited Alan
+      { id: 'npc_guitar', name: 'Duarte', loop: 'play', anim: { seated: true }, frames: ['npc_guitar', 'npc_guitar_b'], talkFrames: ['npc_guitar_talk1', 'npc_guitar_talk2', 'npc_guitar_talk3'], x: 676, y: 606, h: 326, at: [812, 648], face: 'w', look: 'alan_npc_guitar', talk: () => S.flirtGuitar(), when: () => F().ch < 5 && !F().duarte_scene }, // gone for good once he has visited Alan
       { id: 'npc_couple', name: 'A couple', frames: ['npc_couple', 'npc_couple_b'], x: 770, y: 610, h: 285, look: 'alan_npc_couple', when: () => false }, // retired: Alan and Duarte need the room
     ],
     occluders: [{ y: 600, polys: [[[880, 365], [1280, 365], [1280, 590], [880, 590]]], draw: g => {
@@ -776,16 +787,18 @@
     await say('alan_give_ginja');
     F().ginja = 1; G.renderInv();
     sfx('glass_clink');
+    am.idleIdx = 1; am.idleT = 30; await G.wait(window.FAST ? 20 : 700); // (from the stance the toast starts in)
     am.pose = 'toast'; G.player.pose = 'drink';
     await say('amalia_toast', 'alan_toast');
     am.pose = null; G.player.pose = null; G.takeItem('ginja');
+    await G.wait(window.FAST ? 20 : 800);
     if (!G.has('glass') && !F().glassUsed) S.glassFloor = true; // she sets her glass down at her feet to sing
     // the song: the room freezes, the guitarist plays, Amália sings
     G.cutscene = true;
     try {
       const gui = G.npc('npc_guitar'); if (gui) gui.idleIdx = 1;
       if (!S.SINO_SONG) Sound.playMusic('fado');
-      am.set = 'sing';
+      if (!S.SINO_SONG) am.set = 'sing';
       // the whole room plays its part (js/story/fado.js): Lino's bass, Duarte, the card players, Alan;
       // the recorded fado with English captions, the old spoken verses as the fallback
       await S.fadoPerformance(am, S.SINO_SONG ? Sound.playSong(S.SINO_SONG) : null);
@@ -839,11 +852,18 @@
     // his back to Alan, whichever side Alan is on
     cop.dir = wall && G.player.x < cop.x ? 'e' : 'w';
   };
+  // Rui on his feet: standing straight (no coffee mid-stride), and a little taller as he comes from behind the desk to the door
+  const ruiWalk = async (rui, pts) => {
+    const [, y0] = S.RUI_DESK, y1 = S.RUI_EXIT[S.RUI_EXIT.length - 1][1], h0 = 365, h1 = window.Engine.scaleAt(y1) * S.CHARS.rui.scale;
+    const size = () => { rui.h = h0 + (h1 - h0) * Math.max(0, Math.min(1, (rui.y - y0) / (y1 - y0))); };
+    rui.idleIdx = 0; rui.idleT = 30; size(); const iv = setInterval(size, 30);
+    try { for (const [x, y] of pts) await rui.walkTo(x, y); } finally { clearInterval(iv); size(); rui.idleT = 4; }
+  };
   S.ruiLeaves = async function () {
     await say('rui_leave'); // the coroner is waiting downstairs
     await say('rui_watch');
     const rui = G.npc('rui');
-    if (rui) { for (const [x, y] of S.RUI_EXIT) await rui.walkTo(x, y); sfx('door'); rui.visible = false; } // behind the desk and round its end, not through it
+    if (rui) { await ruiWalk(rui, S.RUI_EXIT); sfx('door'); rui.visible = false; } // behind the desk and round its end, not through it
     F().rui_out = true; S.copFace();
   };
   // Alan has his sketch and goes back to thank his distraction; the Inspector walks in on the two
@@ -870,14 +890,14 @@
     }
     if (rui) {
       const back = S.RUI_EXIT.slice(0, -1).reverse().concat([S.RUI_DESK]);
-      await rui.walkTo(back[0][0], back[0][1]); // a few steps in, and he stops: what's this?
+      await ruiWalk(rui, back.slice(0, 1)); // a few steps in, and he stops: what's this?
       rui.dir = 'e';
     }
     await say('rui_back_1');
     await say('teixeira_back');
     await say('alan_back');
     if (cop) cop.pose = null; p.pose = null;
-    if (rui) { const back = S.RUI_EXIT.slice(0, -2).reverse().concat([S.RUI_DESK]); for (const [x, y] of back) await rui.walkTo(x, y); rui.dir = 'e'; }
+    if (rui) { const back = S.RUI_EXIT.slice(0, -2).reverse().concat([S.RUI_DESK]); await ruiWalk(rui, back); rui.dir = 'e'; }
     await say('rui_back_3'); // a friend's warning ('rui_back_2' no longer plays)
     F().teixeira_flirt = true; F().flirted_cop = true; S.copFace();
   };
@@ -956,10 +976,20 @@
   // leaves the base, lies across the front of the desk and rises to the receiver in Teixeira's hand
   // (or in the pair frame when Alan is with him). CORD_AT: where the cord meets the receiver in
   // each frame, as fractions of the painting (unmirrored).
-  S.CORD_AT = { npc_phone_door1: [0.286, 0.176], npc_phone_door2: [0.306, 0.178], npc_phone_door3: [0.30, 0.157], npc_phone_door4: [0.306, 0.178], npc_phone_door_talk: [0.306, 0.178], npc_phone_door_blush: [0.39, 0.15], npc_phone_door_shock: [0.30, 0.24], npc_phone_door_embarrassed: [0.56, 0.52],
+  S.CORD_AT = { npc_phone_door1: [0.286, 0.176], npc_phone_door2: [0.306, 0.178], npc_phone_door3: [0.30, 0.157], npc_phone_door4: [0.306, 0.178], npc_phone_door_talk: [0.306, 0.178], npc_phone_door_blush: [0.315, 0.232], npc_phone_door_shock: [0.30, 0.24], npc_phone_door_embarrassed: [0.56, 0.52],
     npc_phone: [0.3088, 0.1887], npc_phone_b: [0.5327, 0.2045], npc_phone_blush: [0.3351, 0.2503], npc_phone_proud: [0.6652, 0.5268],
     pair_cop_chest: [0.2225, 0.3719], pair_cop_arm: [0.2154, 0.1873],
     npc_phone_talk: [0.3088, 0.1887], npc_phone_b_talk: [0.5327, 0.2045], npc_phone_b2: [0.5327, 0.2045], npc_phone_b3: [0.5327, 0.2045] };
+  // the frames between two of Teixeira's paintings: the receiver goes from one's place to the other's (told from his feet)
+  S.cordFrames = () => {
+    const F = (S.CHARS.npc_phone || {}).frames || {}, P = window.SPRITES, C = S.CORD_AT;
+    for (const [k, run] of Object.entries(F.inbetween || {})) {
+      const [a, b] = k.split('>'), at = s => { const m = P[s]; return [(C[s][0] * m.w - m.ax) / m.h, (C[s][1] * m.hh - m.fy) / m.h]; };
+      if (!C[a] || !C[b]) continue;
+      const A = at(a), B = at(b);
+      run.forEach((f, i) => { const u = (i + 1) / (run.length + 1), m = P[f]; if (m && !C[f]) C[f] = [((A[0] + (B[0] - A[0]) * u) * m.h + m.ax) / m.w, ((A[1] + (B[1] - A[1]) * u) * m.h + m.fy) / m.hh]; });
+    }
+  };
   // Alan goes round the front of the officer to his right-hand side, never behind his back (A22)
   S.toCop = async function (p, cop) {
     if (p.x < cop.x + 60) await p.walkTo(Math.max(cop.x - 40, Math.min(p.x, cop.x + 40)), Math.min(712, cop.y + 36));

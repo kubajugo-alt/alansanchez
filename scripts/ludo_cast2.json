@@ -1,0 +1,133 @@
+{
+ "runs": [
+  {
+   "name": "ring_strike",
+   "char": "alan",
+   "a": "alan_ring",
+   "b": "alan_strike",
+   "prompt": "he swings the bronze clapper forward and down in one hard blow, arms extending in front of him, feet planted",
+   "priority": 5
+  },
+  {
+   "name": "ring_ready_up",
+   "char": "alan",
+   "a": "alan_ring_ready",
+   "b": "alan_ring",
+   "prompt": "he lifts the bronze clapper up over his back shoulder, ready to strike",
+   "priority": 5
+  },
+  {
+   "name": "cop_key_offer",
+   "char": "cop_visit",
+   "a": "cop_visit",
+   "b": "cop_visit_key",
+   "prompt": "he takes one hand off his cap and shyly holds out a small key in front of him, feet still",
+   "priority": 5
+  },
+  {
+   "name": "cop_door_blush_run",
+   "char": "npc_phone_door",
+   "a": "npc_phone_door1",
+   "b": "npc_phone_door_blush",
+   "prompt": "embarrassed, he hunches his shoulders and brings his free hand up to hold the phone receiver with both hands, feet still",
+   "priority": 5
+  },
+  {
+   "name": "vasco_climb_out",
+   "char": "vasco",
+   "a": "vasco_climb_k1",
+   "mid": "vasco_climb_k2",
+   "b": "vasco_climb_k3",
+   "prompt": "he pushes up on his hands, brings one knee up and kneels",
+   "priority": 5
+  },
+  {
+   "name": "vasco_climb_up",
+   "char": "vasco",
+   "a": "vasco_climb_k3",
+   "b": "vasco_front",
+   "prompt": "he stands up from one knee",
+   "priority": 5
+  },
+  {
+   "name": "vasco_coffee_sip_run",
+   "char": "vasco",
+   "a": "vasco_coffee",
+   "b": "vasco_coffee_sip",
+   "prompt": "he raises the paper cup to his mouth and takes a sip",
+   "priority": 5
+  },
+  {
+   "name": "celeste_basket_talk_run",
+   "char": "celeste",
+   "a": "celeste_basket",
+   "b": "celeste_basket_talk",
+   "prompt": "holding the basket still on her hip, she lifts her free hand off her other hip into an open-palm talking gesture",
+   "priority": 5
+  },
+  {
+   "name": "celeste_sheet_down",
+   "char": "celeste",
+   "a": "celeste_wring_full",
+   "b": "celeste",
+   "prompt": "she lets the wet sheet drop out of her hands to the ground and puts both hands on her hips",
+   "priority": 5
+  },
+  {
+   "name": "to_kneel_run",
+   "char": "tomas_night",
+   "a": "tomas_night_empty",
+   "b": "tomas_kneel",
+   "prompt": "the priest lowers his empty arm, goes down on both knees and folds his hands in prayer",
+   "priority": 5
+  },
+  {
+   "name": "to_night_talk_run",
+   "char": "tomas_night",
+   "a": "tomas_night",
+   "b": "tomas_night_talk2",
+   "prompt": "the priest speaks gently and opens the hand holding the rosary, the lantern stays raised and still",
+   "priority": 5
+  },
+  {
+   "name": "ab_take_read",
+   "char": "abilio",
+   "a": "abilio_idle2",
+   "b": "abilio_read_pad",
+   "prompt": "the old man reaches forward, takes a small white notepad and lifts it close to his face to read it",
+   "priority": 5
+  },
+  {
+   "name": "w1_shock_run",
+   "char": "npc_washer1",
+   "a": "npc_washer1",
+   "b": "npc_washer1_shock",
+   "prompt": "she gasps and throws both hands to her cheeks",
+   "priority": 5
+  },
+  {
+   "name": "rosa_call_run",
+   "char": "npc_fish",
+   "a": "npc_fish",
+   "b": "npc_fish_b",
+   "prompt": "she raises her free hand to her mouth and calls out, the other hand holding the scale still",
+   "priority": 5
+  },
+  {
+   "name": "celeste_wring_loop",
+   "char": "celeste",
+   "a": "celeste_wring_full",
+   "loop": true,
+   "prompt": "she wrings a wet twisted sheet with both hands, twisting it tight and easing off, water dripping, feet planted, seamless loop",
+   "priority": 5
+  },
+  {
+   "name": "lac_tug_loop",
+   "char": "lacerda_robe",
+   "a": "pair_lacerda_grab",
+   "loop": true,
+   "prompt": "the robed old man hauls on the other man's sleeve while he leans back and resists, a tense tug of war, small strained pulls, feet planted, seamless loop",
+   "priority": 5
+  }
+ ]
+}

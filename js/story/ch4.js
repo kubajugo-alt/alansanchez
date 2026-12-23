@@ -63,11 +63,11 @@
     ],
     animFg(g, t) { if (F().ch === 4 && F().harbour) { /* clock overlay is HTML */ } },
     npcs: [
-      { id: 'celeste', x: 360, y: 556, dir: 'e', set: 'basket', turns: true, at: [235, 606], face: 'e', name: 'Dona Celeste', look: 'narr_look_celeste', talk: () => S.talkCelesteQuay(),
+      { id: 'celeste', x: 360, y: 556, dir: 'w', set: 'basket', fixedDir: true, at: [235, 606], face: 'e', name: 'Dona Celeste', look: 'narr_look_celeste', talk: () => S.talkCelesteQuay(),
         items: { tidecard: () => say('celeste_hint_ze'), any: 'alan_fail_06' } },
     ],
     ambient: [
-      { id: 'npc_mender1', name: 'Fisherman mending nets', frames: ['npc_mender1', 'npc_mender1_b'], talkFrames: ['npc_mender1_talk', 'npc_mender1'], talk: () => F().ze_saved ? say('mender1_after') : S.chat('chat_mender1', ['mender1_talk_1'], ['mender1_talk_2'])(), x: 650, y: 712, h: 290, look: 'alan_npc_menders' },
+      { id: 'npc_mender1', name: 'Fisherman mending nets', frames: ['npc_mender1', 'npc_mender1_b'], talkFrames: ['npc_mender1_talk', 'npc_mender1'], talk: () => F().ze_saved ? say('mender1_after') : S.chat('chat_mender1', ['mender1_talk_1'], ['mender1_talk_2'])(), x: 650, y: 712, h: 290, look: 'alan_npc_menders', variantHold: [2.4, 3.6] },
       { id: 'npc_mender2', name: 'Fisherman mending nets', frames: ['npc_mender2', 'npc_mender2_b'], idleHold: [5, 11], variantHold: [2, 4], talkFrames: ['npc_mender2_talk', 'npc_mender2'], talk: () => F().ze_saved ? say('mender2_after') : S.chat('chat_mender2', ['mender2_talk_1', 'alan_mender2_1'], ['mender2_talk_2'])(), x: 835, y: 714, h: 292, look: 'alan_npc_menders' },
       { id: 'npc_fish', name: 'Fishwife', frames: ['npc_fish', 'npc_fish_b'], talkFrames: ['npc_fish_b', 'npc_fish'], talk: () => S.fishTalk(), x: 485, y: 592, h: 282, at: [598, 624], face: 'w', look: 'alan_npc_fish' }, // past the right end of her stall, across the crate from her
     ],
@@ -234,7 +234,7 @@
     await G.wait(window.FAST ? 20 : 900); p.pose = null;
     F().line_free = true; ropeT0 = performance.now(); sfx('mooring');
     // Zé, before he bursts out: he isn't one of the room's people until he wakes, so his paintings may have been let go
-    const E = window.Engine, zeArt = E.ensure && !window.FAST ? E.ensure(Object.keys(window.SPRITES).filter(k => /^ze(_burst|_talk2?|_walk6_.*)?$/.test(k)).map(k => 'spr:' + k)) : null;
+    const E = window.Engine, zeArt = E.ensure && !window.FAST ? E.ensure(Object.keys(window.SPRITES).filter(k => /^ze(_burst|_talk2?|_walk6_.*|_lu_(talk|burst)_.*)?$/.test(k)).map(k => 'spr:' + k)) : null;
     await G.wait(window.FAST ? 20 : 1500); await zeArt; sfx('boat_creak', 0.8);
     await joke('alan_untied');
     await G.wait(window.FAST ? 20 : 400); sfx('hatch_slam');
@@ -261,11 +261,15 @@
     await S.readTideCard();
     await say('ze_card', 'ze_turning', 'alan_ask_ze_tile', 'ze_tile', 'ze_cabin');
     clock('18:20');
+    { const z = G.npc('ze'); if (z) z.set = 'calm'; }
     await S.toCabin();
   };
   S.toCabin = async function () {
     const ze = G.npc('ze');
-    if (ze) { await ze.walkTo(560, 600); ze.visible = false; sfx('hatch_slam'); }
+    if (ze) {
+      if (!window.FAST && G.player.x < 740) { await G.player.walkTo(760, 690); G.player.dir = 'w'; } // out of Zé's way to the hatch, watching him go by
+      await ze.walkTo(560, 600); ze.visible = false; sfx('hatch_slam');
+    }
     await G.player.walkTo(560, 625);
     await G.goRoom('cabin', 'boat', { sound: null });
   };
@@ -308,7 +312,7 @@
       }
     },
     npcs: [
-      { id: 'ze', x: 740, y: 640, dir: 'w', name: 'Zé Coutinho', look: 'narr_look_ze', talk: () => F().ze_saved ? say('ze_river', 'ze_river_2') : say('ze_talk_bunk'), // ze_justdo answers alan_ask_tongue
+      { id: 'ze', x: 740, y: 640, dir: 'w', set: 'calm', name: 'Zé Coutinho', look: 'narr_look_ze', talk: () => F().ze_saved ? say('ze_river', 'ze_river_2') : say('ze_talk_bunk'), // ze_justdo answers alan_ask_tongue
         items: { sanches_fragment: () => S.fragmentToZe(), any: () => say(F().ze_saved ? 'alan_fail_09' : 'alan_fail_ze_item') } }, // after the romance he doesn't want Alan off his boat
     ],
     hotspots: [
@@ -336,7 +340,7 @@
   // the tile set down on the boards in front of Alan, and what happens when he hits it
   let strike = null;
   const T = ms => G.wait(window.FAST ? 20 : ms);
-  const tileSpot = () => { const p = G.player; return [p.x + (p.dir === 'w' ? -70 : 70), p.y - 4]; };
+  const tileSpot = () => { const p = G.player; return [p.x + (p.dir === 'w' ? -90 : 90), p.y - 8]; };
   S.strikeSettled = () => !!strike && !!strike.broken && performance.now() - strike.t0 > 700;
   S.drawStrike = function (g, t) {
     if (!strike) return;
@@ -372,11 +376,8 @@
     await G.busy(async () => {
       p.pose = 'reach'; sfx('hammer_lift', 0.5); await T(500); p.pose = null;
       strike = { at: tileSpot(), t0: performance.now() };
-      for (let i = 0; i < 2; i++) {
-        p.pose = 'ring'; await T(260);
-        sfx('hammer_bounce'); strike.hop = performance.now(); await T(180);
-        p.pose = null; await T(320);
-      }
+      for (let i = 0; i < 2; i++) { await S.swing('strikeLow'); sfx('hammer_bounce'); strike.hop = performance.now(); await T(300); }
+      p.pose = null; await T(250);
       await say('alan_hammer');
       p.pose = 'reach'; await T(400); strike = null; p.pose = null; // back in the pocket
     });
@@ -389,7 +390,7 @@
     const p = G.player;
     p.pose = 'reach'; await T(450); p.pose = null;
     strike = { at: tileSpot(), t0: performance.now() };
-    p.pose = 'ring'; await T(500);
+    await S.swing('strikeLow');
     sfx('tile_shatter'); Sound.cue('bell_motif'); strike.broken = true; strike.t0 = performance.now();
     G.takeItem('bunktile'); F().tile_held = false; F().ze_saved = true;
     await T(700); p.pose = null;
@@ -405,20 +406,20 @@
     const ze = G.npc('ze');
     if (S.flingBeat) await S.flingBeat(3, true);
     // back from the dark at arm's length, facing each other: what he gives, he gives to Alan
-    if (ze) { ze.x = 680; ze.y = 640; ze.dir = 'e'; p.x = 818; p.y = 642; p.dir = 'w'; }
+    if (ze) { ze.x = 680; ze.y = 640; ze.dir = 'e'; p.x = 842; p.y = 642; p.dir = 'w'; }
     if (S.flingBeat) await G.fade(false);
     // a moment with his mother's photograph on the bulkhead (in both content modes)
     if (ze) {
       const fixed = ze.def.fixedDir; ze.def.fixedDir = true; ze.dir = 'e';
       await G.wait(window.FAST ? 20 : 1600);
-      await say('ze_photo');
+      ze.pose = 'ze'; await say('ze_photo'); ze.pose = null; // (his arms folded: an open hand would land on Alan, between him and her picture)
       await G.wait(window.FAST ? 20 : 700);
       ze.def.fixedDir = fixed; ze.dir = p.x > ze.x ? 'e' : 'w';
     }
     ze.pose = 'give';
-    await say('ze_knife'); give('knife'); ze.pose = null;
+    await say('ze_knife'); give('knife'); ze.pose = 'ze_talk'; await T(260); ze.pose = null; // (the hand empty, then down)
     await say('alan_pessoa_mention');
-    ze.pose = 'toss'; await say('ze_sardine'); give('sardine'); ze.pose = null;
+    await say('ze_sardine'); ze.pose = 'toss'; await T(620); give('sardine'); await T(420); ze.pose = null;
     strike = null;
     await say('alan_sardine', 'ze_river', 'ze_river_2', 'alan_river_2');
   };
@@ -426,15 +427,15 @@
   S.romance = async function () {
     if (F().ze_romance) return;
     F().ze_romance = true;
-    const ze = G.npc('ze'), p = G.player;
+    const ze = G.npc('ze'), p = G.player, E = window.Engine;
     const T = ms => G.wait(window.FAST ? 20 : ms);
+    const zeArt = E.ensure && !window.FAST ? E.ensure(['ze_dress', 'ze_strip3', 'ze_shirtless', 'ze_suspenders'].filter(k => window.SPRITES[k]).map(k => 'spr:' + k)) : null;
     await G.busy(async () => {
       if (ze) { ze.pose = null; await p.walkTo(ze.x + 120, ze.y); p.dir = 'w'; ze.dir = 'e'; }
       await say('ze_rom_1');
       // the sweater comes off over his head
       if (ze) {
-        ze.pose = 'ze_strip1';
-        await T(800);
+        await zeArt;
         ze.pose = 'ze_dress';
         await T(800);
         ze.pose = 'ze_strip3';

@@ -1,0 +1,33 @@
+{
+ "spec": {
+  "a": "file:ines_talk_c_a",
+  "b": "file:ines_talk_c_b",
+  "mid": "file:ines_talk_c_m",
+  "prompt": "she turns her open hand over in a small explaining gesture, then folds both arms around the book",
+  "loop": false,
+  "duration": 3,
+  "frames": 36,
+  "char": "ines"
+ },
+ "hydra": {
+  "status": "succeeded",
+  "job": "b2622cb7-dcf3-4009-bb6c-d1fb00845d70",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/758c90f0009223f23287aa7ac5f6fbc2.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/85d179df77d20bf5b9a84e79821e2373.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/4b60005edba1508e87480ecc70278b5a.mp3",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 2.875,
+   "loop": false,
+   "out_of_frame": false,
+   "bad_loop": false,
+   "frame_width": 366,
+   "frame_height": 778,
+   "loop_score": 0.673,
+   "loop_detected": false
+  },
+  "credits": 9
+ }
+}

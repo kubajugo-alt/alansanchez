@@ -1980,7 +1980,7 @@ session lived in the session's scratchpad and are gone; everything that matters 
 
 111. **No light on the characters, no expressions on Alan** (2026-12-23, the user: "remove ... the light effects on the characters - they make them look
    flat", "I don't like Alan's face expressions, I'd rather keep it to sprites we have, without changing his face. Just keep his blinking and talking
-   the way he normally did"). Standing rules from now on, Game I:
+   the way he normally did"). Standing rule from now on, Game I (the expressions; the light went back on, below):
    - `window.FIGURE_LIGHT = false` in `js/game.js`: `Actor.draw` lays no room colour, light, rim or haze on a figure; they are drawn as painted.
      Kept: the shadow on the floor, the shade where someone stands behind a counter, and the whole picture's grade (night stays night). Game II
      doesn't set it, so it is lit as before (`js/engine/actor.js` synced).
@@ -1988,6 +1988,27 @@ session lived in the session's scratchpad and are gone; everything that matters 
      His lip-sync and blinks are the sets he had before them, untouched. `js/engine/faces.js` still knows emotions, for Game II.
    - **Checked:** 14 rooms side by side with and without the light, night rooms too; a line that used to carry an expression, spoken: only his
      mouth shapes and eyelids are drawn, no errors or missing files; validator 0 errors, unit 69/69.
+   - **Changed the same day** (the user: "ok, keep the light effects, only remove alan's expressions"): the light on the characters is back exactly as
+     it was (`FIGURE_LIGHT` gone from `js/game.js` and `actor.js`). What stands: no expressions on Alan's face, only his sprites, his blinks and
+     his lip-sync. Never deployed in between.
+
+112. **The cast's missing movement** (2026-12-23, the user: "create an agent for each character of the game and analyse their scenes ... either missing
+   sprites for realistic movement, or ... missing animations connecting different sprites - use ludo to create whatever is missing"). **In progress, not
+   deployed, waiting for the user's look.** 132 gaps found, character by character.
+   - **Paintings made (19, Higgsfield, 19 credits):** Alan `ring_ready`, `strike`, `strike_low`; Vasco `climb_k1..k3`, `coffee`, `coffee_sip`; Celeste
+     `wring_full`, `basket_talk`; Teixeira `visit_key`, `phone_door_blush`; Tomás `night_talk2`, `night_empty`; Abílio `read_pad`; Lacerda `pair_lacerda_grab`;
+     Zé `climb` (not used); `npc_washer1_shock`, `npc_fish_b`. **Five replace paintings that were in the game** (`npc_phone_door_blush`, `vasco_coffee`,
+     `vasco_coffee_sip`, `npc_washer1_shock`, `npc_fish_b`), so they need the user's yes.
+   - **Repairs to existing paintings:** Teixeira's trousers in one navy (`scripts/cop_navy.py`: `cop_visit_talk`, `pair_cop_chest`, `pair_cop_arm` and the
+     `pair_lu_cop_in_*` frames); a hole in Vasco's shirt (`vasco_talk`) and collar (`vasco_pass2`); white scraps in the mender's net (`npc_mender1*`).
+   - **Animation runs (Ludo.ai):** 77 in `scripts/ludo_cast.json` and `ludo_cast2.json`; keyframes on one canvas by `scripts/ludo_compose.py`; settings and
+     wiring per run in `scripts/cast_plan.py`; `scripts/cast_fit.py fit` / `install` writes the frames, `js/sprites.js` and `js/story/cast.js`, which
+     `S.applyCast()` (`main.js`) puts in. Without that script tag the game plays with its paintings only. A run the budget skips or a stop cuts off goes on
+     where it was: run the same `batch` again.
+   - **Story wiring:** Rui walks out by himself; the cat leaps and walks to the radiator and to the sardine; Lino comes round the bar; the blow
+     with the clapper (`S.swing`: ready, back, strike; on the tile bent low); Celeste wrings and talks where she stands; Tomás's hands empty after the
+     lantern; Vasco climbs out of the pit like Alan (`S.climbOut`); Duarte plays on through the song; the lunge and the tug (`ch5.js`).
+   - **Tests:** `scripts/tests/smoke.mjs` opens two scenes at a time (`JOBS=1`: one by one).
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

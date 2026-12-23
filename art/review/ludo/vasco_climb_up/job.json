@@ -1,0 +1,55 @@
+{
+ "spec": {
+  "a": "file:vasco_climb_up_a",
+  "b": "file:vasco_climb_up_b",
+  "mid": null,
+  "prompt": "he stands up from one knee",
+  "loop": false,
+  "duration": 3,
+  "frames": 36,
+  "char": "vasco"
+ },
+ "hydra": {
+  "status": "succeeded",
+  "job": "76fe42fe-2793-4405-8199-3187b488de7e",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/9a11034ef442e0c59027ef6223965de1.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/a42c91a8bf5f9b36e6237d8adc3775e2.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/c8a4c09461422f517f6b853b989fdc9d.mp3",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 2.875,
+   "loop": false,
+   "out_of_frame": false,
+   "bad_loop": false,
+   "frame_width": 302,
+   "frame_height": 763,
+   "loop_score": 0.2924,
+   "loop_detected": false
+  },
+  "credits": 9
+ },
+ "improve": {
+  "status": "succeeded",
+  "job": "da7fbf07-eb55-499b-99b3-b4719267d927",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/0adb3ac95424cbc3259e47497f3eb78f.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/778473d29d48f0537b51a13e678dff89.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/f0e40b074d14d20a0dc6fb346497da67.mp3",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 2.875,
+   "loop": false,
+   "out_of_frame": false,
+   "bad_loop": false,
+   "frame_width": 302,
+   "frame_height": 763,
+   "loop_score": 0.2965,
+   "loop_detected": false
+  },
+  "credits": 3
+ },
+ "model": "hydra"
+}

@@ -1,0 +1,61 @@
+{
+ "spec": {
+  "a": "file:pessoa_walk_a",
+  "b": null,
+  "mid": null,
+  "prompt": "The cat walks steadily forward in place, side view, legs alternating in a calm four-beat walk, tail up, eyes half closed",
+  "loop": true,
+  "duration": 3,
+  "frames": 36,
+  "char": "pessoa"
+ },
+ "hydra": {
+  "status": "succeeded",
+  "job": "745d0d80-a123-43e5-94da-d5511cd77fe7",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/f07a5e0befad1d3785ef1280ba9600ab.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/eddeefc3cc33661d5191bf21a941d013.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/1ae313c9c7438517af083547d0fd12a8.wav",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 2.7916666666666665,
+   "loop": true,
+   "out_of_frame": true,
+   "bad_loop": false,
+   "frame_width": 1207,
+   "frame_height": 821,
+   "loop_score": 0.8517,
+   "loop_detected": true,
+   "out_of_frame_edges": [
+    "top"
+   ]
+  },
+  "credits": 9
+ },
+ "improve": {
+  "status": "succeeded",
+  "job": "bb93b989-e20d-4cd4-b676-56b8b2054b3a",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/c6453ecbb668dc3e1a94c80202028853.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/32b989b797c60801b1faf4437b17148d.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/97cc80588bdcea4801fb6f664fbd264b.wav",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 2.6666666666666665,
+   "loop": true,
+   "out_of_frame": true,
+   "bad_loop": false,
+   "frame_width": 1207,
+   "frame_height": 821,
+   "loop_score": 0.8468,
+   "loop_detected": true,
+   "out_of_frame_edges": [
+    "top"
+   ]
+  },
+  "credits": 3
+ },
+ "model": "hydra"
+}

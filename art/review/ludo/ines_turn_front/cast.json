@@ -1,0 +1,108 @@
+{
+ "char": "ines",
+ "fits": [
+  [
+   0.972,
+   1.406,
+   56,
+   -8
+  ],
+  [
+   0.972,
+   1.406,
+   56,
+   -8
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "ines_lu_ines_turn_front_a01",
+   "ines_lu_ines_turn_front_a02",
+   "ines_lu_ines_turn_front_a03",
+   "ines_lu_ines_turn_front_a04",
+   "ines_lu_ines_turn_front_a05",
+   "ines_lu_ines_turn_front_a06",
+   "ines_lu_ines_turn_front_a07",
+   "ines_lu_ines_turn_front_a08",
+   "ines_lu_ines_turn_front_a09"
+  ]
+ ],
+ "meta": {
+  "ines_lu_ines_turn_front_a01": {
+   "w": 202,
+   "hh": 771,
+   "h": 760.0,
+   "ax": 100.8,
+   "fy": 764.5,
+   "top": 3.0
+  },
+  "ines_lu_ines_turn_front_a02": {
+   "w": 223,
+   "hh": 774,
+   "h": 760.0,
+   "ax": 112.0,
+   "fy": 767.5,
+   "top": 3.0
+  },
+  "ines_lu_ines_turn_front_a03": {
+   "w": 224,
+   "hh": 774,
+   "h": 760.0,
+   "ax": 98.5,
+   "fy": 767.5,
+   "top": 3.0
+  },
+  "ines_lu_ines_turn_front_a04": {
+   "w": 230,
+   "hh": 771,
+   "h": 760.0,
+   "ax": 91.7,
+   "fy": 764.5,
+   "top": 3.0
+  },
+  "ines_lu_ines_turn_front_a05": {
+   "w": 242,
+   "hh": 772,
+   "h": 760.0,
+   "ax": 97.0,
+   "fy": 765.3,
+   "top": 3.0
+  },
+  "ines_lu_ines_turn_front_a06": {
+   "w": 231,
+   "hh": 773,
+   "h": 760.0,
+   "ax": 100.0,
+   "fy": 766.0,
+   "top": 3.0
+  },
+  "ines_lu_ines_turn_front_a07": {
+   "w": 217,
+   "hh": 773,
+   "h": 760.0,
+   "ax": 102.3,
+   "fy": 766.0,
+   "top": 3.0
+  },
+  "ines_lu_ines_turn_front_a08": {
+   "w": 224,
+   "hh": 774,
+   "h": 760.0,
+   "ax": 116.5,
+   "fy": 766.8,
+   "top": 3.0
+  },
+  "ines_lu_ines_turn_front_a09": {
+   "w": 218,
+   "hh": 774,
+   "h": 760.0,
+   "ax": 121.0,
+   "fy": 766.8,
+   "top": 3.0
+  }
+ }
+}

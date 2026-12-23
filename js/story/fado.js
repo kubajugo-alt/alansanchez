@@ -22,15 +22,22 @@
   const LINO_CARRY = ['lino_carry1', 'lino_carrypass1', 'lino_carry2', 'lino_carrypass2'];
   const canWalk = () => LINO_WALK.every(has) && LINO_CARRY.every(has);
   // HOOK: against the back wall under the guitarra (wall guitar x ~762); his lifted guitar lines up on it
-  const BAR_GATE = [1120, 650], HOOK = [785, 616], PLAY = [1178, 646], REACH_H = 382;
+  const BAR_IN = [1370, 520], BAR_OUT = [1370, 650], // off the picture's edge, where the bar ends
+     HOOK = [785, 616], PLAY = [1178, 646], REACH_H = 382;
   // walks Lino somewhere (ground-scaled, a touch shorter than Alan); falls back to a cut
   async function linoGo(lino, [x, y], carry) {
     const C = lino.c;
     if (!canWalk() || window.FAST) { lino.dir = x < lino.x ? 'w' : 'e'; lino.x = x; lino.y = y; return; }
-    Object.assign(C.frames, { walk: LINO_WALK, sets: Object.assign(C.frames.sets || {}, { carry: { walk: LINO_CARRY, idle: ['lino_carry1'] } }) });
+    const R = C.frames; // (his strides: Ludo's run where it's in, js/story/cast.js)
+    Object.assign(C.frames, { walk: R.walkRun || LINO_WALK, sets: Object.assign(C.frames.sets || {}, { carry: { walk: R.carryRun || LINO_CARRY, walkStep: R.carryRun ? R.carryStep : 0.085, idle: ['lino_carry1'] } }) });
     C.frameStep = 0.085; const sc = C.scale; C.scale = 0.94;
     lino.pose = null; lino.set = carry ? 'carry' : null; lino.h = null;
     try { await lino.walkTo(x, y); } finally { C.scale = sc; }
+  }
+
+  // behind the counter he keeps the size he has there
+  async function linoBar(lino, [x, y]) {
+    const h = lino.h; await Promise.race([linoGo(lino, [x, y]), (async () => { while (lino.x !== x && !window.FAST) { lino.h = h; await T(16); } })()]); lino.h = h;
   }
 
   // the song's shape, in seconds of the recording: verses, the two choruses, the mournful lines
@@ -45,20 +52,26 @@
     // bare at that moment), then he lowers it; hanging it back is the same in reverse
     const take = async () => {
       lino.dir = 'e'; lino.h = REACH_H; lino.set = null;
+      const run = lino.c.frames.poses && lino.c.frames.poses.unhook;
+      if (run) { lino.pose = 'unhook'; F().bass_off = true; sfx('guitar_lift', 0.6); return T(run.frames.length / run.fps * 1000 + 250); }
       lino.pose = 'lino_reach'; F().bass_off = true; sfx('guitar_lift', 0.6); await T(900);
       if (has('lino_reach2')) { lino.pose = 'lino_reach2'; await T(600); }
       // (the pose holds until the walk back starts: never a frame of him empty-handed with the wall bare)
     };
     const hang = async () => {
       lino.dir = 'e'; lino.h = REACH_H; lino.set = null;
-      if (has('lino_reach2')) { lino.pose = 'lino_reach2'; await T(600); }
-      lino.pose = 'lino_reach'; await T(700);
+      const run = lino.c.frames.poses && lino.c.frames.poses.hang;
+      if (run) { lino.pose = 'hang'; await T(run.frames.length / run.fps * 1000 + 150); }
+      else { if (has('lino_reach2')) { lino.pose = 'lino_reach2'; await T(600); } lino.pose = 'lino_reach'; await T(700); }
       F().bass_off = false; sfx('guitar_hang', 0.5); lino.pose = null; await T(400); // h stays at his walking size
     };
     if (lino && has('lino_reach') && has('lino_bass1')) {
-      lino.visible = false; await T(250);
+      const E = window.Engine;
+      if (E.ensure && !window.FAST) await Promise.race([E.ensure(Object.keys(window.SPRITES).filter(k => /^lino_/.test(k)).map(k => 'spr:' + k)), T(4000)]);
+      if (!canWalk()) { lino.visible = false; await T(250); }
       if (canWalk()) {
-        lino.x = BAR_GATE[0]; lino.y = BAR_GATE[1]; lino.dir = 'w'; lino.pose = null; lino.visible = true;
+        await linoBar(lino, BAR_IN); // along behind the counter and out past its end, then in on our side of it
+        lino.x = BAR_OUT[0]; lino.y = BAR_OUT[1]; lino.dir = 'w'; lino.pose = null;
         await linoGo(lino, HOOK);
         await take();
         await linoGo(lino, PLAY, true);
@@ -68,7 +81,9 @@
         lino.visible = false; await T(250);
         lino.x = PLAY[0]; lino.y = PLAY[1]; lino.dir = 'w'; lino.visible = true;
       }
-      lino.pose = 'lino_bass1'; lino.h = 392; await T(400);
+      const st = lino.c.frames.poses && lino.c.frames.poses.settle;
+      lino.h = 392; if (st) { lino.pose = 'settle'; await T(st.frames.length / st.fps * 1000); }
+      lino.pose = 'lino_bass1'; await T(st ? 100 : 400);
     }
     if (p && (has('alan_rapt1') || has('alan_enchanted1'))) { if (am) p.dir = am.x >= p.x ? 'e' : 'w'; p.pose = has('alan_rapt1') ? 'rapt1' : 'enchanted1'; }
     // 2. the song: everyone moves with the recording (the mesh warp sways them with its loudness)
@@ -85,10 +100,12 @@
       // Amália, to the room: the sway in the verses, arms open in the choruses, the shawl clutched on the sad lines
       if (am) {
         am.dir = 'w';
-        const k = mourn ? pick(['amalia_sing5', 'amalia_sing4'], beat >> 3)
-          : chorus || peak ? pick(['amalia_sing3', 'amalia_sing4', 'amalia_sing3', 'amalia_sing1'], beat >> 2)
+        const four = (am.c.frames.poses || {}).sing4 ? 'sing4' : 'amalia_sing4'; // (a run of its own where it's in)
+        const k = song && (t < 19 || t > 160) ? 'amalia_idle2' // the guitars' bars: she listens, her mouth closed
+          : mourn ? pick(['amalia_sing5', 'amalia_sing4'], beat >> 3)
+          : chorus || peak ? pick(['amalia_sing3', 'amalia_sing4', 'amalia_sing3'], beat >> 2)
           : pick(['amalia_sing1', 'amalia_sing4', 'amalia_sing1', 'amalia_sing2'], beat >> 2);
-        if (k) am.pose = k;
+        if (k) am.pose = k === 'amalia_sing4' ? four : k;
       }
       // Duarte: bent to the strings in the verses, head back and a hand raised to her in the choruses
       if (gui) {
@@ -97,17 +114,19 @@
         const k = chorus || peak ? pick(['duarte_play3', 'duarte_play5', 'duarte_play2', 'duarte_play4', 'duarte_play2', 'duarte_play6', 'duarte_play1', 'duarte_play5'], beat >> 1)
           : mourn ? pick(['duarte_play4', 'duarte_play1', 'duarte_play6', 'duarte_play3'], beat >> 1)
           : pick(['duarte_play1', 'duarte_play4', 'duarte_play3', 'duarte_play6'], beat >> 1);
-        if (k) gui.pose = k;
+        // (with his playing drawn as a loop, he plays, and raises a hand to her now and then in the choruses)
+        const L = (gui.c.frames.loops || {}).play;
+        if (L) { gui.loop = 'play'; gui.pose = (chorus || peak) && beat % 10 < 3 ? 'duarte_play2' : null; } else if (k) gui.pose = k;
       }
       // Lino on the bass, eyes shut, rocking on the beat
       if (lino && F().bass_off && !lino.walking) {
         const k = chorus || peak ? pick(['lino_bass3', 'lino_bass1', 'lino_bass2', 'lino_bass1'], beat >> 1)
           : mourn ? pick(['lino_bass4', 'lino_bass2'], beat >> 2)
           : pick(['lino_bass1', 'lino_bass2'], beat >> 1);
-        if (k) lino.pose = k;
+        if (k) lino.pose = (lino.c.frames.poses || {}).bass && !mourn ? 'bass' : k;
       }
       // the card players, turned round in their chairs; in the choruses one closes his eyes, the other's hand to his heart
-      if (cards) { const k = (chorus || mourn || peak) ? pick(['cards_listen_b'], 0) : pick(['cards_listen'], 0); if (k) cards.pose = k; }
+      if (cards) { const k = pick(['cards_listen_b', 'cards_listen'], 0); if (k) cards.pose = k; }
       // Alan: rapt, hand to his chest; by the last chorus, the tear
       if (p) {
         if (am) p.dir = am.x >= p.x ? 'e' : 'w';
@@ -127,7 +146,7 @@
       if (slides) slides.stop();
       clearInterval(tick);
       performers.forEach(([a]) => { a.perform = 0; });
-      if (am) am.pose = null; if (gui) gui.pose = null; if (cards) cards.pose = null;
+      if (am) am.pose = null; if (gui) gui.pose = null; if (cards) { cards.idleIdx = 0; cards.idleT = 6; cards.pose = null; }
       if (p) p.pose = null;
     }
     if (song) sfx('applause_tavern', 0.5); // the room comes back to itself
@@ -137,8 +156,8 @@
       if (canWalk()) {
         await linoGo(lino, HOOK, true);
         await hang();
-        await linoGo(lino, BAR_GATE);
-        lino.visible = false; await T(250);
+        await linoGo(lino, BAR_OUT);
+        lino.x = BAR_IN[0]; lino.y = BAR_IN[1]; lino.h = home.h; await linoBar(lino, [home.x, home.y]);
       } else {
         lino.visible = false; await T(250);
         lino.x = HOOK[0]; lino.y = HOOK[1]; lino.visible = true; await hang();
