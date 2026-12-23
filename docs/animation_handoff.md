@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `afd3b72c` (Netlify `6af51495ae15791d2f9aa5ef`, entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-115; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-117; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2130,6 +2130,22 @@ session lived in the session's scratchpad and are gone; everything that matters 
    - **The map on the last night:** `art/bg/map_night.jpg` + 2x, made from the day map (same drawing, median shift 1 px), used from Chapter V; the river's day film is off then.
    - Pictures: Higgsfield, seven edits at 1.5 credits. Five lines recorded (about 230 credits).
    - **Checked:** all of it seen in the browser, the validator and unit tests; by the user's wish no further full playthrough.
+117. **Prof. Bastos's building, and Dona Ofélia** (2026-12-23, section 1 of `docs/proposals/new_rooms.md`, approved by the user). Built in a worktree; not deployed.
+   - **Three rooms** before the flat, `js/story/graca.js` (new): `bastos_out`, `bastos_stair`, `bastos_landing`, with their own paintings (`art/bg`, `art/bg2x`, depth maps). The
+     map's pin leads to the street, then to the landing once the street door is open, then straight into the flat (`S.bastosGo`, the pin's `go`). The flat's way out is the
+     landing; from there "Stairs down" is the map once the key is won.
+   - **The puzzle:** a menu of three wrong answers (each once; the same one twice gets `ofelia_again`, once in the game, and then the tried ones go) and the right one, offered
+     once the letter boxes and the photograph have both been looked at. `bkey` out, `bkey2` in (own icon, look and hint); `bkey2` goes when they leave after the last tape.
+     Inês's hints on the spot (`S.graceHint`) and in the shop (`ines_hint_ofelia_shop`). `alan_bastos_door` retired for `alan_bastos_door_2`.
+   - **Movement:** Inês walks beside him (`tagAlong`), follows him through each door (it stays open for her: `S.leaveBy` `keep`) and up the stairs (`climb`). A room can stage its
+     own ways out: `room.wayOut(to)`, called by doors.js. The letter boxes and the photograph are looked at from either side, never through somebody.
+   - **Dona Ofélia's mouth:** every line recorded and lip-synced (`lipsync/ofelia/`), with a face set for each pose she speaks in, the hand with the key too; checked line by
+     line in the browser. Her key is a brass Yale type (`art/icons/bkey2.webp`), as painted in her hand; Alan takes it from her palm.
+   - **Laid over the paintings:** Bastos's drawings, the umbrella stand, the photograph, the police tape (its left ends come away as the door opens and are stuck back). The
+     texts for the house front, the letter boxes and the view follow the paintings, not the proposal.
+   - **Old saves:** in the flat already: it stays open and Ofélia only has her talk. Chapter III without the spare: the street door is on the latch, and she says `ofelia_give_short`
+     (the same recording, stopped after "ruin the curtain").
+   - **Tests:** `play.mjs` plays the whole way (every wrong answer, one twice, down for the letter boxes, the key, the after-talk); previews `?scene=graca`, `?scene=ofelia`.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

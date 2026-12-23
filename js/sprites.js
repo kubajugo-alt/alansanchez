@@ -11913,5 +11913,68 @@ window.SPRITES = {
   "ax": 280.2,
   "fy": 773.0,
   "top": 3.1
+ },
+ "ofelia_idle": {
+  "w": 254,
+  "hh": 726,
+  "h": 720,
+  "ax": 110.6,
+  "fy": 723.0,
+  "top": 3,
+  "facesLeft": true
+ },
+ "ofelia_talk": {
+  "w": 308,
+  "hh": 726,
+  "h": 720,
+  "ax": 164.9,
+  "fy": 722.1,
+  "top": 3,
+  "facesLeft": true
+ },
+ "ofelia_listen": {
+  "w": 258,
+  "hh": 729,
+  "h": 720,
+  "ax": 114.6,
+  "fy": 725.3,
+  "top": 3,
+  "facesLeft": true
+ },
+ "ofelia_refuse": {
+  "w": 254,
+  "hh": 726,
+  "h": 720,
+  "ax": 110.6,
+  "fy": 722.7,
+  "top": 3,
+  "facesLeft": true
+ },
+ "ofelia_soft": {
+  "w": 254,
+  "hh": 728,
+  "h": 720,
+  "ax": 110.9,
+  "fy": 724.4,
+  "top": 3,
+  "facesLeft": true
+ },
+ "ofelia_give": {
+  "w": 382,
+  "hh": 726,
+  "h": 720,
+  "ax": 238.7,
+  "fy": 722.1,
+  "top": 3,
+  "facesLeft": true
+ },
+ "ofelia_peek": {
+  "w": 300,
+  "hh": 724,
+  "h": 720,
+  "ax": 129.4,
+  "fy": 720.4,
+  "top": 3,
+  "facesLeft": true
  }
 };

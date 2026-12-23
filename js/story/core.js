@@ -208,6 +208,9 @@
   // Painted frames (js/sprites.js). Sprites face right unless flagged
   // facesLeft; the engine mirrors them. `scale` is relative body height.
   S.CHARS = {
+    // Dona Ofélia Quintas, Prof. Bastos's neighbour (js/story/graca.js): she never leaves her doorway
+    ofelia: { scale: 0.82, talkRest: [2, 4.5], talkGesture: [1.4, 2.6], frames: {
+      idle: ['ofelia_idle'], talk: ['ofelia_talk'], poses: { peek: 'ofelia_peek', refuse: 'ofelia_refuse', listen: 'ofelia_listen', soft: 'ofelia_soft', give: 'ofelia_give' } } },
     alan: { scale: 1, talkRest: [2.5, 5.5], talkGesture: [1.2, 2.2], frames: { // (talkRest: he talks mostly standing, a gesture now and then)
       idle: ['alan_side', 'alan_idle2'], talk: ['alan_talk', 'alan_talk2'],
       // contact, down, passing, up on each foot: the original cycle, on its hand-tuned anchors (even steps)
@@ -269,8 +272,8 @@
   // what the shared engine asks the story (it reads these when it needs them): the items with a painted icon in
   // art/icons (fx.js), and who refuses an item with a line of their own (engine/input.js)
   window.PAINTED_ICONS = ['notebook', 'sketch', 'bunktile', 'coins', 'key', 'ledger', 'magnifier', 'ginja', 'matches', 'glass', 'holywater', 'coffee', 'file55',
-    'fkey', 'bkey', 'ckey', 'tidecard', 'vkey', 'tongue', 'tongue_wet', 'knife', 'sardine', 'lantern', 'newspaper', 'brotherhood_charter', 'reserve_key', 'vasco_card', 'sanches_fragment', 'lyrics_sheet'];
-  window.FAIL_BY_CHAR = { lacerda: 'alan_fail_lacerda_item', ze: 'alan_fail_ze_item', abilio: 'alan_fail_abilio_item', ines: 'alan_fail_ines_item', rui: 'alan_fail_rui_item' };
+    'fkey', 'bkey', 'bkey2', 'ckey', 'tidecard', 'vkey', 'tongue', 'tongue_wet', 'knife', 'sardine', 'lantern', 'newspaper', 'brotherhood_charter', 'reserve_key', 'vasco_card', 'sanches_fragment', 'lyrics_sheet'];
+  window.FAIL_BY_CHAR = { lacerda: 'alan_fail_lacerda_item', ze: 'alan_fail_ze_item', abilio: 'alan_fail_abilio_item', ines: 'alan_fail_ines_item', rui: 'alan_fail_rui_item', ofelia: 'ofelia_prop' };
   S.ITEMS = {
     notebook: { name: 'Notebook', read: async () => { await S.readNotebook(); const h = S.ch5Hint(); if (h) await say(h); },
       look: async () => { await S.readNotebook(); const h = S.ch5Hint(); await S.posed('write', () => say(h || (F().vasco_thursday ? 'alan_two_numbers' : 'alan_look_notebook'))); } },
@@ -291,6 +294,7 @@
     tidecard: { name: "Ferreira's tide card", look: () => S.readTideCard() },
     vkey: { name: 'Vitrine key', look: 'alan_look_vkey' },
     bkey: { name: "Spare key: Prof. F. Bastos, Graça", look: 'alan_spare_bastos' },
+    bkey2: { name: "Dona Ofélia's key: Prof. Bastos's door", look: 'alan_look_bkey2' },
     tongue: { name: () => F().blood ? 'Bell tongue (blooded)' : 'Bell tongue', icon: () => F().blood ? 'tongue_wet' : 'tongue',
       look: () => say(F().blood ? 'alan_look_tongue_wet' : 'alan_look_tongue') },
     knife: { name: "Zé's knife", look: 'alan_look_knife', with: { tongue: () => G.room && G.room.id === 'cistern' ? S.cutPalm() : say('alan_blood_later') } },
@@ -305,7 +309,7 @@
     key: () => F().got_ledger ? 'alan_use_key2' : 'alan_use_key', magnifier: 'alan_use_magnifier', ginja: () => F().ginja === 2 ? 'alan_use_ginja' : 'alan_look_ginja_one',
     ledger: () => F().genealogy_read ? 'alan_use_ledger3' : F().decoded ? 'alan_use_ledger2' : F().stone_read ? 'alan_use_ledger' : 'alan_use_ledger0', matches: () => F().visited_ferreira ? 'alan_use_matches' : 'alan_use_matches0',
     glass: () => F().glassHoly ? 'alan_use_holywater' : F().ch >= 3 ? 'alan_use_glass' : 'alan_use_glass0', coffee: 'alan_use_coffee', file55: 'alan_use_file55', fkey: 'alan_use_fkey',
-    tidecard: () => F().genealogy_read ? 'alan_use_tidecard' : 'alan_use_tidecard0', vkey: 'alan_use_vkey', bkey: 'alan_use_bkey', ckey: 'alan_use_ckey', tongue: () => F().blood ? 'alan_use_tongue_wet' : 'alan_use_tongue',
+    tidecard: () => F().genealogy_read ? 'alan_use_tidecard' : 'alan_use_tidecard0', vkey: 'alan_use_vkey', bkey: 'alan_use_bkey', bkey2: 'alan_use_bkey2', ckey: 'alan_use_ckey', tongue: () => F().blood ? 'alan_use_tongue_wet' : 'alan_use_tongue',
     knife: () => F().finaleIntro ? 'alan_use_knife' : 'alan_use_knife0', sardine: 'alan_use_sardine', lantern: 'alan_use_lantern', newspaper: 'alan_use_newspaper', brotherhood_charter: 'alan_use_charter',
     reserve_key: 'alan_toss_wait', vasco_card: 'alan_use_vasco_card', sanches_fragment: () => F().genealogy_read ? 'alan_use_fragment' : 'alan_use_fragment0', twin: 'alan_use_twin', lyrics_sheet: 'alan_use_lyrics',
   };
@@ -408,7 +412,7 @@
     // one place on the map: the museum, through it the cloister and the casting pit, and from there the stair up the tower
     { id: 'se_museum', x: 828, y: 352, text: 'Sé de Lisboa', open: () => F().ch !== 5 && (!!F().ines_plan || (F().ch === 3 && !!F().knows_twin) || (!!F().decoded && F().ch <= 4)) }, // (not on the last night)
     { id: 'antiques', x: 410, y: 440, text: 'Antiguidades Lacerda · Chiado', open: () => F().decoded && !F().has_tongue && (F().chose_chiado || !F().decoded_v6) },
-    { id: 'bastos', x: 1010, y: 190, text: 'Graça · Prof. Bastos', open: () => !!F().bastos_known && (F().ch || 1) <= 3 },
+    { id: 'bastos', x: 1010, y: 190, text: 'Graça · Prof. Bastos', open: () => !!F().bastos_known && (F().ch || 1) <= 3, go: () => S.bastosGo() }, // the street, the landing, the flat (js/story/graca.js)
     { id: 'cais', x: 250, y: 585, text: 'Cais do Sodré', open: () => (F().genealogy_read || F().ch3_done) && F().ch === 4 },
   ];
 
@@ -484,7 +488,7 @@
       return 'ines_hint_paper_4';
     }
     if (f.ch === 2 && f.heist_done && !f.knows_withdrawn && f.turnings_deduced) return 'ines_hint_rui_theft'; // B7: Rui's news about the Sé
-    if (f.ch === 2 && S.bastosKeyHere && S.bastosKeyHere() && !f.bastos_done) return f.bastos_known || has('bkey') ? 'ines_hint_bastos' : 'ines_hint_spares'; // Prof. Bastos's flat
+    if (f.ch === 2 && S.bastosKeyHere && S.bastosKeyHere() && !f.bastos_done) return S.ofeliaWaits() ? 'ines_hint_ofelia_shop' : f.bastos_known || has('bkey') ? 'ines_hint_bastos' : 'ines_hint_spares'; // Prof. Bastos's flat
     if (!f.decoded && f.ch2_done && S.needBells && S.needBells()) return f.charter_shown ? 'ines_hint_bells2' : 'ines_hint_bells';
     if (!f.decoded) return f.stone_washed ? (f.stone_read ? 'ines_hint_wheel' : 'ines_hint_mag') : (f.ch2_done ? (f.saw_stone ? 'ines_hint_stone' : 'ines_hint_convent') : 'ines_hint_convent');
     // (once Alan has chosen the Chiado, the map marks Lacerda's first: the hint follows the same thread)
@@ -495,7 +499,7 @@
       if (!has('twin')) return 'ines_hint_ask_vasco';
       return has('vkey') ? 'ines_hint_swap' : 'ines_hint_case';
     }
-    if (f.ch === 3 && f.bastos_known && !f.bastos_done) return 'ines_hint_bastos'; // Prof. Bastos's flat (js/story/bastos.js)
+    if (f.ch === 3 && f.bastos_known && !f.bastos_done) return S.ofeliaWaits() ? 'ines_hint_ofelia_shop' : 'ines_hint_bastos'; // Prof. Bastos's flat (js/story/bastos.js)
     return 'ines_hint_ch3_done';
   };
   // The banker's lamp switched off: the painting has it lit, so dim the green

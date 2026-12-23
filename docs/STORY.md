@@ -221,6 +221,7 @@ Fourteen rooms in the v2 plan, nine of them existing; the build has nineteen (th
 | se_store            | The Sé treasury reserve          | Shelves, crates, a work lamp                                                    | Vasco                                    | III, epilogue           |
 | **lavadouro** (new) | Public washhouse, Alfama         | Steam over stone basins, wet sheets, fog leaking in through arches              | Celeste                                  | II                      |
 | **ferreira** (new)  | Relojoaria Ferreira, Baixa       | Sealed, police tape, shutters down; one oil lamp. Every clock stopped at 03:12. | (no one)                                 | II                      |
+| **bastos_out**, **bastos_stair**, **bastos_landing** (new) | Prof. Bastos's building, Graça: street, stairs, top landing | White fog at the top of the city; a cool tiled stair; a skylight, police tape, a warm hall next door | Inês; Dona Ofélia in her doorway | II (III in older saves) |
 | convent             | Convento do Carmo by day         | Roofless Gothic nave, lavender sky, holy-water stoup, the weeping stone         | Tomás (sweeping)                         | III                     |
 | **se_tower** (new)  | Bell chamber of the Sé cathedral | Dusty shafts of light through louvres, four great bells, ropes                  | Abílio                                   | III (up and down through the cloister) |
 | antiques            | Antiguidades Lacerda, Chiado     | Clocks keeping different centuries, glass case, music box                       | Lacerda                                  | III                     |
@@ -533,6 +534,14 @@ The workshop leaves the map once the clock has run, the book has been read, and 
 While Alan is at the station after the heist, he can also ask about the Sé (**alan_ask_theft**). **rui_withdrawn_2**: the curator came in and withdrew the complaint himself, "'On loan to a scholar,' he says. I didn't ask which scholar." **alan_covered**: "...He covered for me." Flag: knows_withdrawn (used in III.3).
 
 ### II.3b Prof. Bastos's flat, Graça (required; added 22 Oct, moved here from Chapter III the same day)
+
+**His building first** (approved 23 Dec; `docs/proposals/new_rooms.md` section 1 has the full script, code `js/story/graca.js`). Three rooms, Inês with him: the street (`bastos_out`), the staircase (`bastos_stair`), the top landing (`bastos_landing`). Ferreira's spare turns in the street door. Upstairs it is useless: on Saturday the firemen took the professor's lock out with an axe, and his next-door neighbour, **Dona Ofélia Quintas** (79, prompter at the Teatro Maria Vitória for forty-one years), paid for a new one on the Monday and keeps the only key.
+
+**Puzzle II-D: the key.** Goal: be given it. Goes: she hears a rehearsed line before it is spoken, and only gives the key to somebody who stops acting. Police, family, Inês's thesis: refused. (1) The professor drew a small picture on every neighbour's letter box; hers is a shell with a lamp in it (sets `bshell_seen`). (2) The framed photograph by her door, the Maria Vitória in 1951: at the front of the stage, a hood like half a shell, a lamp and a pair of eyes (`bphoto_seen`). (3) With both seen, "Ask about the shell on her letter box": it is the prompter's box. She tells him to say one thing nobody wrote for him, and he does (**alan_of_truth**, no joke): the list, the four names, he is the last, he is frightened. She gives him the new key (`bkey2`) and keeps Ferreira's; **ofelia_shelf** tells the player what the flat wants before they are in it.
+
+Afterwards she can be asked, once each, about her name, Saturday (the "collector" in the morning, the lecture to nobody at midday, the wall that didn't knock back), the night (somebody took the books down one at a time) and his shoes, which didn't squeak; and about the boys at the Parque Mayer. When they come out after the last tape: "Was he good?" (**ofelia_after_1**, once). Older saves that have been in the flat keep it open; one in Chapter III without the spare finds the street door on the latch.
+
+**The flat:**
 
 Full script, objects and myths: `docs/bastos_level.md` (approved). Code: `js/story/bastos.js`.
 
@@ -1105,6 +1114,12 @@ Story state stays as plain flags on F(). The table lists the story flags in the 
 | has_tongue, twin_swapped | Successful swap (III.3)                          | **End of Ch. III** (with founder_order)                 |
 | bkeyTaken          | The spare off Ferreira's key board (II.3b)             | Inês names Bastos in the shop                           |
 | bastos_known       | Inês sees the spare in the shop (II.3b)                | Map pin "Graça · Prof. Bastos"; Inês's hint             |
+| bstreet_open       | The street door in Graça (II.3b)                       | The staircase; the pin leads to the landing             |
+| bshell_seen, bphoto_seen | The letter boxes; the theatre photograph (II.3b) | Together: the right question for Dona Ofélia            |
+| ofelia_met         | Arriving on the landing (II.3b)                        | Her menu; Inês's hints there and in the shop            |
+| ofelia_won         | The shell, and the truth (II.3b)                       | `bkey2` in, `bkey` out; the professor's door; her optional talk |
+| bastos_entered     | In the flat for the first time (II.3b)                 | The pin leads straight into the flat                    |
+| ofelia_after       | Her last lines, once `bastos_done` (II.3b)             | Nothing gated                                           |
 | bastos_m, bastos_case_open | The eight objects with their books (II.3b)     | The recorder                                            |
 | bastos_lessons, bastos_box_seen, bastos_reel_found | The lecture tapes; the empty box; the boat (II.3b) | The last tape                     |
 | bastos_done        | His last tape heard (II.3b)                            | **End of Ch. II**; Tomás's godparent question (III)     |

@@ -307,7 +307,8 @@
       { x: 478, y: 160, rgb: '232,236,242', power: 0.26, reach: 1100, rim: 0.4, shadow: 0.4, floor: [480, 520], height: 700 },
       { x: 975, y: 160, rgb: '232,236,242', power: 0.2, reach: 900, rim: 0.3, floor: [975, 520], height: 700, shadow: false },
     ],
-    entries: { default: [120, 670, 'e'], map: [120, 670, 'e'] },
+    entries: { default: [120, 670, 'e'], map: [120, 670, 'e'], bastos_landing: [120, 670, 'e'] },
+    door: 'door',
     animBack(g, t) {
       S.windowFog(g, t, [400, 45, 160, 232], '236,238,240', 0.16); // the fog moving past both windows
       S.windowFog(g, t + 40, [912, 45, 132, 232], '236,238,240', 0.16);
@@ -329,15 +330,15 @@
         use: () => S.bastosRecorder(), take: () => S.bastosRecorder(),
         items: { ckey: () => S.bastosCaseOpens(), any: 'alan_fail_05' } },
       // the way out on the left edge (a strip along the bottom sat under the inventory bar)
-      { name: 'Leave the flat', rect: [0, 470, 70, 250], at: [60, 682], face: 'w', exit: 'map', entry: 'bastos' },
+      { name: 'Leave the flat', rect: [0, 470, 70, 250], at: [60, 682], face: 'w', exit: 'bastos_landing', entry: 'bastos' },
     ],
     async enter() {
       S.shelfPictures();
       if (!F().bastos_entered) {
         F().bastos_entered = true;
-        G.takeItem('bkey'); // Ferreira's spare opens the door
+        // (Dona Ofélia's key opens the door: js/story/graca.js; she has Ferreira's spare)
         await G.say('narr_bastos_arrive', { offscreen: true });
-        await joke('alan_bastos_door');
+        await joke('alan_bastos_door_2');
         await say('ines_bastos_smell');
       }
     },

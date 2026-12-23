@@ -35,7 +35,7 @@
 
   // ---------------------------------------------------------------- art the engine preloads
   // the room paintings with a 2x upscale (art/bg2x/: engine.js uses them on screens drawn above 1280 px)
-  window.BG2X = ['antiques', 'bastos', 'bedroom', 'bedroom_after_cop', 'bedroom_after_guitar', 'boat', 'cabin', 'cais', 'cistern', 'cold_open', 'convent', 'convent_night', 'ferreira', 'ferreira_drawer', 'ferreira_drawer_empty', 'lavadouro', 'lavadouro_tall_smalltowel', 'lavadouro_tall_notowel', 'map', 'police', 'se_cloister', 'se_cloister_morning', 'se_museum', 'se_store', 'se_tower', 'shop', 'shop_drawer', 'shop_drawer_nomag', 'shop_night', 'shop_nomag', 'street', 'street_night', 'tavern', 'tavern_night', 'tavern_noguitar'];
+  window.BG2X = ['antiques', 'bastos', 'bastos_out', 'bastos_stair', 'bastos_landing', 'bastos_landing_open', 'bedroom', 'bedroom_after_cop', 'bedroom_after_guitar', 'boat', 'cabin', 'cais', 'cistern', 'cold_open', 'convent', 'convent_night', 'ferreira', 'ferreira_drawer', 'ferreira_drawer_empty', 'lavadouro', 'lavadouro_tall_smalltowel', 'lavadouro_tall_notowel', 'map', 'police', 'se_cloister', 'se_cloister_morning', 'se_museum', 'se_store', 'se_tower', 'shop', 'shop_drawer', 'shop_drawer_nomag', 'shop_night', 'shop_nomag', 'street', 'street_night', 'tavern', 'tavern_night', 'tavern_noguitar'];
   window.STILLS = ['still_intro', 'still_bookshop', 'still_madragoa', 'still_maria_sleep', 'still_maria_tile', 'still_maria_list', 'still_maria_water', 'still_maria_dawn',
     'still_newspaper', 'still_1755', 'still_1955_a', 'still_1955_b', 'still_1955_c', 'still_city_morning', 'still_drawer', 'still_shop_after',
     'still_phone', 'still_amalia_box', 'still_tavern_full', 'still_quay_sweater', 'still_abilio_ring', 'still_shelf', 'still_ze_kiss', 'still_ze_bunk', 'still_cop_shelf', 'still_guitar_bed', 'still_cop_bed', 'still_cigarettes'].concat(window.EXTRA_STILLS || []);
@@ -128,6 +128,9 @@
     // Thursday morning: the coffees, the Romans
     // Prof. Bastos's flat, Chapter II (js/story/bastos.js): straight in from the map, Inês along; bastosunlock: Alan brings
     // Ferreira's spare to the shop and Inês names him
+    // his building (js/story/graca.js): from the street with Ferreira's spare; the landing with both clues seen
+    graca: { flags: { ch: 2, heard_machine: true, drawer_open: true, bastos_known: true, vkeyTaken: true, bkeyTaken: true }, room: 'map', pos: [640, 660, 'e'], run: () => { G.giveItem('bkey', true); return G.goRoom('bastos_out', 'map'); } },
+    ofelia: { flags: { ch: 2, heard_machine: true, drawer_open: true, bastos_known: true, vkeyTaken: true, bkeyTaken: true, bstreet_open: true, bshell_seen: true, bphoto_seen: true }, room: 'map', pos: [640, 660, 'e'], run: () => { G.giveItem('bkey', true); return G.goRoom('bastos_landing', 'map'); } },
     bastos: { flags: { ch: 2, heard_machine: true, drawer_open: true, bastos_known: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('bastos', 'map') },
     // the lecture tapes straight away (the collection back on its shelves, the case open)
     bastostapes: { flags: { ch: 2, heard_machine: true, drawer_open: true, bastos_known: true, bastos_entered: true, bastos_shelves: true, bastos_case_open: true, bastos_rec_seen: true,

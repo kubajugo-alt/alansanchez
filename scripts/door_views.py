@@ -39,3 +39,32 @@ l = cv2.resize(cv2.imread(B + 'cabin.jpg')[270:640, 880:1240], (190, 230), inter
 m = np.zeros((190, 190), np.float32); m[:, 8:182] = 1; m = cv2.GaussianBlur(m, (0, 0), 9)[..., None] * np.linspace(1, .35, 190, dtype=np.float32)[:, None, None]
 h[:, 160:350] = h[:, 160:350] * (1 - m) + l * .8 * m
 save('door_below', h)
+
+# Prof. Bastos's building in Graça (js/story/graca.js): the street, the staircase, his flat, and Dona Ofélia's hall, whose open
+# painting has the leaf in it: wallpaper, skirting and the other half of the coat are carried on behind it.
+def graca():
+    sv = lambda n, i, q=88: cv2.imwrite(f'art/layers/{n}.webp', np.clip(i, 0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, q])
+    # the neighbour's hall: opening x 861..1000, y 157..449 (1280 scale); leaf from x 963 on: wallpaper and floor continued behind it
+    im=cv2.imread(B+'bastos_landing_open.jpg').astype(np.float32); x0,x1,y0,y1=1722,2000,320,898; v=im[y0:y1,x0:x1].copy(); h,w=v.shape[:2]
+    lx=1925-x0-6 # leaf's left edge
+    n=w-lx; # paper: a clean piece (right of the lamp, left of the coat), quilted; skirting and floor: columns left of the leaf, mirrored
+    pw=44; px=104; paper=v[20:430,px:px+pw].copy(); hx=v.copy()
+    for i in range(0,n+pw,pw):
+      t=paper if (i//pw)%2 else paper[:,::-1]
+      a0=lx+i; e=min(w,a0+pw)
+      if a0<w: hx[20:430,a0:e]=t[:,:e-a0]
+    hx[0:20,lx:]=hx[20:40,lx:][::-1]
+    hx[430:,lx:]=v[430:,lx-n:lx][:,::-1]
+    tgt=np.linspace(.8,.45,n)[None,:,None]
+    low=cv2.GaussianBlur(hx[:,lx:],(0,0),22); tone=v[:,[lx-70]]; tone=cv2.GaussianBlur(np.repeat(tone,n,1),(0,0),18)
+    hx[:430,lx:]=(hx[:430,lx:]/np.maximum(low[:430],8)*tone[:430])
+    hx[:,lx:]*=tgt/.8*.95
+    cw=46; coat=v[88:432,lx-cw:lx][:,::-1]; al=np.linspace(1,1,cw)[None,:,None]; hx[88:432,lx:lx+cw]=coat*.92
+    v=hx; v[:,:6]=v[:,6:7]*np.linspace(.55,1,6)[None,:,None]; v[-6:]=v[-7:-6]
+    sv('door_ofelia',cv2.GaussianBlur(v,(0,0),.6))
+    f=cv2.imread(B+'bastos.jpg').astype(np.float32)
+    def piece(im,x0,y0,x1,y1,W,H,b,g=1): c=cv2.resize(im[y0*2:y1*2,x0*2:x1*2],(W*2,H*2),interpolation=cv2.INTER_AREA); return cv2.GaussianBlur(c,(0,0),b)*g
+    sv('door_bastos',piece(f,360,30,620,610,126,280,1.2,1.0))
+    s=cv2.imread(B+'bastos_out.jpg').astype(np.float32); sv('door_graca',piece(s,960,230,1100,690,94,330,2.0,1.02))
+    t=cv2.imread(B+'bastos_stair.jpg').astype(np.float32); sv('door_bstair',piece(t,560,150,760,712,80,236,1.4,.62))
+graca()

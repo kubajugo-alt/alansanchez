@@ -7,6 +7,8 @@ Inês names him when Alan brings it to the shop; Chapter II ends only after his 
 and `alan_myth_jewels` (no cream suit yet: "...Somebody in this city would like that."). New: `ines_hint_spares`, and
 `alan_ask_tomas_godparent` (Ch. III: after the tapes, Alan asks Tomás only who stood godparent). The sections below
 still say Chapter III where they were written for it.
+(Since 23 Dec 2026 they come up through the building, `js/story/graca.js`: Dona Ofélia gives Alan the key, and
+`alan_bastos_door_2` replaces `alan_bastos_door`.)
 
 Approved and built (22 Oct): `js/story/bastos.js`, docs/animation_handoff.md entry 61. Two lines changed in the build
 from the approved script: `alan_threaded` says "Grandfather taught me on a Grundig" (Alan's father died when he was

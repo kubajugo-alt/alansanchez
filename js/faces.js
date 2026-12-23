@@ -27080,5 +27080,149 @@ window.FACES = {
   ],
   "eyes": [],
   "ok": true
+ },
+ "ofelia_idle": {
+  "box": [
+   63,
+   39,
+   60,
+   91
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "half",
+   "closed"
+  ],
+  "ok": true
+ },
+ "ofelia_talk": {
+  "box": [
+   117,
+   39,
+   60,
+   91
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "half",
+   "closed"
+  ],
+  "ok": true
+ },
+ "ofelia_listen": {
+  "box": [
+   58,
+   63,
+   65,
+   72
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "ofelia_refuse": {
+  "box": [
+   65,
+   38,
+   59,
+   91
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "half",
+   "closed"
+  ],
+  "ok": true
+ },
+ "ofelia_soft": {
+  "box": [
+   63,
+   39,
+   60,
+   92
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "half",
+   "closed"
+  ],
+  "ok": true
+ },
+ "ofelia_give": {
+  "box": [
+   191,
+   39,
+   61,
+   91
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "half",
+   "closed"
+  ],
+  "ok": true
+ },
+ "ofelia_peek": {
+  "box": [
+   6,
+   41,
+   66,
+   89
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "half",
+   "closed"
+  ],
+  "ok": true
  }
 };
