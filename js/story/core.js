@@ -25,7 +25,7 @@
   S.fix = name => FIXES_ON.includes(name) || /[?&]fixes\b/.test(location.search);
   // who Alan is talking to on a line, when it isn't the last to speak to him and he doesn't call them by name
   // (speech.js addressee): an npc id, or false to keep the way he's facing (he can't look at her)
-  S.LINE_TO = { alan_key_deny_3: false };
+  S.LINE_TO = { alan_key_deny_3: false, alan_mender1_thanks: 'npc_mender1' };
   G.lineTo = id => S.LINE_TO[id];
   G.sayChoice = id => say(id); // dialogue choices get the same staging as scripted lines
   // everyone present can react to a line: S.onLine (Inês's) plus any hooks pushed onto S.listeners
@@ -216,7 +216,9 @@
       back: 'alan_back', backWalk: ['alan_back_walk1', 'alan_back', 'alan_back_walk2', 'alan_back'],
       poses: { pair_unbutton: 'pair_unbutton', pair_kiss: 'pair_kiss', pair_brow: 'pair_brow', button: 'alan_button', undress1: 'alan_undress1', undress2: 'alan_undress2', undress3: 'alan_undress3', undress4: 'alan_undress4', jacket: 'alan_jacket', jump: 'alan_jump', undress1b: 'alan_undress1b', uboot: 'alan_undress_boot', ubelt: 'alan_undress_belt', fling: 'alan_fling', jwink: 'alan_jacket_wink', jgrin: 'alan_jacket_grin', hands: 'alan_hands', climb: 'alan_climb', undress2a: 'alan_undress2a', undress2b: 'alan_undress2b', unbutton: 'alan_undress_unbutton', ujeans: 'alan_undress_jeans', tdown: 'alan_trunks_down', tstep: 'alan_trunks_step', jcrouch: 'alan_jump_crouch', jrise: 'alan_jump_rise', jfall: 'alan_jump_fall', wsurface: 'alan_wash_surface', wash4: 'alan_wash4', wash5: 'alan_wash5', wash6: 'alan_wash6', tron: 'alan_trunks_on', drip: 'alan_drip', snap: 'alan_trunks_snap', dboot: 'alan_dress_boot', dfinal: 'alan_dress_final', swim: 'alan_swim', swim2: 'alan_swim2', swimwave: 'alan_swim_wave', wash1: 'alan_wash1', wash2: 'alan_wash2', wash3: 'alan_wash3', flirt: 'alan_flirt', wink: 'alan_wink', swoon: 'alan_swoon', fluster: 'alan_fluster', reach: 'alan_reach', read: 'alan_read', ring: 'alan_ring', pickup: 'alan_pickup', write: 'alan_write',
         drink: 'alan_drink', wring: 'alan_wring', wobble: 'alan_wobble', untie: 'alan_pull', pull: 'alan_pull', phone: 'alan_phone', cut: 'alan_cutpalm' },
-      sets: { lantern: { idle: 'alan_lantern', talk: ['alan_lantern'], walk: ['alan_lwalk1', 'alan_lantern', 'alan_lwalk2', 'alan_lantern'] } } } },
+      sets: { lantern: { idle: 'alan_lantern', talk: ['alan_lantern'], walk: ['alan_lwalk1', 'alan_lantern', 'alan_lwalk2', 'alan_lantern'],
+        // the lantern is painted only in the side views: with it he keeps to them (no front, back, turn or first-step frames, where it vanished)
+        front: null, back: null, frontWalk: null, backWalk: null, walkStart: null, walkStop: null, viewTurn: null, turnLR: null } } } },
     ines: { scale: 0.93, frames: {
       idle: ['ines', 'ines_idle2'], talk: ['ines_talk', 'ines_talk2'], walk: ['ines_walk1', 'ines_walk2'],
       poses: { free: 'ines_free', steam: 'ines_steam', wrists: 'ines_wrists', block: 'ines_block', float: 'ines_float' },
@@ -359,7 +361,7 @@
       waiting: () => F().drawer_open && !G.has('fkey') && !F().ferreira_open && (F().ch || 1) <= 3, waitText: 'Waiting for the key' },
     { id: 'convent', x: 262, y: 318, text: () => F().ch >= 5 ? 'Convento do Carmo · midnight' : 'Convento do Carmo', open: () => (F().ch2_done && F().ch <= 3) || (F().ledger_found && (F().rui_called || !F().ines_plan)) },
     { id: 'se_museum', x: 828, y: 352, text: 'Sé de Lisboa · museum', open: () => !!F().ines_plan || (F().ch === 3 && !!F().knows_twin) },
-    { id: 'se_tower', x: 870, y: 300, text: 'Sé de Lisboa · bell tower', open: () => F().decoded && F().ch <= 4,
+    { id: 'se_tower', x: 880, y: 262, text: 'Sé de Lisboa · bell tower', open: () => F().decoded && F().ch <= 4,
       go: () => F().ch === 3 && F().vasco_thursday && !F().vasco_cameo ? 'se_cloister' : 'se_tower' }, // Vasco is in the cloister on the way up
     { id: 'antiques', x: 410, y: 440, text: 'Antiguidades Lacerda · Chiado', open: () => F().decoded && !F().has_tongue && (F().chose_chiado || !F().decoded_v6) },
     { id: 'bastos', x: 1010, y: 190, text: 'Graça · Prof. Bastos', open: () => !!F().bastos_known && (F().ch || 1) <= 3 },

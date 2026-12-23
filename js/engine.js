@@ -204,7 +204,8 @@
   // screen; a pose let go comes back when it's wanted (the idle frame meanwhile, as for a pose on its way)
   function evict(keepIds) {
     if (bytes <= MEM) return 0;
-    const keep = new Set([].concat(...keepIds.map(id => roomAssets(id))));
+    // (and whoever can still turn up in it: someone who arrives in the middle of a scene must not come in frame by frame)
+    const keep = new Set([].concat(...keepIds.map(id => roomAssets(id).concat(roomPeople(id, true).ids.flatMap(coreOf).map(k => 'spr:' + k)))));
     if (E.still) for (const k of stillKeys(E.still.name)) keep.add(k);
     const now = performance.now(), old = Object.keys(IMG).filter(k => SRC[k] && !keep.has(k) && now - (usedAt.get(k) || 0) > 8000)
       .sort((a, b) => (usedAt.get(a) || 0) - (usedAt.get(b) || 0));

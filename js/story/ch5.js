@@ -55,6 +55,7 @@
   S.tomasConfession = async function () {
     if (F().confessed) return say(G.has('lantern') || F().bell_lit ? 'tomas_pray' : 'tomas_lantern');
     await say('alan_ask_midnight');
+    const kneel = window.Engine.ensure && !window.FAST && window.SPRITES.tomas_kneel ? window.Engine.ensure(['spr:tomas_kneel']) : null; // (ready for the moment he kneels)
     G.cutscene = true;
     try {
       // the three paintings dissolve one into the next; only the last fades back to the room
@@ -63,6 +64,7 @@
       await S.still('still_1955_c', 'convent_night', () => say('tomas_count', 'tomas_1955_water'), { sepia: true, grain: true, zoom: [1.0, 1.1], cross: true });
     } finally { G.cutscene = false; }
     await say('alan_thanks', 'tomas_lantern', 'gag_tomas', 'gag_alan_tomas');
+    await kneel;
     F().confessed = true; F().has_lantern = true; give('lantern'); sfx('lantern');
     { const tm = G.npc('tomas'); if (tm) tm.set = 'pray'; } // the lantern is Alan's now; Tomás kneels to pray
     if (F().rui_called) await say('rui_nothing');
@@ -368,11 +370,11 @@
         else if (L.kind === 'stir') { k = ease(v / 0.4) * (1 - ease((v - 0.62) / 0.38)) * (v > 0.4 && v < 0.62 ? 0.95 + 0.05 * Math.sin(v * 60) : 1); P.rotAbs = (P.rot + (P.rot2 - P.rot) * ease((v - 0.4) / 0.22)) * ease(v / 0.25); } // up toward his hand, a hesitation turning to the bell, and down
         else if (L.kind === 'ankles') { k = ease(v / 0.45) * (1 - ease((v - 0.8) / 0.2)); sway = v > 0.45 && v < 0.8 ? 1.8 : 1; } // it shivers at his feet
         else if (L.kind === 'throw') { k = ease(v / 0.3) * (1 - ease((v - 0.5) / 0.5)); sway = 1.4; }
-        else if (L.kind === 'drag') { k = ease(v / 0.3) * (1 - ease((v - 0.6) / 0.4)); sway = 1.5; if (L.actor && v > 0.3) { P.rot = Math.atan2(L.actor.x - P.bx, -(P.by - L.actor.y)) * 0.6; } }
+        else if (L.kind === 'drag') { k = ease(v / 0.3) * (1 - ease((v - 0.6) / 0.4)); sway = 1.5; if (L.actor && v > 0.3) { if (P.rot0 == null) P.rot0 = P.rot || 0; P.rot = P.rot0 + (Math.atan2(L.actor.x - P.bx, P.by - L.actor.y) * 0.6 - P.rot0) * ease((v - 0.3) / 0.25); /* leaning over to him */ } }
         else { k = ease(v / 0.25) * (1 - ease((v - 0.8) / 0.2)); sway = 1.3; if (P.ring) P.rot = Math.sin(t * 2) * 0.05; }
         if (!maskPart(oc, t, P, k, sway)) continue;
         any = true;
-        const im = WIMG[P.img], hw = im.naturalWidth * P.s * 0.8, hh = im.naturalHeight * P.s * k + 40;
+        const im = WIMG[P.img], hh = im.naturalHeight * P.s * k + 40, hw = im.naturalWidth * P.s * 0.8 + hh * Math.abs(Math.sin(P.rot || 0));
         box[0] = Math.min(box[0], P.bx - hw - 30); box[2] = Math.max(box[2], P.bx + hw + 30); box[1] = Math.min(box[1], P.by - hh - 30); box[3] = Math.max(box[3], P.by + 10);
         if (k > 0.05) {
           FX.glow(g, P.bx, P.by, 50 * P.s + 20, '120,255,190', 0.16 * k);
@@ -497,7 +499,8 @@
     const ines = G.npc('ines');
     // he doesn't mind: he believes the water is his
     if (!F().lamp_ok) { F().lamp_ok = true; await say('alan_ask_lamp', 'lacerda_lamp_ok'); }
-    G.player.pose = 'reach'; sfx('rope_cut');
+    if (!window.FAST) await G.player.walkTo(1010, 646);
+    G.player.dir = 'e'; G.player.pose = 'reach'; sfx('rope_cut'); // close to her, and turned to her
     await G.wait(window.FAST ? 20 : 700); G.player.pose = null;
     F().ines_free = true; ines.set = null; ines.pose = 'wrists'; ines.def.fixedDir = false;
     await say('ines_free', 'alan_cat');
@@ -781,9 +784,10 @@
     if (S.transition) await S.transition(5, { toBlack: true }); // end of chapter V: the paintings (js/story/transitions.js)
     await G.fade(true);
     F().dawn = true;
-    await G.goRoom('convent', 'map', { instant: true, noEnter: true, noSave: true, pos: [880, 650, 'w'] });
+    await G.goRoom('convent', 'map', { instant: true, noEnter: true, noSave: true, pos: [740, 652, 'w'] });
     Sound.cue('main_theme', { sticky: true }); // (already up since the silence: it carries on)
     const tm = G.npc('tomas'); if (tm) { tm.loop = null; tm.pose = 'kneel'; tm.x = 560; tm.y = 600; }
+    await G.wait(window.FAST ? 20 : 900); // (he is already on his knees when the light comes up)
     await G.fade(false);
     await joke('alan_dawn');
     await S.epilogue();

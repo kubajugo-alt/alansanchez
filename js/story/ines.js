@@ -84,7 +84,7 @@
   };
   setInterval(() => {
     if (window.FAST || !JOBS.length) return;
-    const a = ines(); if (!a) { job = null; return; }
+    const a = ines(); if (!a) { job = null; phase = 'rest'; return; }
     if (a.set || (a.pose && !String(a.pose).startsWith('act_'))) return;   // a scene has her
     if (!quiet() || a.talking || a.engaged) { if (a.walking) a.stop(); if (job) end(a); return; }  // something's happening: drop it, look up
     const now = performance.now();

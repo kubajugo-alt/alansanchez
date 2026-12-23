@@ -6,8 +6,7 @@ window.SPRITES = {
   "h": 720,
   "ax": 193.2,
   "fy": 722.9,
-  "top": 2.9,
-  "facesLeft": true
+  "top": 2.9
  },
  "abilio_idle2": {
   "w": 237,
@@ -15,8 +14,7 @@ window.SPRITES = {
   "h": 720.0,
   "ax": 200.3,
   "fy": 717.1,
-  "top": 2.9,
-  "facesLeft": true
+  "top": 2.9
  },
  "abilio_point": {
   "w": 340,
@@ -1636,8 +1634,7 @@ window.SPRITES = {
   "h": 722.0,
   "ax": 134.0,
   "fy": 724.9,
-  "top": 2.9,
-  "facesLeft": true
+  "top": 2.9
  },
  "lacerda_pass1": {
   "w": 201,
@@ -1687,8 +1684,7 @@ window.SPRITES = {
   "h": 721.0,
   "ax": 208.1,
   "fy": 723.9,
-  "top": 2.9,
-  "facesLeft": true
+  "top": 2.9
  },
  "lacerda_talk4": {
   "w": 220,
@@ -1696,8 +1692,7 @@ window.SPRITES = {
   "h": 720.0,
   "ax": 130.7,
   "fy": 723.9,
-  "top": 2.9,
-  "facesLeft": true
+  "top": 2.9
  },
  "lacerda_walk1": {
   "w": 354,
@@ -3254,8 +3249,7 @@ window.SPRITES = {
   "h": 720,
   "ax": 160.7,
   "fy": 723.1,
-  "top": 3.1,
-  "facesLeft": true
+  "top": 3.1
  },
  "rui_coffees": {
   "w": 371,
@@ -3279,8 +3273,7 @@ window.SPRITES = {
   "h": 720.0,
   "ax": 173.8,
   "fy": 728.3,
-  "top": 3.1,
-  "facesLeft": true
+  "top": 3.1
  },
  "rui_idle3": {
   "w": 314,
@@ -3288,8 +3281,7 @@ window.SPRITES = {
   "h": 720.0,
   "ax": 170.4,
   "fy": 733.6,
-  "top": 3.1,
-  "facesLeft": true
+  "top": 3.1
  },
  "rui_idle4": {
   "w": 244,
@@ -3297,8 +3289,7 @@ window.SPRITES = {
   "h": 720.0,
   "ax": 141.9,
   "fy": 723.1,
-  "top": 3.1,
-  "facesLeft": true
+  "top": 3.1
  },
  "rui_smoke": {
   "w": 280,
@@ -3330,8 +3321,7 @@ window.SPRITES = {
   "h": 719.0,
   "ax": 186.5,
   "fy": 715.0,
-  "top": 3.1,
-  "facesLeft": true
+  "top": 3.1
  },
  "rui_talk4": {
   "w": 331,
@@ -3339,8 +3329,7 @@ window.SPRITES = {
   "h": 719.0,
   "ax": 174.0,
   "fy": 715.0,
-  "top": 3.1,
-  "facesLeft": true
+  "top": 3.1
  },
  "tomas": {
   "w": 339,

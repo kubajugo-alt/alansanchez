@@ -204,7 +204,8 @@ body.calm #title { animation: none; }
 .doc-table th { font-family: 'IM Fell English', serif; font-size: 1.1em; color: #3a2414; }
 .doc-table .circled { border: 2px solid rgba(160,30,30,0.7); border-radius: 50%; }
 .doc-label { position: absolute; left: 0; right: 0; text-align: center; font: 700 1.6em 'Cinzel', serif; color: #e9d29a; text-shadow: 0 2px 6px #000; letter-spacing: 0.12em; }
-.doc-engrave { position: absolute; left: 0; right: 0; top: 44%; text-align: center; font: 700 2.4em 'Cinzel', serif; letter-spacing: 0.25em; color: rgba(40,30,15,0.85); text-shadow: 1px 1px 0 rgba(255,230,170,0.45), -1px -1px 0 rgba(0,0,0,0.5); }
+/* on the bronze only: the bell's edge is at about 76% of the painting */
+.doc-engrave { position: absolute; left: 2%; right: 24%; top: 44%; text-align: center; white-space: nowrap; font: 700 2.1em 'Cinzel', serif; letter-spacing: 0.12em; color: rgba(34,24,10,0.92); text-shadow: 1px 1.5px 0 rgba(255,236,184,0.9), -1px -1px 0 rgba(0,0,0,0.65); }
 .doc-tags { position: absolute; inset: 0; }
 .doc-tags span { position: absolute; font: 700 1.05em 'Special Elite', monospace; color: #3a2a10; background: #d9c07a; border-radius: 3px; padding: 0.05em 0.35em; transform: rotate(-4deg); box-shadow: 1px 2px 3px rgba(0,0,0,0.5); }
 /* Prof. Bastos's flat (js/story/bastos.js): the collection and its books; the recorder */

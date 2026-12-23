@@ -146,7 +146,7 @@
   S.openRecorder = function () {
     return new Promise(resolve => {
       let hand = null, onLeft = null, head = false, right = false, wrong = 0;
-      const lastReel = () => F().bastos_reel_found && !F().bastos_done;
+      const lastReel = () => F().bastos_lessons && F().bastos_reel_found && !F().bastos_done; // (found early, it waits in his pocket: lesson one is heard first)
       const show = msg => {
         rec.querySelector('.r1').style.display = onLeft ? '' : 'none';
         rec.querySelector('.t').style.display = right ? '' : head ? '' : 'none';
@@ -248,8 +248,7 @@
     if (L.includes(key)) return;
     L.push(key); G.toast('Notebook updated'); sfx('page');
   };
-  S.seaPages = () => (F().sea || []).length ? [{ img: 'close:paper_aged', cls: 'doc-hand', html: `<p style="font-family:'IM Fell English',serif;text-align:center">The Sea</p>` +
-    SEA.filter(([k]) => F().sea.includes(k)).map(([, t]) => `<p style="font-size:0.85em">· ${t}</p>`).join('') }] : [];
+  S.seaPages = () => (F().sea || []).length ? S.listPages('The Sea', SEA.filter(([k]) => F().sea.includes(k)), 3) : [];
 
   // ---------------------------------------------------------------- Inês, in the flat and in the shop
   S.bastosHint = function () {

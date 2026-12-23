@@ -18,12 +18,12 @@
       S.drawWring(g, t); // behind the two of them: their hands hold it
       for (const [x, w] of [[220, 160], [420, 170], [640, 170], [860, 150]]) FX.wisps(g, t + x, x + w / 2, 395, { n: 4, rise: 110, spread: 40, a: 0.07, size: 30, speed: 0.12 }); // steam off the basins
       FX.wisps(g, t, 1040, 470, { n: 4, rise: 90, spread: 30, a: 0.06, size: 26, speed: 0.1 });
-      FX.drips(g, t, [[1222, 470, 412, 2.6]], '220,235,240');
+      FX.drips(g, t, [[1180, 444, 412, 2.6]], '220,235,240');
       // light moving on the water: the long row of basins (a thin strip below their rims) and the big tank
       // (only while there's no water loop: js/story/sea.js, drawn in animBack)
       if (!S.seaOn('lavadouro')) {
         g.save(); g.globalAlpha = 0.55; FX.water(g, t, 180, 381, 880, 10, '190,205,210'); g.restore();
-        g.save(); g.globalAlpha = 0.8; g.beginPath(); g.rect(880, 474, 350, 38); g.clip(); FX.water(g, t * 0.8, 880, 476, 350, 34, '200,214,220'); g.restore();
+        g.save(); g.globalAlpha = 0.8; g.beginPath(); g.moveTo(905, 413); g.lineTo(1110, 408); g.lineTo(1225, 440); g.lineTo(1215, 447); g.lineTo(935, 447); g.closePath(); g.clip(); FX.water(g, t * 0.8, 900, 408, 330, 40, '200,214,220'); g.restore();
       }
       FX.drips(g, t, [[1128, 690, 532, 1.4]], '210,225,230'); // the tank's overflow into its puddle
       g.save(); g.globalAlpha = 0.3; g.beginPath(); g.rect(660, 520, 150, 110); g.clip(); FX.water(g, t * 0.6, 660, 520, 150, 110, '255,215,150'); g.restore(); // the lamp on the wet floor
@@ -54,7 +54,7 @@
         talkFrames: ['npc_washer1_giggle', 'npc_washer1_laugh', 'npc_washer1_gossip'], poses: { howl: 'npc_washer1_howl', peek: 'npc_washer1_peek' } },
       { id: 'npc_laundry', name: 'Woman with the washing', x: 175, y: 560, h: 236, look: 'alan_npc_laundry', talk: () => S.laundryTalk(), idleHold: [5, 10], variantHold: [2.5, 4.5], // under the hanging sheets
         frames: ['npc_laundry', 'npc_laundry_peg', 'npc_laundry_shake', 'npc_laundry_glance', ['npc_laundry_shake', 'npc_laundry_peg', 'npc_laundry']],
-        talkFrames: ['npc_laundry_talk1', 'npc_laundry_talk2', 'npc_laundry_talk3'], poses: { sniff: 'npc_laundry_sniff', mutter: 'npc_laundry_mutter', smirk: 'npc_laundry_smirk' } },
+        talkFrames: ['npc_laundry_talk1', 'npc_laundry_talk2', 'npc_laundry_talk3'], },
       { id: 'npc_washer2', name: 'Odete', x: 500, y: 476, h: 196, look: 'alan_npc_washers', idleHold: [6, 12], variantHold: [2.4, 4.5], talk: () => S.washersBath(),
         frames: ['npc_washer2', 'npc_washer2_scrub2', 'npc_washer2_slap', 'npc_washer2_b', 'npc_washer2_wring', 'npc_washer2_hips'],
         talkFrames: ['npc_washer2_cackle', 'npc_washer2_beckon', 'npc_washer2_giggle'], poses: { wheeze: 'npc_washer2_wheeze', wink: 'npc_washer2_wink' } },
@@ -143,9 +143,9 @@
   // its own thrown path, drawn as a short streak along its flight with a soft dark edge (painted, not dotted); for a
   // big one (the cannonball, s 1) a column of white water that rises and falls back, and spray; droplets that come
   // down on the water make their own little rings; foam rings spread over the surface, flat as the water lies.
-  // S.splashAt(x, y, s): s from 0.25 (a hand slapping the water) to 1 (a man landing in it). Seeded: the same each time.
+  // S.bathSplashAt(x, y, s): s from 0.25 (a hand slapping the water) to 1 (a man landing in it). Seeded: the same each time.
   const SPLASH_G = 1100; // px/s², a droplet's fall at this scale
-  S.splashAt = function (x, y, s) {
+  S.bathSplashAt = function (x, y, s) {
     let seed = Math.round(x * 7 + y * 13 + s * 1000);
     const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
     const n = Math.round(30 + 90 * s), drops = [];
@@ -163,7 +163,7 @@
   S.drawSplash = function (g, t) {
     S.drawShorts(g); S.drawSwimWater(g, t);
     if (!splash) return;
-    if (!splash.drops) { const o = splash; S.splashAt(o.x, o.y, 0.8); splash.t0 = o.t0; } // the old scene's splashes
+    if (!splash.drops) { const o = splash; S.bathSplashAt(o.x, o.y, 0.8); splash.t0 = o.t0; } // the old scene's splashes
     const sp = splash, T0 = (performance.now() - sp.t0) / 1000, s = sp.s, life = 0.9 + 0.9 * s;
     if (T0 > life + 0.6) { splash = null; return; }
     g.save(); g.lineCap = 'round';
@@ -376,7 +376,10 @@
     const CORNER = { x: 805, y: 684 };
     const SEAT = { x: 910, y: 615, h: 360 };      // sitting on the front rim: the painting's seat (row 400, 100 px right of its anchor) on the rim's top, y 452              // on the tank's front-left corner (its outline stops at y 680) // where they land: just in front of where he climbs out (x 770, y 650)
     await G.busy(async () => {
-      await say('alan_bath_1');
+      // the whole undressing, painting by painting, ready before it starts (asked for as he speaks): one still on its way
+      // showed him dressed for a moment
+      const art = window.Engine.ensure && !window.FAST ? window.Engine.ensure(Object.keys(window.SPRITES).filter(k => /^alan_bn_|^(npc_washer1|npc_washer2|npc_laundry|celeste)_shock$/.test(k)).map(k => 'spr:' + k)) : null;
+      await say('alan_bath_1'); await art;
       p.dir = 'e';
       // every painting dissolves into the next (the user: "a smooth crossfade between the frames"); off at the end
       p.crossFadeAll(0.16);
@@ -424,8 +427,10 @@
         }
       }
       // where the walk ended: the waist-up paintings at his size there, their cut just under the far rim
+      p.crossFadeAll(0); // (a straight cut here: dissolving, the walking figure showed standing on the rim)
       p.dir = 'e'; p.x = BEHIND.x; p.y = BEHIND.y; p.h = BEHIND.h; p.sink = 0.0001; p.pose = 'alan_bn_reach'; // reaching down to them
-      await T(900);
+      for (let i = 0; i < 12 && p.cur !== 'alan_bn_reach'; i++) await T(60); // (until the cut is really on screen, on a slow machine too)
+      p.crossFadeAll(0.16); await T(780);
       p.pose = 'alan_bn_x_raise'; await T(IB);                           // straightening up, the boxers at his shoulder
       p.pose = 'alan_bn_fling';
       await T(300);
@@ -448,7 +453,7 @@
         if (u > 0.5) onTank = true; // coming down over the water: the tank no longer hides him
         await G.wait(16);
       }
-      sfx('splash'); S.splashAt(TANK.x, TANK.y, 1); swimmer = { y: TANK.y }; onTank = false; // in: the ring round him
+      sfx('splash'); S.bathSplashAt(TANK.x, TANK.y, 1); swimmer = { y: TANK.y }; onTank = false; // in: the ring round him
       const s0 = performance.now(), sms = window.FAST ? 20 : 260;
       for (let u = 0; u < 1;) { u = Math.min(1, (performance.now() - s0) / sms); p.sink = 0.6 * u * u; await G.wait(16); }
       p.visible = false; p.sink = 0.0001; // (no floor shadow on the water)
@@ -462,14 +467,14 @@
           ['alan_bn_splash', 1000, true], ['alan_bn_x_wipe', IB]]; // the board's order and mirrors, an in-between after each
         while (on) {
           const [k, ms, flip] = SWIM[i % SWIM.length]; p.dir = flip ? 'w' : 'e'; p.pose = k;
-          if (k === 'alan_bn_splash') { sfx('splash', 0.12); S.splashAt(p.x + 25, TANK.y, 0.3); } // water thrown up at his face
+          if (k === 'alan_bn_splash') { sfx('splash', 0.12); S.bathSplashAt(p.x + 25, TANK.y, 0.3); } // water thrown up at his face
           await T(ms); i++;
         }
       })();
       await say('narr_bath');
       on = false; await T(60);
       // hands on the near rim, pushing himself up to get out (his body in the water 40 px above them)
-      p.dir = 'e'; p.x = RIM.x; p.y = RIM.y; swimmer = { y: RIM.water }; p.pose = 'alan_bn_rim'; sfx('splash', 0.3); S.splashAt(RIM.x, RIM.water, 0.35);
+      p.dir = 'e'; p.x = RIM.x; p.y = RIM.y; swimmer = { y: RIM.water }; p.pose = 'alan_bn_rim'; sfx('splash', 0.3); S.bathSplashAt(RIM.x, RIM.water, 0.35);
       await T(800);
       p.pose = 'alan_bn_x_haul'; await T(IB + 200);                      // up on locked arms
       await G.fade(true);
@@ -535,9 +540,7 @@
       await say('alan_laundry_thanks');
     }
   };
-  // the woman under the sheets: a sniff for the remark, muttering over the pegs the second time
-  Object.assign(S.LINE_POSE, { laundry_remark: ['npc_laundry', 'sniff'], laundry_remark_2: ['npc_laundry', 'mutter'] });
-  Object.assign(S.REACT, { washer1_bath_1: (S.REACT.washer1_bath_1 || []).concat([['npc_laundry', 'npc_laundry_glance']]), alan_washers_2: (S.REACT.alan_washers_2 || []).concat([['npc_laundry', 'npc_laundry_smirk']]) });
+  Object.assign(S.REACT, { washer1_bath_1: (S.REACT.washer1_bath_1 || []).concat([['npc_laundry', 'npc_laundry_glance']]), alan_washers_2: (S.REACT.alan_washers_2 || []).concat([['npc_laundry', 'npc_laundry_glance']]) });
   S.laundryTalk = async function () {
     if (!F().bathed) return say('alan_npc_laundry');
     if (!F().laundry_remark) return S.laundryRemark();
@@ -694,6 +697,7 @@
     });
     g.restore();
   };
+  let dark = null; // the unlit workshop's darkness, with the door's light left out of it
   ROOMS.ferreira = {
     door: 'door', // the sound between rooms (engine/rooms.js passSound)
     name: 'Relojoaria Ferreira', bg: 'ferreira', bgs: ['ferreira_drawer', 'ferreira_drawer_empty'],
@@ -729,13 +733,16 @@
     // unlit, the workshop is black but for the grey light at the door
     animFg(g, t) {
       if (lit()) { FX.motes(g, t, 300, 250, 500, 300, 20, '255,210,150'); return; }
-      g.save(); g.fillStyle = 'rgba(4,4,8,0.9)'; g.fillRect(0, 0, 1280, 720);
+      // (the dark is made on its own canvas: the light is a hole in the darkness, not in the picture under it)
+      if (!dark) {
+      dark = document.createElement('canvas'); dark.width = 1280; dark.height = 720;
+      const g = dark.getContext('2d');
+      g.fillStyle = 'rgba(4,4,8,0.84)'; g.fillRect(0, 0, 1280, 720);
       g.globalCompositeOperation = 'destination-out';
-      const gr = g.createRadialGradient(1140, 360, 20, 1140, 360, 420); gr.addColorStop(0, 'rgba(0,0,0,0.85)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      const gr = g.createRadialGradient(1140, 400, 20, 1140, 400, 480); gr.addColorStop(0, 'rgba(0,0,0,0.95)'); gr.addColorStop(0.35, 'rgba(0,0,0,0.75)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
       g.fillStyle = gr; g.fillRect(0, 0, 1280, 720);
-      const g2 = g.createRadialGradient(523, 380, 4, 523, 380, 90); g2.addColorStop(0, 'rgba(0,0,0,0.5)'); g2.addColorStop(1, 'rgba(0,0,0,0)');
-      g.fillStyle = g2; g.fillRect(0, 0, 1280, 720);
-      g.restore();
+      }
+      g.drawImage(dark, 0, 0, 1280, 720);
     },
     hotspots: [
       { name: 'Oil lamp', rect: [500, 330, 50, 80], at: [560, 640], face: 'n', look: () => say(lit() ? 'narr_look_workbench' : 'narr_look_oillamp'),

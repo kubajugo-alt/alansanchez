@@ -25,7 +25,7 @@
     name: 'Cais do Sodré', bg: 'cais', music: () => F().ze_saved ? { id: 'quay_cais_do_sodre', vol: 'low' } : 'quay_cais_do_sodre', // after 18:25, low ambience: 'harbour', floor: 'cobble',
     fog: 0.34, fogRGB: '200,205,210',
     // clear of the crate stack, and of the fishwife's stool, the big bollard and the menders' crates: round the front of them
-    walk: [[150, 462], [500, 456], [522, 466], [522, 598], [548, 606], [548, 713], [960, 713], [960, 652], [1119, 720], [0, 720], [0, 604], [150, 596]], // (down to the frame's edge, so the strip in front of the menders is wide enough to walk)
+    walk: [[150, 462], [500, 456], [522, 466], [522, 598], [548, 606], [620, 606], [620, 640], [548, 640], [548, 713], [960, 713], [960, 652], [1119, 720], [0, 720], [0, 604], [150, 596]], // (down to the frame's edge, so the strip in front of the menders is wide enough to walk)
     scale: [460, 222, 716, 420],
     light: { ambient: 'rgb(170,175,185)', base: 0.78 },
     lights: [
@@ -63,13 +63,13 @@
     ],
     animFg(g, t) { if (F().ch === 4 && F().harbour) { /* clock overlay is HTML */ } },
     npcs: [
-      { id: 'celeste', x: 360, y: 556, dir: 'e', set: 'basket', name: 'Dona Celeste', look: 'narr_look_celeste', talk: () => S.talkCelesteQuay(),
+      { id: 'celeste', x: 360, y: 556, dir: 'e', set: 'basket', turns: true, at: [235, 606], face: 'e', name: 'Dona Celeste', look: 'narr_look_celeste', talk: () => S.talkCelesteQuay(),
         items: { tidecard: () => say('celeste_hint_ze'), any: 'alan_fail_06' } },
     ],
     ambient: [
       { id: 'npc_mender1', name: 'Fisherman mending nets', frames: ['npc_mender1', 'npc_mender1_b'], talkFrames: ['npc_mender1_talk', 'npc_mender1'], talk: () => F().ze_saved ? say('mender1_after') : S.chat('chat_mender1', ['mender1_talk_1'], ['mender1_talk_2'])(), x: 650, y: 712, h: 290, look: 'alan_npc_menders' },
       { id: 'npc_mender2', name: 'Fisherman mending nets', frames: ['npc_mender2', 'npc_mender2_b'], idleHold: [5, 11], variantHold: [2, 4], talkFrames: ['npc_mender2_talk', 'npc_mender2'], talk: () => F().ze_saved ? say('mender2_after') : S.chat('chat_mender2', ['mender2_talk_1', 'alan_mender2_1'], ['mender2_talk_2'])(), x: 835, y: 714, h: 292, look: 'alan_npc_menders' },
-      { id: 'npc_fish', name: 'Fishwife', frames: ['npc_fish', 'npc_fish_b'], talkFrames: ['npc_fish_b', 'npc_fish'], talk: () => S.fishTalk(), x: 485, y: 592, h: 282, at: [540, 648], face: 'w', look: 'alan_npc_fish' }, // at the right end of her stall: the walkway drops away beyond it
+      { id: 'npc_fish', name: 'Fishwife', frames: ['npc_fish', 'npc_fish_b'], talkFrames: ['npc_fish_b', 'npc_fish'], talk: () => S.fishTalk(), x: 485, y: 592, h: 282, at: [598, 624], face: 'w', look: 'alan_npc_fish' }, // past the right end of her stall, across the crate from her
     ],
     hotspots: [
       { name: 'Harbour clock', rect: [224, 30, 96, 525], look: 'narr_look_harbourclock' },
@@ -101,7 +101,7 @@
     await G.wait(window.FAST ? 20 : 600);
     await say('mender1_shush', 'fish_huff');
     await G.wait(window.FAST ? 20 : 900);
-    const m = G.npc('npc_mender1'); if (m) p.dir = m.x > p.x ? 'e' : 'w';
+    const m = G.npc('npc_mender1'); if (m) { window.Engine.lastPartner = m; p.dir = m.x > p.x ? 'e' : 'w'; } // (his thanks are for the old man, not for her)
     await say('alan_mender1_thanks', 'mender1_nothing');
   };
   S.talkCelesteQuay = async function () {
@@ -139,7 +139,7 @@
   };
 
   // ================================================================ THE MARIA FÉ (deck)
-  const PULL_AT = [167, 620]; // Alan's feet when hauling the mooring line: his fists sit on the painted rope
+  const PULL_AT = [290, 680]; // Alan's feet when hauling the mooring line: his fists sit on the painted rope
   ROOMS.boat = {
     name: 'The Maria Fé', bg: 'boat', music: 'ze_boat_deck', // the race to 18:25 ambience: 'boat', floor: 'wood',
     layers: [{ img: 'boat_noline', x: 0, y: 0, full: true, when: () => F().line_free || F().ze_awake }],
@@ -149,14 +149,14 @@
       { y: 694, polys: [[[1206, 580], [1280, 560], [1280, 700], [1220, 694]]] },                                       // green float
     ],
     fog: 0.3, fogRGB: '200,205,210',
-    walk: [[150, 614], [1060, 606], [1230, 716], [60, 716]], // in front of the hatch, clear of the baskets
+    walk: [[312, 612], [1060, 606], [1230, 716], [218, 716]], // inside her rail, in front of the hatch, clear of the baskets
     scale: [578, 400, 716, 470],
     light: { ambient: 'rgb(165,170,180)', base: 0.78 },
     lights: [
       { x: 1184, y: 267, rgb: '255,190,110', kind: 'flame', seed: 2, glow: 80, ga: 0.35, power: 0.5, reach: 700, floor: [1150, 600], height: 300 },
       { x: 600, y: 80, rgb: '210,215,222', power: 0.22, reach: 1200, rim: 0.3, shadow: 0.35, floor: [600, 500], height: 900 },
     ],
-    entries: { default: [240, 650, 'e'], cais: [240, 650, 'e'], cabin: [560, 620, 's'] },
+    entries: { default: [335, 660, 'e'], cais: [335, 660, 'e'], cabin: [560, 620, 's'] },
     // the whole deck rocks gently at its mooring
     sway: t => Math.sin(t * 0.7) * 0.004 + Math.sin(t * 0.31 + 1) * 0.0015, // the deck on a slow swell
     anim(g, t) {
@@ -190,7 +190,7 @@
       { name: 'Mooring line', rect: [0, 341, 280, 200], at: PULL_AT, face: 'w', look: 'narr_look_line',
         use: () => S.mooring(), take: () => S.mooring() },
       { name: "Ship's bell", rect: [855, 238, 40, 46], get at() { return F().ze_awake && !F().ze_in_cabin ? [795, 612] : [900, 610]; }, face: 'n', look: 'narr_look_shipbell', use: async () => { sfx('ship_bell', 0.8); await say('alan_ring_shipbell'); } }, // beside Zé when he stands under it, not inside him
-      { name: 'Back to the quay', rect: [0, 540, 130, 176], at: [110, 690], exit: 'cais', entry: 'boat' },
+      { name: 'Back to the quay', rect: [0, 540, 130, 176], at: [245, 700], exit: 'cais', entry: 'boat' },
     ],
     async enter() {
       if (F().ch >= 4) await S.ensureTideCard();
@@ -233,7 +233,9 @@
     }
     await G.wait(window.FAST ? 20 : 900); p.pose = null;
     F().line_free = true; ropeT0 = performance.now(); sfx('mooring');
-    await G.wait(window.FAST ? 20 : 1500); sfx('boat_creak', 0.8);
+    // Zé, before he bursts out: he isn't one of the room's people until he wakes, so his paintings may have been let go
+    const E = window.Engine, zeArt = E.ensure && !window.FAST ? E.ensure(Object.keys(window.SPRITES).filter(k => /^ze(_burst|_talk2?|_walk6_.*)?$/.test(k)).map(k => 'spr:' + k)) : null;
+    await G.wait(window.FAST ? 20 : 1500); await zeArt; sfx('boat_creak', 0.8);
     await joke('alan_untied');
     await G.wait(window.FAST ? 20 : 400); sfx('hatch_slam');
     F().ze_awake = true; G.refreshNpcs();
@@ -277,7 +279,7 @@
       // the lantern swings against the roll, its flame with it (scripts/repaint_install.py)
       { img: 'cabin_lantern_under', x: 190, y: 152, k: 0.5 },
       { img: 'cabin_lantern', x: 197, y: 160, k: 0.5, pivot: [221, 163], swing: t => -2 * Math.sin(t * 0.7), over: (g, t) => FX.flame(g, t, 221, 234, 10, 4) }],
-    animFg(g, t) { S.drawStrike(g, t); },
+    animFg(g, t) { if (!S.strikeSettled()) S.drawStrike(g, t); },
     animBack(g, t) {
       FX.sway(g, G.bgImage(), [738, 165, 122, 225], t * 0.44, 1.4, 0); // the oilskins swinging with the swell
       g.save(); g.beginPath(); g.arc(695, 206, 28, 0, 7); g.clip(); S.windowFog(g, t, [665, 176, 60, 60], '215,220,228', 0.2); g.restore(); // fog past the porthole
@@ -296,6 +298,7 @@
     ],
     entries: { default: [520, 620, 'e'], boat: [520, 620, 'e'] },
     anim(g, t) {
+      if (S.strikeSettled()) S.drawStrike(g, t); // the pieces on the floor, under their feet
       FX.drips(g, t, [[520, 560, 140, 6.2]], '190,200,210'); // rain dripping through the hatch
       if (!F().ze_saved) {
         // the puddle spreads uphill, and the tile glows faintly
@@ -313,7 +316,7 @@
       { name: 'Tile on the bunk', rect: [1100, 480, 90, 50], at: [800, 650], face: 'e', when: () => !F().ze_saved && !F().tile_held, look: 'narr_look_bunktile',
         take: async () => { F().tile_held = true; give('bunktile'); await say('alan_take_tile'); },
         items: { sanches_fragment: 'alan_fragment_tile' } }, // never rung: nothing happens, nothing is used up
-      { name: 'Hammer', rect: [130, 330, 120, 50], at: [420, 620], face: 'w', look: 'narr_look_hammer',
+      { name: 'Hammer', rect: [22, 382, 142, 48], at: [420, 620], face: 'w', look: 'narr_look_hammer',
         take: () => S.hammerTile(), use: () => S.hammerTile(), items: { bunktile: () => S.hammerTile() } },
       { name: 'Bunk', rect: [832, 340, 448, 380], look: () => say(F().ze_saved ? 'narr_look_cabin' : F().tile_held ? 'alan_tile_pocket' : 'narr_look_bunktile'),
         items: { tongue: () => F().tile_held ? say('alan_tile_pocket') : S.breakTile(), bunktile: () => say('alan_fail_04') } },
@@ -334,6 +337,7 @@
   let strike = null;
   const T = ms => G.wait(window.FAST ? 20 : ms);
   const tileSpot = () => { const p = G.player; return [p.x + (p.dir === 'w' ? -70 : 70), p.y - 4]; };
+  S.strikeSettled = () => !!strike && !!strike.broken && performance.now() - strike.t0 > 700;
   S.drawStrike = function (g, t) {
     if (!strike) return;
     const [x, y] = strike.at, k = (performance.now() - strike.t0) / 1000;
@@ -348,9 +352,12 @@
     } else {
       // shards skitter out, and the sea it held runs away between the boards
       for (let i = 0; i < 14; i++) {
-        const a = i * 2.39, d = Math.min(1, k * 1.6) * (30 + (i * 17) % 60);
-        g.fillStyle = i % 3 ? '#eef2f6' : '#1f4fa8';
-        g.save(); g.translate(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.35); g.rotate(a + k * 3); g.fillRect(-5, -3, 10, 6); g.restore();
+        // each a broken piece of its own shape, spinning as it flies, still and flat on the boards once it lands
+        const a = i * 2.39, d = Math.min(1, k * 1.6) * (30 + (i * 17) % 60), r = 4 + (i * 7) % 5, n = 3 + i % 3;
+        g.fillStyle = i % 3 ? '#b9b3a6' : '#2a4678'; g.strokeStyle = 'rgba(20,12,8,0.6)'; g.lineWidth = 1;
+        g.save(); g.translate(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.35); g.scale(1, 0.42); g.rotate(a + Math.min(k, 0.6) * 3);
+        g.beginPath(); for (let j = 0; j < n; j++) { const b = (j + ((i * 5 + j * 3) % 4) * 0.12) * 2 * Math.PI / n, q = r * (0.75 + ((i * 3 + j * 5) % 5) * 0.12); g[j ? 'lineTo' : 'moveTo'](Math.cos(b) * q, Math.sin(b) * q); }
+        g.closePath(); g.fill(); g.stroke(); g.restore();
       }
       if (k < 1.5) { g.globalAlpha = 0.5 * (1 - k / 1.5); g.fillStyle = '#9cc4ff'; g.beginPath(); g.ellipse(x, y, 30 + k * 90, 8 + k * 20, 0, 0, 7); g.fill(); }
     }
@@ -395,15 +402,18 @@
     Sound.cue(null, { xf: 3 }); // then only the boat: water and timber
     await say('alan_turned', 'ze_knew', 'alan_two_sentences');
     await S.romance();
-    if (S.flingBeat) await S.flingBeat(3);
     const ze = G.npc('ze');
+    if (S.flingBeat) await S.flingBeat(3, true);
+    // back from the dark at arm's length, facing each other: what he gives, he gives to Alan
+    if (ze) { ze.x = 680; ze.y = 640; ze.dir = 'e'; p.x = 818; p.y = 642; p.dir = 'w'; }
+    if (S.flingBeat) await G.fade(false);
     // a moment with his mother's photograph on the bulkhead (in both content modes)
     if (ze) {
       const fixed = ze.def.fixedDir; ze.def.fixedDir = true; ze.dir = 'e';
       await G.wait(window.FAST ? 20 : 1600);
       await say('ze_photo');
       await G.wait(window.FAST ? 20 : 700);
-      ze.def.fixedDir = fixed; ze.dir = 'w';
+      ze.def.fixedDir = fixed; ze.dir = p.x > ze.x ? 'e' : 'w';
     }
     ze.pose = 'give';
     await say('ze_knife'); give('knife'); ze.pose = null;

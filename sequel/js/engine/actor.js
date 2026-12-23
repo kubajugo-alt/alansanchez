@@ -326,7 +326,7 @@
     frameKey() {
       const k = this.rawKey(), ok = f => f && E.SPRITES[f] && IMG['spr:' + f];
       if (k && !ok(k) && E.SPRITES[k] && E.want) E.want('spr:' + k, true); // a pose still on its way: fetch it next
-      const F = this.F, key = ok(k) ? k : arr(F.idle).concat(arr(F.talk)).find(ok) || k;
+      const F = this.F, key = ok(k) ? k : arr(F.idle).concat(arr(F.talk)).find(ok) || (ok(this.cur) ? this.cur : k); // (a set whose paintings aren't in yet: the frame he's in stays)
       return window.FAST ? key : this.between(key, ok);
     }
     // In-betweens (frames.inbetween: { 'from>to': [frame, ...] }, played backwards for 'to>from'): a big
@@ -682,7 +682,7 @@
       const feetBy = -U.y, hipBy = Math.max(1, Math.round(Math.min(feetBy, feetBy + waistDrop(sp) * h / sp.h - h * 0.47))); // (a waist-up painting: from its cut)
       const X0 = this.x + U.x, Y0 = this.y + U.y + sinkPx;
       g.save();
-      if (sinkPx) { g.beginPath(); g.rect(0, 0, W, this.y); g.clip(); }
+      if (sinkPx) { g.beginPath(); g.rect(0, 0, W, this.clipY || this.y); g.clip(); } // (clipY: a rim that cuts him wherever his own feet are)
       if (this.rot) { const cy = this.y - h * 0.5; g.translate(this.x, cy); g.rotate(this.rot); g.translate(-this.x, -cy); } // a figure in the air (Inês thrown)
       // the painting is drawn through a mesh that bends with the figure: breath, sway, head, steps
       const still = (x, y) => [x, y]; // a combined sprite goes through the light pass unbent

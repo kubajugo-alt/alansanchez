@@ -37,7 +37,7 @@
     bgFn: () => visitor === 'cop_bed' ? 'bedroom_after_cop' : visitor === 'guitar_floor' ? 'bedroom_after_guitar' : 'bedroom', noSave: true, music: { id: 'alan_theme', vol: 'quiet' }, ambience: 'shop', floor: 'wood',
     walk: [[330, 500], [860, 500], [1010, 716], [120, 716]], // between the bookshelf and the bed
     // Alan and his visitor are shown as painted here: no room light, rims or cast shadows over them
-    get unlit() { return visitor ? /^(pair_|cop_|guitar_|alan)/ : /^pair_guitar_/; },
+    get unlit() { return visitor ? /^(pair_|cop_|guitar_|duarte_|alan)/ : /^pair_guitar_/; },
     scale: [490, 400, 716, 500],
     light: { ambient: 'rgb(205,180,150)', base: 0.8, rim: 'rgba(255,210,160,0.25)', rimSide: 1 },
     lights: [{ x: 780, y: 268, rgb: '255,200,130', kind: 'gas', seed: 5, glow: 90, ga: 0.3, power: 0.55, reach: 800, floor: [780, 480], height: 260 }],
@@ -54,6 +54,14 @@
       { id: 'npc_guitar', ch: 'guitar_floor', x: 975, y: 706, h: 360, dir: 'w', fixedDir: true, name: 'Duarte', when: () => visitor === 'guitar_floor' },
     ]),
     hotspots: [],
+    // the footboard, bar by bar, in front of whoever lies on the bed (Duarte's visit)
+    occluders: [{ y: 687, when: () => visitor === 'guitar', polys: [
+      [[1050, 397], [1056, 387], [1064, 384], [1071, 387], [1076, 397], [1073, 409], [1072, 418], [1076, 418], [1076, 446], [1071, 450], [1071, 588], [1073, 592], [1073, 655], [1070, 686], [1052, 686], [1050, 655], [1050, 592], [1053, 588], [1053, 450], [1049, 446], [1049, 418], [1053, 409]], // the post and its knob
+      [[1074, 427], [1105, 425], [1130, 416], [1150, 402], [1170, 386], [1195, 375], [1222, 372], [1250, 376], [1280, 384], [1280, 394], [1250, 386], [1222, 382], [1198, 385], [1176, 396], [1156, 412], [1134, 426], [1108, 435], [1074, 437]], // the top rail
+      [[1121, 430], [1131, 430], [1130, 596], [1123, 596]], [[1225, 436], [1231, 436], [1231, 596], [1225, 596]], // the straight bars
+      [[1192, 384], [1198, 386], [1180, 410], [1172, 440], [1173, 596], [1167, 596], [1166, 440], [1174, 408]],
+      [[1072, 594], [1280, 594], [1280, 605], [1072, 605]], // the bottom rail
+    ] }],
     // the bed pose's contact shadow on the bedding (not with ?copbed=old)
     layers: [{ img: 'cop_bed_shadow', x: 834, y: 227, when: () => COP_BED_NEW && visitor === 'cop_bed' }],
   };
@@ -103,6 +111,7 @@
     if (!window.SPRITES[pose]) return; // a frame that was never painted is simply skipped
     const p = G.player;
     let x = p.x;
+    if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(['spr:' + pose]); // (its size sets where he stands: not in yet, the two of them stayed in the middle of the room)
     if (wall != null) { // the left figure's back against the wall, lined up on his torso rather than a raised arm
       const A = p.place(pose, false);
       if (A) x = wall - A.x + (torso == null ? 0 : (TORSO.cuffs - torso) * A.w / A.sp.w);
@@ -128,6 +137,8 @@
     await G.fade(true);
     await G.goRoom('bedroom', null, { instant: true, noEnter: true, noSave: true, pos: at });
     const v = G.npc(who === 'cop' ? 'npc_phone' : 'npc_guitar'); if (v) { v.dir = 'e'; if (vx != null) v.x = vx; }
+    // the paintings of the scene, asked for while the screen is black
+    if (window.Engine.want && !window.FAST) Object.keys(window.SPRITES).filter(k => (who === 'cop' ? /^pair_cop_/ : /^pair_duarte_|^duarte_dn_|^alan_dn_/).test(k)).forEach(k => window.Engine.want('spr:' + k, true));
     G.player.dir = 'w';
     await G.fade(false);
     return v;
@@ -321,7 +332,7 @@
       pairV = v;
       const d = async (k, ms, ...lines) => { await pair('pair_duarte_' + k, ms); if (lines.length) await say(...lines); };
       const IB = 420; // an in-between painting: held a moment, then on to the next
-      const BED_LIE = { x: 905, y: 660 }; let KNEEL_AT = null; // Alan's boots on the floor by the bed's near side
+      const BED_LIE = { x: 790, y: 612 }; let KNEEL_AT = null; // Alan's boots on the floor by the bed's near side
       await d('book', 400, 'guitar_r1', 'alan_r1');
       await d('book_ib', IB);
       await d('terms', 300, 'guitar_r2', 'alan_r2', 'guitar_r3');
@@ -341,6 +352,7 @@
       {
         const p = G.player, gv = G.npc('npc_guitar'), SP = window.SPRITES, L = SP.alan_dn_lie, K = SP.duarte_dn_kneel;
         await G.fade(true);
+        if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(['alan_dn_lie', 'duarte_dn_kneel', 'duarte_dn_stand'].filter(k => SP[k]).map(k => 'spr:' + k));
         p.pairWho = p.pairNpc = p.pairKey = null; p.pose = 'alan_dn_lie'; p.dir = 'e'; p.x = BED_LIE.x; p.y = BED_LIE.y;
         const s = p.height() / L.h, lap = { x: p.x + (L.lap[0] - L.ax) * s, y: p.y + (L.lap[1] - L.fy) * s };
         if (gv) {

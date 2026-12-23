@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#16120c">
 <link rel="apple-touch-icon" href="art/app/icon-192.png">
-<link rel="stylesheet" href="css/style.css?v=92de95ba">
+<link rel="stylesheet" href="css/style.css?v=b74169ab">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 3h6l1 8h2v2H2v-2h2z' fill='%23b89040'/><rect x='7' y='13' width='2' height='2' fill='%23b89040'/></svg>">
 </head>
 <body>
@@ -19,8 +19,6 @@
   <div id="game">
     <canvas id="scene" width="1280" height="720"></canvas>
     <div id="labels"></div>
-    <div id="speech"></div>
-    <div id="narration"><div class="who"></div><div class="txt"></div></div>
     <div id="hover"></div>
     <div id="invbar"><div id="inventory"></div></div>
     <button id="bag" title="Inventory (I)">✦</button>
@@ -40,6 +38,9 @@
     <div id="clock"></div>
     <div id="closeup" class="hidden"><button class="x" title="Close">✕</button><button class="prev">◀</button><div class="page"></div><button class="next">▶</button></div>
     <div id="fade"></div>
+    <!-- the captions, over the black: a line spoken in the dark still has its words -->
+    <div id="speech"></div>
+    <div id="narration"><div class="who"></div><div class="txt"></div></div>
     <div id="card"><div class="t1"></div><div class="t2"></div></div>
     <div id="cipher" class="modal hidden">
       <h2>The Weeping Stone</h2>
@@ -81,15 +82,15 @@
 </div>
 <script src="js/game.js?v=c5710554"></script>
 <script src="js/lines.js?v=6cde14a9"></script>
-<script src="js/sprites.js?v=14ce275c"></script>
-<script src="js/morphs.js?v=7dd1f44b" async></script>
-<script src="js/similar.js?v=32e190c3"></script>
+<script src="js/sprites.js?v=b083b5e1"></script>
+<script src="js/morphs.js?v=cd827955" async></script>
+<script src="js/similar.js?v=bf5f3d0b"></script>
 <script src="js/fx.js?v=4961d43d"></script>
 <script src="js/audio.js?v=8043e576"></script>
 <script src="js/warp.js?v=7233b2ba"></script>
 <script src="js/parallax.js?v=a58ed408"></script>
 <script src="js/engine/base.js?v=e92e9fbd"></script>
-<script src="js/engine/actor.js?v=af40c265"></script>
+<script src="js/engine/actor.js?v=42cf80bb"></script>
 <script src="js/engine/lights.js?v=9c72e845"></script>
 <script src="js/engine/geometry.js?v=5ecb6bc1"></script>
 <script src="js/engine/rooms.js?v=fd81933d"></script>
@@ -105,28 +106,28 @@
 <script src="js/engine/stills.js?v=8c133051"></script>
 <script src="js/engine/saves.js?v=aff29aba"></script>
 <script src="js/engine/tips.js?v=023ef102"></script>
-<script src="js/engine.js?v=b74668a5"></script>
-<script src="js/story/core.js?v=0165f9b5"></script>
+<script src="js/engine.js?v=49b43b4c"></script>
+<script src="js/story/core.js?v=6b5180e2"></script>
 <script src="js/story/emotions.js?v=338f58b0"></script>
-<script src="js/story/ines.js?v=7e69268f"></script>
-<script src="js/story/docs.js?v=61ee6dcc"></script>
+<script src="js/story/ines.js?v=f7dac17b"></script>
+<script src="js/story/docs.js?v=776b1b08"></script>
 <script src="js/story/sea_clips.js?v=7ad736ba"></script>
 <script src="js/story/sea.js?v=89663e36"></script>
-<script src="js/story/ch1.js?v=baadaf6d"></script>
-<script src="js/story/ch2.js?v=e48ebde4"></script>
-<script src="js/story/ch3.js?v=816ae5bd"></script>
-<script src="js/story/bastos.js?v=9ef3b0cb"></script>
-<script src="js/story/ch4.js?v=605727f1"></script>
-<script src="js/story/ch5.js?v=aed1309c"></script>
-<script src="js/story/visits.js?v=2cbf1a58"></script>
-<script src="js/story/se.js?v=9f81137a"></script>
+<script src="js/story/ch1.js?v=86c9197d"></script>
+<script src="js/story/ch2.js?v=35b47c0b"></script>
+<script src="js/story/ch3.js?v=09efacc2"></script>
+<script src="js/story/bastos.js?v=ed2d9876"></script>
+<script src="js/story/ch4.js?v=36a9343e"></script>
+<script src="js/story/ch5.js?v=0b568184"></script>
+<script src="js/story/visits.js?v=54ac1f7c"></script>
+<script src="js/story/se.js?v=6fca87a1"></script>
 <script src="js/story/vasco.js?v=006b0f29"></script>
 <script src="js/story/coldopen.js?v=a7c4cfc0"></script>
 <script src="js/story/fado.js?v=3a224983"></script>
 <script src="js/story/transitions.js?v=97ebabda"></script>
 <script src="js/story/placed.js?v=f74928ab"></script>
 <script src="js/story/layout.js?v=872a28cf"></script>
-<script src="js/story/main.js?v=4b25ad21"></script>
+<script src="js/story/main.js?v=84dfce94"></script>
 <script src="js/offline.js?v=b21e985c"></script>
 </body>
 </html>

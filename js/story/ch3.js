@@ -8,9 +8,9 @@
   ROOMS.convent = {
     quietTo: ['convent_night'], // the sound between rooms (engine/rooms.js passSound)
     name: 'Convento do Carmo', bg: 'convent', music: () => F().dawn ? 'main_theme' : 'carmo_day', ambience: 'convent', floor: 'stone', skyMask: 'convent_sky',
-    fog: 0.22, fogRGB: '220,214,226',
+    fog: () => F().dawn ? 0 : 0.22, fogRGB: '220,214,226', // the tenth morning: the fog is gone
     walk: CONVENT_WALK, scale: [560, 230, 716, 360],
-    light: { ambient: 'rgb(218,212,224)', base: 0.9, rim: 'rgba(255,240,220,0.18)', rimSide: 1 },
+    light: () => F().dawn ? { ambient: 'rgb(255,238,210)', base: 0.95, rim: 'rgba(255,214,140,0.32)', rimSide: 1 } : { ambient: 'rgb(218,212,224)', base: 0.9, rim: 'rgba(255,240,220,0.18)', rimSide: 1 },
     lights: [
       { x: 780, y: 120, rgb: '255,242,225', power: 0.3, reach: 1400, rim: 0.4, shadow: 0.45, floor: [780, 470], height: 900 },
       { x: 1158, y: 440, rgb: '255,150,90', kind: 'candle', seed: 3, glow: 60, ga: 0.25, power: 0.18, reach: 360, shadow: false },
@@ -19,20 +19,28 @@
     layers: [{ img: 'convent_stone', x: 14, y: 88, k: 0.5, when: () => F().stone_washed }],
     animBack(g, t) {
       FX.masked(g, G.mask(), m => {
-        FX.drawClouds(m, S.dayClouds, t, 9, -20, 0.9);
+        if (F().dawn) { // a clear sky after nine days: blue above, gold towards the horizon, a few thin clouds
+          const s = m.createLinearGradient(0, 0, 0, 470); s.addColorStop(0, 'rgba(112,158,208,0.9)'); s.addColorStop(0.45, 'rgba(196,206,206,0.88)'); s.addColorStop(1, 'rgba(255,214,146,0.92)');
+          m.fillStyle = s; m.fillRect(0, 0, 1280, 720);
+        }
+        FX.drawClouds(m, S.dayClouds, t, 9, -20, F().dawn ? 0.22 : 0.9);
         FX.birds(m, t, { y0: 40, y1: 220, n: 4, period: 17, color: 'rgba(60,55,70,0.75)', size: 8 });
       });
       [[1133, 433], [1144, 433], [1155, 433], [1169, 433]].forEach(([x, y], i) => FX.flame(g, t, x, y, 6, i * 1.7, '255,170,90')); // the votive candles
       g.save(); g.beginPath(); g.ellipse(277, 448, 40, 6, 0, 0, 7); g.clip(); FX.water(g, t * 0.4, 237, 442, 80, 12, '220,230,240'); g.restore(); // the holy-water font
-      FX.trickles(g, t * 0.6, [70, 420, 150, 90], 3, '205,210,220', 0.22); // the weeping stone weeps
+      if (!F().dawn) FX.trickles(g, t * 0.6, [70, 420, 150, 90], 3, '205,210,220', 0.22); // the weeping stone weeps
     },
     anim(g, t) {
       FX.shaft(g, [[720, 0], [815, 0], [900, 560], [680, 560]], '255,245,230', 0.06, 0.45); FX.leaves(g, t, 600, 690, 23);
-      FX.wisps(g, t, 778, 470, { n: 3, rise: 50, spread: 40, rgb: '235,232,242', a: 0.05, size: 38, speed: 0.04 }); // mist at the far west door
+      if (F().dawn) { // the first sun in nine days, through the west window and along the nave
+        FX.shaft(g, [[700, 60], [850, 60], [1010, 716], [560, 716]], '255,214,130', 0.16, 0.3); FX.motes(g, t, 600, 200, 380, 460, 26, '255,226,160');
+        g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,196,104,0.34)'; g.fillRect(0, 0, 1280, 720); g.restore();
+      } else FX.wisps(g, t, 778, 470, { n: 3, rise: 50, spread: 40, rgb: '235,232,242', a: 0.05, size: 38, speed: 0.04 }); // mist at the far west door
     },
     npcs: [
       { id: 'tomas', x: 640, y: 590, dir: 'w', loop: 'sweep', name: 'Father Tomás', look: 'narr_look_tomas', talk: () => S.talkTomas(),
         items: { file55: () => say('alan_ask_tomas_1955', 'tomas_notyet'), ledger: () => say('tomas_stone'), brotherhood_charter: () => S.tomasCharter(), any: 'alan_fail_07' } },
+      { id: 'ines', x: 1000, y: 652, dir: 'w', name: 'Inês', look: 'narr_look_ines', when: () => !!F().dawn }, // the tenth morning: she came up with him
     ],
     ambient: [
       { id: 'npc_nun', name: 'A nun', frames: ['npc_nun', 'npc_nun_b'], talkFrames: ['npc_nun_talk', 'npc_nun'], talk: S.chat('chat_nun', ['nun_talk_1', 'alan_nun_1'], ['nun_talk_2']), x: 1112, y: 548, h: 214, dir: 'w', look: 'alan_npc_nun', idleHold: [7, 14], variantHold: [4, 7] },
@@ -192,7 +200,10 @@
     name: 'Sé de Lisboa · bell tower', bg: 'se_tower', music: 'se_bell_tower', ambience: 'tower', floor: 'wood',
     // Abílio's stool with his cap and thermos (legs traced one by one, floor shows between them)
     occluders: [{ y: 672, polys: [
-      [[1104, 505], [1150, 490], [1158, 463], [1190, 463], [1192, 540], [1230, 548], [1228, 566], [1098, 566], [1096, 548], [1104, 540]],
+      // the cap; the thermos; the seat (each along its own edge: no wall between them)
+      [[1105, 520], [1111, 515], [1118, 509], [1130, 506], [1145, 506], [1159, 514], [1159, 545], [1119, 545], [1119, 535], [1112, 526]],
+      [[1165, 465], [1184, 465], [1187, 482], [1190, 494], [1190, 546], [1160, 546], [1160, 494], [1163, 482]],
+      [[1097, 545], [1228, 547], [1228, 566], [1098, 566]],
       [[1098, 566], [1113, 566], [1113, 676], [1086, 676]], [[1160, 566], [1180, 566], [1183, 676], [1164, 676]],
       [[1212, 566], [1228, 566], [1241, 665], [1222, 668]], [[1105, 618], [1215, 618], [1215, 631], [1105, 631]],
     ] }],
@@ -296,6 +307,7 @@
   // the wall clocks and the grandfather clock (the last), dial centres and radii; not the four tagged clocks on the shelf
   // (F, B and C stopped at their owners' deaths, J.C. waiting), which are left as painted
   const ANTIQUE_CLOCKS = [[75, 72, 38], [389, 82, 18], [207, 134, 20], [141, 177, 19], [316, 209, 22], [571, 136, 28]];
+  let lifted = false; // the velvet bare for a moment, while Alan swaps the tongues
   ROOMS.antiques = {
     door: 'shop_bell_small', // the sound between rooms (engine/rooms.js passSound)
     name: 'Antiguidades Lacerda', bg: 'antiques', music: 'antiques_shop', ambience: 'clocks', floor: 'wood',
@@ -315,8 +327,8 @@
       { img: 'antiques_clock', x: 539, y: 218 },
       { img: 'antiques_weights', x: 543, y: 228, k: 0.5 },
       { img: 'antiques_pendulum', x: 544, y: 224, k: 0.5, pivot: [571, 228], swing: t => 2.4 * Math.sin(t * Math.PI) },
-      { img: 'antiques_case_tongue', x: 668, y: 276, k: 0.5, when: () => !F().grabbed }, // the tongue on the velvet (after the swap, its identical twin)
-      { img: 'antiques_case', x: 686, y: 291, when: () => F().grabbed }, // lifted without a swap: bare velvet, until he notices
+      { img: 'antiques_case_tongue', x: 668, y: 276, k: 0.5, when: () => !F().grabbed && !lifted }, // the tongue on the velvet (after the swap, its identical twin)
+      { img: 'antiques_case', x: 686, y: 291, when: () => F().grabbed || lifted }, // lifted without a swap: bare velvet, until he notices
       { img: 'antiques_photo', x: 372, y: 322 }, // Afonso and the boy, in a frame on the counter (every state)
     ],
     entries: { default: [640, 690, 'n'], map: [640, 690, 'n'] },
@@ -348,7 +360,7 @@
       { name: 'Curios', rect: [880, 20, 240, 280], look: 'narr_look_antiques' },
       { name: 'Music box', rect: [928, 318, 130, 125], at: [990, 600], face: 'n',
         look: async () => { await say('narr_look_musicbox'); F().saw_box = true; } }, // the recognition plays when Alan asks Lacerda about it
-      { name: 'Display case', rect: [655, 285, 215, 240], at: [760, 605], face: 'n',
+      { name: 'Display case', rect: [655, 285, 215, 240], at: [655, 605], face: 'e', // beside it: his hand comes down on the tongue
         look: () => { F().case_known = true; return F().has_tongue ? say('narr_look_case_twin') : (F().saw_case ? (F().tongue_sketched ? joke('alan_look_case') : S.sketchTongue()) : (F().saw_case = true, say('narr_look_case').then(() => S.sketchTongue()))); },
         use: () => S.lacerdaHere() ? say('lacerda_hands') : say(F().case_open ? 'alan_noswap' : 'alan_case_locked'),
         take: () => S.lacerdaHere() ? say('lacerda_hands') : F().case_open ? S.grabTongue() : say('alan_case_locked'),
@@ -367,7 +379,9 @@
             if (S.lacerdaHere()) return say('lacerda_hands');
             if (!F().case_open) return say('alan_case_locked');
             G.takeItem('twin'); give('tongue'); F().has_tongue = true; F().swapped = true; F().twin_swapped = true;
-            sfx('brass_heavy', 0.5);
+            // the real one lifted off the velvet, the twin laid where it was
+            const p = G.player; p.dir = 'e'; p.pose = 'reach'; lifted = true; sfx('brass_heavy', 0.5);
+            await G.wait(window.FAST ? 20 : 650); lifted = false; await G.wait(window.FAST ? 20 : 250); p.pose = null;
             await say('alan_swap_twin');
           },
           any: 'alan_fail_lacerda_item',
@@ -496,7 +510,7 @@
     await G.fade(true);
     F().steaming = false;
     await S.chapter(4, 'narr_ch4_card');
-    await G.goRoom('shop', null, { instant: true, noEnter: true, pos: [560, 610, 'e'] });
+    await G.goRoom('shop', null, { instant: true, noEnter: true, pos: [440, 606, 'e'] });
     G.player.visible = true;
     // back from the café: if Duarte stayed upstairs, he's downstairs now, charming Inês
     if (F().duarte_scene && !F().duarte_ines && S.duarteInes) await S.duarteInes();

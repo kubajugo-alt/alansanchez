@@ -129,7 +129,7 @@
         // the first time: Inês rang the quay twice while he was busy (no joke)
         if (!F().kettle_rang_seen) { F().kettle_rang_seen = true; await say(F().ze_romance ? 'alan_kettle_rang' : 'alan_kettle_rang_b'); }
       } },
-      { name: 'Sugar tin', rect: [672, 355, 54, 60], at: [690, 562], face: 'n', look: 'narr_look_tin',
+      { name: 'Sugar tin', rect: [638, 380, 36, 38], at: [655, 562], face: 'n', look: 'narr_look_tin',
         take: async () => { if (F().tinTaken) return say('alan_fail_take'); F().tinTaken = true; give('key'); await say('alan_sugar_tin'); } },
       { name: 'Radiator', rect: [736, 352, 58, 150], at: [760, 560], face: 'n', look: 'narr_look_radiator' },
       { name: 'Cash register', rect: [850, 212, 180, 170], at: [820, 566], face: 'e', look: () => say(F().coinsTaken ? 'alan_register_empty' : 'alan_look_register'),
@@ -394,14 +394,16 @@
       { name: 'Bookshop window', rect: [30, 320, 250, 230], look: 'narr_look_shelves' },
       { name: 'Street lamp', rect: [455, 140, 95, 410], look: () => say(S.streetNight() ? 'narr_look_lamp_night' : 'narr_look_lamp') },
       { name: 'The Alfama', rect: [600, 90, 300, 440], look: 'narr_look_street' },
-      { name: 'Tram', rect: [0, 560, 1280, 160], when: () => S.tramVisible(), look: 'alan_npc_tram' },
+      { name: 'Tram', get rect() { return S.tramRect(); }, when: () => S.tramVisible(), look: 'alan_npc_tram' },
       { name: 'Livraria Sanches', rect: [322, 335, 95, 205], at: [368, 595], exit: 'shop', entry: 'street' },
       { name: 'Taberna da Saudade', rect: [1035, 280, 90, 270], at: [1078, 612], exit: 'tavern', entry: 'street', look: 'narr_look_tavern_door', locked: () => !F().heard_song && !(F().reserve_raided || (F().knows_brotherhood && !F().ines_plan)), lockedLine: 'alan_tavern_shut' },
       { name: 'Tram 28 stop', rect: [515, 255, 55, 280], at: [548, 612], exit: 'map', entry: 'street', look: 'narr_look_tram' },
     ],
   };
   // the tram passes along the foreground rails now and then, bell ringing
-  let tramNext = 20, tramX = null;
+  let tramNext = 20, tramX = null, tramW = 0, tramT = 0, tramNight = null;
+  // where the car is (its click area goes with it; the ground beside it stays free to walk on)
+  S.tramRect = () => { const x = Math.max(0, tramX || 0); return [x, 130, Math.max(1, Math.min(1280, (tramX || 0) + tramW) - x), 584]; };
   S.tramVisible = () => tramX != null;
   S.tramNow = () => { tramNext = 0; }; // test hook: the next car comes now
   // the overhead contact wire over the front rails: hung from span wires every few metres, sagging a
@@ -424,15 +426,26 @@
     g.beginPath(); for (let x = -10; x <= 1290; x += 10) { if (x === -10) g.moveTo(x, y(x) - 1); else g.lineTo(x, y(x) - 1); } g.stroke();
     g.restore();
   };
+  // the same car after dark: the street's blue over it, its windows lit from inside
+  const nightTram = im => {
+    if (tramNight) return tramNight;
+    const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d');
+    x.drawImage(im, 0, 0); x.globalCompositeOperation = 'multiply'; x.fillStyle = 'rgb(96,106,142)'; x.fillRect(0, 0, c.width, c.height);
+    x.globalCompositeOperation = 'destination-in'; x.drawImage(im, 0, 0);
+    return (tramNight = c);
+  };
   S.drawTram = function (g, t) {
     const im = G.image('spr:prop_tram') || G.image('lay:prop_tram');
     // full size: a Remodelado car is about 1.8 people tall at the body, and runs on the front rails
     const h = 670, w = im ? im.width * h / im.height : 0, gy = 714, k = im ? h / im.height : 1;
-    if (!window.FAST && tramX == null && t > tramNext && !G.isBusy) { tramX = 1500; Sound.sfx('tram', 0.85, 0.95 + Math.random() * 0.1); }
+    // (no car until its painting is here: it is fetched as soon as Alan is in the street)
+    if (!im) { tramX = null; if (window.Engine.want) window.Engine.want('spr:prop_tram', true); }
+    tramW = w;
+    if (im && !window.FAST && tramX == null && t > tramNext && !G.isBusy) { tramX = 1500; tramT = t; Sound.sfx('tram', 0.85, 0.95 + Math.random() * 0.1); }
     if (window.FAST || tramX == null || !im) { S.drawWire(g, null); return; }
-    tramX -= 520 / 60;
+    tramX -= 520 * Math.max(0, Math.min(0.1, t - tramT)); tramT = t; // by the clock, not by the picture
     g.save(); g.fillStyle = 'rgba(0,0,0,0.4)'; g.beginPath(); g.ellipse(tramX + w / 2, gy - 4, w * 0.48, 16, 0, 0, 7); g.fill(); g.restore();
-    g.drawImage(im, tramX, gy - h, w, h);
+    g.drawImage(S.streetNight && S.streetNight() ? nightTram(im) : im, tramX, gy - h, w, h);
     // the wire goes over the pole's wheel, which runs pressed up against it
     S.drawWire(g, [tramX + POLE_TIP[0] * k, gy - h + POLE_TIP[1] * k]);
     if (tramX < -w) { tramX = null; tramNext = t + 45 + Math.random() * 25; }
@@ -531,7 +544,7 @@
       FX.moth(g, t, 720, 42, 80, 16, 4, 'rgba(20,20,18,0.8)'); // a fly round the fluorescent tube
     },
     npcs: [
-      { id: 'rui', x: S.RUI_DESK[0], y: S.RUI_DESK[1], h: 365, dir: 'e', at: [500, 645], name: 'Inspector Mendonça', look: 'narr_look_rui', talk: () => S.talkRui(), when: () => !F().rui_out,
+      { id: 'rui', x: S.RUI_DESK[0], y: S.RUI_DESK[1], h: 365, dir: 'e', at: [690, 645], face: 'w', name: 'Inspector Mendonça', look: 'narr_look_rui', talk: () => S.talkRui(), when: () => !F().rui_out,
         items: { coffee: () => say('rui_coffee'), file55: () => say('rui_times'), any: 'alan_fail_rui_item' } },
     ],
     ambient: [
@@ -676,7 +689,7 @@
         items: { ginja: () => S.giveGinja(), any: 'alan_fail_08' } },
     ],
     ambient: [
-      { id: 'npc_lino', name: 'Senhor Lino', frames: ['npc_lino', 'npc_lino_b'], talkFrames: ['npc_lino_talk', 'npc_lino_b'], talk: () => S.talkLino(), items: { coins: () => S.buyGinja() }, x: 1160, y: 520, h: 360, dir: 'w', look: 'alan_npc_lino', when: () => F().ch < 5, idleHold: [2.5, 5], variantHold: [1.6, 3] },
+      { id: 'npc_lino', name: 'Senhor Lino', frames: ['npc_lino', 'npc_lino_b'], talkFrames: ['npc_lino_talk', 'npc_lino_b'], talk: () => S.talkLino(), items: { coins: () => S.buyGinja() }, x: 1160, y: 520, h: 360, dir: 'w', at: [1226, 655], face: 'w', look: 'alan_npc_lino', when: () => F().ch < 5, idleHold: [2.5, 5], variantHold: [1.6, 3] },
       { id: 'npc_cards', name: 'Sueca players', anim: { seated: true }, frames: ['npc_cards', 'npc_cards_b'], talkFrames: ['npc_cards_b', 'npc_cards'], talk: S.chat('chat_cards', ['cards_talk_1', 'alan_cards_1'], ['cards_talk_2']), x: 355, y: 610, h: 292, look: 'alan_npc_cards', when: () => F().ch < 5, variantHold: [0.9, 1.5] },
       { id: 'npc_guitar', name: 'Duarte', anim: { seated: true }, frames: ['npc_guitar', 'npc_guitar_b'], talkFrames: ['npc_guitar_talk1', 'npc_guitar_talk2', 'npc_guitar_talk3'], x: 676, y: 606, h: 326, at: [812, 648], face: 'w', look: 'alan_npc_guitar', talk: () => S.flirtGuitar(), when: () => F().ch < 5 && !F().duarte_scene }, // gone for good once he has visited Alan
       { id: 'npc_couple', name: 'A couple', frames: ['npc_couple', 'npc_couple_b'], x: 770, y: 610, h: 285, look: 'alan_npc_couple', when: () => false }, // retired: Alan and Duarte need the room
@@ -822,7 +835,9 @@
   S.copFace = function () {
     const cop = G.npc('npc_phone'); if (!cop) return;
     const wall = !!F().teixeira_wall && !F().teixeira_flirt; // scarlet, he turns his back on the room
-    cop.def.flip = wall; cop.dir = 'w';
+    cop.def.flip = wall;
+    // his back to Alan, whichever side Alan is on
+    cop.dir = wall && G.player.x < cop.x ? 'e' : 'w';
   };
   S.ruiLeaves = async function () {
     await say('rui_leave'); // the coroner is waiting downstairs

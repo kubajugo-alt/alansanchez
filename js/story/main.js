@@ -324,6 +324,16 @@
     // a character's new walk goes in whole or not at all: its frames mixed with the old ones lose the alternating legs
     const walkAll = ch => { const w = S.REVIEW.candidates.filter(c => c.char === ch && c.wire && c.wire.walkSlot != null); return w.length > 0 && w.every(c => ok(c.id)); };
     for (const c of S.REVIEW.candidates) if (ok(c.id)) S.applyCandidate(c.wire && c.wire.walkSlot != null ? Object.assign({ walkAll: walkAll(c.char) }, c) : c, ok);
+    // reaching with the lantern: held at the seventh painting of its run, the free hand out and the lantern still in the other
+    // (the last three hand over to the plain reach, without it)
+    {
+      const F = S.CHARS.alan.frames, run = (F.inbetween || {})['alan_lantern>alan_reach'], L = F.sets.lantern;
+      if (run && run.length >= 7 && L) {
+        const hold = run[6], key = 'alan_lantern>' + hold;
+        F.inbetween[key] = run.slice(0, 6); F.ibFps = Object.assign(F.ibFps || {}, { [key]: 20 });
+        L.poses = Object.assign({}, F.poses, { reach: hold });
+      }
+    }
     // Alan's 24-painting walk from the user's sheet (core.js S.WALK24), on review; ?walk=old shows the cycle before it,
     // ?walk=ludo the approved Ludo side walk (walk_side) it takes the place of
     if (!['old', 'ludo'].includes(new URLSearchParams(location.search).get('walk')) && S.WALK24.every(k => window.SPRITES[k])) S.CHARS.alan.frames.walk = S.WALK24.slice();
