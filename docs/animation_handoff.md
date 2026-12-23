@@ -1945,6 +1945,11 @@ session lived in the session's scratchpad and are gone; everything that matters 
        stuck in "new" and was skipped, as in entry 100. Live: page 200, `/.env` 404; every painting, still and layer, Tomás's
        frames, the changed js and offline.json byte-equal; live smoke bench, tr3, shopjobs pass. Game II deployed the day after (its 170).
      - Don't run `build-manifest.mjs` in the middle of a merge: git lists a conflicted file three times, so offline.json does too.
+108. **The scene list for the one-by-one review** (2026-12-23, the user: "let's list all the scenes in all the rooms, as we will be
+     reviewing and making amendments in them one by one"). `docs/scene_review.md`: every scene of Game I, numbered, by room, with its
+     chapter, whether it always plays, a live `?scene=` preview where one exists, and a status column. Keep the numbers fixed; put
+     agreed changes under the room's table. Built from the rooms' code, `docs/STORY.md`, the steps of `scripts/tests/play.mjs` and
+     `PREVIEW` in `js/story/main.js` (all used but `cop`, the same flirt as `copguard`). No game file changed; nothing deployed.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
