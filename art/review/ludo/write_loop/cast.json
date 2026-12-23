@@ -1,0 +1,153 @@
+{
+ "char": "alan",
+ "fits": [
+  [
+   0.977,
+   1.423,
+   44,
+   -12
+  ],
+  [
+   0.977,
+   1.423,
+   44,
+   -12
+  ]
+ ],
+ "at": [
+  0,
+  36
+ ],
+ "segs": [
+  [
+   "alan_lu_write_loop_a01",
+   "alan_lu_write_loop_a02",
+   "alan_lu_write_loop_a03",
+   "alan_lu_write_loop_a04",
+   "alan_lu_write_loop_a05",
+   "alan_lu_write_loop_a06",
+   "alan_lu_write_loop_a07",
+   "alan_lu_write_loop_a08",
+   "alan_lu_write_loop_a09",
+   "alan_lu_write_loop_a10",
+   "alan_lu_write_loop_a11",
+   "alan_lu_write_loop_a12",
+   "alan_lu_write_loop_a13",
+   "alan_lu_write_loop_a14"
+  ]
+ ],
+ "meta": {
+  "alan_lu_write_loop_a01": {
+   "w": 251,
+   "hh": 764,
+   "h": 760.0,
+   "ax": 84.0,
+   "fy": 764.7,
+   "top": 3.0
+  },
+  "alan_lu_write_loop_a02": {
+   "w": 251,
+   "hh": 764,
+   "h": 760.0,
+   "ax": 84.0,
+   "fy": 764.7,
+   "top": 3.0
+  },
+  "alan_lu_write_loop_a03": {
+   "w": 251,
+   "hh": 764,
+   "h": 760.0,
+   "ax": 84.0,
+   "fy": 764.7,
+   "top": 3.0
+  },
+  "alan_lu_write_loop_a04": {
+   "w": 251,
+   "hh": 763,
+   "h": 760.0,
+   "ax": 84.0,
+   "fy": 763.9,
+   "top": 3.0
+  },
+  "alan_lu_write_loop_a05": {
+   "w": 251,
+   "hh": 764,
+   "h": 760.0,
+   "ax": 83.3,
+   "fy": 764.7,
+   "top": 3.0
+  },
+  "alan_lu_write_loop_a06": {
+   "w": 253,
+   "hh": 765,
+   "h": 760.0,
+   "ax": 83.3,
+   "fy": 766.1,
+   "top": 3.0
+  },
+  "alan_lu_write_loop_a07": {
+   "w": 253,
+   "hh": 766,
+   "h": 760.0,
+   "ax": 83.3,
+   "fy": 766.9,
+   "top": 3.0
+  },
+  "alan_lu_write_loop_a08": {
+   "w": 254,
+   "hh": 766,
+   "h": 760.0,
+   "ax": 84.0,
+   "fy": 766.9,
+   "top": 3.0
+  },
+  "alan_lu_write_loop_a09": {
+   "w": 254,
+   "hh": 766,
+   "h": 760.0,
+   "ax": 84.0,
+   "fy": 766.9,
+   "top": 3.0
+  },
+  "alan_lu_write_loop_a10": {
+   "w": 253,
+   "hh": 765,
+   "h": 760.0,
+   "ax": 84.0,
+   "fy": 766.1,
+   "top": 3.0
+  },
+  "alan_lu_write_loop_a11": {
+   "w": 251,
+   "hh": 765,
+   "h": 760.0,
+   "ax": 84.0,
+   "fy": 765.4,
+   "top": 3.0
+  },
+  "alan_lu_write_loop_a12": {
+   "w": 252,
+   "hh": 764,
+   "h": 760.0,
+   "ax": 84.0,
+   "fy": 764.7,
+   "top": 3.0
+  },
+  "alan_lu_write_loop_a13": {
+   "w": 251,
+   "hh": 764,
+   "h": 760.0,
+   "ax": 84.0,
+   "fy": 764.7,
+   "top": 3.0
+  },
+  "alan_lu_write_loop_a14": {
+   "w": 252,
+   "hh": 764,
+   "h": 760.0,
+   "ax": 84.0,
+   "fy": 764.7,
+   "top": 3.0
+  }
+ }
+}

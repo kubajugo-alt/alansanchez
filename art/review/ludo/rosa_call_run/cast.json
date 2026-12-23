@@ -1,0 +1,99 @@
+{
+ "char": "npc_fish",
+ "fits": [
+  [
+   0.982,
+   1.413,
+   -4,
+   34
+  ],
+  [
+   0.982,
+   1.413,
+   -4,
+   34
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "npc_fish_lu_rosa_call_run_a01",
+   "npc_fish_lu_rosa_call_run_a02",
+   "npc_fish_lu_rosa_call_run_a03",
+   "npc_fish_lu_rosa_call_run_a04",
+   "npc_fish_lu_rosa_call_run_a05",
+   "npc_fish_lu_rosa_call_run_a06",
+   "npc_fish_lu_rosa_call_run_a07",
+   "npc_fish_lu_rosa_call_run_a08"
+  ]
+ ],
+ "meta": {
+  "npc_fish_lu_rosa_call_run_a01": {
+   "w": 446,
+   "hh": 768,
+   "h": 760.0,
+   "ax": 147.0,
+   "fy": 761.7,
+   "top": 3.0
+  },
+  "npc_fish_lu_rosa_call_run_a02": {
+   "w": 445,
+   "hh": 768,
+   "h": 760.0,
+   "ax": 146.2,
+   "fy": 761.7,
+   "top": 3.0
+  },
+  "npc_fish_lu_rosa_call_run_a03": {
+   "w": 445,
+   "hh": 769,
+   "h": 760.0,
+   "ax": 146.2,
+   "fy": 762.4,
+   "top": 3.0
+  },
+  "npc_fish_lu_rosa_call_run_a04": {
+   "w": 445,
+   "hh": 769,
+   "h": 760.0,
+   "ax": 145.4,
+   "fy": 762.4,
+   "top": 3.0
+  },
+  "npc_fish_lu_rosa_call_run_a05": {
+   "w": 444,
+   "hh": 769,
+   "h": 760.0,
+   "ax": 144.6,
+   "fy": 763.1,
+   "top": 3.0
+  },
+  "npc_fish_lu_rosa_call_run_a06": {
+   "w": 444,
+   "hh": 769,
+   "h": 760.0,
+   "ax": 144.6,
+   "fy": 763.8,
+   "top": 3.0
+  },
+  "npc_fish_lu_rosa_call_run_a07": {
+   "w": 443,
+   "hh": 771,
+   "h": 760.0,
+   "ax": 143.9,
+   "fy": 765.3,
+   "top": 3.0
+  },
+  "npc_fish_lu_rosa_call_run_a08": {
+   "w": 445,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 146.1,
+   "fy": 765.2,
+   "top": 3.0
+  }
+ }
+}

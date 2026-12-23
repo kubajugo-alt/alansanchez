@@ -1,0 +1,117 @@
+{
+ "char": "vasco",
+ "fits": [
+  [
+   0.977,
+   1.411,
+   24,
+   42
+  ],
+  [
+   0.977,
+   1.411,
+   24,
+   42
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "vasco_lu_vasco_clapper_lift_run_a01",
+   "vasco_lu_vasco_clapper_lift_run_a02",
+   "vasco_lu_vasco_clapper_lift_run_a03",
+   "vasco_lu_vasco_clapper_lift_run_a04",
+   "vasco_lu_vasco_clapper_lift_run_a05",
+   "vasco_lu_vasco_clapper_lift_run_a06",
+   "vasco_lu_vasco_clapper_lift_run_a07",
+   "vasco_lu_vasco_clapper_lift_run_a08",
+   "vasco_lu_vasco_clapper_lift_run_a09",
+   "vasco_lu_vasco_clapper_lift_run_a10"
+  ]
+ ],
+ "meta": {
+  "vasco_lu_vasco_clapper_lift_run_a01": {
+   "w": 403,
+   "hh": 750,
+   "h": 760.0,
+   "ax": 196.8,
+   "fy": 746.3,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_clapper_lift_run_a02": {
+   "w": 402,
+   "hh": 745,
+   "h": 760.0,
+   "ax": 201.3,
+   "fy": 741.0,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_clapper_lift_run_a03": {
+   "w": 396,
+   "hh": 753,
+   "h": 760.0,
+   "ax": 200.6,
+   "fy": 748.5,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_clapper_lift_run_a04": {
+   "w": 377,
+   "hh": 762,
+   "h": 760.0,
+   "ax": 185.6,
+   "fy": 756.0,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_clapper_lift_run_a05": {
+   "w": 349,
+   "hh": 765,
+   "h": 760.0,
+   "ax": 164.0,
+   "fy": 760.5,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_clapper_lift_run_a06": {
+   "w": 275,
+   "hh": 771,
+   "h": 760.0,
+   "ax": 108.6,
+   "fy": 767.2,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_clapper_lift_run_a07": {
+   "w": 266,
+   "hh": 772,
+   "h": 760.0,
+   "ax": 101.9,
+   "fy": 768.0,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_clapper_lift_run_a08": {
+   "w": 266,
+   "hh": 771,
+   "h": 760.0,
+   "ax": 101.2,
+   "fy": 768.0,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_clapper_lift_run_a09": {
+   "w": 269,
+   "hh": 769,
+   "h": 760.0,
+   "ax": 93.7,
+   "fy": 765.7,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_clapper_lift_run_a10": {
+   "w": 266,
+   "hh": 767,
+   "h": 760.0,
+   "ax": 91.5,
+   "fy": 763.5,
+   "top": 3.0
+  }
+ }
+}

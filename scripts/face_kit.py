@@ -86,7 +86,8 @@ TALKS = NEW if CHAR == 'alan' else {'pair_duarte_book', 'pair_duarte_terms', 'pa
 # Teixeira's frames don't share a prefix (npc_phone_* at the station, cop_* on his visit): the ones the game uses now
 COP = ['npc_phone_door1', 'npc_phone_door2', 'npc_phone_door3', 'npc_phone_door4', 'npc_phone_door_talk', 'npc_phone_door_blush',
        'npc_phone_door_shock', 'npc_phone_door_embarrassed', 'npc_phone_proud', 'cop_visit', 'cop_visit_talk',
-       'cop_bed1', 'cop_bed2', 'cop_bed3', 'cop_bed4']
+       'cop_bed1', 'cop_bed2', 'cop_bed3', 'cop_bed4'] + sorted(f[:-5] for f in os.listdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/art/sprites')
+                                                       if f.startswith(('cop_visit_key', 'cop_visit_lu_')) and f.endswith('.webp'))
 
 
 def own(fr):
@@ -139,7 +140,7 @@ def find(names=None):
                     if d['score'] > o['score']: out[out.index(o)] = d
         faces[fr] = out
     me = np.mean([f['emb'] for fr, fs in faces.items() if own(fr) for f in fs], 0); me /= np.linalg.norm(me)
-    index = json.load(open(WORK + 'index.json')) if names and os.path.exists(WORK + 'index.json') else {}
+    index = json.load(open(WORK + 'index.json')) if os.path.exists(WORK + 'index.json') else {}   # (heads found before are kept: a set's own source painting may have left art/sprites)
     for fr, fs in faces.items():
         if names and fr not in names: continue
         if not fs or fr.startswith(HIDDEN): continue

@@ -14,6 +14,7 @@ async function run(scene, fast = true) {
   page.on('requestfailed', r => { if (!/\.mp3/.test(r.url()) && !/ERR_ABORTED/.test(r.failure()?.errorText || '')) errs.push('requestfailed: ' + r.url() + ' ' + (r.failure()?.errorText || '')); });
   page.on('response', r => { if (r.status() >= 400) errs.push(r.status() + ' ' + r.url()); });
   if (fast) await page.addInitScript(() => { window.FAST = true; });
+  if (process.env.AUDIT) await page.addInitScript({ path: new URL('./lip_probe.js', import.meta.url).pathname });
   if (process.env.GEMINI) {
     const C = await (await fetch(base + 'art/review/candidates.json')).json(), A = {};
     for (const c of C.candidates) A[c.id] = { decision: 'approved' };
@@ -35,6 +36,7 @@ async function run(scene, fast = true) {
     await page.waitForTimeout(500);
   } catch (e) { errs.push('eval: ' + e.message.split('\n')[0]); result = 'threw'; }
   if (scene === 'listscenes') {}
+  if (process.env.AUDIT) { const L = await page.evaluate(() => window.__LIPS).catch(() => null); if (L) (await import('fs')).appendFileSync(process.env.AUDIT, JSON.stringify(L) + '\n'); }
   await page.close();
   return { scene: scene || 'newgame', result, errs };
 }

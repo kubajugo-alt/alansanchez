@@ -208,3 +208,57 @@
 | 2026-12-23 14:35 | improve | hydra | file:ab_shout_swap_a -> file:ab_shout_swap_b | improve | art/review/ludo/ab_shout_swap/ | 3 |
 | 2026-12-23 14:37 | improve | hydra | file:pessoa_walk_a | improve | art/review/ludo/pessoa_walk/ | 3 |
 | 2026-12-23 14:37 | improve | hydra | file:write_loop_a | improve | art/review/ludo/write_loop/ | 2.8 |
+| 2026-12-23 14:45 | improve | hydra | file:ines_talk_b_a -> file:ines_talk_b_m -> file:ines_talk_b_b | improve | art/review/ludo/ines_talk_b/ | 3 |
+| 2026-12-23 14:46 | improve | hydra | file:ines_talk_c_a -> file:ines_talk_c_m -> file:ines_talk_c_b | improve | art/review/ludo/ines_talk_c/ | 3 |
+| 2026-12-23 14:46 | improve | hydra | file:ines_eyeroll_a -> file:ines_eyeroll_b | improve | art/review/ludo/ines_eyeroll/ | 3 |
+| 2026-12-23 14:47 | improve | hydra | file:ines_idles_a -> file:ines_idles_m -> file:ines_idles_b | improve | art/review/ludo/ines_idles/ | 3 |
+| 2026-12-23 14:48 | improve | hydra | file:rui_talk_hand_a -> file:rui_talk_hand_m -> file:rui_talk_hand_b | improve | art/review/ludo/rui_talk_hand/ | 3 |
+| 2026-12-23 14:50 | hydra | hydra | file:celeste_sheet_down_a -> file:celeste_sheet_down_b | she lets the wet sheet drop out of her hands to the ground and puts both hands on her hips | art/review/ludo/celeste_sheet_down/ | 9 |
+| 2026-12-23 14:52 | hydra | hydra | file:to_night_talk_run_a -> file:to_night_talk_run_b | the priest speaks gently and opens the hand holding the rosary, the lantern stays raised and still | art/review/ludo/to_night_talk_run/ | 9 |
+| 2026-12-23 14:52 | hydra | hydra | file:to_kneel_run_a -> file:to_kneel_run_b | the priest lowers his empty arm, goes down on both knees and folds his hands in prayer | art/review/ludo/to_kneel_run/ | 9 |
+| 2026-12-23 14:53 | hydra | hydra | file:ab_take_read_a -> file:ab_take_read_b | the old man reaches forward, takes a small white notepad and lifts it close to his face to read it | art/review/ludo/ab_take_read/ | 9 |
+| 2026-12-23 14:53 | hydra | hydra | file:w1_shock_run_a -> file:w1_shock_run_b | she gasps and throws both hands to her cheeks | art/review/ludo/w1_shock_run/ | 9 |
+| 2026-12-23 14:54 | hydra | hydra | file:rosa_call_run_a -> file:rosa_call_run_b | she raises her free hand to her mouth and calls out, the other hand holding the scale still | art/review/ludo/rosa_call_run/ | 9 |
+| 2026-12-23 14:54 | hydra | hydra | file:celeste_wring_loop_a | she wrings a wet twisted sheet with both hands, twisting it tight and easing off, water dripping, feet planted, seamless loop | art/review/ludo/celeste_wring_loop/ | 9 |
+| 2026-12-23 14:55 | hydra | hydra | file:lac_tug_loop_a | the robed old man hauls on the other man's sleeve while he leans back and resists, a tense tug of war, small strained pulls, feet planted, seamless loop | art/review/ludo/lac_tug_loop/ | 9 |
+| 2026-12-23 14:59 | hydra | hydra | file:rui_sip_a -> file:rui_sip_b | raises the coffee cup to his mouth, turning his head to it, and sips | art/review/ludo/rui_sip/ | 9 |
+| 2026-12-23 15:00 | hydra | hydra | file:cop_door_shock_a -> file:cop_door_shock_b | Startled, he pulls the phone receiver away from his ear and clutches it to his chest with both hands, feet still | art/review/ludo/cop_door_shock/ | 9 |
+| 2026-12-23 15:01 | improve | hydra | file:celeste_sheet_down_a -> file:celeste_sheet_down_b | improve | art/review/ludo/celeste_sheet_down/ | 3 |
+| 2026-12-23 15:01 | hydra | hydra | file:cop_door_watch_a -> file:cop_door_watch_b | Phone at his ear, he lifts his other hand from his hip and looks down at his wristwatch, feet still | art/review/ludo/cop_door_watch/ | 9 |
+| 2026-12-23 15:02 | improve | hydra | file:to_night_talk_run_a -> file:to_night_talk_run_b | improve | art/review/ludo/to_night_talk_run/ | 3 |
+| 2026-12-23 15:02 | improve | hydra | file:to_kneel_run_a -> file:to_kneel_run_b | improve | art/review/ludo/to_kneel_run/ | 3 |
+| 2026-12-23 15:03 | improve | hydra | file:ab_take_read_a -> file:ab_take_read_b | improve | art/review/ludo/ab_take_read/ | 3 |
+| 2026-12-23 15:03 | improve | hydra | file:w1_shock_run_a -> file:w1_shock_run_b | improve | art/review/ludo/w1_shock_run/ | 1.5 |
+| 2026-12-23 15:04 | improve | hydra | file:celeste_wring_loop_a | improve | art/review/ludo/celeste_wring_loop/ | 2.7 |
+| 2026-12-23 15:04 | improve | hydra | file:rosa_call_run_a -> file:rosa_call_run_b | improve | art/review/ludo/rosa_call_run/ | 3 |
+| 2026-12-23 15:05 | hydra | hydra | file:vasco_clapper_give_run_a -> file:vasco_clapper_give_run_b | he lowers the heavy bronze clapper from his chest and holds it out in both hands | art/review/ludo/vasco_clapper_give_run/ | 9 |
+| 2026-12-23 15:06 | improve | hydra | file:lac_tug_loop_a | improve | art/review/ludo/lac_tug_loop/ | 3 |
+| 2026-12-23 15:06 | hydra | hydra | file:vasco_clapper_lift_run_a -> file:vasco_clapper_lift_run_b | he straightens up and swings the heavy bronze clapper upright against his chest | art/review/ludo/vasco_clapper_lift_run/ | 9 |
+| 2026-12-23 15:07 | hydra | hydra | file:du_talk_hand_a -> file:du_talk_hand_b | seated guitarist lifts his right hand off the strings and opens it to the side, palm up, guitar and stool still | art/review/ludo/du_talk_hand/ | 9 |
+| 2026-12-23 15:07 | hydra | hydra | file:du_fado_arm_a -> file:du_fado_arm_b | seated guitarist tips his head back, eyes closed, and sweeps his right hand up off the strings into the air, left hand stays on the neck | art/review/ludo/du_fado_arm/ | 9 |
+| 2026-12-23 15:08 | improve | hydra | file:rui_sip_a -> file:rui_sip_b | improve | art/review/ludo/rui_sip/ | 3 |
+| 2026-12-23 15:08 | hydra | hydra | file:am_talk_start_a -> file:am_talk_start_b | She opens the hand on her chest outward, palm up, while her other hand rises to rest on her chest, mouth closed | art/review/ludo/am_talk_start/ | 9 |
+| 2026-12-23 15:09 | improve | hydra | file:cop_door_shock_a -> file:cop_door_shock_b | improve | art/review/ludo/cop_door_shock/ | 1.5 |
+| 2026-12-23 15:10 | improve | hydra | file:cop_door_watch_a -> file:cop_door_watch_b | improve | art/review/ludo/cop_door_watch/ | 3 |
+| 2026-12-23 15:18 | improve | hydra | file:vasco_clapper_give_run_a -> file:vasco_clapper_give_run_b | improve | art/review/ludo/vasco_clapper_give_run/ | 3 |
+| 2026-12-23 15:19 | improve | hydra | file:vasco_clapper_lift_run_a -> file:vasco_clapper_lift_run_b | improve | art/review/ludo/vasco_clapper_lift_run/ | 3 |
+| 2026-12-23 15:20 | improve | hydra | file:du_talk_hand_a -> file:du_talk_hand_b | improve | art/review/ludo/du_talk_hand/ | 3 |
+| 2026-12-23 15:21 | improve | hydra | file:du_fado_arm_a -> file:du_fado_arm_b | improve | art/review/ludo/du_fado_arm/ | 3 |
+| 2026-12-23 15:22 | improve | hydra | file:am_talk_start_a -> file:am_talk_start_b | improve | art/review/ludo/am_talk_start/ | 3 |
+| 2026-12-23 15:29 | hydra | hydra | file:am_sing_loop_a | She sings a slow song with feeling, mouth opening and closing, chest lifting, arm still held out, feet still | art/review/ludo/am_sing_loop/ | 9 |
+| 2026-12-23 15:30 | hydra | hydra | file:lino_unhook_a -> file:lino_unhook_m -> file:lino_unhook_b | He lowers the big guitar from above his head, turns it upright against his chest and steps off to the right | art/review/ludo/lino_unhook/ | 9 |
+| 2026-12-23 15:30 | hydra | hydra | file:lino_carry_to_play_a -> file:lino_carry_to_play_b | He stops walking, turns to face us and swings the guitar down across his belly into playing position | art/review/ludo/lino_carry_to_play/ | 9 |
+| 2026-12-23 15:31 | hydra | hydra | file:celeste_arms_fold_a -> file:celeste_arms_fold_b | she takes her hands off her hips and folds her arms across her chest, feet still | art/review/ludo/celeste_arms_fold/ | 9 |
+| 2026-12-23 15:32 | hydra | hydra | file:ze_burst_stand_a -> file:ze_burst_stand_b | the furious man straightens up from a lunging crouch, plants both feet, lowers his fists and holds one hand out, palm up | art/review/ludo/ze_burst_stand/ | 9 |
+| 2026-12-23 15:32 | hydra | hydra | file:pair_wring_twist_a -> file:pair_wring_twist_m -> file:pair_wring_twist_b | two people pull a wet sheet taut between them and twist it tighter, leaning back, water dripping, feet planted | art/review/ludo/pair_wring_twist/ | 9 |
+| 2026-12-23 15:32 | hydra | hydra | file:ze_give_knife_a -> file:ze_give_knife_b | the man unfolds his arms, takes a closed pocket knife out of his trouser pocket and holds it out at arm's length | art/review/ludo/ze_give_knife/ | 9 |
+| 2026-12-23 15:33 | improve | hydra | file:am_sing_loop_a | improve | art/review/ludo/am_sing_loop/ | 2.3 |
+| 2026-12-23 15:34 | hydra | hydra | file:ze_toss_sardine_a -> file:ze_toss_sardine_m -> file:ze_toss_sardine_b | the man pulls a small silver fish from his pocket and tosses it underarm to the right; the fish flies out of the picture and his hand stays open | art/review/ludo/ze_toss_sardine/ | 9 |
+| 2026-12-23 15:34 | improve | hydra | file:lino_unhook_a -> file:lino_unhook_m -> file:lino_unhook_b | improve | art/review/ludo/lino_unhook/ | 3 |
+| 2026-12-23 15:35 | improve | hydra | file:lino_carry_to_play_a -> file:lino_carry_to_play_b | improve | art/review/ludo/lino_carry_to_play/ | 3 |
+| 2026-12-23 15:35 | improve | hydra | file:celeste_arms_fold_a -> file:celeste_arms_fold_b | improve | art/review/ludo/celeste_arms_fold/ | 3 |
+| 2026-12-23 15:37 | improve | hydra | file:ze_burst_stand_a -> file:ze_burst_stand_b | improve | art/review/ludo/ze_burst_stand/ | 3 |
+| 2026-12-23 15:37 | improve | hydra | file:pair_wring_twist_a -> file:pair_wring_twist_m -> file:pair_wring_twist_b | improve | art/review/ludo/pair_wring_twist/ | 3 |
+| 2026-12-23 15:38 | improve | hydra | file:ze_give_knife_a -> file:ze_give_knife_b | improve | art/review/ludo/ze_give_knife/ | 3 |
+| 2026-12-23 15:39 | improve | hydra | file:ze_toss_sardine_a -> file:ze_toss_sardine_m -> file:ze_toss_sardine_b | improve | art/review/ludo/ze_toss_sardine/ | 3 |
+| 2026-12-23 15:46 | hydra | hydra | file:lac_robe_lunge_a -> file:lac_robe_lunge_b | the robed man lunges forward in one long stride and grabs with both hands | art/review/ludo/lac_robe_lunge/ | 9 |

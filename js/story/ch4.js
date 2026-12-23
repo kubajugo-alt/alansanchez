@@ -377,7 +377,7 @@
       p.pose = 'reach'; sfx('hammer_lift', 0.5); await T(500); p.pose = null;
       strike = { at: tileSpot(), t0: performance.now() };
       for (let i = 0; i < 2; i++) { await S.swing('strikeLow'); sfx('hammer_bounce'); strike.hop = performance.now(); await T(300); }
-      p.pose = null; await T(250);
+      p.crossFade(0.08); p.pose = null; await T(250);
       await say('alan_hammer');
       p.pose = 'reach'; await T(400); strike = null; p.pose = null; // back in the pocket
     });
@@ -393,7 +393,7 @@
     await S.swing('strikeLow');
     sfx('tile_shatter'); Sound.cue('bell_motif'); strike.broken = true; strike.t0 = performance.now();
     G.takeItem('bunktile'); F().tile_held = false; F().ze_saved = true;
-    await T(700); p.pose = null;
+    await T(700); p.crossFade(0.08); p.pose = null;
     await G.showStill('cais', async () => {
       clock('18:25');
       sfx('water_drain');

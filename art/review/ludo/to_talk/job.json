@@ -1,0 +1,12 @@
+{
+ "spec": {
+  "a": "file:to_talk_a",
+  "b": "file:to_talk_b",
+  "mid": null,
+  "prompt": "the priest lifts one hand off the broom and opens his palm as he speaks, the broom stays still",
+  "loop": false,
+  "duration": 3,
+  "frames": 36,
+  "char": "tomas"
+ }
+}

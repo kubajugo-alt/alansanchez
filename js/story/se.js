@@ -67,6 +67,8 @@
   // stepping back, and looking up at the arcade (the pit game), where those are painted (they override the moods above)
   Object.assign(VPOSE, { stepback: ['vasco_little_3', 'vasco_cool_1', 'vasco_cool_3', 'vasco_not_here'], callup: ['vasco_sus_3'] });
   for (const k of ['stepback', 'callup']) for (const other of Object.keys(VPOSE)) if (other !== k) VPOSE[other] = VPOSE[other].filter(id => !VPOSE[k].includes(id) || !window.SPRITES['vasco_' + k]);
+  // (his painted laugh has a hand over the mouth: whatever he says laughing, he says in the open one, so the lips can move)
+  VPOSE.amused = VPOSE.amused.concat(VPOSE.laugh); VPOSE.laugh = [];
   for (const [pose, ids] of Object.entries(VPOSE)) if (S.CHARS.vasco.frames.poses[pose]) ids.forEach(id => { S.LINE_POSE[id] = ['vasco', pose]; });
   // his face answers Alan's lines while he's in the scene (the mood each one gets; others, now and then, a smile)
   const VREACT = { alan_vasco_hello: 'amused', alan_relation: 'laugh', alan_romantic: 'tender', alan_vasco_flirt: 'fluster', alan_bottom: 'scandalised',

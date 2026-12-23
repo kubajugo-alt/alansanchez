@@ -227,6 +227,8 @@ const pageErrors = [];
 page.on('pageerror', e => pageErrors.push(e.message));
 page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|net::ERR/.test(m.text()) && VERBOSE) console.log('  console error:', m.text()); });
 await page.addInitScript(() => { window.FAST = true; });
+if (process.env.AUDIT) await page.addInitScript({ path: new URL('./lip_probe.js', import.meta.url).pathname });
+const audit = async () => { if (process.env.AUDIT) { const L = await page.evaluate(() => window.__LIPS).catch(() => null); if (L) (await import('fs')).appendFileSync(process.env.AUDIT, JSON.stringify(L) + '\n'); } };
 const t0 = Date.now();
 await page.goto(base, { waitUntil: 'load' });
 await page.waitForSelector('#title.ready', { timeout: 120000 });
@@ -263,7 +265,7 @@ async function report(step, i, why) {
   console.log('  all set flags:', JSON.stringify(info.flags));
   if (pageErrors.length) console.log('  page errors:', pageErrors.join(' | '));
   console.log(JSON.stringify({ won: false, step: i + 1, name: step.name }));
-  await browser.close();
+  await audit(); await browser.close();
   process.exit(1);
 }
 
@@ -372,6 +374,7 @@ async function runStep(step, i) {
 
 for (let i = 0; i < STEPS.length; i++) await runStep(STEPS[i], i);
 console.error(`${STEPS.length} steps, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+await audit();
 console.log(JSON.stringify({ won: true }));
 await browser.close();
 process.exit(0);

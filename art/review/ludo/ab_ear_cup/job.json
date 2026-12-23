@@ -1,0 +1,12 @@
+{
+ "spec": {
+  "a": "file:ab_ear_cup_a",
+  "b": "file:ab_ear_cup_b",
+  "mid": null,
+  "prompt": "The old man leans forward and brings one hand from behind his back up to cup his ear, listening; feet stay planted",
+  "loop": false,
+  "duration": 3,
+  "frames": 36,
+  "char": "abilio"
+ }
+}

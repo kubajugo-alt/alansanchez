@@ -1,0 +1,99 @@
+{
+ "char": "amalia",
+ "fits": [
+  [
+   0.976,
+   1.419,
+   16,
+   -10
+  ],
+  [
+   0.976,
+   1.419,
+   16,
+   -10
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "amalia_lu_am_talk_start_a01",
+   "amalia_lu_am_talk_start_a02",
+   "amalia_lu_am_talk_start_a03",
+   "amalia_lu_am_talk_start_a04",
+   "amalia_lu_am_talk_start_a05",
+   "amalia_lu_am_talk_start_a06",
+   "amalia_lu_am_talk_start_a07",
+   "amalia_lu_am_talk_start_a08"
+  ]
+ ],
+ "meta": {
+  "amalia_lu_am_talk_start_a01": {
+   "w": 266,
+   "hh": 766,
+   "h": 760.0,
+   "ax": 95.5,
+   "fy": 762.4,
+   "top": 3.0
+  },
+  "amalia_lu_am_talk_start_a02": {
+   "w": 269,
+   "hh": 766,
+   "h": 760.0,
+   "ax": 94.8,
+   "fy": 762.4,
+   "top": 3.0
+  },
+  "amalia_lu_am_talk_start_a03": {
+   "w": 289,
+   "hh": 767,
+   "h": 760.0,
+   "ax": 94.8,
+   "fy": 762.3,
+   "top": 3.0
+  },
+  "amalia_lu_am_talk_start_a04": {
+   "w": 303,
+   "hh": 767,
+   "h": 760.0,
+   "ax": 94.8,
+   "fy": 762.2,
+   "top": 3.0
+  },
+  "amalia_lu_am_talk_start_a05": {
+   "w": 310,
+   "hh": 767,
+   "h": 760.0,
+   "ax": 94.8,
+   "fy": 762.2,
+   "top": 3.0
+  },
+  "amalia_lu_am_talk_start_a06": {
+   "w": 332,
+   "hh": 767,
+   "h": 760.0,
+   "ax": 95.5,
+   "fy": 762.1,
+   "top": 3.0
+  },
+  "amalia_lu_am_talk_start_a07": {
+   "w": 350,
+   "hh": 767,
+   "h": 760.0,
+   "ax": 96.3,
+   "fy": 762.1,
+   "top": 3.0
+  },
+  "amalia_lu_am_talk_start_a08": {
+   "w": 373,
+   "hh": 768,
+   "h": 760.0,
+   "ax": 103.0,
+   "fy": 762.0,
+   "top": 3.0
+  }
+ }
+}

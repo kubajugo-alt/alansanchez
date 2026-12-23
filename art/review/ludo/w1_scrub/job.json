@@ -1,0 +1,12 @@
+{
+ "spec": {
+  "a": "file:w1_scrub_a",
+  "b": null,
+  "mid": null,
+  "prompt": "scrubs the wet cloth back and forth with both hands, feet planted",
+  "loop": true,
+  "duration": 3,
+  "frames": 36,
+  "char": "npc_washer1"
+ }
+}

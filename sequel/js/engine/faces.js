@@ -47,6 +47,12 @@
     }
     return null;
   }
+  // the paintings a speaker is about to talk in (his talk loop, or the one he is in): their patches asked for ahead of the line
+  function wantFaces(a, who) {
+    if (window.FAST) return;
+    const t = a.F && a.F.talk;
+    for (const k of [a.pairKey || a.cur].concat(t || [])) if (k) { want(k); want(k + '__' + who); }
+  }
   function preload() {
     if (!window.FAST) ['alan_side', 'alan_idle2', 'alan_talk', 'alan_talk2'].forEach(want);
   }
@@ -212,6 +218,6 @@
   // a frame with a face set in use (the talk loops play only these while someone speaks: the lip-synced mouth never
   // gives way to the painted one)
   const hasFace = k => !!(FACES[k] && FACES[k].mouths.length);
-  Object.assign(E, { faceImage, preloadFaces: preload, hasFace });
+  Object.assign(E, { faceImage, preloadFaces: preload, wantFaces, hasFace });
   if (document.readyState === 'complete') setTimeout(preload, 0); else window.addEventListener('load', () => setTimeout(preload, 0));
 })();

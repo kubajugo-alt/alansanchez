@@ -1,0 +1,99 @@
+{
+ "char": "vasco",
+ "fits": [
+  [
+   0.979,
+   1.433,
+   40,
+   -6
+  ],
+  [
+   0.979,
+   1.433,
+   40,
+   -6
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "vasco_lu_vasco_climb_up_a01",
+   "vasco_lu_vasco_climb_up_a02",
+   "vasco_lu_vasco_climb_up_a03",
+   "vasco_lu_vasco_climb_up_a04",
+   "vasco_lu_vasco_climb_up_a05",
+   "vasco_lu_vasco_climb_up_a06",
+   "vasco_lu_vasco_climb_up_a07",
+   "vasco_lu_vasco_climb_up_a08"
+  ]
+ ],
+ "meta": {
+  "vasco_lu_vasco_climb_up_a01": {
+   "w": 239,
+   "hh": 608,
+   "h": 760.0,
+   "ax": 105.3,
+   "fy": 603.4,
+   "top": 2.9
+  },
+  "vasco_lu_vasco_climb_up_a02": {
+   "w": 219,
+   "hh": 659,
+   "h": 760.0,
+   "ax": 93.5,
+   "fy": 654.3,
+   "top": 2.9
+  },
+  "vasco_lu_vasco_climb_up_a03": {
+   "w": 226,
+   "hh": 714,
+   "h": 760.0,
+   "ax": 97.2,
+   "fy": 709.6,
+   "top": 2.9
+  },
+  "vasco_lu_vasco_climb_up_a04": {
+   "w": 245,
+   "hh": 732,
+   "h": 760.0,
+   "ax": 109.0,
+   "fy": 728.0,
+   "top": 2.9
+  },
+  "vasco_lu_vasco_climb_up_a05": {
+   "w": 267,
+   "hh": 750,
+   "h": 760.0,
+   "ax": 120.1,
+   "fy": 745.7,
+   "top": 2.9
+  },
+  "vasco_lu_vasco_climb_up_a06": {
+   "w": 264,
+   "hh": 758,
+   "h": 760.0,
+   "ax": 116.4,
+   "fy": 753.8,
+   "top": 2.9
+  },
+  "vasco_lu_vasco_climb_up_a07": {
+   "w": 251,
+   "hh": 759,
+   "h": 760.0,
+   "ax": 121.6,
+   "fy": 755.4,
+   "top": 2.9
+  },
+  "vasco_lu_vasco_climb_up_a08": {
+   "w": 245,
+   "hh": 758,
+   "h": 760.0,
+   "ax": 132.7,
+   "fy": 753.9,
+   "top": 2.9
+  }
+ }
+}

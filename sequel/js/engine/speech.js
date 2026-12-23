@@ -122,6 +122,8 @@
   let speechChain = Promise.resolve();
   function say(id, opts) {
     if (Sound.preloadVoice) Sound.preloadVoice(id); // decoding starts now, so the line is ready when its turn comes
+    const La = LINES[id], spk = La && !(opts && opts.offscreen) && !E.still && E.wantFaces && actorFor(La[0]);
+    if (spk) E.wantFaces(spk, La[0]); // ...and the mouths of the paintings he talks in, so the first word already moves them
     const run = speechChain.then(() => sayNow(id, opts));
     speechChain = run.catch(() => {});
     return run;

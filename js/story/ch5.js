@@ -628,8 +628,8 @@
   S.swing = async function (blow) {
     const p = G.player, w = ms => G.wait(window.FAST ? 10 : ms), P = S.CHARS.alan.frames.poses;
     if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(Object.keys(window.SPRITES).filter(k => /^alan_(ring|ring_ready|strike|strike_low)$|^alan_lu_ring_/.test(k)).map(k => 'spr:' + k));
-    if (P.ringReady && p.pose !== P[blow] && p.pose !== blow) { p.pose = 'ringReady'; await w(260); }
-    p.pose = 'ring'; await w(620);
+    if (P.ringReady && p.pose !== P[blow] && p.pose !== blow) { p.crossFade(0.08); p.pose = 'ringReady'; await w(260); }
+    p.pose = 'ring'; await w(700);
     if (P[blow]) { p.crossFade(0.04); p.pose = blow; await w(260); }   // (a blow is quick: no picture over picture)
   };
   S.swingDone = () => { const p = G.player, k = p.pose; setTimeout(() => { if (p.pose === k) { p.crossFade(0.08); p.pose = null; } }, window.FAST ? 0 : 320); };

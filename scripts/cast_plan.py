@@ -45,7 +45,7 @@ PLAN = {
  'vasco_climb_up': dict(n=8, wire=lambda a: {'climbC': a}),
  # Duarte
  'du_play_loop': dict(loop=True, n=16, wire=loop('play', 11, 'npc_guitar')),
- 'du_visit_gesture': dict(n=7, span=(0, 20), wire=lambda a: {'inbetween': {'guitar_visit>' + a[-1]: a[:-1]}, 'ibFps': {'guitar_visit>' + a[-1]: 18}, 'talk': [a[-1], 'guitar_visit']}),
+ 'du_visit_gesture': dict(off=True, n=7, span=(0, 20), wire=lambda a: {'inbetween': {'guitar_visit>' + a[-1]: a[:-1]}, 'ibFps': {'guitar_visit>' + a[-1]: 18}, 'talk': [a[-1], 'guitar_visit']}),
  'du_talk_hand': dict(n=8, wire=ib(20, ('npc_guitar>npc_guitar_talk1', 'npc_guitar>npc_guitar_talk2', 'npc_guitar>npc_guitar_talk3', 'npc_guitar>npc_guitar_wink'))),
  'du_fado_arm': dict(n=9, wire=ib(18, 'npc_guitar>duarte_play2')),
  # Amália
@@ -66,7 +66,7 @@ PLAN = {
  'celeste_arms_fold': dict(n=9, wire=ib(16, 'celeste>celeste_idle2')),
  'celeste_wring_loop': dict(loop=True, n=18, wire=loop('wring', 9, 'celeste_wring_full')),
  'celeste_basket_talk_run': dict(n=8, wire=ib(20, 'celeste_basket>celeste_basket_talk')),
- 'celeste_sheet_down': dict(n=10, wire=ib(15, 'celeste_wring_full>celeste')),
+ 'celeste_sheet_down': dict(off=True, n=10, wire=ib(15, 'celeste_wring_full>celeste')),
  'pair_wring_twist': dict(n=[8, 8], wire=lambda a, b: {'pairRun': {'pair_wring_1>pair_wring_3': a + ['pair_wring_2'] + b}, 'pairRunFps': {'pair_wring_1>pair_wring_3': 14}}),
  # Zé
  'ze_talk_open': dict(stand=True, n=7, wire=ib(22, 'ze>ze_talk')),

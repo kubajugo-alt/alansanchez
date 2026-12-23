@@ -1,0 +1,90 @@
+{
+ "char": "abilio",
+ "fits": [
+  [
+   0.969,
+   1.379,
+   54,
+   50
+  ],
+  [
+   0.969,
+   1.379,
+   54,
+   50
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "abilio_lu_ab_shout_swap_a01",
+   "abilio_lu_ab_shout_swap_a02",
+   "abilio_lu_ab_shout_swap_a03",
+   "abilio_lu_ab_shout_swap_a04",
+   "abilio_lu_ab_shout_swap_a05",
+   "abilio_lu_ab_shout_swap_a06",
+   "abilio_lu_ab_shout_swap_a07"
+  ]
+ ],
+ "meta": {
+  "abilio_lu_ab_shout_swap_a01": {
+   "w": 550,
+   "hh": 769,
+   "h": 760.0,
+   "ax": 326.0,
+   "fy": 767.9,
+   "top": 3.1
+  },
+  "abilio_lu_ab_shout_swap_a02": {
+   "w": 474,
+   "hh": 761,
+   "h": 760.0,
+   "ax": 267.1,
+   "fy": 764.9,
+   "top": 3.1
+  },
+  "abilio_lu_ab_shout_swap_a03": {
+   "w": 395,
+   "hh": 760,
+   "h": 760.0,
+   "ax": 231.2,
+   "fy": 766.5,
+   "top": 3.1
+  },
+  "abilio_lu_ab_shout_swap_a04": {
+   "w": 337,
+   "hh": 760,
+   "h": 760.0,
+   "ax": 251.9,
+   "fy": 766.5,
+   "top": 3.1
+  },
+  "abilio_lu_ab_shout_swap_a05": {
+   "w": 319,
+   "hh": 757,
+   "h": 760.0,
+   "ax": 257.2,
+   "fy": 763.5,
+   "top": 3.1
+  },
+  "abilio_lu_ab_shout_swap_a06": {
+   "w": 334,
+   "hh": 762,
+   "h": 760.0,
+   "ax": 246.5,
+   "fy": 764.3,
+   "top": 3.1
+  },
+  "abilio_lu_ab_shout_swap_a07": {
+   "w": 309,
+   "hh": 761,
+   "h": 760.0,
+   "ax": 225.1,
+   "fy": 761.3,
+   "top": 3.1
+  }
+ }
+}

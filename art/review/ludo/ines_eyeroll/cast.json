@@ -1,0 +1,99 @@
+{
+ "char": "ines",
+ "fits": [
+  [
+   0.968,
+   1.409,
+   44,
+   -8
+  ],
+  [
+   0.968,
+   1.409,
+   44,
+   -8
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "ines_lu_ines_eyeroll_a01",
+   "ines_lu_ines_eyeroll_a02",
+   "ines_lu_ines_eyeroll_a03",
+   "ines_lu_ines_eyeroll_a04",
+   "ines_lu_ines_eyeroll_a05",
+   "ines_lu_ines_eyeroll_a06",
+   "ines_lu_ines_eyeroll_a07",
+   "ines_lu_ines_eyeroll_a08"
+  ]
+ ],
+ "meta": {
+  "ines_lu_ines_eyeroll_a01": {
+   "w": 199,
+   "hh": 768,
+   "h": 760.0,
+   "ax": 119.4,
+   "fy": 765.3,
+   "top": 3.0
+  },
+  "ines_lu_ines_eyeroll_a02": {
+   "w": 204,
+   "hh": 769,
+   "h": 760.0,
+   "ax": 120.9,
+   "fy": 767.4,
+   "top": 3.0
+  },
+  "ines_lu_ines_eyeroll_a03": {
+   "w": 222,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 125.4,
+   "fy": 768.1,
+   "top": 3.0
+  },
+  "ines_lu_ines_eyeroll_a04": {
+   "w": 243,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 134.3,
+   "fy": 768.1,
+   "top": 3.0
+  },
+  "ines_lu_ines_eyeroll_a05": {
+   "w": 255,
+   "hh": 769,
+   "h": 760.0,
+   "ax": 138.8,
+   "fy": 767.3,
+   "top": 3.0
+  },
+  "ines_lu_ines_eyeroll_a06": {
+   "w": 282,
+   "hh": 769,
+   "h": 760.0,
+   "ax": 150.1,
+   "fy": 767.2,
+   "top": 3.0
+  },
+  "ines_lu_ines_eyeroll_a07": {
+   "w": 279,
+   "hh": 769,
+   "h": 760.0,
+   "ax": 142.6,
+   "fy": 767.2,
+   "top": 3.0
+  },
+  "ines_lu_ines_eyeroll_a08": {
+   "w": 258,
+   "hh": 768,
+   "h": 760.0,
+   "ax": 131.3,
+   "fy": 765.6,
+   "top": 3.0
+  }
+ }
+}

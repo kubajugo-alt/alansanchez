@@ -1,0 +1,81 @@
+{
+ "char": "alan",
+ "fits": [
+  [
+   0.966,
+   1.426,
+   -12,
+   36
+  ],
+  [
+   0.966,
+   1.426,
+   -12,
+   36
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "alan_lu_ring_strike_a01",
+   "alan_lu_ring_strike_a02",
+   "alan_lu_ring_strike_a03",
+   "alan_lu_ring_strike_a04",
+   "alan_lu_ring_strike_a05",
+   "alan_lu_ring_strike_a06"
+  ]
+ ],
+ "meta": {
+  "alan_lu_ring_strike_a01": {
+   "w": 429,
+   "hh": 714,
+   "h": 760.0,
+   "ax": 220.4,
+   "fy": 708.4,
+   "top": 3.0
+  },
+  "alan_lu_ring_strike_a02": {
+   "w": 429,
+   "hh": 689,
+   "h": 760.0,
+   "ax": 220.3,
+   "fy": 683.2,
+   "top": 3.0
+  },
+  "alan_lu_ring_strike_a03": {
+   "w": 372,
+   "hh": 688,
+   "h": 760.0,
+   "ax": 161.8,
+   "fy": 683.2,
+   "top": 3.0
+  },
+  "alan_lu_ring_strike_a04": {
+   "w": 446,
+   "hh": 687,
+   "h": 760.0,
+   "ax": 161.8,
+   "fy": 684.6,
+   "top": 3.0
+  },
+  "alan_lu_ring_strike_a05": {
+   "w": 570,
+   "hh": 687,
+   "h": 760.0,
+   "ax": 163.2,
+   "fy": 686.0,
+   "top": 3.0
+  },
+  "alan_lu_ring_strike_a06": {
+   "w": 586,
+   "hh": 687,
+   "h": 760.0,
+   "ax": 164.7,
+   "fy": 686.0,
+   "top": 3.0
+  }
+ }
+}

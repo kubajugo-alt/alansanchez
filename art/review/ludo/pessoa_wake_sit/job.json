@@ -1,0 +1,12 @@
+{
+ "spec": {
+  "a": "file:pessoa_wake_sit_a",
+  "b": "file:pessoa_wake_sit_b",
+  "mid": null,
+  "prompt": "The curled sleeping cat lifts its head, pushes up on its front paws and sits upright",
+  "loop": false,
+  "duration": 3,
+  "frames": 36,
+  "char": "pessoa"
+ }
+}

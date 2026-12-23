@@ -1,0 +1,108 @@
+{
+ "char": "cop_visit",
+ "fits": [
+  [
+   0.981,
+   1.424,
+   38,
+   -10
+  ],
+  [
+   0.981,
+   1.424,
+   38,
+   -10
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "cop_visit_lu_cop_key_offer_a01",
+   "cop_visit_lu_cop_key_offer_a02",
+   "cop_visit_lu_cop_key_offer_a03",
+   "cop_visit_lu_cop_key_offer_a04",
+   "cop_visit_lu_cop_key_offer_a05",
+   "cop_visit_lu_cop_key_offer_a06",
+   "cop_visit_lu_cop_key_offer_a07",
+   "cop_visit_lu_cop_key_offer_a08",
+   "cop_visit_lu_cop_key_offer_a09"
+  ]
+ ],
+ "meta": {
+  "cop_visit_lu_cop_key_offer_a01": {
+   "w": 237,
+   "hh": 765,
+   "h": 760.0,
+   "ax": 95.9,
+   "fy": 763.9,
+   "top": 3.0
+  },
+  "cop_visit_lu_cop_key_offer_a02": {
+   "w": 242,
+   "hh": 765,
+   "h": 760.0,
+   "ax": 98.2,
+   "fy": 763.9,
+   "top": 3.0
+  },
+  "cop_visit_lu_cop_key_offer_a03": {
+   "w": 245,
+   "hh": 765,
+   "h": 760.0,
+   "ax": 98.9,
+   "fy": 763.9,
+   "top": 3.0
+  },
+  "cop_visit_lu_cop_key_offer_a04": {
+   "w": 248,
+   "hh": 765,
+   "h": 760.0,
+   "ax": 99.6,
+   "fy": 763.8,
+   "top": 3.0
+  },
+  "cop_visit_lu_cop_key_offer_a05": {
+   "w": 254,
+   "hh": 765,
+   "h": 760.0,
+   "ax": 100.4,
+   "fy": 763.8,
+   "top": 3.0
+  },
+  "cop_visit_lu_cop_key_offer_a06": {
+   "w": 311,
+   "hh": 765,
+   "h": 760.0,
+   "ax": 101.1,
+   "fy": 763.8,
+   "top": 3.0
+  },
+  "cop_visit_lu_cop_key_offer_a07": {
+   "w": 344,
+   "hh": 765,
+   "h": 760.0,
+   "ax": 101.1,
+   "fy": 763.8,
+   "top": 3.0
+  },
+  "cop_visit_lu_cop_key_offer_a08": {
+   "w": 360,
+   "hh": 765,
+   "h": 760.0,
+   "ax": 101.8,
+   "fy": 763.8,
+   "top": 3.0
+  },
+  "cop_visit_lu_cop_key_offer_a09": {
+   "w": 347,
+   "hh": 765,
+   "h": 760.0,
+   "ax": 101.8,
+   "fy": 763.7,
+   "top": 3.0
+  }
+ }
+}

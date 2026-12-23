@@ -1,0 +1,87 @@
+{
+ "char": "npc_phone",
+ "fits": [
+  [
+   0.983,
+   1.415,
+   -24,
+   -10
+  ],
+  [
+   0.983,
+   1.415,
+   -24,
+   -10
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "npc_phone_lu_cop_door_shock_a01",
+   "npc_phone_lu_cop_door_shock_a02",
+   "npc_phone_lu_cop_door_shock_a03",
+   "npc_phone_lu_cop_door_shock_a04",
+   "npc_phone_lu_cop_door_shock_a05",
+   "npc_phone_lu_cop_door_shock_a06"
+  ]
+ ],
+ "meta": {
+  "npc_phone_lu_cop_door_shock_a01": {
+   "w": 257,
+   "hh": 765,
+   "h": 760.0,
+   "ax": 82.6,
+   "fy": 760.1,
+   "top": 3.0,
+   "facesLeft": true
+  },
+  "npc_phone_lu_cop_door_shock_a02": {
+   "w": 239,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 78.0,
+   "fy": 764.6,
+   "top": 3.0,
+   "facesLeft": true
+  },
+  "npc_phone_lu_cop_door_shock_a03": {
+   "w": 207,
+   "hh": 767,
+   "h": 760.0,
+   "ax": 72.9,
+   "fy": 761.6,
+   "top": 3.0,
+   "facesLeft": true
+  },
+  "npc_phone_lu_cop_door_shock_a04": {
+   "w": 190,
+   "hh": 762,
+   "h": 760.0,
+   "ax": 69.3,
+   "fy": 755.6,
+   "top": 3.0,
+   "facesLeft": true
+  },
+  "npc_phone_lu_cop_door_shock_a05": {
+   "w": 186,
+   "hh": 757,
+   "h": 760.0,
+   "ax": 67.5,
+   "fy": 753.4,
+   "top": 3.0,
+   "facesLeft": true
+  },
+  "npc_phone_lu_cop_door_shock_a06": {
+   "w": 181,
+   "hh": 760,
+   "h": 760.0,
+   "ax": 64.8,
+   "fy": 755.6,
+   "top": 3.0,
+   "facesLeft": true
+  }
+ }
+}

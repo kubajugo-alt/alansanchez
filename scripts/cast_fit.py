@@ -6,7 +6,7 @@
 # every frame. Still ends are dropped and the rest sampled evenly by motion (loops: evenly in time). Colours are moved toward
 # the paintings', the size is brought to the game's (H px for a 720-high figure). PLAN says how many frames each stretch
 # keeps, its speed and what it is wired to; js/story/cast.js is one script tag: without it the game is as it was before.
-import glob, json, os, shutil, sys
+import glob, json, os, shutil, sys, time
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -128,4 +128,7 @@ if __name__ == '__main__':
     else:
         from concurrent.futures import ProcessPoolExecutor
         ns = [n for n in (sys.argv[2:] or PLAN) if glob.glob(os.path.join(RUN(n), 'up/f*.png')) and (sys.argv[2:] or not os.path.exists(os.path.join(RUN(n), 'cast.json')))]
+        busy = [n for n in ns if time.time() - os.path.getmtime(os.path.join(RUN(n), 'up')) < 40]   # (still downloading)
+        if busy: print('still downloading:', *busy)
+        ns = [n for n in ns if n not in busy]
         with ProcessPoolExecutor(3) as ex: list(ex.map(fit, ns))

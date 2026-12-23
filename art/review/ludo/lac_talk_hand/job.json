@@ -1,0 +1,12 @@
+{
+ "spec": {
+  "a": "file:lac_talk_hand_a",
+  "b": "file:lac_talk_hand_b",
+  "mid": null,
+  "prompt": "the man in the cream suit unclasps his hands and raises one open palm as he begins to speak",
+  "loop": false,
+  "duration": 3,
+  "frames": 36,
+  "char": "lacerda"
+ }
+}

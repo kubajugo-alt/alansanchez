@@ -1,0 +1,33 @@
+{
+ "spec": {
+  "a": "file:lac_robe_lunge_a",
+  "b": "file:lac_robe_lunge_b",
+  "mid": null,
+  "prompt": "the robed man lunges forward in one long stride and grabs with both hands",
+  "loop": false,
+  "duration": 3,
+  "frames": 36,
+  "char": "lacerda_robe"
+ },
+ "hydra": {
+  "status": "succeeded",
+  "job": "34561966-50ec-43ff-a9ba-af8a74d341be",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/50892462fc6ca61c8d4cfa9a461af76b.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/505528f4c6e1ff3b9db5faaee5b9a25b.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/b2cecdd144f40b8247da59a0dde15b93.mp3",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 2,
+   "loop": false,
+   "out_of_frame": false,
+   "bad_loop": false,
+   "frame_width": 517,
+   "frame_height": 773,
+   "loop_score": 0.3215,
+   "loop_detected": false
+  },
+  "credits": 9
+ }
+}
