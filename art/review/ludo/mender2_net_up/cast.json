@@ -1,0 +1,117 @@
+{
+ "char": "npc_mender2",
+ "fits": [
+  [
+   0.986,
+   1.412,
+   8,
+   24
+  ],
+  [
+   0.986,
+   1.412,
+   8,
+   24
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "npc_mender2_lu_mender2_net_up_a01",
+   "npc_mender2_lu_mender2_net_up_a02",
+   "npc_mender2_lu_mender2_net_up_a03",
+   "npc_mender2_lu_mender2_net_up_a04",
+   "npc_mender2_lu_mender2_net_up_a05",
+   "npc_mender2_lu_mender2_net_up_a06",
+   "npc_mender2_lu_mender2_net_up_a07",
+   "npc_mender2_lu_mender2_net_up_a08",
+   "npc_mender2_lu_mender2_net_up_a09"
+  ]
+ ],
+ "meta": {
+  "npc_mender2_lu_mender2_net_up_a01": {
+   "w": 419,
+   "hh": 760,
+   "h": 760.0,
+   "ax": 181.7,
+   "fy": 761.1,
+   "top": 3.0,
+   "facesLeft": true
+  },
+  "npc_mender2_lu_mender2_net_up_a02": {
+   "w": 416,
+   "hh": 759,
+   "h": 760.0,
+   "ax": 180.2,
+   "fy": 758.8,
+   "top": 3.0,
+   "facesLeft": true
+  },
+  "npc_mender2_lu_mender2_net_up_a03": {
+   "w": 414,
+   "hh": 759,
+   "h": 760.0,
+   "ax": 179.7,
+   "fy": 757.3,
+   "top": 3.0,
+   "facesLeft": true
+  },
+  "npc_mender2_lu_mender2_net_up_a04": {
+   "w": 411,
+   "hh": 759,
+   "h": 760.0,
+   "ax": 177.4,
+   "fy": 757.2,
+   "top": 3.0,
+   "facesLeft": true
+  },
+  "npc_mender2_lu_mender2_net_up_a05": {
+   "w": 414,
+   "hh": 762,
+   "h": 760.0,
+   "ax": 181.9,
+   "fy": 758.7,
+   "top": 3.0,
+   "facesLeft": true
+  },
+  "npc_mender2_lu_mender2_net_up_a06": {
+   "w": 421,
+   "hh": 765,
+   "h": 760.0,
+   "ax": 190.4,
+   "fy": 760.1,
+   "top": 3.0,
+   "facesLeft": true
+  },
+  "npc_mender2_lu_mender2_net_up_a07": {
+   "w": 414,
+   "hh": 768,
+   "h": 760.0,
+   "ax": 184.1,
+   "fy": 762.3,
+   "top": 3.0,
+   "facesLeft": true
+  },
+  "npc_mender2_lu_mender2_net_up_a08": {
+   "w": 409,
+   "hh": 769,
+   "h": 760.0,
+   "ax": 179.9,
+   "fy": 763.1,
+   "top": 3.0,
+   "facesLeft": true
+  },
+  "npc_mender2_lu_mender2_net_up_a09": {
+   "w": 409,
+   "hh": 771,
+   "h": 760.0,
+   "ax": 181.4,
+   "fy": 764.5,
+   "top": 3.0,
+   "facesLeft": true
+  }
+ }
+}

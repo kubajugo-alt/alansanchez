@@ -2004,8 +2004,8 @@ session lived in the session's scratchpad and are gone; everything that matters 
    - **Animation runs (Ludo.ai):** 77 in `scripts/ludo_cast.json` and `ludo_cast2.json`; keyframes on one canvas by `scripts/ludo_compose.py`; settings and
      wiring per run in `scripts/cast_plan.py`; `scripts/cast_fit.py fit` / `install` writes the frames, `js/sprites.js` and `js/story/cast.js`, which
      `S.applyCast()` (`main.js`) puts in. Without that script tag the game plays with its paintings only. A run the budget skips or a stop cuts off goes on
-     where it was: run the same `batch` again. 56 wirings in, 587 frames, 26 MB. Looked at and left out (`off` or a note in `cast_plan.py`): `du_visit_gesture`,
-     `celeste_sheet_down`, `lac_talk_hand` (faces or the sheet go wrong on the way). About 20 smaller ones still to come.
+     where it was: run the same `batch` again. 68 wirings in, about 710 frames, 33 MB. Looked at and left out (`off` or a note in `cast_plan.py`): `du_visit_gesture`,
+     `celeste_sheet_down`, `lac_talk_hand`, `mender1_mend` (faces, the sheet or the crate go wrong on the way). About a dozen smaller ones still to come.
    - **Story wiring:** Rui walks out by himself; the cat leaps and walks to the radiator and to the sardine; Lino comes round the bar; the blow
      with the clapper (`S.swing`: ready, back, strike; on the tile bent low); Celeste wrings and talks where she stands; Tomás's hands empty after the
      lantern; Vasco climbs out of the pit like Alan (`S.climbOut`); Duarte plays on through the song; the lunge and the tug (`ch5.js`).

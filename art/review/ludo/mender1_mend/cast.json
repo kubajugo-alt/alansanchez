@@ -1,0 +1,171 @@
+{
+ "char": "npc_mender1",
+ "fits": [
+  [
+   0.978,
+   1.406,
+   -4,
+   40
+  ],
+  [
+   0.978,
+   1.406,
+   -4,
+   40
+  ]
+ ],
+ "at": [
+  0,
+  36
+ ],
+ "segs": [
+  [
+   "npc_mender1_lu_mender1_mend_a01",
+   "npc_mender1_lu_mender1_mend_a02",
+   "npc_mender1_lu_mender1_mend_a03",
+   "npc_mender1_lu_mender1_mend_a04",
+   "npc_mender1_lu_mender1_mend_a05",
+   "npc_mender1_lu_mender1_mend_a06",
+   "npc_mender1_lu_mender1_mend_a07",
+   "npc_mender1_lu_mender1_mend_a08",
+   "npc_mender1_lu_mender1_mend_a09",
+   "npc_mender1_lu_mender1_mend_a10",
+   "npc_mender1_lu_mender1_mend_a11",
+   "npc_mender1_lu_mender1_mend_a12",
+   "npc_mender1_lu_mender1_mend_a13",
+   "npc_mender1_lu_mender1_mend_a14",
+   "npc_mender1_lu_mender1_mend_a15",
+   "npc_mender1_lu_mender1_mend_a16"
+  ]
+ ],
+ "meta": {
+  "npc_mender1_lu_mender1_mend_a01": {
+   "w": 451,
+   "hh": 771,
+   "h": 760.0,
+   "ax": 200.9,
+   "fy": 766.3,
+   "top": 3.0
+  },
+  "npc_mender1_lu_mender1_mend_a02": {
+   "w": 451,
+   "hh": 774,
+   "h": 760.0,
+   "ax": 200.9,
+   "fy": 768.5,
+   "top": 3.0
+  },
+  "npc_mender1_lu_mender1_mend_a03": {
+   "w": 453,
+   "hh": 776,
+   "h": 760.0,
+   "ax": 203.2,
+   "fy": 770.8,
+   "top": 3.0
+  },
+  "npc_mender1_lu_mender1_mend_a04": {
+   "w": 456,
+   "hh": 776,
+   "h": 760.0,
+   "ax": 206.2,
+   "fy": 770.8,
+   "top": 3.0
+  },
+  "npc_mender1_lu_mender1_mend_a05": {
+   "w": 452,
+   "hh": 776,
+   "h": 760.0,
+   "ax": 202.4,
+   "fy": 770.8,
+   "top": 3.0
+  },
+  "npc_mender1_lu_mender1_mend_a06": {
+   "w": 451,
+   "hh": 776,
+   "h": 760.0,
+   "ax": 201.7,
+   "fy": 770.8,
+   "top": 3.0
+  },
+  "npc_mender1_lu_mender1_mend_a07": {
+   "w": 451,
+   "hh": 776,
+   "h": 760.0,
+   "ax": 201.7,
+   "fy": 770.8,
+   "top": 3.0
+  },
+  "npc_mender1_lu_mender1_mend_a08": {
+   "w": 451,
+   "hh": 776,
+   "h": 760.0,
+   "ax": 200.9,
+   "fy": 770.8,
+   "top": 3.0
+  },
+  "npc_mender1_lu_mender1_mend_a09": {
+   "w": 451,
+   "hh": 775,
+   "h": 760.0,
+   "ax": 200.9,
+   "fy": 770.0,
+   "top": 3.0
+  },
+  "npc_mender1_lu_mender1_mend_a10": {
+   "w": 451,
+   "hh": 775,
+   "h": 760.0,
+   "ax": 200.9,
+   "fy": 770.0,
+   "top": 3.0
+  },
+  "npc_mender1_lu_mender1_mend_a11": {
+   "w": 451,
+   "hh": 775,
+   "h": 760.0,
+   "ax": 200.9,
+   "fy": 770.0,
+   "top": 3.0
+  },
+  "npc_mender1_lu_mender1_mend_a12": {
+   "w": 450,
+   "hh": 775,
+   "h": 760.0,
+   "ax": 200.2,
+   "fy": 770.0,
+   "top": 3.0
+  },
+  "npc_mender1_lu_mender1_mend_a13": {
+   "w": 450,
+   "hh": 776,
+   "h": 760.0,
+   "ax": 200.2,
+   "fy": 770.8,
+   "top": 3.0
+  },
+  "npc_mender1_lu_mender1_mend_a14": {
+   "w": 450,
+   "hh": 776,
+   "h": 760.0,
+   "ax": 200.2,
+   "fy": 770.8,
+   "top": 3.0
+  },
+  "npc_mender1_lu_mender1_mend_a15": {
+   "w": 450,
+   "hh": 776,
+   "h": 760.0,
+   "ax": 200.2,
+   "fy": 770.8,
+   "top": 3.0
+  },
+  "npc_mender1_lu_mender1_mend_a16": {
+   "w": 450,
+   "hh": 776,
+   "h": 760.0,
+   "ax": 200.2,
+   "fy": 770.8,
+   "top": 3.0
+  }
+ }
+}

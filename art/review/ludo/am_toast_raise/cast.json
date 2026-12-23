@@ -1,0 +1,108 @@
+{
+ "char": "amalia",
+ "fits": [
+  [
+   0.977,
+   1.423,
+   56,
+   -12
+  ],
+  [
+   0.977,
+   1.423,
+   56,
+   -12
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "amalia_lu_am_toast_raise_a01",
+   "amalia_lu_am_toast_raise_a02",
+   "amalia_lu_am_toast_raise_a03",
+   "amalia_lu_am_toast_raise_a04",
+   "amalia_lu_am_toast_raise_a05",
+   "amalia_lu_am_toast_raise_a06",
+   "amalia_lu_am_toast_raise_a07",
+   "amalia_lu_am_toast_raise_a08",
+   "amalia_lu_am_toast_raise_a09"
+  ]
+ ],
+ "meta": {
+  "amalia_lu_am_toast_raise_a01": {
+   "w": 259,
+   "hh": 766,
+   "h": 760.0,
+   "ax": 103.0,
+   "fy": 760.6,
+   "top": 3.0
+  },
+  "amalia_lu_am_toast_raise_a02": {
+   "w": 269,
+   "hh": 766,
+   "h": 760.0,
+   "ax": 113.4,
+   "fy": 761.3,
+   "top": 3.0
+  },
+  "amalia_lu_am_toast_raise_a03": {
+   "w": 260,
+   "hh": 766,
+   "h": 760.0,
+   "ax": 103.8,
+   "fy": 760.6,
+   "top": 3.0
+  },
+  "amalia_lu_am_toast_raise_a04": {
+   "w": 254,
+   "hh": 766,
+   "h": 760.0,
+   "ax": 97.1,
+   "fy": 760.6,
+   "top": 3.0
+  },
+  "amalia_lu_am_toast_raise_a05": {
+   "w": 255,
+   "hh": 766,
+   "h": 760.0,
+   "ax": 96.4,
+   "fy": 761.3,
+   "top": 3.0
+  },
+  "amalia_lu_am_toast_raise_a06": {
+   "w": 265,
+   "hh": 766,
+   "h": 760.0,
+   "ax": 94.2,
+   "fy": 760.6,
+   "top": 3.0
+  },
+  "amalia_lu_am_toast_raise_a07": {
+   "w": 269,
+   "hh": 766,
+   "h": 760.0,
+   "ax": 93.5,
+   "fy": 760.6,
+   "top": 3.0
+  },
+  "amalia_lu_am_toast_raise_a08": {
+   "w": 288,
+   "hh": 766,
+   "h": 760.0,
+   "ax": 93.6,
+   "fy": 760.5,
+   "top": 3.0
+  },
+  "amalia_lu_am_toast_raise_a09": {
+   "w": 304,
+   "hh": 765,
+   "h": 760.0,
+   "ax": 93.6,
+   "fy": 759.8,
+   "top": 3.0
+  }
+ }
+}

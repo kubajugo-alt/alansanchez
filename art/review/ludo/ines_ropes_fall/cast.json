@@ -1,0 +1,135 @@
+{
+ "char": "ines",
+ "fits": [
+  [
+   0.95,
+   1.405,
+   26,
+   -8
+  ],
+  [
+   0.95,
+   1.405,
+   26,
+   -8
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "ines_lu_ines_ropes_fall_a01",
+   "ines_lu_ines_ropes_fall_a02",
+   "ines_lu_ines_ropes_fall_a03",
+   "ines_lu_ines_ropes_fall_a04",
+   "ines_lu_ines_ropes_fall_a05",
+   "ines_lu_ines_ropes_fall_a06",
+   "ines_lu_ines_ropes_fall_a07",
+   "ines_lu_ines_ropes_fall_a08",
+   "ines_lu_ines_ropes_fall_a09",
+   "ines_lu_ines_ropes_fall_a10",
+   "ines_lu_ines_ropes_fall_a11",
+   "ines_lu_ines_ropes_fall_a12"
+  ]
+ ],
+ "meta": {
+  "ines_lu_ines_ropes_fall_a01": {
+   "w": 201,
+   "hh": 765,
+   "h": 760.0,
+   "ax": 104.0,
+   "fy": 768.6,
+   "top": 3.0
+  },
+  "ines_lu_ines_ropes_fall_a02": {
+   "w": 197,
+   "hh": 768,
+   "h": 760.0,
+   "ax": 104.7,
+   "fy": 770.8,
+   "top": 3.0
+  },
+  "ines_lu_ines_ropes_fall_a03": {
+   "w": 222,
+   "hh": 768,
+   "h": 760.0,
+   "ax": 109.9,
+   "fy": 770.8,
+   "top": 3.0
+  },
+  "ines_lu_ines_ropes_fall_a04": {
+   "w": 259,
+   "hh": 768,
+   "h": 760.0,
+   "ax": 132.4,
+   "fy": 770.8,
+   "top": 3.0
+  },
+  "ines_lu_ines_ropes_fall_a05": {
+   "w": 273,
+   "hh": 768,
+   "h": 760.0,
+   "ax": 147.4,
+   "fy": 770.1,
+   "top": 3.0
+  },
+  "ines_lu_ines_ropes_fall_a06": {
+   "w": 256,
+   "hh": 767,
+   "h": 760.0,
+   "ax": 136.1,
+   "fy": 769.3,
+   "top": 3.0
+  },
+  "ines_lu_ines_ropes_fall_a07": {
+   "w": 261,
+   "hh": 767,
+   "h": 760.0,
+   "ax": 133.0,
+   "fy": 769.3,
+   "top": 3.0
+  },
+  "ines_lu_ines_ropes_fall_a08": {
+   "w": 272,
+   "hh": 766,
+   "h": 760.0,
+   "ax": 128.5,
+   "fy": 768.6,
+   "top": 3.0
+  },
+  "ines_lu_ines_ropes_fall_a09": {
+   "w": 277,
+   "hh": 766,
+   "h": 760.0,
+   "ax": 127.7,
+   "fy": 768.6,
+   "top": 3.0
+  },
+  "ines_lu_ines_ropes_fall_a10": {
+   "w": 310,
+   "hh": 765,
+   "h": 760.0,
+   "ax": 143.4,
+   "fy": 767.8,
+   "top": 3.0
+  },
+  "ines_lu_ines_ropes_fall_a11": {
+   "w": 329,
+   "hh": 765,
+   "h": 760.0,
+   "ax": 155.4,
+   "fy": 767.8,
+   "top": 3.0
+  },
+  "ines_lu_ines_ropes_fall_a12": {
+   "w": 370,
+   "hh": 765,
+   "h": 760.0,
+   "ax": 172.6,
+   "fy": 767.8,
+   "top": 3.0
+  }
+ }
+}

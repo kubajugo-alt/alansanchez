@@ -304,3 +304,16 @@
 | 2026-12-23 16:29 | hydra | hydra | file:lino_carry_cycle_a | Man carrying a big upright guitar against his chest walks steadily in place, side view, legs alternating, guitar held still | art/review/ludo/lino_carry_cycle/ | 9 |
 | 2026-12-23 16:30 | hydra | hydra | file:lino_wipe_a | He slowly wipes a small glass with a white cloth, hands turning, body almost still | art/review/ludo/lino_wipe/ | 9 |
 | 2026-12-23 16:30 | hydra | hydra | file:to_sweep_stop_a -> file:to_sweep_stop_m -> file:to_sweep_stop_b | the priest stops sweeping, straightens up and rests both hands on the upright broom, looking ahead | art/review/ludo/to_sweep_stop/ | 9 |
+| 2026-12-23 16:34 | hydra | hydra | file:ab_point_up_a -> file:ab_point_up_b | The old man brings one hand from behind his back, raises his arm and points up high, looking up; feet stay planted | art/review/ludo/ab_point_up/ | 9 |
+| 2026-12-23 16:35 | improve | hydra | file:lino_carry_cycle_a | improve | art/review/ludo/lino_carry_cycle/ | 2.9 |
+| 2026-12-23 16:35 | improve | hydra | file:lino_wipe_a | improve | art/review/ludo/lino_wipe/ | 2.3 |
+| 2026-12-23 16:36 | hydra | hydra | file:pessoa_spring_a -> file:pessoa_spring_b | The sitting cat crouches low, wiggles its haunches and springs forward into a full stretched leap | art/review/ludo/pessoa_spring/ | 9 |
+| 2026-12-23 16:36 | improve | hydra | file:to_sweep_stop_a -> file:to_sweep_stop_m -> file:to_sweep_stop_b | improve | art/review/ludo/to_sweep_stop/ | 3 |
+| 2026-12-23 16:37 | hydra | hydra | file:laundry_shirt_to_arm_a -> file:laundry_shirt_to_arm_b | lowers the wet shirt, drapes it over her forearm, puts her other hand on her hip | art/review/ludo/laundry_shirt_to_arm/ | 9 |
+| 2026-12-23 16:37 | hydra | hydra | file:armando_wake_a -> file:armando_wake_b | The dozing old man wakes with a start, his head jerks up and both hands drop to grip the bench | art/review/ludo/armando_wake/ | 9 |
+| 2026-12-23 16:38 | hydra | hydra | file:cards_turn_to_listen_a -> file:cards_turn_to_listen_b | both men lay their cards face down on the table and turn in their chairs to listen, the left man puts his hand to his chest | art/review/ludo/cards_turn_to_listen/ | 9 |
+| 2026-12-23 16:38 | improve | hydra | file:ab_point_up_a -> file:ab_point_up_b | improve | art/review/ludo/ab_point_up/ | 3 |
+| 2026-12-23 16:40 | improve | hydra | file:pessoa_spring_a -> file:pessoa_spring_b | improve | art/review/ludo/pessoa_spring/ | 2 |
+| 2026-12-23 16:42 | improve | hydra | file:laundry_shirt_to_arm_a -> file:laundry_shirt_to_arm_b | improve | art/review/ludo/laundry_shirt_to_arm/ | 3 |
+| 2026-12-23 16:43 | improve | hydra | file:armando_wake_a -> file:armando_wake_b | improve | art/review/ludo/armando_wake/ | 1 |
+| 2026-12-23 16:43 | improve | hydra | file:cards_turn_to_listen_a -> file:cards_turn_to_listen_b | improve | art/review/ludo/cards_turn_to_listen/ | 3 |

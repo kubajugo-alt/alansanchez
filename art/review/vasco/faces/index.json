@@ -36,7 +36,7 @@
    141,
    141
   ],
-  "like": 0.703
+  "like": 0.701
  },
  "pair_vasco_card": {
   "box": [
@@ -75,7 +75,7 @@
    139,
    139
   ],
-  "like": 0.728
+  "like": 0.733
  },
  "pair_vasco_catch": {
   "box": [
@@ -114,7 +114,7 @@
    125,
    125
   ],
-  "like": 0.797
+  "like": 0.796
  },
  "pair_vasco_clapper": {
   "box": [
@@ -153,7 +153,7 @@
    148,
    148
   ],
-  "like": 0.645
+  "like": 0.656
  },
  "pair_vasco_coffee": {
   "box": [
@@ -192,7 +192,7 @@
    133,
    133
   ],
-  "like": 0.804
+  "like": 0.801
  },
  "pair_vasco_fragment": {
   "box": [
@@ -231,7 +231,7 @@
    144,
    144
   ],
-  "like": 0.833
+  "like": 0.835
  },
  "pair_vasco_kiss": {
   "box": [
@@ -270,7 +270,7 @@
    140,
    140
   ],
-  "like": 0.664
+  "like": 0.672
  },
  "pair_vasco_kneel": {
   "box": [
@@ -309,7 +309,7 @@
    152,
    152
   ],
-  "like": 0.593
+  "like": 0.589
  },
  "pair_vasco_ladder": {
   "box": [
@@ -348,7 +348,7 @@
    127,
    127
   ],
-  "like": 0.74
+  "like": 0.741
  },
  "pair_vasco_lanyard": {
   "box": [
@@ -387,7 +387,7 @@
    127,
    127
   ],
-  "like": 0.705
+  "like": 0.706
  },
  "pair_vasco_shirtless": {
   "box": [
@@ -426,7 +426,7 @@
    137,
    137
   ],
-  "like": 0.734
+  "like": 0.735
  },
  "pair_vasco_thumb": {
   "box": [
@@ -465,7 +465,7 @@
    130,
    130
   ],
-  "like": 0.836
+  "like": 0.835
  },
  "vasco": {
   "box": [
@@ -543,7 +543,7 @@
    129,
    129
   ],
-  "like": 0.84
+  "like": 0.841
  },
  "vasco_act_bag_b": {
   "box": [
@@ -582,7 +582,7 @@
    130,
    130
   ],
-  "like": 0.804
+  "like": 0.802
  },
  "vasco_act_brush_a": {
   "box": [
@@ -621,7 +621,7 @@
    118,
    118
   ],
-  "like": 0.393
+  "like": 0.386
  },
  "vasco_act_notes_a": {
   "box": [
@@ -660,7 +660,7 @@
    138,
    138
   ],
-  "like": 0.829
+  "like": 0.83
  },
  "vasco_act_notes_b": {
   "box": [
@@ -699,7 +699,7 @@
    148,
    148
   ],
-  "like": 0.762
+  "like": 0.758
  },
  "vasco_act_sherd_a": {
   "box": [
@@ -738,7 +738,7 @@
    141,
    141
   ],
-  "like": 0.785
+  "like": 0.783
  },
  "vasco_act_sherd_b": {
   "box": [
@@ -777,7 +777,7 @@
    136,
    136
   ],
-  "like": 0.784
+  "like": 0.787
  },
  "vasco_act_sieve_a": {
   "box": [
@@ -816,7 +816,7 @@
    127,
    127
   ],
-  "like": 0.739
+  "like": 0.736
  },
  "vasco_act_sieve_b": {
   "box": [
@@ -855,7 +855,7 @@
    131,
    131
   ],
-  "like": 0.723
+  "like": 0.719
  },
  "vasco_act_trowel_a": {
   "box": [
@@ -894,7 +894,7 @@
    148,
    148
   ],
-  "like": 0.799
+  "like": 0.8
  },
  "vasco_act_trowel_b": {
   "box": [
@@ -933,7 +933,7 @@
    134,
    134
   ],
-  "like": 0.793
+  "like": 0.79
  },
  "vasco_amused": {
   "box": [
@@ -972,7 +972,7 @@
    136,
    136
   ],
-  "like": 0.741
+  "like": 0.734
  },
  "vasco_callup": {
   "box": [
@@ -1011,7 +1011,7 @@
    125,
    125
   ],
-  "like": 0.586
+  "like": 0.58
  },
  "vasco_clapper_give": {
   "box": [
@@ -1050,7 +1050,7 @@
    151,
    151
   ],
-  "like": 0.832
+  "like": 0.827
  },
  "vasco_clapper_hold": {
   "box": [
@@ -1089,7 +1089,7 @@
    126,
    126
   ],
-  "like": 0.814
+  "like": 0.815
  },
  "vasco_clapper_lift": {
   "box": [
@@ -1128,7 +1128,7 @@
    146,
    146
   ],
-  "like": 0.785
+  "like": 0.783
  },
  "vasco_clapper_talk": {
   "box": [
@@ -1167,7 +1167,7 @@
    148,
    148
   ],
-  "like": 0.78
+  "like": 0.777
  },
  "vasco_climb": {
   "box": [
@@ -1206,7 +1206,7 @@
    139,
    139
   ],
-  "like": 0.74
+  "like": 0.738
  },
  "vasco_climb_k1": {
   "box": [
@@ -1245,7 +1245,7 @@
    168,
    168
   ],
-  "like": 0.752
+  "like": 0.746
  },
  "vasco_climb_k2": {
   "box": [
@@ -1284,7 +1284,7 @@
    167,
    167
   ],
-  "like": 0.716
+  "like": 0.709
  },
  "vasco_climb_k3": {
   "box": [
@@ -1323,7 +1323,7 @@
    224,
    224
   ],
-  "like": 0.733
+  "like": 0.727
  },
  "vasco_coffee": {
   "box": [
@@ -1362,7 +1362,7 @@
    141,
    141
   ],
-  "like": 0.784
+  "like": 0.786
  },
  "vasco_coffee_sip": {
   "box": [
@@ -1401,7 +1401,7 @@
    148,
    148
   ],
-  "like": 0.722
+  "like": 0.718
  },
  "vasco_coffee_talk": {
   "box": [
@@ -1440,7 +1440,7 @@
    147,
    147
   ],
-  "like": 0.799
+  "like": 0.794
  },
  "vasco_crouch": {
   "box": [
@@ -1479,7 +1479,7 @@
    167,
    167
   ],
-  "like": 0.821
+  "like": 0.825
  },
  "vasco_deflate": {
   "box": [
@@ -1518,7 +1518,7 @@
    136,
    136
   ],
-  "like": 0.775
+  "like": 0.774
  },
  "vasco_delight": {
   "box": [
@@ -1557,7 +1557,7 @@
    144,
    144
   ],
-  "like": 0.795
+  "like": 0.79
  },
  "vasco_find": {
   "box": [
@@ -1596,7 +1596,7 @@
    144,
    144
   ],
-  "like": 0.754
+  "like": 0.751
  },
  "vasco_fluster": {
   "box": [
@@ -1635,7 +1635,7 @@
    151,
    151
   ],
-  "like": 0.777
+  "like": 0.775
  },
  "vasco_front": {
   "box": [
@@ -1674,7 +1674,7 @@
    133,
    133
   ],
-  "like": 0.774
+  "like": 0.768
  },
  "vasco_give": {
   "box": [
@@ -1713,7 +1713,7 @@
    138,
    138
   ],
-  "like": 0.817
+  "like": 0.819
  },
  "vasco_hand_out": {
   "box": [
@@ -1752,7 +1752,7 @@
    140,
    140
   ],
-  "like": 0.814
+  "like": 0.817
  },
  "vasco_hopeful": {
   "box": [
@@ -1791,7 +1791,7 @@
    141,
    141
   ],
-  "like": 0.756
+  "like": 0.752
  },
  "vasco_idle2": {
   "box": [
@@ -1830,7 +1830,7 @@
    140,
    140
   ],
-  "like": 0.82
+  "like": 0.821
  },
  "vasco_idle3": {
   "box": [
@@ -1869,7 +1869,7 @@
    123,
    123
   ],
-  "like": 0.78
+  "like": 0.779
  },
  "vasco_keys": {
   "box": [
@@ -1908,7 +1908,7 @@
    136,
    136
   ],
-  "like": 0.878
+  "like": 0.877
  },
  "vasco_kneel": {
   "box": [
@@ -1947,7 +1947,7 @@
    132,
    132
   ],
-  "like": 0.703
+  "like": 0.699
  },
  "vasco_kneel_down": {
   "box": [
@@ -1986,7 +1986,7 @@
    131,
    131
   ],
-  "like": 0.286
+  "like": 0.282
  },
  "vasco_kneel_look": {
   "box": [
@@ -2064,7 +2064,7 @@
    159,
    159
   ],
-  "like": 0.658
+  "like": 0.657
  },
  "vasco_kneel_talk": {
   "box": [
@@ -2103,7 +2103,7 @@
    125,
    125
   ],
-  "like": 0.801
+  "like": 0.799
  },
  "vasco_laugh": {
   "box": [
@@ -2142,7 +2142,7 @@
    120,
    120
   ],
-  "like": 0.673
+  "like": 0.676
  },
  "vasco_lu_vasco_clapper_give_run_a01": {
   "box": [
@@ -2181,7 +2181,7 @@
    139,
    139
   ],
-  "like": 0.809
+  "like": 0.816
  },
  "vasco_lu_vasco_clapper_give_run_a02": {
   "box": [
@@ -2220,7 +2220,7 @@
    144,
    144
   ],
-  "like": 0.806
+  "like": 0.812
  },
  "vasco_lu_vasco_clapper_give_run_a03": {
   "box": [
@@ -2259,7 +2259,7 @@
    142,
    142
   ],
-  "like": 0.819
+  "like": 0.827
  },
  "vasco_lu_vasco_clapper_give_run_a04": {
   "box": [
@@ -2298,7 +2298,7 @@
    145,
    145
   ],
-  "like": 0.824
+  "like": 0.831
  },
  "vasco_lu_vasco_clapper_give_run_a05": {
   "box": [
@@ -2337,7 +2337,7 @@
    148,
    148
   ],
-  "like": 0.797
+  "like": 0.807
  },
  "vasco_lu_vasco_clapper_give_run_a06": {
   "box": [
@@ -2376,7 +2376,7 @@
    143,
    143
   ],
-  "like": 0.83
+  "like": 0.835
  },
  "vasco_lu_vasco_clapper_give_run_a07": {
   "box": [
@@ -2415,7 +2415,7 @@
    147,
    147
   ],
-  "like": 0.767
+  "like": 0.778
  },
  "vasco_lu_vasco_clapper_give_run_a08": {
   "box": [
@@ -2454,7 +2454,7 @@
    147,
    147
   ],
-  "like": 0.839
+  "like": 0.843
  },
  "vasco_lu_vasco_clapper_lift_run_a01": {
   "box": [
@@ -2493,7 +2493,7 @@
    154,
    154
   ],
-  "like": 0.777
+  "like": 0.781
  },
  "vasco_lu_vasco_clapper_lift_run_a02": {
   "box": [
@@ -2532,7 +2532,7 @@
    154,
    154
   ],
-  "like": 0.763
+  "like": 0.766
  },
  "vasco_lu_vasco_clapper_lift_run_a03": {
   "box": [
@@ -2571,7 +2571,7 @@
    155,
    155
   ],
-  "like": 0.72
+  "like": 0.722
  },
  "vasco_lu_vasco_clapper_lift_run_a04": {
   "box": [
@@ -2610,7 +2610,7 @@
    155,
    155
   ],
-  "like": 0.725
+  "like": 0.724
  },
  "vasco_lu_vasco_clapper_lift_run_a05": {
   "box": [
@@ -2649,7 +2649,7 @@
    153,
    153
   ],
-  "like": 0.675
+  "like": 0.679
  },
  "vasco_lu_vasco_clapper_lift_run_a06": {
   "box": [
@@ -2688,7 +2688,7 @@
    142,
    142
   ],
-  "like": 0.636
+  "like": 0.641
  },
  "vasco_lu_vasco_clapper_lift_run_a09": {
   "box": [
@@ -2727,7 +2727,7 @@
    142,
    142
   ],
-  "like": 0.438
+  "like": 0.446
  },
  "vasco_lu_vasco_clapper_lift_run_a10": {
   "box": [
@@ -2766,7 +2766,7 @@
    153,
    153
   ],
-  "like": 0.65
+  "like": 0.654
  },
  "vasco_lu_vasco_climb_out_a01": {
   "box": [
@@ -2805,7 +2805,7 @@
    157,
    157
   ],
-  "like": 0.733
+  "like": 0.726
  },
  "vasco_lu_vasco_climb_out_a02": {
   "box": [
@@ -2844,7 +2844,7 @@
    162,
    162
   ],
-  "like": 0.742
+  "like": 0.735
  },
  "vasco_lu_vasco_climb_out_a03": {
   "box": [
@@ -2883,7 +2883,7 @@
    161,
    161
   ],
-  "like": 0.711
+  "like": 0.705
  },
  "vasco_lu_vasco_climb_out_a04": {
   "box": [
@@ -2922,7 +2922,7 @@
    155,
    155
   ],
-  "like": 0.705
+  "like": 0.699
  },
  "vasco_lu_vasco_climb_out_a05": {
   "box": [
@@ -2961,7 +2961,7 @@
    159,
    159
   ],
-  "like": 0.697
+  "like": 0.691
  },
  "vasco_lu_vasco_climb_out_a06": {
   "box": [
@@ -3000,7 +3000,7 @@
    159,
    159
   ],
-  "like": 0.702
+  "like": 0.697
  },
  "vasco_lu_vasco_climb_out_a07": {
   "box": [
@@ -3039,7 +3039,7 @@
    162,
    162
   ],
-  "like": 0.697
+  "like": 0.691
  },
  "vasco_lu_vasco_climb_out_a08": {
   "box": [
@@ -3078,7 +3078,7 @@
    162,
    162
   ],
-  "like": 0.693
+  "like": 0.688
  },
  "vasco_lu_vasco_climb_out_a09": {
   "box": [
@@ -3117,7 +3117,7 @@
    160,
    160
   ],
-  "like": 0.714
+  "like": 0.707
  },
  "vasco_lu_vasco_climb_out_a10": {
   "box": [
@@ -3156,7 +3156,7 @@
    159,
    159
   ],
-  "like": 0.711
+  "like": 0.707
  },
  "vasco_lu_vasco_climb_out_b01": {
   "box": [
@@ -3195,7 +3195,7 @@
    163,
    163
   ],
-  "like": 0.715
+  "like": 0.71
  },
  "vasco_lu_vasco_climb_out_b02": {
   "box": [
@@ -3234,7 +3234,7 @@
    157,
    157
   ],
-  "like": 0.717
+  "like": 0.714
  },
  "vasco_lu_vasco_climb_out_b03": {
   "box": [
@@ -3273,7 +3273,7 @@
    165,
    165
   ],
-  "like": 0.697
+  "like": 0.693
  },
  "vasco_lu_vasco_climb_out_b04": {
   "box": [
@@ -3312,7 +3312,7 @@
    160,
    160
   ],
-  "like": 0.681
+  "like": 0.677
  },
  "vasco_lu_vasco_climb_out_b05": {
   "box": [
@@ -3351,7 +3351,7 @@
    153,
    153
   ],
-  "like": 0.601
+  "like": 0.603
  },
  "vasco_lu_vasco_climb_out_b06": {
   "box": [
@@ -3390,7 +3390,7 @@
    156,
    156
   ],
-  "like": 0.678
+  "like": 0.679
  },
  "vasco_lu_vasco_climb_out_b07": {
   "box": [
@@ -3429,7 +3429,7 @@
    155,
    155
   ],
-  "like": 0.754
+  "like": 0.75
  },
  "vasco_lu_vasco_climb_out_b08": {
   "box": [
@@ -3468,7 +3468,7 @@
    149,
    149
   ],
-  "like": 0.702
+  "like": 0.698
  },
  "vasco_lu_vasco_climb_out_b09": {
   "box": [
@@ -3507,7 +3507,7 @@
    148,
    148
   ],
-  "like": 0.698
+  "like": 0.694
  },
  "vasco_lu_vasco_climb_up_a01": {
   "box": [
@@ -3546,7 +3546,7 @@
    157,
    157
   ],
-  "like": 0.729
+  "like": 0.727
  },
  "vasco_lu_vasco_climb_up_a02": {
   "box": [
@@ -3585,7 +3585,7 @@
    161,
    161
   ],
-  "like": 0.686
+  "like": 0.683
  },
  "vasco_lu_vasco_climb_up_a03": {
   "box": [
@@ -3624,7 +3624,7 @@
    153,
    153
   ],
-  "like": 0.66
+  "like": 0.663
  },
  "vasco_lu_vasco_climb_up_a04": {
   "box": [
@@ -3663,7 +3663,7 @@
    156,
    156
   ],
-  "like": 0.743
+  "like": 0.738
  },
  "vasco_lu_vasco_climb_up_a05": {
   "box": [
@@ -3702,7 +3702,7 @@
    149,
    149
   ],
-  "like": 0.782
+  "like": 0.776
  },
  "vasco_lu_vasco_climb_up_a06": {
   "box": [
@@ -3741,7 +3741,7 @@
    143,
    143
   ],
-  "like": 0.775
+  "like": 0.769
  },
  "vasco_lu_vasco_climb_up_a07": {
   "box": [
@@ -3780,7 +3780,7 @@
    143,
    143
   ],
-  "like": 0.784
+  "like": 0.779
  },
  "vasco_lu_vasco_climb_up_a08": {
   "box": [
@@ -3819,7 +3819,7 @@
    140,
    140
   ],
-  "like": 0.795
+  "like": 0.789
  },
  "vasco_lu_vasco_coffee_sip_run_a01": {
   "box": [
@@ -3858,7 +3858,7 @@
    145,
    145
   ],
-  "like": 0.839
+  "like": 0.84
  },
  "vasco_lu_vasco_coffee_sip_run_a02": {
   "box": [
@@ -3975,7 +3975,7 @@
    147,
    147
   ],
-  "like": 0.799
+  "like": 0.801
  },
  "vasco_lu_vasco_coffee_sip_run_a05": {
   "box": [
@@ -4014,7 +4014,7 @@
    148,
    148
   ],
-  "like": 0.78
+  "like": 0.783
  },
  "vasco_lu_vasco_coffee_sip_run_a06": {
   "box": [
@@ -4053,7 +4053,7 @@
    145,
    145
   ],
-  "like": 0.799
+  "like": 0.802
  },
  "vasco_lu_vasco_coffee_sip_run_a07": {
   "box": [
@@ -4092,7 +4092,7 @@
    150,
    150
   ],
-  "like": 0.752
+  "like": 0.754
  },
  "vasco_lu_vasco_coffee_sip_run_a08": {
   "box": [
@@ -4131,7 +4131,7 @@
    148,
    148
   ],
-  "like": 0.765
+  "like": 0.77
  },
  "vasco_lu_vasco_coffee_sip_run_a09": {
   "box": [
@@ -4170,7 +4170,7 @@
    145,
    145
   ],
-  "like": 0.742
+  "like": 0.743
  },
  "vasco_lu_vasco_kneel_down_run_a01": {
   "box": [
@@ -4209,7 +4209,7 @@
    134,
    134
   ],
-  "like": 0.642
+  "like": 0.648
  },
  "vasco_lu_vasco_kneel_down_run_a02": {
   "box": [
@@ -4248,7 +4248,7 @@
    129,
    129
   ],
-  "like": 0.553
+  "like": 0.557
  },
  "vasco_lu_vasco_kneel_down_run_a03": {
   "box": [
@@ -4287,7 +4287,7 @@
    123,
    123
   ],
-  "like": 0.551
+  "like": 0.554
  },
  "vasco_lu_vasco_kneel_down_run_a04": {
   "box": [
@@ -4326,7 +4326,7 @@
    125,
    125
   ],
-  "like": 0.531
+  "like": 0.538
  },
  "vasco_lu_vasco_kneel_down_run_a05": {
   "box": [
@@ -4365,7 +4365,7 @@
    136,
    136
   ],
-  "like": 0.485
+  "like": 0.487
  },
  "vasco_lu_vasco_kneel_down_run_a06": {
   "box": [
@@ -4404,7 +4404,7 @@
    134,
    134
   ],
-  "like": 0.451
+  "like": 0.453
  },
  "vasco_lu_vasco_kneel_down_run_a07": {
   "box": [
@@ -4443,7 +4443,7 @@
    150,
    150
   ],
-  "like": 0.467
+  "like": 0.468
  },
  "vasco_lu_vasco_kneel_down_run_b01": {
   "box": [
@@ -4482,7 +4482,7 @@
    152,
    152
   ],
-  "like": 0.369
+  "like": 0.362
  },
  "vasco_lu_vasco_kneel_down_run_b02": {
   "box": [
@@ -4521,7 +4521,7 @@
    151,
    151
   ],
-  "like": 0.341
+  "like": 0.338
  },
  "vasco_lu_vasco_kneel_down_run_b03": {
   "box": [
@@ -4560,7 +4560,7 @@
    151,
    151
   ],
-  "like": 0.368
+  "like": 0.363
  },
  "vasco_lu_vasco_kneel_down_run_b04": {
   "box": [
@@ -4599,7 +4599,7 @@
    161,
    161
   ],
-  "like": 0.251
+  "like": 0.244
  },
  "vasco_lu_vasco_kneel_down_run_b05": {
   "box": [
@@ -4638,7 +4638,7 @@
    155,
    155
   ],
-  "like": 0.318
+  "like": 0.314
  },
  "vasco_lu_vasco_kneel_down_run_b06": {
   "box": [
@@ -4677,7 +4677,7 @@
    150,
    150
   ],
-  "like": 0.275
+  "like": 0.267
  },
  "vasco_pass1": {
   "box": [
@@ -4716,7 +4716,7 @@
    136,
    136
   ],
-  "like": 0.828
+  "like": 0.83
  },
  "vasco_pass2": {
   "box": [
@@ -4755,7 +4755,7 @@
    133,
    133
   ],
-  "like": 0.802
+  "like": 0.806
  },
  "vasco_scandalised": {
   "box": [
@@ -4794,7 +4794,7 @@
    146,
    146
   ],
-  "like": 0.751
+  "like": 0.75
  },
  "vasco_sit": {
   "box": [
@@ -4872,7 +4872,7 @@
    119,
    119
   ],
-  "like": 0.771
+  "like": 0.773
  },
  "vasco_stepback": {
   "box": [
@@ -4911,7 +4911,7 @@
    153,
    153
   ],
-  "like": 0.809
+  "like": 0.804
  },
  "vasco_stern": {
   "box": [
@@ -4950,7 +4950,7 @@
    143,
    143
   ],
-  "like": 0.815
+  "like": 0.811
  },
  "vasco_talk": {
   "box": [
@@ -4989,7 +4989,7 @@
    134,
    134
   ],
-  "like": 0.785
+  "like": 0.783
  },
  "vasco_talk2": {
   "box": [
@@ -5028,7 +5028,7 @@
    140,
    140
   ],
-  "like": 0.826
+  "like": 0.824
  },
  "vasco_talk3": {
   "box": [
@@ -5067,7 +5067,7 @@
    148,
    148
   ],
-  "like": 0.796
+  "like": 0.792
  },
  "vasco_talk4": {
   "box": [
@@ -5106,7 +5106,7 @@
    154,
    154
   ],
-  "like": 0.773
+  "like": 0.77
  },
  "vasco_talk_count": {
   "box": [
@@ -5145,7 +5145,7 @@
    146,
    146
   ],
-  "like": 0.74
+  "like": 0.737
  },
  "vasco_talk_point": {
   "box": [
@@ -5184,7 +5184,7 @@
    136,
    136
   ],
-  "like": 0.714
+  "like": 0.715
  },
  "vasco_tender": {
   "box": [
@@ -5223,7 +5223,7 @@
    137,
    137
   ],
-  "like": 0.835
+  "like": 0.836
  },
  "vasco_trowel": {
   "box": [
@@ -5262,7 +5262,7 @@
    125,
    125
   ],
-  "like": 0.744
+  "like": 0.743
  },
  "vasco_trowel_talk": {
   "box": [
@@ -5301,7 +5301,7 @@
    130,
    130
   ],
-  "like": 0.786
+  "like": 0.783
  },
  "vasco_walk1": {
   "box": [
@@ -5340,7 +5340,7 @@
    133,
    133
   ],
-  "like": 0.803
+  "like": 0.806
  },
  "vasco_walk2": {
   "box": [
@@ -5379,7 +5379,7 @@
    132,
    132
   ],
-  "like": 0.702
+  "like": 0.705
  },
  "vasco_walk_far": {
   "box": [
@@ -5418,7 +5418,7 @@
    140,
    140
   ],
-  "like": 0.829
+  "like": 0.83
  },
  "vasco_walk_passF": {
   "box": [
@@ -5457,7 +5457,7 @@
    143,
    143
   ],
-  "like": 0.707
+  "like": 0.713
  },
  "vasco_walk_passN": {
   "box": [
@@ -5496,7 +5496,7 @@
    134,
    134
   ],
-  "like": 0.743
+  "like": 0.75
  },
  "vasco_walk_preF": {
   "box": [
@@ -5535,7 +5535,7 @@
    139,
    139
   ],
-  "like": 0.79
+  "like": 0.791
  },
  "vasco_walk_upN": {
   "box": [
@@ -5574,7 +5574,7 @@
    136,
    136
   ],
-  "like": 0.724
+  "like": 0.735
  },
  "vasco_worried": {
   "box": [
@@ -5613,6 +5613,357 @@
    144,
    144
   ],
-  "like": 0.682
+  "like": 0.677
+ },
+ "vasco_lu_vasco_stand_hand_out_a01": {
+  "box": [
+   228.3,
+   38.7,
+   50.8,
+   74.1
+  ],
+  "eyes": [
+   [
+    256.0,
+    68.1
+   ],
+   [
+    273.5,
+    69.0
+   ]
+  ],
+  "nose": [
+   273.2,
+   82.1
+  ],
+  "mouth": [
+   [
+    256.8,
+    95.2
+   ],
+   [
+    270.6,
+    95.6
+   ]
+  ],
+  "head": [
+   183,
+   -2,
+   141,
+   141
+  ],
+  "like": 0.802
+ },
+ "vasco_lu_vasco_stand_hand_out_a02": {
+  "box": [
+   213.0,
+   37.5,
+   58.0,
+   77.0
+  ],
+  "eyes": [
+   [
+    247.3,
+    66.2
+   ],
+   [
+    264.0,
+    67.1
+   ]
+  ],
+  "nose": [
+   265.8,
+   82.6
+  ],
+  "mouth": [
+   [
+    245.9,
+    95.6
+   ],
+   [
+    259.5,
+    96.6
+   ]
+  ],
+  "head": [
+   169,
+   -4,
+   146,
+   146
+  ],
+  "like": 0.69
+ },
+ "vasco_lu_vasco_stand_hand_out_a03": {
+  "box": [
+   188.2,
+   35.3,
+   58.5,
+   81.3
+  ],
+  "eyes": [
+   [
+    223.7,
+    66.9
+   ],
+   [
+    241.7,
+    68.6
+   ]
+  ],
+  "nose": [
+   243.4,
+   81.6
+  ],
+  "mouth": [
+   [
+    223.7,
+    97.0
+   ],
+   [
+    237.2,
+    98.1
+   ]
+  ],
+  "head": [
+   140,
+   -9,
+   154,
+   154
+  ],
+  "like": 0.592
+ },
+ "vasco_lu_vasco_stand_hand_out_a04": {
+  "box": [
+   165.5,
+   40.0,
+   54.2,
+   78.0
+  ],
+  "eyes": [
+   [
+    195.2,
+    70.2
+   ],
+   [
+    213.8,
+    71.2
+   ]
+  ],
+  "nose": [
+   212.7,
+   86.8
+  ],
+  "mouth": [
+   [
+    195.2,
+    99.6
+   ],
+   [
+    209.4,
+    100.5
+   ]
+  ],
+  "head": [
+   118,
+   -3,
+   148,
+   148
+  ],
+  "like": 0.646
+ },
+ "vasco_lu_vasco_stand_hand_out_a05": {
+  "box": [
+   148.9,
+   40.7,
+   54.0,
+   79.0
+  ],
+  "eyes": [
+   [
+    175.1,
+    71.6
+   ],
+   [
+    196.8,
+    73.9
+   ]
+  ],
+  "nose": [
+   192.9,
+   89.5
+  ],
+  "mouth": [
+   [
+    175.2,
+    100.1
+   ],
+   [
+    191.8,
+    101.6
+   ]
+  ],
+  "head": [
+   101,
+   -2,
+   150,
+   150
+  ],
+  "like": 0.77
+ },
+ "vasco_lu_vasco_stand_hand_out_a06": {
+  "box": [
+   154.6,
+   45.1,
+   58.3,
+   75.1
+  ],
+  "eyes": [
+   [
+    186.8,
+    74.2
+   ],
+   [
+    207.5,
+    79.7
+   ]
+  ],
+  "nose": [
+   202.2,
+   95.0
+  ],
+  "mouth": [
+   [
+    181.1,
+    102.1
+   ],
+   [
+    197.7,
+    107.4
+   ]
+  ],
+  "head": [
+   112,
+   4,
+   143,
+   143
+  ],
+  "like": 0.81
+ },
+ "vasco_lu_vasco_stand_hand_out_a07": {
+  "box": [
+   172.5,
+   45.0,
+   56.8,
+   74.7
+  ],
+  "eyes": [
+   [
+    204.2,
+    74.0
+   ],
+   [
+    225.0,
+    78.8
+   ]
+  ],
+  "nose": [
+   220.0,
+   94.3
+  ],
+  "mouth": [
+   [
+    199.4,
+    102.0
+   ],
+   [
+    216.5,
+    106.5
+   ]
+  ],
+  "head": [
+   130,
+   4,
+   142,
+   142
+  ],
+  "like": 0.799
+ },
+ "vasco_lu_vasco_stand_hand_out_a08": {
+  "box": [
+   197.1,
+   45.8,
+   58.0,
+   75.1
+  ],
+  "eyes": [
+   [
+    227.4,
+    74.1
+   ],
+   [
+    248.6,
+    79.5
+   ]
+  ],
+  "nose": [
+   241.5,
+   95.4
+  ],
+  "mouth": [
+   [
+    221.7,
+    102.8
+   ],
+   [
+    239.5,
+    107.6
+   ]
+  ],
+  "head": [
+   155,
+   5,
+   143,
+   143
+  ],
+  "like": 0.807
+ },
+ "vasco_lu_vasco_stand_hand_out_a09": {
+  "box": [
+   213.4,
+   45.9,
+   57.1,
+   76.1
+  ],
+  "eyes": [
+   [
+    241.7,
+    76.4
+   ],
+   [
+    263.4,
+    80.8
+   ]
+  ],
+  "nose": [
+   256.2,
+   97.0
+  ],
+  "mouth": [
+   [
+    237.1,
+    104.2
+   ],
+   [
+    255.4,
+    108.3
+   ]
+  ],
+  "head": [
+   170,
+   4,
+   145,
+   145
+  ],
+  "like": 0.799
  }
 }

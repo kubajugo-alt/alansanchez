@@ -38,7 +38,7 @@ PLAN = {
  'vasco_kneel_down_run': dict(n=[7, 7], wire=lambda a, b: {'inbetween': {k + '>vasco_kneel_down': a + b for k in ('vasco', 'vasco_idle2', 'vasco_tender', 'vasco_fluster', 'vasco_delight', 'vasco_deflate')}, 'ibFps': {k + '>vasco_kneel_down': 20 for k in ('vasco', 'vasco_idle2', 'vasco_tender', 'vasco_fluster', 'vasco_delight', 'vasco_deflate')}}),
  'vasco_clapper_give_run': dict(n=8, wire=ib(18, ('vasco_clapper_hold>vasco_clapper_give', 'vasco_clapper_talk>vasco_clapper_give'))),
  'vasco_clapper_lift_run': dict(n=10, wire=ib(16, 'vasco_clapper_lift>vasco_clapper_hold')),
- 'vasco_stand_hand_out': dict(n=9, wire=ib(16, 'vasco_stand_up>vasco_hand_out')),
+ 'vasco_stand_hand_out': dict(n=9, wire=lambda a: ib(16, 'vasco_stand_up>vasco_hand_out')(a[:6])),
  'vasco_coffee_sip_run': dict(n=9, wire=ib(15, 'vasco_coffee>vasco_coffee_sip')),
  'vasco_climb_out': dict(n=[10, 9], rim=[(.619, .544), (.544, .03)],   # (how deep the pit's rim cuts him, S.climbOut)
     wire=lambda a, b: {'climbA': a, 'climbB': b}),
@@ -101,7 +101,7 @@ PLAN = {
  'w1_shock_run': dict(n=6, wire=ib(18, 'npc_washer1>npc_washer1_shock')),
  'laundry_shirt_to_arm': dict(n=9, wire=ib(16, tuple(f'{a}>npc_laundry_{b}' for a in ('npc_laundry', 'npc_laundry_peg') for b in ('talk1', 'talk2', 'talk3', 'glance')))),
  'rosa_call_run': dict(n=8, wire=ib(18, 'npc_fish>npc_fish_b')),
- 'mender1_mend': dict(loop=True, n=16, wire=lambda a: {'idle': ['npc_mender1', a + a, a + a, 'npc_mender1_b']}),
+ 'mender1_mend': dict(off=True, loop=True, n=16, wire=lambda a: {'idle': ['npc_mender1', a + a, a + a, 'npc_mender1_b']}),
  'mender2_net_up': dict(n=9, wire=ib(14, 'npc_mender2>npc_mender2_b')),
  'nun_kneel': dict(n=12, wire=ib(12, 'npc_nun>npc_nun_b')),
  'armando_wake': dict(n=7, wire=ib(18, 'npc_bench>npc_bench_b')),

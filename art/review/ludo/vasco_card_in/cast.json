@@ -1,0 +1,123 @@
+{
+ "char": "alan",
+ "fits": [
+  [
+   0.964,
+   1.433,
+   6,
+   46
+  ],
+  [
+   0.964,
+   1.433,
+   6,
+   46
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "alan_lu_vasco_card_in_a01",
+   "alan_lu_vasco_card_in_a02",
+   "alan_lu_vasco_card_in_a03",
+   "alan_lu_vasco_card_in_a04",
+   "alan_lu_vasco_card_in_a05",
+   "alan_lu_vasco_card_in_a06",
+   "alan_lu_vasco_card_in_a07",
+   "alan_lu_vasco_card_in_a08"
+  ]
+ ],
+ "meta": {
+  "alan_lu_vasco_card_in_a01": {
+   "w": 466,
+   "hh": 760,
+   "h": 760.0,
+   "ax": 89.0,
+   "fy": 741.2,
+   "top": 2.9,
+   "px": 345.9,
+   "pfy": 748.6,
+   "rigid": true
+  },
+  "alan_lu_vasco_card_in_a02": {
+   "w": 475,
+   "hh": 760,
+   "h": 760.0,
+   "ax": 97.9,
+   "fy": 740.4,
+   "top": 2.9,
+   "px": 356.3,
+   "pfy": 748.7,
+   "rigid": true
+  },
+  "alan_lu_vasco_card_in_a03": {
+   "w": 480,
+   "hh": 760,
+   "h": 760.0,
+   "ax": 102.3,
+   "fy": 740.4,
+   "top": 2.9,
+   "px": 361.7,
+   "pfy": 749.2,
+   "rigid": true
+  },
+  "alan_lu_vasco_card_in_a04": {
+   "w": 483,
+   "hh": 759,
+   "h": 760.0,
+   "ax": 105.3,
+   "fy": 739.7,
+   "top": 2.9,
+   "px": 365.5,
+   "pfy": 749.0,
+   "rigid": true
+  },
+  "alan_lu_vasco_card_in_a05": {
+   "w": 486,
+   "hh": 759,
+   "h": 760.0,
+   "ax": 107.5,
+   "fy": 739.7,
+   "top": 2.9,
+   "px": 368.3,
+   "pfy": 749.3,
+   "rigid": true
+  },
+  "alan_lu_vasco_card_in_a06": {
+   "w": 488,
+   "hh": 757,
+   "h": 760.0,
+   "ax": 111.3,
+   "fy": 739.0,
+   "top": 2.9,
+   "px": 373.0,
+   "pfy": 749.2,
+   "rigid": true
+  },
+  "alan_lu_vasco_card_in_a07": {
+   "w": 488,
+   "hh": 758,
+   "h": 760.0,
+   "ax": 113.5,
+   "fy": 739.7,
+   "top": 2.9,
+   "px": 375.9,
+   "pfy": 750.3,
+   "rigid": true
+  },
+  "alan_lu_vasco_card_in_a08": {
+   "w": 496,
+   "hh": 760,
+   "h": 760.0,
+   "ax": 121.6,
+   "fy": 741.2,
+   "top": 2.9,
+   "px": 384.9,
+   "pfy": 752.3,
+   "rigid": true
+  }
+ }
+}

@@ -24557,5 +24557,1643 @@ window.FACES = {
   ],
   "eyes": [],
   "ok": true
+ },
+ "ines_lu_ines_ropes_fall_a01": {
+  "box": [
+   67,
+   55,
+   64,
+   75
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "ines_lu_ines_ropes_fall_a02": {
+  "box": [
+   61,
+   52,
+   65,
+   76
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "ines_lu_ines_ropes_fall_a03": {
+  "box": [
+   66,
+   54,
+   65,
+   75
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "ines_lu_ines_ropes_fall_a04": {
+  "box": [
+   90,
+   55,
+   65,
+   75
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "ines_lu_ines_ropes_fall_a05": {
+  "box": [
+   107,
+   55,
+   64,
+   75
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "ines_lu_ines_ropes_fall_a06": {
+  "box": [
+   98,
+   56,
+   65,
+   75
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "ines_lu_ines_ropes_fall_a07": {
+  "box": [
+   95,
+   57,
+   65,
+   74
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "ines_lu_ines_ropes_fall_a08": {
+  "box": [
+   92,
+   57,
+   64,
+   74
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "ines_lu_ines_ropes_fall_a09": {
+  "box": [
+   91,
+   57,
+   65,
+   74
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "ines_lu_ines_ropes_fall_a10": {
+  "box": [
+   107,
+   57,
+   65,
+   74
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "ines_lu_ines_ropes_fall_a11": {
+  "box": [
+   121,
+   57,
+   65,
+   75
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "ines_lu_ines_ropes_fall_a12": {
+  "box": [
+   138,
+   57,
+   65,
+   74
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "rui_lu_rui_eyes_a01": {
+  "box": [
+   140,
+   36,
+   73,
+   123
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "rui_lu_rui_eyes_a02": {
+  "box": [
+   140,
+   39,
+   70,
+   124
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "rui_lu_rui_eyes_a03": {
+  "box": [
+   140,
+   41,
+   70,
+   123
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "rui_lu_rui_eyes_a04": {
+  "box": [
+   140,
+   42,
+   73,
+   123
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "rui_lu_rui_eyes_a05": {
+  "box": [
+   139,
+   42,
+   77,
+   123
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "rui_lu_rui_eyes_a06": {
+  "box": [
+   139,
+   42,
+   77,
+   124
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "rui_lu_rui_eyes_a07": {
+  "box": [
+   140,
+   43,
+   75,
+   123
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "rui_lu_rui_eyes_a08": {
+  "box": [
+   141,
+   43,
+   76,
+   124
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "rui_lu_rui_eyes_a09": {
+  "box": [
+   141,
+   43,
+   79,
+   123
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "vasco_lu_vasco_stand_hand_out_a01": {
+  "box": [
+   238,
+   58,
+   46,
+   78
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "vasco_lu_vasco_stand_hand_out_a02": {
+  "box": [
+   228,
+   57,
+   46,
+   81
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "vasco_lu_vasco_stand_hand_out_a03": {
+  "box": [
+   200,
+   57,
+   52,
+   85
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "vasco_lu_vasco_stand_hand_out_a04": {
+  "box": [
+   171,
+   59,
+   51,
+   86
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "vasco_lu_vasco_stand_hand_out_a05": {
+  "box": [
+   155,
+   63,
+   52,
+   82
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "vasco_lu_vasco_stand_hand_out_a06": {
+  "box": [
+   159,
+   65,
+   53,
+   82
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "vasco_lu_vasco_stand_hand_out_a07": {
+  "box": [
+   176,
+   66,
+   54,
+   81
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "vasco_lu_vasco_stand_hand_out_a08": {
+  "box": [
+   203,
+   66,
+   54,
+   82
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "vasco_lu_vasco_stand_hand_out_a09": {
+  "box": [
+   218,
+   67,
+   54,
+   83
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "amalia_lu_am_toast_raise_a01": {
+  "box": [
+   105,
+   34,
+   71,
+   104
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "amalia_lu_am_toast_raise_a07": {
+  "box": [
+   97,
+   34,
+   72,
+   105
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "amalia_lu_am_toast_raise_a08": {
+  "box": [
+   101,
+   31,
+   68,
+   105
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "amalia_lu_am_toast_raise_a09": {
+  "box": [
+   102,
+   29,
+   68,
+   105
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer1_lu_w1_scrub_a01": {
+  "box": [
+   214,
+   51,
+   76,
+   110
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer1_lu_w1_scrub_a02": {
+  "box": [
+   211,
+   50,
+   77,
+   111
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer1_lu_w1_scrub_a03": {
+  "box": [
+   203,
+   49,
+   77,
+   111
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer1_lu_w1_scrub_a04": {
+  "box": [
+   206,
+   49,
+   77,
+   111
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer1_lu_w1_scrub_a05": {
+  "box": [
+   180,
+   49,
+   77,
+   110
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer1_lu_w1_scrub_a06": {
+  "box": [
+   181,
+   49,
+   77,
+   111
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer1_lu_w1_scrub_a07": {
+  "box": [
+   191,
+   49,
+   77,
+   111
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer1_lu_w1_scrub_a08": {
+  "box": [
+   204,
+   50,
+   76,
+   111
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer1_lu_w1_scrub_a09": {
+  "box": [
+   209,
+   51,
+   77,
+   110
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer1_lu_w1_scrub_a10": {
+  "box": [
+   212,
+   50,
+   76,
+   110
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer1_lu_w1_scrub_a11": {
+  "box": [
+   213,
+   51,
+   77,
+   110
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer1_lu_w1_scrub_a12": {
+  "box": [
+   193,
+   49,
+   77,
+   111
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer1_lu_w1_scrub_a13": {
+  "box": [
+   189,
+   49,
+   77,
+   111
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer1_lu_w1_scrub_a14": {
+  "box": [
+   190,
+   49,
+   77,
+   111
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer1_lu_w1_slap_a01": {
+  "box": [
+   207,
+   49,
+   75,
+   110
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer1_lu_w1_slap_a02": {
+  "box": [
+   220,
+   50,
+   75,
+   108
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer1_lu_w1_slap_a03": {
+  "box": [
+   241,
+   49,
+   77,
+   108
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer1_lu_w1_slap_a04": {
+  "box": [
+   253,
+   50,
+   78,
+   107
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer1_lu_w1_slap_a05": {
+  "box": [
+   262,
+   111,
+   78,
+   104
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer1_lu_w1_slap_a06": {
+  "box": [
+   269,
+   148,
+   78,
+   103
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer1_lu_w1_slap_a07": {
+  "box": [
+   278,
+   172,
+   77,
+   100
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer1_lu_w1_slap_a08": {
+  "box": [
+   289,
+   181,
+   76,
+   103
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer1_lu_w1_slap_a09": {
+  "box": [
+   297,
+   174,
+   76,
+   101
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer1_lu_w1_slap_b01": {
+  "box": [
+   311,
+   162,
+   75,
+   106
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer1_lu_w1_slap_b02": {
+  "box": [
+   310,
+   139,
+   75,
+   109
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer1_lu_w1_slap_b03": {
+  "box": [
+   301,
+   82,
+   77,
+   108
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer1_lu_w1_slap_b04": {
+  "box": [
+   285,
+   53,
+   75,
+   109
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer1_lu_w1_slap_b05": {
+  "box": [
+   181,
+   50,
+   75,
+   111
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer2_lu_w2_scrub_a01": {
+  "box": [
+   104,
+   60,
+   81,
+   119
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer2_lu_w2_scrub_a02": {
+  "box": [
+   109,
+   61,
+   80,
+   118
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer2_lu_w2_scrub_a03": {
+  "box": [
+   101,
+   62,
+   82,
+   118
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer2_lu_w2_scrub_a04": {
+  "box": [
+   94,
+   63,
+   82,
+   117
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer2_lu_w2_scrub_a05": {
+  "box": [
+   88,
+   64,
+   82,
+   117
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer2_lu_w2_scrub_a06": {
+  "box": [
+   89,
+   64,
+   82,
+   117
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer2_lu_w2_scrub_a07": {
+  "box": [
+   100,
+   63,
+   82,
+   117
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer2_lu_w2_scrub_a08": {
+  "box": [
+   105,
+   63,
+   81,
+   117
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer2_lu_w2_scrub_a09": {
+  "box": [
+   105,
+   62,
+   82,
+   118
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer2_lu_w2_scrub_a10": {
+  "box": [
+   99,
+   63,
+   83,
+   118
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer2_lu_w2_scrub_a11": {
+  "box": [
+   90,
+   64,
+   83,
+   117
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer2_lu_w2_scrub_a12": {
+  "box": [
+   87,
+   65,
+   82,
+   116
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer2_lu_w2_scrub_a13": {
+  "box": [
+   88,
+   65,
+   83,
+   117
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_washer2_lu_w2_scrub_a14": {
+  "box": [
+   100,
+   63,
+   82,
+   118
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_mender2_lu_mender2_net_up_a01": {
+  "box": [
+   128,
+   67,
+   67,
+   99
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_mender2_lu_mender2_net_up_a02": {
+  "box": [
+   128,
+   71,
+   74,
+   97
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_mender2_lu_mender2_net_up_a03": {
+  "box": [
+   131,
+   74,
+   76,
+   96
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_mender2_lu_mender2_net_up_a04": {
+  "box": [
+   132,
+   74,
+   77,
+   97
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_mender2_lu_mender2_net_up_a05": {
+  "box": [
+   138,
+   75,
+   76,
+   96
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_mender2_lu_mender2_net_up_a06": {
+  "box": [
+   147,
+   72,
+   75,
+   98
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_mender2_lu_mender2_net_up_a07": {
+  "box": [
+   142,
+   69,
+   72,
+   99
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_mender2_lu_mender2_net_up_a08": {
+  "box": [
+   138,
+   68,
+   71,
+   99
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_mender2_lu_mender2_net_up_a09": {
+  "box": [
+   141,
+   66,
+   68,
+   100
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_nun_lu_nun_kneel_a01": {
+  "box": [
+   146,
+   50,
+   64,
+   96
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_nun_lu_nun_kneel_a02": {
+  "box": [
+   155,
+   54,
+   68,
+   92
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_nun_lu_nun_kneel_a03": {
+  "box": [
+   184,
+   57,
+   71,
+   91
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_nun_lu_nun_kneel_a09": {
+  "box": [
+   234,
+   64,
+   76,
+   96
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_nun_lu_nun_kneel_a10": {
+  "box": [
+   241,
+   67,
+   78,
+   97
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_nun_lu_nun_kneel_a11": {
+  "box": [
+   248,
+   67,
+   78,
+   97
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
  }
 };
