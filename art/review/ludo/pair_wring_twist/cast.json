@@ -1,0 +1,204 @@
+{
+ "char": "alan",
+ "fits": [
+  [
+   0.848,
+   1.108,
+   56,
+   4
+  ],
+  [
+   0.848,
+   1.108,
+   56,
+   4
+  ],
+  [
+   0.848,
+   1.108,
+   56,
+   4
+  ]
+ ],
+ "at": [
+  0,
+  8,
+  35
+ ],
+ "segs": [
+  [
+   "alan_lu_pair_wring_twist_a01",
+   "alan_lu_pair_wring_twist_a02",
+   "alan_lu_pair_wring_twist_a03",
+   "alan_lu_pair_wring_twist_a04",
+   "alan_lu_pair_wring_twist_a05",
+   "alan_lu_pair_wring_twist_a06"
+  ],
+  [
+   "alan_lu_pair_wring_twist_b01",
+   "alan_lu_pair_wring_twist_b02",
+   "alan_lu_pair_wring_twist_b03",
+   "alan_lu_pair_wring_twist_b04",
+   "alan_lu_pair_wring_twist_b05",
+   "alan_lu_pair_wring_twist_b06",
+   "alan_lu_pair_wring_twist_b07",
+   "alan_lu_pair_wring_twist_b08"
+  ]
+ ],
+ "meta": {
+  "alan_lu_pair_wring_twist_a01": {
+   "w": 976,
+   "hh": 769,
+   "h": 760.0,
+   "ax": 798.1,
+   "fy": 766.3,
+   "top": 3.8,
+   "px": 178.5,
+   "pfy": 768.4,
+   "rigid": true
+  },
+  "alan_lu_pair_wring_twist_a02": {
+   "w": 977,
+   "hh": 769,
+   "h": 760.0,
+   "ax": 798.2,
+   "fy": 766.3,
+   "top": 3.8,
+   "px": 178.5,
+   "pfy": 768.4,
+   "rigid": true
+  },
+  "alan_lu_pair_wring_twist_a03": {
+   "w": 978,
+   "hh": 769,
+   "h": 760.0,
+   "ax": 799.2,
+   "fy": 766.3,
+   "top": 3.8,
+   "px": 179.4,
+   "pfy": 768.4,
+   "rigid": true
+  },
+  "alan_lu_pair_wring_twist_a04": {
+   "w": 980,
+   "hh": 768,
+   "h": 760.0,
+   "ax": 799.2,
+   "fy": 765.3,
+   "top": 3.8,
+   "px": 179.3,
+   "pfy": 767.4,
+   "rigid": true
+  },
+  "alan_lu_pair_wring_twist_a05": {
+   "w": 981,
+   "hh": 768,
+   "h": 760.0,
+   "ax": 799.3,
+   "fy": 765.3,
+   "top": 3.8,
+   "px": 179.2,
+   "pfy": 767.4,
+   "rigid": true
+  },
+  "alan_lu_pair_wring_twist_a06": {
+   "w": 983,
+   "hh": 767,
+   "h": 760.0,
+   "ax": 799.4,
+   "fy": 764.4,
+   "top": 3.8,
+   "px": 179.1,
+   "pfy": 766.5,
+   "rigid": true
+  },
+  "alan_lu_pair_wring_twist_b01": {
+   "w": 978,
+   "hh": 766,
+   "h": 760.0,
+   "ax": 796.6,
+   "fy": 763.4,
+   "top": 3.8,
+   "px": 179.3,
+   "pfy": 765.3,
+   "rigid": true
+  },
+  "alan_lu_pair_wring_twist_b02": {
+   "w": 968,
+   "hh": 767,
+   "h": 760.0,
+   "ax": 791.8,
+   "fy": 764.4,
+   "top": 3.8,
+   "px": 177.1,
+   "pfy": 766.0,
+   "rigid": true
+  },
+  "alan_lu_pair_wring_twist_b03": {
+   "w": 956,
+   "hh": 767,
+   "h": 760.0,
+   "ax": 787.1,
+   "fy": 764.4,
+   "top": 3.8,
+   "px": 175.2,
+   "pfy": 765.8,
+   "rigid": true
+  },
+  "alan_lu_pair_wring_twist_b04": {
+   "w": 957,
+   "hh": 764,
+   "h": 760.0,
+   "ax": 785.2,
+   "fy": 762.5,
+   "top": 3.8,
+   "px": 175.7,
+   "pfy": 763.7,
+   "rigid": true
+  },
+  "alan_lu_pair_wring_twist_b05": {
+   "w": 966,
+   "hh": 758,
+   "h": 760.0,
+   "ax": 786.1,
+   "fy": 756.8,
+   "top": 3.8,
+   "px": 179.7,
+   "pfy": 757.7,
+   "rigid": true
+  },
+  "alan_lu_pair_wring_twist_b06": {
+   "w": 970,
+   "hh": 755,
+   "h": 760.0,
+   "ax": 786.1,
+   "fy": 753.0,
+   "top": 3.8,
+   "px": 182.4,
+   "pfy": 753.7,
+   "rigid": true
+  },
+  "alan_lu_pair_wring_twist_b07": {
+   "w": 967,
+   "hh": 752,
+   "h": 760.0,
+   "ax": 785.1,
+   "fy": 750.2,
+   "top": 3.8,
+   "px": 184.1,
+   "pfy": 750.6,
+   "rigid": true
+  },
+  "alan_lu_pair_wring_twist_b08": {
+   "w": 964,
+   "hh": 749,
+   "h": 760.0,
+   "ax": 785.1,
+   "fy": 747.3,
+   "top": 3.8,
+   "px": 186.2,
+   "pfy": 747.5,
+   "rigid": true
+  }
+ }
+}

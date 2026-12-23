@@ -72,7 +72,7 @@ PLAN = {
  'ze_talk_open': dict(stand=True, n=7, wire=ib(22, 'ze>ze_talk')),
  'ze_burst_stand': dict(n=9, wire=ib(18, 'ze_burst>ze_talk')),
  'ze_give_knife': dict(n=9, wire=lambda a: {'poses': {'give': {'frames': a + ['ze_give'], 'fps': 18}}}),
- 'ze_toss_sardine': dict(n=[8, 7], wire=lambda a, b: {'poses': {'toss': {'frames': a + ['ze_toss'] + b + ['ze_talk'], 'fps': 20}}}),
+ 'ze_toss_sardine': dict(n=[8, 7], wire=lambda a, b: {'poses': {'toss': {'frames': a[:6] + ['ze_toss'] + b + ['ze_talk'], 'fps': 20}}}),
  # Lacerda
  'lac_robe_surge': dict(n=7, wire=ib(22, 'robe_command>robe_surge')),
  'lac_robe_command': dict(n=9, wire=ib(20, ('robe_idle>robe_command', 'robe_idle2>robe_command'))),

@@ -29,5 +29,27 @@
    "loop_detected": false
   },
   "credits": 9
- }
+ },
+ "improve": {
+  "status": "succeeded",
+  "job": "66c3624d-336b-405b-b060-13cf79b9d7a0",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/f3b6f9704862f38027accecab1b40339.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/94e5be4c37c717539a58eddcbe3c934e.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/0410dc51b88d0d013b9f17521abd455d.mp3",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 1.7083333333333333,
+   "loop": false,
+   "out_of_frame": false,
+   "bad_loop": false,
+   "frame_width": 517,
+   "frame_height": 773,
+   "loop_score": 0.2945,
+   "loop_detected": false
+  },
+  "credits": 1.5
+ },
+ "model": "hydra"
 }

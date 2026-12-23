@@ -9374,5 +9374,719 @@ window.SPRITES = {
   "ax": 92.1,
   "fy": 759.2,
   "top": 3.0
+ },
+ "npc_lino_lu_lino_unhook_a01": {
+  "w": 255,
+  "hh": 1003,
+  "h": 648.5,
+  "ax": 204.5,
+  "fy": 997.3,
+  "top": 4.0
+ },
+ "npc_lino_lu_lino_unhook_a02": {
+  "w": 270,
+  "hh": 992,
+  "h": 648.5,
+  "ax": 212.5,
+  "fy": 986.3,
+  "top": 4.0
+ },
+ "npc_lino_lu_lino_unhook_a03": {
+  "w": 301,
+  "hh": 908,
+  "h": 648.5,
+  "ax": 225.5,
+  "fy": 902.3,
+  "top": 4.0
+ },
+ "npc_lino_lu_lino_unhook_a04": {
+  "w": 330,
+  "hh": 849,
+  "h": 648.5,
+  "ax": 238.5,
+  "fy": 843.3,
+  "top": 4.0
+ },
+ "npc_lino_lu_lino_unhook_a05": {
+  "w": 356,
+  "hh": 780,
+  "h": 648.5,
+  "ax": 248.5,
+  "fy": 774.3,
+  "top": 4.0
+ },
+ "npc_lino_lu_lino_unhook_a06": {
+  "w": 371,
+  "hh": 713,
+  "h": 648.5,
+  "ax": 250.5,
+  "fy": 707.3,
+  "top": 4.0
+ },
+ "npc_lino_lu_lino_unhook_a07": {
+  "w": 379,
+  "hh": 660,
+  "h": 648.5,
+  "ax": 247.5,
+  "fy": 654.3,
+  "top": 4.0
+ },
+ "npc_lino_lu_lino_unhook_b01": {
+  "w": 390,
+  "hh": 657,
+  "h": 648.5,
+  "ax": 243.5,
+  "fy": 651.3,
+  "top": 4.0
+ },
+ "npc_lino_lu_lino_unhook_b02": {
+  "w": 386,
+  "hh": 646,
+  "h": 648.5,
+  "ax": 249.6,
+  "fy": 651.3,
+  "top": 4.0
+ },
+ "npc_lino_lu_lino_unhook_b03": {
+  "w": 352,
+  "hh": 667,
+  "h": 648.5,
+  "ax": 242.6,
+  "fy": 680.4,
+  "top": 4.0
+ },
+ "npc_lino_lu_lino_unhook_b04": {
+  "w": 315,
+  "hh": 690,
+  "h": 648.5,
+  "ax": 225.6,
+  "fy": 702.4,
+  "top": 4.0
+ },
+ "npc_lino_lu_lino_unhook_b05": {
+  "w": 254,
+  "hh": 714,
+  "h": 648.5,
+  "ax": 198.6,
+  "fy": 726.4,
+  "top": 4.0
+ },
+ "npc_lino_lu_lino_unhook_b06": {
+  "w": 260,
+  "hh": 719,
+  "h": 648.5,
+  "ax": 204.6,
+  "fy": 730.4,
+  "top": 4.0
+ },
+ "npc_lino_lu_lino_unhook_b07": {
+  "w": 235,
+  "hh": 730,
+  "h": 648.5,
+  "ax": 175.6,
+  "fy": 741.4,
+  "top": 4.0
+ },
+ "npc_lino_lu_lino_unhook_b08": {
+  "w": 233,
+  "hh": 729,
+  "h": 648.5,
+  "ax": 165.6,
+  "fy": 741.5,
+  "top": 4.0
+ },
+ "npc_lino_lu_lino_unhook_b09": {
+  "w": 270,
+  "hh": 728,
+  "h": 648.5,
+  "ax": 179.7,
+  "fy": 739.5,
+  "top": 4.0
+ },
+ "npc_lino_lu_lino_unhook_b10": {
+  "w": 348,
+  "hh": 725,
+  "h": 648.5,
+  "ax": 229.7,
+  "fy": 729.5,
+  "top": 4.0
+ },
+ "npc_lino_lu_lino_unhook_b11": {
+  "w": 342,
+  "hh": 730,
+  "h": 648.5,
+  "ax": 244.7,
+  "fy": 733.5,
+  "top": 4.0
+ },
+ "npc_lino_lu_lino_unhook_b12": {
+  "w": 303,
+  "hh": 741,
+  "h": 648.5,
+  "ax": 209.7,
+  "fy": 741.5,
+  "top": 4.0
+ },
+ "npc_lino_lu_lino_carry_to_play_a01": {
+  "w": 385,
+  "hh": 828,
+  "h": 760.0,
+  "ax": 240.0,
+  "fy": 821.8,
+  "top": 3.3
+ },
+ "npc_lino_lu_lino_carry_to_play_a02": {
+  "w": 348,
+  "hh": 838,
+  "h": 760.0,
+  "ax": 187.0,
+  "fy": 830.7,
+  "top": 3.3
+ },
+ "npc_lino_lu_lino_carry_to_play_a03": {
+  "w": 280,
+  "hh": 842,
+  "h": 760.0,
+  "ax": 114.5,
+  "fy": 834.7,
+  "top": 3.3
+ },
+ "npc_lino_lu_lino_carry_to_play_a04": {
+  "w": 266,
+  "hh": 835,
+  "h": 760.0,
+  "ax": 107.2,
+  "fy": 829.0,
+  "top": 3.3
+ },
+ "npc_lino_lu_lino_carry_to_play_a05": {
+  "w": 283,
+  "hh": 819,
+  "h": 760.0,
+  "ax": 103.1,
+  "fy": 812.7,
+  "top": 3.3
+ },
+ "npc_lino_lu_lino_carry_to_play_a06": {
+  "w": 347,
+  "hh": 798,
+  "h": 760.0,
+  "ax": 127.6,
+  "fy": 791.4,
+  "top": 3.3
+ },
+ "npc_lino_lu_lino_carry_to_play_a07": {
+  "w": 390,
+  "hh": 768,
+  "h": 760.0,
+  "ax": 145.5,
+  "fy": 765.3,
+  "top": 3.3
+ },
+ "npc_lino_lu_lino_carry_to_play_a08": {
+  "w": 434,
+  "hh": 751,
+  "h": 760.0,
+  "ax": 178.9,
+  "fy": 757.1,
+  "top": 3.3
+ },
+ "npc_lino_lu_lino_carry_to_play_a09": {
+  "w": 447,
+  "hh": 751,
+  "h": 760.0,
+  "ax": 197.7,
+  "fy": 756.3,
+  "top": 3.3
+ },
+ "npc_lino_lu_lino_carry_to_play_a10": {
+  "w": 446,
+  "hh": 751,
+  "h": 760.0,
+  "ax": 218.9,
+  "fy": 755.4,
+  "top": 3.3
+ },
+ "celeste_lu_celeste_arms_fold_a01": {
+  "w": 378,
+  "hh": 786,
+  "h": 760.0,
+  "ax": 190.3,
+  "fy": 765.4,
+  "top": 3.2
+ },
+ "celeste_lu_celeste_arms_fold_a02": {
+  "w": 387,
+  "hh": 795,
+  "h": 760.0,
+  "ax": 193.3,
+  "fy": 764.7,
+  "top": 3.2
+ },
+ "celeste_lu_celeste_arms_fold_a03": {
+  "w": 384,
+  "hh": 802,
+  "h": 760.0,
+  "ax": 190.0,
+  "fy": 765.6,
+  "top": 3.2
+ },
+ "celeste_lu_celeste_arms_fold_a04": {
+  "w": 360,
+  "hh": 806,
+  "h": 760.0,
+  "ax": 170.5,
+  "fy": 765.5,
+  "top": 3.1
+ },
+ "celeste_lu_celeste_arms_fold_a05": {
+  "w": 326,
+  "hh": 807,
+  "h": 760.0,
+  "ax": 140.8,
+  "fy": 765.6,
+  "top": 3.1
+ },
+ "celeste_lu_celeste_arms_fold_a06": {
+  "w": 319,
+  "hh": 805,
+  "h": 760.0,
+  "ax": 139.7,
+  "fy": 765.3,
+  "top": 3.1
+ },
+ "celeste_lu_celeste_arms_fold_a07": {
+  "w": 313,
+  "hh": 800,
+  "h": 760.0,
+  "ax": 137.5,
+  "fy": 764.6,
+  "top": 3.1
+ },
+ "celeste_lu_celeste_arms_fold_a08": {
+  "w": 297,
+  "hh": 793,
+  "h": 760.0,
+  "ax": 132.0,
+  "fy": 763.0,
+  "top": 3.1
+ },
+ "celeste_lu_celeste_arms_fold_a09": {
+  "w": 287,
+  "hh": 782,
+  "h": 760.0,
+  "ax": 122.1,
+  "fy": 760.7,
+  "top": 3.0
+ },
+ "alan_lu_pair_wring_twist_a01": {
+  "w": 976,
+  "hh": 769,
+  "h": 760.0,
+  "ax": 798.1,
+  "fy": 766.3,
+  "top": 3.8,
+  "px": 178.5,
+  "pfy": 768.4,
+  "rigid": true
+ },
+ "alan_lu_pair_wring_twist_a02": {
+  "w": 977,
+  "hh": 769,
+  "h": 760.0,
+  "ax": 798.2,
+  "fy": 766.3,
+  "top": 3.8,
+  "px": 178.5,
+  "pfy": 768.4,
+  "rigid": true
+ },
+ "alan_lu_pair_wring_twist_a03": {
+  "w": 978,
+  "hh": 769,
+  "h": 760.0,
+  "ax": 799.2,
+  "fy": 766.3,
+  "top": 3.8,
+  "px": 179.4,
+  "pfy": 768.4,
+  "rigid": true
+ },
+ "alan_lu_pair_wring_twist_a04": {
+  "w": 980,
+  "hh": 768,
+  "h": 760.0,
+  "ax": 799.2,
+  "fy": 765.3,
+  "top": 3.8,
+  "px": 179.3,
+  "pfy": 767.4,
+  "rigid": true
+ },
+ "alan_lu_pair_wring_twist_a05": {
+  "w": 981,
+  "hh": 768,
+  "h": 760.0,
+  "ax": 799.3,
+  "fy": 765.3,
+  "top": 3.8,
+  "px": 179.2,
+  "pfy": 767.4,
+  "rigid": true
+ },
+ "alan_lu_pair_wring_twist_a06": {
+  "w": 983,
+  "hh": 767,
+  "h": 760.0,
+  "ax": 799.4,
+  "fy": 764.4,
+  "top": 3.8,
+  "px": 179.1,
+  "pfy": 766.5,
+  "rigid": true
+ },
+ "alan_lu_pair_wring_twist_b01": {
+  "w": 978,
+  "hh": 766,
+  "h": 760.0,
+  "ax": 796.6,
+  "fy": 763.4,
+  "top": 3.8,
+  "px": 179.3,
+  "pfy": 765.3,
+  "rigid": true
+ },
+ "alan_lu_pair_wring_twist_b02": {
+  "w": 968,
+  "hh": 767,
+  "h": 760.0,
+  "ax": 791.8,
+  "fy": 764.4,
+  "top": 3.8,
+  "px": 177.1,
+  "pfy": 766.0,
+  "rigid": true
+ },
+ "alan_lu_pair_wring_twist_b03": {
+  "w": 956,
+  "hh": 767,
+  "h": 760.0,
+  "ax": 787.1,
+  "fy": 764.4,
+  "top": 3.8,
+  "px": 175.2,
+  "pfy": 765.8,
+  "rigid": true
+ },
+ "alan_lu_pair_wring_twist_b04": {
+  "w": 957,
+  "hh": 764,
+  "h": 760.0,
+  "ax": 785.2,
+  "fy": 762.5,
+  "top": 3.8,
+  "px": 175.7,
+  "pfy": 763.7,
+  "rigid": true
+ },
+ "alan_lu_pair_wring_twist_b05": {
+  "w": 966,
+  "hh": 758,
+  "h": 760.0,
+  "ax": 786.1,
+  "fy": 756.8,
+  "top": 3.8,
+  "px": 179.7,
+  "pfy": 757.7,
+  "rigid": true
+ },
+ "alan_lu_pair_wring_twist_b06": {
+  "w": 970,
+  "hh": 755,
+  "h": 760.0,
+  "ax": 786.1,
+  "fy": 753.0,
+  "top": 3.8,
+  "px": 182.4,
+  "pfy": 753.7,
+  "rigid": true
+ },
+ "alan_lu_pair_wring_twist_b07": {
+  "w": 967,
+  "hh": 752,
+  "h": 760.0,
+  "ax": 785.1,
+  "fy": 750.2,
+  "top": 3.8,
+  "px": 184.1,
+  "pfy": 750.6,
+  "rigid": true
+ },
+ "alan_lu_pair_wring_twist_b08": {
+  "w": 964,
+  "hh": 749,
+  "h": 760.0,
+  "ax": 785.1,
+  "fy": 747.3,
+  "top": 3.8,
+  "px": 186.2,
+  "pfy": 747.5,
+  "rigid": true
+ },
+ "ze_lu_ze_burst_stand_a01": {
+  "w": 412,
+  "hh": 686,
+  "h": 760.0,
+  "ax": 177.7,
+  "fy": 631.5,
+  "top": 2.9
+ },
+ "ze_lu_ze_burst_stand_a02": {
+  "w": 404,
+  "hh": 663,
+  "h": 760.0,
+  "ax": 174.7,
+  "fy": 609.1,
+  "top": 2.9
+ },
+ "ze_lu_ze_burst_stand_a03": {
+  "w": 370,
+  "hh": 668,
+  "h": 760.0,
+  "ax": 157.6,
+  "fy": 613.8,
+  "top": 2.9
+ },
+ "ze_lu_ze_burst_stand_a04": {
+  "w": 353,
+  "hh": 700,
+  "h": 760.0,
+  "ax": 157.9,
+  "fy": 642.9,
+  "top": 2.9
+ },
+ "ze_lu_ze_burst_stand_a05": {
+  "w": 341,
+  "hh": 725,
+  "h": 760.0,
+  "ax": 162.9,
+  "fy": 675.1,
+  "top": 2.9
+ },
+ "ze_lu_ze_burst_stand_a06": {
+  "w": 333,
+  "hh": 719,
+  "h": 760.0,
+  "ax": 166.4,
+  "fy": 694.3,
+  "top": 2.9
+ },
+ "ze_lu_ze_burst_stand_a07": {
+  "w": 326,
+  "hh": 726,
+  "h": 760.0,
+  "ax": 167.6,
+  "fy": 707.1,
+  "top": 3.0
+ },
+ "ze_lu_ze_burst_stand_a08": {
+  "w": 318,
+  "hh": 744,
+  "h": 760.0,
+  "ax": 165.8,
+  "fy": 711.9,
+  "top": 3.0
+ },
+ "ze_lu_ze_burst_stand_a09": {
+  "w": 364,
+  "hh": 758,
+  "h": 760.0,
+  "ax": 172.6,
+  "fy": 721.9,
+  "top": 3.0
+ },
+ "ze_lu_ze_give_knife_a01": {
+  "w": 282,
+  "hh": 757,
+  "h": 760.0,
+  "ax": 154.9,
+  "fy": 756.1,
+  "top": 2.9
+ },
+ "ze_lu_ze_give_knife_a02": {
+  "w": 313,
+  "hh": 755,
+  "h": 760.0,
+  "ax": 160.8,
+  "fy": 754.0,
+  "top": 2.9
+ },
+ "ze_lu_ze_give_knife_a03": {
+  "w": 318,
+  "hh": 755,
+  "h": 760.0,
+  "ax": 160.8,
+  "fy": 754.0,
+  "top": 2.9
+ },
+ "ze_lu_ze_give_knife_a04": {
+  "w": 326,
+  "hh": 754,
+  "h": 760.0,
+  "ax": 163.7,
+  "fy": 752.5,
+  "top": 2.9
+ },
+ "ze_lu_ze_give_knife_a05": {
+  "w": 323,
+  "hh": 752,
+  "h": 760.0,
+  "ax": 162.3,
+  "fy": 750.4,
+  "top": 2.9
+ },
+ "ze_lu_ze_give_knife_a06": {
+  "w": 327,
+  "hh": 752,
+  "h": 760.0,
+  "ax": 154.2,
+  "fy": 750.5,
+  "top": 2.9
+ },
+ "ze_lu_ze_give_knife_a07": {
+  "w": 395,
+  "hh": 753,
+  "h": 760.0,
+  "ax": 157.8,
+  "fy": 752.0,
+  "top": 2.9
+ },
+ "ze_lu_ze_give_knife_a08": {
+  "w": 438,
+  "hh": 754,
+  "h": 760.0,
+  "ax": 161.5,
+  "fy": 752.8,
+  "top": 2.9
+ },
+ "ze_lu_ze_give_knife_a09": {
+  "w": 425,
+  "hh": 754,
+  "h": 760.0,
+  "ax": 161.5,
+  "fy": 752.8,
+  "top": 2.9
+ },
+ "ze_lu_ze_toss_sardine_a01": {
+  "w": 363,
+  "hh": 793,
+  "h": 760.0,
+  "ax": 191.0,
+  "fy": 773.2,
+  "top": 3.1
+ },
+ "ze_lu_ze_toss_sardine_a02": {
+  "w": 377,
+  "hh": 793,
+  "h": 760.0,
+  "ax": 200.2,
+  "fy": 773.2,
+  "top": 3.1
+ },
+ "ze_lu_ze_toss_sardine_a03": {
+  "w": 302,
+  "hh": 792,
+  "h": 760.0,
+  "ax": 149.4,
+  "fy": 772.4,
+  "top": 3.1
+ },
+ "ze_lu_ze_toss_sardine_a04": {
+  "w": 326,
+  "hh": 793,
+  "h": 760.0,
+  "ax": 126.3,
+  "fy": 773.1,
+  "top": 3.1
+ },
+ "ze_lu_ze_toss_sardine_a05": {
+  "w": 362,
+  "hh": 793,
+  "h": 760.0,
+  "ax": 126.2,
+  "fy": 773.1,
+  "top": 3.1
+ },
+ "ze_lu_ze_toss_sardine_a06": {
+  "w": 401,
+  "hh": 794,
+  "h": 760.0,
+  "ax": 126.2,
+  "fy": 773.8,
+  "top": 3.1
+ },
+ "ze_lu_ze_toss_sardine_a07": {
+  "w": 428,
+  "hh": 794,
+  "h": 760.0,
+  "ax": 126.1,
+  "fy": 773.8,
+  "top": 3.1
+ },
+ "ze_lu_ze_toss_sardine_a08": {
+  "w": 429,
+  "hh": 794,
+  "h": 760.0,
+  "ax": 126.9,
+  "fy": 773.8,
+  "top": 3.1
+ },
+ "ze_lu_ze_toss_sardine_b01": {
+  "w": 423,
+  "hh": 794,
+  "h": 760.0,
+  "ax": 166.0,
+  "fy": 773.9,
+  "top": 3.1
+ },
+ "ze_lu_ze_toss_sardine_b02": {
+  "w": 422,
+  "hh": 794,
+  "h": 760.0,
+  "ax": 169.0,
+  "fy": 774.0,
+  "top": 3.1
+ },
+ "ze_lu_ze_toss_sardine_b03": {
+  "w": 412,
+  "hh": 794,
+  "h": 760.0,
+  "ax": 166.7,
+  "fy": 774.0,
+  "top": 3.1
+ },
+ "ze_lu_ze_toss_sardine_b04": {
+  "w": 405,
+  "hh": 794,
+  "h": 760.0,
+  "ax": 164.4,
+  "fy": 774.1,
+  "top": 3.1
+ },
+ "ze_lu_ze_toss_sardine_b05": {
+  "w": 395,
+  "hh": 794,
+  "h": 760.0,
+  "ax": 159.7,
+  "fy": 774.1,
+  "top": 3.1
+ },
+ "ze_lu_ze_toss_sardine_b06": {
+  "w": 388,
+  "hh": 794,
+  "h": 760.0,
+  "ax": 155.8,
+  "fy": 774.2,
+  "top": 3.1
  }
 };

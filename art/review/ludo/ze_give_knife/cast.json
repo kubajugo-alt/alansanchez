@@ -1,0 +1,108 @@
+{
+ "char": "ze",
+ "fits": [
+  [
+   0.982,
+   1.438,
+   8,
+   2
+  ],
+  [
+   0.982,
+   1.438,
+   8,
+   2
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "ze_lu_ze_give_knife_a01",
+   "ze_lu_ze_give_knife_a02",
+   "ze_lu_ze_give_knife_a03",
+   "ze_lu_ze_give_knife_a04",
+   "ze_lu_ze_give_knife_a05",
+   "ze_lu_ze_give_knife_a06",
+   "ze_lu_ze_give_knife_a07",
+   "ze_lu_ze_give_knife_a08",
+   "ze_lu_ze_give_knife_a09"
+  ]
+ ],
+ "meta": {
+  "ze_lu_ze_give_knife_a01": {
+   "w": 282,
+   "hh": 757,
+   "h": 760.0,
+   "ax": 154.9,
+   "fy": 756.1,
+   "top": 2.9
+  },
+  "ze_lu_ze_give_knife_a02": {
+   "w": 313,
+   "hh": 755,
+   "h": 760.0,
+   "ax": 160.8,
+   "fy": 754.0,
+   "top": 2.9
+  },
+  "ze_lu_ze_give_knife_a03": {
+   "w": 318,
+   "hh": 755,
+   "h": 760.0,
+   "ax": 160.8,
+   "fy": 754.0,
+   "top": 2.9
+  },
+  "ze_lu_ze_give_knife_a04": {
+   "w": 326,
+   "hh": 754,
+   "h": 760.0,
+   "ax": 163.7,
+   "fy": 752.5,
+   "top": 2.9
+  },
+  "ze_lu_ze_give_knife_a05": {
+   "w": 323,
+   "hh": 752,
+   "h": 760.0,
+   "ax": 162.3,
+   "fy": 750.4,
+   "top": 2.9
+  },
+  "ze_lu_ze_give_knife_a06": {
+   "w": 327,
+   "hh": 752,
+   "h": 760.0,
+   "ax": 154.2,
+   "fy": 750.5,
+   "top": 2.9
+  },
+  "ze_lu_ze_give_knife_a07": {
+   "w": 395,
+   "hh": 753,
+   "h": 760.0,
+   "ax": 157.8,
+   "fy": 752.0,
+   "top": 2.9
+  },
+  "ze_lu_ze_give_knife_a08": {
+   "w": 438,
+   "hh": 754,
+   "h": 760.0,
+   "ax": 161.5,
+   "fy": 752.8,
+   "top": 2.9
+  },
+  "ze_lu_ze_give_knife_a09": {
+   "w": 425,
+   "hh": 754,
+   "h": 760.0,
+   "ax": 161.5,
+   "fy": 752.8,
+   "top": 2.9
+  }
+ }
+}

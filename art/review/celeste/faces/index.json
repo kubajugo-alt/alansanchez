@@ -36,7 +36,7 @@
    176,
    176
   ],
-  "like": 0.914
+  "like": 0.925
  },
  "celeste_basket": {
   "box": [
@@ -75,7 +75,7 @@
    160,
    160
   ],
-  "like": 0.882
+  "like": 0.892
  },
  "celeste_basket_talk": {
   "box": [
@@ -114,7 +114,7 @@
    190,
    190
   ],
-  "like": 0.897
+  "like": 0.905
  },
  "celeste_idle2": {
   "box": [
@@ -153,7 +153,7 @@
    152,
    152
   ],
-  "like": 0.874
+  "like": 0.888
  },
  "celeste_lu_celeste_basket_talk_run_a01": {
   "box": [
@@ -192,7 +192,7 @@
    171,
    171
   ],
-  "like": 0.905
+  "like": 0.903
  },
  "celeste_lu_celeste_basket_talk_run_a02": {
   "box": [
@@ -231,7 +231,7 @@
    170,
    170
   ],
-  "like": 0.898
+  "like": 0.896
  },
  "celeste_lu_celeste_basket_talk_run_a03": {
   "box": [
@@ -309,7 +309,7 @@
    175,
    175
   ],
-  "like": 0.929
+  "like": 0.933
  },
  "celeste_lu_celeste_basket_talk_run_a05": {
   "box": [
@@ -348,7 +348,7 @@
    179,
    179
   ],
-  "like": 0.91
+  "like": 0.913
  },
  "celeste_lu_celeste_basket_talk_run_a06": {
   "box": [
@@ -426,7 +426,7 @@
    176,
    176
   ],
-  "like": 0.915
+  "like": 0.918
  },
  "celeste_lu_celeste_basket_talk_run_a08": {
   "box": [
@@ -465,7 +465,7 @@
    183,
    183
   ],
-  "like": 0.906
+  "like": 0.903
  },
  "celeste_lu_celeste_talk_arms_a01": {
   "box": [
@@ -504,7 +504,7 @@
    188,
    188
   ],
-  "like": 0.896
+  "like": 0.904
  },
  "celeste_lu_celeste_talk_arms_a02": {
   "box": [
@@ -543,7 +543,7 @@
    176,
    176
   ],
-  "like": 0.878
+  "like": 0.886
  },
  "celeste_lu_celeste_talk_arms_a03": {
   "box": [
@@ -582,7 +582,7 @@
    179,
    179
   ],
-  "like": 0.869
+  "like": 0.872
  },
  "celeste_lu_celeste_talk_arms_a04": {
   "box": [
@@ -621,7 +621,7 @@
    188,
    188
   ],
-  "like": 0.885
+  "like": 0.888
  },
  "celeste_lu_celeste_talk_arms_a05": {
   "box": [
@@ -660,7 +660,7 @@
    201,
    201
   ],
-  "like": 0.916
+  "like": 0.918
  },
  "celeste_lu_celeste_talk_arms_a06": {
   "box": [
@@ -699,7 +699,7 @@
    193,
    193
   ],
-  "like": 0.902
+  "like": 0.908
  },
  "celeste_lu_celeste_talk_arms_a07": {
   "box": [
@@ -738,7 +738,7 @@
    177,
    177
   ],
-  "like": 0.895
+  "like": 0.9
  },
  "celeste_lu_celeste_talk_arms_a08": {
   "box": [
@@ -777,7 +777,7 @@
    177,
    177
   ],
-  "like": 0.877
+  "like": 0.881
  },
  "celeste_lu_celeste_talk_arms_b01": {
   "box": [
@@ -816,7 +816,7 @@
    181,
    181
   ],
-  "like": 0.848
+  "like": 0.852
  },
  "celeste_lu_celeste_talk_arms_b02": {
   "box": [
@@ -855,7 +855,7 @@
    191,
    191
   ],
-  "like": 0.869
+  "like": 0.871
  },
  "celeste_lu_celeste_talk_arms_b03": {
   "box": [
@@ -894,7 +894,7 @@
    188,
    188
   ],
-  "like": 0.858
+  "like": 0.859
  },
  "celeste_lu_celeste_talk_arms_b04": {
   "box": [
@@ -933,7 +933,7 @@
    186,
    186
   ],
-  "like": 0.844
+  "like": 0.851
  },
  "celeste_lu_celeste_talk_arms_b05": {
   "box": [
@@ -972,7 +972,7 @@
    180,
    180
   ],
-  "like": 0.863
+  "like": 0.867
  },
  "celeste_lu_celeste_talk_arms_b06": {
   "box": [
@@ -1011,7 +1011,7 @@
    190,
    190
   ],
-  "like": 0.853
+  "like": 0.858
  },
  "celeste_lu_celeste_talk_arms_b07": {
   "box": [
@@ -1050,7 +1050,7 @@
    190,
    190
   ],
-  "like": 0.854
+  "like": 0.857
  },
  "celeste_lu_celeste_wring_loop_a01": {
   "box": [
@@ -1089,7 +1089,7 @@
    173,
    173
   ],
-  "like": 0.936
+  "like": 0.941
  },
  "celeste_lu_celeste_wring_loop_a02": {
   "box": [
@@ -1128,7 +1128,7 @@
    170,
    170
   ],
-  "like": 0.922
+  "like": 0.923
  },
  "celeste_lu_celeste_wring_loop_a03": {
   "box": [
@@ -1167,7 +1167,7 @@
    173,
    173
   ],
-  "like": 0.887
+  "like": 0.877
  },
  "celeste_lu_celeste_wring_loop_a04": {
   "box": [
@@ -1206,7 +1206,7 @@
    172,
    172
   ],
-  "like": 0.844
+  "like": 0.834
  },
  "celeste_lu_celeste_wring_loop_a05": {
   "box": [
@@ -1245,7 +1245,7 @@
    181,
    181
   ],
-  "like": 0.848
+  "like": 0.833
  },
  "celeste_lu_celeste_wring_loop_a06": {
   "box": [
@@ -1284,7 +1284,7 @@
    179,
    179
   ],
-  "like": 0.834
+  "like": 0.818
  },
  "celeste_lu_celeste_wring_loop_a07": {
   "box": [
@@ -1323,7 +1323,7 @@
    176,
    176
   ],
-  "like": 0.838
+  "like": 0.822
  },
  "celeste_lu_celeste_wring_loop_a08": {
   "box": [
@@ -1362,7 +1362,7 @@
    172,
    172
   ],
-  "like": 0.814
+  "like": 0.797
  },
  "celeste_lu_celeste_wring_loop_a09": {
   "box": [
@@ -1401,7 +1401,7 @@
    178,
    178
   ],
-  "like": 0.855
+  "like": 0.838
  },
  "celeste_lu_celeste_wring_loop_a10": {
   "box": [
@@ -1440,7 +1440,7 @@
    174,
    174
   ],
-  "like": 0.83
+  "like": 0.813
  },
  "celeste_lu_celeste_wring_loop_a11": {
   "box": [
@@ -1479,7 +1479,7 @@
    174,
    174
   ],
-  "like": 0.848
+  "like": 0.831
  },
  "celeste_lu_celeste_wring_loop_a12": {
   "box": [
@@ -1518,7 +1518,7 @@
    173,
    173
   ],
-  "like": 0.843
+  "like": 0.827
  },
  "celeste_lu_celeste_wring_loop_a13": {
   "box": [
@@ -1557,7 +1557,7 @@
    180,
    180
   ],
-  "like": 0.824
+  "like": 0.808
  },
  "celeste_lu_celeste_wring_loop_a14": {
   "box": [
@@ -1596,7 +1596,7 @@
    177,
    177
   ],
-  "like": 0.824
+  "like": 0.805
  },
  "celeste_lu_celeste_wring_loop_a15": {
   "box": [
@@ -1635,7 +1635,7 @@
    180,
    180
   ],
-  "like": 0.805
+  "like": 0.789
  },
  "celeste_lu_celeste_wring_loop_a16": {
   "box": [
@@ -1674,7 +1674,7 @@
    170,
    170
   ],
-  "like": 0.809
+  "like": 0.795
  },
  "celeste_lu_celeste_wring_loop_a17": {
   "box": [
@@ -1713,7 +1713,7 @@
    175,
    175
   ],
-  "like": 0.817
+  "like": 0.801
  },
  "celeste_lu_celeste_wring_loop_a18": {
   "box": [
@@ -1752,7 +1752,7 @@
    173,
    173
   ],
-  "like": 0.853
+  "like": 0.839
  },
  "celeste_talk": {
   "box": [
@@ -1791,7 +1791,7 @@
    182,
    182
   ],
-  "like": 0.902
+  "like": 0.912
  },
  "celeste_talk2": {
   "box": [
@@ -1830,7 +1830,7 @@
    185,
    185
   ],
-  "like": 0.838
+  "like": 0.836
  },
  "celeste_walkA": {
   "box": [
@@ -1869,7 +1869,7 @@
    168,
    168
   ],
-  "like": 0.897
+  "like": 0.907
  },
  "celeste_walkB": {
   "box": [
@@ -1908,7 +1908,7 @@
    160,
    160
   ],
-  "like": 0.897
+  "like": 0.905
  },
  "celeste_wring1": {
   "box": [
@@ -1947,7 +1947,7 @@
    150,
    150
   ],
-  "like": 0.851
+  "like": 0.86
  },
  "celeste_wring2": {
   "box": [
@@ -1986,7 +1986,7 @@
    160,
    160
   ],
-  "like": 0.906
+  "like": 0.913
  },
  "celeste_wring_full": {
   "box": [
@@ -2025,6 +2025,357 @@
    181,
    181
   ],
-  "like": 0.894
+  "like": 0.901
+ },
+ "celeste_lu_celeste_arms_fold_a01": {
+  "box": [
+   189.5,
+   15.5,
+   63.4,
+   95.2
+  ],
+  "eyes": [
+   [
+    226.8,
+    48.3
+   ],
+   [
+    244.4,
+    46.9
+   ]
+  ],
+  "nose": [
+   248.2,
+   66.7
+  ],
+  "mouth": [
+   [
+    227.0,
+    85.5
+   ],
+   [
+    241.9,
+    85.2
+   ]
+  ],
+  "head": [
+   131,
+   -36,
+   181,
+   181
+  ],
+  "like": 0.936
+ },
+ "celeste_lu_celeste_arms_fold_a02": {
+  "box": [
+   188.1,
+   9.9,
+   69.6,
+   101.6
+  ],
+  "eyes": [
+   [
+    227.9,
+    49.9
+   ],
+   [
+    249.2,
+    48.1
+   ]
+  ],
+  "nose": [
+   251.6,
+   67.9
+  ],
+  "mouth": [
+   [
+    230.3,
+    87.0
+   ],
+   [
+    246.3,
+    86.1
+   ]
+  ],
+  "head": [
+   126,
+   -45,
+   193,
+   193
+  ],
+  "like": 0.938
+ },
+ "celeste_lu_celeste_arms_fold_a03": {
+  "box": [
+   182.7,
+   12.4,
+   71.3,
+   98.8
+  ],
+  "eyes": [
+   [
+    223.7,
+    49.8
+   ],
+   [
+    245.8,
+    48.2
+   ]
+  ],
+  "nose": [
+   248.2,
+   68.2
+  ],
+  "mouth": [
+   [
+    226.8,
+    87.7
+   ],
+   [
+    243.2,
+    86.6
+   ]
+  ],
+  "head": [
+   124,
+   -42,
+   188,
+   188
+  ],
+  "like": 0.941
+ },
+ "celeste_lu_celeste_arms_fold_a04": {
+  "box": [
+   165.2,
+   14.2,
+   67.5,
+   96.4
+  ],
+  "eyes": [
+   [
+    206.9,
+    49.5
+   ],
+   [
+    225.2,
+    49.7
+   ]
+  ],
+  "nose": [
+   228.7,
+   68.5
+  ],
+  "mouth": [
+   [
+    205.9,
+    86.4
+   ],
+   [
+    220.0,
+    87.1
+   ]
+  ],
+  "head": [
+   107,
+   -38,
+   183,
+   183
+  ],
+  "like": 0.916
+ },
+ "celeste_lu_celeste_arms_fold_a05": {
+  "box": [
+   137.0,
+   14.7,
+   66.7,
+   96.5
+  ],
+  "eyes": [
+   [
+    177.6,
+    49.6
+   ],
+   [
+    194.5,
+    50.0
+   ]
+  ],
+  "nose": [
+   197.9,
+   69.8
+  ],
+  "mouth": [
+   [
+    175.7,
+    86.7
+   ],
+   [
+    189.1,
+    87.7
+   ]
+  ],
+  "head": [
+   79,
+   -38,
+   183,
+   183
+  ],
+  "like": 0.917
+ },
+ "celeste_lu_celeste_arms_fold_a06": {
+  "box": [
+   131.2,
+   10.6,
+   72.2,
+   101.1
+  ],
+  "eyes": [
+   [
+    173.5,
+    51.1
+   ],
+   [
+    194.5,
+    49.1
+   ]
+  ],
+  "nose": [
+   197.7,
+   70.0
+  ],
+  "mouth": [
+   [
+    176.9,
+    89.0
+   ],
+   [
+    192.4,
+    87.3
+   ]
+  ],
+  "head": [
+   71,
+   -44,
+   192,
+   192
+  ],
+  "like": 0.939
+ },
+ "celeste_lu_celeste_arms_fold_a07": {
+  "box": [
+   128.8,
+   11.9,
+   70.7,
+   98.4
+  ],
+  "eyes": [
+   [
+    172.8,
+    51.1
+   ],
+   [
+    191.2,
+    49.7
+   ]
+  ],
+  "nose": [
+   196.0,
+   69.7
+  ],
+  "mouth": [
+   [
+    174.7,
+    87.6
+   ],
+   [
+    187.8,
+    86.8
+   ]
+  ],
+  "head": [
+   71,
+   -42,
+   187,
+   187
+  ],
+  "like": 0.922
+ },
+ "celeste_lu_celeste_arms_fold_a08": {
+  "box": [
+   123.8,
+   10.9,
+   69.7,
+   99.0
+  ],
+  "eyes": [
+   [
+    163.2,
+    49.0
+   ],
+   [
+    185.2,
+    47.7
+   ]
+  ],
+  "nose": [
+   186.3,
+   67.9
+  ],
+  "mouth": [
+   [
+    165.6,
+    86.5
+   ],
+   [
+    182.7,
+    85.2
+   ]
+  ],
+  "head": [
+   65,
+   -43,
+   188,
+   188
+  ],
+  "like": 0.924
+ },
+ "celeste_lu_celeste_arms_fold_a09": {
+  "box": [
+   112.6,
+   10.1,
+   69.9,
+   97.5
+  ],
+  "eyes": [
+   [
+    150.1,
+    49.1
+   ],
+   [
+    173.3,
+    46.2
+   ]
+  ],
+  "nose": [
+   174.0,
+   66.8
+  ],
+  "mouth": [
+   [
+    155.2,
+    84.9
+   ],
+   [
+    173.0,
+    82.1
+   ]
+  ],
+  "head": [
+   55,
+   -43,
+   185,
+   185
+  ],
+  "like": 0.916
  }
 }

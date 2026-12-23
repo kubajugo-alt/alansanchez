@@ -1,0 +1,108 @@
+{
+ "char": "celeste",
+ "fits": [
+  [
+   0.989,
+   1.304,
+   48,
+   8
+  ],
+  [
+   0.98,
+   1.433,
+   24,
+   -8
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "celeste_lu_celeste_arms_fold_a01",
+   "celeste_lu_celeste_arms_fold_a02",
+   "celeste_lu_celeste_arms_fold_a03",
+   "celeste_lu_celeste_arms_fold_a04",
+   "celeste_lu_celeste_arms_fold_a05",
+   "celeste_lu_celeste_arms_fold_a06",
+   "celeste_lu_celeste_arms_fold_a07",
+   "celeste_lu_celeste_arms_fold_a08",
+   "celeste_lu_celeste_arms_fold_a09"
+  ]
+ ],
+ "meta": {
+  "celeste_lu_celeste_arms_fold_a01": {
+   "w": 378,
+   "hh": 786,
+   "h": 760.0,
+   "ax": 190.3,
+   "fy": 765.4,
+   "top": 3.2
+  },
+  "celeste_lu_celeste_arms_fold_a02": {
+   "w": 387,
+   "hh": 795,
+   "h": 760.0,
+   "ax": 193.3,
+   "fy": 764.7,
+   "top": 3.2
+  },
+  "celeste_lu_celeste_arms_fold_a03": {
+   "w": 384,
+   "hh": 802,
+   "h": 760.0,
+   "ax": 190.0,
+   "fy": 765.6,
+   "top": 3.2
+  },
+  "celeste_lu_celeste_arms_fold_a04": {
+   "w": 360,
+   "hh": 806,
+   "h": 760.0,
+   "ax": 170.5,
+   "fy": 765.5,
+   "top": 3.1
+  },
+  "celeste_lu_celeste_arms_fold_a05": {
+   "w": 326,
+   "hh": 807,
+   "h": 760.0,
+   "ax": 140.8,
+   "fy": 765.6,
+   "top": 3.1
+  },
+  "celeste_lu_celeste_arms_fold_a06": {
+   "w": 319,
+   "hh": 805,
+   "h": 760.0,
+   "ax": 139.7,
+   "fy": 765.3,
+   "top": 3.1
+  },
+  "celeste_lu_celeste_arms_fold_a07": {
+   "w": 313,
+   "hh": 800,
+   "h": 760.0,
+   "ax": 137.5,
+   "fy": 764.6,
+   "top": 3.1
+  },
+  "celeste_lu_celeste_arms_fold_a08": {
+   "w": 297,
+   "hh": 793,
+   "h": 760.0,
+   "ax": 132.0,
+   "fy": 763.0,
+   "top": 3.1
+  },
+  "celeste_lu_celeste_arms_fold_a09": {
+   "w": 287,
+   "hh": 782,
+   "h": 760.0,
+   "ax": 122.1,
+   "fy": 760.7,
+   "top": 3.0
+  }
+ }
+}

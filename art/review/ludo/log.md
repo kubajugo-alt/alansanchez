@@ -262,3 +262,17 @@
 | 2026-12-23 15:38 | improve | hydra | file:ze_give_knife_a -> file:ze_give_knife_b | improve | art/review/ludo/ze_give_knife/ | 3 |
 | 2026-12-23 15:39 | improve | hydra | file:ze_toss_sardine_a -> file:ze_toss_sardine_m -> file:ze_toss_sardine_b | improve | art/review/ludo/ze_toss_sardine/ | 3 |
 | 2026-12-23 15:46 | hydra | hydra | file:lac_robe_lunge_a -> file:lac_robe_lunge_b | the robed man lunges forward in one long stride and grabs with both hands | art/review/ludo/lac_robe_lunge/ | 9 |
+| 2026-12-23 15:47 | hydra | hydra | file:lac_talk_hand_a -> file:lac_talk_hand_b | the man in the cream suit unclasps his hands and raises one open palm as he begins to speak | art/review/ludo/lac_talk_hand/ | 9 |
+| 2026-12-23 15:47 | hydra | hydra | file:to_talk_a -> file:to_talk_b | the priest lifts one hand off the broom and opens his palm as he speaks, the broom stays still | art/review/ludo/to_talk/ | 9 |
+| 2026-12-23 15:48 | hydra | hydra | file:ab_ear_cup_a -> file:ab_ear_cup_b | The old man leans forward and brings one hand from behind his back up to cup his ear, listening; feet stay planted | art/review/ludo/ab_ear_cup/ | 9 |
+| 2026-12-23 15:49 | hydra | hydra | file:pessoa_wake_sit_a -> file:pessoa_wake_sit_b | The curled sleeping cat lifts its head, pushes up on its front paws and sits upright | art/review/ludo/pessoa_wake_sit/ | 9 |
+| 2026-12-23 15:49 | hydra | hydra | file:w1_scrub_a | scrubs the wet cloth back and forth with both hands, feet planted | art/review/ludo/w1_scrub/ | 9 |
+| 2026-12-23 15:49 | hydra | hydra | file:w2_scrub_a | rubs the cloth up and down on the washboard with both hands, feet planted | art/review/ludo/w2_scrub/ | 9 |
+| 2026-12-23 15:50 | hydra | hydra | file:w1_slap_a -> file:w1_slap_m -> file:w1_slap_b | swings the wet cloth up overhead and slaps it down in front of her | art/review/ludo/w1_slap/ | 9 |
+| 2026-12-23 15:51 | improve | hydra | file:lac_robe_lunge_a -> file:lac_robe_lunge_b | improve | art/review/ludo/lac_robe_lunge/ | 1.5 |
+| 2026-12-23 15:52 | improve | hydra | file:lac_talk_hand_a -> file:lac_talk_hand_b | improve | art/review/ludo/lac_talk_hand/ | 3 |
+| 2026-12-23 15:52 | improve | hydra | file:to_talk_a -> file:to_talk_b | improve | art/review/ludo/to_talk/ | 3 |
+| 2026-12-23 15:53 | improve | hydra | file:ab_ear_cup_a -> file:ab_ear_cup_b | improve | art/review/ludo/ab_ear_cup/ | 3 |
+| 2026-12-23 15:53 | improve | hydra | file:pessoa_wake_sit_a -> file:pessoa_wake_sit_b | improve | art/review/ludo/pessoa_wake_sit/ | 3 |
+| 2026-12-23 15:54 | improve | hydra | file:w1_scrub_a | improve | art/review/ludo/w1_scrub/ | 3 |
+| 2026-12-23 15:54 | improve | hydra | file:w2_scrub_a | improve | art/review/ludo/w2_scrub/ | 2.5 |

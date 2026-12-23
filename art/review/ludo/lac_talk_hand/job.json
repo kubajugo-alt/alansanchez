@@ -8,5 +8,48 @@
   "duration": 3,
   "frames": 36,
   "char": "lacerda"
- }
+ },
+ "hydra": {
+  "status": "succeeded",
+  "job": "afda8b49-ed21-43a0-9dd5-69d69a2ba95e",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/be91be9380a414215ca053dd0b49a578.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/c806d79fa2dc87c87ce80552469ca73b.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/898e1ec785bfa433868211d72b5c3625.mp3",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 3,
+   "loop": false,
+   "out_of_frame": false,
+   "bad_loop": false,
+   "frame_width": 328,
+   "frame_height": 775,
+   "loop_score": 0.7978,
+   "loop_detected": false
+  },
+  "credits": 9
+ },
+ "improve": {
+  "status": "succeeded",
+  "job": "faff2195-d739-4e8a-acd3-1fb7f4825b8a",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/f29d0c72ae83a451897632a048039129.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/367b319aecfd84cda8bdad1e091bfbc9.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/407f85640a75774f47527550755b6025.mp3",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 2.9583333333333335,
+   "loop": false,
+   "out_of_frame": false,
+   "bad_loop": false,
+   "frame_width": 328,
+   "frame_height": 775,
+   "loop_score": 0.7979,
+   "loop_detected": false
+  },
+  "credits": 3
+ },
+ "model": "hydra"
 }

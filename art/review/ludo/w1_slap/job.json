@@ -1,0 +1,36 @@
+{
+ "spec": {
+  "a": "file:w1_slap_a",
+  "b": "file:w1_slap_b",
+  "mid": "file:w1_slap_m",
+  "prompt": "swings the wet cloth up overhead and slaps it down in front of her",
+  "loop": false,
+  "duration": 3,
+  "frames": 36,
+  "char": "npc_washer1"
+ },
+ "hydra": {
+  "status": "succeeded",
+  "job": "b88fb6e3-a99b-4b6d-b4f1-6c3de8be8a68",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/57e610954e487715ca89c3ae977b4441.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/7f64f6ac2a775ffa12c99cfce9972e55.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/362cc07726e6df873e2f04f7b1b1a31d.mp3",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 2.75,
+   "loop": false,
+   "out_of_frame": true,
+   "bad_loop": false,
+   "frame_width": 518,
+   "frame_height": 883,
+   "loop_score": 0.8869,
+   "loop_detected": false,
+   "out_of_frame_edges": [
+    "left"
+   ]
+  },
+  "credits": 9
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "char": "ze",
+ "fits": [
+  [
+   0.948,
+   1.473,
+   56,
+   -72
+  ],
+  [
+   0.992,
+   1.326,
+   88,
+   52
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "ze_lu_ze_burst_stand_a01",
+   "ze_lu_ze_burst_stand_a02",
+   "ze_lu_ze_burst_stand_a03",
+   "ze_lu_ze_burst_stand_a04",
+   "ze_lu_ze_burst_stand_a05",
+   "ze_lu_ze_burst_stand_a06",
+   "ze_lu_ze_burst_stand_a07",
+   "ze_lu_ze_burst_stand_a08",
+   "ze_lu_ze_burst_stand_a09"
+  ]
+ ],
+ "meta": {
+  "ze_lu_ze_burst_stand_a01": {
+   "w": 412,
+   "hh": 686,
+   "h": 760.0,
+   "ax": 177.7,
+   "fy": 631.5,
+   "top": 2.9
+  },
+  "ze_lu_ze_burst_stand_a02": {
+   "w": 404,
+   "hh": 663,
+   "h": 760.0,
+   "ax": 174.7,
+   "fy": 609.1,
+   "top": 2.9
+  },
+  "ze_lu_ze_burst_stand_a03": {
+   "w": 370,
+   "hh": 668,
+   "h": 760.0,
+   "ax": 157.6,
+   "fy": 613.8,
+   "top": 2.9
+  },
+  "ze_lu_ze_burst_stand_a04": {
+   "w": 353,
+   "hh": 700,
+   "h": 760.0,
+   "ax": 157.9,
+   "fy": 642.9,
+   "top": 2.9
+  },
+  "ze_lu_ze_burst_stand_a05": {
+   "w": 341,
+   "hh": 725,
+   "h": 760.0,
+   "ax": 162.9,
+   "fy": 675.1,
+   "top": 2.9
+  },
+  "ze_lu_ze_burst_stand_a06": {
+   "w": 333,
+   "hh": 719,
+   "h": 760.0,
+   "ax": 166.4,
+   "fy": 694.3,
+   "top": 2.9
+  },
+  "ze_lu_ze_burst_stand_a07": {
+   "w": 326,
+   "hh": 726,
+   "h": 760.0,
+   "ax": 167.6,
+   "fy": 707.1,
+   "top": 3.0
+  },
+  "ze_lu_ze_burst_stand_a08": {
+   "w": 318,
+   "hh": 744,
+   "h": 760.0,
+   "ax": 165.8,
+   "fy": 711.9,
+   "top": 3.0
+  },
+  "ze_lu_ze_burst_stand_a09": {
+   "w": 364,
+   "hh": 758,
+   "h": 760.0,
+   "ax": 172.6,
+   "fy": 721.9,
+   "top": 3.0
+  }
+ }
+}

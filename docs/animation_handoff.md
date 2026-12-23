@@ -2010,6 +2010,23 @@ session lived in the session's scratchpad and are gone; everything that matters 
      lantern; Vasco climbs out of the pit like Alan (`S.climbOut`); Duarte plays on through the song; the lunge and the tug (`ch5.js`).
    - **Tests:** `scripts/tests/smoke.mjs` opens two scenes at a time (`JOBS=1`: one by one).
 
+113. **Lip-sync for everybody, every sentence** (2026-12-23, the user: "Make sure that every character has a lip sync ... I'd review them all, at every
+   sentence"). Not deployed. Seventeen people had no mouth shapes at all (Amália, Rui, Tomás, Lacerda, Celeste, Zé, Abílio, Lino, the card players, the
+   fishwife, the menders, the nun, the washerwomen, the woman with the washing, the man on the bench); Teixeira, Duarte, Inês and Vasco lacked them in some
+   paintings, and none of the Ludo runs had any.
+   - **Mouths:** one chart per person (six shapes, half and closed eyes, Higgsfield, 17 credits; `scripts/mouth_grid.py`, `art/review/mouths/`), laid on every
+     painting and run frame he can talk in (`scripts/mouth_carry.py <char>`: landmarks, then the face lined up; a bad fit is left out and printed).
+     Paintings with a wide open mouth close their own instead (`scripts/mouth_own.py`). `scripts/mouth_sheet.py` shows the sets. Adding frames for a
+     character: `FACE_CHAR=<c> python3 scripts/face_kit.py find`, then `mouth_carry.py <c>`, then the manifest.
+   - **Engine** (synced to Game II, its entry 172): a speaker's mouths are asked for before his line starts (`wantFaces`), so the first word moves them too;
+     a talk loop uses only the paintings whose mouth moves.
+   - **Story:** what Vasco says laughing he says in `vasco_amused` (`se.js`): in the painted laugh his hand is over his mouth.
+   - **Two timings were missing** (`fish_after_first`, `ze_talk_bunk`).
+   - **Kept without:** a hand, a cup or a paper over the mouth, a turned back, the kisses, sleep, and Alan's bath paintings (his grin stays).
+   - **Tests:** `scripts/tests/lipsync_live.mjs` (everybody on stage saying every line he has, counting the shapes drawn), `lipsync_frames.mjs` (paintings
+     without a set), `AUDIT=<file>` on `smoke.mjs`/`play.mjs` with `lipsync_audit.mjs` (what was really on screen at each line).
+   - **Checked:** CHECKED113
+
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
 Much of this is out of date (Alan's and Inês's walks, the phases, the deploy steps' test scripts). Kept for the
