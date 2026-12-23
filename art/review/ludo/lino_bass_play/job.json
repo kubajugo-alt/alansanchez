@@ -1,0 +1,12 @@
+{
+ "spec": {
+  "a": "file:lino_bass_play_a",
+  "b": null,
+  "mid": "file:lino_bass_play_m",
+  "prompt": "He plucks the guitar strings steadily, throws his head back singing, then settles back to playing",
+  "loop": true,
+  "duration": 3,
+  "frames": 36,
+  "char": "npc_lino"
+ }
+}

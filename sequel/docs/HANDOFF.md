@@ -2353,4 +2353,4 @@ the Sea, one glimpse only, no line gives it a voice; the Sea is never funny.
    Later the same day, again from Game I (its entry 111): `engine.js` loads the in-between runs of a room's own extras.
 
 172. **Engine files synced from Game I** (2026-12-23, Game I's entry 113). `js/engine/actor.js` (a talk loop uses only the paintings that have mouths),
-   `faces.js` and `speech.js` (the speaker's mouths are asked for before the line starts). Not deployed. **Checked:** CHECKED172
+   `faces.js` and `speech.js` (the speaker's mouths are asked for before the line starts). Not deployed. **Checked:** validator 0 errors, unit tests 69/69, smoke all pass.

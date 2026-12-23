@@ -78,7 +78,7 @@ PLAN = {
  'lac_robe_command': dict(n=9, wire=ib(20, ('robe_idle>robe_command', 'robe_idle2>robe_command'))),
  'lac_robe_lunge': dict(n=9, wire=lambda a: {'poses': {'lungeRun': {'frames': a + ['robe_grab'], 'fps': 20}}}),
  'lac_tug_loop': dict(loop=True, n=16, wire=lambda a: {'poses': {'tug': {'frames': ['pair_lacerda_grab'] + a, 'fps': 11, 'loop': 1}}}),
- 'lac_talk_hand': dict(n=6, wire=ib(22, 'lacerda>lacerda_talk')),
+ # 'lac_talk_hand': the face turns to the front and loses its moustache on the way
  # Tomás
  'to_sweep': dict(n=[6, 6], wire=lambda a, b: {'loops': {'sweep': {'frames': ['tomas_sweepL'] + a + ['tomas_sweep'] + b + ['tomas_sweepR'] + b[::-1] + ['tomas_sweep'] + a[::-1], 'fps': 10, 'from': 'tomas_sweepL'}}}),
  'to_sweep_stop': dict(n=[4, 6], wire=lambda a, b: {'inbetween': {'tomas_sweepL>tomas': a + b, 'tomas_sweep>tomas': b}, 'ibFps': {'tomas_sweepL>tomas': 16, 'tomas_sweep>tomas': 16}}),

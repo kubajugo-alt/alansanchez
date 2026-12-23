@@ -1,0 +1,90 @@
+{
+ "char": "tomas",
+ "fits": [
+  [
+   0.983,
+   1.42,
+   26,
+   -4
+  ],
+  [
+   0.983,
+   1.42,
+   26,
+   -4
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "tomas_lu_to_talk_a01",
+   "tomas_lu_to_talk_a02",
+   "tomas_lu_to_talk_a03",
+   "tomas_lu_to_talk_a04",
+   "tomas_lu_to_talk_a05",
+   "tomas_lu_to_talk_a06",
+   "tomas_lu_to_talk_a07"
+  ]
+ ],
+ "meta": {
+  "tomas_lu_to_talk_a01": {
+   "w": 352,
+   "hh": 764,
+   "h": 760.0,
+   "ax": 138.3,
+   "fy": 761.8,
+   "top": 3.0
+  },
+  "tomas_lu_to_talk_a02": {
+   "w": 352,
+   "hh": 763,
+   "h": 760.0,
+   "ax": 137.5,
+   "fy": 760.4,
+   "top": 3.0
+  },
+  "tomas_lu_to_talk_a03": {
+   "w": 352,
+   "hh": 763,
+   "h": 760.0,
+   "ax": 136.7,
+   "fy": 760.4,
+   "top": 3.0
+  },
+  "tomas_lu_to_talk_a04": {
+   "w": 352,
+   "hh": 764,
+   "h": 760.0,
+   "ax": 136.7,
+   "fy": 761.2,
+   "top": 3.0
+  },
+  "tomas_lu_to_talk_a05": {
+   "w": 352,
+   "hh": 763,
+   "h": 760.0,
+   "ax": 137.4,
+   "fy": 760.5,
+   "top": 3.0
+  },
+  "tomas_lu_to_talk_a06": {
+   "w": 352,
+   "hh": 764,
+   "h": 760.0,
+   "ax": 137.3,
+   "fy": 760.6,
+   "top": 3.0
+  },
+  "tomas_lu_to_talk_a07": {
+   "w": 353,
+   "hh": 764,
+   "h": 760.0,
+   "ax": 138.0,
+   "fy": 760.6,
+   "top": 3.0
+  }
+ }
+}

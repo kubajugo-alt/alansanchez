@@ -1,0 +1,33 @@
+{
+ "spec": {
+  "a": "file:lino_wipe_a",
+  "b": null,
+  "mid": null,
+  "prompt": "He slowly wipes a small glass with a white cloth, hands turning, body almost still",
+  "loop": true,
+  "duration": 3,
+  "frames": 36,
+  "char": "npc_lino"
+ },
+ "hydra": {
+  "status": "succeeded",
+  "job": "09bafb0f-7e80-4d4d-84db-04fcef06eeb8",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/040a6e2dcf2d31c94881e8119192225e.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/6ae51c9fe0d9cc137ebaf6b99177213c.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/c8d9d2f027e02175c697d14ddd5795f5.wav",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 2.125,
+   "loop": true,
+   "out_of_frame": false,
+   "bad_loop": false,
+   "frame_width": 337,
+   "frame_height": 775,
+   "loop_score": 0.9229,
+   "loop_detected": true
+  },
+  "credits": 9
+ }
+}

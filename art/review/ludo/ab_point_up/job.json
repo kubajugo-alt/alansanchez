@@ -1,0 +1,12 @@
+{
+ "spec": {
+  "a": "file:ab_point_up_a",
+  "b": "file:ab_point_up_b",
+  "mid": null,
+  "prompt": "The old man brings one hand from behind his back, raises his arm and points up high, looking up; feet stay planted",
+  "loop": false,
+  "duration": 3,
+  "frames": 36,
+  "char": "abilio"
+ }
+}

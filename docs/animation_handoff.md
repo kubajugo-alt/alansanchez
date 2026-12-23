@@ -2004,7 +2004,8 @@ session lived in the session's scratchpad and are gone; everything that matters 
    - **Animation runs (Ludo.ai):** 77 in `scripts/ludo_cast.json` and `ludo_cast2.json`; keyframes on one canvas by `scripts/ludo_compose.py`; settings and
      wiring per run in `scripts/cast_plan.py`; `scripts/cast_fit.py fit` / `install` writes the frames, `js/sprites.js` and `js/story/cast.js`, which
      `S.applyCast()` (`main.js`) puts in. Without that script tag the game plays with its paintings only. A run the budget skips or a stop cuts off goes on
-     where it was: run the same `batch` again.
+     where it was: run the same `batch` again. 56 wirings in, 587 frames, 26 MB. Looked at and left out (`off` or a note in `cast_plan.py`): `du_visit_gesture`,
+     `celeste_sheet_down`, `lac_talk_hand` (faces or the sheet go wrong on the way). About 20 smaller ones still to come.
    - **Story wiring:** Rui walks out by himself; the cat leaps and walks to the radiator and to the sardine; Lino comes round the bar; the blow
      with the clapper (`S.swing`: ready, back, strike; on the tile bent low); Celeste wrings and talks where she stands; Tomás's hands empty after the
      lantern; Vasco climbs out of the pit like Alan (`S.climbOut`); Duarte plays on through the song; the lunge and the tug (`ch5.js`).
@@ -2025,7 +2026,8 @@ session lived in the session's scratchpad and are gone; everything that matters 
    - **Kept without:** a hand, a cup or a paper over the mouth, a turned back, the kisses, sleep, and Alan's bath paintings (his grin stays).
    - **Tests:** `scripts/tests/lipsync_live.mjs` (everybody on stage saying every line he has, counting the shapes drawn), `lipsync_frames.mjs` (paintings
      without a set), `AUDIT=<file>` on `smoke.mjs`/`play.mjs` with `lipsync_audit.mjs` (what was really on screen at each line).
-   - **Checked:** CHECKED113
+   - **Checked:** `lipsync_live.mjs`: 23 speakers, all 1230 lines move the mouth (Bastos's 10 are a recording, nobody on screen); playthrough won, 148 steps; smoke 43 scenes
+     of Game I and all of Game II pass; validator 0 errors, unit tests 69/69; Amália and Teixeira filmed with their recordings running.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

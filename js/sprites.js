@@ -10088,5 +10088,197 @@ window.SPRITES = {
   "ax": 155.8,
   "fy": 774.2,
   "top": 3.1
+ },
+ "lacerda_robe_lu_lac_robe_lunge_a01": {
+  "w": 338,
+  "hh": 758,
+  "h": 760.0,
+  "ax": 207.5,
+  "fy": 752.0,
+  "top": 3.0
+ },
+ "lacerda_robe_lu_lac_robe_lunge_a02": {
+  "w": 398,
+  "hh": 729,
+  "h": 760.0,
+  "ax": 277.4,
+  "fy": 726.0,
+  "top": 3.0
+ },
+ "lacerda_robe_lu_lac_robe_lunge_a03": {
+  "w": 481,
+  "hh": 675,
+  "h": 760.0,
+  "ax": 271.4,
+  "fy": 688.0,
+  "top": 3.0
+ },
+ "lacerda_robe_lu_lac_robe_lunge_a04": {
+  "w": 483,
+  "hh": 659,
+  "h": 760.0,
+  "ax": 248.4,
+  "fy": 674.7,
+  "top": 3.0
+ },
+ "lacerda_robe_lu_lac_robe_lunge_a05": {
+  "w": 458,
+  "hh": 638,
+  "h": 760.0,
+  "ax": 212.7,
+  "fy": 643.4,
+  "top": 3.0
+ },
+ "lacerda_robe_lu_lac_robe_lunge_a06": {
+  "w": 460,
+  "hh": 629,
+  "h": 760.0,
+  "ax": 230.5,
+  "fy": 627.8,
+  "top": 3.0
+ },
+ "lacerda_robe_lu_lac_robe_lunge_a07": {
+  "w": 478,
+  "hh": 623,
+  "h": 760.0,
+  "ax": 238.0,
+  "fy": 621.9,
+  "top": 3.0
+ },
+ "lacerda_robe_lu_lac_robe_lunge_a08": {
+  "w": 505,
+  "hh": 603,
+  "h": 760.0,
+  "ax": 263.2,
+  "fy": 603.3,
+  "top": 3.0
+ },
+ "lacerda_robe_lu_lac_robe_lunge_a09": {
+  "w": 493,
+  "hh": 595,
+  "h": 760.0,
+  "ax": 267.0,
+  "fy": 589.9,
+  "top": 3.0
+ },
+ "tomas_lu_to_talk_a01": {
+  "w": 352,
+  "hh": 764,
+  "h": 760.0,
+  "ax": 138.3,
+  "fy": 761.8,
+  "top": 3.0
+ },
+ "tomas_lu_to_talk_a02": {
+  "w": 352,
+  "hh": 763,
+  "h": 760.0,
+  "ax": 137.5,
+  "fy": 760.4,
+  "top": 3.0
+ },
+ "tomas_lu_to_talk_a03": {
+  "w": 352,
+  "hh": 763,
+  "h": 760.0,
+  "ax": 136.7,
+  "fy": 760.4,
+  "top": 3.0
+ },
+ "tomas_lu_to_talk_a04": {
+  "w": 352,
+  "hh": 764,
+  "h": 760.0,
+  "ax": 136.7,
+  "fy": 761.2,
+  "top": 3.0
+ },
+ "tomas_lu_to_talk_a05": {
+  "w": 352,
+  "hh": 763,
+  "h": 760.0,
+  "ax": 137.4,
+  "fy": 760.5,
+  "top": 3.0
+ },
+ "tomas_lu_to_talk_a06": {
+  "w": 352,
+  "hh": 764,
+  "h": 760.0,
+  "ax": 137.3,
+  "fy": 760.6,
+  "top": 3.0
+ },
+ "tomas_lu_to_talk_a07": {
+  "w": 353,
+  "hh": 764,
+  "h": 760.0,
+  "ax": 138.0,
+  "fy": 760.6,
+  "top": 3.0
+ },
+ "abilio_lu_ab_ear_cup_a01": {
+  "w": 280,
+  "hh": 771,
+  "h": 760.0,
+  "ax": 231.3,
+  "fy": 764.0,
+  "top": 3.0
+ },
+ "abilio_lu_ab_ear_cup_a02": {
+  "w": 289,
+  "hh": 769,
+  "h": 760.0,
+  "ax": 237.7,
+  "fy": 764.6,
+  "top": 3.1
+ },
+ "abilio_lu_ab_ear_cup_a03": {
+  "w": 291,
+  "hh": 765,
+  "h": 760.0,
+  "ax": 235.8,
+  "fy": 764.3,
+  "top": 3.1
+ },
+ "abilio_lu_ab_ear_cup_a04": {
+  "w": 297,
+  "hh": 763,
+  "h": 760.0,
+  "ax": 234.7,
+  "fy": 764.4,
+  "top": 3.1
+ },
+ "abilio_lu_ab_ear_cup_a05": {
+  "w": 304,
+  "hh": 761,
+  "h": 760.0,
+  "ax": 233.3,
+  "fy": 764.7,
+  "top": 3.1
+ },
+ "abilio_lu_ab_ear_cup_a06": {
+  "w": 312,
+  "hh": 756,
+  "h": 760.0,
+  "ax": 230.4,
+  "fy": 764.2,
+  "top": 3.1
+ },
+ "abilio_lu_ab_ear_cup_a07": {
+  "w": 307,
+  "hh": 748,
+  "h": 760.0,
+  "ax": 217.4,
+  "fy": 763.2,
+  "top": 3.1
+ },
+ "abilio_lu_ab_ear_cup_a08": {
+  "w": 295,
+  "hh": 747,
+  "h": 760.0,
+  "ax": 210.6,
+  "fy": 763.8,
+  "top": 3.1
  }
 };

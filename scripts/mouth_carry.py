@@ -17,7 +17,7 @@ SOURCE = {'guitar': ['duarte_dn_stand', 'pair_duarte_terms', 'pair_duarte_lesson
 SPEAKER = {'cop': 'phone'}
 SKIP = re.compile(r'walk|pass\d|_w24|_carry|amalia_sing|amalia_lu_am_sing|npc_bench_doze|npc_bench_drowsy|washer\d_giggle|washer1_peek|washer2_shock|rui_idle2|rui_lu_rui_sip_a0[6-9]|vasco_back_read|alan_yawn|alan_asleep|vasco_kneel_down$|(kiss)'
                   # keep their own painted mouths: turned to the front, laughing, or a hand or a neck of an instrument over the lips
-                  r'|ze_strip1|ze_dress|lino_reach2|lino_bass[34]|lino_pour_offer|cards_listen|npc_fish_b|washer1_(laugh|howl)|washer2_(cackle|wheeze)|guitar_floor3|alan_bn_|pair_guitar|pair_duarte|vasco_coffee_sip_run_a0[6-9]|rosa_call_run_a0[678]|robe_surge|robe_terror|alan_bn_|pair_guitar|pair_duarte|du_fado_arm|duarte_play2')
+                  r'|ze_strip1|ze_dress|lino_reach2|lino_bass[34]|lino_pour_offer|cards_listen|npc_fish_b|washer1_(laugh|howl)|washer2_(cackle|wheeze)|guitar_floor3|alan_bn_|pair_guitar|pair_duarte|vasco_coffee_sip_run_a0[6-9]|rosa_call_run_a0[678]|robe_surge|robe_terror|alan_bn_|pair_guitar|pair_duarte|du_fado_arm|duarte_play2|lac_robe_lunge|lino_unhook')
 HANDS = ('rui_smoke', 'npc_bench_confide', 'npc_nun_talk', 'npc_washer1_lift', 'abilio_read')
 NO_LIDS = ('npc_bench_wistful', 'robe_read')
 gray = lambda a: cv2.cvtColor((a[..., :3] / 255).astype(np.float32), cv2.COLOR_RGB2GRAY)

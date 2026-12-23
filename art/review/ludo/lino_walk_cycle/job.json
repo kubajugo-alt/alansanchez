@@ -1,0 +1,55 @@
+{
+ "spec": {
+  "a": "file:lino_walk_cycle_a",
+  "b": null,
+  "mid": null,
+  "prompt": "Heavy middle-aged man walks steadily in place, side view, legs and arms alternating",
+  "loop": true,
+  "duration": 3,
+  "frames": 36,
+  "char": "npc_lino"
+ },
+ "hydra": {
+  "status": "succeeded",
+  "job": "3f75b2ff-5023-47bb-bcab-5d5249053fa1",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/8e540b53aa9aa4fc2f1a68e5a57aea54.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/46ba1f3700ee62596728876a8680b85f.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/6a324cffde82a6f95f44364b24736214.wav",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 2.125,
+   "loop": true,
+   "out_of_frame": false,
+   "bad_loop": true,
+   "frame_width": 426,
+   "frame_height": 739,
+   "loop_score": 0.6769,
+   "loop_detected": true
+  },
+  "credits": 9
+ },
+ "improve": {
+  "status": "succeeded",
+  "job": "04213b2e-39a4-45f5-8f02-2819518b3fb7",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/6047abdff0cea577024df1fe1a8c094d.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/d3797998ea444e29922b1ed53fdc28e5.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/92390100694517c7e252ab5ce23d0a65.wav",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 2.0833333333333335,
+   "loop": true,
+   "out_of_frame": false,
+   "bad_loop": true,
+   "frame_width": 426,
+   "frame_height": 739,
+   "loop_score": 0.6821,
+   "loop_detected": true
+  },
+  "credits": 3
+ },
+ "model": "hydra"
+}

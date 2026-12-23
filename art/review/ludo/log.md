@@ -276,3 +276,31 @@
 | 2026-12-23 15:53 | improve | hydra | file:pessoa_wake_sit_a -> file:pessoa_wake_sit_b | improve | art/review/ludo/pessoa_wake_sit/ | 3 |
 | 2026-12-23 15:54 | improve | hydra | file:w1_scrub_a | improve | art/review/ludo/w1_scrub/ | 3 |
 | 2026-12-23 15:54 | improve | hydra | file:w2_scrub_a | improve | art/review/ludo/w2_scrub/ | 2.5 |
+| 2026-12-23 15:55 | improve | hydra | file:w1_slap_a -> file:w1_slap_m -> file:w1_slap_b | improve | art/review/ludo/w1_slap/ | 3 |
+| 2026-12-23 16:07 | hydra | hydra | file:vasco_card_in_a -> file:vasco_card_in_b | the man in the grey-brown jacket holds out a small white card and the other man takes it | art/review/ludo/vasco_card_in/ | 9 |
+| 2026-12-23 16:07 | hydra | hydra | file:mender2_net_up_a -> file:mender2_net_up_b | seated man slowly lifts the net from his lap to chest height to look it over; body and legs still | art/review/ludo/mender2_net_up/ | 9 |
+| 2026-12-23 16:07 | hydra | hydra | file:mender1_mend_a | seated man mends the net: the needle hand dips, pulls the twine through, returns; body and legs still | art/review/ludo/mender1_mend/ | 9 |
+| 2026-12-23 16:07 | hydra | hydra | file:nun_kneel_a -> file:nun_kneel_b | she lowers the small candle cup and taper, sinks slowly to her knees and joins her hands in prayer | art/review/ludo/nun_kneel/ | 9 |
+| 2026-12-23 16:08 | improve | hydra | file:vasco_card_in_a -> file:vasco_card_in_b | improve | art/review/ludo/vasco_card_in/ | 3 |
+| 2026-12-23 16:08 | improve | hydra | file:mender2_net_up_a -> file:mender2_net_up_b | improve | art/review/ludo/mender2_net_up/ | 3 |
+| 2026-12-23 16:09 | improve | hydra | file:mender1_mend_a | improve | art/review/ludo/mender1_mend/ | 2.7 |
+| 2026-12-23 16:10 | improve | hydra | file:nun_kneel_a -> file:nun_kneel_b | improve | art/review/ludo/nun_kneel/ | 3 |
+| 2026-12-23 16:11 | hydra | hydra | file:vasco_fragment_in_a -> file:vasco_fragment_in_b | the man in the grey-brown jacket lifts a small bronze fragment in his palm and the other man raises his hand towards it | art/review/ludo/vasco_fragment_in/ | 9 |
+| 2026-12-23 16:11 | hydra | hydra | file:ines_ropes_fall_a -> file:ines_ropes_fall_b | the cut ropes fall from her body to the floor and she brings her arms forward to hold her sore wrist | art/review/ludo/ines_ropes_fall/ | 9 |
+| 2026-12-23 16:12 | hydra | hydra | file:rui_eyes_a -> file:rui_eyes_b | lowers the cup to his side and rubs his tired eyes with the other hand | art/review/ludo/rui_eyes/ | 9 |
+| 2026-12-23 16:12 | hydra | hydra | file:vasco_stand_hand_out_a -> file:vasco_stand_hand_out_b | he rises from his seat, steps forward and offers his open hand | art/review/ludo/vasco_stand_hand_out/ | 9 |
+| 2026-12-23 16:19 | improve | hydra | file:vasco_fragment_in_a -> file:vasco_fragment_in_b | improve | art/review/ludo/vasco_fragment_in/ | 3 |
+| 2026-12-23 16:19 | improve | hydra | file:ines_ropes_fall_a -> file:ines_ropes_fall_b | improve | art/review/ludo/ines_ropes_fall/ | 3 |
+| 2026-12-23 16:20 | improve | hydra | file:vasco_stand_hand_out_a -> file:vasco_stand_hand_out_b | improve | art/review/ludo/vasco_stand_hand_out/ | 3 |
+| 2026-12-23 16:20 | improve | hydra | file:rui_eyes_a -> file:rui_eyes_b | improve | art/review/ludo/rui_eyes/ | 3 |
+| 2026-12-23 16:21 | hydra | hydra | file:am_toast_raise_a -> file:am_toast_raise_b | She lowers one hand to her side, then brings it up holding a small glass of red liqueur and raises it in a toast | art/review/ludo/am_toast_raise/ | 9 |
+| 2026-12-23 16:21 | hydra | hydra | file:am_sing_clutch_a -> file:am_sing_clutch_b | Singing, she draws her outstretched arm in and clutches the shawl closed at her chest with both hands | art/review/ludo/am_sing_clutch/ | 9 |
+| 2026-12-23 16:22 | hydra | hydra | file:am_idle_shift_a -> file:am_idle_shift_b | She slowly raises her lowered hand and settles both hands on the edges of her shawl, mouth closed | art/review/ludo/am_idle_shift/ | 9 |
+| 2026-12-23 16:22 | hydra | hydra | file:lino_walk_cycle_a | Heavy middle-aged man walks steadily in place, side view, legs and arms alternating | art/review/ludo/lino_walk_cycle/ | 9 |
+| 2026-12-23 16:27 | improve | hydra | file:am_toast_raise_a -> file:am_toast_raise_b | improve | art/review/ludo/am_toast_raise/ | 3 |
+| 2026-12-23 16:27 | improve | hydra | file:am_sing_clutch_a -> file:am_sing_clutch_b | improve | art/review/ludo/am_sing_clutch/ | 3 |
+| 2026-12-23 16:28 | improve | hydra | file:am_idle_shift_a -> file:am_idle_shift_b | improve | art/review/ludo/am_idle_shift/ | 3 |
+| 2026-12-23 16:29 | improve | hydra | file:lino_walk_cycle_a | improve | art/review/ludo/lino_walk_cycle/ | 3 |
+| 2026-12-23 16:29 | hydra | hydra | file:lino_carry_cycle_a | Man carrying a big upright guitar against his chest walks steadily in place, side view, legs alternating, guitar held still | art/review/ludo/lino_carry_cycle/ | 9 |
+| 2026-12-23 16:30 | hydra | hydra | file:lino_wipe_a | He slowly wipes a small glass with a white cloth, hands turning, body almost still | art/review/ludo/lino_wipe/ | 9 |
+| 2026-12-23 16:30 | hydra | hydra | file:to_sweep_stop_a -> file:to_sweep_stop_m -> file:to_sweep_stop_b | the priest stops sweeping, straightens up and rests both hands on the upright broom, looking ahead | art/review/ludo/to_sweep_stop/ | 9 |

@@ -1,0 +1,33 @@
+{
+ "spec": {
+  "a": "file:lino_carry_cycle_a",
+  "b": null,
+  "mid": null,
+  "prompt": "Man carrying a big upright guitar against his chest walks steadily in place, side view, legs alternating, guitar held still",
+  "loop": true,
+  "duration": 3,
+  "frames": 36,
+  "char": "npc_lino"
+ },
+ "hydra": {
+  "status": "succeeded",
+  "job": "a8326128-7ef4-4ddf-aa92-139eb2d8fb10",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/e87b35192ac461ae4b1ec9631021a9f6.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/5e65b56d66e4ade280cf2088fd64dff0.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/339e99da8a434654e3e893daa9d34c7e.wav",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 2.5,
+   "loop": true,
+   "out_of_frame": false,
+   "bad_loop": false,
+   "frame_width": 426,
+   "frame_height": 830,
+   "loop_score": 0.8672,
+   "loop_detected": true
+  },
+  "credits": 9
+ }
+}

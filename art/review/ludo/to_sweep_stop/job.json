@@ -1,0 +1,33 @@
+{
+ "spec": {
+  "a": "file:to_sweep_stop_a",
+  "b": "file:to_sweep_stop_b",
+  "mid": "file:to_sweep_stop_m",
+  "prompt": "the priest stops sweeping, straightens up and rests both hands on the upright broom, looking ahead",
+  "loop": false,
+  "duration": 3,
+  "frames": 36,
+  "char": "tomas"
+ },
+ "hydra": {
+  "status": "succeeded",
+  "job": "99c7cb19-78dd-4d61-b4b0-f9e4164f192c",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/532c18026b351bf372525700db7ee461.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/40a3b2cf8b113ef43700f162b6822cf2.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/aefe761444810482cea4b8ba20b360aa.mp3",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 3,
+   "loop": false,
+   "out_of_frame": false,
+   "bad_loop": false,
+   "frame_width": 480,
+   "frame_height": 805,
+   "loop_score": 0.5447,
+   "loop_detected": false
+  },
+  "credits": 9
+ }
+}

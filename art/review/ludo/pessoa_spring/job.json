@@ -1,0 +1,12 @@
+{
+ "spec": {
+  "a": "file:pessoa_spring_a",
+  "b": "file:pessoa_spring_b",
+  "mid": null,
+  "prompt": "The sitting cat crouches low, wiggles its haunches and springs forward into a full stretched leap",
+  "loop": false,
+  "duration": 3,
+  "frames": 36,
+  "char": "pessoa"
+ }
+}
