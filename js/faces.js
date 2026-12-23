@@ -26195,5 +26195,959 @@ window.FACES = {
   ],
   "eyes": [],
   "ok": true
+ },
+ "abilio_lu_ab_point_up_a01": {
+  "box": [
+   188,
+   49,
+   74,
+   112
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "abilio_lu_ab_point_up_a02": {
+  "box": [
+   191,
+   48,
+   76,
+   113
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "abilio_lu_ab_point_up_a03": {
+  "box": [
+   183,
+   45,
+   79,
+   114
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "abilio_lu_ab_point_up_a04": {
+  "box": [
+   163,
+   41,
+   78,
+   115
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "abilio_lu_ab_point_up_a05": {
+  "box": [
+   147,
+   37,
+   81,
+   118
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "abilio_lu_ab_point_up_a06": {
+  "box": [
+   138,
+   34,
+   85,
+   119
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "abilio_lu_ab_point_up_a07": {
+  "box": [
+   133,
+   33,
+   90,
+   118
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "abilio_lu_ab_point_up_a08": {
+  "box": [
+   137,
+   58,
+   91,
+   123
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "abilio_lu_ab_point_up_a09": {
+  "box": [
+   138,
+   97,
+   92,
+   118
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "amalia_lu_am_idle_shift_a01": {
+  "box": [
+   113,
+   29,
+   67,
+   105
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "amalia_lu_am_idle_shift_a02": {
+  "box": [
+   109,
+   28,
+   66,
+   105
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "amalia_lu_am_idle_shift_a03": {
+  "box": [
+   104,
+   28,
+   66,
+   105
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "amalia_lu_am_idle_shift_a04": {
+  "box": [
+   105,
+   28,
+   67,
+   104
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "amalia_lu_am_idle_shift_a05": {
+  "box": [
+   105,
+   27,
+   67,
+   105
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "amalia_lu_am_idle_shift_a06": {
+  "box": [
+   107,
+   28,
+   66,
+   105
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "amalia_lu_am_idle_shift_a07": {
+  "box": [
+   107,
+   28,
+   67,
+   106
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "amalia_lu_am_idle_shift_a08": {
+  "box": [
+   108,
+   28,
+   67,
+   106
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "amalia_lu_am_idle_shift_a09": {
+  "box": [
+   108,
+   29,
+   67,
+   106
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_bench_lu_armando_wake_a01": {
+  "box": [
+   227,
+   60,
+   119,
+   147
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_bench_lu_armando_wake_a02": {
+  "box": [
+   220,
+   51,
+   116,
+   149
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_bench_lu_armando_wake_a03": {
+  "box": [
+   217,
+   52,
+   112,
+   145
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_bench_lu_armando_wake_a04": {
+  "box": [
+   205,
+   51,
+   126,
+   142
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_bench_lu_armando_wake_a05": {
+  "box": [
+   207,
+   53,
+   118,
+   139
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_laundry_lu_laundry_shirt_to_arm_a01": {
+  "box": [
+   109,
+   36,
+   72,
+   120
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_laundry_lu_laundry_shirt_to_arm_a02": {
+  "box": [
+   110,
+   36,
+   73,
+   118
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_laundry_lu_laundry_shirt_to_arm_a03": {
+  "box": [
+   109,
+   33,
+   75,
+   123
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_laundry_lu_laundry_shirt_to_arm_a04": {
+  "box": [
+   110,
+   31,
+   75,
+   121
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_laundry_lu_laundry_shirt_to_arm_a05": {
+  "box": [
+   114,
+   27,
+   76,
+   124
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_laundry_lu_laundry_shirt_to_arm_a06": {
+  "box": [
+   115,
+   27,
+   77,
+   123
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_laundry_lu_laundry_shirt_to_arm_a07": {
+  "box": [
+   138,
+   21,
+   76,
+   124
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_lino_lu_lino_wipe_a01": {
+  "box": [
+   143,
+   31,
+   75,
+   130
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_lino_lu_lino_wipe_a02": {
+  "box": [
+   143,
+   32,
+   75,
+   129
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_lino_lu_lino_wipe_a03": {
+  "box": [
+   142,
+   31,
+   76,
+   131
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_lino_lu_lino_wipe_a04": {
+  "box": [
+   143,
+   31,
+   76,
+   130
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_lino_lu_lino_wipe_a05": {
+  "box": [
+   145,
+   32,
+   76,
+   129
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_lino_lu_lino_wipe_a06": {
+  "box": [
+   146,
+   31,
+   76,
+   130
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_lino_lu_lino_wipe_a07": {
+  "box": [
+   147,
+   31,
+   76,
+   131
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_lino_lu_lino_wipe_a08": {
+  "box": [
+   151,
+   31,
+   75,
+   131
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_lino_lu_lino_wipe_a09": {
+  "box": [
+   153,
+   31,
+   75,
+   131
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_lino_lu_lino_wipe_a10": {
+  "box": [
+   151,
+   31,
+   76,
+   131
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_lino_lu_lino_wipe_a11": {
+  "box": [
+   149,
+   31,
+   75,
+   131
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_lino_lu_lino_wipe_a12": {
+  "box": [
+   143,
+   31,
+   75,
+   131
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_lino_lu_lino_wipe_a13": {
+  "box": [
+   141,
+   31,
+   75,
+   131
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_lino_lu_lino_wipe_a14": {
+  "box": [
+   141,
+   32,
+   76,
+   130
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_lino_lu_lino_wipe_a15": {
+  "box": [
+   142,
+   32,
+   76,
+   130
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "npc_lino_lu_lino_wipe_a16": {
+  "box": [
+   144,
+   31,
+   75,
+   130
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "tomas_lu_to_sweep_stop_a03": {
+  "box": [
+   170,
+   56,
+   70,
+   84
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "tomas_lu_to_sweep_stop_a04": {
+  "box": [
+   163,
+   54,
+   66,
+   83
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "tomas_lu_to_sweep_stop_b01": {
+  "box": [
+   140,
+   44,
+   60,
+   87
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "tomas_lu_to_sweep_stop_b02": {
+  "box": [
+   132,
+   40,
+   59,
+   88
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "tomas_lu_to_sweep_stop_b03": {
+  "box": [
+   126,
+   39,
+   58,
+   88
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "tomas_lu_to_sweep_stop_b04": {
+  "box": [
+   122,
+   36,
+   57,
+   88
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "tomas_lu_to_sweep_stop_b05": {
+  "box": [
+   117,
+   33,
+   57,
+   90
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
  }
 };

@@ -1,0 +1,117 @@
+{
+ "char": "tomas",
+ "fits": [
+  [
+   0.768,
+   1.433,
+   48,
+   -20
+  ],
+  [
+   0.861,
+   1.491,
+   12,
+   -36
+  ],
+  [
+   0.889,
+   1.419,
+   36,
+   36
+  ]
+ ],
+ "at": [
+  0,
+  23,
+  35
+ ],
+ "segs": [
+  [
+   "tomas_lu_to_sweep_stop_a01",
+   "tomas_lu_to_sweep_stop_a02",
+   "tomas_lu_to_sweep_stop_a03",
+   "tomas_lu_to_sweep_stop_a04"
+  ],
+  [
+   "tomas_lu_to_sweep_stop_b01",
+   "tomas_lu_to_sweep_stop_b02",
+   "tomas_lu_to_sweep_stop_b03",
+   "tomas_lu_to_sweep_stop_b04",
+   "tomas_lu_to_sweep_stop_b05"
+  ]
+ ],
+ "meta": {
+  "tomas_lu_to_sweep_stop_a01": {
+   "w": 412,
+   "hh": 711,
+   "h": 760.0,
+   "ax": 150.5,
+   "fy": 676.7,
+   "top": 2.9
+  },
+  "tomas_lu_to_sweep_stop_a02": {
+   "w": 368,
+   "hh": 708,
+   "h": 760.0,
+   "ax": 152.1,
+   "fy": 677.0,
+   "top": 2.9
+  },
+  "tomas_lu_to_sweep_stop_a03": {
+   "w": 306,
+   "hh": 711,
+   "h": 760.0,
+   "ax": 144.3,
+   "fy": 681.6,
+   "top": 2.9
+  },
+  "tomas_lu_to_sweep_stop_a04": {
+   "w": 336,
+   "hh": 707,
+   "h": 760.0,
+   "ax": 141.3,
+   "fy": 690.0,
+   "top": 2.9
+  },
+  "tomas_lu_to_sweep_stop_b01": {
+   "w": 368,
+   "hh": 722,
+   "h": 760.0,
+   "ax": 132.5,
+   "fy": 710.0,
+   "top": 2.9
+  },
+  "tomas_lu_to_sweep_stop_b02": {
+   "w": 355,
+   "hh": 736,
+   "h": 760.0,
+   "ax": 130.7,
+   "fy": 715.4,
+   "top": 2.9
+  },
+  "tomas_lu_to_sweep_stop_b03": {
+   "w": 345,
+   "hh": 742,
+   "h": 760.0,
+   "ax": 129.0,
+   "fy": 721.6,
+   "top": 2.9
+  },
+  "tomas_lu_to_sweep_stop_b04": {
+   "w": 348,
+   "hh": 748,
+   "h": 760.0,
+   "ax": 129.2,
+   "fy": 729.7,
+   "top": 2.9
+  },
+  "tomas_lu_to_sweep_stop_b05": {
+   "w": 352,
+   "hh": 759,
+   "h": 760.0,
+   "ax": 131.4,
+   "fy": 743.7,
+   "top": 2.9
+  }
+ }
+}

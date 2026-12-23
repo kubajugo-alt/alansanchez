@@ -105,7 +105,7 @@ PLAN = {
  'mender2_net_up': dict(n=9, wire=ib(14, 'npc_mender2>npc_mender2_b')),
  'nun_kneel': dict(n=12, wire=ib(12, 'npc_nun>npc_nun_b')),
  'armando_wake': dict(n=7, wire=ib(18, 'npc_bench>npc_bench_b')),
- 'cards_turn_to_listen': dict(n=10, wire=ib(14, 'npc_cards>cards_listen_b')),
+ 'cards_turn_to_listen': dict(off=True, n=10, wire=ib(14, 'npc_cards>cards_listen_b')),
  # Alan
  'write_loop': dict(loop=True, n=14, wire=lambda a: {'writeLoop': a}),
  'ring_strike': dict(n=6, wire=ib(24, 'alan_ring>alan_strike')),
@@ -115,6 +115,6 @@ PLAN = {
  # the walks: one whole stride (cycle: frames a full cycle keeps; their ground is measured on the art)
  'rui_walk': dict(loop=True, cycle=True, n=12, wire=lambda a: {'walk': a}),
  'pessoa_walk': dict(loop=True, cycle=True, n=10, wire=lambda a: {'walk': a}),
- 'lino_walk_cycle': dict(loop=True, cycle=True, n=12, wire=lambda a: {'walkRun': a}),
- 'lino_carry_cycle': dict(loop=True, cycle=True, n=12, wire=lambda a: {'carryRun': a}),
+ 'lino_walk_cycle': dict(off=True, loop=True, cycle=True, n=12, wire=lambda a: {'walkRun': a}),
+ 'lino_carry_cycle': dict(off=True, loop=True, cycle=True, n=12, wire=lambda a: {'carryRun': a}),
 }
