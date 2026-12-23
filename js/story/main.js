@@ -35,7 +35,7 @@
 
   // ---------------------------------------------------------------- art the engine preloads
   // the room paintings with a 2x upscale (art/bg2x/: engine.js uses them on screens drawn above 1280 px)
-  window.BG2X = ['antiques', 'bastos', 'bastos_out', 'bastos_stair', 'bastos_landing', 'bastos_landing_open', 'bedroom', 'bedroom_after_cop', 'bedroom_after_guitar', 'boat', 'cabin', 'cais', 'cistern', 'cold_open', 'convent', 'convent_night', 'ferreira', 'ferreira_drawer', 'ferreira_drawer_empty', 'lavadouro', 'lavadouro_tall_smalltowel', 'lavadouro_tall_notowel', 'map', 'police', 'se_cloister', 'se_cloister_morning', 'se_museum', 'se_store', 'se_tower', 'shop', 'shop_drawer', 'shop_drawer_nomag', 'shop_night', 'shop_nomag', 'street', 'street_night', 'tavern', 'tavern_night', 'tavern_noguitar'];
+  window.BG2X = ['antiques', 'bastos', 'bastos_out', 'bastos_stair', 'bastos_landing', 'bastos_landing_open', 'bedroom', 'bedroom_after_cop', 'bedroom_after_guitar', 'boat', 'cabin', 'cais', 'cistern', 'cold_open', 'convent', 'convent_night', 'ferreira', 'ferreira_drawer', 'ferreira_drawer_empty', 'lavadouro', 'lavadouro_tall_smalltowel', 'lavadouro_tall_notowel', 'map', 'police', 'se_cloister', 'se_cloister_morning', 'se_museum', 'se_store', 'se_tower', 'shop', 'shop_drawer', 'shop_drawer_nomag', 'shop_night', 'shop_nomag', 'street', 'street_night', 'tavern', 'tavern_night', 'tavern_noguitar', 'antiques_out', 'carmo_out', 'carmo_out_night', 'lavadouro_out', 'lavadouro_out_dusk', 'pass_gallery', 'pass_gate', 'pass_stair', 'police_out', 'se_out', 'se_out_late', 'se_out_morning', 'map_night'];
   window.STILLS = ['still_intro', 'still_bookshop', 'still_madragoa', 'still_maria_sleep', 'still_maria_tile', 'still_maria_list', 'still_maria_water', 'still_maria_dawn',
     'still_newspaper', 'still_1755', 'still_1955_a', 'still_1955_b', 'still_1955_c', 'still_city_morning', 'still_drawer', 'still_shop_after',
     'still_phone', 'still_amalia_box', 'still_tavern_full', 'still_quay_sweater', 'still_abilio_ring', 'still_shelf', 'still_ze_kiss', 'still_ze_bunk', 'still_cop_shelf', 'still_guitar_bed', 'still_cop_bed', 'still_cigarettes'].concat(window.EXTRA_STILLS || []);
@@ -144,6 +144,19 @@
       room: 'se_cloister', pos: [900, 650, 'e'], run: () => S.talkVasco() },
     twinswap: { flags: { ch: 3, decoded: true, chose_chiado: true, lac_suit_seen: true, saw_box: true, box_recognised: true, case_known: true, saw_case: true, tongue_sketched: true, knows_twin: true, twin_lent: true },
       room: 'antiques', pos: [700, 640, 'e'], run: () => { G.giveItem('twin', true); G.giveItem('vkey', true); return S.talkLacerda(); } },
+    // the outsides (js/story/outside.js) at their hours, and the passages under the Carmo (js/story/passages.js)
+    outpolice: { flags: { ch: 1, heard_machine: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('police_out', 'map') },
+    outpolice2: { flags: { ch: 2, heard_machine: true, metRui: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('police_out', 'map') },
+    outlav: { flags: { ch: 2, heard_machine: true, drawer_open: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('lavadouro_out', 'map') },
+    outlavdusk: { flags: { ch: 4, met_celeste: true, drawer_open: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('lavadouro_out', 'map') },
+    outcarmo: { flags: { ch: 3, ch2_done: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('carmo_out', 'map') },
+    outcarmonight: { flags: { ch: 5, ledger_found: true, rui_called: true, amalia_night: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('carmo_out', 'map') },
+    outse: { flags: { ch: 1, heard_machine: true, knows_brotherhood: true, ines_plan: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('se_out', 'map') },
+    outse3: { flags: { ch: 3, knows_brotherhood: true, ines_plan: true, heist_done: true, se_visited: true, decoded: true, chose_chiado: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('se_out', 'map') },
+    outlacerda: { flags: { ch: 3, decoded: true, chose_chiado: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('antiques_out', 'map') },
+    passstair: { flags: { ch: 5, ledger_found: true, rui_called: true, amalia_night: true, night_entered: true, confessed: true, has_lantern: true }, room: 'convent_night', pos: [740, 650, 'e'], run: () => { ['tongue', 'lantern', 'knife', 'ledger'].forEach(i => G.giveItem(i, true)); return G.goRoom('pass_stair'); } },
+    passgallery: { flags: { ch: 5, ledger_found: true, rui_called: true, amalia_night: true, night_entered: true, confessed: true, has_lantern: true, pass_1: true }, room: 'convent_night', pos: [740, 650, 'e'], run: () => { ['tongue', 'lantern', 'knife', 'ledger'].forEach(i => G.giveItem(i, true)); return G.goRoom('pass_gallery'); } },
+    passgate: { flags: { ch: 5, ledger_found: true, rui_called: true, amalia_night: true, night_entered: true, confessed: true, has_lantern: true, pass_1: true, pass_2: true }, room: 'convent_night', pos: [740, 650, 'e'], run: () => { ['tongue', 'lantern', 'knife', 'ledger'].forEach(i => G.giveItem(i, true)); return G.goRoom('pass_gate'); } },
     // the end of the game: Thursday's debt paid, and downstairs to the reserve (the last romance)
     vascolove: { flags: { ch: 5, vasco_thursday: true, twin_lent: true, heist_done: true, dawn: true, thursday: true }, room: 'se_cloister', pos: [700, 640, 'e'], run: () => S.vascoLove() },
   };

@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `afd3b72c` (Netlify `6af51495ae15791d2f9aa5ef`, entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-117; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-118; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2146,6 +2146,20 @@ session lived in the session's scratchpad and are gone; everything that matters 
    - **Old saves:** in the flat already: it stays open and Ofélia only has her talk. Chapter III without the spare: the street door is on the latch, and she says `ofelia_give_short`
      (the same recording, stopped after "ruin the curtain").
    - **Tests:** `play.mjs` plays the whole way (every wrong answer, one twice, down for the letter boxes, the key, the after-talk); previews `?scene=graca`, `?scene=ofelia`.
+118. **The outsides and the way under the Carmo** (2026-12-23; `docs/proposals/new_rooms.md`, sections 2 to 5, approved by the user with the paintings).
+   - **Five outsides** (`js/story/outside.js`): the Judiciária (I, II), the washhouse (day, dusk), the Largo do Carmo (day, midnight), the Sé (I, III, Thursday
+     morning), Lacerda's shopfront. A pin goes by the outside the first time in each light, then straight in. Fog, lamp glow, wet reflections, steam and drips
+     are drawn live; the tickets, the lit window, the tin sign, Rui's car, the barometer, the gold lettering and the dry stones are layers
+     (`scripts/outside_layers.py`): the paintings are untouched. Every door opens, the Carmo's and the Sé's with two leaves (`twin` in `doors.js`).
+   - **Inês** walks ahead into the Sé in Chapter I. **Rui** stands in the square at midnight instead of in the nave. **Thursday** begins with the tram going
+     by the steps before the cloister.
+   - **Three passages** (`js/story/passages.js`): the grate leads to the stair, the gallery and the gate, then the recorded cistern scene. The voices ahead are
+     caption lines that never stop him, muffled by room (`scripts/deep_voices.py`). The gate needs the lantern's oil. No saves, as in the cistern.
+   - **Doors:** whoever goes through a door keeps their back to us while it opens and shuts (everybody used to turn to the front for a moment).
+   - **Old saves:** one in the night nave goes on by the grate; one past `finaleIntro` or a death in the cistern stays in the cistern.
+   - **57 lines** voiced, Alan's 22 with lip-sync cues.
+   - **Checked:** screenshots of every outside in every light and every door; the passages by clicks from the grate to the cistern; old saves (nave, cistern,
+     a death); `validate.mjs`, `unit.mjs`; `play.mjs` follows the new route and won (162 steps, with the recorder step as corrected in 18f9fcdf).
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

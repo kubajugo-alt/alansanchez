@@ -745,6 +745,8 @@
     F().thursday = true;
     Sound.cue('vasco_theme', { sticky: true }); // Thursday, the coffees, the reserve
     await G.fade(true); G.endStill();
+    // first the front of the Sé, the fog gone (js/story/outside.js)
+    if (S.seMorning) await S.seMorning(on => { const c = S.CHARS.alan.frames.sets && S.CHARS.alan.frames.sets.coffees; G.player.set = on && c && c.walk && c.walk.length ? 'coffees' : null; });
     await G.goRoom('se_cloister', 'map', { instant: true, noEnter: true, noSave: true, pos: [260, 650, 'e'] });
     const p = G.player, v = G.npc('vasco');
     // Vasco is down in the pit with his trowel (it stays in his hand while he talks, when that frame is painted)

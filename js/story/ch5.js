@@ -34,7 +34,7 @@
     npcs: [
       { id: 'tomas', ch: 'tomas_night', x: 430, y: 600, dir: 'w', set: () => F().confessed ? 'pray' : null, name: 'Father Tomás', look: 'narr_look_tomas_night', talk: () => S.tomasConfession(), when: () => !F().won,
         items: { any: 'alan_fail_07' } },
-      { id: 'rui', x: 120, y: 600, dir: 'e', set: 'gate', name: 'Rui', when: () => F().rui_called && !F().won, look: 'narr_look_rui', talk: () => F().gag_rui ? say('rui_nothing', 'alan_rui_gate') : (F().gag_rui = true, say(F().teixeira_scene ? 'gag_rui_b' : 'gag_rui', 'gag_alan_rui')) },
+      // (Rui is outside, in the square, by his car: js/story/outside.js)
     ],
     hotspots: [
       { name: 'Weeping stone', rect: [40, 125, 190, 345], look: 'narr_stone_washed' },
@@ -43,7 +43,7 @@
         use: async () => {
           if (!F().has_lantern) return say('alan_need_lantern');
           if (F().vasco_thursday && !F().descent_thought) { F().descent_thought = true; await G.say('narr_descent', { offscreen: true }); }
-          await joke('alan_descend'); sfx('stairs'); await G.goRoom('cistern', 'convent');
+          await joke('alan_descend'); sfx('stairs'); await G.goRoom('pass_stair', 'convent_night'); // the passages (js/story/passages.js), and through them the cistern
         } },
       { name: 'Way out', rect: [0, 590, 60, 126], at: [30, 672], exit: 'map', entry: 'convent' },
     ],

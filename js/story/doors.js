@@ -9,6 +9,7 @@
 //   clip          what can be seen through the doorway (the furniture in front of it left out)
 //   swing         1 away from us, -1 into the room; open: how far (radians)
 //   to            the rooms it leads to; at: the way from the room to the doorway; inside: where they stand in it
+//   twin          (double doors) the other leaf's hinge, free and top
 //   jamb          (a door in a side wall) the near edge: whoever walks out past it is hidden by the wall
 (function () {
   const S = window.S, { G, F, sfx } = S, E = window.Engine, ROOMS = S.ROOMS;
@@ -55,6 +56,11 @@
     bastos_out: ['door_bstair'], bastos_stair: ['door_graca'], bastos_landing: ['door_bastos', 'door_ofelia'] };
   // listed as layers that never show, so the pictures load with their room
   for (const r in VIEWS) { const R = ROOMS[r]; if (R) { R.layers = (R.layers || []).slice(); for (const img of VIEWS[r]) R.layers.push({ img, x: 0, y: 0, k: 0.5, when: () => false }); } }
+
+  // doors of rooms that bring their own (js/story/outside.js; their views are in the rooms' layers), and doors here that also
+  // lead to one of those rooms: [room, door, the other room]
+  Object.assign(S.DOORS, S.MORE_DOORS || {});
+  for (const [r, id, to] of S.DOOR_FROM || []) S.DOORS[r].find(d => d.id === id).to.push(to);
 
   // ---------------------------------------------------------------- the leaf
   const lerp = (a, b, k) => a + (b - a) * k, ease = k => k < 0.5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k);
@@ -112,10 +118,11 @@
     const sh = g.createLinearGradient(x0, 0, x0 + w, 0); // the reveal's shade at both sides
     sh.addColorStop(0, 'rgba(0,0,0,0.5)'); sh.addColorStop(0.16, 'rgba(0,0,0,0.06)'); sh.addColorStop(0.84, 'rgba(0,0,0,0.06)'); sh.addColorStop(1, 'rgba(0,0,0,0.5)');
     g.fillStyle = sh; g.fillRect(x0, y0, w, full - y0);
-    if (d.swing > 0) leaf(g, im, d, a);
+    if (d.swing > 0) leaves(g, im, d, a);
     g.restore();
     if (d.swing < 0) leaf(g, im, d, a); // into the room: it swings clear of the frame
   }
+  const leaves = (g, im, d, a) => { leaf(g, im, d, a); if (d.twin) leaf(g, im, Object.assign({}, d, d.twin), a); }; // (twin: the other leaf of a double door)
   // whoever is in the doorway: painted on the scene itself, over the room's painting (which parallax keeps on a canvas of
   // its own), moved as the doorway's own depth moves, cut to the opening, and with a leaf that opens away again over them
   const PXW = window.Parallax;
@@ -124,7 +131,7 @@
   function drawInDoor(g, d) {
     if (!d.who) return;
     g.save(); atDepth(g, d.inside[0], d.inside[1]); trace(g, d.clip); g.clip(); drawWho(d.who);
-    const im = G.bgImage(); if (d.swing > 0 && im) leaf(g, im, d, d.open * ease(d.k || 0));
+    const im = G.bgImage(); if (d.swing > 0 && im) leaves(g, im, d, d.open * ease(d.k || 0));
     g.restore();
   }
   const hookOver = (r, fn) => { const R = ROOMS[r], was = R.anim; R.anim = function (g, t) { if (was) was.call(R, g, t); fn(g, t); }; };
@@ -158,19 +165,23 @@
     const d = find(E.room.id, to), cut = opts.cut || (() => false); if (!d || !d.at || !a) return false;
     const go = async (x, y) => { if (cut()) return; const w = a.walkTo(x, y); if (opts.hurry) a.hurry = true; await w; };
     if (fast()) { a.visible = false; return true; }
+    let back = null;
     try {
       const way = d.at.slice(), last = d.after ? null : way.pop();
       for (const [x, y] of way) await go(x, y);
       if (d.jump && !cut()) { [a.x, a.y] = d.jump; }
       const near = d.after ? d.after.slice() : [last];
-      if (!cut()) { if (opts.sound !== null) sfx(opts.sound || soundOf(d)); if (d.k !== 1) { swing(d, 1, 480); if (!d.jump) await T(260); } }
+      if (!cut()) { if (opts.sound !== null) sfx(opts.sound || soundOf(d)); if (d.k !== 1) {
+        swing(d, 1, 480); const hold = !d.jump && d.jamb == null && a.F && a.F.backWalk && !a.F.back && !a.pose ? a.F.backWalk[0] : null;
+        if (hold) { a.dir = 'n'; a.pose = hold; } if (!d.jump) await T(260); if (hold && a.pose === hold) a.pose = null; // (his back to us as it opens, too)
+      } }
       if (d.jamb != null) walled(a, d);
       for (const [x, y] of near) await go(x, y);
       if (d.jamb != null) await go(...d.inside);
-      else if (!cut()) { if (a.F && a.F.backWalk) a.dir = a.faceWalk = 'n'; await go(...d.inside); a.visible = false; d.who = a; }
+      else if (!cut()) { if (a.F && a.F.backWalk) a.dir = a.faceWalk = 'n'; await go(...d.inside); if (!opts.keep && a.dir === 'n' && a.F && a.F.backWalk && !a.F.back) back = a.pose = a.F.backWalk[0]; a.visible = false; d.who = a; }
       if (opts.keep) { if (!cut() && d.jamb == null) await a.fade(0, 0.22); } // (the door open behind them: they go on into the dark)
       else if (!cut()) await swing(d, 0, 420);
-    } finally { a.visible = false; if (opts.keep) { a.alpha = 1; a.alphaTo = null; } d.who = null; a.faceWalk = null; delete a.draw; if (cut()) { if (d.stop) d.stop(); } }
+    } finally { a.visible = false; if (opts.keep) { a.alpha = 1; a.alphaTo = null; } d.who = null; a.faceWalk = null; delete a.draw; if (back && a.pose === back) a.pose = null; if (cut()) { if (d.stop) d.stop(); } }
     return true;
   };
   // ...and somebody comes in by one, as far as the last point of `way`

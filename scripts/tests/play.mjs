@@ -38,6 +38,8 @@ const combine = (name, a, b, o = {}) => ({ name, kind: 'combine', args: [a, b], 
 const SHOP_TO_MAP = [go('shop: out to the street', 'Door to the street', 'street'), go('street: the tram stop', 'Tram 28 stop', 'map')];
 const toMapFromStreet = [go('street: the tram stop', 'Tram 28 stop', 'map')];
 const mapTo = (pin, room) => go(`map: ${pin}`, pin, room);
+// ...and the first time in each light, by way of the place's outside (js/story/outside.js)
+const mapOut = (pin, out, door, room) => [mapTo(pin, out), go(`${out}: ${door}`, door, room)];
 const MAP_TO_SHOP = [mapTo('Alfama · Livraria Sanches', 'street'), go('street: into the bookshop', 'Livraria Sanches', 'shop')];
 
 // ---------------------------------------------------------------- the walkthrough
@@ -55,7 +57,7 @@ const STEPS = [
   go('shop: out to the street', 'Door to the street', 'street'),
   use('street: magnifier on the sea-monster tile (optional)', 'Sea-monster tile', 'magnifier', { expect: 'f.mag_monster' }),
   ...toMapFromStreet,
-  mapTo('Polícia Judiciária', 'police'),
+  ...mapOut('Polícia Judiciária', 'police_out', 'The door of the Judiciária', 'police'),
   // the drownings, then the list: Rui goes down to the coroner
   talk('police: Rui, the drownings and the list', 'rui', ['drownings', 'anything else'], { expect: 'f.saw_list && f.rui_out' }),
   // Puzzle I-C: Teixeira, three steps, then he turns to the wall
@@ -66,7 +68,7 @@ const STEPS = [
   use('shop: show Inês the sketch', 'ines', 'sketch', { expect: 'f.knows_brotherhood && f.ines_plan' }),
   ...SHOP_TO_MAP,
   // Puzzle I-D: the Sé
-  mapTo('Sé de Lisboa', 'se_museum'),
+  ...mapOut('Sé de Lisboa', 'se_out', "The cathedral's door", 'se_museum'),
   look('museum: the panorama', 'Panorama of Lisbon, 1700'),
   look('museum: the alminhas panel', 'Alminhas panel', { expect: 'f.se_exhibits >= 2 && f.se_plan_on' }),
   go('museum: into the cloister', 'Cloister', 'se_cloister'),
@@ -94,7 +96,7 @@ const STEPS = [
   // ============================================================ CHAPTER II: The Unexplained Drawer
   go('tavern: out', 'Door', 'street'),
   ...toMapFromStreet,
-  mapTo('Polícia Judiciária', 'police'),
+  ...mapOut('Polícia Judiciária', 'police_out', 'The door of the Judiciária', 'police'),
   talk('police: ask Rui about 1955', 'rui', ['fifty-five', 'Goodbye'], { expect: 'f.askedDrawer' }),
   // Puzzle II-A: salt, coffee, the drawer
   use('police: magnifier on the drawer seam', 'Bottom drawer', 'magnifier', { expect: 'f.salt_seen' }),
@@ -102,7 +104,7 @@ const STEPS = [
   use('police: coffee on the drawer (the 1955 file)', 'Bottom drawer', 'coffee', { expect: "f.drawer_open && has('file55') && f.deaths_known" }),
   go('police: out', 'Door', 'map'),
   // II.2 the lavadouro
-  mapTo('Lavadouro do Alfama', 'lavadouro'),
+  ...mapOut('Lavadouro do Alfama', 'lavadouro_out', 'The washhouse door', 'lavadouro'),
   use("lavadouro: help Celeste wring the sheet; the river, the tile, 1955", "Celeste's sheet", null,
     { answers: ['river', 'this tile', 'refused to sign', 'Goodbye'], expect: 'f.met_celeste && f.lore_turnings && f.lore_bronze && f.knows_1955_boy' }),
   go('lavadouro: out', 'Way out', 'map'),
@@ -155,7 +157,7 @@ const STEPS = [
 
   // ============================================================ CHAPTER III: The Weeping Stone
   ...SHOP_TO_MAP,
-  mapTo('Convento do Carmo', 'convent'),
+  ...mapOut('Convento do Carmo', 'carmo_out', 'The great door', 'convent'),
   talk('convent: Tomás, who stood godparent (the charter; Bastos told the rest)', 'tomas', ['stood godparent', 'Goodbye'], { expect: 'f.heard_bells && f.charter_shown' }),
   // Puzzle III-A
   use('convent: glass in the holy-water stoup', 'Holy-water stoup', 'glass', { expect: 'f.glassHoly' }),
@@ -164,14 +166,14 @@ const STEPS = [
   { name: 'convent: ledger on the stone, the cipher wheel turned 7', kind: 'cipher', target: 'Weeping stone', item: 'ledger', turns: 7, expect: 'f.decoded && f.chose_chiado' },
   go('convent: out', 'Way out', 'map'),
   // III.3 the antiques shop: see the case, the clocks, the box
-  mapTo('Antiguidades Lacerda · Chiado', 'antiques'),
+  ...mapOut('Antiguidades Lacerda · Chiado', 'antiques_out', "Lacerda's door", 'antiques'),
   look('antiques: the display case (Alan sketches the tongue)', 'Display case', { expect: 'f.tongue_sketched' }),
   look('antiques: the tagged clocks', 'Tagged clocks', { expect: 'f.saw_jc_clock' }),
   look('antiques: the photograph', 'Photograph', { expect: 'f.saw_afonso' }),
   look('antiques: the music box', 'Music box', { expect: 'f.saw_box' }),
   go('antiques: out', 'Leave the shop', 'map'),
   // III.2 the Sé: Vasco on the way up, Abílio, the four bells
-  mapTo('Sé de Lisboa', 'se_museum'),
+  ...mapOut('Sé de Lisboa', 'se_out', "The cathedral's door", 'se_museum'),
   go('museum: into the cloister (Vasco climbs out with the fragment)', 'Cloister', 'se_cloister', { expect: "room === 'se_cloister' && f.vasco_cameo && has('sanches_fragment')" }),
   use('cloister: up the stair to the bell tower', 'Stair to the bell tower', null, { expect: "room === 'se_tower'" }),
   use('tower: write to Abílio (Joaquim, the blood, the sketch)', 'abilio', 'notebook',
@@ -218,9 +220,17 @@ const STEPS = [
   go('street: the Taberna at night (optional)', 'Taberna da Saudade', 'tavern', { expect: "room === 'tavern' && f.amalia_night" }),
   go('tavern: out', 'Door', 'street'),
   ...toMapFromStreet,
-  mapTo('Convento do Carmo · midnight', 'convent_night'),
+  mapTo('Convento do Carmo · midnight', 'carmo_out'),
+  talk('square: Rui, busy not being there', 'rui', [], { expect: 'f.gag_rui' }),
+  go('square: the great door, open by the width of a priest', 'The great door', 'convent_night'),
   talk("convent: Tomás's confession (the lantern)", 'tomas', [], { expect: "f.confessed && has('lantern')" }),
-  use('convent: down the open grate', 'Open grate', null, { expect: "room === 'cistern' && f.finaleIntro" }),
+  use('convent: down the open grate', 'Open grate', null, { expect: "room === 'pass_stair'" }),
+  look('stair: the soot on the wall', 'Soot on the wall', { expect: 'f.saw_soot' }),
+  go('stair: on into the passage', 'Into the passage', 'pass_gallery'),
+  look('gallery: the bell in the rock', 'The bell in the rock', { expect: 'f.saw_wallbell' }),
+  go('gallery: on, towards the light', 'On, towards the light', 'pass_gate'),
+  use('gate: a push', 'Iron gate', null, { expect: 'f.gate_tried && !f.gate_oiled' }),
+  use('gate: lamp oil on the hinge, and through', 'Iron gate', 'lantern', { expect: "room === 'cistern' && f.finaleIntro && has('lantern')" }),
   // Puzzle V-B: the rite
   use('cistern: offer Lacerda the ledger (he drops it in the water)', 'lacerda', 'ledger', { expect: "!has('ledger')" }),
   use("cistern: the knife on Inês's ropes", 'ines', 'knife', { expect: 'f.ines_free' }),

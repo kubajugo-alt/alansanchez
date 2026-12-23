@@ -215,7 +215,7 @@ Fourteen rooms in the v2 plan, nine of them existing; the build has nineteen (th
 | map                 | Map of Lisbon (travel)           | Locations unlock as learned                                                     | (none)                                   | I–V                     |
 | bedroom             | Alan's room, above the shop      | Lamp-lit, a bookshelf, an iron bed                                              | (Alan; Teixeira or Duarte, if invited)   | I (waking), II, III     |
 | police              | Polícia Judiciária office        | Flickering tube, evidence desk, coffee machine, the drawer that won't close     | Rui, Teixeira (I–II)                     | I–II                    |
-| tavern              | Taberna da Saudade               | Lanterns, candle, azulejo walls, guitarra                                       | Amália, Lino, Duarte, the sueca players  | I, III (opt.), V (opt.) |
+| tavern              | Taberna da Saudade               | Lanterns, candle, azulejo walls, guitarra                                       | Amália, Lino, Duarte, the sueca players  | I, III (opt.), V        |
 | se_museum           | Sé museum, "Lisboa e o Mar, 1700–1755" | Stone gallery, six exhibits, the iron door of the treasury reserve        | Inês (I), a guard                        | I, III                  |
 | se_cloister         | Sé cloister and the casting pit  | Arcades, an open dig, the stair up the tower (chained until the ledger is decoded); Thursday morning light | Vasco, a volunteer                       | I, III, epilogue        |
 | se_store            | The Sé treasury reserve          | Shelves, crates, a work lamp                                                    | Vasco                                    | III, epilogue           |
@@ -230,6 +230,16 @@ Fourteen rooms in the v2 plan, nine of them existing; the build has nineteen (th
 | cabin               | Cabin of the *Maria Fé*          | A narrow bunk, a photo of Maria, the tile in a spreading puddle                 | Zé                                       | IV                      |
 | convent_night       | Carmo at midnight                | Moonlight, open grate glowing green                                             | Tomás (with a lantern)                   | V                       |
 | cistern             | Flooded cistern under the Carmo  | Torches, black-green water, the Drowned Bell, a rising waterline                | Lacerda (robed), Inês (tied to a pillar) | V                       |
+| **police_out**      | The street outside the Judiciária | Fog, wet cobbles, a lit window on the first floor; Rui's car with one parking ticket (I), then two (II) | (no one)      | I, II                   |
+| **lavadouro_out**   | The washhouse from the lane      | Steam at the door, washing under a roof, the council's tin sign; the same at dusk | (no one)                               | II, IV                  |
+| **carmo_out**       | Largo do Carmo                   | The ruined front, the fountain; lavender by day; at midnight one lamp, a parked car, green light in the door | Rui (V) | III, V                  |
+| **se_out**          | The square of the Sé             | Fog at noon (I), later and dimmer (III); clear gold with a tram going by on Thursday morning | Inês, walking ahead (I)  | I, III, epilogue        |
+| **antiques_out**    | Lacerda's shopfront, Chiado      | Gas lamps, the lit window of clocks, dry stones in front of a wet street        | (no one)                                 | III                     |
+| **pass_stair**      | Under the Carmo: the stair       | Moonlight from the grate, salt on the walls, an old smear of soot               | (voices, far off)                        | V                       |
+| **pass_gallery**    | Under the Carmo: the old gallery | A long tank whose water moves when he does, a bell carved in the rock, dry prints | (voices, nearer)                       | V                       |
+| **pass_gate**       | Under the Carmo: the gate        | An iron gate ajar, the cistern's green and amber behind it                      | (voices, clear)                          | V                       |
+
+**The outsides** come between the map and the room the first time a place is visited in each light (`S.OUT`); after that the pin goes straight in, and leaving always goes to the map. Nothing in them is needed to finish the game.
 
 **Map unlocks:** police after the answering machine (until Ch. II ends); the Sé after Inês's plan; the tavern door on the street after the register is read; lavadouro after the drawer is opened; ferreira once Teixeira has brought the key (shown as "Waiting for the key" until then); convent after Ch. II; the Sé again after decoding, and antiques after the choice to go to the Chiado; cais after the genealogy page; the Carmo at midnight after the ledger is found, Rui called and Amália seen; the Alfama closes then, so that only the Carmo is left before the finale. Rooms whose story is finished stay visitable with closing lines. The Sé is one pin (the museum): the cloister and the casting pit are through it, and the stair up the tower is in the cloister; coming down from the tower ends in the cloister, by the pit.
 
@@ -882,7 +892,7 @@ The chairs are up on the tables; one lantern burns. Amália is alone, singing to
 
 ### V.3 The Carmo at midnight
 
-Moonlight in the roofless nave. The grate stands open, and green light comes up from below. Tomás is waiting with a lantern (**tomas_night_hello**: "I have been waiting for you longer than you have been alive."). Rui is at the gate, smoking.
+Moonlight in the roofless nave. The grate stands open, and green light comes up from below. Tomás is waiting with a lantern (**tomas_night_hello**: "I have been waiting for you longer than you have been alive."). Rui is outside in the square by his parked car, smoking: "busy not being there" (**narr_out_carmo_night**).
 
 **Tomás's confession** (the payoff for "Yes. I know."), over three sepia paintings: the 1955 cistern, Joaquim with the boy, Joaquim carrying him up the steps.
 
@@ -897,6 +907,12 @@ Moonlight in the roofless nave. The grate stands open, and green light comes up 
 **alan_thanks**: "\[pause\] Thank you, Father." He gives Alan the lantern: **tomas_lantern**: "Take the lantern. Hold it higher than he did." Then: "go and find whoever you were thinking of on those steps. God is less particular than His Church." (**gag_tomas**) He kneels to pray. Rui speaks only if Alan talks to him: first he passes on a question from Teixeira (**gag_rui**), then **rui_nothing**: "I didn't see you go in."
 
 At the grate, with the Thursday date: **narr_descent**: "He thought of a man standing in a pit full of his family's bronze, and found he wanted very much to come back up." Without the lantern Alan won't go down (**alan_need_lantern**).
+
+### V.3b Under the Carmo
+
+Three rooms between the grate and the cistern, no puzzle but the last. Alan carries the lantern. Ahead of him Inês is making Lacerda listen to the names of the drowned: muffled in the stair (**ines_deep_1**, **lacerda_deep_1**), word by word in the gallery (**ines_deep_3**, **ines_deep_4**), clear at the gate (**ines_deep_5**). He knows her by the correction before he can make out the words (**alan_pass_1**). The soot is at the height of a man's hand holding a lantern, with smaller marks beside it: Joaquim and the boy, 1955. In the gallery the water of the tank walks with him and stops when he stops (**narr_pass_gallery**).
+
+**The gate** is ajar and would shriek (**alan_gate_hinge**). Oil from Tomás's lantern on the hinge (**alan_gate_oil**), and it swings without a sound; Lacerda has noticed all the same (**lacerda_deep_7**: "Hush, now. The water has gone quiet. It does that when there is company."). Then the cistern, as before. Dying there restarts the cistern, never the passages. As in the cistern nothing is saved here: Continue is the nave, by the open grate.
 
 ### V.4 The cistern
 
