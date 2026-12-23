@@ -11,6 +11,7 @@
     fog: 0.3, fogRGB: '120,135,180',
     walk: [[0, 640], [230, 560], [1000, 560], [1000, 594], [790, 594], [778, 716], [0, 716]], // around the open grate, and not behind the grating leaning on the wall
     scale: [560, 230, 716, 360],
+    layers: [{ img: 'convent_stone_night', x: 14, y: 88, k: 0.5 }], // the stone he washed: the bell, as by day
     light: { ambient: 'rgb(120,135,185)', base: 0.72 },
     lights: [
       { x: 800, y: 168, rgb: '200,215,255', level: t => S.moonLevel(t), glow: 90, ga: 0.2, power: 0.35, reach: 1500, rim: 0.6, shadow: 0.5, floor: [800, 470], height: 900 },
@@ -103,6 +104,7 @@
       { img: 'cistern_bell', x: 524, y: 0, k: 0.5, pivot: [652, 0], swing: t => 0.4 * Math.sin(t * 0.6) + S.bellShudder(t) },
     ],
     animBack(g, t) {
+      S.filmLoad(); S.seaLoad('flood');
       const im = G.bgImage();
       FX.sway(g, im, [84, 130, 34, 100], t * 3.2, 1.6, 0, true); FX.sway(g, im, [1199, 192, 37, 72], t * 3.4, 1.4, 1.1, true); // the torch flames licking
       // their reflections: the black water's loop, if it has one (js/story/sea.js), else rippled here. (The green light on
@@ -112,20 +114,21 @@
     anim(g, t) {
       S.carry();
       FX.wisps(g, t, 100, 128, { n: 5, rise: 100, spread: 14, rgb: '25,20,14', a: 0.12, size: 12, speed: 0.15, dark: true }); FX.wisps(g, t + 2, 1215, 188, { n: 5, rise: 90, spread: 14, rgb: '25,20,14', a: 0.12, size: 12, speed: 0.15, dark: true }); // torch soot
-      FX.water(g, t, 160, 400, 850, 140, '120,255,170');
-      FX.drips(g, t, [[330, 470, 120, 4.3], [940, 505, 150, 5.7], [470, 440, 140, 6.9]], '170,255,210');
+      if (!S.seaOn('cistern')) FX.water(g, t, 160, 400, 850, 140, '120,255,170');
+      FX.drips(g, t, [[330, 470, 120, 4.3], [940, 505, 150, 5.7], [470, 440, 140, 6.9]], '170,255,210', dropRing());
       FX.embers(g, t, 104, 175, 7); FX.embers(g, t + 3, 1216, 225, 6);
-      if (F().sinkAt) FX.drips(g, t, [[F().sinkAt[0], F().sinkAt[1], F().sinkAt[1] - 1, 1.2]], '170,255,210');
+      if (F().sinkAt) FX.drips(g, t, [[F().sinkAt[0], F().sinkAt[1], F().sinkAt[1] - 1, 1.2]], '170,255,210', dropRing());
+      if (S.seaFrame && S.film('arm')) S.drawFlood(g, t);
       S.drawMarks(g, t);
       S.drawBellHit(g, t);
       if (F().ringing) for (let i = 0; i < 3; i++) { // the fourth note drawn back in: rings close on the bell, brighter as they reach it
         const r = 480 - ((t * 220) + i * 160) % 480;
-        g.strokeStyle = `rgba(150,255,210,${0.5 * (1 - r / 480)})`; g.lineWidth = 3;
-        g.beginPath(); g.ellipse(652, 260, r, r * 0.45, 0, 0, Math.PI * 2); g.stroke();
+        if (swell()) S.swell.air(652, 300, r * 1.25, 0.9 * (1 - r / 480) * Math.min(1, r / 90)); else softRing(g, 652, 260, r, r * 0.45, '150,255,210', 0.12 * (1 - r / 480), 3);
       }
+      if (S.swell) S.swell.draw(g, t, m => { S.seaCover(m, 'cistern'); offStone(m); if (fc && F().water > 0 && !F().won && S.seaOnFlood) m.drawImage(fc, 0, 480, 1280, 240, 0, 480, 1280, 240); });
       S.idleHint(t); S.raceTick(t); S.floatTick(t);
     },
-    animFg(g, t) { S.drawMarkLabels(g); S.drawFlood(g, t); S.drawVortex(g, t); S.drawLiving(g, t); S.drawSplashes(g, t); if (F().won) { g.fillStyle = 'rgba(255,200,140,0.08)'; g.fillRect(0, 0, 1280, 720); } },
+    animFg(g, t) { S.drawMarkLabels(g); if (S.seaFrame && S.film('arm')) S.drawWading(g, t); else S.drawFlood(g, t); S.drawVortex(g, t); S.drawLiving(g, t); S.drawSplashes(g, t); if (F().won) { g.fillStyle = 'rgba(255,200,140,0.08)'; g.fillRect(0, 0, 1280, 720); } },
     npcs: [
       { id: 'lacerda', ch: 'lacerda_robe', x: 845, y: 572, dir: 'w', fixedDir: true, name: 'Lacerda', when: () => !F().won,
         look: 'narr_look_lacerda_robe', talk: () => say('lacerda_patient'), // ("You killed him." was said once, on the way in)
@@ -164,6 +167,31 @@
   };
   // each strike: the bell shudders on its chain, rings spread over the black water
   // and the bronze flares, green for a note rung backward, amber for a wrong one
+  // a ring of light, soft-edged; and a ring on the water: a swell with a lit side and a dark one, broken where the
+  // surface moves, stronger toward us
+  const softRing = (g, x, y, rx, ry, rgb, a, w) => { for (const [k, m] of [[7, 0.1], [3, 0.2], [1, 0.45]]) { g.strokeStyle = `rgba(${rgb},${a * m})`; g.lineWidth = w * k; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.stroke(); } };
+  const ripple = (g, x, y, rx, ry, rgb, a, t) => {
+    a *= 0.5; if (a < 0.01) return;
+    g.save(); g.lineCap = 'round';
+    for (let i = 0; i < 40; i++) {
+      const p = i / 40 * Math.PI * 2, n = 0.5 + 0.5 * Math.sin(p * 5 + rx * 0.05 + t) * Math.sin(p * 9 - t * 1.7), near = 0.55 + 0.45 * Math.sin(p), al = a * n * near, w = 1 + 2.2 * near;
+      if (al < 0.01) continue;
+      const wob = 1 + 0.012 * Math.sin(p * 7 + t * 3);
+      g.lineWidth = w * 1.6; g.strokeStyle = `rgba(0,14,10,${al * 0.7})`; g.beginPath(); g.ellipse(x, y + w, rx * wob, ry * wob, 0, p, p + 0.17); g.stroke();
+      g.lineWidth = w; g.strokeStyle = `rgba(${rgb},${al * 0.75})`; g.beginPath(); g.ellipse(x, y, rx * wob, ry * wob, 0, p, p + 0.17); g.stroke();
+    }
+    g.restore();
+  };
+  // the rings above are the fallback: with WebGL the water itself is bent (js/story/swell.js)
+  // the stone in the pool: the walkway and the bell's platform, the pillars' feet
+  const offStone = m => {
+    m.save(); m.globalCompositeOperation = 'destination-out'; m.filter = 'blur(1.5px)'; m.beginPath();
+    [[186, 550], [194, 532], [545, 421], [553, 407], [627, 405], [627, 394], [678, 394], [680, 405], [735, 408], [750, 418], [748, 434], [716, 440], [644, 439], [462, 550]].forEach((p, i) => i ? m.lineTo(...p) : m.moveTo(...p)); m.closePath();
+    for (const [x, y, w, h] of [[160, 370, 109, 51], [336, 370, 83, 35], [520, 370, 53, 18], [871, 370, 77, 37], [1222, 370, 60, 46]]) m.rect(x, y, w, h);
+    m.fill(); m.restore();
+  };
+  const swell = () => S.swell && S.swell.on();
+  const dropRing = () => swell() ? (x, y, q) => S.swell.ring(x, y, 6 + q * 95, 0.75 * (1 - q) * (1 - q), 15) : undefined;
   let hit = null;
   S.bellHit = kind => { hit = { kind, t0: null }; };
   const hitAge = t => { if (!hit) return Infinity; if (hit.t0 === null) hit.t0 = t; return t - hit.t0; };
@@ -172,6 +200,16 @@
   S.drawBellHit = function (g, t) {
     const a = hitAge(t), drawn = hit && hit.kind === 'drawn'; if (a > (drawn ? DRAWN : 5)) return;
     const rgb = hit.kind === 'wrong' ? '255,150,80' : '150,255,210';
+    if (swell()) { // the water and the air take the blow (swell.js); inward when the note is drawn back
+      FX.glow(g, 652, 250, 240, rgb, drawn ? 0.3 * (a / DRAWN) : 0.3 * Math.exp(-a * 1.6));
+      for (let i = 0; i < 4; i++) {
+        const k = drawn ? (a * 0.3 + i / 4) % 1 : (a - i * 0.5) / 4.5; if (k <= 0 || k >= 1) continue;
+        const r = drawn ? 90 + (1 - k) * 620 : 80 + k * 760, f = drawn ? Math.min(1, k * 2.5) * Math.min(1, (1 - k) * 5) * Math.min(1, (DRAWN - a) * 2) : (1 - k) * Math.min(1, k * 12);
+        S.swell.ring(652, 420, r, 0.62 * f, 34 + r * 0.03);
+      }
+      if (!drawn && a < 1.6) S.swell.air(652, 300, 60 + a * 620, 1.1 * (1 - a / 1.6));
+      return;
+    }
     FX.glow(g, 652, 250, 240, rgb, drawn ? 0.3 * (a / DRAWN) : 0.3 * Math.exp(-a * 1.6));
     g.save();
     // ripples stay on the water: the band of pool minus the stone walkway
@@ -180,14 +218,12 @@
     g.clip('evenodd');
     if (drawn) for (let i = 0; i < 4; i++) { // ripples running in across the water to the platform
       const k = (a * 0.45 + i / 4) % 1, r = 95 + (1 - k) * 600, fade = k * Math.min(1, (DRAWN - a) * 2);
-      g.strokeStyle = `rgba(${rgb},${0.55 * fade})`; g.lineWidth = 2.5 * fade + 0.5;
-      g.beginPath(); g.ellipse(652, 414, r, r * 0.16, 0, 0, Math.PI * 2); g.stroke();
+      ripple(g, 652, 414, r, r * 0.16, rgb, 0.55 * fade, t);
     }
     else for (let i = 0; i < 4; i++) {
       const k = a - i * 0.45; if (k < 0) continue;
       const r = 95 + k * 170, fade = Math.max(0, 1 - r / 760);
-      g.strokeStyle = `rgba(${rgb},${0.55 * fade})`; g.lineWidth = 2.5 * fade + 0.5;
-      g.beginPath(); g.ellipse(652, 414, r, r * 0.16, 0, 0, Math.PI * 2); g.stroke();
+      ripple(g, 652, 414, r, r * 0.16, rgb, 0.55 * fade, t);
     }
     g.restore();
   };
@@ -237,6 +273,11 @@
     const now = performance.now(), k = Math.min(1, (now - vortex.t0) / 900), fade = vortex.end ? Math.max(0, 1 - (now - vortex.end) / 2500) : 1;
     if (fade <= 0) { vortex = null; return; }
     const { x, y } = vortex, rx = 90 * k + 30, ry = 22 * k + 8;
+    if (filmsReady()) { // it opens round him, turning faster than the film, and closes over the place when he's gone
+      const w = (150 + 250 * ease(k)) * (0.55 + 0.45 * fade);
+      S.drawFilm(g, 'whirl', (now - vortex.t0) / 1000 * 22, x, y + 13, w * 0.36, { w, loop: true, alpha: Math.min(1, k * 2) * fade, at: [0.5, 0.52] });
+      return;
+    }
     g.save(); g.globalAlpha = fade;
     const gr = g.createRadialGradient(x, y, 4, x, y, rx);
     gr.addColorStop(0, 'rgba(8,30,22,0.95)'); gr.addColorStop(0.7, 'rgba(18,60,44,0.85)'); gr.addColorStop(1, 'rgba(30,90,64,0)');
@@ -269,15 +310,40 @@
   //   'whirl'  the ring and a whirlpool where he went in, turning, until it has all of him
   const WIMG = {}; ['water_arm', 'water_crest', 'water_vortex'].forEach(n => { const i = new Image(); i.src = 'art/layers/' + n + '.webp'; WIMG[n] = i; });
   const living = [];
+  // the films (js/story/sea.js) for each piece of living water, once they're loaded: where in the movement (v, 0 to 1)
+  // it has risen and starts to sink, and the frames of its hold. The arm's film: 0-10 it comes up, 10-17 the hand open,
+  // 18-26 closed, 28-40 open again, 40-57 it slumps back in a splash
+  const HOLD = { stir: [0.4, 0.62, 10, 16], ankles: [0.45, 0.8, 10, 40], throw: [0.3, 0.5, 10, 15], drag: [0.3, 0.6, 12, 25], whirl: [0.25, 0.8, 10, 40] };
+  let armBuf = null;
+  const filmPart = (g, t, L, P, v, k, now) => {
+    if (P.img === 'water_crest') {
+      if (P.ride) return S.drawFilm(g, 'crest', 3 + ((now - L.t0) * 9) % 11, P.bx - (P.flip ? 1 : -1) * 26, P.by + 16, 330 * P.s, { flip: P.flip, alpha: Math.min(1, k * 1.2), at: [0.5, 0.96 - (1 - k) * 0.5] });
+      const rise = ease(v / 0.3); // the wave comes up beside her, breaks over, and goes down as it falls
+      return S.drawFilm(g, 'crest', 30 * Math.min(1, v / 0.72), P.bx, P.by + 10, 440 * P.s, { flip: P.flip, alpha: rise * (1 - ease((v - 0.62) / 0.38)), at: [0.5, 0.96 - (1 - rise) * 0.55 - ease((v - 0.55) / 0.45) * 0.4] });
+    }
+    const [r, d, a, b] = HOLD[L.kind], shut = b === 25, h = 440 * P.s;
+    const f = v < r ? 10 * ease(v / r) : v < d ? a + (b - a) * (v - r) / (d - r) : shut ? b : 40 + 17 * (v - d) / (1 - d);
+    const down = shut ? ease((v - d) / (1 - d)) : 0; // a hand that has hold of him goes under closed
+    // it comes up through the water, not off a line: its foot sinks away into the dark over a hand's height, and the surface rings round it
+    const c = armBuf || (armBuf = document.createElement('canvas')), W = 420, H = 400, q = armBuf.getContext('2d'), bx = W / 2, by = H - 40; if (c.width !== W) { c.width = W; c.height = H; }
+    q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, W, H);
+    S.drawFilm(q, 'arm', f, bx, by + 10, h, { flip: P.flip, rot: (P.rotAbs != null ? P.rotAbs : P.rot || 0) * Math.min(1, k * 1.2) + Math.sin(t * 1.3 + P.bx) * 0.03, at: [0.5, 1 - down] });
+    q.globalCompositeOperation = 'destination-out'; const m = 26 + 50 * P.s, fade = q.createLinearGradient(0, by + 6 - m, 0, by + 6);
+    fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(0.5, 'rgba(0,0,0,0.35)'); fade.addColorStop(1, '#000'); q.fillStyle = fade; q.fillRect(0, by + 6 - m, W, H);
+    g.drawImage(c, P.bx - bx, P.by - by);
+    for (let i = 0; i < 2; i++) { const z = (t * 0.7 + i / 2 + P.bx * 0.01) % 1; if (swell()) { S.swell.ring(P.bx, P.by - 2, (50 + 190 * z) * P.s + 10, 0.7 * k * (1 - z), 20); continue; } ripple(g, P.bx, P.by - 4, (60 + 110 * z) * P.s + 8, ((60 + 110 * z) * P.s + 8) * 0.2, '170,240,205', 0.5 * k * (1 - z), t); }
+    return true;
+  };
+  const filmsReady = () => ['arm', 'crest', 'whirl', 'splash'].every(n => S.film(n));
   const ease = k => k < 0 ? 0 : k > 1 ? 1 : k * k * (3 - 2 * k);
   S.living = function (kind, o = {}) {
     const now = performance.now() / 1000, slow = window.FAST ? 0.05 : 1;
     const L = { kind, t0: now, dur: (o.dur || ({ stir: 4.2, surge: 1, throw: 2.2, ankles: 4.6, drag: 2.4, whirl: 6 })[kind]) * slow, x: o.x || 650, y: o.y || 430, actor: o.actor, follow: kind === 'surge', drops: [] };
     // stir: small arms out of the pool by Lacerda, leaning to his hand (rot), then turning to the bell (rot2) as they hesitate
     if (kind === 'stir') L.parts = [
-      { img: 'water_arm', bx: 770, by: 478, s: 0.4, flip: false, rot: 0.3, rot2: -0.32, lag: 0.05 },
-      { img: 'water_arm', bx: 815, by: 472, s: 0.45, flip: true, rot: 0.38, rot2: -0.26, lag: 0 },
-      { img: 'water_arm', bx: 790, by: 488, s: 0.35, flip: false, rot: 0.22, rot2: -0.38, lag: 0.12 }];
+      { img: 'water_arm', bx: 770, fx: 712, by: 478, s: 0.4, flip: false, rot: 0.3, rot2: -0.32, lag: 0.05 },
+      { img: 'water_arm', bx: 815, fx: 776, by: 472, s: 0.45, flip: true, rot: 0.38, rot2: -0.26, lag: 0 },
+      { img: 'water_arm', bx: 790, fx: 742, by: 488, s: 0.35, flip: false, rot: 0.22, rot2: -0.38, lag: 0.12 }];
     else if (kind === 'surge') L.parts = [{ img: 'water_crest', bx: 0, by: 0, s: o.s || 0.42, flip: false, lag: 0, crest: true, ride: true }]; // smaller each time: the sea slipping away from him
     else if (kind === 'throw') L.parts = [ // out of the water beside the walkway, at her side
       { img: 'water_crest', bx: L.x, by: L.y + 30, s: 0.55, flip: true, lag: 0, crest: true },
@@ -357,7 +423,7 @@
   S.drawLiving = function (g, t) {
     if (!living.length) return;
     if (!off) { off = document.createElement('canvas'); off.width = 1280; off.height = 720; oc = off.getContext('2d'); edge = document.createElement('canvas'); edge.width = 1280; edge.height = 720; ec = edge.getContext('2d'); }
-    const now = performance.now() / 1000;
+    const now = performance.now() / 1000, films = filmsReady();
     for (let li = living.length - 1; li >= 0; li--) {
       const L = living[li], u = (now - L.t0) / L.dur;
       if (L.follow ? (L.stop && now - L.stop > 0.6) : u > 1.1) { living.splice(li, 1); if (L.resolve) L.resolve(); continue; }
@@ -372,6 +438,12 @@
         else if (L.kind === 'throw') { k = ease(v / 0.3) * (1 - ease((v - 0.5) / 0.5)); sway = 1.4; }
         else if (L.kind === 'drag') { k = ease(v / 0.3) * (1 - ease((v - 0.6) / 0.4)); sway = 1.5; if (L.actor && v > 0.3) { if (P.rot0 == null) P.rot0 = P.rot || 0; P.rot = P.rot0 + (Math.atan2(L.actor.x - P.bx, P.by - L.actor.y) * 0.6 - P.rot0) * ease((v - 0.3) / 0.25); /* leaning over to him */ } }
         else { k = ease(v / 0.25) * (1 - ease((v - 0.8) / 0.2)); sway = 1.3; if (P.ring) P.rot = Math.sin(t * 2) * 0.05; }
+        if (films) { // filmed water; the ring that rose round him is the whirlpool's now
+          if (P.ring || k <= 0.01) continue;
+          if (P.fx) P.bx = P.fx; // (the filmed hands are broader than the drawn ones: further apart)
+          FX.glow(g, P.bx, P.by, 60 * P.s + 24, '120,255,190', 0.14 * k);
+          filmPart(g, t, L, P, v, k, now); continue;
+        }
         if (!maskPart(oc, t, P, k, sway)) continue;
         any = true;
         const im = WIMG[P.img], hh = im.naturalHeight * P.s * k + 40, hw = im.naturalWidth * P.s * 0.8 + hh * Math.abs(Math.sin(P.rot || 0));
@@ -384,7 +456,7 @@
       }
       if (any) pourWater(g, t, [Math.max(0, box[0]), Math.max(0, box[1]), Math.min(1280, box[2]), Math.min(720, box[3])]);
       // the whirlpool on the surface where he went in
-      if (L.kind === 'whirl') {
+      if (L.kind === 'whirl' && !films) {
         const k = ease(u / 0.2) * (1 - ease((u - 0.85) / 0.15)), x = L.x, y = L.y + 18;
         g.save(); g.globalAlpha = k;
         const gr = g.createRadialGradient(x, y, 2, x, y, 120); gr.addColorStop(0, 'rgba(2,14,10,0.95)'); gr.addColorStop(0.5, 'rgba(10,50,38,0.6)'); gr.addColorStop(1, 'rgba(20,80,60,0)');
@@ -411,10 +483,16 @@
     // Inês afloat: the water round her waist, rings spreading from her
     if (F().ines_afloat && !F().won) { const i = G.npc('ines'); if (i) {
       g.fillStyle = 'rgba(10,46,36,0.55)'; g.beginPath(); g.ellipse(i.x, i.y, 42, 8, 0, 0, 7); g.fill();
-      for (let r = 0; r < 3; r++) { const k = ((t * 0.6 + r / 3) % 1); g.strokeStyle = `rgba(180,255,220,${0.45 * (1 - k)})`; g.lineWidth = 1.6; g.beginPath(); g.ellipse(i.x, i.y, 30 + k * 90, (30 + k * 90) * 0.2, 0, 0, 7); g.stroke(); }
+      for (let r = 0; r < 3; r++) { const k = ((t * 0.6 + r / 3) % 1); if (swell()) { S.swell.ring(i.x, i.y, 26 + k * 130, 0.8 * (1 - k), 22); continue; } ripple(g, i.x, i.y, 30 + k * 90, (30 + k * 90) * 0.2, '180,255,220', 0.4 * (1 - k), t); }
     } }
     for (let i = splashes.length - 1; i >= 0; i--) {
-      const S2 = splashes[i], a = now - S2.t0; if (a > 2.2) { splashes.splice(i, 1); continue; }
+      const S2 = splashes[i], a = now - S2.t0;
+      if (filmsReady()) {
+        if (swell()) for (let r = 0; r < 2; r++) { const k = (a - r * 0.35) / 2.4; if (k > 0 && k < 1) S.swell.ring(S2.x, S2.y, 14 + k * 330 * S2.big, (1 - k) * Math.min(1, k * 14), 26 + 6 * S2.big); }
+        const n = S.filmLength('splash') - 1, f = 1 + a * 17; if (f > n) { splashes.splice(i, 1); continue; }
+        S.drawFilm(g, 'splash', f, S2.x, S2.y + 6, S2.big > 1 ? 250 : 130, { flip: S2.x > 600, alpha: 0.92 * Math.min(1, (n - f) / 14), at: [0.52, 0.83] }); continue;
+      }
+      if (a > 2.2) { splashes.splice(i, 1); continue; }
       for (let r = 0; r < 3; r++) { const k = a - r * 0.25; if (k < 0) continue; const R = (20 + k * 160) * S2.big; g.strokeStyle = `rgba(190,255,225,${0.6 * Math.max(0, 1 - k / 1.6)})`; g.lineWidth = 2; g.beginPath(); g.ellipse(S2.x, S2.y, R, R * 0.22, 0, 0, 7); g.stroke(); }
       const r2 = FX.rng(Math.floor(S2.t0 * 10));
       for (let d = 0; d < 26 * S2.big; d++) { const vx = (r2() - 0.5) * 260 * S2.big, vy = -(160 + r2() * 260) * S2.big; const x = S2.x + vx * a, y = S2.y + vy * a + 520 * a * a; if (y > S2.y + 4) continue; g.fillStyle = 'rgba(200,255,230,0.75)'; g.beginPath(); g.arc(x, y, 2.2, 0, 7); g.fill(); }
@@ -437,12 +515,46 @@
     }
     return x || y ? [x, y] : null;
   };
+  // The flooded floor, filmed: a painting of the hall under water, moving (art/video/flood.*, S.SEA.flood), kept to where
+  // the water has got to. It comes in from the pool (no line at the top), thins to the wet stone at its edge, climbs the
+  // big pillar's plinth only once it is past it, and S.drawWading lays it over the feet of whoever stands in it.
+  let fc = null, fo = null;
+  const PLINTH = [[966, 480], [1186, 480], [1214, 520], [1214, 600], [980, 600]];
+  const floodFilm = (g, t, v, front, edge, shore) => {
+    const [, vy, , vh] = S.SEA.flood;
+    if (!fc) { fc = document.createElement('canvas'); fc.width = 1280; fc.height = 720; fo = fc.getContext('2d'); }
+    const o = fo; o.globalCompositeOperation = 'source-over'; o.clearRect(0, 480, 1280, 240);
+    o.save(); o.beginPath(); o.moveTo(0, 480); o.lineTo(1280, 480); shore(o); o.closePath(); o.clip(); o.drawImage(v, 0, vy, 1280, vh); o.restore();
+    o.globalCompositeOperation = 'destination-in';
+    const m = o.createLinearGradient(0, 480, 0, front + 6), at = y => Math.max(0, Math.min(1, (y - 480) / (front - 474))), thin = Math.min(60, (front - 540) * 0.8);
+    m.addColorStop(at(508), 'rgba(0,0,0,0)'); m.addColorStop(at(546), 'rgba(0,0,0,0.96)'); m.addColorStop(at(Math.max(546, front - thin)), 'rgba(0,0,0,0.94)'); m.addColorStop(1, 'rgba(0,0,0,0.5)');
+    o.fillStyle = m; o.fillRect(0, 480, 1280, 240);
+    o.globalCompositeOperation = 'destination-out';
+    const line = front < 600 ? 600 : 600 - (front - 600) / 123 * 92; // the waterline on the plinth
+    if (line > 510) { o.save(); o.beginPath(); o.rect(900, 470, 380, line - 470 + Math.sin(t * 1.4) * 1.2); o.clip(); o.beginPath(); PLINTH.forEach((p, i) => i ? o.lineTo(...p) : o.moveTo(...p)); o.fill(); o.restore(); }
+    g.drawImage(fc, 0, 480, 1280, 240, 0, 480, 1280, 240);
+  };
+  // it lies under the figures; over them only round the feet of whoever stands in it (a soft patch of the same water)
+  S.drawWading = function (g, t) {
+    if (!fc || !(F().water > 0) || F().won || !S.seaOnFlood) return;
+    const front = 548 + (F().water / 6) * 175;
+    for (const a of [G.player].concat(G.npcs || [])) if (a && a.visible && a.y > 552 && a.y < front + 4) {
+      const d = Math.min(26, 6 + (front - a.y) * 0.3), x0 = Math.round(a.x - 70), y0 = Math.round(a.y - d), h = Math.round(d + 16);
+      g.save(); g.beginPath(); g.ellipse(a.x, a.y - d * 0.35 + 8, 62, d * 0.65 + 8, 0, 0, 7); g.clip();
+      for (let i = 0; i < 5; i++) { g.globalAlpha = 0.34; const k = i * 3; g.drawImage(fc, x0, y0 + k, 140, Math.max(1, h - k), x0, y0 + k, 140, Math.max(1, h - k)); }
+      g.restore();
+    }
+  };
   S.drawFlood = function (g, t) {
     const w = F().water || 0; if (!w || F().won) return;
     const top = 540, front = 548 + (w / 6) * 175;
     const edge = x => front + Math.sin(t * 1.3 + x * 0.013) * 4 + Math.sin(t * 2.1 + x * 0.041) * 2.2 + Math.sin(x * 0.11 + 1.7) * 0.6;
-    const shore = () => { for (let x = 1280; x >= 0; x -= 8) g.lineTo(x, edge(x)); };
+    const shore = (c = g) => { for (let x = 1280; x >= 0; x -= 8) c.lineTo(x, edge(x)); };
+    const film = S.seaFrame && S.SEA.flood && S.seaFrame('flood');
     g.save();
+    S.seaOnFlood = !!film;
+    if (film) floodFilm(g, t, film, front, edge, shore);
+    else {
     // the body of black-green water, shallower (lighter) toward its edge
     g.beginPath(); g.moveTo(0, top); g.lineTo(1280, top); shore(); g.closePath();
     const gr = g.createLinearGradient(0, top, 0, front + 6);
@@ -458,13 +570,14 @@
       const a = 0.05 + 0.12 * (0.5 + 0.5 * Math.sin(t * 2 + i));
       g.fillStyle = warm ? `rgba(255,190,110,${a})` : `rgba(170,255,215,${a * 0.8})`; g.fillRect(x, y, len, 1.3);
     }
+    }
     g.restore();
     g.save(); g.lineCap = 'round';
     // wet stone just beyond the edge
     const wet = g.createLinearGradient(0, front, 0, front + 20); wet.addColorStop(0, 'rgba(0,0,0,0.28)'); wet.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = wet; g.beginPath(); g.moveTo(0, front + 22); g.lineTo(1280, front + 22); shore(); g.closePath(); g.fill();
     // the lapping foam line, broken up
-    for (const [off, a, lw] of [[0, 0.34, 2], [3, 0.12, 4]]) {
+    for (const [off, a, lw] of (film ? [[0, 0.13, 1.4], [2.5, 0.06, 4]] : [[0, 0.34, 2], [3, 0.12, 4]])) {
       g.strokeStyle = `rgba(190,255,225,${a})`; g.lineWidth = lw; g.beginPath();
       for (let x = 0; x <= 1280; x += 6) {
         const y = edge(x) - off;

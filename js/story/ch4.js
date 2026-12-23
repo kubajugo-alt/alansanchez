@@ -51,9 +51,10 @@
       FX.breathe(g, im, [678, 448, 68, 52], t, 0.02, 3.1); FX.breathe(g, im, [532, 404, 42, 42], t, 0.02, 2.6); // the two gulls perched on the quay
       if (!sea) { g.save(); g.beginPath(); g.moveTo(1000, 560); g.lineTo(1280, 540); g.lineTo(1280, 720); g.lineTo(1130, 720); g.closePath(); g.clip(); FX.ripple(g, im, [990, 560, 290, 160], t, 2, 0.3); g.restore(); } // the boats' reflections
     },
+    layers: [{ img: 'cais_hook', x: 152, y: 298, k: 0.5, when: () => !!S.quayCall }], // its receiver is in Alan's hand (S.quayPhone)
     // street furniture on the promenade, each hiding whoever walks behind it
     occluders: [
-      { y: 500, polys: [[[84, 216], [100, 203], [148, 191], [190, 203], [212, 225], [212, 474], [217, 478], [217, 490], [190, 503], [113, 499], [87, 455]]] },                                   // telephone box
+      { y: 500, polys: [[[117, 284], [124, 263], [150, 250], [180, 252], [200, 264], [202, 276], [181, 366], [150, 369], [150, 481], [165, 486], [165, 493], [148, 498], [118, 490], [133, 480], [133, 369], [118, 366]]] }, // the public telephone, on its post
       { y: 550, polys: [[[266, 220], [292, 220], [292, 420], [312, 480], [312, 552], [248, 552], [248, 480], [266, 420]]] }, // harbour clock post
       { y: 468, polys: [[[373, 225], [386, 225], [386, 400], [394, 440], [394, 468], [362, 468], [362, 440], [372, 400]]] },            // gas lamp
       { y: 469, polys: [[[316, 424], [366, 424], [366, 470], [316, 470]]] },                                 // crate
@@ -61,7 +62,8 @@
       { y: 522, polys: [[[528, 436], [560, 436], [562, 522], [522, 522], [522, 470]]] },                       // gull bollard
       { y: 628, polys: [[[680, 446], [745, 446], [745, 500], [752, 505], [748, 540], [752, 600], [758, 625], [740, 632], [668, 632], [662, 622], [668, 595], [672, 540], [665, 505], [680, 498]]] }, // big bollard
     ],
-    animFg(g, t) { if (F().ch === 4 && F().harbour) { /* clock overlay is HTML */ } },
+    // the cord from the public telephone to the receiver at Alan's ear
+    animFg(g) { if (S.quayCall && G.player.pose === 'phone') { g.save(); S.coilPath(g, [[167, 386], [176, 389], [186, 384], [193, 366], [197, 340], [199, 312]], 0.9); g.restore(); } },
     npcs: [
       { id: 'celeste', x: 360, y: 556, dir: 'w', set: 'basket', fixedDir: true, at: [235, 606], face: 'e', name: 'Dona Celeste', look: 'narr_look_celeste', talk: () => S.talkCelesteQuay(),
         items: { tidecard: () => say('celeste_hint_ze'), any: 'alan_fail_06' } },
@@ -73,7 +75,7 @@
     ],
     hotspots: [
       { name: 'Harbour clock', rect: [224, 30, 96, 525], look: 'narr_look_harbourclock' },
-      { name: 'Telephone box', rect: [84, 191, 133, 312], at: [230, 520], face: 'w', look: 'narr_look_phonebox', use: () => S.quayPhone(), items: { vasco_card: () => S.quayPhone() } },
+      { name: 'Public telephone', rect: [112, 246, 94, 252], at: [230, 520], face: 'w', look: 'narr_look_phonebox', use: () => S.quayPhone(), items: { vasco_card: () => S.quayPhone() } },
       { name: 'Crates', rect: [0, 395, 160, 213], look: 'narr_look_crates' },
       { name: 'Gulls', rect: [500, 400, 260, 130], look: 'alan_npc_gulls' },
       { name: 'Fishing boats', rect: [555, 280, 690, 340], at: [1000, 702], face: 'e', look: 'narr_look_boats', exit: 'boat', entry: 'cais', locked: () => F().ze_saved },
@@ -131,6 +133,7 @@
     if (!F().ze_saved) return say('alan_phone_cais_early');
     if (F().rang_shop) return S.done();
     F().rang_shop = true;
+    S.quayCall = true;
     await posed('phone', async () => {
       sfx('payphone_coins');
       sfx('phone_dial_long');
@@ -139,6 +142,7 @@
       await G.wait(window.FAST ? 20 : 4500);
       await say('alan_ringout');
     });
+    S.quayCall = false;
     await S.ch4End();
   };
 

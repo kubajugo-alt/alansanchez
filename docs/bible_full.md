@@ -230,12 +230,12 @@ Fourteen rooms in the v2 plan, nine of them existing; the build has nineteen (th
 | police              | Polícia Judiciária office        | Flickering tube, evidence desk, coffee machine, the drawer that won't close     | Rui, Teixeira (I–II)                     | I–II                    |
 | tavern              | Taberna da Saudade               | Lanterns, candle, azulejo walls, guitarra                                       | Amália, Lino, Duarte, the sueca players  | I, III (opt.), V (opt.) |
 | se_museum           | Sé museum, "Lisboa e o Mar, 1700–1755" | Stone gallery, six exhibits, the iron door of the treasury reserve        | Inês (I), a guard                        | I, III                  |
-| se_cloister         | Sé cloister and the casting pit  | Arcades, an open dig, the chained stair to the tower; Thursday morning light    | Vasco, a volunteer                       | I, III, epilogue        |
+| se_cloister         | Sé cloister and the casting pit  | Arcades, an open dig, the stair up the tower (chained until the ledger is decoded); Thursday morning light | Vasco, a volunteer                       | I, III, epilogue        |
 | se_store            | The Sé treasury reserve          | Shelves, crates, a work lamp                                                    | Vasco                                    | III, epilogue           |
 | **lavadouro** (new) | Public washhouse, Alfama         | Steam over stone basins, wet sheets, fog leaking in through arches              | Celeste                                  | II                      |
 | **ferreira** (new)  | Relojoaria Ferreira, Baixa       | Sealed, police tape, shutters down; one oil lamp. Every clock stopped at 03:12. | (no one)                                 | II                      |
 | convent             | Convento do Carmo by day         | Roofless Gothic nave, lavender sky, holy-water stoup, the weeping stone         | Tomás (sweeping)                         | III                     |
-| **se_tower** (new)  | Bell chamber of the Sé cathedral | Dusty shafts of light through louvres, four great bells, ropes                  | Abílio                                   | III (reached through the cloister) |
+| **se_tower** (new)  | Bell chamber of the Sé cathedral | Dusty shafts of light through louvres, four great bells, ropes                  | Abílio                                   | III (up and down through the cloister) |
 | antiques            | Antiguidades Lacerda, Chiado     | Clocks keeping different centuries, glass case, music box                       | Lacerda                                  | III                     |
 | **cais** (new)      | Cais do Sodré quay               | Fog over moored fishing boats, gulls, crates, a harbour clock                   | Celeste (laundry for the boats)          | IV                      |
 | **boat** (new)      | Deck of the *Maria Fé*           | Wet planks, hatch, mooring line, one porthole of grey light                     | Zé                                       | IV                      |
@@ -243,7 +243,7 @@ Fourteen rooms in the v2 plan, nine of them existing; the build has nineteen (th
 | convent_night       | Carmo at midnight                | Moonlight, open grate glowing green                                             | Tomás (with a lantern)                   | V                       |
 | cistern             | Flooded cistern under the Carmo  | Torches, black-green water, the Drowned Bell, a rising waterline                | Lacerda (robed), Inês (tied to a pillar) | V                       |
 
-**Map unlocks:** police after the answering machine (until Ch. II ends); the Sé museum after Inês's plan; the tavern door on the street after the register is read; lavadouro after the drawer is opened; ferreira once Teixeira has brought the key (shown as "Waiting for the key" until then); convent after Ch. II; se_tower and antiques after decoding and the choice to go to the Chiado; cais after the genealogy page; the Carmo at midnight after the ledger is found and Rui called. Rooms whose story is finished stay visitable with closing lines.
+**Map unlocks:** police after the answering machine (until Ch. II ends); the Sé after Inês's plan; the tavern door on the street after the register is read; lavadouro after the drawer is opened; ferreira once Teixeira has brought the key (shown as "Waiting for the key" until then); convent after Ch. II; the Sé again after decoding, and antiques after the choice to go to the Chiado; cais after the genealogy page; the Carmo at midnight after the ledger is found, Rui called and Amália seen; the Alfama closes then, so that only the Carmo is left before the finale. Rooms whose story is finished stay visitable with closing lines. The Sé is one pin (the museum): the cloister and the casting pit are through it, and the stair up the tower is in the cloister; coming down from the tower ends in the cloister, by the pit.
 
 ## Structure
 
@@ -255,13 +255,13 @@ Five chapters over one day, each ending on a turn in what Alan knows. The in-gam
 | II  | The Unexplained Drawer | 13:30–15:30 | Has this happened before, and when do they die?            | police, shop (bedroom), lavadouro, ferreira | All new chapter: 1955 file, Teixeira's visit, Celeste, tide clock, Rui's Diário, vitrine key |
 | III | The Weeping Stone      | 15:30–17:15 | What is the bell, who is ringing it, and how do I stop it? | convent, se_cloister, se_tower, antiques, se_store, tavern (opt.), shop (bedroom) | The bell's baptism, holy-water stone, the midpoint choice, Abílio, founder order, the J.C. clock, the twin, Duarte's visit |
 | IV  | The Founders' Blood    | 17:15–18:25 | Who is the next to die, and can I get there first?         | shop, cais, boat, cabin                     | All new chapter: Zé, the tile broken with the tongue            |
-| V   | The Drowned Bell       | 19:00–dawn  | Can I do what my grandfather couldn't?                     | shop, tavern (opt.), convent_night, cistern | Pessoa on the machine, the calls to Rui and Vasco, Tomás's confession, the five-step rite |
+| V   | The Drowned Bell       | 19:00–dawn  | Can I do what my grandfather couldn't?                     | shop, tavern, convent_night, cistern | Pessoa on the machine, the calls to Rui and Vasco, Tomás's confession, the five-step rite |
 
 **Structural rules:**
 
-- Each chapter has at least one stretch where two threads can be done in either order (Ch. II: Celeste and Ferreira; Ch. III: Sé and antiques after decoding; Ch. V: tavern optional).
+- Each chapter has at least one stretch where two threads can be done in either order (Ch. II: Celeste and Ferreira; Ch. III: Sé and antiques after decoding).
 
-- Inês stays at the shop through Ch. IV (except while she is at the Sé in Ch. I) and acts as the hint system: talking to her summarises the current goal in character.
+- Inês stays at the shop through Ch. IV, and is only ever in one place: while she is at the Sé in Ch. I, and in Bastos's flat from the first visit until his last tape is heard, she is not in the shop (`S.inesGone`). She acts as the hint system: talking to her summarises the current goal in character.
 
 - Every item is used at least once; most are used twice. See the item list.
 
@@ -619,11 +619,11 @@ Logic: Celeste taught that fresh water melts salt (II); the only fresh water in 
 
 Tomás, from the baptism: "At a baptism you renounce. Ring it backward and the bell renounces the sea." (**tomas_renounce**) The back pages of the ledger are stuck together with salt; Alan doesn't notice yet. **alan_surname**: "His boy. He'd be about fifty now. Lisbon is full of Lacerdas. Only one of them sells antiques."
 
-Tomás: "Last to first. The founders cast their bells in an order. Abílio at the Sé knows it better than God does." Then **the midpoint choice**, the way out his grandfather took. **tomas_go_home**: "Give it to the police, Alan. Go home. Your grandfather would have wanted you safe." **alan_choice**: "My grandfather ran. \[pause\] I'm going to the Chiado." The Sé tower and the antiques shop unlock.
+Tomás: "Last to first. The founders cast their bells in an order. Abílio at the Sé knows it better than God does." Then **the midpoint choice**, the way out his grandfather took. **tomas_go_home**: "Give it to the police, Alan. Go home. Your grandfather would have wanted you safe." **alan_choice**: "My grandfather ran. \[pause\] I'm going to the Chiado." The Sé (for the tower) and the antiques shop unlock.
 
 ### III.2 The Sé bell tower (either order)
 
-The way up is through the cloister. The first time, if Alan has Vasco's Thursday, Vasco climbs out of the pit with something for him: a fragment of Sanches bronze that came up that morning (**vasco_fragment**). **vasco_sleep**: "You look like a man who hasn't slept. Is everything all right?" **alan_fine**: "Never better. I'm on a tour of Lisbon's bell towers. It's a phase." **vasco_thursday_then**: "Thursday, then?" **alan_cameo**: "Thursday." The chained stair is open now; at its foot Alan stops for a long breath (**alan_stair**).
+The way up is through the cloister. The first time, if Alan has Vasco's Thursday, Vasco climbs out of the pit with something for him: a fragment of Sanches bronze that came up that morning (**vasco_fragment**). **vasco_sleep**: "You look like a man who hasn't slept. Is everything all right?" **alan_fine**: "Never better. I'm on a tour of Lisbon's bell towers. It's a phase." **vasco_thursday_then**: "Thursday, then?" **alan_cameo**: "Thursday." The chain is gone from the stair now (**narr_look_stair_open**); at its foot Alan stops for a long breath (**alan_stair**).
 
 A long climb; dusty light through the louvres; four great bells. Abílio has rung them for sixty years and is almost deaf. **abilio_hello**: "VISITORS! NOBODY CLIMBS UP HERE BUT PIGEONS AND THE TAX MAN!"
 
@@ -678,7 +678,7 @@ Clocks everywhere, all keeping different times. Lacerda in a cream linen suit, a
 4.  **Antiques: the swap.** This is the old theft structure, with the twin in place of the brass weight.
     - Ask about the music box. Alan recognises it (above). Lacerda: "Its key is in the back. One moment. Touch nothing." He exits, and Alan has three actions before he returns.
     - Use the vitrine key (Ferreira's spare) on the case, then the twin on the tongue. **alan_swap_twin**: "One bronze tongue for its twin. Same weight, same marks, same dent in the velvet. Only one of them has ever rung."
-    - Lacerda returns, winds the box, and it plays "O Sino Afogado". **lacerda_pale**: "You look pale, Senhor Sanches. Another day, perhaps." He doesn't notice the swap. **alan_slip** as Alan leaves.
+    - Lacerda returns with the key, bends to the box where it stands on the shelf, winds it there, and it plays "O Sino Afogado". **lacerda_pale**: "You look pale, Senhor Sanches. Another day, perhaps." He doesn't notice the swap. **alan_slip** as Alan leaves.
 
 Logic: Lacerda himself said he'd notice the velvet, so only something identical will do. Taking the tongue without a swap triggers **lacerda_putback** ("Put it back. Patience is not infinite.") and resets the theft; running out of actions without touching it ends with **lacerda_another** ("A pretty tune. Another time, Senhor Sanches."). The case shows the same tongue before and after the swap, since the two are twins.
 
@@ -859,11 +859,13 @@ Logic: the player has the sardine from Zé and has already seen that the cat mus
 
 **Message 3, Lacerda:** "Senhor Sanches. Your assistant has been reciting dates to me. She mentions a book. Bring it. Bring the tongue, and your blood. Come alone, under the Carmo. The river turns at twenty-five to one." Then, appended: "And bring your grandfather's ledger. The young lady insists." **alan_insists**: "She's still fighting." The machine then replays message 2, the dripping hang-up. **alan_hangup_reveal**: "He rang this morning to see if I was home. He's been patient all day."
 
-**The telephone (required).** The shop door stays shut until Alan has the ledger (**alan_door_ledger**) and has rung Rui (**alan_call_rui_first**: "If I'm going down a hole at midnight, someone should know which hole."). **alan_call_rui**: "Rui. It's Alan. Lacerda has Inês. The Carmo, twenty-five to one." **rui_gate**: "Midnight at the Carmo. I'll be outside the gate. If I go in, it's a police matter, and then it's in a drawer forever." With amalia_box: **alan_box_tell**, **rui_murder**: "Then it's murder. Unexplained, but murder." **alan_obituary**: "If I'm not out by dawn, Rui, the obituary says 'witty'. Not 'lazy'. 'Witty'." Flag: rui_called.
+**The telephone (required).** The shop door stays shut until Alan has heard message 3, which needs the ledger out from under Pessoa first (**alan_ch5_hint_machine**), and has rung Rui (**alan_call_rui_first**: "If I'm going down a hole at midnight, someone should know which hole."). **alan_call_rui**: "Rui. It's Alan. Lacerda has Inês. The Carmo, twenty-five to one." **rui_gate**: "Midnight at the Carmo. I'll be outside the gate. If I go in, it's a police matter, and then it's in a drawer forever." With amalia_box: **alan_box_tell**, **rui_murder**: "Then it's murder. Unexplained, but murder." **alan_obituary**: "If I'm not out by dawn, Rui, the obituary says 'witty'. Not 'lazy'. 'Witty'." Flag: rui_called.
 
 **The other call** (with Vasco's card and the Thursday date). Before he goes, Alan rings Dr. Teles (**alan_call_vasco_first**: "Not yet. There's one more call I owe."). He may not come back, and he wants to hear Vasco's voice; he doesn't say so. "I'm going out tonight. There's something I have to finish." / "You sound like a man saying goodbye." / "Just talk to me for a minute. About anything. The Romans." / "The floor's still down there. Two thousand years, and it hasn't moved. It will be there on Thursday." / "Thursday." / "Then come back for it." He calls him Alan for the first time (**vasco_vcall_5**: "Be careful, Alan."), and hangs up first; Alan stays on the line a moment. Flag: vasco_called.
 
-### V.2 The Taberna (optional)
+### V.2 The Taberna (before the Carmo)
+
+Alan can't take the tram to the Carmo before he has seen Amália: **alan_call_amalia_first**: "There's a light on at the Saudade. I'd rather not go under the Carmo without hearing one friendly voice first." Then the Carmo opens on the map and the Alfama closes: the Carmo is meant to be the only place left to go.
 
 The chairs are up on the tables; one lantern burns. Amália is alone, singing to an empty room (**narr_tavern_night**, **amalia_night_sing**: "Come back, come back, my bell-boy, and ring it backward with this song."). She doesn't stop when he comes in. Afterwards: **amalia_alone**: "Joaquim ran because he was alone down there. You are not alone, menino. Somebody is waiting for you, which is more than he ever had." **alan_amalia_thanks**: "That's the nicest thing anyone's said to me all week. Which tells you about my week." Flag: amalia_night.
 
@@ -881,7 +883,7 @@ Moonlight in the roofless nave. The grate stands open, and green light comes up 
 
 - **tomas_1955_water**: "Afonso Lacerda spoke to the water the way you'd speak to a dog. It came when he called."
 
-**alan_thanks**: "\[pause\] Thank you, Father." He gives Alan the lantern: **tomas_lantern**: "Take the lantern. Hold it higher than he did." Then: "go and find whoever you were thinking of on those steps. God is less particular than His Church." (**gag_tomas**) He kneels to pray. Rui: **rui_nothing**: "I didn't see you go in." (Talk to him and he passes on a question from Teixeira first: **gag_rui**.)
+**alan_thanks**: "\[pause\] Thank you, Father." He gives Alan the lantern: **tomas_lantern**: "Take the lantern. Hold it higher than he did." Then: "go and find whoever you were thinking of on those steps. God is less particular than His Church." (**gag_tomas**) He kneels to pray. Rui speaks only if Alan talks to him: first he passes on a question from Teixeira (**gag_rui**), then **rui_nothing**: "I didn't see you go in."
 
 At the grate, with the Thursday date: **narr_descent**: "He thought of a man standing in a pit full of his family's bronze, and found he wanted very much to come back up." Without the lantern Alan won't go down (**alan_need_lantern**).
 
@@ -977,7 +979,7 @@ A sequence of paintings with narration, the morning of the tenth day, each dippi
 
 2.  **The Judiciária.** Rui files case 95/203 as "unexplained" on top of 55/114, and pushes the drawer. For the first time in forty years, it closes. **rui_click**: "Huh."
 
-3.  **The shop.** The bronze tongue sits on the bookbinding press, holding down the Camões nobody bought. "It was only visiting. It had an appointment at the Sé, on Thursday." Inês is writing page forty-one (**narr_epi_shop2**).
+3.  **The shop.** Sun in the window, Pessoa asleep on the rug, and Inês writing page forty-one (**narr_epi_shop2**: "At the Livraria Sanches, Inês was writing page forty-one."). The tongue is neither shown nor mentioned: Alan has it, and brings it to the cloister on Thursday.
 
 4.  **The telephone** (after the vignettes and the post-credits pictures, below). Alan opens his notebook to the number he was afraid to call. **narr_call**: "His mother answered on the second ring. He said, 'Mãe, it's me,' and then, for once, he didn't make a joke."
 
@@ -1086,8 +1088,8 @@ Story state stays as plain flags on F(). The table lists the story flags in the 
 | knows_withdrawn    | Asking Rui about the Sé (II.3a)                        | The straight question to Vasco (III.3)                  |
 | ch2_ready, ch2_done | met_celeste + tide_known + knows_1955_boy + turnings_deduced + tide card | **End of Ch. II** (in the shop); convent on map |
 | charter_shown, heard_bells | Charter to Tomás, the bells topic (III.1)      | The stone; the order (III.2)                            |
-| decoded            | Cipher wheel at 7 (III.1)                              | The rite; the midpoint                                  |
-| chose_chiado       | "I'm going to the Chiado." (III.1)                     | Antiques and se_tower on map                            |
+| decoded            | Cipher wheel at 7 (III.1)                              | The rite; the midpoint; the Sé on map, the chain off the stair |
+| chose_chiado       | "I'm going to the Chiado." (III.1)                     | Antiques on map (the Sé opens with decoded)             |
 | vasco_cameo        | Vasco's fragment in the cloister (III.2)               | The stair to the tower                                  |
 | heard_blood        | Abílio on the founders' blood (III.2)                  | The order                                               |
 | founder_order      | All four bells read, after heard_blood (III.2)         | Finale step 5; Abílio vignette                          |
@@ -1108,9 +1110,9 @@ Story state stays as plain flags on F(). The table lists the story flags in the 
 | ch4_done           | The quay telephone (IV.6)                              | **End of Ch. IV**                                       |
 | ledger_found       | Sardine on Pessoa (V.1)                                | Message 3                                               |
 | heard_msg3         | Message 3 (V.1)                                        | The telephone                                           |
-| rui_called         | Phone call to Rui (V.1)                                | Shop door; convent_night on map; Rui at the gate (V.3); box vignette |
+| rui_called         | Phone call to Rui (V.1)                                | Shop door; Rui at the gate (V.3); box vignette          |
 | vasco_called       | Phone call to Vasco (V.1, with the card)               | Shop door                                               |
-| amalia_night       | Night visit (V.2, optional)                            | Epilogue vignette                                       |
+| amalia_night       | Night visit (V.2)                                      | convent_night on map (with ledger_found and rui_called); epilogue vignette |
 | confessed, has_lantern | Tomás's confession (V.3)                           | The grate                                               |
 | lacerda_distracted | Ledger given (V.4 step 1)                              | Safe to free Inês and strike the bell                   |
 | ines_free          | Knife on ropes (step 2)                                | Lantern can be given                                    |
@@ -1177,18 +1179,18 @@ Everything Claude Code needs to build v2, by discipline. Anything existing must 
 |---------------|------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|-------------------------------------------------------------------------------------------------|
 | shop          | Existing; verify props | **register, sugar tin, Grandfather's desk, banker's lamp, bookbinding press, magnifier on the desk, answering machine, telephone, radiator**, counter, big window | street        | Ch. V night: door open, salt tide line on floor, kettle on its side, lamp only, cold blue grade |
 | street        | Existing               | **sea-monster azulejo**, tram stop, bench, balcony with laundry                                                                                                                     | shop, map     | Ch. V night: gas lamps only, empty                                                              |
-| police        | Existing; verify props | **evidence desk, coffee machine, filing cabinet with open drawer**, flickering tube                                                                                                 | map           | none                                                                                            |
+| police        | Existing; verify props | **evidence desk, coffee machine, filing cabinet with open drawer**, flickering tube, desk telephone                                                                                 | map           | Desk phone: receiver lifted while Teixeira is on duty, on its cradle once he's gone                                                                                            |
 | tavern        | Existing; verify props | **photograph on wall, candle and matchbox, bar**, guitarra on wall, card table, corner table                                                                                        | map           | Ch. V: chairs up, one lantern lit; epilogue: full house (painted crowd layer)                   |
 | lavadouro     | New                    | Arched stone washhouse, steaming basins, wet sheets on lines, **Celeste's basin and sheet**, fog leaking through arches                                                             | map           | none                                                                                            |
 | ferreira      | New                    | Narrow Baixa workshop: wall of clocks, **workbench, oil lamp, repair book, tide clock, key board by the door**, shuttered window, police tape on the door                           | map           | Dark state (only lamp silhouette visible) and lit state (warm radial light layer)               |
-| convent       | Existing; verify props | Roofless nave, **holy-water stoup, weeping stone**, side chapel                                                                                                                     | map           | Stone: crusted state and washed state with the letter ring                                      |
-| se_tower      | New                    | Bell chamber: **four bells with foundry marks** at different heights, ropes, louvred openings with light shafts, Abílio's stool, stair head                                         | map           | none                                                                                            |
+| convent       | Existing; verify props | Roofless nave, **holy-water stoup, weeping stone**, side chapel                                                                                                                     | map           | Stone: crusted state (the bell design showing under the salt) and washed state with the letter ring; at night the washed stone, the same design                                     |
+| se_tower      | New                    | Bell chamber: **four bells with foundry marks** at different heights, ropes, louvred openings with light shafts, Abílio's stool, stair head                                         | se_cloister   | none                                                                                            |
 | antiques      | Existing; verify props | **glass case, four tagged clocks on a shelf, music box**, grandfather clock, back-room curtain                                                                                      | map           | Case: tongue state and weight state                                                             |
-| cais          | New                    | Fog-bound quay: three fishing boats moored abreast, **the Maria Fé** outermost, crates, bollards, harbour clock on a post, telephone box                                            | map, boat     | none                                                                                            |
+| cais          | New                    | Fog-bound quay: three fishing boats moored abreast, **the Maria Fé** outermost, crates, bollards, harbour clock on a post, public telephone (an open hood on a post; its receiver is off the hook while Alan rings the shop)                                            | map, boat     | none                                                                                            |
 | boat          | New                    | Deck (**hatch, porthole, mooring line, bell**) and cabin (**bunk with tile, hammer on bench, photo of Maria**) as two rooms or one room with two camera states                      | cais          | Tile wet state and gone state                                                                   |
 | convent_night | Existing               | Open grate with green glow                                                                                                                                                          | map, cistern  | none                                                                                            |
 | cistern       | Existing; verify props | **The bell with four carved waves**, walkway, **pillar with Inês, drowned step**, painted waterline marks 1–6 on pillars                                                            | convent_night | Bell dark and bell lit (marks visible); water level states 0–6 as overlay layers                |
-| map           | Existing               | Four new pins: lavadouro, ferreira, se_tower, cais (the boat is reached from the cais)                                                                                              | —             | Locked pins greyed, unlocked lit                                                                |
+| map           | Existing               | New pins: lavadouro, ferreira, bastos, cais (the boat is reached from the cais); one for the Sé (its museum)                                                                                             | —             | Locked pins greyed, unlocked lit                                                                |
 
 ### Close-ups and UI
 

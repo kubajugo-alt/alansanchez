@@ -32,7 +32,7 @@ const log = s => out.push(`${String(ms()).padStart(7)}  ${s}`);
 p.on('pageerror', e => log('PAGE ERROR ' + e.message));
 p.on('console', m => { if (/warn|error/.test(m.type()) && !/net::|GL Driver|Failed to load/.test(m.text())) log('console: ' + m.text().slice(0, 200)); });
 await p.addInitScript(() => { try { localStorage.setItem('drowned-bell-content', 'full'); localStorage.setItem('drowned-bell-tips', JSON.stringify({ seen: [], off: true })); } catch (e) {} });
-await p.addInitScript(fx => { window.WARP = fx; }, !!spec.fx); // pinned, or the game would turn its effects down half-way on a slow machine
+await p.addInitScript(fx => { window.WARP = fx; window.SWELL_ALWAYS = fx; }, !!spec.fx); // pinned, or the game would turn its effects down half-way on a slow machine
 await p.goto(base.replace(/\/?$/, '/') + (spec.scene ? '?scene=' + spec.scene : '')); await p.waitForSelector('#title.ready', { timeout: 120000 });
 // the watcher, inside the page: one look per frame
 await p.evaluate(() => {

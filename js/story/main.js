@@ -36,7 +36,7 @@
   // ---------------------------------------------------------------- art the engine preloads
   // the room paintings with a 2x upscale (art/bg2x/: engine.js uses them on screens drawn above 1280 px)
   window.BG2X = ['antiques', 'bastos', 'bedroom', 'bedroom_after_cop', 'bedroom_after_guitar', 'boat', 'cabin', 'cais', 'cistern', 'cold_open', 'convent', 'convent_night', 'ferreira', 'ferreira_drawer', 'ferreira_drawer_empty', 'lavadouro', 'lavadouro_tall_smalltowel', 'lavadouro_tall_notowel', 'map', 'police', 'se_cloister', 'se_cloister_morning', 'se_museum', 'se_store', 'se_tower', 'shop', 'shop_drawer', 'shop_drawer_nomag', 'shop_night', 'shop_nomag', 'street', 'street_night', 'tavern', 'tavern_night', 'tavern_noguitar'];
-  window.STILLS = ['still_intro', 'still_madragoa', 'still_maria_sleep', 'still_maria_tile', 'still_maria_list', 'still_maria_water', 'still_maria_dawn',
+  window.STILLS = ['still_intro', 'still_bookshop', 'still_madragoa', 'still_maria_sleep', 'still_maria_tile', 'still_maria_list', 'still_maria_water', 'still_maria_dawn',
     'still_newspaper', 'still_1755', 'still_1955_a', 'still_1955_b', 'still_1955_c', 'still_city_morning', 'still_drawer', 'still_shop_after',
     'still_phone', 'still_amalia_box', 'still_tavern_full', 'still_quay_sweater', 'still_abilio_ring', 'still_shelf', 'still_ze_kiss', 'still_ze_bunk', 'still_cop_shelf', 'still_guitar_bed', 'still_cop_bed', 'still_cigarettes'].concat(window.EXTRA_STILLS || []);
   window.CLOSEUPS = ['paper_aged', 'close_photo1934', 'close_porthole', 'close_tideclock', 'close_bronze', 'close_clocks', 'close_drawerlock', 'close_recorder', 'close_recorder_reels'];
@@ -205,7 +205,7 @@
       if (S.introCity && G.hasArt('still:still_newspaper')) await S.introCity();
       else await S.paint('still_intro', async () => { await say('narr_intro_2'); await say('narr_intro_tiles'); }, { zoom: [1.08, 1.16], pan: [[0.55, 0.5], [0.6, 0.5]] });
       // the hook, over the fog again: the one man who should be awake
-      await S.paint('still_intro', () => say('narr_intro_3'), { zoom: [1.1, 1.2], pan: [[0.6, 0.5], [0.66, 0.46]] });
+      await S.paint('still_bookshop', () => say('narr_intro_3'), { zoom: [1.0, 1.12], pan: [[0.45, 0.5], [0.36, 0.62]] });
       await G.fade(true);
       Sound.cue({ id: 'bell_motif', dur: 12, fade: 3 }, { sticky: true }); // as every chapter card
       await G.card('CHAPTER I', 'The Fog  ·  11:00', 3000);

@@ -16,7 +16,7 @@
   });
 
   // ================================================================ BOOKSHOP
-  const PESSOA_AT = S.PESSOA_AT = { desk: [250, 452, 'w'], radiator: [765, 362, 'e'], machine: [1015, 372, 'w'], floor: [700, 600, 'e'] };
+  const PESSOA_AT = S.PESSOA_AT = { desk: [250, 452, 'w'], radiator: [765, 362, 'e'], machine: [1030, 387, 'w'], floor: [700, 600, 'e'] };
   const MAG_RECT = [278, 414, 62, 32]; // the brass magnifying glass on the desk, right of where Pessoa sleeps
   // the ledger comes out of grandfather's open drawer only when Alan takes it; then the drawer shuts
   async function takeLedger() {
@@ -43,14 +43,14 @@
     // and the hutch's side; its front sits on the floor at y 560 (Alan at the desk, 380, 600, stands in front)
     occluders: [{ y: 560, polys: [[[0, 300], [240, 300], [245, 350], [275, 385], [300, 410], [336, 418], [336, 556], [320, 562], [0, 580]]] },
       // the counter and what stands on it, for whoever goes round behind it to the door (js/story/doors.js)
-      { base: [[787, 485], [1115, 643], [1280, 650]], polys: [[[785, 359], [874, 357], [880, 300], [882, 262], [925, 262], [925, 300], [952, 300], [979, 330], [984, 366], [1020, 373], [1023, 368], [1062, 375], [1061, 352], [1070, 344], [1100, 342], [1122, 352], [1127, 367], [1119, 370], [1125, 394], [1280, 422], [1280, 720], [1115, 720], [1115, 643], [787, 485]]] }],
+      { base: [[787, 485], [1115, 643], [1280, 650]], polys: [[[785, 359], [874, 357], [880, 300], [882, 262], [925, 262], [925, 300], [952, 300], [979, 330], [984, 366], [1001, 379], [1025, 376], [1060, 383], [1061, 354], [1070, 345], [1100, 343], [1122, 352], [1127, 367], [1119, 370], [1125, 394], [1280, 422], [1280, 720], [1115, 720], [1115, 643], [787, 485]]] }],
     light: () => F().ch >= 5 ? { ambient: 'rgb(120,140,180)', base: 0.62 } : { ambient: 'rgb(214,192,165)', base: 0.86, rim: 'rgba(210,225,240,0.22)', rimSide: -1 },
     lights: () => F().ch >= 5 ? [
-      { x: 178, y: 305, rgb: '200,255,190', glow: 110, ga: 0.22, power: 0.5, reach: 700, floor: [178, 600], height: 420 },
+      { x: 171, y: 350, rgb: '200,255,190', glow: 80, ga: 0.22, power: 0.5, reach: 700, floor: [178, 600], height: 420 },
       { x: 1130, y: 200, rgb: '150,175,230', power: 0.3, reach: 1000, rim: 0.35, floor: [1100, 560], height: 700 }, // open door, night
     ] : [
       { x: 630, y: 170, rgb: '215,225,235', power: 0.32, reach: 1200, rim: 0.5, shadow: 0.55, floor: [630, 470], height: 900 },
-      { x: 178, y: 305, rgb: '255,215,140', kind: 'gas', seed: 1, glow: 90, ga: 0.16, power: 0.3, reach: 650, floor: [178, 600], height: 420, when: () => !F().lampOff },
+      { x: 171, y: 350, rgb: '255,215,140', kind: 'gas', seed: 1, glow: 66, ga: 0.16, power: 0.3, reach: 650, floor: [178, 600], height: 420, when: () => !F().lampOff },
     ],
     entries: { default: [400, 600, 'w'], street: [850, 604, 'w'], map: [850, 604, 'w'] },
     layers: [],
@@ -71,10 +71,10 @@
       }
     },
     anim(g, t) {
-      if (F().ch >= 5) FX.moth(g, t, 172, 334, 34, 10, 2); // night: a moth round the green lamp
+      if (F().ch >= 5) FX.moth(g, t, 170, 362, 26, 9, 2); // night: a moth round the green lamp
       if (F().ch < 5 && F().lampOff) S.lampOut(g);
       if (F().ch < 5) { FX.shaft(g, [[420, 30], [850, 30], [860, 716], [380, 716]], '210,220,230', 0.05); FX.motes(g, t, 420, 60, 430, 520, 40, '255,240,210'); }
-      if (!F().heard_machine || (F().ch >= 5 && !F().heard_msg3)) if (Math.floor(t * 2) % 2 === 0) FX.glow(g, 1062, 384, 14, '255,40,20', 0.9);
+      if (!F().heard_machine || (F().ch >= 5 && !F().heard_msg3)) if (Math.floor(t * 2) % 2 === 0) FX.glow(g, 1054, 393, 10, '255,40,20', 0.9);
       if (F().ch === 3 && F().steaming && !(S.kettleHeld && S.kettleHeld())) FX.wisps(g, t, 520, 345, { n: 6, rise: 80, spread: 10, a: 0.14, size: 10 }); // the kettle in Inês's hand steams in her painting
     },
     npcs: [
@@ -105,7 +105,7 @@
           await say('alan_unlock');
         }, any: 'alan_fail_02' } },
       { name: 'Ledger', rect: [212, 472, 72, 30], at: [380, 600], face: 'w', when: () => F().shop_drawer && !F().got_ledger && F().ch < 5, look: 'narr_look_ledger_drawer', take: () => takeLedger(), use: () => takeLedger() },
-      { name: "Banker's lamp", rect: [118, 286, 118, 70], at: [380, 600], face: 'w', look: () => say(F().lampOff && F().ch < 5 ? 'narr_look_lamp_off' : 'narr_look_lamp_banker'),
+      { name: "Banker's lamp", rect: [134, 324, 74, 126], at: [380, 600], face: 'w', look: () => say(F().lampOff && F().ch < 5 ? 'narr_look_lamp_off' : 'narr_look_lamp_banker'),
         use: async () => {
           if (F().ch >= 5) { sfx('lamp_switch'); return say('alan_lamp_machine'); }
           if (F().lampOff) return say('alan_lamp_again');
@@ -135,16 +135,16 @@
       { name: 'Sugar tin', rect: [638, 380, 36, 38], at: [655, 562], face: 'n', look: 'narr_look_tin',
         take: async () => { if (F().tinTaken) return say('alan_fail_take'); F().tinTaken = true; give('key'); await say('alan_sugar_tin'); } },
       { name: 'Radiator', rect: [736, 352, 58, 150], at: [760, 560], face: 'n', look: 'narr_look_radiator' },
-      { name: 'Cash register', rect: [850, 212, 180, 170], at: [820, 566], face: 'e', look: () => say(F().coinsTaken ? 'alan_register_empty' : 'alan_look_register'),
+      { name: 'Cash register', rect: [872, 256, 116, 126], at: [820, 566], face: 'e', look: () => say(F().coinsTaken ? 'alan_register_empty' : 'alan_look_register'),
         take: async () => {
           if (F().coinsTaken) return say('alan_register_empty');
           F().coinsTaken = true;
           give('coins', 3);
           await say('alan_take_coins');
         } },
-      { name: 'Answering machine', rect: [955, 366, 120, 40], at: [830, 570], face: 'e', look: () => say(F().ch >= 5 && !F().heard_msg3 ? 'narr_look_machine' : F().heard_machine ? 'narr_look_machine_heard' : 'narr_look_machine'), use: () => S.playMachine() }, // blinking again in Chapter V, until message 3
+      { name: 'Answering machine', rect: [980, 374, 80, 36], at: [830, 570], face: 'e', look: () => say(F().ch >= 5 && !F().heard_msg3 ? 'narr_look_machine' : F().heard_machine ? 'narr_look_machine_heard' : 'narr_look_machine'), use: () => S.playMachine() }, // blinking again in Chapter V, until message 3
       { name: 'Telephone', rect: [1062, 340, 66, 58], at: [830, 570], face: 'e', look: 'narr_look_phone', use: () => S.usePhone(), items: { vasco_card: () => S.callVasco() } },
-      { name: 'Newspaper', rect: [1035, 400, 222, 62], at: [880, 610], face: 'e', look: () => say('narr_look_news', 'alan_news') },
+      { name: 'Newspaper', rect: [1078, 408, 142, 46], at: [880, 610], face: 'e', look: () => say('narr_look_news', 'alan_news') },
       { name: 'Salt on the floor', rect: [500, 578, 520, 18], when: () => F().ch >= 5, look: 'narr_look_salt_line' },
       { name: 'Door to the street', rect: [1025, 10, 205, 390], at: [900, 590], exit: 'street', entry: 'shop', locked: () => !F().heard_machine || (F().ch >= 5 && !F().heard_msg3) || (F().ch >= 5 && F().ines_plan && !F().rui_called) || S.vascoCallDue(), lockedLine: () => F().ch >= 5 ? (!F().heard_msg3 ? 'alan_ch5_hint_machine' : F().rui_called ? 'alan_call_vasco_first' : 'alan_call_rui_first') : 'alan_door_first' }, // Chapter V: the machine (it names the Carmo), then Rui
     ],
@@ -373,9 +373,6 @@
     entries: { default: [545, 640, 's'], shop: [250, 604, 's'], tavern: [1075, 628, 's'], map: [545, 640, 's'] },
     // the shop sign and the bracket lantern stir on their hooks (scripts/swing_cut.py)
     layers: [
-      // the sea-monster azulejo holding the bell (the painting had only patterned tiles there): scripts/street_monster.py
-      { img: 'street_monster', x: 300, y: 230, w: 120, h: 90, when: () => S.fix('monster') && !S.streetNight() },
-      { img: 'street_monster_night', x: 300, y: 230, w: 120, h: 90, when: () => S.fix('monster') && S.streetNight() },
       ...['', '_night'].map(n => ({ when: () => S.streetNight() === !!n, n })).flatMap(({ when, n }) => [
         { img: 'street_sign' + n + '_under', x: 1139, y: 255, k: 0.5, when }, { img: 'street_lantern' + n + '_under', x: 1104, y: n ? 279 : 296, k: 0.5, when },
         { img: 'street_sign' + n, x: 1147, y: 263, k: 0.5, when, pivot: [1190, 266], swing: t => 1.6 * Math.sin(t * 0.8) },
@@ -402,7 +399,7 @@
     occluders: [{ y: 206, poly: [[60, 150], [215, 150], [215, 215], [60, 215]] }], // balcony railing in front of the laundry woman
     hotspots: [
       { name: 'Old azulejos', rect: [0, 0, 440, 140], look: 'narr_look_azulejo' },
-      { name: 'Sea-monster tile', rect: [300, 230, 120, 90], at: [360, 600], face: 'n', look: () => say('narr_look_azulejo', 'alan_look_monster'),
+      { name: 'Sea-monster tile', rect: [316, 219, 97, 99], at: [360, 600], face: 'n', look: () => say('narr_look_azulejo', 'alan_look_monster'),
         items: { magnifier: async () => { F().mag_monster = true; await joke('alan_mag_monster'); } } },
       { name: 'Bookshop window', rect: [30, 320, 160, 230], look: 'narr_look_shelves' },
       { name: 'Street lamp', rect: [455, 140, 95, 410], look: () => say(S.streetNight() ? 'narr_look_lamp_night' : 'narr_look_lamp') },
@@ -535,12 +532,12 @@
     ],
     entries: { default: [160, 655, 'e'], map: [160, 655, 'e'] },
     async enter() { S.copFace(); }, // (the curator's withdrawn complaint is now Alan's question: alan_ask_theft)
-    layers: [{ img: 'police_drawer', x: 1006, y: 452, k: 0.5, when: () => F().drawer_open }, { img: 'police_cradle', x: 796, y: 340, k: 0.5, when: () => S.copOnDuty() }], // the desk phone with its receiver lifted: Teixeira has it
+    layers: [{ img: 'police_drawer', x: 1006, y: 452, k: 0.5, when: () => F().drawer_open }, { img: 'police_cradle', x: 763, y: 339, k: 0.5, when: () => S.copOnDuty() }], // the desk phone with its receiver lifted: Teixeira has it
     // Rui and the officer stand behind the desk: the desk and what's on it are traced
     occluders: [{ y: 600, polys: [
       [[320, 397], [945, 397], [945, 426], [930, 428], [930, 606], [336, 606], [336, 428], [320, 426]],
       // the typewriter (paper, platen knobs, carriage), the file stack, the evidence bag on its papers, the mug
-      [[369, 326], [377, 320], [442, 320], [445, 326], [448, 337], [465, 334], [477, 339], [484, 347], [478, 356], [474, 361], [481, 373], [489, 378], [489, 394], [484, 404], [378, 405], [374, 397], [374, 361], [366, 354], [363, 346], [366, 340], [375, 337], [383, 334], [384, 330]],
+      [[387, 313], [451, 313], [453, 333], [468, 333], [478, 336], [485, 340], [484, 350], [477, 353], [472, 360], [479, 374], [485, 378], [485, 390], [468, 403], [370, 403], [366, 399], [366, 391], [371, 357], [367, 351], [359, 349], [358, 338], [366, 334], [388, 334]],
       [[497, 376], [521, 366], [571, 367], [575, 371], [577, 387], [575, 399], [561, 401], [497, 401], [494, 391], [495, 378]],
       [[616, 344], [680, 343], [680, 381], [697, 381], [699, 403], [580, 403], [581, 394], [597, 383], [615, 381]],
       [[723, 368], [733, 366], [733, 362], [740, 360], [767, 360], [770, 364], [770, 404], [734, 404], [733, 392], [724, 390]], [[806, 372], [811, 357], [834, 350], [871, 350], [890, 357], [894, 371], [886, 381], [891, 408], [776, 408], [776, 391], [812, 386], [818, 381]], // the desk phone, traced
@@ -1003,7 +1000,7 @@
   };
   // his gestures follow what he says: scarlet on the flustered lines, squared up on the refusal's second go
   Object.assign(S.LINE_POSE, { phone_flirt_1: ['npc_phone', 'blush'], teixeira_mae1: ['npc_phone', 'blush'], teixeira_nodraw_2: ['npc_phone', 'blush'] });
-  S.CORD_DESK = [[800, 381], [806, 396], [818, 409], [872, 412], [916, 411]]; // from the base to the desk's front corner
+  S.CORD_DESK = [[803, 392], [808, 403], [822, 410], [872, 412], [916, 411]]; // from the base to the desk's front corner
   S.coilPath = function (g, pts, amp) {
     // a coiled cord: little loops along the path, a dark line and a faint highlight
     const seg = []; let L = 0;

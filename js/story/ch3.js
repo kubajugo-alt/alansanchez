@@ -16,7 +16,7 @@
       { x: 1158, y: 440, rgb: '255,150,90', kind: 'candle', seed: 3, glow: 60, ga: 0.25, power: 0.18, reach: 360, shadow: false },
     ],
     entries: { default: [70, 670, 'e'], map: [70, 670, 'e'] },
-    layers: [{ img: 'convent_stone', x: 14, y: 88, k: 0.5, when: () => F().stone_washed }],
+    layers: [{ img: 'convent_stone_salt', x: 14, y: 88, k: 0.5, when: () => !F().stone_washed }, { img: 'convent_stone', x: 14, y: 88, k: 0.5, when: () => F().stone_washed }],
     animBack(g, t) {
       FX.masked(g, G.mask(), m => {
         if (F().dawn) { // a clear sky after nine days: blue above, gold towards the horizon, a few thin clouds
@@ -360,7 +360,7 @@
       { name: 'Grandfather clock', rect: [500, 10, 140, 510], look: 'narr_look_clocks' },
       { name: "Ship's bell", rect: [680, 70, 140, 200], look: 'narr_look_antiques' },
       { name: 'Curios', rect: [880, 20, 240, 280], look: 'narr_look_antiques' },
-      { name: 'Music box', rect: [928, 318, 130, 125], at: [990, 600], face: 'n',
+      { name: 'Music box', rect: [964, 380, 64, 64], at: [990, 600], face: 'n',
         look: async () => { await say('narr_look_musicbox'); F().saw_box = true; } }, // the recognition plays when Alan asks Lacerda about it
       { name: 'Display case', rect: [655, 285, 215, 240], at: [655, 605], face: 'e', // beside it: his hand comes down on the tongue
         look: () => { F().case_known = true; return F().has_tongue ? say('narr_look_case_twin') : (F().saw_case ? (F().tongue_sketched ? joke('alan_look_case') : S.sketchTongue()) : (F().saw_case = true, say('narr_look_case').then(() => S.sketchTongue()))); },
@@ -459,7 +459,8 @@
     const lac = G.npc('lacerda');
     F().lac_away = false;
     lac.visible = true; lac.x = 1190; lac.y = 575; lac.h = null;
-    await lac.walkTo(990, 600); lac.dir = 'w';
+    if (F().grabbed && !F().swapped) await lac.walkTo(990, 600); else await lac.walkTo(1112, 574); // to the shelf, with the key
+    lac.dir = 'w';
     if (F().grabbed && !F().swapped) {
       await say('lacerda_putback');
       G.takeItem('tongue'); F().grabbed = false; F().has_tongue = false; F().case_open = false;
@@ -467,7 +468,8 @@
       return;
     }
     await say('lacerda_back_box');
-    lac.pose = 'wind'; S.musicBox = sfx('music_box');
+    lac.pose = 'wind'; await G.wait(window.FAST ? 0 : 700); // he bends to the box on the shelf and winds it there
+    S.musicBox = sfx('music_box');
     await G.wait(window.FAST ? 20 : 4500);
     lac.pose = null;
     if (F().swapped) {

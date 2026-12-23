@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `afd3b72c` (Netlify `6af51495ae15791d2f9aa5ef`, entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-110; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-115; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -26,7 +26,7 @@ them without checking the code and the user.
 - **Stills:** the 26 oil paintings repainted in the cartoon style the user chose (entry 12); 39 stills at 1536x864
   for sharp zooms (entry 15). Title screen and the five puzzle close-ups unchanged, by the user's rule.
 - **Rooms:** small moving details in all 20 rooms drawn over the paintings (entry 21), and cut-out moving parts
-  (lanterns, lamps, the street sign, the moored boats; entry 22). No room painting changed.
+  (lanterns, lamps, the street sign, the moored boats; entry 22). No room painting changed (single objects in five were, entry 115).
 - **Speed:** slow devices drop the warp and parallax by themselves; `?fps` shows a readout (entry 20).
 - **Added 21-22 Oct (entries 40-47):** the bath and Duarte's upstairs scene repainted; the sound pass (docs/SOUND.md);
   talking and blinking for the 70 new frames (Alan's 58, Duarte's 12); every frame change dissolves and every frame
@@ -34,7 +34,8 @@ them without checking the code and the user.
   Lacerda (robe), the washerwoman in black, Rui, Vasco, Zé and Abílio (Abílio's `shout1` colour-corrected too); the
   bench man and the two card players each repainted on one fixed bench / table so the furniture no longer jumps when
   their frames swap (entry 46). `?bath=old`, `?duarte=old`, `?sound=old` still bring back the old versions.
-- **The shop keeps its original painting** (entry 47: three redraw attempts, the user said "keep the original one").
+- **The shop keeps its original painting** (entry 47: three redraw attempts, the user said "keep the original one"); its
+  objects and shelf books were brought to scale in entry 115.
 - **Loading:** images stream in behind the title, and rooms and paintings wait only for their own art (entry 51).
   Saves, input locks, GL context loss and touch examine made robust (entry 50).
 
@@ -1227,7 +1228,7 @@ session lived in the session's scratchpad and are gone; everything that matters 
      he died in bed in his siesta, as Rui's recorded lines say, so the last reel is hidden in Iemanjá's boat instead
      of the bed, and his last tape ends "now I am going to lie down. Only for a minute." The recorder close-up
      (`art/closeups/close_recorder.jpg`, 1536x864, MAHYwwEQlyI; the user: "we will need the close up of the tape
-     recorder for the recording riddle"). Eight object pictures (`art/closeups/bastos/*.jpg`, 400 px; Matsya and the
+     recorder for the recording riddle"). Eight object pictures (`art/closeups/bastos/*.jpg`, 400 px; since entry 115 cut-outs, `*.webp`; Matsya and the
      Iemanjá boat redone on the user's word; the first Gran Canaria idol was refused by Canva's filter and reworded).
      Full-size exports through pages 97-100 of the scratch design DAHYZ-SDzRE (it is at Canva's 100-page limit:
      reuse those pages with update_fill).
@@ -1799,7 +1800,8 @@ session lived in the session's scratchpad and are gone; everything that matters 
      none added (asked the user).
    - **Fix 2, the sea-monster azulejo** (`fix('monster')`): a Canva-painted 4x3 panel of a sea monster holding a bell
      (art/review/fixes/sea_monster_panel.jpg); scripts/street_monster.py turns the bell cobalt and maps its white and blue
-     onto the facade's tiles, day and night -> art/layers/street_monster(_night).webp at the hotspot [300,230,120,90].
+     onto the facade's tiles, day and night -> art/layers/street_monster(_night).webp at the hotspot [300,230,120,90]. (Script and layers gone since
+     entry 115: the panel is in the street painting itself.)
    - **Fix 3, Tomás at 51**: three Canva candidates from his standing sprite (A greying, B spectacles, C bearded),
      waiting for the user's pick before the 8 frames are redrawn.
    - **Checked:** in Chromium at pixel ratio 2, Ferreira lit and the street, with and without `?fixes`, no page
@@ -2049,6 +2051,57 @@ session lived in the session's scratchpad and are gone; everything that matters 
    - **The bookshop's floor:** both visitors walked through the counter every time they came in or left, and Alan stood in it in `duarteInes`. The way in and out is now
      along the bottom of the frame, round the counter's corner (`DOOR_WAY`, `comeIn`, `goOut`, `along2` in `visits.js`); Alan leaves the bedroom clear of the bookcase; Inês
      walks to the kettle before she steams the pages. (NPC `walkTo` goes straight when one end is off the floor: give it points.)
+   - **Doors that open** (`js/story/doors.js`, new; `S.DOORS`): the painted leaf turns on its hinges, cut from the painting itself, with a small picture of
+     what lies behind it (`art/layers/door_*.webp`, `scripts/door_views.py`). The shop, the police office, the bookshop and the tavern from the street, Ferreira's, the
+     museum's reserve, and the hatch of the *Maria Fé*. Alan, Rui, Teixeira and Duarte go in and out by them (`S.leaveBy`, `S.comeInBy`; `DOOR_WAY` above is now
+     `S.DOORS.shop`); a double-click still goes straight through. On the street the bookshop is entered by its own green door; the brown one is "House door".
+   - **Everything carried can be looked at** (`S.inspectItems`, `USES`, core.js): a Look or Read tab on every icon; Alan's own remark the first time, and always a
+     vague word about the use (36 new `alan_use_*` lines, voiced); some change with the story. The papers open again to be read.
+   - **Nothing said twice:** an answered question isn't offered again, in this talk or a later one (`F().asked_topics`); `S.tideToday`, Duarte's second wink,
+     Teixeira's blush, Rosa and Zé answer once; sounds that doubled one another removed; the cistern's hints wait three times longer before the same words.
+   - **Chapter V gates:** the shop door stays shut until message 3, Rui and (with the card and the Thursday) Vasco. The tram stop holds him until he has seen
+     Amália (`alan_call_amalia_first`, new). Then the Carmo opens on the map (`carmoOpen`) and the Alfama closes.
+     **Open:** the Sé's pin has no chapter limit (`ines_plan` alone opens it), so it is still lit beside the Carmo in Chapter V.
+   - **The Sé is one pin,** the museum: cloister and pit through it, the tower by the cloister's stair, and down again to the cloister (`se_tower` no longer leads to the
+     map). Once the ledger is decoded the chain is gone from the stair (`se_stair_open.webp`, `_morning`) and the look says so (`narr_look_stair_open`, new).
+   - **Inês in one place:** `S.inesGone` keeps her out of the shop while she is at the Sé, walking home from it, or at Bastos's flat (until his last tape).
+   - **Rui at the Carmo** speaks only when spoken to (`rui_nothing` no longer follows the lantern).
+   - **Objects in the room paintings** (`scripts/room_objects.py`: only the outlined patch changes; `art/bg` and `art/bg2x`): the police typewriter turned to its
+     typist; a smaller till facing the shopkeeper; an open public telephone on the quay for the red box (hotspot "Public telephone", occluder, `narr_look_phonebox` rewritten
+     and recorded; while Alan rings, `cais_hook.webp` takes the receiver off its hook and a cord runs to his ear); a smaller music box on Lacerda's shelf; the sea-monster
+     panel in the bookshop's wall, day and night (`street_monster.py`, its two layers and `fix('monster')` gone). The police desk phone has two states: as painted, on
+     its cradle; `police_cradle.webp`, receiver lifted, while Teixeira is on duty.
+   - **Lacerda and the music box:** he comes back with the key, goes to the shelf and winds the box there (`lacerda_wind` repainted: bent over, a small key in
+     his fingers); he no longer holds a box of his own.
+   - **The weeping stone** is one design throughout: the bell under a crust of salt by day (`convent_stone_salt.webp`), washed (`convent_stone.webp`), and washed at
+     night (`convent_stone_night.webp`). Before, unwashed or at night, the painting's coat of arms showed.
+   - **Paintings:** new `still_bookshop` for `narr_intro_3`; repainted or corrected: the widows in the cistern (`still_fado_cistern`), Maria's bed (`still_tr1_maria`), the reserve
+     (`still_se_reserve`, now a store and not the museum), the phone call (`still_phone`: one receiver, a smaller till), the epilogue's shop (`still_shop_after`: no tongue on
+     the counter; `narr_epi_shop2` shortened to match and recorded), Lacerda's tagged clocks and the shelf (`close_clocks`, `still_shelf`: the hands at the story's times,
+     `scripts/clock_hands.py`). The tongue's two icons redrawn.
+   - **Bastos's bookshelf close-up is painted** (`#bshelf`, `bastos.js`, `style.css`): a bookcase with eight bound books (`bookcase.webp`, 1600x875, laid out on
+     1920x1050), motif and title drawn on each spine's paper label, spines that light up when pointed at or picked; the eight objects cut out on a tray under it
+     (`tray.webp`), each going up over its book once matched. The old square pictures (`*.jpg`) are gone; the puzzle is the same. The tide jewels' motif redrawn.
+   - **The tape recorder:** in the threading close-up the reels are painted (`reel_l`, `reel_re`, `reel_r.webp`) and the tape runs in two stages, to the head and to the
+     take-up reel. While a tape plays the reels turn as a film (Higgsfield, from the painting itself): `art/video/reels.mp4` / `.webm`, a loop of 108 frames at 24 a
+     second (4.5 s; its last ten dissolve into the ones before the first), 768x448, laid over reels, tape and meter through a feathered mask (`reels_mask.png`,
+     `S.SEA.reels`), fetched when the recorder is opened (`S.seaLoad`). `close_recorder_reels.jpg` is now the film's own still, in the old painting's colours, so nothing
+     jumps when it starts. Until the film can play, or without video, the painted reels are turned by code as before. `scripts/water/reel_loop.py` records how it was made; its sources
+     aren't in the repository.
+   - **The bookshop's objects at real proportions:** the banker's lamp from about 70 cm to about 45, the newspaper and the answering machine, and
+     the shelf books smaller and more numerous (more shelves); the telephone and the magnifier keep the size they had, near enough. New composite in `art/bg` and `art/bg2x` for `shop`, `shop_nomag`, `shop_drawer`, `shop_drawer_nomag`, `shop_night`; the
+     room itself is unchanged. Moved to match: the lamp's light and glow, the moth, the lamp switched off (`S.lampOut`), the hotspots, the counter's occluder, the street
+     door's clip, the machine's red light, and Pessoa's place on the machine. No script makes this composite: `room_objects.py` run again for the till would bring the old
+     sizes back. The stills of the shop (`still_shop_after`, `still_phone`) still show the larger lamp and books.
+   - **Left to do:** `css/style.css` is a shared file and differs from Game II's copy (the validator's one error): `node scripts/sync-engine.mjs --from game1`.
+     `alan_tide_card` is no longer used.
+   - **The final scene's water** (the user: "try to make it look better, more realistic ... satisfying to an art director"; then "the ripple in the finale look cheap"). Filmed with Higgsfield (six films, one remade; about 245 credits, the reels 80 more), cut by `scripts/water/` (its README says how).
+     - The pool (`art/video/cistern.*`, 124 frames) and the flood over the floor (`flood.*`, 80 frames, from a new painting of the hall under water) are loops of the painting itself. The flood follows the old levels: it lies under the figures, thins at its shore, climbs the big pillar's plinth, and a patch of it goes over the feet of whoever stands in it (`S.drawFlood`, `S.drawWading`).
+     - The living water: arms, the breaking wave, the whirlpool and the splash are films on black keyed to sheets (`art/layers/film_*.webp`), played by the same moves as before (`S.living`, `filmPart`; the drawn water stays as the fallback until they load). The arms' bright edges are cut down so they read as water, not glass, and their feet sink into the dark.
+     - The rings are no longer drawn: `js/story/swell.js` (WebGL) bends the picture of the water by real wave trains, so the torches' and the bell's light break on the crests; the note in the air bends the hall the same way, faintly. Kept off the walkway, the platform and the pillars. Drops, the bell's blows, the splash, the arms and Inês afloat all send waves. On a computer too slow for it, half as fine, then the old rings at a fraction of their strength.
+     - A loop returning to its start used to show the old water for a frame or two: the last frame is held (`S.seaFrame`).
+   - **The museum's model ship** stood through its glass lid (the user saw it): the ship repainted smaller inside the case (Canva), only the inside of the case and the strip of wall over it set into `art/bg/se_museum.jpg` and `bg2x`.
+   - **The Sé's pin** goes dark in Chapter V too: on the last night only the Carmo is lit.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

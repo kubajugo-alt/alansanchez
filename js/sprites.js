@@ -1733,12 +1733,12 @@ window.SPRITES = {
   "facesLeft": true
  },
  "lacerda_wind": {
-  "w": 233,
-  "hh": 724,
+  "w": 354,
+  "hh": 625,
   "h": 720.0,
-  "ax": 117.3,
-  "fy": 726.5,
-  "top": 2.9
+  "ax": 153.0,
+  "fy": 620.0,
+  "top": 2.0
  },
  "lino_bass1": {
   "w": 408,

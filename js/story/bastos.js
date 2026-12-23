@@ -20,19 +20,20 @@
     { k: 'deucalion', name: 'Bronze trident · Greece', book: 'trident', read: ['ines_myth_deucalion', 'ines_myth_deucalion_2'], reply: 'alan_myth_deucalion', joke: true },
     { k: 'iemanja', name: 'Offering boat · Bahia', book: 'rose', read: ['ines_myth_iemanja', 'ines_myth_iemanja_2'], reply: 'alan_myth_iemanja' },
   ];
-  // the books on the shelf, left to right (not in the objects' order), each spine with Bastos's drawn label
+  // the books on the shelf, left to right (not in the objects' order), each spine with Bastos's drawn label. x, w: where the
+  // spine is painted in bookcase.webp (1920 x 1050); y: the middle of its label; ink: its title's lettering
   const BOOKS = [
-    { k: 'fish', title: 'Matsya Purana', c: '#5a3a28' }, { k: 'bell', title: 'La Ville d’Ys', c: '#2f4250' },
-    { k: 'rose', title: 'Iemanjá', c: '#6a6f86' }, { k: 'seal', title: 'Canarii', c: '#7a4a2a' },
-    { k: 'trident', title: 'Deukalion', c: '#3c4a33' }, { k: 'net', title: 'Rán', c: '#4b2f3a' },
-    { k: 'boat', title: 'Gilgameš', c: '#6b5530' }, { k: 'jewels', title: 'Kanju Manju', c: '#283a3a' },
+    { k: 'fish', title: 'Matsya Purana', x: 236, w: 162, lx: 316, y: 455 }, { k: 'bell', title: 'La Ville d’Ys', x: 421, w: 152, lx: 498, y: 461 },
+    { k: 'rose', title: 'Iemanjá', x: 596, w: 153, lx: 671, y: 460, ink: '#f7ecd2' }, { k: 'seal', title: 'Canarii', x: 768, w: 163, lx: 850, y: 459 },
+    { k: 'trident', title: 'Deukalion', x: 956, w: 162, lx: 1037, y: 460 }, { k: 'net', title: 'Rán', x: 1143, w: 156, lx: 1222, y: 459 },
+    { k: 'boat', title: 'Gilgameš', x: 1322, w: 163, lx: 1406, y: 460, ink: '#fff4d6', lit: 'rgba(40,22,4,.95)' }, { k: 'jewels', title: 'Kanju Manju', x: 1507, w: 157, lx: 1588, y: 461 },
   ];
   // the spine labels, drawn in ink (viewBox 0 0 40 40)
   const MOTIF = {
     seal: '<circle cx="20" cy="20" r="14"/><path d="M20 8 L23 17 L32 20 L23 23 L20 32 L17 23 L8 20 L17 17 Z"/>',
     bell: '<path d="M13 28 Q13 12 20 10 Q27 12 27 28 Z"/><path d="M10 28 H30"/><circle cx="20" cy="31" r="2"/>',
     net: '<path d="M8 10 L32 30 M16 8 L34 23 M6 18 L26 34 M32 10 L8 30 M24 8 L6 23 M34 18 L14 34"/>',
-    jewels: '<path d="M13 12 a6 6 0 1 1 0 12 q-4 2 -6 6 q0 -6 6 -6"/><path d="M27 14 a6 6 0 1 0 0 12 q4 2 6 6 q0 -6 -6 -6"/>',
+    jewels: '<path d="M4 15 a7 7 0 1 1 11.5 5.4 Q14 27 6 29 Q10 25 8.6 21.4 A7 7 0 0 1 4 15 Z"/><circle cx="11" cy="14.5" r="1.7"/><path d="M36 25 a7 7 0 1 1 -11.5 -5.4 Q26 13 34 11 Q30 15 31.4 18.6 A7 7 0 0 1 36 25 Z"/><circle cx="29" cy="25.5" r="1.7"/>',
     boat: '<path d="M6 25 Q20 33 34 25 Z"/><path d="M20 25 V8 L29 20 H20"/>',
     fish: '<path d="M8 20 Q18 10 28 20 Q18 30 8 20 Z"/><path d="M28 20 L34 14 V26 Z"/><circle cx="13" cy="19" r="1.4"/>',
     trident: '<path d="M20 34 V10 M12 9 V17 Q20 22 28 17 V9 M20 6 L17 11 M20 6 L23 11"/>',
@@ -44,23 +45,27 @@
   const allPlaced = () => OBJECTS.every(o => placed().includes(o.k));
 
   // ---------------------------------------------------------------- the shelf close-up
-  // objects above, the books below; pick one of each. Resolves {obj, book}, {look: k} (a placed object), or null.
+  // the painted bookcase (the books, and over each the object given back to it), and the loose objects on the
+  // tray under it; pick one of each. Resolves {obj, book}, {look: k} (a placed object), or null.
   const shelf = document.createElement('div');
   shelf.id = 'bshelf'; shelf.className = 'modal hidden';
   shelf.innerHTML = '<h2>Bastos’s collection</h2><p class="hint">Each object with its book: the drawings on the spines.</p>' +
-    '<div class="objs"></div><div class="books"></div><div class="controls"><button class="cancel">Step back</button></div>';
+    '<div class="objs"></div><div class="case"></div><div class="controls"><button class="cancel">Step back</button></div>';
   $('#closeup').before(shelf);
   S.openShelf = function () {
     return new Promise(resolve => {
       let selObj = null, selBook = null;
-      const objs = shelf.querySelector('.objs'), books = shelf.querySelector('.books');
+      const objs = shelf.querySelector('.objs'), books = shelf.querySelector('.case');
       const draw = () => {
+        const pc = (v, of) => (v / of * 100).toFixed(2) + '%';
         objs.innerHTML = OBJECTS.map(o => placed().includes(o.k) ? '' :
-          `<button class="obj${selObj === o.k ? ' sel' : ''}" data-k="${o.k}" title="${o.name}" aria-label="${o.name}"><img src="${ART + o.k}.jpg" alt=""></button>`).join('');
-        books.innerHTML = BOOKS.map(b => {
+          `<button class="obj${selObj === o.k ? ' sel' : ''}" data-k="${o.k}" title="${o.name}" aria-label="${o.name}"><img src="${ART + o.k}.webp" alt=""></button>`).join('');
+        objs.classList.toggle('none', allPlaced());
+        books.innerHTML = `<img class="pic" src="${ART}bookcase.webp" alt="">` + BOOKS.map(b => {
           const o = OBJECTS.find(x => x.book === b.k), on = o && placed().includes(o.k);
-          return `<div class="slot">${on ? `<button class="onshelf" data-k="${o.k}" title="${o.name}" aria-label="${o.name}"><img src="${ART + o.k}.jpg" alt=""></button>` : '<span class="gap"></span>'}` +
-            `<button class="spine${selBook === b.k ? ' sel' : ''}" data-b="${b.k}" style="background-color:${b.c}" title="A book: ${b.title}" aria-label="A book: ${b.title}">${icon(b.k)}<span>${b.title}</span></button></div>`;
+          return `<button class="spine${selBook === b.k ? ' sel' : ''}" data-b="${b.k}" style="left:${pc(b.x, 1920)};width:${pc(b.w, 1920)}${b.ink ? ';color:' + b.ink : ''}${b.lit ? ';--lit:' + b.lit : ''}" title="A book: ${b.title}" aria-label="A book: ${b.title}">` +
+            `<i style="left:${pc(b.lx - b.x - 58, b.w)};top:${pc(b.y - 46 - 368, 600)}">${icon(b.k)}</i><span>${b.title.replace(' ', '<br>').replace('La<br>Ville ', 'La Ville<br>')}</span></button>` +
+            (on ? `<button class="onshelf" data-k="${o.k}" style="left:${pc(b.x + b.w / 2 - 95, 1920)}" title="${o.name}" aria-label="${o.name}"><img src="${ART + o.k}.webp" alt=""></button>` : '');
         }).join('');
       };
       const finish = r => { G.showModal('bshelf', false); shelf.onclick = null; resolve(r); };
@@ -137,20 +142,19 @@
   const rec = document.createElement('div');
   rec.id = 'brec'; rec.className = 'modal hidden';
   rec.innerHTML = '<div class="deck"><img src="art/closeups/close_recorder.jpg" alt="">' +
-    '<svg class="tape" viewBox="0 0 100 56.25" preserveAspectRatio="none"><circle class="r1" cx="23.2" cy="20.4" r="7"/><circle class="r2" cx="42.6" cy="16.4" r="6.4"/>' +
-    '<path class="t" d="M23.2 27.4 Q28 32 33 31 L38 31 Q44 28 42.6 22.8"/></svg>' +
+    '<svg class="tape" viewBox="0 0 1536 864"><path class="t t1" d="M246 352 Q252 392 268 414 Q284 436 304 428 L338 420 Q356 430 378 432 L404 424"/><path class="t t2" d="M654 384 Q668 392 684 378 L692 352 L742 296"/></svg>' +
+    '<img class="r r1" src="art/closeups/reel_l.webp" alt="" style="left:14.2%;top:24.6%;width:17.1%"><img class="r r2" src="art/closeups/reel_re.webp" alt="" style="left:34.3%;top:17.4%;width:16.4%"><img class="r r3" src="art/closeups/reel_r.webp" alt="" style="left:34.3%;top:17.4%;width:16.4%">' +
     Object.entries(SPOTS).map(([k, [x, y, w, h, n]]) => `<button class="spot" data-s="${k}" title="${n}" aria-label="${n}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></button>`).join('') +
     '</div><p class="state"></p><div class="controls"><button class="cancel">Step back</button></div>';
   $('#closeup').before(rec);
   // what the player has done this time at the machine (not saved: stepping back takes the reel off again)
   S.openRecorder = function () {
+    S.seaLoad('reels');
     return new Promise(resolve => {
       let hand = null, onLeft = null, head = false, right = false, wrong = 0;
       const lastReel = () => F().bastos_lessons && F().bastos_reel_found && !F().bastos_done; // (found early, it waits in his pocket: lesson one is heard first)
       const show = msg => {
-        rec.querySelector('.r1').style.display = onLeft ? '' : 'none';
-        rec.querySelector('.t').style.display = right ? '' : head ? '' : 'none';
-        rec.querySelector('.t').classList.toggle('half', head && !right);
+        for (const [q, on] of [['.r1', onLeft], ['.t1', head], ['.t2', right], ['.r3', right]]) rec.querySelector(q).classList.toggle('on', !!on);
         rec.querySelector('.state').textContent = msg || (hand ? (hand === 'last' ? 'The last reel, in your hand.' : 'A reel in your hand: “Lição um”.') :
           onLeft && !head ? 'The reel is on. Now the tape.' : head && !right ? 'Under the head, round the roller…' : right ? 'Threaded.' : 'Nothing threaded.');
       };
@@ -199,17 +203,20 @@
     if (r.play === 'last') return S.bastosLastTape();
     return S.bastosLessons();
   };
-  // while a tape plays: the recorder with both reels on (close_recorder_reels), the reels turning. Each reel is
-  // painted as an ellipse (seen from a little above): un-squashed to a circle, turned, squashed back; the
-  // spindle in the middle stays put. Pixel positions in the painting (1536x864): centre, radii.
-  const REELS = [[326, 302, 140, 98, 1.0], [652, 240, 132, 92, 1.25]]; // the full reel turns slower than the take-up
+  // while a tape plays: the recorder with both reels on (close_recorder_reels), the reels turning: a Higgsfield loop of
+  // that very painting (art/video/reels.mp4, 4.5 s; made by scripts/water/reel_loop.py) drawn over the reels, the tape and the
+  // meter through its feathered mask. Until it can play (or with no video at all) the painted reels are turned by code:
+  // each is an ellipse (seen from a little above), un-squashed to a circle, turned, squashed back, its spindle left alone.
+  S.SEA.reels = [144, 120, 768, 448];
+  const REELS = [[317, 296, 138, 93, 1.0], [640, 240, 131, 88, 1.0]];
   const reels = (g, t, im) => {
+    if (S.seaLoop(g, 'reels')) return;
     for (const [cx, cy, rx, ry, sp] of REELS) {
       const k = ry / rx, a = -t * 2.2 * sp;
       g.save(); g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, 7); g.clip();
       g.translate(cx, cy); g.scale(1, k); g.rotate(a); g.scale(1, 1 / k); g.translate(-cx, -cy);
       g.drawImage(im, 0, 0); g.restore();
-      g.save(); g.beginPath(); g.ellipse(cx, cy - 6, 26, 30, 0, 0, 7); g.clip(); g.drawImage(im, 0, 0); g.restore(); // the spindle
+      g.save(); g.beginPath(); g.ellipse(cx + 8, cy - 14, 18, 26, 0, 0, 7); g.clip(); g.drawImage(im, 0, 0); g.restore(); // the spindle
     }
   };
   const onTape = (...ids) => G.showStill('close_recorder_reels', async () => {

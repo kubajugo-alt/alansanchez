@@ -21,7 +21,7 @@
   const S = window.S = { G, F, say, ROOMS: {}, LINE_POSE: {} };
   // art fixes waiting for the user's approval (the visual review, Dec 2026): on only with ?fixes in the address;
   // FIXES_ON lists the ones approved, which every player sees
-  const FIXES_ON = ['clocks', 'monster'];
+  const FIXES_ON = ['clocks'];
   S.fix = name => FIXES_ON.includes(name) || /[?&]fixes\b/.test(location.search);
   // who Alan is talking to on a line, when it isn't the last to speak to him and he doesn't call them by name
   // (speech.js addressee): an npc id, or false to keep the way he's facing (he can't look at her)
@@ -406,7 +406,7 @@
       waiting: () => F().drawer_open && !G.has('fkey') && !F().ferreira_open && (F().ch || 1) <= 3, waitText: 'Waiting for the key' },
     { id: 'convent', x: 262, y: 318, text: () => F().ch >= 5 ? 'Convento do Carmo · midnight' : 'Convento do Carmo', open: () => carmoOpen() },
     // one place on the map: the museum, through it the cloister and the casting pit, and from there the stair up the tower
-    { id: 'se_museum', x: 828, y: 352, text: 'Sé de Lisboa', open: () => !!F().ines_plan || (F().ch === 3 && !!F().knows_twin) || (!!F().decoded && F().ch <= 4) },
+    { id: 'se_museum', x: 828, y: 352, text: 'Sé de Lisboa', open: () => F().ch !== 5 && (!!F().ines_plan || (F().ch === 3 && !!F().knows_twin) || (!!F().decoded && F().ch <= 4)) }, // (not on the last night)
     { id: 'antiques', x: 410, y: 440, text: 'Antiguidades Lacerda · Chiado', open: () => F().decoded && !F().has_tongue && (F().chose_chiado || !F().decoded_v6) },
     { id: 'bastos', x: 1010, y: 190, text: 'Graça · Prof. Bastos', open: () => !!F().bastos_known && (F().ch || 1) <= 3 },
     { id: 'cais', x: 250, y: 585, text: 'Cais do Sodré', open: () => (F().genealogy_read || F().ch3_done) && F().ch === 4 },
@@ -502,22 +502,15 @@
   // shade, put out the bright opal underside, and let the bulb die with a flicker.
   S.lampOut = function (g) {
     const k = S.lampOffAt ? (performance.now() - S.lampOffAt) / 1000 : 9;
-    if (k < 0.45 && Math.sin(k * 60) > 0) return FX.glow(g, 180, 318, 70, '255,215,140', 0.25 * (1 - k / 0.45));
+    if (k < 0.45 && Math.sin(k * 60) > 0) return FX.glow(g, 171, 351, 50, '255,215,140', 0.25 * (1 - k / 0.45));
     g.save();
     g.beginPath();
-    g.moveTo(126, 316);
-    g.lineTo(132, 300);
-    g.lineTo(148, 291);
-    g.lineTo(212, 290);
-    g.lineTo(226, 297);
-    g.lineTo(234, 318);
-    g.lineTo(230, 324);
-    g.lineTo(128, 325);
+    g.moveTo(136, 344); g.lineTo(139, 337); g.lineTo(147, 330); g.lineTo(194, 327); g.lineTo(200, 331); g.lineTo(207, 346); g.lineTo(176, 351); g.lineTo(140, 351);
     g.closePath();
     g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(120,128,118)'; g.fill();
     g.globalCompositeOperation = 'source-over';
-    const u = g.createLinearGradient(0, 319, 0, 326); u.addColorStop(0, 'rgba(46,40,28,0.95)'); u.addColorStop(1, 'rgba(30,24,16,0.9)');
-    g.fillStyle = u; g.beginPath(); g.moveTo(129, 320); g.lineTo(229, 318); g.lineTo(231, 323); g.quadraticCurveTo(180, 327, 129, 325); g.closePath(); g.fill();
+    const u = g.createLinearGradient(0, 346, 0, 353); u.addColorStop(0, 'rgba(46,40,28,0.95)'); u.addColorStop(1, 'rgba(30,24,16,0.9)');
+    g.fillStyle = u; g.beginPath(); g.moveTo(141, 350); g.lineTo(206, 346.5); g.lineTo(190, 350.5); g.lineTo(177, 353.6); g.lineTo(150, 352.4); g.closePath(); g.fill();
     g.restore();
   };
 

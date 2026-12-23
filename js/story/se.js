@@ -278,6 +278,8 @@
     // round the open pit, never into it; once Alan is down in it, along its floor
     get walk() { return F().in_pit ? PIT_WALK : FLOOR_WALK; },
     scale: [565, 250, 716, 345],
+    // the chain is down once he may go up
+    layers: [{ img: 'se_stair_open', x: 25, y: 384, k: 0.5, when: () => F().ch >= 3 && !!F().decoded && !F().thursday }, { img: 'se_stair_open_morning', x: 25, y: 384, k: 0.5, when: () => !!F().thursday }],
     light: { ambient: 'rgb(222,220,214)', base: 0.9, rim: 'rgba(255,245,225,0.18)', rimSide: -1 },
     lights: [
       { x: 660, y: 250, rgb: '238,240,244', power: 0.34, reach: 1400, rim: 0.5, shadow: 0.5, floor: [660, 520], height: 700 }, // daylight from the garth
@@ -322,7 +324,7 @@
       { name: 'Founder marks', rect: [612, 516, 150, 70], at: [690, 628], face: 'n', look: () => { F().saw_marks = true; return say('narr_look_pitmarks'); } },
       { name: 'Mould fragments', rect: [812, 384, 140, 72], at: [880, 626], face: 'n', look: () => { F().saw_frags = true; return say('narr_look_frags'); } },
       { name: () => F().ch >= 3 && F().decoded ? 'Stair to the bell tower' : 'Chained stair', rect: [25, 150, 190, 420], at: [130, 610], face: 'n',
-        look: 'narr_look_stair', use: async () => {
+        look: () => say(F().ch >= 3 && F().decoded ? 'narr_look_stair_open' : 'narr_look_stair'), use: async () => {
           if (!(F().ch >= 3 && F().decoded)) return say('alan_stair_chained');
           if (F().vasco_thursday && !F().stair_beat) { F().stair_beat = true; G.player.dir = 'w'; await say('alan_stair'); }
           await G.goRoom('se_tower', 'se_cloister');

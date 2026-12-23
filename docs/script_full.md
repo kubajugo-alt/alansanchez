@@ -406,7 +406,7 @@ Lines marked † are not referenced by name in the story code: some are built fr
 - **Narrator** (narr_look_harbourclock): The harbour clock on its iron post. It has kept time for the fishermen for a hundred years, and it is not about to stop for fog.
 - **Narrator** (narr_look_boats): Three fishing boats moored abreast. The outermost has a name freshly painted on her bow: Maria Fé.
 - **Narrator** (narr_look_crates): Crates of ice and silver fish, and the smell of the sea in its working clothes.
-- **Narrator** (narr_look_phonebox): A red telephone box, misted on the inside, as if someone had been crying in it. Or making a very long call.
+- **Narrator** (narr_look_phonebox): An open telephone hood, beaded with wet, as if someone had been crying on it. Or making a very long call.
 - **Alan** (alan_phone_cais_early): No time for calls. For once in my life I have an excuse.
 - **Celeste** (celeste_quay_hello): Menino! Twice in one day. People will talk.
 - **Alan** (alan_ask_ze): I'm looking for Zé Coutinho. It's urgent.
@@ -697,6 +697,45 @@ Lines marked † are not referenced by name in the story code: some are built fr
 
 # ITEMS
 
+*(looking at something carried: a vague word about what it might be for (js/story/core.js, USES))*
+
+- **Alan** (alan_use_notebook): When I don't know what to do next, I read what I've already done. It's never as much as I remember.
+- **Alan** (alan_use_sketch): I should show it around. Somebody in this city knows that bell, and isn't saying so.
+- **Alan** (alan_use_bunktile): Nothing ordinary made this. So nothing ordinary is going to break it.
+- **Alan** (alan_use_coins): Coins are for people behind counters. And for machines, if you're lonely.
+- **Alan** (alan_use_key): A small key, so a small lock. Grandfather never threw away either.
+- **Alan** (alan_use_key2): It's opened one thing already. A key this modest usually has a second job.
+- **Alan** (alan_use_ledger): Letters, but not words. Not until something tells me how far to turn them.
+- **Alan** (alan_use_ledger0): Letters, but not words. Grandfather never wrote anything by accident. There's a way to read it.
+- **Alan** (alan_use_tidecard0): Those hours matter to somebody. I don't know who yet. Possibly just the river.
+- **Alan** (alan_use_knife0): It's a knife. It's for cutting things. I have an unpleasant idea which things.
+- **Alan** (alan_use_fragment0): My family poured this. It must be good for something besides sitting in a drawer.
+- **Alan** (alan_use_ledger2): Last to first. I can read it now. I still have to find something to ring.
+- **Alan** (alan_use_ledger3): Four families. The paper has said all it's going to say. The rest is up to whoever's left.
+- **Alan** (alan_use_magnifier): For small print. In my experience, the small print is where they put the truth.
+- **Alan** (alan_use_ginja): Two glasses. One of them is clearly meant for somebody with a better voice than mine.
+- **Alan** (alan_use_matches): Good for one dark room. I seem to be collecting those.
+- **Alan** (alan_use_holywater): Blessed, and wet. There must be something in this city that needs washing.
+- **Alan** (alan_use_glass): An empty glass is only waiting. Tavern, church, it isn't fussy who fills it.
+- **Alan** (alan_use_coffee): Nobody could drink this. But I wonder what it would do to something that's stuck.
+- **Alan** (alan_use_file55): Two dead, and a witness without a name. A boy, then. Somebody's grandmother would remember a boy.
+- **Alan** (alan_use_fkey): It only opens one door. And the one man who'd mind is past minding.
+- **Alan** (alan_use_tidecard): Those hours matter. Somebody who lives on the river ought to see them. He might even believe me.
+- **Alan** (alan_use_vkey): It fits somebody's glass case. In my experience, the lock is the easy part.
+- **Alan** (alan_use_bkey): Somebody up in Graça has a door that this opens. I'd still knock first.
+- **Alan** (alan_use_ckey): Too small for a door. The professor kept something behind glass, where he could see it.
+- **Alan** (alan_use_tongue): A tongue's no use without a bell. I'm trying not to think about what the bell wants with me.
+- **Alan** (alan_use_tongue_wet): That's my share paid. Now it has to go back where it came from.
+- **Alan** (alan_use_knife): It's for cutting. Rope, for preference. Not only rope, I'm afraid.
+- **Alan** (alan_use_sardine): There's somebody at home who can't be moved by argument. This isn't an argument.
+- **Alan** (alan_use_lantern): It isn't for me. It's for whoever has to hold it while I do something stupid.
+- **Alan** (alan_use_newspaper): Page two, the tides. I've been writing times down all day. Those two ought to meet.
+- **Alan** (alan_use_charter): Nine days they pray, and on the tenth it answers. Whatever I'm going to do, it has to be before that.
+- **Alan** (alan_use_vasco_card): It's a telephone number. I know how those work. In theory.
+- **Alan** (alan_use_fragment): My family poured this, and we weren't alone at the fire. One of the others might like to hold it.
+- **Alan** (alan_use_twin): As good as identical. Which is only useful if somebody looks the other way at the right moment.
+- **Alan** (alan_use_lyrics): He wrote it out in English, in case I missed the point. I didn't miss it. It isn't evidence. I'm keeping it anyway.
+- **Alan** (alan_call_amalia_first): There's a light on at the Saudade. I'd rather not go under the Carmo without hearing one friendly voice first.
 - **Alan** (alan_look_notebook): Shopping lists, a sonnet I never finished, and a phone number I'm afraid to call. Ringing people back was never my strong suit.
 - **Alan** (alan_look_coins): Escudos. Enough for a coffee, or two glasses of something better.
 - **Alan** (alan_look_key): A small iron key, faintly sticky. Grandfather's idea of security was diabetes.
@@ -998,6 +1037,7 @@ Lines marked † are not referenced by name in the story code: some are built fr
 - **Narrator** (narr_look_pitmarks): Marks cut into the brick lining: initials, a bell, and a small S tucked under it like a signature.
 - **Narrator** (narr_look_frags): Curved fragments of fired clay in labelled trays. The inside of something very large, in pieces.
 - **Narrator** (narr_look_stair): A narrow stair to the bell tower, chained across, with a padlock the size of a fist.
+- **Narrator** (narr_look_stair_open): A narrow stair to the bell tower.
 - **Alan** (alan_stair_chained): The bell-ringer only rings at six. And he doesn't like visitors before he's rung.
 - **Alan** (alan_pit_ladder): Not without a qualified archaeologist. Ideally a handsome one.
 - **Narrator** (narr_look_vasco): Dr. Vasco Teles: tweed in October, clay to the elbows, and a brass key on a lanyard, bouncing against a very good chest.
@@ -1471,7 +1511,7 @@ Lines marked † are not referenced by name in the story code: some are built fr
 - **Dr. Teles** (vasco_after_2): [softly] Thursday?
 - **Alan** (alan_after_every): [quietly, meaning it] Every Thursday.
 - **Narrator** (narr_fun_4): It wasn't fun. Alan had had fun. This was the other thing, the one he had never had a joke for, and for once in his life he didn't go looking for one.
-- **Narrator** (narr_epi_shop2): At the Livraria Sanches, a bronze tongue sat on the bookbinding press, holding down the Camões nobody bought. It was only visiting. It had an appointment at the Sé, on Thursday. Inês was writing page forty-one.
+- **Narrator** (narr_epi_shop2): At the Livraria Sanches, Inês was writing page forty-one.
 - **Dr. Teles** (vasco_love_romans): [breathless] The Romans can wait.
 - **Alan** (alan_love_romans): They've waited sixteen hundred years. They're professionals.
 

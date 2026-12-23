@@ -193,7 +193,7 @@ const STEPS = [
   combine('cabin: the tongue on the tile (18:25)', 'tongue', 'bunktile', { expect: "f.ze_saved && has('knife') && has('sardine')" }),
   go('cabin: up the ladder', 'Ladder', 'boat'),
   go('boat: back to the quay', 'Back to the quay', 'cais'),
-  use('cais: ring the shop from the telephone box (Chapter V)', 'Telephone box', null, { expect: "f.ch4_done && f.ch === 5 && room === 'shop'" }),
+  use('cais: ring the shop from the public telephone (Chapter V)', 'Public telephone', null, { expect: "f.ch4_done && f.ch === 5 && room === 'shop'" }),
 
   // ============================================================ CHAPTER V: The Drowned Bell
   use('shop: the sardine for Pessoa (the ledger)', 'pessoa', 'sardine', { expect: "f.ledger_found && has('ledger')" }),

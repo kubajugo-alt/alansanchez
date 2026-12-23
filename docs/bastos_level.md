@@ -48,7 +48,8 @@ the flat is only the living room (his death is already told elsewhere).
    object is off its shelf. Bastos drew a label on each book's spine with the motif of its object (a fish, a net, a
    bell, two jewels, a seal...). Click an object, then a book (or the other way round). Wrong: an Alan line. Right:
    Inês takes the book down and reads the myth (a close-up page in Bastos's hand, HTML text like the ledger), then Alan
-   reacts. Eight pairs. The notebook gains a page, "The Sea".
+   reacts. Eight pairs. The notebook gains a page, "The Sea". (The close-up is a painted bookcase since handoff entry 115:
+   eight books on the shelf, the objects loose on a tray below, each going back above its book.)
 2. **The case opens** when all eight are back: inside, the tape recorder and his labelled reels.
 3. **The lecture tapes** (Bastos's own voice): what a bell baptism is; that the Brotherhood had theirs baptised in the sea to call
    back their drowned; that the sea answered by coming itself, in the three waves of 1 November 1755, not with the dead;

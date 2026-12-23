@@ -19,7 +19,7 @@
   S.DOORS = {
     shop: [{ id: 'street', to: ['street', 'map'], hinge: [1222, 21, 508], free: [1038, 21, 508], swing: 1, open: 1.35, vp: [640, 300],
       // over the counter: the answering machine, the telephone and the counter's far edge
-      clip: [[1038, 21], [1222, 21], [1222, 411], [1128, 394], [1128, 362], [1118, 349], [1100, 343], [1078, 344], [1062, 353], [1060, 373], [1038, 372]],
+      clip: [[1038, 21], [1222, 21], [1222, 411], [1128, 394], [1128, 362], [1118, 349], [1100, 343], [1078, 344], [1062, 353], [1060, 381], [1038, 378]],
       view: () => F().ch >= 5 ? 'door_street_night' : 'door_street',
       // round the end of the counter (out of the frame) and along behind it to the door
       at: [[905, 722], [965, 748], [1370, 752]], jump: [1360, 600], after: [[1140, 524]], inside: [1132, 510], quick: true }],

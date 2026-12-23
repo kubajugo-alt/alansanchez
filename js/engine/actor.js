@@ -661,7 +661,7 @@
       const Aq = Q(A), Bq = Q(B), Uq = { x: U.x * q, y: U.y * q, r: U.r * q, b: U.b * q };
       const bwq = Math.round(bw * q), bhq = Math.round(bh * q);
       // standing behind furniture (render.js markOccluded): the figure darkens softly towards the furniture's top edge
-      const yE = this.occEdge != null && !window.FAST ? (this.occEdge - (this.y + U.y)) * q : 0, band = h * OCC_BAND * q, occ = yE > 0 && yE - band < bhq;
+      const yE = this.occEdge != null && !window.FAST ? (this.occEdge - (this.y + U.y)) * q : 0, band = h * OCC_BAND * q, occ = yE > 0 && yE - band < bhq, dark = this.occK != null ? this.occK : 1;
       // A figure holding one painting (no dissolve, no morph, no step in progress) is put together once and kept, with its
       // texture on the GPU (js/warp.js) and its shadow's silhouette (lights.js): until the painting, its face, its size or
       // the furniture's shade on it changes, a frame only bends and lights what is already there. Before, every figure
@@ -670,19 +670,19 @@
       let comp, kept = null;
       if (!B && !walkF && FIGCACHE && window.FIGCACHE !== false) {
         const K = kept = this.fig || (this.fig = { c: document.createElement('canvas'), sig: '', ver: 0 });
-        const sig = key + '|' + (flipped ? 1 : 0) + '|' + imId(A.im) + '.' + (A.im._v || 0) + '|' + bwq + 'x' + bhq + '|' + q + '|' + Aq.w.toFixed(2) + 'x' + Aq.h.toFixed(2) + '|' + (Aq.x - Uq.x).toFixed(2) + ',' + (Aq.y - Uq.y).toFixed(2) + '|' + (occ ? yE.toFixed(2) + ':' + band.toFixed(2) : '');
+        const sig = key + '|' + (flipped ? 1 : 0) + '|' + imId(A.im) + '.' + (A.im._v || 0) + '|' + bwq + 'x' + bhq + '|' + q + '|' + Aq.w.toFixed(2) + 'x' + Aq.h.toFixed(2) + '|' + (Aq.x - Uq.x).toFixed(2) + ',' + (Aq.y - Uq.y).toFixed(2) + '|' + (occ ? yE.toFixed(2) + ':' + band.toFixed(2) + ':' + dark.toFixed(2) : '');
         if (K.sig !== sig) {
           // (a clear margin right and below, as the scratch canvas had: the light pass reads the outline a little way out)
           const m = Math.ceil(h * q * 0.04) + 2, kx = K.c.getContext('2d');
           if (K.c.width !== bwq + m || K.c.height !== bhq + m) { K.c.width = bwq + m; K.c.height = bhq + m; } else kx.clearRect(0, 0, K.c.width, K.c.height);
           blit(kx, Aq, Uq, 1);
-          if (occ) occShade(kx, yE, band, bwq);
+          if (occ) occShade(kx, yE, band, bwq, dark);
           K.sig = sig; K.ver++;
         }
         comp = K.c;
       } else {
         comp = walkF ? composeFrames(Aq, Bq, 1 - walkF, Uq, bwq, bhq, true) : composeFrames(Aq, Bq, B ? this.fadeT / (this.fadeDur || XFADE) : 0, Uq, bwq, bhq, false, this.fadeSim, !!(E.SPRITES[key].rigid || (B && B.sp.rigid)), this.fadeHand);
-        if (occ && comp.getContext) occShade(comp.getContext('2d'), yE, band, bwq);
+        if (occ && comp.getContext) occShade(comp.getContext('2d'), yE, band, bwq, dark);
       }
       const sinkPx = this.sink * h;
       const unlit = !!(E.room && E.room.unlit && E.room.unlit.test(key));
@@ -727,11 +727,12 @@
   // the figure cache (drawBody): each picture a figure can be made from gets a number, so a change of painting or face shows
   const FIGCACHE = !/[?&]figcache=0\b/.test(location.search), IM_ID = new WeakMap(); let imN = 0;
   const imId = im => { let n = IM_ID.get(im); if (!n) IM_ID.set(im, n = ++imN); return n; };
-  function occShade(c2, yE, band, bwq) {
+  function occShade(c2, yE, band, bwq, dark) {
     c2.save(); c2.globalCompositeOperation = 'source-atop';
     const gr = c2.createLinearGradient(0, yE - band, 0, yE + 1);
-    gr.addColorStop(0, 'rgba(12,8,5,0)'); gr.addColorStop(0.65, `rgba(12,8,5,${OCC_DARK * 0.45})`); gr.addColorStop(1, `rgba(12,8,5,${OCC_DARK})`);
-    c2.fillStyle = gr; c2.fillRect(0, yE - band, bwq, band + 2); c2.restore();
+    for (const [u, k] of [[0, 0], [0.25, 0.05], [0.5, 0.2], [0.75, 0.52], [1, 1]]) gr.addColorStop(u, `rgba(12,8,5,${(OCC_DARK * dark * k).toFixed(4)})`); // (coming in from nothing: no line where it starts)
+    // (and on below the edge: where the furniture's top runs lower beside them, the shade ended in a straight line across the body)
+    c2.fillStyle = gr; c2.fillRect(0, yE - band, bwq, c2.canvas.height - yE + band); c2.restore();
   }
   // How long one painting takes to give way to the next (s), from what kind of change it is (worked out in drawBody; the
   // first that applies): a frame of a run drawn as one motion, a dissolve the story asked for, a pose with morph data on a
