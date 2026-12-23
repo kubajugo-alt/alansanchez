@@ -233,7 +233,7 @@
     washer2_bath_3: [['npc_washer1', 'npc_washer1_giggle']],
   });
   S.washersBath = async function () {
-    if (!F().bathed) return say('alan_npc_busy');
+    if (!F().bathed) { if (F().washers_busy) return S.done(); F().washers_busy = true; return say('alan_npc_busy'); }
     if (F().washers_teased) return say('washer2_bath_3');
     F().washers_teased = true;
     const p = G.player;
@@ -780,16 +780,15 @@
           await say('narr_tideclock_runs');
           // (alan_turnings no longer plays here: Alan works it out from the newspaper instead)
           F().tide_known = true; await say(F().turnings_deduced ? 'alan_clock_agrees' : 'alan_clock_puzzled');
-          await say('alan_tide_today'); // 18:25 and 00:35
+          await S.tideToday(); // 18:25 and 00:35
         }, any: 'alan_fail_02' } },
       { name: 'Desk drawer', rect: [560, 470, 160, 30], at: [800, 640], face: 'w', // beside the drawer, not in front of it
         when: () => lit() && !F().drawer_unlocked,
         look: 'alan_drawer_lock', use: () => S.ferreiraDrawer(), take: () => S.ferreiraDrawer() },
       { name: 'Tide card', rect: [628, 486, 66, 32], at: [800, 640], face: 'w', when: () => lit() && F().drawer_unlocked && !G.has('tidecard') && !F().tidecardTaken,
-        look: 'alan_look_tidecard', take: async () => {
+        look: async () => { if (F().tidecard_looked) return S.done(); F().tidecard_looked = true; await say('alan_look_tidecard'); }, take: async () => {
           F().tidecardTaken = true;
           give('tidecard');
-          sfx('page');
           await S.readTideCard(); // the close-up introduces it (alan_look_tidecard)
           await S.tideToday();
         } },

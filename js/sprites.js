@@ -2204,6 +2204,14 @@ window.SPRITES = {
   "fy": 721.7,
   "top": 3.3
  },
+ "npc_mender1_turned": {
+  "w": 425,
+  "hh": 726,
+  "h": 717.83,
+  "ax": 189.1,
+  "fy": 721.7,
+  "top": 3.3
+ },
  "npc_mender2": {
   "w": 400,
   "hh": 727,
@@ -4134,7 +4142,7 @@ window.SPRITES = {
   "w": 187,
   "hh": 802,
   "h": 796.5,
-  "ax": 51.6,
+  "ax": 84,
   "fy": 797.1,
   "top": 3,
   "facesLeft": true

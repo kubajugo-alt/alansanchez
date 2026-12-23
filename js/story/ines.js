@@ -91,7 +91,9 @@
     if (!quiet() || a.talking || a.engaged) { if (a.walking) a.stop(); if (job) end(a); return; }  // something's happening: drop it, look up
     const now = performance.now();
     if (phase === 'rest' && now > until) {
-      const pool = JOBS.filter(j => j !== lastJob); job = pool[Math.floor(Math.random() * pool.length)]; lastJob = job;
+      const p = G.player, clear = j => Math.hypot(j.at[0] - p.x, (j.at[1] - p.y) * 1.5) > 150; // not where Alan stands: she'd work behind him
+      const pool = JOBS.filter(j => j !== lastJob && clear(j)); if (!pool.length) { until = now + 4000; return; }
+      job = pool[Math.floor(Math.random() * pool.length)]; lastJob = job;
       phase = 'walk'; a.pose = null; a.walkTo(job.at[0], job.at[1]).then(() => {
         if (job && phase === 'walk') { phase = 'work'; a.dir = job.dir; until = performance.now() + 7000 + Math.random() * 7000; swapAt = 0; }
       });

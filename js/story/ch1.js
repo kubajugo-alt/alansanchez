@@ -824,9 +824,8 @@
     await S.ch1End();
   };
   S.talkAmalia = async function () {
-    if (F().ch >= 5) return say('amalia_alone');
-    await say('amalia_hello');
-    if (!F().amalia_hello_2) { F().amalia_hello_2 = true; await say('amalia_hello_2'); } // the first time only
+    if (F().ch >= 5) return S.done(); // (she said it as he came in)
+    if (!F().amalia_hello_2) { F().amalia_hello_2 = true; await say('amalia_hello'); await say('amalia_hello_2'); } // the first time only
     await S.gossip('amalia');
     await G.dialog([
       { line: 'alan_ask_amalia_who', once: true, run: async () => {
@@ -982,6 +981,8 @@
   S.CORD_AT = { npc_phone_door1: [0.286, 0.176], npc_phone_door2: [0.306, 0.178], npc_phone_door3: [0.30, 0.157], npc_phone_door4: [0.306, 0.178], npc_phone_door_talk: [0.306, 0.178], npc_phone_door_blush: [0.315, 0.232], npc_phone_door_shock: [0.30, 0.24], npc_phone_door_embarrassed: [0.56, 0.52],
     npc_phone: [0.3088, 0.1887], npc_phone_b: [0.5327, 0.2045], npc_phone_blush: [0.3351, 0.2503], npc_phone_proud: [0.6652, 0.5268],
     pair_cop_chest: [0.2225, 0.3719], pair_cop_arm: [0.2154, 0.1873],
+    pair_lu_cop_in_chest_a01: [0.254, 0.223], pair_lu_cop_in_chest_a02: [0.239, 0.230], pair_lu_cop_in_chest_a03: [0.248, 0.280], pair_lu_cop_in_chest_a04: [0.225, 0.314], pair_lu_cop_in_chest_a05: [0.225, 0.332],
+    pair_lu_cop_in_chest_a06: [0.192, 0.351], pair_lu_cop_in_chest_a07: [0.208, 0.351], pair_lu_cop_in_chest_a08: [0.214, 0.353], pair_lu_cop_in_chest_a09: [0.214, 0.354],
     npc_phone_talk: [0.3088, 0.1887], npc_phone_b_talk: [0.5327, 0.2045], npc_phone_b2: [0.5327, 0.2045], npc_phone_b3: [0.5327, 0.2045] };
   // the frames between two of Teixeira's paintings: the receiver goes from one's place to the other's (told from his feet)
   S.cordFrames = () => {
@@ -1030,7 +1031,9 @@
   };
   S.copCord = function (g, a) {
     const end = S.cordEnd(a); if (!end) return;
-    const [x0, y0] = S.CORD_DESK[S.CORD_DESK.length - 1], [x1, y1] = end;
+    // it meets the cord on the desk at the desk's corner, or, when he stands in front of the corner, where that cord goes behind him
+    let [x0, y0] = S.CORD_DESK[S.CORD_DESK.length - 1]; const [x1, y1] = end;
+    for (let i = 0; i < 20 && x0 > 846 && a.opaqueAt(x0, y0); i++) x0 -= 4;
     // slack: the cord drops from the receiver in a loose hanging loop, then climbs to the desk's corner
     const drop = Math.max(40, Math.min(150, (y0 - y1) * 0.9 + 40));
     const c1 = [x1 - (x1 - x0) * 0.1, y1 + drop], c2 = [x0 + (x1 - x0) * 0.15, y0 + 30];

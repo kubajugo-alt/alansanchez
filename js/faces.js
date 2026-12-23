@@ -15832,6 +15832,27 @@ window.FACES = {
   ],
   "ok": true
  },
+ "npc_mender1_turned": {
+  "box": [
+   115,
+   41,
+   69,
+   128
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "half",
+   "closed"
+  ],
+  "ok": true
+ },
  "npc_mender2": {
   "box": [
    121,

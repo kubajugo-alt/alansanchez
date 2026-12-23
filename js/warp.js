@@ -5,7 +5,7 @@ window.Warp = (function () {
   const COLS = 10, ROWS = 26;
   let cv = null, gl = null, prog = null, pbuf, tbuf, ibuf, tex, uRes, nIdx = 0, ready = false, failed = false;
   let pos = null, uv = null, U = {};
-  let small = null, blur = null, qbuf = null, scr1 = null, scr2 = null, shared = null; // the figure's shape (SHAPE below)
+  let small = null, blurX = null, blurY = null, qbuf = null, scr1 = null, scr2 = null, shared = null; // the figure's shape (SHAPE below)
   // Lighting for painted figures: a surface direction is read off the silhouette, softened (the slope of the outline
   // blurred at two sizes, SHAPE below: the narrow one rounds the edges off, the wide one the whole body), then each
   // light shades the side facing it in its own colour, catches the rim when it's behind, and the room colour and fog
@@ -43,13 +43,17 @@ window.Warp = (function () {
   const SMALL = HP + 'varying vec2 v;uniform sampler2D s;uniform vec2 uT,uN,uS;uniform float uC;void main(){' + // uT texture px, uN cells, uS picture px
     'vec2 p=(v*uN-' + PADC + '.0)*uC;float a=0.0;for(int j=0;j<4;j++)for(int i=0;i<4;i++){vec2 q=p+(vec2(float(i),float(j))-1.5)*0.25*uC;' +
     'vec2 k=step(vec2(0.0),q)*step(q,uS);a+=texture2D(s,q/uT).a*k.x*k.y;}gl_FragColor=vec4(a/16.0);}';
-  const BLUR = HP + 'varying vec2 v;uniform sampler2D s;uniform vec2 uD;uniform float uV;void main(){vec4 o=vec4(0.0);vec4 w=vec4(0.0);for(int i=-7;i<=7;i++){float f=float(i);' +
-    'float x1=f*0.8,x2=f*2.3;float g1=exp(-x1*x1/' + (2 * S1 * S1).toFixed(2) + '),g2=exp(-x2*x2/' + (2 * S2 * S2).toFixed(2) + ');' +
-    'vec4 a=texture2D(s,v+uD*x1),b=texture2D(s,v+uD*x2);w.xy+=vec2(g1,g2);w.zw+=vec2(g1*abs(x1),g2*abs(x2))*0.5;' +
-    // across: the outline -> (blurred, slope) at each size; down: -> (slope across, slope down) at each size
-    'if(uV<0.5)o+=vec4(a.a*g1,a.a*g1*x1,b.a*g2,b.a*g2*x2);else o+=vec4((a.y-0.502)*g1,a.x*g1*x1,(b.w-0.502)*g2,b.z*g2*x2);}' +
-    'if(uV<0.5)gl_FragColor=vec4(o.x/w.x,o.y/w.z*0.5+0.502,o.z/w.y,o.w/w.w*0.5+0.502);' +
-    'else gl_FragColor=vec4(o.x/w.x+0.502,o.y/w.z*0.5+0.502,o.z/w.y+0.502,o.w/w.w*0.5+0.502);}';
+  // (one line per reading, its weights worked out here: no exp() on the GPU)
+  const BLUR = (() => {
+    const f = n => n.toFixed(5), T = []; let w1 = 0, w2 = 0, d1 = 0, d2 = 0;
+    for (let i = -6; i <= 6; i++) { const a = i * 0.9, b = i * 2.7, x = Math.exp(-a * a / (2 * S1 * S1)), y = Math.exp(-b * b / (2 * S2 * S2)); T.push([a, b, x, y]); w1 += x; w2 += y; d1 += x * Math.abs(a) / 2; d2 += y * Math.abs(b) / 2; }
+    const pass = down => T.map(([a, b, x, y]) => `a=texture2D(s,v+uD*${f(a)});b=texture2D(s,v+uD*${f(b)});` + (down
+      ? `o+=vec4((a.y-0.502)*${f(x / w1)},a.x*${f(x * a / d1)},(b.w-0.502)*${f(y / w2)},b.z*${f(y * b / d2)});`   // -> slope across, slope down, at each size
+      : `o+=vec4(a.a*${f(x / w1)},a.a*${f(x * a / d1)},b.a*${f(y / w2)},b.a*${f(y * b / d2)});`)).join('');       // the outline -> blurred, slope, at each size
+    const src = down => HP + 'varying vec2 v;uniform sampler2D s;uniform vec2 uD;void main(){vec4 o=vec4(0.0),a,b;' + pass(down) + (down
+      ? 'gl_FragColor=vec4(o.x,o.y*0.5,o.z,o.w*0.5)+0.502;}' : 'gl_FragColor=vec4(o.x,o.y*0.5+0.502,o.z,o.w*0.5+0.502);}');
+    return [src(false), src(true)];
+  })();
   function sh(type, src) {
     const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
@@ -80,7 +84,7 @@ window.Warp = (function () {
       };
       const QUAD = 'attribute vec2 p;varying vec2 v;void main(){v=p*0.5+0.5;gl_Position=vec4(p,0.0,1.0);}';
       const loc = (p, ...n) => Object.assign({ p }, ...n.map(k => ({ [k]: gl.getUniformLocation(p, k) })));
-      small = loc(link(QUAD, SMALL), 'uT', 'uN', 'uS', 'uC'); blur = loc(link(QUAD, BLUR), 'uD', 'uV');
+      small = loc(link(QUAD, SMALL), 'uT', 'uN', 'uS', 'uC'); blurX = loc(link(QUAD, BLUR[0]), 'uD'); blurY = loc(link(QUAD, BLUR[1]), 'uD');
       qbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, qbuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
       scr1 = null; scr2 = null; shared = null;
       prog = link('attribute vec2 p;attribute vec2 t;uniform vec2 r;varying vec2 v;void main(){v=t;gl_Position=vec4(p.x/r.x*2.0-1.0,1.0-p.y/r.y*2.0,0.0,1.0);}', FS);
@@ -134,13 +138,13 @@ window.Warp = (function () {
   }
   // the shape of the picture in srcTex (tw x th px, the figure within sw x sh, fig px tall) into t; made once per picture
   function shapeOf(t, srcTex, tw, th, sw, sh, fig) {
-    const c = Math.max(1, fig * CELL), cells = v => Math.min(512, Math.ceil((v / c + 2 * PADC) / 16) * 16), w = cells(sw), h = cells(sh); // (sixteens: few new sizes)
+    const c = Math.max(1, fig * CELL), cells = v => Math.min(512, Math.ceil((v / c + 2 * PADC) / 8) * 8), w = cells(sw), h = cells(sh); // (eights: few new sizes)
     scr1 = target(scr1, w, h); scr2 = target(scr2, w, h); t = target(t, w, h);
     const step = (P, to, from) => { gl.useProgram(P.p); gl.bindFramebuffer(gl.FRAMEBUFFER, to.fb); gl.viewport(0, 0, to.w, to.h); gl.bindTexture(gl.TEXTURE_2D, from); };
     gl.bindBuffer(gl.ARRAY_BUFFER, qbuf); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     step(small, scr1, srcTex); gl.uniform2f(small.uT, tw, th); gl.uniform2f(small.uN, w, h); gl.uniform2f(small.uS, sw, sh); gl.uniform1f(small.uC, c); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    step(blur, scr2, scr1.tex); gl.uniform2f(blur.uD, 1 / w, 0); gl.uniform1f(blur.uV, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    step(blur, t, scr2.tex); gl.uniform2f(blur.uD, 0, 1 / h); gl.uniform1f(blur.uV, 1); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    step(blurX, scr2, scr1.tex); gl.uniform2f(blurX.uD, 1 / w, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    step(blurY, t, scr2.tex); gl.uniform2f(blurY.uD, 0, 1 / h); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     gl.bindBuffer(gl.ARRAY_BUFFER, pbuf); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.useProgram(prog); gl.bindTexture(gl.TEXTURE_2D, srcTex);
     t.map = [1 / (c * w), 1 / (c * h), PADC / w, PADC / h]; // picture px -> where to read it

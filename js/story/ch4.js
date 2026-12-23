@@ -69,7 +69,7 @@
         items: { tidecard: () => say('celeste_hint_ze'), any: 'alan_fail_06' } },
     ],
     ambient: [
-      { id: 'npc_mender1', name: 'Fisherman mending nets', frames: ['npc_mender1', 'npc_mender1_b'], talkFrames: ['npc_mender1_talk', 'npc_mender1'], talk: () => F().ze_saved ? say('mender1_after') : S.chat('chat_mender1', ['mender1_talk_1'], ['mender1_talk_2'])(), x: 650, y: 712, h: 290, look: 'alan_npc_menders', variantHold: [2.4, 3.6] },
+      { id: 'npc_mender1', at: [566, 712], face: 'e', poses: { turned: 'npc_mender1_turned' }, name: 'Fisherman mending nets', frames: ['npc_mender1', 'npc_mender1_b'], talkFrames: ['npc_mender1_talk', 'npc_mender1'], talk: () => F().ze_saved ? say('mender1_after') : S.chat('chat_mender1', ['mender1_talk_1'], ['mender1_talk_2'])(), x: 650, y: 712, h: 290, look: 'alan_npc_menders', variantHold: [2.4, 3.6] },
       { id: 'npc_mender2', dir: 'w', at: [744, 722], name: 'Fisherman mending nets', frames: ['npc_mender2', 'npc_mender2_b'], idleHold: [5, 11], variantHold: [2, 4], talkFrames: ['npc_mender2_talk', 'npc_mender2'], talk: () => F().ze_saved ? say('mender2_after') : S.chat('chat_mender2', ['mender2_talk_1', 'alan_mender2_1'], ['mender2_talk_2'])(), x: 835, y: 714, h: 292, look: 'alan_npc_menders' },
       { id: 'npc_fish', name: 'Fishwife', frames: ['npc_fish', 'npc_fish_b'], talkFrames: ['npc_fish_b', 'npc_fish'], talk: () => S.fishTalk(), x: 485, y: 592, h: 282, at: [598, 624], face: 'w', look: 'alan_npc_fish' }, // past the right end of her stall, across the crate from her
     ],
@@ -102,9 +102,10 @@
     await say('fish_remark');
     await G.wait(window.FAST ? 20 : 600);
     const m = G.npc('npc_mender1');
-    if (m) { m.def.flip = true; m.dir = 'w'; } // he turns on his crate to scold her
+    if (m) m.pose = 'turned'; // he turns his head to scold her (only the head: he stays on his crate, the net in his lap)
+    await G.wait(window.FAST ? 20 : 350);
     await say('mender1_shush');
-    if (m) { m.def.flip = false; m.dir = 'e'; }
+    if (m) m.pose = null;
     await say('fish_huff');
     await G.wait(window.FAST ? 20 : 900);
     if (m) { window.Engine.lastPartner = m; p.dir = m.x > p.x ? 'e' : 'w'; } // (his thanks are for the old man, not for her)

@@ -166,10 +166,9 @@
       const m = (L.ambient || 'rgb(255,255,255)').match(/\d+/g).map(Number);
       lg.globalCompositeOperation = 'multiply';
       lg.fillStyle = `rgb(${m.map(v => Math.round(v * level)).join(',')})`; lg.fillRect(0, 0, w, h);
-      lg.globalCompositeOperation = 'destination-in';
-      lg.drawImage(comp, 0, 0, w, h, 0, 0, w, h);
     }
-    lg.globalCompositeOperation = 'source-atop';
+    // light brightens the paint in its own colour (soft light), it isn't laid over it: a plain film greyed black hair and dark cloth
+    lg.globalCompositeOperation = 'soft-light';
     if (L.rim) { // soft, steady key light (daylight through a window, etc.)
       const side = L.rimSide || 1;
       const c = rgba(L.rim, 0.3), gr = lg.createLinearGradient(side > 0 ? w : 0, 0, side > 0 ? w * 0.3 : w * 0.7, 0);
@@ -183,9 +182,11 @@
       const n = Math.hypot(o.dx, o.dy) || 1, ux = o.dx / n, uy = o.dy / n;
       const r = figH * 0.3;
       const gr = lg.createLinearGradient(cx + ux * r, cy + uy * figH * 0.5, cx - ux * r * 0.5, cy - uy * figH * 0.25);
-      soften(gr, o.l.rgb, a);
+      soften(gr, o.l.rgb, Math.min(0.8, a * 1.7));
       lg.fillStyle = gr; lg.fillRect(0, 0, w, h);
     }
+    lg.globalCompositeOperation = 'destination-in'; lg.drawImage(comp, 0, 0, w, h, 0, 0, w, h); // (only on the figure)
+    lg.globalCompositeOperation = 'source-atop';
     if (L.fog) { lg.fillStyle = L.fog; lg.fillRect(0, 0, w, h); }
     lg.globalCompositeOperation = 'source-over';
     return litBuf;

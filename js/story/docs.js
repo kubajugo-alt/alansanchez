@@ -70,7 +70,7 @@
     const rows = S.tideRows().map((r, i) => `<tr><th>${i + 1}</th>${tideCells(r, i, F().ze_believes)}</tr>`).join('');
     await G.closeup([{ img: PAPER, cls: '', html: `<h3 style="font-family:'IM Fell English',serif">Viragens da maré</h3><table class="doc-table"><tr><th>dia</th><th colspan="4">turnings</th></tr>${rows}</table>
       <p class="doc-hand" style="margin-top:0.8em">The river keeps strange hours in fog. — F.</p>` }]);
-    if (!quiet) await say('alan_look_tidecard');
+    if (!quiet && !F().tidecard_looked) { F().tidecard_looked = true; await say('alan_look_tidecard'); }
   };
 
   S.readList = () => G.closeup([{ img: PAPER, cls: 'doc-hand', html: `<p>&nbsp;</p><p>Ferreira</p><p>Bastos</p><p>Coutinho</p><p>Sanches</p><p style="text-align:right;font-size:0.8em">— if anything happens to me —</p>` }]);

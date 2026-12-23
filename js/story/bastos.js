@@ -250,10 +250,12 @@
     ['renounce', 'A baptism is undone by renouncing. The bell itself must take it back.'],
     ['collector', 'A “collector” gave Bastos a tile the morning he died. He hid his last tape from him in Iemanjá’s boat. His last words: find the Sanches boy. The bell must say no.'],
   ];
+  let seaAt = -1e9;
   S.sea = function (key) {
     const L = F().sea || (F().sea = []);
     if (L.includes(key)) return;
-    L.push(key); G.toast('Notebook updated'); sfx('page');
+    L.push(key); G.toast('Notebook updated'); if (performance.now() - seaAt > 1500) sfx('page'); // (two pages at once: one rustle)
+    seaAt = performance.now();
   };
   S.seaPages = () => (F().sea || []).length ? S.listPages('The Sea', SEA.filter(([k]) => F().sea.includes(k)), 3) : [];
 

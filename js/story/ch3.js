@@ -39,7 +39,7 @@
     },
     npcs: [
       { id: 'tomas', x: 640, y: 590, dir: 'w', loop: 'sweep', name: 'Father Tomás', look: 'narr_look_tomas', talk: () => S.talkTomas(),
-        items: { file55: () => say('alan_ask_tomas_1955', 'tomas_notyet'), ledger: () => say('tomas_stone'), brotherhood_charter: () => S.tomasCharter(), any: 'alan_fail_07' } },
+        items: { file55: () => S.tomasOnce('1955', 'alan_ask_tomas_1955', 'tomas_notyet'), ledger: () => S.tomasOnce('stone', 'tomas_stone'), brotherhood_charter: () => S.tomasCharter(), any: 'alan_fail_07' } },
       { id: 'ines', x: 1000, y: 652, dir: 'w', name: 'Inês', look: 'narr_look_ines', when: () => !!F().dawn }, // the tenth morning: she came up with him
     ],
     ambient: [
@@ -108,8 +108,10 @@
     await say('tomas_godparents'); S.lore && S.lore('godparents');
     F().heard_bells = true; S.loreOrder && S.loreOrder();
   };
+  // asked by showing him something or in words: the same answer isn't given twice
+  S.tomasOnce = (k, ...lines) => { const f = 'tomas_said_' + k; if (F()[f]) return S.done(); F()[f] = true; return say(...lines); };
   S.talkTomas = async function () {
-    await say('tomas_hello');
+    if (!F().tomas_met) { F().tomas_met = true; await say('tomas_hello'); } // the first time only
     if (S.gossip) await S.gossip('tomas');
     await G.dialog([
       // with the charter in his pocket Alan can just ask; the charter comes out first
@@ -121,9 +123,9 @@
       { label: 'And the nine days?', once: true, when: () => F().heard_bells, run: async () => { await say('tomas_novena'); await joke('alan_novena'); } },
       { line: 'alan_ask_carmo', once: true, run: () => say('tomas_carmo') },
       { line: 'alan_ask_founders', once: true, run: async () => { await say('tomas_founders'); await joke('alan_twice'); } },
-      { line: 'alan_ask_stone', once: true, run: () => say('tomas_stone') },
+      { line: 'alan_ask_stone', once: true, when: () => !F().tomas_said_stone, run: () => S.tomasOnce('stone', 'tomas_stone') },
       { line: 'alan_ninth', once: true, run: () => say('tomas_iknow') },
-      { line: 'alan_ask_tomas_1955', once: true, when: () => G.has('file55') || F().knows_1955_boy, run: () => say('tomas_notyet') },
+      { line: 'alan_ask_tomas_1955', once: true, when: () => (G.has('file55') || F().knows_1955_boy) && !F().tomas_said_1955, run: () => S.tomasOnce('1955', 'tomas_notyet') },
       { label: 'Goodbye.', bye: true, run: () => say('tomas_bye') },
     ]);
   };

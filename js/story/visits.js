@@ -210,6 +210,7 @@
     await G.player.walkTo(716, 618); // in from the street, out of the doorway
     if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(Object.keys(window.SPRITES).filter(k => (who === 'cop' ? /^cop_(walk6_|visit)/ : /^guitar_(walk6_|visit)/).test(k)).map(k => 'spr:' + k));
     visitor = who; G.refreshNpcs();
+    { const i = G.npc('ines'); if (i && !window.FAST && Math.hypot(i.x - 610, i.y - 590) > 12) { i.pose = null; await i.walkTo(610, 590); i.dir = 'e'; } } // from her work to her own place, clear of Alan
     G.player.dir = 'e';
     // in from the door side, a few steps across the front of the counter to the rug
     const v = G.npc(who === 'cop' ? 'npc_phone' : 'npc_guitar');
@@ -602,8 +603,8 @@
   const sheetHere = () => F().lyrics_on_stool && !G.has('lyrics_sheet') && !F().lyrics_taken;
   ROOMS.shop.hotspots.push({ name: "Duarte's lyrics", get rect() { const [x, y] = F().lyrics_at || [640, 640]; return [x - 40, y - 30, 80, 40]; },
     get at() { const [x, y] = F().lyrics_at || [640, 640]; return [x + 70, Math.min(y + 10, 650)]; }, when: sheetHere,
-    look: () => say('duarte_lyrics_stool'),
-    take: async () => { F().lyrics_taken = true; give('lyrics_sheet'); await S.readLyrics(); } });
+    look: () => S.takeLyrics(), take: () => S.takeLyrics() });
+  S.takeLyrics = async () => { F().lyrics_taken = true; give('lyrics_sheet'); await S.readLyrics(); }; // (looking at it is reading it)
   const prevAnim = ROOMS.shop.anim;
   ROOMS.shop.anim = function (g, t) {
     if (prevAnim) prevAnim.call(this, g, t);
