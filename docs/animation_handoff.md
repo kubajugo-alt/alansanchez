@@ -2102,6 +2102,24 @@ session lived in the session's scratchpad and are gone; everything that matters 
      - A loop returning to its start used to show the old water for a frame or two: the last frame is held (`S.seaFrame`).
    - **The museum's model ship** stood through its glass lid (the user saw it): the ship repainted smaller inside the case (Canva), only the inside of the case and the strip of wall over it set into `art/bg/se_museum.jpg` and `bg2x`.
    - **The Sé's pin** goes dark in Chapter V too: on the last night only the Carmo is lit.
+   - **Light on the figures** (`js/warp.js`, `lights.js`, `actor.js`, `render.js`): the edge light follows a blurred outline and takes the paint's own colour, so it fades
+     instead of ending in a line; shadows ease; "Visual effects: Light" brightens rather than covers.
+   - **From the facing and flicker agents:** the old mender turns only his head to Rosa (`npc_mender1_turned`); Inês's work never puts her on top of Alan; Teixeira's
+     cord ends at the receiver in every pose of the pair; second talks with Amália, Tomás, the lyrics sheet, the tide card and the washers no longer repeat. An
+     in-between frame let go for memory while its run plays is passed over (a washerwoman vanished for half a second on a phone).
+   - **From the gates agent:** people in an open doorway or the hatch are drawn at last (`drawInDoor`, doors.js: `draw()` did nothing while `visible` was false, and
+     parallax painted over them) and go through it back or front on (`faceWalk`); a new room never opens on the last one's painting (`Parallax.draw(…, 'now')`);
+     the banker's lamp goes out and the answering machine blinks (the desk's and the counter's cut-outs covered both: `draw` on the occluder); the cat takes a click
+     over his whole width (`hitW`); one cord on the quay telephone; no magnifier on the desk at night once Alan has it (`shop_night_nomag.webp`); the locked door and
+     the telephone in Chapter V name what is really owed; Ferreira's map label no longer lies over the Sé.
+   - **Eleven points from an outside playthrough** (`docs/qa/external_2026-12-23/`, of the version live then): the bell's marks win over Alan standing in front of
+     them (a small target that takes the item in hand); the countdown goes when the ritual ends (`S.dawn`); the harbour clock tells the story's time
+     (`S.harbourClock`, `cais_dial.webp`: the dial without its painted hands) and so does the map; no doubled figures with "Visual effects: Light" (`FLAT_XF`); a wrong
+     move at Bastos's recorder leaves it open; the shelf's pictures load as Alan comes into the flat; the ledger's cipher keeps its words whole; Celeste's sheet is
+     marked on the cloth (`mark`); a song says it can be ended with a click; the menu reads "Visual effects: Full/Light", "Music: On/Off", "Voices: On/Off".
+     Lacerda's tagged clocks were already right (above).
+   - `alan_tide_card` (never spoken) is gone, with its recording. `scripts/room_objects.py` run again would bring back the old sizes in the bookshop.
+   - **Checked:** validator 0 errors in both games, unit tests 69/69 in both; doors, hatch, clock, lamp, map, recorder, cord and the finale seen in the browser. The full playthrough and the smoke test were still running when this was written.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

@@ -2355,3 +2355,6 @@ the Sea, one glimpse only, no line gives it a voice; the Sea is never funny.
 172. **Engine files synced from Game I** (2026-12-23, Game I's entry 113). `js/engine/actor.js` (a talk loop uses only the paintings that have mouths),
    `faces.js` and `speech.js` (the speaker's mouths are asked for before the line starts). Not deployed. **Checked:** validator 0 errors, unit tests 69/69, smoke all pass.
    Later the same day, again from Game I (its entry 114): `faces.js` moves a singer's mouth to a recorded song (`actor.sings`); Game II sets it nowhere.
+   Later the same day, again from Game I (its entry 115): softer light on the figures (`warp.js`, `lights.js`, `actor.js`, `render.js`), no doubled figures without the
+   mesh warp, no frame of the last room's painting on entering another (`parallax.js`, `render.js`), a small target that takes the item in hand wins over the player
+   (`input.js`), "Visual effects", "Music" and "Voices" say On, Off, Full or Light in the menu (`saves.js`), a song says it can be ended with a click (`speech.js`).

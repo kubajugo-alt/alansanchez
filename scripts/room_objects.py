@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# NOTE: the bookshop's till, telephone and sideboard things were brought to scale after this script (handoff entry 115): running
+# it again would bring the old sizes back.
 # Objects swapped inside the room paintings (the user, 2026-12-23): the police typewriter turned to its typist, the
 # desk phone without its receiver (layer), a smaller till facing the shopkeeper, an open payphone on the quay, the Sé
 # stair without its chain (layer), a smaller music box at Lacerda's, the sea-monster panel built into the bookshop's
