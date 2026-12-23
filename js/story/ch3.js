@@ -141,8 +141,8 @@
       const m = document.getElementById('cipher');
       let k = 0;
       const upd = () => {
-        m.querySelector('.outer').textContent = ABC;
-        m.querySelector('.inner').textContent = shift(ABC, k);
+        m.querySelector('.outer').textContent = shift(ABC, (26 - k) % 26); // the outer ring turns, the inner stands still
+        m.querySelector('.inner').textContent = ABC;
         m.querySelector('.ct').textContent = CIPHER;
         m.querySelector('.pt').textContent = shift(CIPHER, -k);
         m.querySelector('.shift').textContent = '';
@@ -243,7 +243,7 @@
       // the bells last, so they win over the louvres and ropes behind them
       ...BELLS.map(b => ({ name: b.name, rect: b.rect, at: b.at, face: 'n', look: 'narr_look_bell_tower', use: 'alan_rope',
         items: { magnifier: async () => {
-          await S.showBellMark(b.text);
+          await S.showBellMark(b.text, b.id);
           F()['bell_' + b.id] = true;
           await posed('write', () => b.joke ? joke(b.line) : say(b.line));
           if (BELLS.every(x => F()['bell_' + x.id]) && !F().founder_order) await S.orderKnown();

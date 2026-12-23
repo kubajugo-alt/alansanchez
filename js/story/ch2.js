@@ -859,5 +859,6 @@
     await say('ines_pull', 'ines_tenth'); await joke('alan_tenth');
     await G.say('narr_ch2_end', { offscreen: true });
     await S.chapter(3, 'narr_ch3_card');
+    await say('alan_time_3');
   };
 })();

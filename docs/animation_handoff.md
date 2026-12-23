@@ -2119,7 +2119,17 @@ session lived in the session's scratchpad and are gone; everything that matters 
      marked on the cloth (`mark`); a song says it can be ended with a click; the menu reads "Visual effects: Full/Light", "Music: On/Off", "Voices: On/Off".
      Lacerda's tagged clocks were already right (above).
    - `alan_tide_card` (never spoken) is gone, with its recording. `scripts/room_objects.py` run again would bring back the old sizes in the bookshop.
-   - **Checked:** validator 0 errors in both games, unit tests 69/69 in both; doors, hatch, clock, lamp, map, recorder, cord and the finale seen in the browser. The full playthrough and the smoke test were still running when this was written.
+   - **Checked:** validator 0 errors in both games, unit tests 69/69 in both; doors, hatch, clock, lamp, map, recorder, cord and the finale seen in the browser. The first runs caught an error of this entry's own (the answering machine's light read `E`, not in scope in `ch1.js`), fixed; then the full playthrough won (147 steps), smoke 43 scenes passed, `story_hints` clean (it needs port 8098).
+116. **Eight small fixes** (2026-12-23, the user: "Add the small fixes to this deploy, all except 9"; nine suggestions of mine, the ninth being screen reader support).
+   - **What moves time on:** Alan says it at the start of Chapter II (`alan_time_2`) and III (`alan_time_3`); IV already has `ines_time`, V its clock.
+   - **The two tongues:** a notebook page from `knows_twin` on, which says where each one is now (`js/story/docs.js`).
+   - **Hints that came too early:** `alan_use_glass0` before Chapter III, `alan_use_matches0` before Ferreira's shop has been seen.
+   - **The blue tile** is a bell in the waves everywhere: the icon, and on Zé's bunk a layer over the painted flower (`art/layers/cabin_belltile.webp`; the painting is unchanged). In the bag he says `alan_look_bunktile`.
+   - **Keys:** `bkey` and `ckey` have icons of their own. **Bells:** a close-up each (`close_bell_<id>.jpg`; Coutinho's is the old picture).
+   - **The weeping stone:** the outer ring turns, as Alan says; the pairs of letters are the same as before (`js/story/ch3.js`).
+   - **The map on the last night:** `art/bg/map_night.jpg` + 2x, made from the day map (same drawing, median shift 1 px), used from Chapter V; the river's day film is off then.
+   - Pictures: Higgsfield, seven edits at 1.5 credits. Five lines recorded (about 230 credits).
+   - **Checked:** all of it seen in the browser, the validator and unit tests; by the user's wish no further full playthrough.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

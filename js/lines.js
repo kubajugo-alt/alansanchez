@@ -283,6 +283,8 @@ window.LINES = {
   narr_ch2_end: ['narr', "He knew when they died. He knew his grandfather had been there before. What he did not know was what Joaquim had carried up out of the dark, or why he had never put it down."],
 
   // ================================================================ CHAPTER III: THE WEEPING STONE
+  alan_time_2: ['alan', "Half past one already. Walking around costs me nothing. It's the answers that take an hour or two each."],
+  alan_time_3: ['alan', "[quietly] Half past three. One more truth, two more hours gone. The river can afford it. We can't."],
   narr_ch3_card: ['narr', "The Carmo had lost its roof in seventeen fifty-five and never asked for it back. Some buildings, like some men, prefer to see the sky they are afraid of."],
   alan_enter_carmo: ['alan', "No roof. Father Tomás must love an open plan."],
   narr_look_convent: ['narr', "The Convento do Carmo. The earthquake of seventeen fifty-five tore off its roof, and Lisbon never put it back. Now the fog fills the nave where the faithful used to."],
@@ -701,8 +703,10 @@ window.LINES = {
   alan_use_ledger3: ['alan', "Four families. The paper has said all it's going to say. The rest is up to whoever's left."],
   alan_use_magnifier: ['alan', "For small print. In my experience, the small print is where they put the truth."],
   alan_use_ginja: ['alan', "Two glasses. One of them is clearly meant for somebody with a better voice than mine."],
+  alan_use_matches0: ['alan', "[dry] Eleven chances to see what I'm doing. I've had worse odds."],
   alan_use_matches: ['alan', "Good for one dark room. I seem to be collecting those."],
   alan_use_holywater: ['alan', "Blessed, and wet. There must be something in this city that needs washing."],
+  alan_use_glass0: ['alan', "[dry] An empty glass. It'll come in useful. Things do, if you never wash them up."],
   alan_use_glass: ['alan', "An empty glass is only waiting. Tavern, church, it isn't fussy who fills it."],
   alan_use_coffee: ['alan', "Nobody could drink this. But I wonder what it would do to something that's stuck."],
   alan_use_file55: ['alan', "Two dead, and a witness without a name. A boy, then. Somebody's grandmother would remember a boy."],
@@ -866,6 +870,7 @@ window.LINES = {
   washer2_bath_2: ['washer2', "[wheezing] Come back on Thursday, menino. Thursday we do the big sheets!"],
   alan_washers_2: ['alan', "[flustered, retreating] Thursday. Right. I have to go and... alphabetise something."],
   washer2_bath_3: ['washer2', "[giggling] Thursday, menino! Bring the aqueduct!"],
+  alan_look_bunktile: ['alan', "[quietly] A bell in the waves, blue on white. It's soaked through one pocket already, and it isn't any drier."],
   alan_tile_pocket: ['alan', "The tile's in my pocket. The bunk is merely damp now. Like most of my poetry."],
 
   // ============================================ longer flirts, the visits, upstairs

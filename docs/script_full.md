@@ -182,6 +182,7 @@ Lines marked † are not referenced by name in the story code: some are built fr
 # CHAPTER II: THE UNEXPLAINED DRAWER
 
 - **Narrator** (narr_ch2_card): There is a drawer in every city that will not close. In Lisbon it was on the second floor of the Judiciária, and it had been open for forty years.
+- **Alan** (alan_time_2): Half past one already. Walking around costs me nothing. It's the answers that take an hour or two each.
 - **Alan** (alan_ask_1955): What happened in nineteen fifty-five?
 - **Rui** (rui_1955): Fifty-five? Before my time. [pause] But if it's in this building, it's in that drawer.
 - **Rui** (rui_drawer_crowbars): Bottom one. It's stood an inch open since before I joined the force. Crowbars, carpenters, once a priest. Nothing.
@@ -260,6 +261,7 @@ Lines marked † are not referenced by name in the story code: some are built fr
 # CHAPTER III: THE WEEPING STONE
 
 - **Narrator** (narr_ch3_card): The Carmo had lost its roof in seventeen fifty-five and never asked for it back. Some buildings, like some men, prefer to see the sky they are afraid of.
+- **Alan** (alan_time_3): Half past three. One more truth, two more hours gone. The river can afford it. We can't.
 - **Alan** (alan_enter_carmo): No roof. Father Tomás must love an open plan.
 - **Narrator** (narr_look_convent): The Convento do Carmo. The earthquake of seventeen fifty-five tore off its roof, and Lisbon never put it back. Now the fog fills the nave where the faithful used to.
 - **Narrator** (narr_look_stone): A carved stone set into the wall, crusted thick with white salt, as if it has been weeping for a very long time.
@@ -448,6 +450,7 @@ Lines marked † are not referenced by name in the story code: some are built fr
 
 - **Narrator** (narr_look_cabin): A cabin the size of a confession box. A photograph of a woman is nailed above the bunk.
 - **Narrator** (narr_look_maria): Maria Coutinho, laughing at whoever held the camera, a basket of sardines on her hip.
+- **Alan** (alan_look_bunktile): A bell in the waves, blue on white. It's soaked through one pocket already, and it isn't any drier.
 - **Narrator** (narr_look_bunktile): A blue tile on a soaked blanket. The puddle around it is spreading. Uphill.
 - **Alan** (alan_take_tile): Cold, wet and heavier than it should be. Like my last relationship.
 - **Alan** (alan_hammer): [strains] It bounced. Like hitting the sea.
@@ -713,8 +716,10 @@ Lines marked † are not referenced by name in the story code: some are built fr
 - **Alan** (alan_use_ledger3): Four families. The paper has said all it's going to say. The rest is up to whoever's left.
 - **Alan** (alan_use_magnifier): For small print. In my experience, the small print is where they put the truth.
 - **Alan** (alan_use_ginja): Two glasses. One of them is clearly meant for somebody with a better voice than mine.
+- **Alan** (alan_use_matches0): Eleven chances to see what I'm doing. I've had worse odds.
 - **Alan** (alan_use_matches): Good for one dark room. I seem to be collecting those.
 - **Alan** (alan_use_holywater): Blessed, and wet. There must be something in this city that needs washing.
+- **Alan** (alan_use_glass0): An empty glass. It'll come in useful. Things do, if you never wash them up.
 - **Alan** (alan_use_glass): An empty glass is only waiting. Tavern, church, it isn't fussy who fills it.
 - **Alan** (alan_use_coffee): Nobody could drink this. But I wonder what it would do to something that's stuck.
 - **Alan** (alan_use_file55): Two dead, and a witness without a name. A boy, then. Somebody's grandmother would remember a boy.

@@ -299,6 +299,7 @@
     name: 'The cabin', bg: 'cabin',
     sway: t => Math.sin(t * 0.7) * 0.0025 + Math.sin(t * 0.31 + 1) * 0.001, // below decks, the same swell, gentler
     layers: [{ img: 'cabin_notile', x: 0, y: 0, full: true, when: () => F().ze_saved || F().tile_held },
+      { img: 'cabin_belltile', x: 1101, y: 487, k: 0.5, when: () => !F().ze_saved && !F().tile_held }, // the tile's own drawing, a bell in the waves, on the painted tile
       // the lantern swings against the roll, its flame with it (scripts/repaint_install.py)
       { img: 'cabin_lantern_under', x: 190, y: 152, k: 0.5 },
       { img: 'cabin_lantern', x: 197, y: 160, k: 0.5, pivot: [221, 163], swing: t => -2 * Math.sin(t * 0.7), over: (g, t) => FX.flame(g, t, 221, 234, 10, 4) }],

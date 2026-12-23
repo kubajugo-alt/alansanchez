@@ -465,14 +465,15 @@
 
   // ================================================================ MAP
   ROOMS.map = {
-    name: 'Lisbon', bg: 'map', parallax: false, player: false, vignette: 0.3, noSave: true,
+    name: 'Lisbon', bg: 'map', bgs: ['map_night'], bgFn: () => F().ch >= 5 ? 'map_night' : 'map', parallax: false, player: false, vignette: 0.3, noSave: true,
     music: 'map_lisbon',
     anim(g, t) {
-      if (!S.seaLoop(g, 'map')) { // the river's loop, if it has one (js/story/sea.js; the map has no parallax, so it goes here), else the light below
+      const night = F().ch >= 5; // the last night: the same city, dark (art/bg/map_night)
+      if (night || !S.seaLoop(g, 'map')) { // the river's loop, if it has one (js/story/sea.js; the map has no parallax, so it goes here), else the light below
       g.save(); g.beginPath(); [[180, 610], [300, 580], [490, 555], [740, 535], [1000, 525], [1200, 475], [1210, 560], [1100, 640], [900, 672], [600, 680], [300, 662], [150, 620]].forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y));
-      g.clip(); g.globalAlpha = 0.5; FX.water(g, t * 0.5, 150, 480, 1060, 200, '230,240,250'); g.restore(); } // light on the river
-      FX.wisps(g, t, 449, 598, { n: 4, rise: 22, spread: 12, rgb: '235,235,230', a: 0.16, size: 5, speed: 0.25 }); // the steamer's funnel
-      FX.drawClouds(g, S.dayClouds, t, 4, 60, 0.15); // haze drifting over the city
+      g.clip(); g.globalAlpha = night ? 0.16 : 0.5; FX.water(g, t * 0.5, 150, 480, 1060, 200, night ? '170,190,225' : '230,240,250'); g.restore(); } // light on the river
+      FX.wisps(g, t, 449, 598, { n: 4, rise: 22, spread: 12, rgb: night ? '120,130,150' : '235,235,230', a: 0.16, size: 5, speed: 0.25 }); // the steamer's funnel
+      FX.drawClouds(g, S.dayClouds, t, 4, 60, night ? 0.04 : 0.15); // haze drifting over the city
       for (const m of S.PINS) {
         const open = m.open(), seen = F()['seen_' + m.id] || (m.waiting && m.waiting());
         if (!open && !seen) continue;
@@ -489,7 +490,7 @@
       }
       if (F().clock) {
         g.font = "700 26px 'Cinzel', serif";
-        g.fillStyle = 'rgba(40,24,10,0.85)';
+        g.fillStyle = night ? 'rgba(236,214,170,0.9)' : 'rgba(40,24,10,0.85)';
         g.textAlign = 'right';
         g.fillText(F().clock, 1240, 690);
         g.textAlign = 'left';
@@ -1082,5 +1083,6 @@
   S.ch1End = async function () {
     await G.say('narr_ch1_end', { offscreen: true });
     await S.chapter(2, 'narr_ch2_card');
+    await say('alan_time_2'); // what moves the clock on: the answers, not the walking
   };
 })();
