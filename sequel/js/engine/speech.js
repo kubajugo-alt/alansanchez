@@ -191,6 +191,7 @@
       }
     }, 120);
     const skip = () => { if (!over) song.stop(900); };
+    if (!window.FAST && E.toast) setTimeout(() => { if (!over) E.toast('Click to end the song'); }, 6500); // (once its title card has gone)
     E.skipFn = skip;
     if (window.FAST) song.stop(10);
     try { await song.ended; } finally {

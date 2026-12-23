@@ -15,7 +15,9 @@
 
   function targetAt(x, y) {
     if (!E.room) return null;
-    if (E.selItem && E.player.visible) {
+    // a small target that takes the item in hand wins over Alan standing in front of it, unless the item is for himself
+    const mine = (E.room.self && E.room.self.items) || {}, takes = h => E.selItem && h.items && h.items[E.selItem] && !mine[E.selItem] && E.hotArea(h) < 5000;
+    if (E.selItem && E.player.visible && !(E.room.hotspots || []).some(h => (!h.when || h.when()) && takes(h) && E.hitShape(h, x, y))) {
       const b = E.player.bbox();
       if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) return { kind: 'self', def: { name: 'Alan', items: (E.room.self && E.room.self.items) || {} } };
     }
@@ -113,7 +115,8 @@
     for (const h of (E.room.hotspots || [])) {
       if (h.when && !h.when()) continue;
       let x, y;
-      if (h.rect) { x = h.rect[0] + h.rect[2] / 2; y = h.rect[1] + h.rect[3] / 2; }
+      if (h.mark) [x, y] = h.mark; // (the thing itself, when the area round it is wider)
+      else if (h.rect) { x = h.rect[0] + h.rect[2] / 2; y = h.rect[1] + h.rect[3] / 2; }
       else if (h.poly) { x = h.poly.reduce((s, p) => s + p[0], 0) / h.poly.length; y = h.poly.reduce((s, p) => s + p[1], 0) / h.poly.length; }
       else continue;
       marks.push({ x, y, fx: h.at ? h.at[0] : x, fy: h.at ? h.at[1] : y, name: typeof h.name === 'function' ? h.name() : h.name, exit: !!h.exit });
@@ -139,7 +142,7 @@
     const out = [];
     for (const h of (E.room.hotspots || [])) {
       if (h.when && !h.when()) continue;
-      const c = h.rect ? [h.rect[0] + h.rect[2] / 2, h.rect[1] + h.rect[3] / 2] : h.poly ? [h.poly.reduce((s, p) => s + p[0], 0) / h.poly.length, h.poly.reduce((s, p) => s + p[1], 0) / h.poly.length] : null;
+      const c = h.mark ? h.mark : h.rect ? [h.rect[0] + h.rect[2] / 2, h.rect[1] + h.rect[3] / 2] : h.poly ? [h.poly.reduce((s, p) => s + p[0], 0) / h.poly.length, h.poly.reduce((s, p) => s + p[1], 0) / h.poly.length] : null;
       if (c) out.push({ t: { kind: 'hot', def: h }, x: c[0], y: c[1] });
     }
     for (const a of E.npcs) if (a.visible && a.def && a.def.name) out.push({ t: { kind: 'npc', actor: a, def: a.def }, x: a.x, y: a.y - a.height() * 0.55 });

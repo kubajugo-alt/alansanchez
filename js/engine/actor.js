@@ -40,7 +40,7 @@
   const PAIR_FADE = 0.25;       // into and out of a combined sprite (Alan with someone): a 250 ms cross-fade
   const PAIR_STEP = 0.16;       // one pair painting to the next (an unbutton, a kiss): a quick dissolve
   const canMorph = () => !!(window.Warp && window.WARP !== false && !window.FAST && Warp.ok); // the mesh warp is running
-  const XFADE_SHORT = 0.1;
+  const XFADE_SHORT = 0.1, FLAT_XF = 0.06;
   // Walking (the walk lab, ?scene=walklab, compares the settings; window.WALK overrides them):
   //   lock    how much of the planted foot's slide is taken out: while a walk frame is up the figure is drawn where it
   //           stood when that frame began (1: the foot stays put, then the next frame steps on; 0: it glides)
@@ -95,6 +95,7 @@
     // round a corner or into place) doesn't turn him, it takes the facing of the next real leg, else keeps his own;
     // the front and back walks are for a long walk mostly up or down the room, never for a shuffle
     facingFor(hh, F) {
+      if (this.faceWalk) return this.faceWalk; // (through a doorway: his back, or his front, however short the step)
       const legs = [[this.x, this.y, this.target.x, this.target.y]];
       let q = [this.target.x, this.target.y];
       for (const p of (this.path || [])) { legs.push([q[0], q[1], p[0], p[1]]); q = p; }
@@ -375,6 +376,7 @@
         const fps = F.ibFps && (F.ibFps[this.settled + '>' + key] || F.ibFps[key + '>' + this.settled]);
         if (seq.length) { this.ibSeq = seq; this.ibI = 0; this.ibT = 0; this.ibTarget = key; this.ibStep = fps ? 1 / fps : IB_STEP; }
       }
+      while (this.ibSeq && this.ibI < this.ibSeq.length && !ok(this.ibSeq[this.ibI])) this.ibI++; // (let go for memory while the run played: past it, never an empty frame)
       if (this.ibSeq && this.ibI < this.ibSeq.length) return this.ibSeq[this.ibI];
       this.ibSeq = null; this.settled = key;
       return key;
@@ -433,7 +435,7 @@
       return v[Math.min(v.length - 1, Math.floor((1 - Math.max(0, this.idleT) / (this.idleDur || 1)) * v.length))];
     }
     bbox() {
-      const h = this.height(), w = h * 0.36;
+      const h = this.height(), w = (this.def && this.def.hitW) || h * 0.36; // (hitW: a figure wider than it is tall, the cat)
       return { x: this.x - w / 2, y: this.y - h, w, h };
     }
     // is the scene point on a painted (non-transparent) pixel of the current frame?
@@ -618,6 +620,7 @@
         // inside such a run, frame to frame: a fade of half a frame; into it and out of it, one frame
         const inRun = run && this.ibSeq && this.ibSeq.includes(key) && this.ibSeq.includes(this.prev);
         this.fadeDur = fadeTime({ run, similar, forced, inRun, flat, stepX, turned, edge, plain, via, walking: this.walking, runStep: this.runOn ? this.runStep : this.ibStep, xfNext: this.xfNext });
+        if (!forced && !window.FAST && !canMorph()) this.fadeDur = Math.min(this.fadeDur, FLAT_XF); // no warp to bend one into the other: hardly more than a cut, or two of him show
         this.xfNext = 0;
         this.fadeSim = !!similar;
         this.fadeHand = !!(forced || plain);

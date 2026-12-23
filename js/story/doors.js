@@ -101,11 +101,23 @@
     const sh = g.createLinearGradient(x0, 0, x0 + w, 0); // the reveal's shade at both sides
     sh.addColorStop(0, 'rgba(0,0,0,0.5)'); sh.addColorStop(0.16, 'rgba(0,0,0,0.06)'); sh.addColorStop(0.84, 'rgba(0,0,0,0.06)'); sh.addColorStop(1, 'rgba(0,0,0,0.5)');
     g.fillStyle = sh; g.fillRect(x0, y0, w, full - y0);
-    if (d.who) Object.getPrototypeOf(d.who).draw.call(d.who); // whoever is in the doorway, behind the leaf
     if (d.swing > 0) leaf(g, im, d, a);
     g.restore();
     if (d.swing < 0) leaf(g, im, d, a); // into the room: it swings clear of the frame
   }
+  // whoever is in the doorway: painted on the scene itself, over the room's painting (which parallax keeps on a canvas of
+  // its own), moved as the doorway's own depth moves, cut to the opening, and with a leaf that opens away again over them
+  const PXW = window.Parallax;
+  const atDepth = (g, x, y) => { if (PXW && PXW.active && E.room.depth) { const [sx, sy] = PXW.at(0, 0, x, y), [ox, oy] = PXW.unzoom(sx, sy); g.translate(ox, oy); } };
+  const drawWho = a => { a.visible = true; try { Object.getPrototypeOf(a).draw.call(a); } finally { a.visible = false; } };
+  function drawInDoor(g, d) {
+    if (!d.who) return;
+    g.save(); atDepth(g, d.inside[0], d.inside[1]); trace(g, d.clip); g.clip(); drawWho(d.who);
+    const im = G.bgImage(); if (d.swing > 0 && im) leaf(g, im, d, d.open * ease(d.k || 0));
+    g.restore();
+  }
+  const hookOver = (r, fn) => { const R = ROOMS[r], was = R.anim; R.anim = function (g, t) { if (was) was.call(R, g, t); fn(g, t); }; };
+  for (const r in S.DOORS) if (ROOMS[r]) hookOver(r, g => S.DOORS[r].forEach(d => drawInDoor(g, d)));
   // each room's doors, drawn straight onto its painting
   const hook = (r, fn) => { const R = ROOMS[r], was = R.animBack; R.animBack = function (g, t) { if (was) was.call(R, g, t); fn(g, t); }; };
   for (const r in S.DOORS) if (ROOMS[r]) hook(r, g => S.DOORS[r].forEach(d => drawDoor(g, d)));
@@ -142,9 +154,9 @@
       if (d.jamb != null) walled(a, d);
       for (const [x, y] of near) await go(x, y);
       if (d.jamb != null) await go(...d.inside);
-      else if (!cut()) { a.dir = ROOMS[E.room.id] && a.F && a.F.backWalk ? 'n' : a.dir; await go(...d.inside); a.visible = false; d.who = a; }
+      else if (!cut()) { if (a.F && a.F.backWalk) a.dir = a.faceWalk = 'n'; await go(...d.inside); a.visible = false; d.who = a; }
       if (!cut()) await swing(d, 0, 420);
-    } finally { a.visible = false; d.who = null; delete a.draw; if (cut()) { if (d.stop) d.stop(); } }
+    } finally { a.visible = false; d.who = null; a.faceWalk = null; delete a.draw; if (cut()) { if (d.stop) d.stop(); } }
     return true;
   };
   // ...and somebody comes in by one, as far as the last point of `way`
@@ -158,14 +170,16 @@
       sfx(opts.sound || soundOf(d)); await swing(d, 1, 460);
       d.who = null; a.visible = true;
       const near = d.after ? d.after.slice() : [d.at[d.at.length - 1]];
+      if (d.jamb == null && !d.after && a.F && a.F.frontWalk) a.faceWalk = 's';
       for (const [x, y] of near.reverse()) await a.walkTo(x, y);
+      a.faceWalk = null;
       if (d.jamb != null) await a.walkTo(...d.at[d.at.length - 2]);
       delete a.draw;
       const shut = swing(d, 0, 460);
       if (d.jump) { await a.walkTo(...d.jump); [a.x, a.y] = d.at[d.at.length - 1]; for (const p of d.at.slice(0, -1).reverse()) await a.walkTo(...p); }
       for (const p of way || []) await a.walkTo(...p);
       await shut;
-    } finally { d.who = null; a.visible = true; delete a.draw; }
+    } finally { d.who = null; a.visible = true; a.faceWalk = null; delete a.draw; }
     return true;
   };
 
@@ -199,8 +213,8 @@
     const v = E.IMG['lay:door_below']; if (v) g.drawImage(v, 440, 415, 240, 95); else { g.fillStyle = '#0a0705'; g.fillRect(440, 415, 240, 95); }
     g.restore();
     hatchLeaf(g, im, 'L', a); hatchLeaf(g, im, 'R', a);
-    if (H.who) { g.save(); inHatch(g); try { Object.getPrototypeOf(H.who).draw.call(H.who); } finally { g.restore(); } }
   });
+  if (ROOMS.boat) hookOver('boat', g => { if (!H.who) return; g.save(); atDepth(g, 568, 505); inHatch(g); try { drawWho(H.who); } finally { g.restore(); } });
   const slide = (ms, fn) => { const t0 = performance.now(); return new Promise(res => { const st = () => { const k = Math.min(1, (performance.now() - t0) / ms); fn(k); if (k < 1) requestAnimationFrame(st); else res(); }; st(); }); };
   S.hatch = (to, ms) => swing(H, to, ms == null ? 460 : ms);
   // down the ladder: over the front board, then out of sight behind it a rung at a time

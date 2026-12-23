@@ -224,7 +224,7 @@
         if (!bgc || bgc.width !== Math.round(W * RS)) { bgc = bgc || document.createElement('canvas'); bgc.width = Math.round(W * RS); bgc.height = Math.round(H * RS); bgKey = null; }
         // redrawn (and sent to the GPU) only when something in it moves or changes: a still room costs nothing
         const ls = (E.room.layers || []).filter(l => !l.when || l.when());
-        const key = E.room.id + '|' + curBg() + '|' + ls.map(l => l.img).join(','), live = !!E.room.animBack || ls.some(l => l.swing || l.bob || l.over) || key !== bgKey;
+        const key = E.room.id + '|' + curBg() + '|' + ls.map(l => l.img).join(','), live = !!E.room.animBack || ls.some(l => l.swing || l.bob || l.over) || key !== bgKey, now = key !== bgKey;
         if (live) {
           const x = bgc.getContext('2d'), im = IMG['bg:' + curBg()];
           x.setTransform(RS, 0, 0, RS, 0, 0); x.imageSmoothingQuality = 'high';
@@ -232,7 +232,7 @@
           if (E.room.animBack) E.room.animBack(x, E.time);
           drawLayers(false, x); bgKey = key;
         }
-        pc = Parallax.draw(bgc, dm, live);
+        pc = Parallax.draw(bgc, dm, now ? 'now' : live);
       }
       if (pc) g.drawImage(pc, 0, 0, W, H);
       else { drawBg(curBg()); if (E.room.animBack) E.room.animBack(g, E.time); drawLayers(false); }

@@ -527,7 +527,7 @@ Police tape, shutters down. Teixeira's key is used on arrival: **alan_ferreira_s
 
 3.  If Alan hasn't yet worked out the turnings: **alan_clock_puzzled** ("Why would a clockmaker care what the river's doing?"); if he has: **alan_clock_agrees** ("Ferreira worked it out too. He just ran out of time."). Either way, **alan_tide_today**: today's turnings are 18:25 and 00:35.
 
-**Puzzle II-E: the clockmaker's lock.** Ferreira's desk drawer has a four-dial lock. Every clock in the shop gives the combination: 0312. **alan_0312**: "The minute he died. The clocks have been telling everyone for days. Nobody asked them." Inside is the tide card, Ferreira's handwritten table of the turnings for the whole fog; Alan pockets it there and then (**alan_tide_card**).
+**Puzzle II-E: the clockmaker's lock.** Ferreira's desk drawer has a four-dial lock. Every clock in the shop gives the combination: 0312. **alan_0312**: "The minute he died. The clocks have been telling everyone for days. Nobody asked them." Inside is the tide card, Ferreira's handwritten table of the turnings for the whole fog; Alan pockets it there and then.
 
 **Free pickup:** the key board by the door has a hook tagged "Antig. L., vitrine (dup.)". Take the vitrine key. **alan_spare**: "Ferreira kept spares of everyone's locks. A clockmaker's revenge."
 
@@ -566,7 +566,6 @@ Inês pulls it together: the deaths follow the tide, Joaquim was in that cistern
 | alan_enter_ferreira  | Enter the workshop           | "Every clock stopped at the same minute. The only man in Lisbon who died on time."                    |
 | alan_lamp_lit        | Matches on oil lamp          | "Let there be light. Or a modest glow, like my career."                                               |
 | alan_clock_wound ★   | Key on tide clock            | "It's turning. First thing in this city that's turned on for me in years."                            |
-| alan_tide_card       | Take tide card               | "A tide table from a clockmaker. The only man in Lisbon who knew exactly when to come in."            |
 | alan_deduce          | Diário on the notebook       | "They don't die at night. They die when the river turns."                                             |
 
 ### Chapter II card

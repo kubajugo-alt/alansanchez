@@ -40,7 +40,7 @@
   const PAIR_FADE = 0.25;       // into and out of a combined sprite (Alan with someone): a 250 ms cross-fade
   const PAIR_STEP = 0.16;       // one pair painting to the next (an unbutton, a kiss): a quick dissolve
   const canMorph = () => !!(window.Warp && window.WARP !== false && !window.FAST && Warp.ok); // the mesh warp is running
-  const XFADE_SHORT = 0.1;
+  const XFADE_SHORT = 0.1, FLAT_XF = 0.06;
   // Walking (the walk lab, ?scene=walklab, compares the settings; window.WALK overrides them):
   //   lock    how much of the planted foot's slide is taken out: while a walk frame is up the figure is drawn where it
   //           stood when that frame began (1: the foot stays put, then the next frame steps on; 0: it glides)
@@ -95,6 +95,7 @@
     // round a corner or into place) doesn't turn him, it takes the facing of the next real leg, else keeps his own;
     // the front and back walks are for a long walk mostly up or down the room, never for a shuffle
     facingFor(hh, F) {
+      if (this.faceWalk) return this.faceWalk; // (through a doorway: his back, or his front, however short the step)
       const legs = [[this.x, this.y, this.target.x, this.target.y]];
       let q = [this.target.x, this.target.y];
       for (const p of (this.path || [])) { legs.push([q[0], q[1], p[0], p[1]]); q = p; }
@@ -375,6 +376,7 @@
         const fps = F.ibFps && (F.ibFps[this.settled + '>' + key] || F.ibFps[key + '>' + this.settled]);
         if (seq.length) { this.ibSeq = seq; this.ibI = 0; this.ibT = 0; this.ibTarget = key; this.ibStep = fps ? 1 / fps : IB_STEP; }
       }
+      while (this.ibSeq && this.ibI < this.ibSeq.length && !ok(this.ibSeq[this.ibI])) this.ibI++; // (let go for memory while the run played: past it, never an empty frame)
       if (this.ibSeq && this.ibI < this.ibSeq.length) return this.ibSeq[this.ibI];
       this.ibSeq = null; this.settled = key;
       return key;
@@ -433,7 +435,7 @@
       return v[Math.min(v.length - 1, Math.floor((1 - Math.max(0, this.idleT) / (this.idleDur || 1)) * v.length))];
     }
     bbox() {
-      const h = this.height(), w = h * 0.36;
+      const h = this.height(), w = (this.def && this.def.hitW) || h * 0.36; // (hitW: a figure wider than it is tall, the cat)
       return { x: this.x - w / 2, y: this.y - h, w, h };
     }
     // is the scene point on a painted (non-transparent) pixel of the current frame?
@@ -618,6 +620,7 @@
         // inside such a run, frame to frame: a fade of half a frame; into it and out of it, one frame
         const inRun = run && this.ibSeq && this.ibSeq.includes(key) && this.ibSeq.includes(this.prev);
         this.fadeDur = fadeTime({ run, similar, forced, inRun, flat, stepX, turned, edge, plain, via, walking: this.walking, runStep: this.runOn ? this.runStep : this.ibStep, xfNext: this.xfNext });
+        if (!forced && !window.FAST && !canMorph()) this.fadeDur = Math.min(this.fadeDur, FLAT_XF); // no warp to bend one into the other: hardly more than a cut, or two of him show
         this.xfNext = 0;
         this.fadeSim = !!similar;
         this.fadeHand = !!(forced || plain);
@@ -661,7 +664,7 @@
       const Aq = Q(A), Bq = Q(B), Uq = { x: U.x * q, y: U.y * q, r: U.r * q, b: U.b * q };
       const bwq = Math.round(bw * q), bhq = Math.round(bh * q);
       // standing behind furniture (render.js markOccluded): the figure darkens softly towards the furniture's top edge
-      const yE = this.occEdge != null && !window.FAST ? (this.occEdge - (this.y + U.y)) * q : 0, band = h * OCC_BAND * q, occ = yE > 0 && yE - band < bhq;
+      const yE = this.occEdge != null && !window.FAST ? (this.occEdge - (this.y + U.y)) * q : 0, band = h * OCC_BAND * q, occ = yE > 0 && yE - band < bhq, dark = this.occK != null ? this.occK : 1;
       // A figure holding one painting (no dissolve, no morph, no step in progress) is put together once and kept, with its
       // texture on the GPU (js/warp.js) and its shadow's silhouette (lights.js): until the painting, its face, its size or
       // the furniture's shade on it changes, a frame only bends and lights what is already there. Before, every figure
@@ -670,19 +673,19 @@
       let comp, kept = null;
       if (!B && !walkF && FIGCACHE && window.FIGCACHE !== false) {
         const K = kept = this.fig || (this.fig = { c: document.createElement('canvas'), sig: '', ver: 0 });
-        const sig = key + '|' + (flipped ? 1 : 0) + '|' + imId(A.im) + '.' + (A.im._v || 0) + '|' + bwq + 'x' + bhq + '|' + q + '|' + Aq.w.toFixed(2) + 'x' + Aq.h.toFixed(2) + '|' + (Aq.x - Uq.x).toFixed(2) + ',' + (Aq.y - Uq.y).toFixed(2) + '|' + (occ ? yE.toFixed(2) + ':' + band.toFixed(2) : '');
+        const sig = key + '|' + (flipped ? 1 : 0) + '|' + imId(A.im) + '.' + (A.im._v || 0) + '|' + bwq + 'x' + bhq + '|' + q + '|' + Aq.w.toFixed(2) + 'x' + Aq.h.toFixed(2) + '|' + (Aq.x - Uq.x).toFixed(2) + ',' + (Aq.y - Uq.y).toFixed(2) + '|' + (occ ? yE.toFixed(2) + ':' + band.toFixed(2) + ':' + dark.toFixed(2) : '');
         if (K.sig !== sig) {
           // (a clear margin right and below, as the scratch canvas had: the light pass reads the outline a little way out)
           const m = Math.ceil(h * q * 0.04) + 2, kx = K.c.getContext('2d');
           if (K.c.width !== bwq + m || K.c.height !== bhq + m) { K.c.width = bwq + m; K.c.height = bhq + m; } else kx.clearRect(0, 0, K.c.width, K.c.height);
           blit(kx, Aq, Uq, 1);
-          if (occ) occShade(kx, yE, band, bwq);
+          if (occ) occShade(kx, yE, band, bwq, dark);
           K.sig = sig; K.ver++;
         }
         comp = K.c;
       } else {
         comp = walkF ? composeFrames(Aq, Bq, 1 - walkF, Uq, bwq, bhq, true) : composeFrames(Aq, Bq, B ? this.fadeT / (this.fadeDur || XFADE) : 0, Uq, bwq, bhq, false, this.fadeSim, !!(E.SPRITES[key].rigid || (B && B.sp.rigid)), this.fadeHand);
-        if (occ && comp.getContext) occShade(comp.getContext('2d'), yE, band, bwq);
+        if (occ && comp.getContext) occShade(comp.getContext('2d'), yE, band, bwq, dark);
       }
       const sinkPx = this.sink * h;
       const unlit = !!(E.room && E.room.unlit && E.room.unlit.test(key));
@@ -727,11 +730,12 @@
   // the figure cache (drawBody): each picture a figure can be made from gets a number, so a change of painting or face shows
   const FIGCACHE = !/[?&]figcache=0\b/.test(location.search), IM_ID = new WeakMap(); let imN = 0;
   const imId = im => { let n = IM_ID.get(im); if (!n) IM_ID.set(im, n = ++imN); return n; };
-  function occShade(c2, yE, band, bwq) {
+  function occShade(c2, yE, band, bwq, dark) {
     c2.save(); c2.globalCompositeOperation = 'source-atop';
     const gr = c2.createLinearGradient(0, yE - band, 0, yE + 1);
-    gr.addColorStop(0, 'rgba(12,8,5,0)'); gr.addColorStop(0.65, `rgba(12,8,5,${OCC_DARK * 0.45})`); gr.addColorStop(1, `rgba(12,8,5,${OCC_DARK})`);
-    c2.fillStyle = gr; c2.fillRect(0, yE - band, bwq, band + 2); c2.restore();
+    for (const [u, k] of [[0, 0], [0.25, 0.05], [0.5, 0.2], [0.75, 0.52], [1, 1]]) gr.addColorStop(u, `rgba(12,8,5,${(OCC_DARK * dark * k).toFixed(4)})`); // (coming in from nothing: no line where it starts)
+    // (and on below the edge: where the furniture's top runs lower beside them, the shade ended in a straight line across the body)
+    c2.fillStyle = gr; c2.fillRect(0, yE - band, bwq, c2.canvas.height - yE + band); c2.restore();
   }
   // How long one painting takes to give way to the next (s), from what kind of change it is (worked out in drawBody; the
   // first that applies): a frame of a run drawn as one motion, a dissolve the story asked for, a pose with morph data on a

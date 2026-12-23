@@ -270,7 +270,6 @@ window.LINES = {
   alan_clock_wound: ['alan', "It's turning. First thing in this city that's turned on for me in years."],
   narr_tideclock_runs: ['narr', "The clock ticks. Its second dial swings, slow as a breath, and settles on a word engraved in the brass: turning."],
   alan_turnings_celeste: ['alan', "Celeste was right. Celeste is always right, apparently."],
-  alan_tide_card: ['alan', "A tide table from a clockmaker. The only man in Lisbon who knew exactly when to come in."],
   alan_tide_today: ['alan', "Today's turnings. Twenty-five past six this evening. And twenty-five to one tonight."],
   narr_look_keyboard: ['narr', "A key board by the door, every hook labelled in Ferreira's careful hand. One tag reads 'Antig. L., vitrine, duplicate'."],
   alan_spare: ['alan', "Ferreira kept spares of everyone's locks. A clockmaker's revenge."],

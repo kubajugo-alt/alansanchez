@@ -63,7 +63,7 @@
       { name: 'Wash basins', rect: [160, 372, 908, 112], look: 'narr_look_basins' },
       { name: 'Wet sheets', rect: [0, 0, 520, 300], look: 'narr_look_sheets' },
       { name: 'Arches', rect: [416, 128, 588, 240], look: 'narr_look_lav_arches' },
-      { name: "Celeste's sheet", rect: [843, 448, 437, 230], at: [780, 640], face: 'e', look: 'narr_look_sheets', use: () => S.wringSheet(), take: () => S.wringSheet() },
+      { name: "Celeste's sheet", rect: [843, 448, 437, 230], mark: [917, 480], at: [780, 640], face: 'e', look: 'narr_look_sheets', use: () => S.wringSheet(), take: () => S.wringSheet() },
       // easter egg: once Celeste knows him, the rinsing tank is fair game
       { name: 'Rinsing tank', rect: [880, 438, 400, 52], at: [800, 640], face: 'e', when: () => F().met_celeste && F().ch < 4, look: 'narr_look_basins', use: () => S.bathEgg() },
       { name: 'Way out', rect: [0, 560, 60, 156], at: [30, 660], exit: 'map', entry: 'lavadouro' },

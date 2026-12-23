@@ -52,7 +52,10 @@
   shelf.innerHTML = '<h2>Bastos’s collection</h2><p class="hint">Each object with its book: the drawings on the spines.</p>' +
     '<div class="objs"></div><div class="case"></div><div class="controls"><button class="cancel">Step back</button></div>';
   $('#closeup').before(shelf);
-  S.openShelf = function () {
+  let shelfPics = null;
+  S.shelfPictures = () => shelfPics || (shelfPics = Promise.all(['bookcase', 'tray', ...OBJECTS.map(o => o.k)].map(k => { const i = new Image(); i.src = `${ART}${k}.webp`; return i.decode().catch(() => {}); })));
+  S.openShelf = async function () {
+    await Promise.race([S.shelfPictures(), G.wait(6000)]); // (fetched as he comes into the flat: all of them show at once)
     return new Promise(resolve => {
       let selObj = null, selBook = null;
       const objs = shelf.querySelector('.objs'), books = shelf.querySelector('.case');
@@ -158,8 +161,14 @@
         rec.querySelector('.state').textContent = msg || (hand ? (hand === 'last' ? 'The last reel, in your hand.' : 'A reel in your hand: “Lição um”.') :
           onLeft && !head ? 'The reel is on. Now the tape.' : head && !right ? 'Under the head, round the roller…' : right ? 'Threaded.' : 'Nothing threaded.');
       };
-      const finish = r => { G.showModal('brec', false); rec.onclick = null; resolve(r); };
-      const nope = n => { wrong++; finish({ wrong: n }); };
+      const finish = async r => { G.showModal('brec', false); rec.onclick = null; if (talking) await talking; resolve(r); };
+      // a wrong move: Alan's remark, and the machine stays as it is, open (each remark is spoken once, then only written)
+      let talking = null; const told = F().thread_told || (F().thread_told = []);
+      const nope = n => {
+        const id = 'alan_thread_wrong_' + n; wrong++;
+        if (told.includes(n) || talking) show(window.LINES[id][1].replace(/\[[^\]]*\]\s*/g, ''));
+        else { show(); told.push(n); talking = say(id).finally(() => { talking = null; }); }
+      };
       rec.onclick = e => {
         const t = e.target.closest('button'); if (!t) return;
         e.stopPropagation();
@@ -180,7 +189,7 @@
         }
         if (s === 'head') { if (!onLeft) return nope(1); head = true; return show(); }
         if (s === 'right') { if (!onLeft) return nope(1); if (!head) return nope(2); right = true; return show(); }
-        if (s === 'play') { if (!onLeft) return nope(F().bastos_threaded ? 1 : 3); if (!head || !right) return nope(3); return finish({ play: onLeft }); }
+        if (s === 'play') { if (!onLeft) return nope(F().bastos_threaded ? 1 : 3); if (!head) return nope(2); if (!right) return show('Not yet. The tape hangs loose on the right.'); return finish({ play: onLeft }); }
       };
       show(); G.showModal('brec', true);
     });
@@ -192,7 +201,6 @@
     if (F().bastos_done) return S.done();
     const r = await S.openRecorder();
     if (!r) return;
-    if (r.wrong) return say('alan_thread_wrong_' + r.wrong);
     if (r.box) {
       F().bastos_box_seen = true;
       await say('narr_look_empty_box');
@@ -324,6 +332,7 @@
       { name: 'Leave the flat', rect: [0, 470, 70, 250], at: [60, 682], face: 'w', exit: 'map', entry: 'bastos' },
     ],
     async enter() {
+      S.shelfPictures();
       if (!F().bastos_entered) {
         F().bastos_entered = true;
         G.takeItem('bkey'); // Ferreira's spare opens the door

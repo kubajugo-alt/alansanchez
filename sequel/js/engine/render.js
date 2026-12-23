@@ -115,7 +115,7 @@
   const lyingOn = (a, o) => a.def && a.def.sortY != null && a.y < o.y && depthOf(a) >= o.y && (o.polys || [o.poly]).flat().some(p => Math.abs(p[0] - a.x) < 200);
   const depthOf = a => (a.def && a.def.sortY != null) ? Math.max(a.y, a.def.sortY) : a.y;
   function markOccluded(actors) {
-    for (const a of actors) a.occEdge = null;
+    for (const a of actors) { a.occWas = a.occEdge; a.occEdge = null; }
     for (const o of (E.room.occluders || [])) {
       if (o.when && !o.when()) continue;
       for (const a of actors) {
@@ -125,6 +125,15 @@
         if (e == null || e <= a.y - h * 0.95 || e >= a.y - 2) continue;
         if (a.occEdge == null || e < a.occEdge) a.occEdge = e;
       }
+    }
+    // the shade follows them: it comes and goes, and slides where the furniture's top steps up or down (a lamp on the
+    // counter), over a quarter of a second, never from one frame to the next
+    for (const a of actors) {
+      const gap = E.time - (a.occT == null ? -9 : a.occT), k = 1 - Math.exp(-gap * 12), to = a.occEdge; a.occT = E.time;
+      if (gap > 0.5 || gap < 0 || a.occRoom !== E.room) { a.occK = to == null ? 0 : 1; a.occRoom = E.room; continue; }
+      a.occK += ((to == null ? 0 : 1) - a.occK) * k; if (Math.abs(a.occK - (to == null ? 0 : 1)) < 0.01) a.occK = to == null ? 0 : 1;
+      if (to == null) a.occEdge = a.occK > 0 ? a.occWas : null;
+      else if (a.occWas != null && Math.abs(to - a.occWas) > 0.3) a.occEdge = a.occWas + (to - a.occWas) * k;
     }
   }
   // Depth of an occluder. Furniture painted at an angle gives a `base` line (its
@@ -215,7 +224,7 @@
         if (!bgc || bgc.width !== Math.round(W * RS)) { bgc = bgc || document.createElement('canvas'); bgc.width = Math.round(W * RS); bgc.height = Math.round(H * RS); bgKey = null; }
         // redrawn (and sent to the GPU) only when something in it moves or changes: a still room costs nothing
         const ls = (E.room.layers || []).filter(l => !l.when || l.when());
-        const key = E.room.id + '|' + curBg() + '|' + ls.map(l => l.img).join(','), live = !!E.room.animBack || ls.some(l => l.swing || l.bob || l.over) || key !== bgKey;
+        const key = E.room.id + '|' + curBg() + '|' + ls.map(l => l.img).join(','), live = !!E.room.animBack || ls.some(l => l.swing || l.bob || l.over) || key !== bgKey, now = key !== bgKey;
         if (live) {
           const x = bgc.getContext('2d'), im = IMG['bg:' + curBg()];
           x.setTransform(RS, 0, 0, RS, 0, 0); x.imageSmoothingQuality = 'high';
@@ -223,7 +232,7 @@
           if (E.room.animBack) E.room.animBack(x, E.time);
           drawLayers(false, x); bgKey = key;
         }
-        pc = Parallax.draw(bgc, dm, live);
+        pc = Parallax.draw(bgc, dm, now ? 'now' : live);
       }
       if (pc) g.drawImage(pc, 0, 0, W, H);
       else { drawBg(curBg()); if (E.room.animBack) E.room.animBack(g, E.time); drawLayers(false); }

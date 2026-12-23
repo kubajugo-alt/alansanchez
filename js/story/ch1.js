@@ -28,6 +28,7 @@
   }
   // she is in one place at a time: at the Sé for the heist, at Prof. Bastos's flat until his tape is heard, taken in Chapter V
   S.inesGone = () => F().ch >= 5 || (F().ch === 4 && !!F().ze_saved) || !!(S.inesAtSe && S.inesAtSe() && F().se_visited) || !!(F().ines_back || F().ines_museum) || (F().ch === 2 && !!F().bastos_entered && !F().bastos_done);
+  const blink = () => (!F().heard_machine || (F().ch >= 5 && !F().heard_msg3)) && Math.floor(E.time * 2) % 2 === 0; // the machine's red light
   const pessoaSpot = () => F().ch >= 5 && !F().ledger_found ? 'machine' : F().lampOff ? 'radiator' : 'desk';
   ROOMS.shop = {
     door: 'shop_bell', // the sound between rooms (engine/rooms.js passSound)
@@ -41,9 +42,9 @@
     scale: [535, 362, 716, 482],
     // the grandfather desk: whoever stands behind it (Inês shelving books at 345, 550) is hidden by its right pedestal
     // and the hutch's side; its front sits on the floor at y 560 (Alan at the desk, 380, 600, stands in front)
-    occluders: [{ y: 560, polys: [[[0, 300], [240, 300], [245, 350], [275, 385], [300, 410], [336, 418], [336, 556], [320, 562], [0, 580]]] },
+    occluders: [{ y: 560, get draw() { return F().ch < 5 && F().lampOff ? S.lampOut : null; }, polys: [[[0, 300], [240, 300], [245, 350], [275, 385], [300, 410], [336, 418], [336, 556], [320, 562], [0, 580]]] },
       // the counter and what stands on it, for whoever goes round behind it to the door (js/story/doors.js)
-      { base: [[787, 485], [1115, 643], [1280, 650]], polys: [[[785, 359], [874, 357], [880, 300], [882, 262], [925, 262], [925, 300], [952, 300], [979, 330], [984, 366], [1001, 379], [1025, 376], [1060, 383], [1061, 354], [1070, 345], [1100, 343], [1122, 352], [1127, 367], [1119, 370], [1125, 394], [1280, 422], [1280, 720], [1115, 720], [1115, 643], [787, 485]]] }],
+      { base: [[787, 485], [1115, 643], [1280, 650]], get draw() { return blink() ? g => FX.glow(g, 1054, 393, 10, '255,40,20', 0.9) : null; }, polys: [[[785, 359], [874, 357], [880, 300], [882, 262], [925, 262], [925, 300], [952, 300], [979, 330], [984, 366], [1001, 379], [1025, 376], [1060, 383], [1061, 354], [1070, 345], [1100, 343], [1122, 352], [1127, 367], [1119, 370], [1125, 394], [1280, 422], [1280, 720], [1115, 720], [1115, 643], [787, 485]]] }],
     light: () => F().ch >= 5 ? { ambient: 'rgb(120,140,180)', base: 0.62 } : { ambient: 'rgb(214,192,165)', base: 0.86, rim: 'rgba(210,225,240,0.22)', rimSide: -1 },
     lights: () => F().ch >= 5 ? [
       { x: 171, y: 350, rgb: '200,255,190', glow: 80, ga: 0.22, power: 0.5, reach: 700, floor: [178, 600], height: 420 },
@@ -53,7 +54,7 @@
       { x: 171, y: 350, rgb: '255,215,140', kind: 'gas', seed: 1, glow: 66, ga: 0.16, power: 0.3, reach: 650, floor: [178, 600], height: 420, when: () => !F().lampOff },
     ],
     entries: { default: [400, 600, 'w'], street: [850, 604, 'w'], map: [850, 604, 'w'] },
-    layers: [],
+    layers: [{ img: 'shop_night_nomag', x: 256, y: 410, k: 0.5, when: () => F().ch >= 5 && !!F().magTaken }],
     animBack(g, t) {
       if (F().ch < 5) S.windowFog(g, t, [430, 32, 410, 282], '235,238,240', 0.16);
       else S.windowFog(g, t, [430, 32, 410, 282], '120,130,165', 0.12); // night: the fog still at the glass
@@ -74,7 +75,6 @@
       if (F().ch >= 5) FX.moth(g, t, 170, 362, 26, 9, 2); // night: a moth round the green lamp
       if (F().ch < 5 && F().lampOff) S.lampOut(g);
       if (F().ch < 5) { FX.shaft(g, [[420, 30], [850, 30], [860, 716], [380, 716]], '210,220,230', 0.05); FX.motes(g, t, 420, 60, 430, 520, 40, '255,240,210'); }
-      if (!F().heard_machine || (F().ch >= 5 && !F().heard_msg3)) if (Math.floor(t * 2) % 2 === 0) FX.glow(g, 1054, 393, 10, '255,40,20', 0.9);
       if (F().ch === 3 && F().steaming && !(S.kettleHeld && S.kettleHeld())) FX.wisps(g, t, 520, 345, { n: 6, rise: 80, spread: 10, a: 0.14, size: 10 }); // the kettle in Inês's hand steams in her painting
     },
     npcs: [
@@ -82,7 +82,7 @@
         items: { sketch: () => S.inesSketch(), notebook: () => S.inesSketch(), ledger: () => S.inesLedger(), tongue: () => say(F().twin_swapped ? 'ines_vandal2' : 'ines_vandal'), twin: () => say('ines_hint_swap'), any: 'alan_fail_ines_item' } },
       // sortY: on the desk (or the radiator, the machine) he lies on top of the furniture, so the desk cut out in front of
       // whoever stands behind it (Inês) is never drawn over him (it hid him from 21 Oct)
-      { id: 'pessoa', h: 46, x: 0, y: 0, dir: 'w', fixedDir: true, sortY: 565, name: 'Pessoa', when: () => !(F().ch >= 5 && F().pessoa_fed), init: a => {
+      { id: 'pessoa', h: 46, hitW: 74, x: 0, y: 0, dir: 'w', fixedDir: true, sortY: 565, name: 'Pessoa', when: () => !(F().ch >= 5 && F().pessoa_fed), init: a => {
         const p = PESSOA_AT[pessoaSpot()];
         a.x = p[0];
         a.y = p[1];
@@ -146,7 +146,7 @@
       { name: 'Telephone', rect: [1062, 340, 66, 58], at: [830, 570], face: 'e', look: 'narr_look_phone', use: () => S.usePhone(), items: { vasco_card: () => S.callVasco() } },
       { name: 'Newspaper', rect: [1078, 408, 142, 46], at: [880, 610], face: 'e', look: () => say('narr_look_news', 'alan_news') },
       { name: 'Salt on the floor', rect: [500, 578, 520, 18], when: () => F().ch >= 5, look: 'narr_look_salt_line' },
-      { name: 'Door to the street', rect: [1025, 10, 205, 390], at: [900, 590], exit: 'street', entry: 'shop', locked: () => !F().heard_machine || (F().ch >= 5 && !F().heard_msg3) || (F().ch >= 5 && F().ines_plan && !F().rui_called) || S.vascoCallDue(), lockedLine: () => F().ch >= 5 ? (!F().heard_msg3 ? 'alan_ch5_hint_machine' : F().rui_called ? 'alan_call_vasco_first' : 'alan_call_rui_first') : 'alan_door_first' }, // Chapter V: the machine (it names the Carmo), then Rui
+      { name: 'Door to the street', rect: [1025, 10, 205, 390], at: [900, 590], exit: 'street', entry: 'shop', locked: () => !F().heard_machine || (F().ch >= 5 && !F().heard_msg3) || (F().ch >= 5 && F().ines_plan && !F().rui_called) || S.vascoCallDue(), lockedLine: () => F().ch >= 5 ? (!F().ledger_found ? 'alan_ch5_hint_cat' : !F().heard_msg3 ? 'alan_ch5_hint_machine' : F().rui_called ? 'alan_call_vasco_first' : 'alan_call_rui_first') : 'alan_door_first' }, // Chapter V: the machine (it names the Carmo), then Rui
     ],
     async enter() { if (F().ch >= 5 && !F().ines_gone_seen) { F().ines_gone_seen = true; await say('alan_ines_gone'); G.tip('ch5'); } }, // (the notebook is the hint now: S.ch5Hint)
   };
@@ -229,7 +229,7 @@
   };
   S.usePhone = async function () {
     if (F().ch >= 5) {
-      if (F().rui_called) return S.done();
+      if (F().rui_called) return S.vascoCallDue() ? say('alan_ch5_hint_vasco') : S.done();
       if (!F().heard_msg3) return say('alan_phone_ch5_early');
       await posed('phone', async () => {
         sfx('phone_pickup'); sfx('phone_dial_long'); await G.wait(window.FAST ? 20 : 2600);
@@ -498,7 +498,7 @@
     hotspots: S.PINS.filter(m => m.waiting).map(m => ({ name: m.text + ' (' + m.waitText + ')', rect: [m.x - 30, m.y - 60, 60, 80], when: m.waiting,
       look: () => G.toast(m.waitText), use: () => G.toast(m.waitText) })).concat(S.PINS.map(m => ({ name: m.text, rect: [m.x - 30, m.y - 60, 60, 80], when: m.open,
       exit: m.go || (m.id === 'convent' ? (() => F().ch >= 5 ? 'convent_night' : 'convent') : m.id), entry: 'map', look: () => G.goRoom(m.go ? m.go() : m.id === 'convent' && F().ch >= 5 ? 'convent_night' : m.id, 'map') }))),
-    labels: S.PINS.map(m => ({ x: m.x, y: m.y - 14, text: m.text, when: m.open })).concat(S.PINS.filter(m => m.waiting).map(m => ({ x: m.x, y: m.y - 14, text: m.text + ' · ' + m.waitText, when: m.waiting }))),
+    labels: S.PINS.map(m => ({ x: m.x, y: m.y - 14, text: m.text, when: m.open })).concat(S.PINS.filter(m => m.waiting).map(m => ({ x: m.x, y: m.y - 14, text: m.text.replace(/ · .*/, '') + ' · ' + m.waitText /* (without the district: it would lie over the Sé's pin) */, when: m.waiting }))),
     enter() { for (const m of S.PINS) if (m.open()) F()['seen_' + m.id] = true; },
   };
 

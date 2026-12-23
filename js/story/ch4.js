@@ -1,7 +1,7 @@
 // Chapter IV — The Founders' Blood: shop (genealogy), Cais do Sodré, the Maria Fé.
 (function () {
   const { G, F, say, ROOMS, posed, joke, give, sfx } = window.S;
-  let chimeN = 0; const clock = t => { F().harbour = t; G.setClock(t); sfx('harbour_chime', 0.45, [1, 0.97, 1.03, 0.95][chimeN++ % 4]); };
+  let chimeN = 0; const clock = t => { F().harbour = F().clock = t; G.setClock(t); sfx('harbour_chime', 0.45, [1, 0.97, 1.03, 0.95][chimeN++ % 4]); };
 
   S.ch4Start = async function () {
     const ines = G.npc('ines'); if (ines) ines.pose = null;
@@ -16,11 +16,20 @@
     await say('ines_kettle', 'alan_ledger_with_ines');
     await say('alan_thanks_ines', 'ines_worried');
     await say('ines_later'); // she's found something about Lacerda's father: it comes back in the cistern
-    G.setClock('17:20'); // Inês: "It's twenty past five"
+    G.setClock('17:20'); F().clock = '17:20'; // Inês: "It's twenty past five" (the map's clock with it)
     G.autosave(); // a reload after this point must still find the quay open
   };
 
   // ================================================================ CAIS DO SODRÉ
+  const DIAL = new Image(); DIAL.src = 'art/layers/cais_dial.webp'; // the middle of the harbour clock's face without its painted hands
+  S.harbourClock = function (g) {
+    if (!DIAL.complete || !DIAL.naturalWidth) return;
+    const [hh, mm] = String(F().harbour || F().clock || '17:20').split(':').map(Number), x = 274.8, y = 119.3;
+    g.save(); g.drawImage(DIAL, x - 24.75, y - 24.75, 49.5, 49.5); g.translate(x, y); g.lineCap = 'round'; g.strokeStyle = g.fillStyle = 'rgba(30,24,26,0.95)';
+    const hand = (a, len, w) => { g.save(); g.rotate(a * Math.PI * 2); g.beginPath(); g.moveTo(-w, 4); g.lineTo(-w * 0.8, -len * 0.62); g.lineTo(-w * 1.7, -len * 0.74); g.lineTo(0, -len); g.lineTo(w * 1.7, -len * 0.74); g.lineTo(w * 0.8, -len * 0.62); g.lineTo(w, 4); g.closePath(); g.fill(); g.restore(); };
+    hand((hh % 12 + mm / 60) / 12, 16, 1.05); hand(mm / 60, 25, 0.8);
+    g.beginPath(); g.arc(0, 0, 2.1, 0, 7); g.fill(); g.restore();
+  };
   ROOMS.cais = {
     name: 'Cais do Sodré', bg: 'cais', music: () => F().ze_saved ? { id: 'quay_cais_do_sodre', vol: 'low' } : 'quay_cais_do_sodre', // after 18:25, low ambience: 'harbour', floor: 'cobble',
     fog: 0.34, fogRGB: '200,205,210',
@@ -47,7 +56,7 @@
     ],
     animBack(g, t) {
       const im = G.bgImage(), sea = S.seaLoop(g, 'cais'); // the river's loop, if it has one (js/story/sea.js); else the canvas ripple below
-      S.clockSeconds(g, t, [[277, 119, 34]]); // the harbour clock's second hand (its painted hour stays; the story's time is the HTML clock)
+      S.harbourClock(g); S.clockSeconds(g, t, [[274.8, 119.3, 34]]); // the harbour clock tells the story's time (its painted hands are under a clean dial)
       FX.breathe(g, im, [678, 448, 68, 52], t, 0.02, 3.1); FX.breathe(g, im, [532, 404, 42, 42], t, 0.02, 2.6); // the two gulls perched on the quay
       if (!sea) { g.save(); g.beginPath(); g.moveTo(1000, 560); g.lineTo(1280, 540); g.lineTo(1280, 720); g.lineTo(1130, 720); g.closePath(); g.clip(); FX.ripple(g, im, [990, 560, 290, 160], t, 2, 0.3); g.restore(); } // the boats' reflections
     },
@@ -63,7 +72,7 @@
       { y: 628, polys: [[[680, 446], [745, 446], [745, 500], [752, 505], [748, 540], [752, 600], [758, 625], [740, 632], [668, 632], [662, 622], [668, 595], [672, 540], [665, 505], [680, 498]]] }, // big bollard
     ],
     // the cord from the public telephone to the receiver at Alan's ear
-    animFg(g) { if (S.quayCall && G.player.pose === 'phone') { g.save(); S.coilPath(g, [[167, 386], [176, 389], [186, 384], [193, 366], [197, 340], [199, 312]], 0.9); g.restore(); } },
+    animFg(g) { if (S.quayCall && G.player.pose === 'phone') { g.save(); const c = g.createLinearGradient(166, 0, 208, 0); c.addColorStop(0, 'rgb(98,98,102)'); c.addColorStop(0.5, 'rgb(52,48,48)'); c.addColorStop(1, 'rgb(36,31,29)'); g.strokeStyle = c; g.lineWidth = 1.5; g.lineCap = 'round'; g.beginPath(); g.moveTo(166, 385.5); g.bezierCurveTo(178, 391, 196, 388, 209, 366); g.stroke(); g.restore(); } },
     npcs: [
       { id: 'celeste', x: 360, y: 556, dir: 'w', set: 'basket', fixedDir: true, at: [235, 606], face: 'e', name: 'Dona Celeste', look: 'narr_look_celeste', talk: () => S.talkCelesteQuay(),
         items: { tidecard: () => say('celeste_hint_ze'), any: 'alan_fail_06' } },

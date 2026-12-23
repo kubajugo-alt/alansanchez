@@ -112,7 +112,7 @@ body.calm #title { animation: none; }
   font-family: 'Cinzel', serif; font-weight: 700; color: var(--gold); background: rgba(28,18,10,.92);
   border: 1px solid rgba(224,184,102,.6); cursor: pointer; font-size: 1em; padding: .35em 1em;
 }
-#menu button.off { opacity: .45; text-decoration: line-through; }
+#menu button.off { opacity: .6; }
 #menu button:hover, .modal button:hover { background: #4a3218; color: #fff0c8; }
 #dialog {
   position: absolute; left: 10%; right: 10%; bottom: 3%; display: none; flex-direction: column; gap: .3em; padding: .7em;
@@ -125,6 +125,7 @@ body.calm #title { animation: none; }
 /* ---------- toast, fade, chapter card ---------- */
 #toast { position: absolute; top: 3%; left: 50%; transform: translateX(-50%); padding: .3em 1em; background: var(--panel); border: 1px solid var(--gold-dim); opacity: 0; transition: opacity .3s; pointer-events: none; font-family: 'Cinzel', serif; }
 #toast.on { opacity: 1; }
+#game:has(#clock.on) #toast { top: 11%; } /* (under the clock, not behind it) */
 /* a room or painting still on its way (slow connection): a quiet note over the black */
 #loadnote { position: absolute; right: 2.5%; bottom: 4%; z-index: 60; color: var(--gold-dim); font-family: 'Cinzel', serif; letter-spacing: .1em; opacity: 0; transition: opacity .4s; pointer-events: none; }
 #loadnote.on { opacity: .85; animation: loadPulse 1.6s ease-in-out infinite; }
@@ -195,7 +196,7 @@ body.calm #title { animation: none; }
 #closeup .page h3 { font: 700 1.2em 'IM Fell English', serif; margin: 0 0 0.6em; text-align: center; letter-spacing: 0.04em; }
 #closeup .page p { margin: 0 0 0.7em; }
 .doc-ledger { font-family: 'IM Fell English', serif; color: #3a2414; }
-.doc-ledger .cipher { letter-spacing: 0.22em; font-size: 0.95em; word-break: break-all; opacity: 0.85; }
+.doc-ledger .cipher { letter-spacing: 0.22em; font-size: 0.95em; word-break: normal; word-spacing: 0.12em; opacity: 0.85; }
 .doc-hand { font-family: 'Homemade Apple', cursive; color: #2a2a4a; font-size: 0.9em; line-height: 1.9; }
 .doc-typed { font-family: 'Special Elite', monospace; color: #1d1d1d; font-size: 0.92em; }
 .doc-typed .stamp { position: absolute; right: 8%; top: 10%; transform: rotate(-14deg); border: 3px solid rgba(170,20,20,0.75); color: rgba(170,20,20,0.8); font: 700 1.5em 'Special Elite', monospace; padding: 0.1em 0.4em; letter-spacing: 0.1em; }

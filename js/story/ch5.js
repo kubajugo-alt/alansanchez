@@ -920,6 +920,7 @@
 
   // ================================================================ DAWN & EPILOGUE
   S.dawn = async function () {
+    G.setClock(null); // the night's countdown is over
     if (S.transition) await S.transition(5, { toBlack: true }); // end of chapter V: the paintings (js/story/transitions.js)
     await G.fade(true);
     F().dawn = true;

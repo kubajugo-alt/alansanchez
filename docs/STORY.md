@@ -516,7 +516,7 @@ Police tape, shutters down. Teixeira's key is used on arrival: **alan_ferreira_s
 
 3.  If Alan hasn't yet worked out the turnings: **alan_clock_puzzled** ("Why would a clockmaker care what the river's doing?"); if he has: **alan_clock_agrees** ("Ferreira worked it out too. He just ran out of time."). Either way, **alan_tide_today**: today's turnings are 18:25 and 00:35.
 
-**Puzzle II-E: the clockmaker's lock.** Ferreira's desk drawer has a four-dial lock. Every clock in the shop gives the combination: 0312. **alan_0312**: "The minute he died. The clocks have been telling everyone for days. Nobody asked them." Inside is the tide card, Ferreira's handwritten table of the turnings for the whole fog; Alan pockets it there and then (**alan_tide_card**).
+**Puzzle II-E: the clockmaker's lock.** Ferreira's desk drawer has a four-dial lock. Every clock in the shop gives the combination: 0312. **alan_0312**: "The minute he died. The clocks have been telling everyone for days. Nobody asked them." Inside is the tide card, Ferreira's handwritten table of the turnings for the whole fog; Alan pockets it there and then.
 
 **Free pickup:** the key board by the door has a hook tagged "Antig. L., vitrine (dup.)". Take the vitrine key. **alan_spare**: "Ferreira kept spares of everyone's locks. A clockmaker's revenge."
 
@@ -565,7 +565,6 @@ Inês pulls it together: Joaquim was in that cistern in 1955, and a church that 
 | alan_enter_ferreira  | Enter the workshop           | "Every clock stopped at the same minute. The only man in Lisbon who died on time."                    |
 | alan_lamp_lit        | Matches on oil lamp          | "Let there be light. Or a modest glow, like my career."                                               |
 | alan_clock_wound ★   | Key on tide clock            | "It's turning. First thing in this city that's turned on for me in years."                            |
-| alan_tide_card       | Take tide card               | "A tide table from a clockmaker. The only man in Lisbon who knew exactly when to come in."            |
 | alan_deduce          | Diário on the notebook       | "They don't die at night. They die when the river turns."                                             |
 
 ### Chapter II card
@@ -840,7 +839,7 @@ Alan uses the quay telephone to call the shop. It rings out. **alan_ringout**: "
 
 ## Chapter V: The Drowned Bell
 
-19:00 to dawn. Inês is taken; Alan goes down into the cistern and does what his grandfather couldn't. Rooms: shop, street (night), tavern (optional), convent_night, cistern.
+19:00 to dawn. Inês is taken; Alan goes down into the cistern and does what his grandfather couldn't. Rooms: shop, street (night), tavern (Amália, before the Carmo opens), convent_night, cistern.
 
 **narr_ch5_card**: "Night came early, as it does in fog, and found the door of the Livraria Sanches standing open, which it had not done in a hundred years."
 
@@ -1111,7 +1110,7 @@ Story state stays as plain flags on F(). The table lists the story flags in the 
 | bastos_done        | His last tape heard (II.3b)                            | **End of Ch. II**; Tomás's godparent question (III)     |
 | ch3_done, steaming | Back at the shop (III.5)                               | Duarte's visit                                          |
 | visit_guitar, duarte_scene | Duarte's visit; accepting it (III.5)           | Duarte gone from the tavern; Duarte and Inês (IV.1)     |
-| genealogy_read     | Inês's steamed pages (IV.1)                            | Cais on map                                             |
+| genealogy_read     | Inês's steamed pages (IV.1; ch3_done opens it too)     | Cais on map                                             |
 | knocked, wake_rule | Knocking; Celeste's rule (IV.2–3)                      | The mooring line                                        |
 | ze_awake           | Mooring line, second try (IV.3)                        | Zé conversation                                         |
 | ze_believes        | Tide card shown to Zé (IV.4)                           | The cabin                                               |

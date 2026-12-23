@@ -244,7 +244,6 @@ Lines marked † are not referenced by name in the story code: some are built fr
 - **Alan** (alan_clock_wound): It's turning. First thing in this city that's turned on for me in years.
 - **Narrator** (narr_tideclock_runs): The clock ticks. Its second dial swings, slow as a breath, and settles on a word engraved in the brass: turning.
 - **Alan** (alan_turnings_celeste): Celeste was right. Celeste is always right, apparently.
-- **Alan** (alan_tide_card): A tide table from a clockmaker. The only man in Lisbon who knew exactly when to come in.
 - **Alan** (alan_tide_today): Today's turnings. Twenty-five past six this evening. And twenty-five to one tonight.
 - **Narrator** (narr_look_keyboard): A key board by the door, every hook labelled in Ferreira's careful hand. One tag reads 'Antig. L., vitrine, duplicate'.
 - **Alan** (alan_spare): Ferreira kept spares of everyone's locks. A clockmaker's revenge.

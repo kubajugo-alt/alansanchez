@@ -97,8 +97,8 @@
   if (fxPref() && !/[?&](warp|lit3d)=/.test(location.search)) setEffects(fxPref() === 'full', true);
   (function effectsButton() {
     const menu = $('#menu'); if (!menu || $('#opt-fx')) return;
-    const b = document.createElement('button'); b.id = 'opt-fx'; b.textContent = 'Effects';
-    b.onclick = e => { e.stopPropagation(); setEffects(window.WARP === false, true); syncOptions(); toast('Effects: ' + (window.WARP === false ? 'Light' : 'Full')); };
+    const b = document.createElement('button'); b.id = 'opt-fx'; b.textContent = 'Visuals';
+    b.onclick = e => { e.stopPropagation(); setEffects(window.WARP === false, true); syncOptions(); toast('Visual effects: ' + (window.WARP === false ? 'Light' : 'Full')); };
     menu.insertBefore(b, $('#opt-save'));
   })();
   // Text size (captions, choices, hover names) and Motion (calm: no camera drift, rocking boat or panning paintings),
@@ -121,9 +121,9 @@
   function syncOptions() {
     if ($('#opt-text')) $('#opt-text').textContent = 'Text: ' + SIZES[textI][0];
     if ($('#opt-motion')) $('#opt-motion').textContent = 'Motion: ' + (window.CALM ? 'Calm' : 'Full');
-    $('#opt-music').classList.toggle('off', !Sound.musicOn);
-    $('#opt-voice').classList.toggle('off', !Sound.voiceOn);
-    const fx = $('#opt-fx'); if (fx) fx.classList.toggle('off', window.WARP === false);
+    const onOff = (b, name, on) => { b.textContent = `${name}: ${on ? 'On' : 'Off'}`; b.classList.toggle('off', !on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); };
+    onOff($('#opt-music'), 'Music', Sound.musicOn); onOff($('#opt-voice'), 'Voices', Sound.voiceOn);
+    const fx = $('#opt-fx'); if (fx) fx.textContent = 'Visual effects: ' + (window.WARP === false ? 'Light' : 'Full');
   }
   $('#menu-btn').onclick = e => { e.stopPropagation(); $('#menu').classList.toggle('open'); };
   $('#opt-music').onclick = e => { e.stopPropagation(); Sound.setMusic(!Sound.musicOn); syncOptions(); };
