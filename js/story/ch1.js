@@ -28,7 +28,7 @@
   }
   // she is in one place at a time: at the Sé for the heist, at Prof. Bastos's flat until his tape is heard, taken in Chapter V
   S.inesGone = () => F().ch >= 5 || (F().ch === 4 && !!F().ze_saved) || !!(S.inesAtSe && S.inesAtSe() && F().se_visited) || !!(F().ines_back || F().ines_museum) || (F().ch === 2 && !!F().bastos_entered && !F().bastos_done);
-  const blink = () => (!F().heard_machine || (F().ch >= 5 && !F().heard_msg3)) && Math.floor(E.time * 2) % 2 === 0; // the machine's red light
+  const blink = () => (!F().heard_machine || (F().ch >= 5 && !F().heard_msg3)) && Math.floor(window.Engine.time * 2) % 2 === 0; // the machine's red light
   const pessoaSpot = () => F().ch >= 5 && !F().ledger_found ? 'machine' : F().lampOff ? 'radiator' : 'desk';
   ROOMS.shop = {
     door: 'shop_bell', // the sound between rooms (engine/rooms.js passSound)

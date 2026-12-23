@@ -125,7 +125,7 @@ const STEPS = [
   mapTo('Graça · Prof. Bastos', 'bastos'),
   { name: 'bastos: a wrong pair, then the eight objects with their books (the key drops out; the rules of the sea)', kind: 'bshelf', target: 'Bookshelves', wrongFirst: true, expect: "(f.bastos_m || []).length === 8 && has('ckey') && (f.sea || []).includes('rules')" },
   use('bastos: his key on the glass case', 'Display case', 'ckey', { expect: 'f.bastos_case_open' }),
-  { name: 'bastos: Play with nothing threaded (refused)', kind: 'brec', target: 'Display case', seq: ['play'], expect: '!f.bastos_lessons' },
+  { name: 'bastos: Play with nothing threaded (refused, and the machine stays open)', kind: 'brec', target: 'Display case', seq: ['play'], stays: true, expect: '!f.bastos_lessons' },
   { name: 'bastos: thread lesson one and play it', kind: 'brec', target: 'Display case', seq: ['rack', 'left', 'head', 'right', 'play'], expect: 'f.bastos_lessons && (f.sea || []).length === 5' },
   { name: 'bastos: the empty box (a rose on the label)', kind: 'brec', target: 'Display case', seq: ['box'], expect: 'f.bastos_box_seen' },
   { name: "bastos: the last reel, in Iemanjá's boat", kind: 'bshelf', target: 'Bookshelves', look: 'iemanja', expect: 'f.bastos_reel_found' },
@@ -341,6 +341,7 @@ async function runStep(step, i) {
     if (s.bshelf) return report(step, i, "Bastos's collection opened unexpectedly");
     // Bastos's recorder: the step's clicks, in order, once
     if (s.brec && step.kind === 'brec') {
+      if (step._clicked && step.stays && !step._left) { step._left = true; await page.evaluate(() => document.querySelector('#brec .cancel').click()); quiet = 0; continue; }
       if (step._clicked) return report(step, i, 'the recorder opened again');
       step._clicked = true;
       await page.evaluate(seq => { const m = document.querySelector('#brec'); for (const k of seq) m.querySelector(`[data-s="${k}"]`).click(); }, step.seq);
