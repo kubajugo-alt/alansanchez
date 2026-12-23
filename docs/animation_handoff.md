@@ -1940,10 +1940,10 @@ session lived in the session's scratchpad and are gone; everything that matters 
        `git show f9e5e60c:art/stills/still_tr3_tomas.jpg`).
      - **Checked:** both validators 0 errors, units 69/69; on the `git archive` export: smoke intro, bench, tr3, shopjobs, finale, and
        `play.mjs` `{"won":true}` (148 steps).
-     - **Deployed** from branch `claude/awesome-knuth-u7vrhe` (holds all of master `f9e5e60c`; its PR #31 not merged yet: merge it before
-       any other deploy, or the old paintings go back up). Netlify `6b2afb283be68a687ec91b0d`; the first upload, `6b2aea3bd79b9d4d41e3ef14`,
+     - **Deployed** from branch `claude/awesome-knuth-u7vrhe` (holds all of master `f9e5e60c`; its PR #31 merged
+       straight after, master `090890fe`). Netlify `6b2afb283be68a687ec91b0d`; the first upload, `6b2aea3bd79b9d4d41e3ef14`,
        stuck in "new" and was skipped, as in entry 100. Live: page 200, `/.env` 404; every painting, still and layer, Tomás's
-       frames, the changed js and offline.json byte-equal; live smoke bench, tr3, shopjobs pass. Game II not deployed.
+       frames, the changed js and offline.json byte-equal; live smoke bench, tr3, shopjobs pass. Game II deployed the day after (its 170).
      - Don't run `build-manifest.mjs` in the middle of a merge: git lists a conflicted file three times, so offline.json does too.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
