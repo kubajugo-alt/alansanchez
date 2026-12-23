@@ -5,10 +5,10 @@
 Work on `master` (it carries everything; no PRs). Two sessions ran side by side on 22 October: the cut-out audit,
 bath, Duarte, sound and NPC work on branch `claude/zen-dijkstra-o7cgsv` (entries 23-48) and the code review, loading,
 line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53); both are merged into master. The
-live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `afd3b72c` (Netlify `6af51495ae15791d2f9aa5ef`, entry 97;
+live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-118; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-119; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2162,6 +2162,10 @@ session lived in the session's scratchpad and are gone; everything that matters 
      a death); `validate.mjs`, `unit.mjs`; `play.mjs` follows the new route and won (162 steps, with the recorder step as corrected in 18f9fcdf).
    - **116 to 118 together:** each branch's own playthrough won (160 and 162 steps); on the merged game every outside door, Bastos's stairs, the gate into the cistern and the
      lines at the start of Chapters II and III were clicked through; smoke passed 43 scenes, `story_hints` clean. No full playthrough of the merged game, by the user's wish.
+119. **Deployed: entries up to 118** (2026-12-23, the user: "Merge, then deploy", "I just want one complete game"). PR kubajugo-alt/alansanchez#34 merged (`3cfe7536`); Game I only, from a clean export; Netlify `6b2c3d92c39f53c4d1f9f27c`.
+   - **Before:** smoke 57 scenes passed on the export of `b20c5288`; story hints clean; validator 0 errors, unit 69/69.
+   - **Live:** the page and the new scripts, voices and paintings match the export byte for byte; a sample of 300 files all answered 200; `/.env`, `/sequel/`, `/docs/qa/` and `/.claude/` 404; two outside doors walked through.
+   - The committed `offline.json` listed ten files more than once (built while git still held the merge's conflicts); rebuilt. The live one, built by Netlify, never had them.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
