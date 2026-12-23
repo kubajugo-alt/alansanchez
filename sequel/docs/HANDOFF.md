@@ -2346,3 +2346,7 @@ the Sea, one glimpse only, no line gives it a voice; the Sea is never funny.
    `play.mjs` on it: won, 132 steps, no errors; smoke prologue, lobby, tue. Netlify `6b2ba4107b9d8c12552c6f9d`. Live: page 200,
    `/.env` 404; the 71 exported files changed since the version before (lines, story, recordings, art, offline.json) byte-equal;
    live smoke prologue, lobby, tue pass (one at a time: three at once time out loading through this session's proxy).
+
+171. **Engine files synced from Game I** (2026-12-23, Game I's entry 110). `js/engine.js` (`evict()` keeps the frames of everyone who can appear in
+   the room), `js/engine/actor.js` (`clipY`; a figure whose next frame isn't loaded keeps the one it has) and `css/style.css` (the engraved name's
+   place and size; Game II doesn't use it). Not deployed. **Checked:** validator 0 errors, unit tests 69/69, SMOKE2.

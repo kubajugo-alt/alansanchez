@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `afd3b72c` (Netlify `6af51495ae15791d2f9aa5ef`, entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-107; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-110; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -1956,6 +1956,26 @@ session lived in the session's scratchpad and are gone; everything that matters 
      `docs/scene_review_findings.md`, by room. The serious ones were checked against their film frames or the code. New tools:
      `scripts/tests/film.mjs` (films a scene with a log of positions, facing and frames) and `scripts/tests/film_sheet.py` (contact sheets).
      Not judged: smoothness (9-14 fps on this machine), sound, phones. Fixes wait for the user's approval.
+
+110. **The 52 serious findings fixed** (2026-12-23, the user: "Fix the 52 serious ones": the ones of entry 109 that need no new art; 43, 93's
+   blow, 101's strike and 115's phone wait for art). Not deployed. Status per scene: `docs/scene_review.md`. The room paintings are unchanged.
+   - **Where people stand and face:** Rui's, Lino's, Rosa's, Celeste's (quay) and the display case's spots; the ex-votos; the family tree; after the pit
+     (`S.vascoOut`), the fragment, "Not here"; Zé and Alan after the fling; Inês's ropes; Alan at the boat's rail (walk area, `PULL_AT`); the shelf
+     scene upstairs (`pair()` loads its painting first). `facesLeft` was wrong on ten frames of Rui, Abílio and Lacerda (`js/sprites.js`,
+     `scripts/matte.py`); their morph pairs were rebuilt.
+   - **Cut-outs:** the pit's rim (`clipY` on an actor), Abílio's stool, the footboard in front of Alan in the bed (an occluder of `ROOMS.bedroom`),
+     the cistern bell and the plate behind it (`art/layers/cistern_bell.webp`, `cistern_plate.webp`), holes in Alan's shirt (`alan_coffees`).
+   - **Paintings missing at the moment they are needed:** the bath, Zé on deck, Father Tomás kneeling. Engine: `evict()` keeps the frames of everyone
+     who can appear in the room, and an actor whose next frame isn't loaded keeps the one he has.
+   - **Effects:** the tram (its painting is fetched, it moves by the clock, its click area goes with it, a night tint); the bath's splash
+     (`S.bathSplashAt`; the cistern's had overwritten it) and water; Ferreira's darkness on its own canvas; the tile's shards settle; the water arms;
+     the tenth morning is clear, with Inês there.
+   - **Alan's lantern** stays in his hand: side views only, and his reach stops at `alan_lu_lantern_reach_a07` (`js/story/main.js`).
+   - **Reading:** captions show over black (`index.html`), the charter and the notebook's Bell and Sea run on to further pages (`S.listPages`), the
+     engraved name fits the bell, Lesson one can't be skipped by the last reel, map pin and Hammer spots.
+   - **Not settled in the review, looked at on film:** 28 was real and is fixed as described below; 50's captions were missing and show now; 61's
+     glints were real and are clipped to the water.
+   - **Checked:** every changed scene filmed again (`film.mjs`) beside its earlier film; CHECKS
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

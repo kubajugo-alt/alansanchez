@@ -427,10 +427,9 @@
         }
       }
       // where the walk ended: the waist-up paintings at his size there, their cut just under the far rim
-      p.crossFadeAll(0); // (a straight cut here: dissolving, the walking figure showed standing on the rim)
       p.dir = 'e'; p.x = BEHIND.x; p.y = BEHIND.y; p.h = BEHIND.h; p.sink = 0.0001; p.pose = 'alan_bn_reach'; // reaching down to them
-      for (let i = 0; i < 12 && p.cur !== 'alan_bn_reach'; i++) await T(60); // (until the cut is really on screen, on a slow machine too)
-      p.crossFadeAll(0.16); await T(780);
+      p.cur = p.prev = null; // (a straight cut: dissolving, the walking figure showed standing on the rim)
+      await T(900);
       p.pose = 'alan_bn_x_raise'; await T(IB);                           // straightening up, the boxers at his shoulder
       p.pose = 'alan_bn_fling';
       await T(300);
