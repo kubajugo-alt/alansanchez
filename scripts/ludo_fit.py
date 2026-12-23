@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-# Ludo frames (scripts/ludo.py, the 1.5x upscaled export) made into review candidates for Alan's in-betweens:
+# Ludo frames (scripts/ludo.py, the 1.5x upscaled export) made into review candidates for a character's in-betweens
+# (the character is the run's 'char' in its spec, alan if none; frames are named <char>_lu_<name>_<seg><i>):
 #   python3 scripts/ludo_fit.py <name> [--fps 20] [--n 8] [--sheet out.jpg]
 # Reads art/review/ludo/<name>/job.json (its keyframes: a [-> mid] -> b) and up/f*.png. For each keyframe it finds
 # where his painting sits in Ludo's canvas (scale and offset, fitted on the cut-out's outline), so every frame gets
@@ -139,9 +140,10 @@ def main():
     ap.add_argument('--wire', help='how the segments are wired: a>b,b>c (default: from the keyframes)')
     ap.add_argument('--noalias', action='store_true')
     ap.add_argument('--pair', choices=['step', 'in'], help="a pair painting's run: between two pairs, or into one from the two standing")
+    ap.add_argument('--char', help="whose frames (default: the run's own char, else alan)")
     a = ap.parse_args()
     d = os.path.join(ROOT, 'art/review/ludo', a.name)
-    job = json.load(open(os.path.join(d, 'job.json'))); spec = job['spec']
+    job = json.load(open(os.path.join(d, 'job.json'))); spec = job['spec']; char = a.char or spec.get('char') or 'alan'
     keys = a.keys.split(',') if a.keys else [k for k in (spec['a'], spec.get('mid'), spec.get('b')) if k]
     S = sprites()
     files = sorted(glob.glob(os.path.join(d, 'up/f*.png')))
@@ -183,7 +185,7 @@ def main():
     report = {'keys': [s[0] for s in srcs], 'at': at, 'fits': fits, 'segments': []}
     wires = a.wire.split(',') if a.wire else [f'{srcs[j][0]}>{srcs[j + 1][0]}' for j in range(len(srcs) - 1)]
     C = json.load(open(os.path.join(ROOT, 'art/review/candidates.json')))
-    prefix = f'pair_lu_{a.name}_' if a.pair else f'alan_lu_{a.name}_'
+    prefix = f'pair_lu_{a.name}_' if a.pair else f'{char}_lu_{a.name}_'
     C['candidates'] = [c for c in C['candidates'] if not c['id'].startswith(prefix)]
     sheet = []
     for j in range(len(srcs) - 1):
@@ -258,11 +260,11 @@ def main():
         wire = {'inbetween': {w: ids}, 'ibFps': {w: a.fps}}
         if a.pair == 'step': wire = {'pairRun': {w: ids}, 'pairRunFps': {w: a.fps}}
         elif a.pair == 'in': k = w.split('>')[1]; wire = {'pairRunIn': {k: ids}, 'pairRunFps': {'in:' + k: a.fps}}
-        elif not a.noalias and w.startswith('alan_side>'):
+        elif char == 'alan' and not a.noalias and w.startswith('alan_side>'):
             # his second standing painting is the same stance: the same run serves it
             wire['inbetween']['alan_idle2>' + w.split('>')[1]] = ids; wire['ibFps']['alan_idle2>' + w.split('>')[1]] = a.fps
         for k, (cid, r) in enumerate(zip(ids, segrep)):
-            C['candidates'].append({'id': cid, 'char': 'alan', 'phase': 4, 'kind': 'ludo', 'what': f'Ludo in-between {w} ({k + 1} of {len(ids)})',
+            C['candidates'].append({'id': cid, 'char': char, 'phase': 4, 'kind': 'ludo', 'what': f'Ludo in-between {w} ({k + 1} of {len(ids)})',
                                     'src': f'art/review/candidates/{cid}.webp',
                                     'originals': [(f'art/review/ludo/keys/{x[5:]}.png' if x.startswith('file:') else f'art/sprites/{x.rstrip("~")}.webp') for x in (ka, kb)],
                                     'meta': r['meta'], 'wire': wire,

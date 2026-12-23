@@ -1975,7 +1975,19 @@ session lived in the session's scratchpad and are gone; everything that matters 
      engraved name fits the bell, Lesson one can't be skipped by the last reel, map pin and Hammer spots.
    - **Not settled in the review, looked at on film:** 28 was real and is fixed as described below; 50's captions were missing and show now; 61's
      glints were real and are clipped to the water.
-   - **Checked:** every changed scene filmed again (`film.mjs`) beside its earlier film; CHECKS
+   - **Checked:** every changed scene filmed again (`film.mjs`) beside its earlier film; the whole game played to the end (`play.mjs`: won, 148 steps), smoke all
+     43 pass, validator 0 errors, unit 69/69 in both games. Not deployed.
+
+111. **No light on the characters, no expressions on Alan** (2026-12-23, the user: "remove ... the light effects on the characters - they make them look
+   flat", "I don't like Alan's face expressions, I'd rather keep it to sprites we have, without changing his face. Just keep his blinking and talking
+   the way he normally did"). Standing rules from now on, Game I:
+   - `window.FIGURE_LIGHT = false` in `js/game.js`: `Actor.draw` lays no room colour, light, rim or haze on a figure; they are drawn as painted.
+     Kept: the shadow on the floor, the shade where someone stands behind a counter, and the whole picture's grade (night stays night). Game II
+     doesn't set it, so it is lit as before (`js/engine/actor.js` synced).
+   - `js/story/emotions.js`, the `emo` sets in `js/faces.js` and the 94 `art/faces/*_emo_*` patches removed (entry 88 undone; in git before this).
+     His lip-sync and blinks are the sets he had before them, untouched. `js/engine/faces.js` still knows emotions, for Game II.
+   - **Checked:** 14 rooms side by side with and without the light, night rooms too; a line that used to carry an expression, spoken: only his
+     mouth shapes and eyelids are drawn, no errors or missing files; validator 0 errors, unit 69/69.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

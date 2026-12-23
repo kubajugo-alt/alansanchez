@@ -13,6 +13,7 @@ window.SAVE_MIGRATE = {
 };
 window.FIRST_ROOM = 'shop';              // where a new game opens
 window.FOOTSTEPS = true;
+window.FIGURE_LIGHT = false;             // the characters as they are painted: no room light, tint or haze laid on them (the user, 2026-12-23)
 window.TURNERS = ['ines', 'vasco'];      // who turns to follow Alan as people speak (engine/speech.js)
 // names the procedural score used, kept so an old call never falls silent
 window.MUSIC_LEGACY = { fado: 'tavern_day', fog: 'alfama_day', office: 'police_station', church: 'carmo_day', antiques: 'antiques_shop', tension: 'quay_cais_do_sodre', dawn: 'main_theme', sino: 'tavern_night', title: 'main_theme' };

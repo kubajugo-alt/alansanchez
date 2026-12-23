@@ -83,7 +83,7 @@ sprites marked `cut` (straight cuts, no dissolve); interactive close-up pages (`
 | `window.FX`, `Sound`, `Warp` | `js/fx.js`, `js/audio.js`, `js/warp.js` | Services. |
 | `window.STILLS`, `CLOSEUPS`, `EXTRA_STILLS` | `js/story/main.js`, `se.js`, `transitions.js` | Paintings the engine preloads. |
 | `window.LIPSYNC`, `FACES` | `js/lipsync.js`, `js/faces.js` | Generated data for lip-sync and blinking (see 13a-13c). |
-| `window.FAST`, `WARP`, `LIT3D`, `ANIM_T`, `HOLD`, `ADVANCE`, `STEP_DT`, `TIME_SCALE` | set by tests and the review screen | Switches: `FAST` skips waits and easing (tests); `WARP` / `LIT3D` force the mesh warp and GPU lighting on or off (`WARP` null: automatic; a device with about four seconds of slow frames drops to false, and the ☰ menu's Effects button sets Full or Light, kept in `localStorage['drowned-bell-effects']`); the rest step or slow the clock. |
+| `window.FAST`, `WARP`, `LIT3D`, `FIGURE_LIGHT` (js/game.js: false = figures as painted), `ANIM_T`, `HOLD`, `ADVANCE`, `STEP_DT`, `TIME_SCALE` | set by tests and the review screen | Switches: `FAST` skips waits and easing (tests); `WARP` / `LIT3D` force the mesh warp and GPU lighting on or off (`WARP` null: automatic; a device with about four seconds of slow frames drops to false, and the ☰ menu's Effects button sets Full or Light, kept in `localStorage['drowned-bell-effects']`); the rest step or slow the clock. |
 
 Engine state lives on `E` so the engine files can share it: `E.state` (what a save holds: room, inventory, flags), `E.room`, `E.player`, `E.npcs`, `E.selItem`, `E.busy`, `E.cutscene`, `E.skipFn`, `E.dialogResolve`, `E.time`, `E.SPRITES`, `E.speaking`, `E.still` and a few more, all set up in `js/engine/base.js`. A file's private state stays a `let` inside its IIFE.
 

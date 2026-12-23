@@ -137,6 +137,7 @@ def gen(a):
         json.dump(state, open(os.path.join(d, f'job_take{state.get("take", 1)}.json'), 'w'), indent=1)
         state = {'take': a.take}
     state['spec'] = {'a': a.a, 'b': a.b, 'mid': a.mid, 'prompt': a.prompt, 'loop': a.loop, 'duration': a.duration, 'frames': a.frames}
+    if getattr(a, 'char', None): state['spec']['char'] = a.char
     json.dump(state, open(jp, 'w'), indent=1)
     refs = ' -> '.join(x for x in (a.a, a.mid, a.b) if x)
     model = getattr(a, 'model', None) or 'hydra'
@@ -159,7 +160,7 @@ def gen(a):
 
 
 def batch(a):
-    """Every run in a spec file (scripts/ludo_alan.json), a few at a time; runs already done are skipped."""
+    """Every run in a spec file (scripts/ludo_alan.json, scripts/ludo_cast.json), a few at a time; runs already done are skipped."""
     import threading, queue, types
     spec = json.load(open(a.spec))['runs']
     q = queue.Queue()
@@ -170,14 +171,19 @@ def batch(a):
         if 'up' in st and st.get('take', 1) >= r.get('take', 1): continue
         q.put(r)
     print(f'{q.qsize()} runs to do', flush=True)
+    lock = threading.Lock(); sys.path.insert(0, os.path.join(ROOT, 'scripts'))
     def work():
         while True:
             try: r = q.get_nowait()
             except queue.Empty: return
             if a.budget and account() < a.budget: print(f'  {r["name"]}: skipped, under budget', flush=True); continue
-            ns = types.SimpleNamespace(name=r['name'], a=r['a'], b=r.get('b'), mid=r.get('mid'), prompt=r.get('prompt'), loop=r.get('loop', False),
+            ks = r
+            if r.get('char'):  # a cast run: its paintings on one canvas at one scale (scripts/ludo_compose.py)
+                import ludo_compose
+                with lock: ks = ludo_compose.compose(r, frame_meta())
+            ns = types.SimpleNamespace(name=r['name'], a=ks['a'], b=ks.get('b'), mid=ks.get('mid'), prompt=r.get('prompt'), loop=r.get('loop', False),
                                        duration=r.get('duration', 3), frames=r.get('frames', 36), take=r.get('take', 1),
-                                       margin_v=r.get('margin_v'), margin_h=r.get('margin_h'))
+                                       char=r.get('char'), margin_v=r.get('margin_v'), margin_h=r.get('margin_h'))
             try: gen(ns)
             except SystemExit as e:
                 if 'moderation' not in str(e): print(f'  {r["name"]}: FAILED {e}', flush=True); continue
@@ -194,7 +200,7 @@ def batch(a):
 
 def main():
     p = argparse.ArgumentParser(); sub = p.add_subparsers(dest='cmd', required=True)
-    g = sub.add_parser('gen'); g.add_argument('name'); g.add_argument('--a', required=True); g.add_argument('--b')
+    g = sub.add_parser('gen'); g.add_argument('name'); g.add_argument('--a', required=True); g.add_argument('--b'); g.add_argument('--char')
     g.add_argument('--mid'); g.add_argument('--prompt'); g.add_argument('--loop', action='store_true')
     g.add_argument('--duration', type=float, default=3); g.add_argument('--frames', type=int, default=36)
     b = sub.add_parser('batch'); b.add_argument('spec'); b.add_argument('--only', nargs='*'); b.add_argument('--workers', type=int, default=3)

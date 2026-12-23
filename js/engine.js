@@ -126,7 +126,8 @@
     return roomArt(id).concat(p.ids.flatMap(coreOf).concat(p.extra).map(k => 'spr:' + k));
   };
   // what follows straight after, ahead of the stream: every frame of everyone who can appear there
-  const roomMore = id => { const p = roomPeople(id, true); return p.ids.flatMap(framesOf).map(k => 'spr:' + k); };
+  // (a room's own extras too: their in-between runs are in CHARS, not in the room's entry)
+  const roomMore = id => { const p = roomPeople(id, true); return p.ids.concat(((ROOMS[id] || {}).ambient || []).map(a => a.id)).flatMap(framesOf).map(k => 'spr:' + k); };
   const stillKeys = name => ['still:' + name, 'close:' + name, 'bg:' + name].filter(k => SRC[k]);
   function register() {
     const add = (k, s) => { if (!SRC[k]) { SRC[k] = s; total++; } };

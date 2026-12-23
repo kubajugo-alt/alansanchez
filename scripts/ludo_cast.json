@@ -1,0 +1,567 @@
+{
+ "runs": [
+  {
+   "name": "ines_turn_front",
+   "char": "ines",
+   "a": "ines",
+   "b": "ines_front",
+   "prompt": "she turns her body to face the camera and lowers the book to hold it in front of her with both hands, feet in place",
+   "priority": 5
+  },
+  {
+   "name": "ines_talk_a",
+   "char": "ines",
+   "a": "ines",
+   "b": "ines_talk",
+   "prompt": "she uncrosses her arms, keeps the book in one arm and opens the other hand to the side, palm up",
+   "priority": 5
+  },
+  {
+   "name": "rui_walk",
+   "char": "rui",
+   "a": "rui",
+   "loop": true,
+   "prompt": "heavy tired man walks slowly in place, coffee cup held steady in one hand, other hand in trouser pocket",
+   "priority": 5
+  },
+  {
+   "name": "cop_visit_neck",
+   "char": "cop_visit",
+   "a": "cop_visit",
+   "b": "cop_visit_talk",
+   "prompt": "He lets go of his cap with one hand and raises that hand to rub the back of his neck, shy, feet still",
+   "priority": 5
+  },
+  {
+   "name": "vasco_kneel_down_run",
+   "char": "vasco",
+   "a": "vasco",
+   "mid": "vasco_crouch",
+   "b": "vasco_kneel_down",
+   "prompt": "he bends his knees and kneels down on one knee, looking at the ground",
+   "priority": 5,
+   "scale": {
+    "vasco_crouch": 0.72
+   }
+  },
+  {
+   "name": "du_play_loop",
+   "char": "npc_guitar",
+   "a": "npc_guitar",
+   "loop": true,
+   "prompt": "seated man quietly plucks the guitar strings, right-hand fingers picking, left-hand fingers changing chord, body, stool and feet still, seamless loop",
+   "priority": 5
+  },
+  {
+   "name": "du_visit_gesture",
+   "char": "guitar_visit",
+   "a": "guitar_visit",
+   "prompt": "standing man raises his free hand and opens it, palm up, in an easy talking gesture, other hand stays in his pocket, guitar case and feet still",
+   "priority": 5
+  },
+  {
+   "name": "am_talk_gesture",
+   "char": "amalia",
+   "a": "amalia_idle2",
+   "b": "amalia_talk",
+   "prompt": "She lets go of the shawl with one hand and opens that arm outward, palm up, mouth closed",
+   "priority": 5
+  },
+  {
+   "name": "lino_pour_offer",
+   "char": "npc_lino",
+   "a": "npc_lino",
+   "mid": "npc_lino_b",
+   "b": "npc_lino_talk~",
+   "prompt": "He takes a bottle from under the counter, pours a small glass, then holds the glass out to his left",
+   "priority": 5
+  },
+  {
+   "name": "celeste_talk_arms",
+   "char": "celeste",
+   "a": "celeste_talk",
+   "mid": "celeste",
+   "b": "celeste_talk2",
+   "prompt": "she lowers her open hand to her hip, then raises the same hand to point one finger up while talking",
+   "priority": 5
+  },
+  {
+   "name": "ze_talk_open",
+   "char": "ze",
+   "a": "ze",
+   "b": "ze_talk",
+   "prompt": "the man unfolds his crossed arms, slides one hand into his pocket and holds the other hand out, palm up, while talking",
+   "priority": 5
+  },
+  {
+   "name": "lac_robe_surge",
+   "char": "lacerda_robe",
+   "a": "robe_command",
+   "b": "robe_surge",
+   "prompt": "the robed man crouches and launches forward, arms sweeping back, robe flying behind him",
+   "priority": 5
+  },
+  {
+   "name": "lac_robe_command",
+   "char": "lacerda_robe",
+   "a": "robe_idle",
+   "b": "robe_command",
+   "prompt": "the robed man unclasps his hands, throws one arm out in front of him and shouts",
+   "priority": 5
+  },
+  {
+   "name": "to_sweep",
+   "char": "tomas",
+   "a": "tomas_sweepL",
+   "mid": "tomas_sweep",
+   "b": "tomas_sweepR",
+   "prompt": "the priest sweeps the stone floor in one long even stroke, the broom handle stays straight and rigid, feet planted",
+   "priority": 5
+  },
+  {
+   "name": "ab_shout_wide",
+   "char": "abilio",
+   "a": "abilio_idle2",
+   "b": "abilio_shout1",
+   "prompt": "The old man brings his hands from behind his back and throws both arms wide, shouting; feet stay planted",
+   "priority": 5
+  },
+  {
+   "name": "ab_shout_swap",
+   "char": "abilio",
+   "a": "abilio_shout1",
+   "b": "abilio_shout2",
+   "prompt": "Still shouting, the old man drops his spread arms and raises one finger up beside his face; feet stay planted",
+   "priority": 5
+  },
+  {
+   "name": "pessoa_walk",
+   "char": "pessoa",
+   "a": "pessoa_walk1",
+   "loop": true,
+   "prompt": "The cat walks steadily forward in place, side view, legs alternating in a calm four-beat walk, tail up, eyes half closed",
+   "priority": 5
+  },
+  {
+   "name": "write_loop",
+   "char": "alan",
+   "a": "alan_write",
+   "loop": true,
+   "prompt": "writes in the small notebook with short pen strokes, glances up once, then writes again, feet still",
+   "priority": 4
+  },
+  {
+   "name": "ines_talk_b",
+   "char": "ines",
+   "a": "ines_talk",
+   "mid": "ines_talk2",
+   "b": "ines",
+   "prompt": "she raises one finger to make a point, then lowers her hand and folds both arms around the book",
+   "priority": 4
+  },
+  {
+   "name": "ines_talk_c",
+   "char": "ines",
+   "a": "ines_talk",
+   "mid": "ines_talk4",
+   "b": "ines",
+   "prompt": "she turns her open hand over in a small explaining gesture, then folds both arms around the book",
+   "priority": 4
+  },
+  {
+   "name": "ines_idles",
+   "char": "ines",
+   "a": "ines_idle2",
+   "mid": "ines",
+   "b": "ines_idle4",
+   "prompt": "she closes the book and hugs it to her chest, then lowers it to her side and lifts her other wrist to look at her watch",
+   "priority": 4
+  },
+  {
+   "name": "ines_eyeroll",
+   "char": "ines",
+   "a": "ines",
+   "b": "ines_eyeroll",
+   "prompt": "she lowers the book to her side, rolls her eyes and raises her other hand, palm out",
+   "priority": 4
+  },
+  {
+   "name": "rui_talk_hand",
+   "char": "rui",
+   "a": "rui",
+   "mid": "rui_talk",
+   "b": "rui_talk2",
+   "prompt": "takes his hand out of his pocket, opens it in explanation, then points",
+   "priority": 4
+  },
+  {
+   "name": "rui_sip",
+   "char": "rui",
+   "a": "rui",
+   "b": "rui_idle2",
+   "prompt": "raises the coffee cup to his mouth, turning his head to it, and sips",
+   "priority": 4
+  },
+  {
+   "name": "cop_door_shock",
+   "char": "npc_phone",
+   "a": "npc_phone_door1",
+   "b": "npc_phone_door_shock",
+   "prompt": "Startled, he pulls the phone receiver away from his ear and clutches it to his chest with both hands, feet still",
+   "priority": 4
+  },
+  {
+   "name": "cop_door_watch",
+   "char": "npc_phone",
+   "a": "npc_phone_door1",
+   "b": "npc_phone_door3",
+   "prompt": "Phone at his ear, he lifts his other hand from his hip and looks down at his wristwatch, feet still",
+   "priority": 4
+  },
+  {
+   "name": "vasco_clapper_give_run",
+   "char": "vasco",
+   "a": "vasco_clapper_hold",
+   "b": "vasco_clapper_give",
+   "prompt": "he lowers the heavy bronze clapper from his chest and holds it out in both hands",
+   "priority": 4
+  },
+  {
+   "name": "vasco_clapper_lift_run",
+   "char": "vasco",
+   "a": "vasco_clapper_lift",
+   "b": "vasco_clapper_hold",
+   "prompt": "he straightens up and swings the heavy bronze clapper upright against his chest",
+   "priority": 4
+  },
+  {
+   "name": "du_talk_hand",
+   "char": "npc_guitar",
+   "a": "npc_guitar",
+   "b": "npc_guitar_talk1",
+   "prompt": "seated guitarist lifts his right hand off the strings and opens it to the side, palm up, guitar and stool still",
+   "priority": 4
+  },
+  {
+   "name": "du_fado_arm",
+   "char": "npc_guitar",
+   "a": "npc_guitar",
+   "b": "duarte_play2",
+   "prompt": "seated guitarist tips his head back, eyes closed, and sweeps his right hand up off the strings into the air, left hand stays on the neck",
+   "priority": 4
+  },
+  {
+   "name": "am_talk_start",
+   "char": "amalia",
+   "a": "amalia",
+   "b": "amalia_talk",
+   "prompt": "She opens the hand on her chest outward, palm up, while her other hand rises to rest on her chest, mouth closed",
+   "priority": 4
+  },
+  {
+   "name": "am_sing_loop",
+   "char": "amalia",
+   "a": "amalia_sing4",
+   "loop": true,
+   "prompt": "She sings a slow song with feeling, mouth opening and closing, chest lifting, arm still held out, feet still",
+   "priority": 4
+  },
+  {
+   "name": "lino_unhook",
+   "char": "npc_lino",
+   "a": "lino_reach",
+   "mid": "lino_reach2",
+   "b": "lino_carry1",
+   "prompt": "He lowers the big guitar from above his head, turns it upright against his chest and steps off to the right",
+   "priority": 4
+  },
+  {
+   "name": "lino_carry_to_play",
+   "char": "npc_lino",
+   "a": "lino_carry1",
+   "b": "lino_bass1",
+   "prompt": "He stops walking, turns to face us and swings the guitar down across his belly into playing position",
+   "priority": 4
+  },
+  {
+   "name": "celeste_arms_fold",
+   "char": "celeste",
+   "a": "celeste",
+   "b": "celeste_idle2",
+   "prompt": "she takes her hands off her hips and folds her arms across her chest, feet still",
+   "priority": 4
+  },
+  {
+   "name": "pair_wring_twist",
+   "char": "alan",
+   "a": "pair_wring_1",
+   "mid": "pair_wring_2",
+   "b": "pair_wring_3",
+   "pair": "step",
+   "prompt": "two people pull a wet sheet taut between them and twist it tighter, leaning back, water dripping, feet planted",
+   "priority": 4
+  },
+  {
+   "name": "ze_burst_stand",
+   "char": "ze",
+   "a": "ze_burst",
+   "b": "ze_talk",
+   "prompt": "the furious man straightens up from a lunging crouch, plants both feet, lowers his fists and holds one hand out, palm up",
+   "priority": 4
+  },
+  {
+   "name": "ze_give_knife",
+   "char": "ze",
+   "a": "ze",
+   "b": "ze_give",
+   "prompt": "the man unfolds his arms, takes a closed pocket knife out of his trouser pocket and holds it out at arm's length",
+   "priority": 4
+  },
+  {
+   "name": "ze_toss_sardine",
+   "char": "ze",
+   "a": "ze",
+   "mid": "ze_toss",
+   "b": "ze_talk",
+   "prompt": "the man pulls a small silver fish from his pocket and tosses it underarm to the right; the fish flies out of the picture and his hand stays open",
+   "priority": 4
+  },
+  {
+   "name": "lac_robe_lunge",
+   "char": "lacerda_robe",
+   "a": "robe_command",
+   "b": "robe_grab",
+   "prompt": "the robed man lunges forward in one long stride and grabs with both hands",
+   "priority": 4
+  },
+  {
+   "name": "lac_talk_hand",
+   "char": "lacerda",
+   "a": "lacerda",
+   "b": "lacerda_talk",
+   "prompt": "the man in the cream suit unclasps his hands and raises one open palm as he begins to speak",
+   "priority": 4
+  },
+  {
+   "name": "to_talk",
+   "char": "tomas",
+   "a": "tomas",
+   "b": "tomas_talk",
+   "prompt": "the priest lifts one hand off the broom and opens his palm as he speaks, the broom stays still",
+   "priority": 4
+  },
+  {
+   "name": "ab_ear_cup",
+   "char": "abilio",
+   "a": "abilio_idle2",
+   "b": "abilio",
+   "prompt": "The old man leans forward and brings one hand from behind his back up to cup his ear, listening; feet stay planted",
+   "priority": 4
+  },
+  {
+   "name": "pessoa_wake_sit",
+   "char": "pessoa",
+   "a": "pessoa_sleep",
+   "b": "pessoa_sit",
+   "prompt": "The curled sleeping cat lifts its head, pushes up on its front paws and sits upright",
+   "priority": 4
+  },
+  {
+   "name": "w1_scrub",
+   "char": "npc_washer1",
+   "a": "npc_washer1",
+   "loop": true,
+   "prompt": "scrubs the wet cloth back and forth with both hands, feet planted",
+   "priority": 4
+  },
+  {
+   "name": "w2_scrub",
+   "char": "npc_washer2",
+   "a": "npc_washer2",
+   "loop": true,
+   "prompt": "rubs the cloth up and down on the washboard with both hands, feet planted",
+   "priority": 4
+  },
+  {
+   "name": "w1_slap",
+   "char": "npc_washer1",
+   "a": "npc_washer1",
+   "mid": "npc_washer1_b",
+   "b": "npc_washer1_wring",
+   "prompt": "swings the wet cloth up overhead and slaps it down in front of her",
+   "priority": 4
+  },
+  {
+   "name": "mender1_mend",
+   "char": "npc_mender1",
+   "a": "npc_mender1",
+   "loop": true,
+   "prompt": "seated man mends the net: the needle hand dips, pulls the twine through, returns; body and legs still",
+   "priority": 4
+  },
+  {
+   "name": "mender2_net_up",
+   "char": "npc_mender2",
+   "a": "npc_mender2",
+   "b": "npc_mender2_b",
+   "prompt": "seated man slowly lifts the net from his lap to chest height to look it over; body and legs still",
+   "priority": 4
+  },
+  {
+   "name": "nun_kneel",
+   "char": "npc_nun",
+   "a": "npc_nun",
+   "b": "npc_nun_b",
+   "prompt": "she lowers the small candle cup and taper, sinks slowly to her knees and joins her hands in prayer",
+   "priority": 4
+  },
+  {
+   "name": "vasco_card_in",
+   "char": "alan",
+   "a": "pair_ib_vasco_card_in",
+   "b": "pair_vasco_card",
+   "pair": "in",
+   "prompt": "the man in the grey-brown jacket holds out a small white card and the other man takes it",
+   "priority": 3
+  },
+  {
+   "name": "vasco_fragment_in",
+   "char": "alan",
+   "a": "pair_ib_vasco_fragment_in",
+   "b": "pair_vasco_fragment",
+   "pair": "in",
+   "prompt": "the man in the grey-brown jacket lifts a small bronze fragment in his palm and the other man raises his hand towards it",
+   "priority": 3
+  },
+  {
+   "name": "ines_ropes_fall",
+   "char": "ines",
+   "a": "ines_tied",
+   "b": "ines_free",
+   "prompt": "the cut ropes fall from her body to the floor and she brings her arms forward to hold her sore wrist",
+   "priority": 3
+  },
+  {
+   "name": "rui_eyes",
+   "char": "rui",
+   "a": "rui",
+   "b": "rui_idle3",
+   "prompt": "lowers the cup to his side and rubs his tired eyes with the other hand",
+   "priority": 3
+  },
+  {
+   "name": "vasco_stand_hand_out",
+   "char": "vasco",
+   "a": "vasco_stand_up",
+   "b": "vasco_hand_out",
+   "prompt": "he rises from his seat, steps forward and offers his open hand",
+   "priority": 3
+  },
+  {
+   "name": "am_sing_clutch",
+   "char": "amalia",
+   "a": "amalia_sing4",
+   "b": "amalia_sing5",
+   "prompt": "Singing, she draws her outstretched arm in and clutches the shawl closed at her chest with both hands",
+   "priority": 3
+  },
+  {
+   "name": "am_toast_raise",
+   "char": "amalia",
+   "a": "amalia_idle2",
+   "b": "amalia_toast",
+   "prompt": "She lowers one hand to her side, then brings it up holding a small glass of red liqueur and raises it in a toast",
+   "priority": 3
+  },
+  {
+   "name": "am_idle_shift",
+   "char": "amalia",
+   "a": "amalia",
+   "b": "amalia_idle2",
+   "prompt": "She slowly raises her lowered hand and settles both hands on the edges of her shawl, mouth closed",
+   "priority": 3
+  },
+  {
+   "name": "lino_walk_cycle",
+   "char": "npc_lino",
+   "a": "lino_walk1",
+   "loop": true,
+   "prompt": "Heavy middle-aged man walks steadily in place, side view, legs and arms alternating",
+   "priority": 3
+  },
+  {
+   "name": "lino_carry_cycle",
+   "char": "npc_lino",
+   "a": "lino_carry1",
+   "loop": true,
+   "prompt": "Man carrying a big upright guitar against his chest walks steadily in place, side view, legs alternating, guitar held still",
+   "priority": 3
+  },
+  {
+   "name": "lino_bass_play",
+   "char": "npc_lino",
+   "a": "lino_bass1",
+   "mid": "lino_bass3",
+   "loop": true,
+   "prompt": "He plucks the guitar strings steadily, throws his head back singing, then settles back to playing",
+   "priority": 3
+  },
+  {
+   "name": "lino_wipe",
+   "char": "npc_lino",
+   "a": "npc_lino",
+   "loop": true,
+   "prompt": "He slowly wipes a small glass with a white cloth, hands turning, body almost still",
+   "priority": 3
+  },
+  {
+   "name": "to_sweep_stop",
+   "char": "tomas",
+   "a": "tomas_sweepL",
+   "mid": "tomas_sweep",
+   "b": "tomas",
+   "prompt": "the priest stops sweeping, straightens up and rests both hands on the upright broom, looking ahead",
+   "priority": 3
+  },
+  {
+   "name": "ab_point_up",
+   "char": "abilio",
+   "a": "abilio_idle2",
+   "b": "abilio_point",
+   "prompt": "The old man brings one hand from behind his back, raises his arm and points up high, looking up; feet stay planted",
+   "priority": 3
+  },
+  {
+   "name": "pessoa_spring",
+   "char": "pessoa",
+   "a": "pessoa_sit",
+   "b": "pessoa_jump",
+   "prompt": "The sitting cat crouches low, wiggles its haunches and springs forward into a full stretched leap",
+   "priority": 3
+  },
+  {
+   "name": "armando_wake",
+   "char": "npc_bench",
+   "a": "npc_bench",
+   "b": "npc_bench_b",
+   "prompt": "The dozing old man wakes with a start, his head jerks up and both hands drop to grip the bench",
+   "priority": 3
+  },
+  {
+   "name": "laundry_shirt_to_arm",
+   "char": "npc_laundry",
+   "a": "npc_laundry",
+   "b": "npc_laundry_talk1",
+   "prompt": "lowers the wet shirt, drapes it over her forearm, puts her other hand on her hip",
+   "priority": 3
+  },
+  {
+   "name": "cards_turn_to_listen",
+   "char": "npc_cards",
+   "a": "npc_cards",
+   "b": "cards_listen_b",
+   "prompt": "both men lay their cards face down on the table and turn in their chairs to listen, the left man puts his hand to his chest",
+   "priority": 3
+  }
+ ]
+}

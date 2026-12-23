@@ -671,8 +671,11 @@
       const unlit = !!(E.room && E.room.unlit && E.room.unlit.test(key));
       const lights = unlit ? [] : E.lightsOn(this.x, this.y - h * 0.55, h, this);
       if (!sinkPx && !unlit) E.groundShadows(this, comp, U, bw, bh, h, lights, q, kept);
-      const shaded = !unlit && !window.FAST && window.Warp && window.WARP !== false && window.LIT3D !== false && Warp.ok;
-      const lit = shaded || unlit ? comp : E.lightSprite(comp, bwq, bhq, Uq, h * q, lights);
+      // a game can keep its figures as painted (window.FIGURE_LIGHT = false in js/game.js): no light, tint or haze on them,
+      // only their shadow on the floor and what the whole picture gets
+      const plain = unlit || window.FIGURE_LIGHT === false;
+      const shaded = !plain && !window.FAST && window.Warp && window.WARP !== false && window.LIT3D !== false && Warp.ok;
+      const lit = shaded || plain ? comp : E.lightSprite(comp, bwq, bhq, Uq, h * q, lights);
       const LP = shaded ? E.lightParams(Uq, h * q, lights, q) : null;
       // a combined sprite (two people in one painting) is never bent or stretched: no breath, sway or tilt
       const rigid = !!(E.SPRITES[key].rigid || E.SPRITES[key].cut || (B && B.sp.rigid));   // (cut: a frame-by-frame animation, no breathing bend)

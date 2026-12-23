@@ -17,7 +17,7 @@ for run, d in dec.items():
     v = d.get('decision')
     if v not in n: continue
     for c in C:
-        if c['id'].startswith((f'alan_lu_{run}_', f'pair_lu_{run}_')):
+        if c['id'].startswith((f'{c.get("char", "alan")}_lu_{run}_', f'pair_lu_{run}_')):
             A[c['id']] = {'decision': v, 'at': d.get('at'), 'note': ('Ludo board' + (': ' + d['note'] if d.get('note') else ''))}
             n[v] += 1
     if run == 'climb_out' and v in n:  # the climb's own paintings (scripts/climb_fit.py) go with its first run

@@ -24,7 +24,7 @@ def cell(im, m, flip, w):
 
 
 def main():
-    spec = json.load(open(os.path.join(ROOT, 'scripts/ludo_alan.json')))['runs']
+    spec = [r for f in ('ludo_alan.json', 'ludo_cast.json') if os.path.exists(os.path.join(ROOT, 'scripts', f)) for r in json.load(open(os.path.join(ROOT, 'scripts', f)))['runs']]
     refit = '--refit' in sys.argv
     keep = set(sys.argv[sys.argv.index('--keep') + 1].split(',')) if '--keep' in sys.argv else set()  # (approved: left as approved)
     os.makedirs(BOARD, exist_ok=True)
@@ -39,7 +39,7 @@ def main():
             print(subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True).stdout.strip())
             C = {c['id']: c for c in json.load(open(os.path.join(ROOT, 'art/review/candidates.json')))['candidates']}
         job = json.load(open(jp))
-        pre = f'pair_lu_{r["name"]}_' if r.get('pair') else f'alan_lu_{r["name"]}_'
+        pre = f'pair_lu_{r["name"]}_' if r.get('pair') else f'{r.get("char", "alan")}_lu_{r["name"]}_'
         ids = sorted(k for k in C if k.startswith(pre))
         if not ids: continue
         walk = bool(r.get('slot'))

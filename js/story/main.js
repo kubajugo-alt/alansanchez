@@ -266,6 +266,11 @@
   // a reviewer's own decisions, kept in their browser, preview here too)
   S.applyCandidate = (c, ok) => {
     if (c.meta) window.SPRITES[c.id] = Object.assign({ src: c.src }, c.meta);
+    if (!S.CHARS[c.char]) { // a room's own figure (Lino, Rosa, the menders): its entry made now, as js/engine/rooms.js makes it on arrival
+      const a = Object.values(S.ROOMS).flatMap(r => r.ambient || []).find(x => x.id === c.char);
+      if (!a) return;
+      S.CHARS[c.char] = { scale: a.scale || 1, idleHold: a.idleHold || [8, 20], variantHold: a.variantHold || [1.6, 3.2], frames: { idle: a.frames, walk: a.walk, talk: a.talkFrames, poses: a.poses || {}, sets: a.sets } };
+    }
     const F = S.CHARS[c.char].frames, W = c.wire || {};
     const live = k => !!window.SPRITES[k] && (!/_ib_/.test(k) || ok(k));
     if (W.walkStart != null && W.walkStart !== false) { // its place in the opening run (true: the first step); the run is kept in order
@@ -296,7 +301,8 @@
       if (Wc.slot === 'lantern') { F.sets = F.sets || {}; F.sets.lantern = Object.assign({}, F.sets.lantern, { walk: ids }); }
       else { F[Wc.slot] = ids; if (Wc.lens) F[Wc.slot + 'Len'] = Wc.lens.slice(); }
     }
-    if (W.poses) Object.assign(F.poses, W.poses);
+    if (W.poses) F.poses = Object.assign(F.poses || {}, W.poses);
+    if (W.loops) F.loops = Object.assign(F.loops || {}, W.loops);
     if (W.pairIb) {
       F.pairIb = F.pairIb || {};
       for (const [k, io] of Object.entries(W.pairIb)) {
