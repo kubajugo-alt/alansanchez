@@ -2046,6 +2046,9 @@ session lived in the session's scratchpad and are gone; everything that matters 
      front); spoken to while reading, she comes round by `ines` (`via`, main.js). `facesLeft` on the paintings that look left: Vasco's kneel, trowel and coffee
      (his sip run's `cast.json` too), Inês's kettle. Out of the loops: `lacerda_idle2`, `npc_washer1_laugh`, `guitar_visit` while he talks. Shorter runs: Lino's
      offer, the robe's command and surge, the bath's kick (`candidates.json`).
+   - **The bookshop's floor:** both visitors walked through the counter every time they came in or left, and Alan stood in it in `duarteInes`. The way in and out is now
+     along the bottom of the frame, round the counter's corner (`DOOR_WAY`, `comeIn`, `goOut`, `along2` in `visits.js`); Alan leaves the bedroom clear of the bookcase; Inês
+     walks to the kettle before she steams the pages. (NPC `walkTo` goes straight when one end is off the floor: give it points.)
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

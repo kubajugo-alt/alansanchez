@@ -493,6 +493,7 @@
     await say('ines_salt_pages');
     G.takeItem('ledger'); F().ledger_with_ines = true;
     const ines = G.npc('ines');
+    if (ines && !window.FAST && Math.hypot(ines.x - 610, ines.y - 590) > 40) await ines.walkTo(610, 590); // (at the newspaper she'd stand in Duarte's way)
     if (ines) { ines.pose = 'steam'; F().steaming = true; sfx('kettle_boil', 0.5); }
     await say('ines_steam');
     // twenty minutes with the kettle: Duarte drops by with Amália's message, plays her song,

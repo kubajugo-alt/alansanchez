@@ -185,7 +185,7 @@
       if (lines.length) await along(lines, 0.25, move); else { await move(); await T(500); }
     }
     await T(300); p.pose = null;
-    p.dir = 'w'; await p.walkTo(-90, 700); // out past the bookshelf and out of the room...
+    p.dir = 'w'; await along2(p, [[500, 700], [110, 712], [-110, 718]]); // out past the bookshelf and out of the room...
     p.visible = false; sfx('stairs', 0.6);  // ...then down the stairs
     if (coda) { await T(500); await say(coda); } // whoever is left behind gets the last word
     if (S.flingBeat) await S.flingBeat(state === 'cop_bed' ? 1 : 2, true); // alone on the stairs
@@ -199,6 +199,12 @@
     for (const [pose, line] of list) { p.pose = pose; await say(line); }
     p.pose = null;
   }
+  // the floor round the shop counter, for whoever comes in from the street or goes out to it: the counter's front corner meets
+  // the floor just below the frame (1112, 745), so the way in and out is along the bottom edge, the shoes cut off by the frame
+  const DOOR_WAY = [[905, 722], [965, 748], [1370, 752]];
+  const along2 = (a, pts) => { const w = a.walkTo(...pts[0]); a.path.push(...pts.slice(1)); return w; }; // one walk through all the points, no stop between
+  const comeIn = (v, x, y) => { [v.x, v.y] = DOOR_WAY[2]; return along2(v, [DOOR_WAY[1], DOOR_WAY[0], [x, y]]); };
+  const goOut = (v, ...via) => along2(v, [...via, ...DOOR_WAY]);
   async function arrive(who) {
     await G.player.walkTo(716, 618); // in from the street, out of the doorway
     sfx('door'); await T(400);
@@ -206,7 +212,7 @@
     G.player.dir = 'e';
     // in from the door side, a few steps across the front of the counter to the rug
     const v = G.npc(who === 'cop' ? 'npc_phone' : 'npc_guitar');
-    if (v && !window.FAST) { const [x, y] = [v.x, v.y]; v.x = 1370; v.y = 700; await v.walkTo(x, y); v.dir = 'w'; }
+    if (v && !window.FAST) { const [x, y] = [v.x, v.y]; await comeIn(v, x, y); v.dir = 'w'; }
   }
 
   // in bed afterwards, cuffed to the headboard, while Alan dresses (also the ?scene=copbed preview)
@@ -235,7 +241,7 @@
         // the key at the door, and a rain check
         await say('teixeira_doorkey'); p.pose = 'wink'; await say('alan_raincheck'); p.pose = null;
         if (!G.has('fkey')) give('fkey'); // (he handed it over as he came in)
-        const tv = G.npc('npc_phone'); if (tv && !window.FAST) await tv.walkTo(1370, 700);
+        const tv = G.npc('npc_phone'); if (tv && !window.FAST) await goOut(tv);
         sfx('door'); visitor = null; G.refreshNpcs(); G.autosave();
         return;
       }
@@ -316,7 +322,7 @@
       Sound.cue(null);
       await say('duarte_shrug', 'duarte_lyrics_stool');
       if (gv) F().lyrics_at = [Math.round(gv.x), Math.round(gv.y)]; F().lyrics_on_stool = true;
-      if (gv && !window.FAST) await gv.walkTo(1370, 700);
+      if (gv && !window.FAST) await goOut(gv);
       sfx('door'); visitor = null; G.refreshNpcs(); G.autosave();
       return;
       }
@@ -429,9 +435,9 @@
     const p = G.player, ines = G.npc('ines');
     visitor = 'guitar'; G.refreshNpcs(true);
     const d = G.npc('npc_guitar');
-    if (d) { d.x = 760; d.y = 600; d.dir = 'w'; }
+    if (d) { d.x = 745; d.y = 622; d.dir = 'w'; }
     if (ines) { ines.pose = null; ines.dir = 'e'; }
-    p.x = 1080; p.y = 700; p.dir = 'w'; p.pose = window.SPRITES.alan_coffees ? 'coffees' : null; // just in from the street door
+    p.x = 970; p.y = 712; p.dir = 'w'; p.pose = window.SPRITES.alan_coffees ? 'coffees' : null; // just in from the street door
     await G.fade(false);
     const face = (k, f) => async () => { if (ines && ines.c.frames.poses && ines.c.frames.poses[k]) ines.pose = k; await f(); if (ines) ines.pose = null; };
     await say('guitar_ines_1');
@@ -439,10 +445,10 @@
     await say('guitar_ines_2');
     await face('teasing', () => say('ines_duarte_2'))();
     sfx('door', 0.3); // he has been standing in the doorway long enough
-    const cups = p.pose; p.pose = null; await p.walkTo(930, 680); p.dir = 'w'; p.pose = cups;
+    const cups = p.pose; p.pose = null; await p.walkTo(930, 684); p.dir = 'w'; p.pose = cups;
     await say('alan_duarte_ines_1');
     await say('guitar_ines_3');
-    if (d && !window.FAST) { await d.walkTo(1370, 700); }
+    if (d && !window.FAST) { await along2(d, [[780, 702], [860, 742], [1000, 752], [1370, 752]]); }
     sfx('door'); visitor = null; G.refreshNpcs();
     await G.wait(window.FAST ? 20 : 900);
     await face('amused', () => say('ines_duarte_3'))();
@@ -560,7 +566,7 @@
     await G.fade(false);
     await say('teixeira_bye'); if (!G.has('fkey')) give('fkey'); // he gave Alan the Ferreira key when he arrived: now he just slips out
     G.player.dir = 'w'; await say('alan_teixeira_sorry'); // (B8)
-    if (v && !window.FAST) await v.walkTo(1370, 700);
+    if (v && !window.FAST) await goOut(v);
     sfx('door'); visitor = null; G.refreshNpcs(); G.autosave();
   };
   S.setVisitor = v => { visitor = v; G.refreshNpcs(true); }; // for testing
