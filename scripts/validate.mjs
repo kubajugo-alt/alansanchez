@@ -20,7 +20,7 @@ const SFX = new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'audi
 const VOICE = new Set(fs.readdirSync(path.join(ROOT, 'audio/voice')).filter(f => f.endsWith('.mp3')).map(f => f.slice(0, -4)));
 // every hand-written script (generated data and the review screen aside)
 // (lipsync.js and faces.js name every voiced line and frame: counting them would hide lines nothing plays)
-const GENERATED = new Set(['js/lines.js', 'js/sprites.js', 'js/morphs.js', 'js/similar.js', 'js/lipsync.js', 'js/faces.js']);
+const GENERATED = new Set(['js/lines.js', 'js/sprites.js', 'js/morphs.js', 'js/similar.js', 'js/lipsync.js', 'js/songcues.js', 'js/faces.js']);
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.js') ? [path.join(d, e.name)] : []);
 const FILES = walk(path.join(ROOT, 'js')).filter(f => !GENERATED.has(rel(f)));
 const SRC = Object.fromEntries(FILES.map(f => [f, fs.readFileSync(f, 'utf8')]));

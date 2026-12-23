@@ -1,0 +1,144 @@
+{
+ "char": "tomas",
+ "fits": [
+  [
+   0.862,
+   1.474,
+   32,
+   20
+  ],
+  [
+   0.855,
+   1.551,
+   16,
+   -16
+  ],
+  [
+   0.869,
+   1.543,
+   -16,
+   -24
+  ]
+ ],
+ "at": [
+  0,
+  24,
+  35
+ ],
+ "segs": [
+  [
+   "tomas_lu_to_sweep_a01",
+   "tomas_lu_to_sweep_a02",
+   "tomas_lu_to_sweep_a03",
+   "tomas_lu_to_sweep_a04",
+   "tomas_lu_to_sweep_a05",
+   "tomas_lu_to_sweep_a06"
+  ],
+  [
+   "tomas_lu_to_sweep_b01",
+   "tomas_lu_to_sweep_b02",
+   "tomas_lu_to_sweep_b03",
+   "tomas_lu_to_sweep_b04",
+   "tomas_lu_to_sweep_b05",
+   "tomas_lu_to_sweep_b06"
+  ]
+ ],
+ "meta": {
+  "tomas_lu_to_sweep_a01": {
+   "w": 417,
+   "hh": 721,
+   "h": 760.0,
+   "ax": 143.7,
+   "fy": 693.5,
+   "top": 2.8
+  },
+  "tomas_lu_to_sweep_a02": {
+   "w": 412,
+   "hh": 710,
+   "h": 760.0,
+   "ax": 141.5,
+   "fy": 684.1,
+   "top": 2.8
+  },
+  "tomas_lu_to_sweep_a03": {
+   "w": 404,
+   "hh": 704,
+   "h": 760.0,
+   "ax": 137.0,
+   "fy": 682.1,
+   "top": 2.8
+  },
+  "tomas_lu_to_sweep_a04": {
+   "w": 369,
+   "hh": 703,
+   "h": 760.0,
+   "ax": 140.5,
+   "fy": 682.3,
+   "top": 2.8
+  },
+  "tomas_lu_to_sweep_a05": {
+   "w": 355,
+   "hh": 690,
+   "h": 760.0,
+   "ax": 144.2,
+   "fy": 681.2,
+   "top": 2.8
+  },
+  "tomas_lu_to_sweep_a06": {
+   "w": 403,
+   "hh": 685,
+   "h": 760.0,
+   "ax": 138.7,
+   "fy": 679.5,
+   "top": 2.7
+  },
+  "tomas_lu_to_sweep_b01": {
+   "w": 366,
+   "hh": 694,
+   "h": 760.0,
+   "ax": 130.8,
+   "fy": 673.7,
+   "top": 2.7
+  },
+  "tomas_lu_to_sweep_b02": {
+   "w": 342,
+   "hh": 695,
+   "h": 760.0,
+   "ax": 129.4,
+   "fy": 674.0,
+   "top": 2.7
+  },
+  "tomas_lu_to_sweep_b03": {
+   "w": 327,
+   "hh": 695,
+   "h": 760.0,
+   "ax": 126.7,
+   "fy": 674.3,
+   "top": 2.7
+  },
+  "tomas_lu_to_sweep_b04": {
+   "w": 399,
+   "hh": 679,
+   "h": 760.0,
+   "ax": 119.8,
+   "fy": 673.3,
+   "top": 2.7
+  },
+  "tomas_lu_to_sweep_b05": {
+   "w": 399,
+   "hh": 679,
+   "h": 760.0,
+   "ax": 115.6,
+   "fy": 672.7,
+   "top": 2.7
+  },
+  "tomas_lu_to_sweep_b06": {
+   "w": 399,
+   "hh": 694,
+   "h": 760.0,
+   "ax": 112.8,
+   "fy": 670.8,
+   "top": 2.7
+  }
+ }
+}

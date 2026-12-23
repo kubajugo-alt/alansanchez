@@ -35,11 +35,11 @@
 
   // ---------------------------------------------------------------- art the engine preloads
   // the room paintings with a 2x upscale (art/bg2x/: engine.js uses them on screens drawn above 1280 px)
-  window.BG2X = ['antiques', 'bastos', 'bedroom', 'bedroom_after_cop', 'bedroom_after_guitar', 'boat', 'cabin', 'cais', 'cistern', 'cold_open', 'convent', 'convent_night', 'ferreira', 'ferreira_drawer', 'ferreira_drawer_empty', 'lavadouro', 'lavadouro_tall_smalltowel', 'lavadouro_tall_notowel', 'map', 'police', 'se_cloister', 'se_cloister_morning', 'se_museum', 'se_store', 'se_tower', 'shop', 'shop_drawer', 'shop_drawer_nomag', 'shop_night', 'shop_nomag', 'street', 'street_night', 'tavern', 'tavern_night', 'tavern_noguitar'];
-  window.STILLS = ['still_intro', 'still_madragoa', 'still_maria_sleep', 'still_maria_tile', 'still_maria_list', 'still_maria_water', 'still_maria_dawn',
+  window.BG2X = ['antiques', 'bastos', 'bastos_out', 'bastos_stair', 'bastos_landing', 'bastos_landing_open', 'bedroom', 'bedroom_after_cop', 'bedroom_after_guitar', 'boat', 'cabin', 'cais', 'cistern', 'cold_open', 'convent', 'convent_night', 'ferreira', 'ferreira_drawer', 'ferreira_drawer_empty', 'lavadouro', 'lavadouro_tall_smalltowel', 'lavadouro_tall_notowel', 'map', 'police', 'se_cloister', 'se_cloister_morning', 'se_museum', 'se_store', 'se_tower', 'shop', 'shop_drawer', 'shop_drawer_nomag', 'shop_night', 'shop_nomag', 'street', 'street_night', 'tavern', 'tavern_night', 'tavern_noguitar', 'antiques_out', 'carmo_out', 'carmo_out_night', 'lavadouro_out', 'lavadouro_out_dusk', 'pass_gallery', 'pass_gate', 'pass_stair', 'police_out', 'se_out', 'se_out_late', 'se_out_morning', 'map_night'];
+  window.STILLS = ['still_intro', 'still_bookshop', 'still_madragoa', 'still_maria_sleep', 'still_maria_tile', 'still_maria_list', 'still_maria_water', 'still_maria_dawn',
     'still_newspaper', 'still_1755', 'still_1955_a', 'still_1955_b', 'still_1955_c', 'still_city_morning', 'still_drawer', 'still_shop_after',
     'still_phone', 'still_amalia_box', 'still_tavern_full', 'still_quay_sweater', 'still_abilio_ring', 'still_shelf', 'still_ze_kiss', 'still_ze_bunk', 'still_cop_shelf', 'still_guitar_bed', 'still_cop_bed', 'still_cigarettes'].concat(window.EXTRA_STILLS || []);
-  window.CLOSEUPS = ['paper_aged', 'close_photo1934', 'close_porthole', 'close_tideclock', 'close_bronze', 'close_clocks', 'close_drawerlock', 'close_recorder', 'close_recorder_reels'];
+  window.CLOSEUPS = ['paper_aged', 'close_photo1934', 'close_porthole', 'close_tideclock', 'close_bronze', 'close_bell_ferreira', 'close_bell_bastos', 'close_bell_coutinho', 'close_bell_sanches', 'close_clocks', 'close_drawerlock', 'close_recorder', 'close_recorder_reels'];
 
   // ---------------------------------------------------------------- new game
   // preview links: ?scene=bath | cop | guitar | celeste | visitcop | copbed | visitguitar | romance | finale jumps straight to that scene (no autosave)
@@ -99,7 +99,7 @@
     // the quay gossip (Rosa and the old mender) and Lacerda's threat about Vasco
     bench: { flags: { ch: 2, heard_machine: true }, room: 'street', pos: [860, 640, 'e'], run: () => S.benchTalk() },
     ineskey: { flags: { ch: 3, teixeira_scene: true, visit_cop: true }, room: 'shop', pos: [760, 612, 'w'], run: async () => { await S.inesKey(); await S.teixeiraKey(); } },
-    duarteines: { flags: { ch: 4, duarte_scene: true, flirted_guitar: true, visit_guitar: true, ch3_done: true }, room: 'shop', pos: [1080, 700, 'w'], run: () => S.duarteInes() },
+    duarteines: { flags: { ch: 4, duarte_scene: true, flirted_guitar: true, visit_guitar: true, ch3_done: true }, room: 'shop', pos: [970, 712, 'w'], run: () => S.duarteInes() },
     quayfish: { flags: { ch: 4, harbour: true, cais_entered: true, celeste_after: true, ze_awake: true, ze_believes: true, ze_in_cabin: true, ze_saved: true, ze_romance: true }, room: 'cais', pos: [540, 650, 'w'], run: () => S.fishTalk() }, // Rosa's dig comes only after Zé's boat
     // the washhouse after the bath: the woman under the sheets, and Celeste shutting her down
     laundry: { flags: { ch: 2, met_celeste: true, bathed: true }, room: 'lavadouro', pos: [800, 650, 'w'], run: () => S.laundryRemark() },
@@ -128,6 +128,9 @@
     // Thursday morning: the coffees, the Romans
     // Prof. Bastos's flat, Chapter II (js/story/bastos.js): straight in from the map, Inês along; bastosunlock: Alan brings
     // Ferreira's spare to the shop and Inês names him
+    // his building (js/story/graca.js): from the street with Ferreira's spare; the landing with both clues seen
+    graca: { flags: { ch: 2, heard_machine: true, drawer_open: true, bastos_known: true, vkeyTaken: true, bkeyTaken: true }, room: 'map', pos: [640, 660, 'e'], run: () => { G.giveItem('bkey', true); return G.goRoom('bastos_out', 'map'); } },
+    ofelia: { flags: { ch: 2, heard_machine: true, drawer_open: true, bastos_known: true, vkeyTaken: true, bkeyTaken: true, bstreet_open: true, bshell_seen: true, bphoto_seen: true }, room: 'map', pos: [640, 660, 'e'], run: () => { G.giveItem('bkey', true); return G.goRoom('bastos_landing', 'map'); } },
     bastos: { flags: { ch: 2, heard_machine: true, drawer_open: true, bastos_known: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('bastos', 'map') },
     // the lecture tapes straight away (the collection back on its shelves, the case open)
     bastostapes: { flags: { ch: 2, heard_machine: true, drawer_open: true, bastos_known: true, bastos_entered: true, bastos_shelves: true, bastos_case_open: true, bastos_rec_seen: true,
@@ -141,6 +144,19 @@
       room: 'se_cloister', pos: [900, 650, 'e'], run: () => S.talkVasco() },
     twinswap: { flags: { ch: 3, decoded: true, chose_chiado: true, lac_suit_seen: true, saw_box: true, box_recognised: true, case_known: true, saw_case: true, tongue_sketched: true, knows_twin: true, twin_lent: true },
       room: 'antiques', pos: [700, 640, 'e'], run: () => { G.giveItem('twin', true); G.giveItem('vkey', true); return S.talkLacerda(); } },
+    // the outsides (js/story/outside.js) at their hours, and the passages under the Carmo (js/story/passages.js)
+    outpolice: { flags: { ch: 1, heard_machine: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('police_out', 'map') },
+    outpolice2: { flags: { ch: 2, heard_machine: true, metRui: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('police_out', 'map') },
+    outlav: { flags: { ch: 2, heard_machine: true, drawer_open: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('lavadouro_out', 'map') },
+    outlavdusk: { flags: { ch: 4, met_celeste: true, drawer_open: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('lavadouro_out', 'map') },
+    outcarmo: { flags: { ch: 3, ch2_done: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('carmo_out', 'map') },
+    outcarmonight: { flags: { ch: 5, ledger_found: true, rui_called: true, amalia_night: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('carmo_out', 'map') },
+    outse: { flags: { ch: 1, heard_machine: true, knows_brotherhood: true, ines_plan: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('se_out', 'map') },
+    outse3: { flags: { ch: 3, knows_brotherhood: true, ines_plan: true, heist_done: true, se_visited: true, decoded: true, chose_chiado: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('se_out', 'map') },
+    outlacerda: { flags: { ch: 3, decoded: true, chose_chiado: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('antiques_out', 'map') },
+    passstair: { flags: { ch: 5, ledger_found: true, rui_called: true, amalia_night: true, night_entered: true, confessed: true, has_lantern: true }, room: 'convent_night', pos: [740, 650, 'e'], run: () => { ['tongue', 'lantern', 'knife', 'ledger'].forEach(i => G.giveItem(i, true)); return G.goRoom('pass_stair'); } },
+    passgallery: { flags: { ch: 5, ledger_found: true, rui_called: true, amalia_night: true, night_entered: true, confessed: true, has_lantern: true, pass_1: true }, room: 'convent_night', pos: [740, 650, 'e'], run: () => { ['tongue', 'lantern', 'knife', 'ledger'].forEach(i => G.giveItem(i, true)); return G.goRoom('pass_gallery'); } },
+    passgate: { flags: { ch: 5, ledger_found: true, rui_called: true, amalia_night: true, night_entered: true, confessed: true, has_lantern: true, pass_1: true, pass_2: true }, room: 'convent_night', pos: [740, 650, 'e'], run: () => { ['tongue', 'lantern', 'knife', 'ledger'].forEach(i => G.giveItem(i, true)); return G.goRoom('pass_gate'); } },
     // the end of the game: Thursday's debt paid, and downstairs to the reserve (the last romance)
     vascolove: { flags: { ch: 5, vasco_thursday: true, twin_lent: true, heist_done: true, dawn: true, thursday: true }, room: 'se_cloister', pos: [700, 640, 'e'], run: () => S.vascoLove() },
   };
@@ -205,7 +221,7 @@
       if (S.introCity && G.hasArt('still:still_newspaper')) await S.introCity();
       else await S.paint('still_intro', async () => { await say('narr_intro_2'); await say('narr_intro_tiles'); }, { zoom: [1.08, 1.16], pan: [[0.55, 0.5], [0.6, 0.5]] });
       // the hook, over the fog again: the one man who should be awake
-      await S.paint('still_intro', () => say('narr_intro_3'), { zoom: [1.1, 1.2], pan: [[0.6, 0.5], [0.66, 0.46]] });
+      await S.paint('still_bookshop', () => say('narr_intro_3'), { zoom: [1.0, 1.12], pan: [[0.45, 0.5], [0.36, 0.62]] });
       await G.fade(true);
       Sound.cue({ id: 'bell_motif', dur: 12, fade: 3 }, { sticky: true }); // as every chapter card
       await G.card('CHAPTER I', 'The Fog  ·  11:00', 3000);
@@ -238,8 +254,7 @@
       await p.walkTo(470, 640);
       // he yawns and stretches facing Inês, wherever her chores have taken her
       if (ines) { p.dir = ines.x > p.x ? 'e' : 'w'; ines.dir = ines.x > p.x ? 'w' : 'e'; }
-      await yawn();
-      await say('ines_wake_look');
+      await say('ines_wake_look');  // (one yawn in the morning is enough: his was upstairs)
       pose('stretch');
       await say('alan_wake_stretch');
       pose(null);
@@ -264,8 +279,51 @@
   // ---------------------------------------------------------------- approved review frames
   // Gemini frames reach the game only once approved on the review screen (art/review/approvals.json;
   // a reviewer's own decisions, kept in their browser, preview here too)
+  // a room's own figure (Lino, Rosa, the menders): its entry made now, as js/engine/rooms.js makes it on arrival
+  const figure = id => {
+    if (S.CHARS[id]) return S.CHARS[id];
+    const a = Object.values(S.ROOMS).flatMap(r => r.ambient || []).find(x => x.id === id);
+    return a ? S.CHARS[id] = { scale: a.scale || 1, idleHold: a.idleHold || [8, 20], variantHold: a.variantHold || [1.6, 3.2], frames: { idle: a.frames, walk: a.walk, talk: a.talkFrames, poses: a.poses || {}, sets: a.sets } } : null;
+  };
+  // the cast's Ludo runs (js/story/cast.js, made by scripts/cast_fit.py): each part of a run's wiring goes into its
+  // character's frames; what is a list (a walk, an idle, a turn) replaces the one there, what is a table adds to it
+  const mirrored = run => { for (const k of run || []) if (/~$/.test(k) && !window.SPRITES[k]) { const b = k.slice(0, -1), m = window.SPRITES[b]; window.SPRITES[k] = Object.assign({}, m, { src: m.src || 'art/sprites/' + b + '.webp', facesLeft: !m.facesLeft }); } };
+  S.applyCast = () => {
+    for (const c of S.CAST_RUNS || []) {
+      const C = figure(c.char); if (!C) continue;
+      const F = C.frames;
+      for (const [k, v] of Object.entries(c.wire)) F[k] = v && typeof v === 'object' && !Array.isArray(v) ? Object.assign(F[k] || {}, v) : v;
+      // a turn's second half is its first one mirrored, backwards: 'x~' is x again, taken as painted the other way
+      mirrored(F.turnLR);
+    }
+    // Alan from facing right to facing left: his turn to the front, then the same mirrored, backwards
+    const AF = S.CHARS.alan.frames, tf = (AF.viewTurn || {}).front;
+    if (tf && tf.length > 8 && !AF.turnLR) {
+      const half = tf.filter((k, i) => i % 2 === 0); AF.turnLR = half.concat(half.slice().reverse().map(k => k + '~')); AF.turnFps = 30; mirrored(AF.turnLR);
+      for (const s of Object.values(AF.sets || {})) if (s && s.turnLR === undefined) s.turnLR = null; // (never with something in his hands)
+    }
+    for (const id of new Set((S.CAST_RUNS || []).map(c => c.char))) {
+      const F = S.CHARS[id] && S.CHARS[id].frames, IB = F && F.inbetween; if (!IB) continue;
+      const fps = F.ibFps || (F.ibFps = {}), rev = k => { const [a, b] = k.split('>'); return IB[k] || (IB[b + '>' + a] || []).slice().reverse(); };
+      // by way of a third painting: the two runs one after the other, every second frame
+      const via = (a, m, b, f) => { const x = rev(a + '>' + m), y = rev(m + '>' + b); if (x.length && y.length && !IB[a + '>' + b]) { IB[a + '>' + b] = x.filter((k, i) => i % 2).concat(y.filter((k, i) => i % 2)); fps[a + '>' + b] = f; } };
+      if (id === 'abilio') { via('abilio_idle2', 'abilio_shout1', 'abilio_shout2', 22); via('abilio_point', 'abilio_idle2', 'abilio_shout1', 22); via('abilio', 'abilio_idle2', 'abilio_shout1', 22); via('abilio', 'abilio_idle2', 'abilio_shout2', 22); }
+      if (id === 'ines') for (const t of ['ines_talk', 'ines_talk2', 'ines_talk4']) via('ines_idle2', 'ines', t, 22); // spoken to while she reads
+      if (id === 'celeste') { via('celeste_idle2', 'celeste', 'celeste_talk', 22); via('celeste_idle2', 'celeste', 'celeste_talk2', 22); }
+      // out of a loop at any point: the run from the painting it goes round
+      for (const L of Object.values(F.loops || {})) for (const [k, run] of Object.entries(IB)) {
+        const [a, b] = k.split('>'); if (!L.from || (a !== L.from && b !== L.from)) continue;
+        for (const f of L.frames) if (f !== a && f !== b) { const q = a === L.from ? f + '>' + b : a + '>' + f; if (!IB[q]) { IB[q] = run; fps[q] = fps[k]; } }
+      }
+    }
+    if (S.cordFrames) S.cordFrames();
+    // (the notebook: the run into it, then the pencil going for as long as he writes, and the same run back out)
+    const A = S.CHARS.alan.frames, W = A.writeLoop, into = (A.inbetween || {})['alan_side>alan_write'];
+    if (W && into && window.SPRITES.alan_write) A.poses.write = { frames: into.concat('alan_write', W), fps: (A.ibFps || {})['alan_side>alan_write'] || 20, loop: into.length, loopFps: 11, out: into.slice().reverse() };
+  };
   S.applyCandidate = (c, ok) => {
     if (c.meta) window.SPRITES[c.id] = Object.assign({ src: c.src }, c.meta);
+    if (!figure(c.char)) return;
     const F = S.CHARS[c.char].frames, W = c.wire || {};
     const live = k => !!window.SPRITES[k] && (!/_ib_/.test(k) || ok(k));
     if (W.walkStart != null && W.walkStart !== false) { // its place in the opening run (true: the first step); the run is kept in order
@@ -296,7 +354,8 @@
       if (Wc.slot === 'lantern') { F.sets = F.sets || {}; F.sets.lantern = Object.assign({}, F.sets.lantern, { walk: ids }); }
       else { F[Wc.slot] = ids; if (Wc.lens) F[Wc.slot + 'Len'] = Wc.lens.slice(); }
     }
-    if (W.poses) Object.assign(F.poses, W.poses);
+    if (W.poses) F.poses = Object.assign(F.poses || {}, W.poses);
+    if (W.loops) F.loops = Object.assign(F.loops || {}, W.loops);
     if (W.pairIb) {
       F.pairIb = F.pairIb || {};
       for (const [k, io] of Object.entries(W.pairIb)) {
@@ -324,6 +383,17 @@
     // a character's new walk goes in whole or not at all: its frames mixed with the old ones lose the alternating legs
     const walkAll = ch => { const w = S.REVIEW.candidates.filter(c => c.char === ch && c.wire && c.wire.walkSlot != null); return w.length > 0 && w.every(c => ok(c.id)); };
     for (const c of S.REVIEW.candidates) if (ok(c.id)) S.applyCandidate(c.wire && c.wire.walkSlot != null ? Object.assign({ walkAll: walkAll(c.char) }, c) : c, ok);
+    // reaching with the lantern: held at the seventh painting of its run, the free hand out and the lantern still in the other
+    // (the last three hand over to the plain reach, without it)
+    {
+      const F = S.CHARS.alan.frames, run = (F.inbetween || {})['alan_lantern>alan_reach'], L = F.sets.lantern;
+      if (run && run.length >= 7 && L) {
+        const hold = run[6], key = 'alan_lantern>' + hold;
+        F.inbetween[key] = run.slice(0, 6); F.ibFps = Object.assign(F.ibFps || {}, { [key]: 20 });
+        L.poses = Object.assign({}, F.poses, { reach: hold });
+      }
+    }
+    S.applyCast();
     // Alan's 24-painting walk from the user's sheet (core.js S.WALK24), on review; ?walk=old shows the cycle before it,
     // ?walk=ludo the approved Ludo side walk (walk_side) it takes the place of
     if (!['old', 'ludo'].includes(new URLSearchParams(location.search).get('walk')) && S.WALK24.every(k => window.SPRITES[k])) S.CHARS.alan.frames.walk = S.WALK24.slice();
@@ -383,6 +453,7 @@
   loadApproved().then(() => {
     if (review) { const sc = document.createElement('script'); sc.src = 'js/review.js?v=' + Date.now(); document.head.appendChild(sc); }
     if (new URLSearchParams(location.search).get('scene') === 'walklab') { const sc = document.createElement('script'); sc.src = 'js/walklab.js?v=' + Date.now(); document.head.appendChild(sc); }
+    S.inspectItems(); // (js/story/core.js: a Look or Read tab on everything carried)
     G.init(S.CHARS, S.ITEMS, ROOMS, window.SPRITES);
   });
 })();

@@ -27,7 +27,7 @@
     if (F().genealogy_read) pages.push(...S.genealogyPages());
     return pages;
   };
-  S.readLedger = async function () { await G.closeup(ledgerPages()); await say(F().genealogy_read ? 'alan_look_ledger_genealogy' : F().decoded ? 'alan_look_ledger_decoded' : 'alan_look_ledger'); };
+  S.readLedger = async function (quiet) { await G.closeup(ledgerPages()); if (!quiet) await say(F().genealogy_read ? 'alan_look_ledger_genealogy' : F().decoded ? 'alan_look_ledger_decoded' : 'alan_look_ledger'); };
 
   S.genealogyPages = () => [
     { img: PAPER, cls: 'doc-hand', html: `<p style="font-family:'IM Fell English',serif;text-align:center">The Founders · 1755</p>
@@ -36,14 +36,14 @@
       <p>Sanches — … — Joaquim — Pedro, lost at sea 1962 — Alan. Raised by me. Knows nothing.</p><p style="margin-top:.8em"><i>Let him not know. Let him sleep.</i></p>` },
   ];
 
-  S.readFile55 = async function () {
+  S.readFile55 = async function (quiet) {
     await G.closeup([
       { img: PAPER, cls: 'doc-typed', html: `<div class="stamp">INEXPLICADO</div><p>POLÍCIA JUDICIÁRIA — LISBOA</p><p>PROCESSO 55/114 · NOVEMBRO 1955</p><p>Nevoeiro de nove dias. Dois afogamentos.</p>
         <p>1. Estivador, Alfama. Encontrado na cama, quarto fechado, pulmões com água do mar. Azulejo azul no quarto (sino sob ondas).</p>
         <p>2. A. Lacerda, antiquário. Encontrado na cisterna inundada sob o Convento do Carmo.</p>
         <p>Testemunhas: J. Sanches, livreiro, 43 anos ("encontrou o segundo corpo"). Um menor, acólito, sem nome. Uma lavadeira, recusou assinar.</p><p>Arquivado: INEXPLICADO.</p>` },
     ]);
-    await say('alan_look_file');
+    if (!quiet) await say('alan_look_file');
   };
 
   // Ferreira's table of turnings for the ten days of the fog. Novel I fixes these: Wed 8 at 03:14, Sat 11 at 13:30,
@@ -66,11 +66,11 @@
   // a row's cells, padded to four; mark: ring the turning a death came before
   const tideCells = (r, i, mark) => [0, 1, 2, 3].map(k => `<td class="${mark && DEATHS[i] && DEATHS[i][0] === r[k] ? 'circled' : ''}">${r[k] === undefined ? '' : hm(r[k])}</td>`).join('');
   const hm = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
-  S.readTideCard = async function () {
+  S.readTideCard = async function (quiet) {
     const rows = S.tideRows().map((r, i) => `<tr><th>${i + 1}</th>${tideCells(r, i, F().ze_believes)}</tr>`).join('');
     await G.closeup([{ img: PAPER, cls: '', html: `<h3 style="font-family:'IM Fell English',serif">Viragens da maré</h3><table class="doc-table"><tr><th>dia</th><th colspan="4">turnings</th></tr>${rows}</table>
       <p class="doc-hand" style="margin-top:0.8em">The river keeps strange hours in fog. — F.</p>` }]);
-    await say('alan_look_tidecard');
+    if (!quiet && !F().tidecard_looked) { F().tidecard_looked = true; await say('alan_look_tidecard'); }
   };
 
   S.readList = () => G.closeup([{ img: PAPER, cls: 'doc-hand', html: `<p>&nbsp;</p><p>Ferreira</p><p>Bastos</p><p>Coutinho</p><p>Sanches</p><p style="text-align:right;font-size:0.8em">— if anything happens to me —</p>` }]);
@@ -78,13 +78,23 @@
     { img: PAPER, cls: 'doc-hand', html: `<p>Out. 1995 — Tide clock, for myself, because the river is keeping time and I want to see it.</p><p>Out. 1995 — Lacerda, vitrine lock, spare cut. (He asked twice.)</p>` },
     { img: PAPER, cls: 'doc-hand', html: `<p>1961 — note for the next man at this bench:</p><p>All my founder locks share one key-square. Ferreira, Bastos, Coutinho, Sanches. Old habit. Old families.</p>` },
   ]);
+  // a list in the notebook, n entries to a page (late in the game one page doesn't hold them all)
+  S.listPages = (title, items, n) => {
+    const out = [];
+    for (let i = 0; i < items.length; i += n) out.push({ img: PAPER, cls: 'doc-hand', html: `<p style="font-family:'IM Fell English',serif;text-align:center">${title}</p>` +
+      items.slice(i, i + n).map(([, t]) => `<p style="font-size:0.85em">· ${t}</p>`).join('') });
+    return out;
+  };
   S.readNotebook = () => G.closeup([
     { img: PAPER, cls: 'doc-hand', html: `<p>milk · coffee · sardines (P.)</p><p><i>Sonnet XIV (unfinished)</i><br>The fog sits on the city like a cat…</p><p style="margin-top:2em">Mãe — 001 904 82? …</p>${F().vasco_thursday ? '<p>Dr. V. Teles — Sé, quintas (card)</p>' : ''}` },
     ...(F().sketched_tile ? [{ img: PAPER, cls: 'doc-hand', html: `<p>The tile: a bell in the waves. Blue on white.</p><svg viewBox="0 0 120 110" style="display:block;width:55%;margin:0.5em auto" fill="none" stroke="#2f3f78" stroke-width="2.4" stroke-linecap="round"><path d="M42 20 Q42 8 60 8 Q78 8 78 20 L86 58 L34 58 Z"/><path d="M30 58 L90 58"/><circle cx="60" cy="64" r="4"/><path d="M10 80 q10-8 20 0 t20 0 t20 0 t20 0 t20 0"/><path d="M10 92 q10-8 20 0 t20 0 t20 0 t20 0 t20 0"/><path d="M10 104 q10-8 20 0 t20 0 t20 0 t20 0 t20 0"/></svg>` }] : []),
     ...(F().tongue_sketched ? [{ img: PAPER, cls: 'doc-hand', html: `<p>Lacerda's glass case. 'Not for sale.'</p><svg viewBox="0 0 160 70" style="display:block;width:70%;margin:0.6em auto" fill="none" stroke="#3a3428" stroke-width="2.2" stroke-linecap="round"><circle cx="14" cy="35" r="6"/><path d="M20 35 L28 35"/><rect x="28" y="14" width="40" height="42" rx="7"/><path d="M36 15 L36 55 M60 15 L60 55"/><path d="M68 28 L78 30 L78 40 L68 42"/><path d="M78 32 L140 33 M78 38 L140 37"/><rect x="140" y="29" width="10" height="12" rx="4"/></svg><p>Loop, drum of a bob, collar, long shank, knob. Green in the dents.</p>${F().knows_twin ? '<p>A. says: <i>founders pour twice.</i> The twin is in the Sé reserve. Same pour, same marks. Never rung.</p>' : ''}` }] : []),
+    // the two tongues, kept up to date: which is which, and where each one is now
+    ...(F().knows_twin ? [{ img: PAPER, cls: 'doc-hand', html: `<p style="font-family:'IM Fell English',serif;text-align:center">Two tongues</p>
+      <p><span style="font-family:'IM Fell English',serif">The bell's own.</span><br>Blessed, rung. The one that matters.<br>${F().twin_swapped ? 'With me now.' : "In Lacerda's glass case, on red velvet."}</p>
+      <p><span style="font-family:'IM Fell English',serif">The twin.</span><br>Same pour, same marks, never rung. Good for nothing but looking the part.<br>${F().twin_swapped ? "On the red velvet, in the other one's dent. Lacerda thinks nothing has moved." : F().twin_lent ? 'Vasco lent it me. In my pocket.' : 'In the Sé reserve. Vasco has the key.'}</p>${F().twin_swapped ? '' : '<p>One for the other, and he never knows.</p>'}` }] : []),
     ...(F().founder_order ? [{ img: PAPER, cls: 'doc-hand', html: `<p>Ferreira 1611</p><p>Bastos 1648</p><p>Coutinho 1702</p><p>Sanches 1739</p><p>— ring last to first —</p>` }] : []),
-    ...((F().lore || []).length ? [{ img: PAPER, cls: 'doc-hand', html: `<p style="font-family:'IM Fell English',serif;text-align:center">The Bell</p>` +
-      LORE.filter(([k]) => F().lore.includes(k)).map(([, t]) => `<p style="font-size:0.85em">· ${t}</p>`).join('') }] : []),
+    ...((F().lore || []).length ? S.listPages('The Bell', LORE.filter(([k]) => F().lore.includes(k)), 6) : []),
     ...(S.seaPages ? S.seaPages() : []), // Bastos's tapes (js/story/bastos.js)
   ]);
   // "The Bell": what Alan has pieced together, in the order the city told him
@@ -207,5 +217,5 @@
   S.showPhoto = () => G.closeup([{ img: 'close:close_photo1934', cls: 'wide' }]);
   S.showPorthole = () => G.closeup([{ img: 'close:close_porthole', cls: 'square' }]);
   S.showClocks = () => G.closeup([{ img: 'close:close_clocks', cls: 'land', html: `<div class="doc-tags"><span style="left:11%;top:79%">F. 03:12</span><span style="left:33.5%;top:79%">B. 13:28</span><span style="left:56%;top:79%">C. 06:01</span><span style="left:79%;top:79%">J.C. 18:23</span></div>` }]);
-  S.showBellMark = (text) => G.closeup([{ img: 'close:close_bronze', cls: 'land', html: `<div class="doc-engrave">${text}</div>` }], { auto: 2600 });
+  S.showBellMark = (text, id) => G.closeup([{ img: (window.CLOSEUPS || []).includes('close_bell_' + id) ? 'close:close_bell_' + id : 'close:close_bronze', cls: 'land', html: `<div class="doc-engrave">${text}</div>` }], { auto: 2600 });
 })();

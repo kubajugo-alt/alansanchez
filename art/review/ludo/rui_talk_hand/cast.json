@@ -1,0 +1,135 @@
+{
+ "char": "rui",
+ "fits": [
+  [
+   0.911,
+   1.43,
+   51,
+   32
+  ],
+  [
+   0.911,
+   1.43,
+   51,
+   32
+  ],
+  [
+   0.911,
+   1.43,
+   51,
+   32
+  ]
+ ],
+ "at": [
+  0,
+  23,
+  35
+ ],
+ "segs": [
+  [
+   "rui_lu_rui_talk_hand_a01",
+   "rui_lu_rui_talk_hand_a02",
+   "rui_lu_rui_talk_hand_a03",
+   "rui_lu_rui_talk_hand_a04",
+   "rui_lu_rui_talk_hand_a05",
+   "rui_lu_rui_talk_hand_a06"
+  ],
+  [
+   "rui_lu_rui_talk_hand_b01",
+   "rui_lu_rui_talk_hand_b02",
+   "rui_lu_rui_talk_hand_b03",
+   "rui_lu_rui_talk_hand_b04",
+   "rui_lu_rui_talk_hand_b05"
+  ]
+ ],
+ "meta": {
+  "rui_lu_rui_talk_hand_a01": {
+   "w": 343,
+   "hh": 762,
+   "h": 760.0,
+   "ax": 171.1,
+   "fy": 753.9,
+   "top": 3.0
+  },
+  "rui_lu_rui_talk_hand_a02": {
+   "w": 353,
+   "hh": 762,
+   "h": 760.0,
+   "ax": 171.9,
+   "fy": 753.9,
+   "top": 3.0
+  },
+  "rui_lu_rui_talk_hand_a03": {
+   "w": 360,
+   "hh": 762,
+   "h": 760.0,
+   "ax": 172.7,
+   "fy": 753.9,
+   "top": 3.0
+  },
+  "rui_lu_rui_talk_hand_a04": {
+   "w": 371,
+   "hh": 762,
+   "h": 760.0,
+   "ax": 173.4,
+   "fy": 753.9,
+   "top": 3.0
+  },
+  "rui_lu_rui_talk_hand_a05": {
+   "w": 431,
+   "hh": 762,
+   "h": 760.0,
+   "ax": 173.5,
+   "fy": 753.9,
+   "top": 3.0
+  },
+  "rui_lu_rui_talk_hand_a06": {
+   "w": 433,
+   "hh": 762,
+   "h": 760.0,
+   "ax": 174.2,
+   "fy": 753.9,
+   "top": 3.0
+  },
+  "rui_lu_rui_talk_hand_b01": {
+   "w": 422,
+   "hh": 762,
+   "h": 760.0,
+   "ax": 174.3,
+   "fy": 753.8,
+   "top": 3.0
+  },
+  "rui_lu_rui_talk_hand_b02": {
+   "w": 402,
+   "hh": 762,
+   "h": 760.0,
+   "ax": 174.4,
+   "fy": 753.8,
+   "top": 3.0
+  },
+  "rui_lu_rui_talk_hand_b03": {
+   "w": 386,
+   "hh": 762,
+   "h": 760.0,
+   "ax": 174.4,
+   "fy": 753.8,
+   "top": 3.0
+  },
+  "rui_lu_rui_talk_hand_b04": {
+   "w": 390,
+   "hh": 761,
+   "h": 760.0,
+   "ax": 174.4,
+   "fy": 753.1,
+   "top": 3.0
+  },
+  "rui_lu_rui_talk_hand_b05": {
+   "w": 428,
+   "hh": 761,
+   "h": 760.0,
+   "ax": 174.5,
+   "fy": 752.3,
+   "top": 3.0
+  }
+ }
+}

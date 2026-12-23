@@ -7,6 +7,8 @@ Inês names him when Alan brings it to the shop; Chapter II ends only after his 
 and `alan_myth_jewels` (no cream suit yet: "...Somebody in this city would like that."). New: `ines_hint_spares`, and
 `alan_ask_tomas_godparent` (Ch. III: after the tapes, Alan asks Tomás only who stood godparent). The sections below
 still say Chapter III where they were written for it.
+(Since 23 Dec 2026 they come up through the building, `js/story/graca.js`: Dona Ofélia gives Alan the key, and
+`alan_bastos_door_2` replaces `alan_bastos_door`.)
 
 Approved and built (22 Oct): `js/story/bastos.js`, docs/animation_handoff.md entry 61. Two lines changed in the build
 from the approved script: `alan_threaded` says "Grandfather taught me on a Grundig" (Alan's father died when he was
@@ -48,7 +50,8 @@ the flat is only the living room (his death is already told elsewhere).
    object is off its shelf. Bastos drew a label on each book's spine with the motif of its object (a fish, a net, a
    bell, two jewels, a seal...). Click an object, then a book (or the other way round). Wrong: an Alan line. Right:
    Inês takes the book down and reads the myth (a close-up page in Bastos's hand, HTML text like the ledger), then Alan
-   reacts. Eight pairs. The notebook gains a page, "The Sea".
+   reacts. Eight pairs. The notebook gains a page, "The Sea". (The close-up is a painted bookcase since handoff entry 115:
+   eight books on the shelf, the objects loose on a tray below, each going back above its book.)
 2. **The case opens** when all eight are back: inside, the tape recorder and his labelled reels.
 3. **The lecture tapes** (Bastos's own voice): what a bell baptism is; that the Brotherhood had theirs baptised in the sea to call
    back their drowned; that the sea answered by coming itself, in the three waves of 1 November 1755, not with the dead;

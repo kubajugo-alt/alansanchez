@@ -14,6 +14,7 @@ async function run(scene, fast = true) {
   page.on('requestfailed', r => { if (!/\.mp3/.test(r.url()) && !/ERR_ABORTED/.test(r.failure()?.errorText || '')) errs.push('requestfailed: ' + r.url() + ' ' + (r.failure()?.errorText || '')); });
   page.on('response', r => { if (r.status() >= 400) errs.push(r.status() + ' ' + r.url()); });
   if (fast) await page.addInitScript(() => { window.FAST = true; });
+  if (process.env.AUDIT) await page.addInitScript({ path: new URL('./lip_probe.js', import.meta.url).pathname });
   if (process.env.GEMINI) {
     const C = await (await fetch(base + 'art/review/candidates.json')).json(), A = {};
     for (const c of C.candidates) A[c.id] = { decision: 'approved' };
@@ -35,6 +36,7 @@ async function run(scene, fast = true) {
     await page.waitForTimeout(500);
   } catch (e) { errs.push('eval: ' + e.message.split('\n')[0]); result = 'threw'; }
   if (scene === 'listscenes') {}
+  if (process.env.AUDIT) { const L = await page.evaluate(() => window.__LIPS).catch(() => null); if (L) (await import('fs')).appendFileSync(process.env.AUDIT, JSON.stringify(L) + '\n'); }
   await page.close();
   return { scene: scene || 'newgame', result, errs };
 }
@@ -47,11 +49,15 @@ if (!scenes.length) {
   scenes = [...m.matchAll(/^\s{4}(\w+): \{/gm)].map(x => x[1]).concat(['tr1', 'tr2', 'tr3', 'tr4', 'tr5', '']);
 }
 let bad = 0;
-for (const s of scenes) {
-  const r = await run(s);
-  if (r.result !== 'done' || r.errs.length) bad++;
-  console.log((r.result === 'done' && !r.errs.length ? 'PASS' : 'FAIL'), r.scene, r.result, r.errs.slice(0, 5).join(' | '));
-}
+// two scenes at a time, each in its own page (JOBS=1: one after the other, as over a slow line)
+const queue = scenes.slice();
+await Promise.all(Array.from({ length: +process.env.JOBS || 2 }, async () => {
+  while (queue.length) {
+    const r = await run(queue.shift());
+    if (r.result !== 'done' || r.errs.length) bad++;
+    console.log((r.result === 'done' && !r.errs.length ? 'PASS' : 'FAIL'), r.scene, r.result, r.errs.slice(0, 5).join(' | '));
+  }
+}));
 console.log(bad ? bad + ' failing' : 'all passed');
 await browser.close();
 process.exit(bad ? 1 : 0);

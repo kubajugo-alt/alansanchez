@@ -1,0 +1,108 @@
+{
+ "char": "pessoa",
+ "fits": [
+  [
+   0.989,
+   1.121,
+   -10,
+   -16
+  ],
+  [
+   0.989,
+   1.121,
+   -10,
+   -16
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "pessoa_lu_pessoa_wake_sit_a01",
+   "pessoa_lu_pessoa_wake_sit_a02",
+   "pessoa_lu_pessoa_wake_sit_a03",
+   "pessoa_lu_pessoa_wake_sit_a04",
+   "pessoa_lu_pessoa_wake_sit_a05",
+   "pessoa_lu_pessoa_wake_sit_a06",
+   "pessoa_lu_pessoa_wake_sit_a07",
+   "pessoa_lu_pessoa_wake_sit_a08",
+   "pessoa_lu_pessoa_wake_sit_a09"
+  ]
+ ],
+ "meta": {
+  "pessoa_lu_pessoa_wake_sit_a01": {
+   "w": 910,
+   "hh": 592,
+   "h": 584.9,
+   "ax": 488.6,
+   "fy": 604.2,
+   "top": 4.0
+  },
+  "pessoa_lu_pessoa_wake_sit_a02": {
+   "w": 979,
+   "hh": 606,
+   "h": 584.9,
+   "ax": 483.6,
+   "fy": 629.2,
+   "top": 4.0
+  },
+  "pessoa_lu_pessoa_wake_sit_a03": {
+   "w": 980,
+   "hh": 625,
+   "h": 584.9,
+   "ax": 478.6,
+   "fy": 653.2,
+   "top": 4.0
+  },
+  "pessoa_lu_pessoa_wake_sit_a04": {
+   "w": 977,
+   "hh": 646,
+   "h": 584.9,
+   "ax": 474.6,
+   "fy": 677.2,
+   "top": 4.0
+  },
+  "pessoa_lu_pessoa_wake_sit_a05": {
+   "w": 969,
+   "hh": 742,
+   "h": 584.9,
+   "ax": 466.6,
+   "fy": 771.2,
+   "top": 4.0
+  },
+  "pessoa_lu_pessoa_wake_sit_a06": {
+   "w": 916,
+   "hh": 847,
+   "h": 584.9,
+   "ax": 458.6,
+   "fy": 866.3,
+   "top": 4.0
+  },
+  "pessoa_lu_pessoa_wake_sit_a07": {
+   "w": 855,
+   "hh": 896,
+   "h": 584.9,
+   "ax": 456.6,
+   "fy": 910.3,
+   "top": 4.0
+  },
+  "pessoa_lu_pessoa_wake_sit_a08": {
+   "w": 811,
+   "hh": 938,
+   "h": 584.9,
+   "ax": 454.6,
+   "fy": 946.3,
+   "top": 4.0
+  },
+  "pessoa_lu_pessoa_wake_sit_a09": {
+   "w": 791,
+   "hh": 990,
+   "h": 584.9,
+   "ax": 452.7,
+   "fy": 992.3,
+   "top": 4.0
+  }
+ }
+}

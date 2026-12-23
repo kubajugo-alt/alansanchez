@@ -122,6 +122,8 @@
   let speechChain = Promise.resolve();
   function say(id, opts) {
     if (Sound.preloadVoice) Sound.preloadVoice(id); // decoding starts now, so the line is ready when its turn comes
+    const La = LINES[id], spk = La && !(opts && opts.offscreen) && !E.still && E.wantFaces && actorFor(La[0]);
+    if (spk) E.wantFaces(spk, La[0]); // ...and the mouths of the paintings he talks in, so the first word already moves them
     const run = speechChain.then(() => sayNow(id, opts));
     speechChain = run.catch(() => {});
     return run;
@@ -189,6 +191,7 @@
       }
     }, 120);
     const skip = () => { if (!over) song.stop(900); };
+    if (!window.FAST && E.toast) setTimeout(() => { if (!over) E.toast('Click to end the song'); }, 6500); // (once its title card has gone)
     E.skipFn = skip;
     if (window.FAST) song.stop(10);
     try { await song.ended; } finally {

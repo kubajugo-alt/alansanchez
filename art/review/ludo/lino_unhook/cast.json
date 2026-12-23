@@ -1,0 +1,207 @@
+{
+ "char": "npc_lino",
+ "fits": [
+  [
+   0.804,
+   0.901,
+   56,
+   44
+  ],
+  [
+   0.804,
+   0.901,
+   56,
+   44
+  ],
+  [
+   0.804,
+   0.901,
+   56,
+   44
+  ]
+ ],
+ "at": [
+  0,
+  11,
+  35
+ ],
+ "segs": [
+  [
+   "npc_lino_lu_lino_unhook_a01",
+   "npc_lino_lu_lino_unhook_a02",
+   "npc_lino_lu_lino_unhook_a03",
+   "npc_lino_lu_lino_unhook_a04",
+   "npc_lino_lu_lino_unhook_a05",
+   "npc_lino_lu_lino_unhook_a06",
+   "npc_lino_lu_lino_unhook_a07"
+  ],
+  [
+   "npc_lino_lu_lino_unhook_b01",
+   "npc_lino_lu_lino_unhook_b02",
+   "npc_lino_lu_lino_unhook_b03",
+   "npc_lino_lu_lino_unhook_b04",
+   "npc_lino_lu_lino_unhook_b05",
+   "npc_lino_lu_lino_unhook_b06",
+   "npc_lino_lu_lino_unhook_b07",
+   "npc_lino_lu_lino_unhook_b08",
+   "npc_lino_lu_lino_unhook_b09",
+   "npc_lino_lu_lino_unhook_b10",
+   "npc_lino_lu_lino_unhook_b11",
+   "npc_lino_lu_lino_unhook_b12"
+  ]
+ ],
+ "meta": {
+  "npc_lino_lu_lino_unhook_a01": {
+   "w": 255,
+   "hh": 1003,
+   "h": 648.5,
+   "ax": 204.5,
+   "fy": 997.3,
+   "top": 4.0
+  },
+  "npc_lino_lu_lino_unhook_a02": {
+   "w": 270,
+   "hh": 992,
+   "h": 648.5,
+   "ax": 212.5,
+   "fy": 986.3,
+   "top": 4.0
+  },
+  "npc_lino_lu_lino_unhook_a03": {
+   "w": 301,
+   "hh": 908,
+   "h": 648.5,
+   "ax": 225.5,
+   "fy": 902.3,
+   "top": 4.0
+  },
+  "npc_lino_lu_lino_unhook_a04": {
+   "w": 330,
+   "hh": 849,
+   "h": 648.5,
+   "ax": 238.5,
+   "fy": 843.3,
+   "top": 4.0
+  },
+  "npc_lino_lu_lino_unhook_a05": {
+   "w": 356,
+   "hh": 780,
+   "h": 648.5,
+   "ax": 248.5,
+   "fy": 774.3,
+   "top": 4.0
+  },
+  "npc_lino_lu_lino_unhook_a06": {
+   "w": 371,
+   "hh": 713,
+   "h": 648.5,
+   "ax": 250.5,
+   "fy": 707.3,
+   "top": 4.0
+  },
+  "npc_lino_lu_lino_unhook_a07": {
+   "w": 379,
+   "hh": 660,
+   "h": 648.5,
+   "ax": 247.5,
+   "fy": 654.3,
+   "top": 4.0
+  },
+  "npc_lino_lu_lino_unhook_b01": {
+   "w": 390,
+   "hh": 657,
+   "h": 648.5,
+   "ax": 243.5,
+   "fy": 651.3,
+   "top": 4.0
+  },
+  "npc_lino_lu_lino_unhook_b02": {
+   "w": 386,
+   "hh": 646,
+   "h": 648.5,
+   "ax": 249.6,
+   "fy": 651.3,
+   "top": 4.0
+  },
+  "npc_lino_lu_lino_unhook_b03": {
+   "w": 352,
+   "hh": 667,
+   "h": 648.5,
+   "ax": 242.6,
+   "fy": 680.4,
+   "top": 4.0
+  },
+  "npc_lino_lu_lino_unhook_b04": {
+   "w": 315,
+   "hh": 690,
+   "h": 648.5,
+   "ax": 225.6,
+   "fy": 702.4,
+   "top": 4.0
+  },
+  "npc_lino_lu_lino_unhook_b05": {
+   "w": 254,
+   "hh": 714,
+   "h": 648.5,
+   "ax": 198.6,
+   "fy": 726.4,
+   "top": 4.0
+  },
+  "npc_lino_lu_lino_unhook_b06": {
+   "w": 260,
+   "hh": 719,
+   "h": 648.5,
+   "ax": 204.6,
+   "fy": 730.4,
+   "top": 4.0
+  },
+  "npc_lino_lu_lino_unhook_b07": {
+   "w": 235,
+   "hh": 730,
+   "h": 648.5,
+   "ax": 175.6,
+   "fy": 741.4,
+   "top": 4.0
+  },
+  "npc_lino_lu_lino_unhook_b08": {
+   "w": 233,
+   "hh": 729,
+   "h": 648.5,
+   "ax": 165.6,
+   "fy": 741.5,
+   "top": 4.0
+  },
+  "npc_lino_lu_lino_unhook_b09": {
+   "w": 270,
+   "hh": 728,
+   "h": 648.5,
+   "ax": 179.7,
+   "fy": 739.5,
+   "top": 4.0
+  },
+  "npc_lino_lu_lino_unhook_b10": {
+   "w": 348,
+   "hh": 725,
+   "h": 648.5,
+   "ax": 229.7,
+   "fy": 729.5,
+   "top": 4.0
+  },
+  "npc_lino_lu_lino_unhook_b11": {
+   "w": 342,
+   "hh": 730,
+   "h": 648.5,
+   "ax": 244.7,
+   "fy": 733.5,
+   "top": 4.0
+  },
+  "npc_lino_lu_lino_unhook_b12": {
+   "w": 303,
+   "hh": 741,
+   "h": 648.5,
+   "ax": 209.7,
+   "fy": 741.5,
+   "top": 4.0
+  }
+ }
+}

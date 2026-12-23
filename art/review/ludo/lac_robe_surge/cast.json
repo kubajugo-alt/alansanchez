@@ -1,0 +1,90 @@
+{
+ "char": "lacerda_robe",
+ "fits": [
+  [
+   0.981,
+   1.422,
+   2,
+   26
+  ],
+  [
+   0.981,
+   1.422,
+   2,
+   26
+  ]
+ ],
+ "at": [
+  0,
+  24
+ ],
+ "segs": [
+  [
+   "lacerda_robe_lu_lac_robe_surge_a01",
+   "lacerda_robe_lu_lac_robe_surge_a02",
+   "lacerda_robe_lu_lac_robe_surge_a03",
+   "lacerda_robe_lu_lac_robe_surge_a04",
+   "lacerda_robe_lu_lac_robe_surge_a05",
+   "lacerda_robe_lu_lac_robe_surge_a06",
+   "lacerda_robe_lu_lac_robe_surge_a07"
+  ]
+ ],
+ "meta": {
+  "lacerda_robe_lu_lac_robe_surge_a01": {
+   "w": 369,
+   "hh": 682,
+   "h": 760.0,
+   "ax": 171.5,
+   "fy": 679.3,
+   "top": 3.0
+  },
+  "lacerda_robe_lu_lac_robe_surge_a02": {
+   "w": 419,
+   "hh": 604,
+   "h": 760.0,
+   "ax": 195.3,
+   "fy": 599.8,
+   "top": 3.0
+  },
+  "lacerda_robe_lu_lac_robe_surge_a03": {
+   "w": 411,
+   "hh": 589,
+   "h": 760.0,
+   "ax": 182.6,
+   "fy": 583.5,
+   "top": 3.0
+  },
+  "lacerda_robe_lu_lac_robe_surge_a04": {
+   "w": 420,
+   "hh": 547,
+   "h": 760.0,
+   "ax": 200.5,
+   "fy": 547.8,
+   "top": 3.0
+  },
+  "lacerda_robe_lu_lac_robe_surge_a05": {
+   "w": 453,
+   "hh": 528,
+   "h": 760.0,
+   "ax": 200.5,
+   "fy": 529.3,
+   "top": 3.0
+  },
+  "lacerda_robe_lu_lac_robe_surge_a06": {
+   "w": 461,
+   "hh": 537,
+   "h": 760.0,
+   "ax": 200.5,
+   "fy": 539.7,
+   "top": 3.0
+  },
+  "lacerda_robe_lu_lac_robe_surge_a07": {
+   "w": 462,
+   "hh": 509,
+   "h": 760.0,
+   "ax": 186.4,
+   "fy": 537.4,
+   "top": 3.0
+  }
+ }
+}

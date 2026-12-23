@@ -12,6 +12,8 @@
     F.walk = ['ines_walk1', 'ines_pass1', 'ines_walk2', 'ines_pass2'];
     C.frameStep = 0.17; // half a step per frame: her painted stride (~0.34 of her height a step, like Alan's) so the planted foot doesn't skate
   }
+  // out of a walk and into one by way of her face to us (her standing painting is turned a little the other way)
+  if (has('ines_lu_ines_turn_front_a07')) { F.walkStop = 'ines_lu_ines_turn_front_a07'; F.walkStart = ['ines_lu_ines_turn_front_a07', 'ines_lu_ines_turn_front_a05~']; }
   if (has('ines_front')) F.front = ['ines_front'];
   if (has('ines_back')) F.back = ['ines_back'];
   const walk4 = (a, b, c, d, alt) => [a, b, c, d].every(has) ? [a, b, c, d] : alt.every(has) ? alt : null;
@@ -84,12 +86,14 @@
   };
   setInterval(() => {
     if (window.FAST || !JOBS.length) return;
-    const a = ines(); if (!a) { job = null; return; }
+    const a = ines(); if (!a) { job = null; phase = 'rest'; return; }
     if (a.set || (a.pose && !String(a.pose).startsWith('act_'))) return;   // a scene has her
     if (!quiet() || a.talking || a.engaged) { if (a.walking) a.stop(); if (job) end(a); return; }  // something's happening: drop it, look up
     const now = performance.now();
     if (phase === 'rest' && now > until) {
-      const pool = JOBS.filter(j => j !== lastJob); job = pool[Math.floor(Math.random() * pool.length)]; lastJob = job;
+      const p = G.player, clear = j => Math.hypot(j.at[0] - p.x, (j.at[1] - p.y) * 1.5) > 150; // not where Alan stands: she'd work behind him
+      const pool = JOBS.filter(j => j !== lastJob && clear(j)); if (!pool.length) { until = now + 4000; return; }
+      job = pool[Math.floor(Math.random() * pool.length)]; lastJob = job;
       phase = 'walk'; a.pose = null; a.walkTo(job.at[0], job.at[1]).then(() => {
         if (job && phase === 'walk') { phase = 'work'; a.dir = job.dir; until = performance.now() + 7000 + Math.random() * 7000; swapAt = 0; }
       });

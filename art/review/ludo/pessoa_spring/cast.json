@@ -1,0 +1,81 @@
+{
+ "char": "pessoa",
+ "fits": [
+  [
+   0.986,
+   0.771,
+   -12,
+   12
+  ],
+  [
+   0.986,
+   0.771,
+   -12,
+   12
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "pessoa_lu_pessoa_spring_a01",
+   "pessoa_lu_pessoa_spring_a02",
+   "pessoa_lu_pessoa_spring_a03",
+   "pessoa_lu_pessoa_spring_a04",
+   "pessoa_lu_pessoa_spring_a05",
+   "pessoa_lu_pessoa_spring_a06"
+  ]
+ ],
+ "meta": {
+  "pessoa_lu_pessoa_spring_a01": {
+   "w": 471,
+   "hh": 418,
+   "h": 293.2,
+   "ax": 278.6,
+   "fy": 409.0,
+   "top": 4.0
+  },
+  "pessoa_lu_pessoa_spring_a02": {
+   "w": 544,
+   "hh": 317,
+   "h": 293.2,
+   "ax": 279.6,
+   "fy": 304.0,
+   "top": 4.0
+  },
+  "pessoa_lu_pessoa_spring_a03": {
+   "w": 626,
+   "hh": 322,
+   "h": 293.2,
+   "ax": 284.6,
+   "fy": 331.0,
+   "top": 4.0
+  },
+  "pessoa_lu_pessoa_spring_a04": {
+   "w": 745,
+   "hh": 365,
+   "h": 293.2,
+   "ax": 281.6,
+   "fy": 388.0,
+   "top": 4.0
+  },
+  "pessoa_lu_pessoa_spring_a05": {
+   "w": 803,
+   "hh": 356,
+   "h": 293.2,
+   "ax": 213.6,
+   "fy": 382.0,
+   "top": 4.0
+  },
+  "pessoa_lu_pessoa_spring_a06": {
+   "w": 823,
+   "hh": 302,
+   "h": 293.2,
+   "ax": 110.6,
+   "fy": 347.0,
+   "top": 4.0
+  }
+ }
+}

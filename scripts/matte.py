@@ -22,7 +22,7 @@ if os.path.exists(REF_FILE): REF.update(json.load(open(REF_FILE)))
 BASES = {'celeste': 'celeste', 'ze': 'ze', 'abilio': 'abilio', 'pessoa': 'pessoa_sleep', 'joaquim1955': 'joaquim1955'}
 # frames whose attention is to the left (mirrored the other way)
 # (npc_nun_talk's matted painting was mirrored in place so she faces the same way in all her frames)
-FACES_LEFT = {'rui', 'rui_idle2', 'robe_talk', 'robe_read', 'lacerda_walkA', 'lacerda_walkB', 'abilio', 'abilio_idle2', 'npc_washer2', 'npc_washer2_b', 'npc_mender2', 'npc_mender2_b', 'alan_button', 'npc_nun_talk'}
+FACES_LEFT = {'robe_read', 'lacerda_walkA', 'lacerda_walkB', 'npc_washer2', 'npc_washer2_b', 'npc_mender2', 'npc_mender2_b', 'npc_mender2_talk', 'alan_button', 'npc_nun_talk'}
 # frames anchored on the legs rather than the head (head band is cluttered by raised arms or props)
 LEG_ANCHOR = {'alan_ring', 'robe_terror', 'robe_lunge', 'ines_tied_struggle', 'tomas_sweepL', 'tomas_sweepR'}
 # frames with a prop reaching the floor (broom, dropped rope): the feet line is

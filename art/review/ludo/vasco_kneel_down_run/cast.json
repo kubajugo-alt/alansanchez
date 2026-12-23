@@ -1,0 +1,153 @@
+{
+ "char": "vasco",
+ "fits": [
+  [
+   0.899,
+   1.418,
+   20,
+   54
+  ],
+  [
+   0.899,
+   1.418,
+   20,
+   54
+  ],
+  [
+   0.899,
+   1.418,
+   20,
+   54
+  ]
+ ],
+ "at": [
+  0,
+  24,
+  35
+ ],
+ "segs": [
+  [
+   "vasco_lu_vasco_kneel_down_run_a01",
+   "vasco_lu_vasco_kneel_down_run_a02",
+   "vasco_lu_vasco_kneel_down_run_a03",
+   "vasco_lu_vasco_kneel_down_run_a04",
+   "vasco_lu_vasco_kneel_down_run_a05",
+   "vasco_lu_vasco_kneel_down_run_a06",
+   "vasco_lu_vasco_kneel_down_run_a07"
+  ],
+  [
+   "vasco_lu_vasco_kneel_down_run_b01",
+   "vasco_lu_vasco_kneel_down_run_b02",
+   "vasco_lu_vasco_kneel_down_run_b03",
+   "vasco_lu_vasco_kneel_down_run_b04",
+   "vasco_lu_vasco_kneel_down_run_b05",
+   "vasco_lu_vasco_kneel_down_run_b06"
+  ]
+ ],
+ "meta": {
+  "vasco_lu_vasco_kneel_down_run_a01": {
+   "w": 305,
+   "hh": 758,
+   "h": 760.0,
+   "ax": 204.9,
+   "fy": 747.8,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_kneel_down_run_a02": {
+   "w": 291,
+   "hh": 746,
+   "h": 760.0,
+   "ax": 183.4,
+   "fy": 735.9,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_kneel_down_run_a03": {
+   "w": 269,
+   "hh": 712,
+   "h": 760.0,
+   "ax": 157.4,
+   "fy": 702.4,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_kneel_down_run_a04": {
+   "w": 278,
+   "hh": 676,
+   "h": 760.0,
+   "ax": 156.0,
+   "fy": 668.1,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_kneel_down_run_a05": {
+   "w": 319,
+   "hh": 609,
+   "h": 760.0,
+   "ax": 195.5,
+   "fy": 601.2,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_kneel_down_run_a06": {
+   "w": 313,
+   "hh": 572,
+   "h": 760.0,
+   "ax": 196.3,
+   "fy": 563.9,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_kneel_down_run_a07": {
+   "w": 307,
+   "hh": 533,
+   "h": 760.0,
+   "ax": 196.4,
+   "fy": 525.2,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_kneel_down_run_b01": {
+   "w": 314,
+   "hh": 492,
+   "h": 760.0,
+   "ax": 194.2,
+   "fy": 484.3,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_kneel_down_run_b02": {
+   "w": 314,
+   "hh": 488,
+   "h": 760.0,
+   "ax": 194.2,
+   "fy": 479.9,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_kneel_down_run_b03": {
+   "w": 312,
+   "hh": 484,
+   "h": 760.0,
+   "ax": 194.1,
+   "fy": 476.1,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_kneel_down_run_b04": {
+   "w": 311,
+   "hh": 483,
+   "h": 760.0,
+   "ax": 194.9,
+   "fy": 475.4,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_kneel_down_run_b05": {
+   "w": 308,
+   "hh": 485,
+   "h": 760.0,
+   "ax": 194.9,
+   "fy": 476.9,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_kneel_down_run_b06": {
+   "w": 307,
+   "hh": 485,
+   "h": 760.0,
+   "ax": 194.9,
+   "fy": 476.9,
+   "top": 3.0
+  }
+ }
+}

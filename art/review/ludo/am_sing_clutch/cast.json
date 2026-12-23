@@ -1,0 +1,117 @@
+{
+ "char": "amalia",
+ "fits": [
+  [
+   0.972,
+   1.311,
+   48,
+   0
+  ],
+  [
+   0.977,
+   1.42,
+   20,
+   -8
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "amalia_lu_am_sing_clutch_a01",
+   "amalia_lu_am_sing_clutch_a02",
+   "amalia_lu_am_sing_clutch_a03",
+   "amalia_lu_am_sing_clutch_a04",
+   "amalia_lu_am_sing_clutch_a05",
+   "amalia_lu_am_sing_clutch_a06",
+   "amalia_lu_am_sing_clutch_a07",
+   "amalia_lu_am_sing_clutch_a08",
+   "amalia_lu_am_sing_clutch_a09",
+   "amalia_lu_am_sing_clutch_a10"
+  ]
+ ],
+ "meta": {
+  "amalia_lu_am_sing_clutch_a01": {
+   "w": 402,
+   "hh": 766,
+   "h": 760.0,
+   "ax": 93.1,
+   "fy": 762.5,
+   "top": 3.2
+  },
+  "amalia_lu_am_sing_clutch_a02": {
+   "w": 405,
+   "hh": 766,
+   "h": 760.0,
+   "ax": 93.0,
+   "fy": 762.9,
+   "top": 3.2
+  },
+  "amalia_lu_am_sing_clutch_a03": {
+   "w": 400,
+   "hh": 767,
+   "h": 760.0,
+   "ax": 93.2,
+   "fy": 764.7,
+   "top": 3.1
+  },
+  "amalia_lu_am_sing_clutch_a04": {
+   "w": 399,
+   "hh": 766,
+   "h": 760.0,
+   "ax": 96.0,
+   "fy": 764.5,
+   "top": 3.1
+  },
+  "amalia_lu_am_sing_clutch_a05": {
+   "w": 395,
+   "hh": 767,
+   "h": 760.0,
+   "ax": 97.9,
+   "fy": 764.3,
+   "top": 3.1
+  },
+  "amalia_lu_am_sing_clutch_a06": {
+   "w": 387,
+   "hh": 764,
+   "h": 760.0,
+   "ax": 99.3,
+   "fy": 763.2,
+   "top": 3.1
+  },
+  "amalia_lu_am_sing_clutch_a07": {
+   "w": 336,
+   "hh": 762,
+   "h": 760.0,
+   "ax": 95.5,
+   "fy": 762.1,
+   "top": 3.0
+  },
+  "amalia_lu_am_sing_clutch_a08": {
+   "w": 264,
+   "hh": 763,
+   "h": 760.0,
+   "ax": 90.6,
+   "fy": 761.9,
+   "top": 3.0
+  },
+  "amalia_lu_am_sing_clutch_a09": {
+   "w": 237,
+   "hh": 764,
+   "h": 760.0,
+   "ax": 91.5,
+   "fy": 762.6,
+   "top": 3.0
+  },
+  "amalia_lu_am_sing_clutch_a10": {
+   "w": 240,
+   "hh": 767,
+   "h": 760.0,
+   "ax": 91.4,
+   "fy": 763.8,
+   "top": 3.0
+  }
+ }
+}

@@ -1,0 +1,207 @@
+{
+ "char": "vasco",
+ "fits": [
+  [
+   0.864,
+   1.498,
+   10,
+   16
+  ],
+  [
+   0.864,
+   1.498,
+   10,
+   16
+  ],
+  [
+   0.864,
+   1.498,
+   10,
+   16
+  ]
+ ],
+ "at": [
+  0,
+  16,
+  35
+ ],
+ "segs": [
+  [
+   "vasco_lu_vasco_climb_out_a01",
+   "vasco_lu_vasco_climb_out_a02",
+   "vasco_lu_vasco_climb_out_a03",
+   "vasco_lu_vasco_climb_out_a04",
+   "vasco_lu_vasco_climb_out_a05",
+   "vasco_lu_vasco_climb_out_a06",
+   "vasco_lu_vasco_climb_out_a07",
+   "vasco_lu_vasco_climb_out_a08",
+   "vasco_lu_vasco_climb_out_a09",
+   "vasco_lu_vasco_climb_out_a10"
+  ],
+  [
+   "vasco_lu_vasco_climb_out_b01",
+   "vasco_lu_vasco_climb_out_b02",
+   "vasco_lu_vasco_climb_out_b03",
+   "vasco_lu_vasco_climb_out_b04",
+   "vasco_lu_vasco_climb_out_b05",
+   "vasco_lu_vasco_climb_out_b06",
+   "vasco_lu_vasco_climb_out_b07",
+   "vasco_lu_vasco_climb_out_b08",
+   "vasco_lu_vasco_climb_out_b09"
+  ]
+ ],
+ "meta": {
+  "vasco_lu_vasco_climb_out_a01": {
+   "w": 318,
+   "hh": 714,
+   "h": 760.0,
+   "ax": 153.9,
+   "fy": 712.9,
+   "top": 2.8
+  },
+  "vasco_lu_vasco_climb_out_a02": {
+   "w": 323,
+   "hh": 714,
+   "h": 760.0,
+   "ax": 156.0,
+   "fy": 713.6,
+   "top": 2.8
+  },
+  "vasco_lu_vasco_climb_out_a03": {
+   "w": 335,
+   "hh": 717,
+   "h": 760.0,
+   "ax": 166.0,
+   "fy": 716.4,
+   "top": 2.8
+  },
+  "vasco_lu_vasco_climb_out_a04": {
+   "w": 339,
+   "hh": 718,
+   "h": 760.0,
+   "ax": 169.5,
+   "fy": 717.1,
+   "top": 2.8
+  },
+  "vasco_lu_vasco_climb_out_a05": {
+   "w": 347,
+   "hh": 719,
+   "h": 760.0,
+   "ax": 176.6,
+   "fy": 717.8,
+   "top": 2.8
+  },
+  "vasco_lu_vasco_climb_out_a06": {
+   "w": 354,
+   "hh": 721,
+   "h": 760.0,
+   "ax": 182.9,
+   "fy": 719.9,
+   "top": 2.8
+  },
+  "vasco_lu_vasco_climb_out_a07": {
+   "w": 359,
+   "hh": 724,
+   "h": 760.0,
+   "ax": 187.2,
+   "fy": 722.0,
+   "top": 2.8
+  },
+  "vasco_lu_vasco_climb_out_a08": {
+   "w": 365,
+   "hh": 724,
+   "h": 760.0,
+   "ax": 190.0,
+   "fy": 722.7,
+   "top": 2.8
+  },
+  "vasco_lu_vasco_climb_out_a09": {
+   "w": 371,
+   "hh": 722,
+   "h": 760.0,
+   "ax": 191.5,
+   "fy": 721.2,
+   "top": 2.8
+  },
+  "vasco_lu_vasco_climb_out_a10": {
+   "w": 376,
+   "hh": 719,
+   "h": 760.0,
+   "ax": 191.5,
+   "fy": 718.4,
+   "top": 2.8
+  },
+  "vasco_lu_vasco_climb_out_b01": {
+   "w": 390,
+   "hh": 721,
+   "h": 760.0,
+   "ax": 185.9,
+   "fy": 720.5,
+   "top": 2.8
+  },
+  "vasco_lu_vasco_climb_out_b02": {
+   "w": 385,
+   "hh": 726,
+   "h": 760.0,
+   "ax": 183.0,
+   "fy": 723.9,
+   "top": 2.8
+  },
+  "vasco_lu_vasco_climb_out_b03": {
+   "w": 350,
+   "hh": 724,
+   "h": 760.0,
+   "ax": 165.4,
+   "fy": 721.8,
+   "top": 2.8
+  },
+  "vasco_lu_vasco_climb_out_b04": {
+   "w": 331,
+   "hh": 714,
+   "h": 760.0,
+   "ax": 154.2,
+   "fy": 712.6,
+   "top": 2.8
+  },
+  "vasco_lu_vasco_climb_out_b05": {
+   "w": 292,
+   "hh": 681,
+   "h": 760.0,
+   "ax": 137.3,
+   "fy": 678.7,
+   "top": 2.8
+  },
+  "vasco_lu_vasco_climb_out_b06": {
+   "w": 287,
+   "hh": 672,
+   "h": 760.0,
+   "ax": 135.2,
+   "fy": 670.2,
+   "top": 2.8
+  },
+  "vasco_lu_vasco_climb_out_b07": {
+   "w": 268,
+   "hh": 645,
+   "h": 760.0,
+   "ax": 128.1,
+   "fy": 642.7,
+   "top": 2.8
+  },
+  "vasco_lu_vasco_climb_out_b08": {
+   "w": 249,
+   "hh": 627,
+   "h": 760.0,
+   "ax": 118.3,
+   "fy": 625.1,
+   "top": 2.8
+  },
+  "vasco_lu_vasco_climb_out_b09": {
+   "w": 242,
+   "hh": 616,
+   "h": 760.0,
+   "ax": 113.3,
+   "fy": 614.5,
+   "top": 2.8
+  }
+ }
+}

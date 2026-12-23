@@ -1,0 +1,123 @@
+{
+ "spec": {
+  "a": "file:w1_slap_a",
+  "b": "file:w1_slap_b",
+  "mid": "file:w1_slap_m",
+  "prompt": "swings the wet cloth up overhead and slaps it down in front of her",
+  "loop": false,
+  "duration": 3,
+  "frames": 36,
+  "char": "npc_washer1"
+ },
+ "hydra": {
+  "status": "succeeded",
+  "job": "b88fb6e3-a99b-4b6d-b4f1-6c3de8be8a68",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/57e610954e487715ca89c3ae977b4441.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/7f64f6ac2a775ffa12c99cfce9972e55.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/362cc07726e6df873e2f04f7b1b1a31d.mp3",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 2.75,
+   "loop": false,
+   "out_of_frame": true,
+   "bad_loop": false,
+   "frame_width": 518,
+   "frame_height": 883,
+   "loop_score": 0.8869,
+   "loop_detected": false,
+   "out_of_frame_edges": [
+    "left"
+   ]
+  },
+  "credits": 9
+ },
+ "improve": {
+  "status": "succeeded",
+  "job": "c86e3696-64b7-49e2-9616-357da2433351",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/a38e984266024d751b2132f527c24135.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/3b68dde51cd26edd6013e911c4c28a1c.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/4fed0796974336e731a89fe281cff36e.mp3",
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 2.75,
+   "loop": false,
+   "out_of_frame": true,
+   "bad_loop": false,
+   "frame_width": 518,
+   "frame_height": 883,
+   "loop_score": 0.8972,
+   "loop_detected": false,
+   "out_of_frame_edges": [
+    "left"
+   ]
+  },
+  "credits": 3
+ },
+ "model": "hydra",
+ "up": {
+  "status": "succeeded",
+  "job": "d9efc597-4eaa-42c6-8f16-7dd93ec2a08b",
+  "result": {
+   "spritesheet_url": "https://storage.googleapis.com/ludo-assets/api/75aa0f977c8ae1d82a3f284d9777023e.webp",
+   "video_url": "https://storage.googleapis.com/ludo-assets/api/12ff23323a66ac73244ba37982888de3.mp4",
+   "audio_url": "https://storage.googleapis.com/ludo-assets/api/1f69da4c8c6ba144d2dccc90ef0e38d2.mp3",
+   "individual_frame_urls": [
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-00191d15394992f17227631ee58d5d10.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-2d285259f6621ff19bd23e5d79d5dfb9.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-498cf0a30c9953f6b1e09636331999e2.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-f18214b71a112c7ce985da5d9a991315.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-a7d9522ae7b7495f34254fba956308bf.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-9889780842bd8646f9adcfeb5fb80125.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-de07324837a9eaf89c64dad003777374.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-22ae7b72ed44d6b8814f40c620e8252c.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-eac2b3a6081c94a21d778fc7d1f31612.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-d7c25af571e6d1cc1c55c737d2fda804.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-0e100036f7f6d00f1ac433e56963db7a.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-464ddc703cce696aafbe3d7339f1ba58.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-c5bddbff5553d06fad0ad6b8588e98d9.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-c10e9c52a93b7d183fea2263b9ef530d.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-551f67a6f86b633e702735fb9b865da5.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-0d1026e786602bbd89f0f37fd2139c6b.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-9f58129198d222eeae6a54a5368b281c.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-05a3a6d0fb02d943b7e4a057588a747a.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-29441cb5dc3b5dc78aa70b6b3fcb9ded.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-7456f37b8fb730d181700d7d9cf99207.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-00dc787a1814aa253f13bf888237d347.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-bc2235c6e4436284317d6a1998b4156f.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-42cfaa2f05b2b7d41d73a57f76c74a59.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-6e7481f511ae05a8003fa51957ba639c.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-166ea6f269454c319830bc433435a211.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-c73e7740db02d680e84c085588e1076d.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-082bc63b3098ba9ab8318405bac5b893.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-c98e9eb595d0600c5c0a2b0fff6c19f0.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-20c45b5dea06d1581c5547fc6dac5c09.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-fa61dc4fd49551444bb21d1e78bb6c91.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-324533bde2c04747124fd8023f035157.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-253405c0a25e849ab60537f0b5ef630c.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-6490a9ede59b5ddb356bc4540f1361c4.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-a83791a311c245a21a0b8cec35d21842.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-dafa3500037af388f472d09d7a939339.webp",
+    "https://storage.googleapis.com/ludo-assets/api/6adab4b2e9870ed4732a8d62-e2aa10ea788956e619e175495282056d.webp"
+   ],
+   "num_frames": 36,
+   "num_cols": 6,
+   "num_rows": 6,
+   "duration": 2.75,
+   "loop": false,
+   "out_of_frame": true,
+   "bad_loop": false,
+   "frame_width": 655,
+   "frame_height": 1164,
+   "loop_score": 0.8977,
+   "loop_detected": false,
+   "out_of_frame_edges": [
+    "left"
+   ]
+  },
+  "credits": 0
+ }
+}

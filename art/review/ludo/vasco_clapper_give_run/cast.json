@@ -1,0 +1,99 @@
+{
+ "char": "vasco",
+ "fits": [
+  [
+   0.974,
+   1.426,
+   -68,
+   28
+  ],
+  [
+   0.974,
+   1.426,
+   -68,
+   28
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "vasco_lu_vasco_clapper_give_run_a01",
+   "vasco_lu_vasco_clapper_give_run_a02",
+   "vasco_lu_vasco_clapper_give_run_a03",
+   "vasco_lu_vasco_clapper_give_run_a04",
+   "vasco_lu_vasco_clapper_give_run_a05",
+   "vasco_lu_vasco_clapper_give_run_a06",
+   "vasco_lu_vasco_clapper_give_run_a07",
+   "vasco_lu_vasco_clapper_give_run_a08"
+  ]
+ ],
+ "meta": {
+  "vasco_lu_vasco_clapper_give_run_a01": {
+   "w": 296,
+   "hh": 760,
+   "h": 760.0,
+   "ax": 136.1,
+   "fy": 757.9,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_clapper_give_run_a02": {
+   "w": 326,
+   "hh": 757,
+   "h": 760.0,
+   "ax": 126.6,
+   "fy": 755.0,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_clapper_give_run_a03": {
+   "w": 346,
+   "hh": 755,
+   "h": 760.0,
+   "ax": 105.9,
+   "fy": 752.8,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_clapper_give_run_a04": {
+   "w": 349,
+   "hh": 754,
+   "h": 760.0,
+   "ax": 100.8,
+   "fy": 752.0,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_clapper_give_run_a05": {
+   "w": 360,
+   "hh": 752,
+   "h": 760.0,
+   "ax": 96.4,
+   "fy": 749.1,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_clapper_give_run_a06": {
+   "w": 397,
+   "hh": 752,
+   "h": 760.0,
+   "ax": 100.1,
+   "fy": 747.6,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_clapper_give_run_a07": {
+   "w": 410,
+   "hh": 753,
+   "h": 760.0,
+   "ax": 106.1,
+   "fy": 749.1,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_clapper_give_run_a08": {
+   "w": 397,
+   "hh": 756,
+   "h": 760.0,
+   "ax": 106.1,
+   "fy": 751.3,
+   "top": 3.0
+  }
+ }
+}

@@ -9,7 +9,7 @@
   // A character's frames (CHARS[ch].frames):
   //   idle: [rest, variant...]  talk: [gesture...]  walk: [8-frame profile cycle]
   //   front / back: standing frames seen from the front / back, frontWalk / backWalk: their cycles
-  //   poses: { name: frame | { frames, fps, hold } }  loops: { name: { frames, fps } }  sets: { name: { idle?, talk? } }
+  //   poses: { name: frame | { frames, fps, hold, loop?, loopFps?, out? } } (loop: goes round from that frame; out: the way out)  loops: { name: { frames, fps } }  sets: { name: { idle?, talk? } }
 //   Ludo runs (Game II): talkFps (talk is one continuous loop, played in order from the line's start), a pose as a run
 //   (plays in to its hold frame, holds while the story runs, plays the rest out), viewTurn { front, back } (side to
 //   that view, reversed for the way back), turnLR (facing right to facing left, mirrored for the other way), turnFps,
@@ -40,7 +40,7 @@
   const PAIR_FADE = 0.25;       // into and out of a combined sprite (Alan with someone): a 250 ms cross-fade
   const PAIR_STEP = 0.16;       // one pair painting to the next (an unbutton, a kiss): a quick dissolve
   const canMorph = () => !!(window.Warp && window.WARP !== false && !window.FAST && Warp.ok); // the mesh warp is running
-  const XFADE_SHORT = 0.1;
+  const XFADE_SHORT = 0.1, FLAT_XF = 0.06;
   // Walking (the walk lab, ?scene=walklab, compares the settings; window.WALK overrides them):
   //   lock    how much of the planted foot's slide is taken out: while a walk frame is up the figure is drawn where it
   //           stood when that frame began (1: the foot stays put, then the next frame steps on; 0: it glides)
@@ -95,6 +95,7 @@
     // round a corner or into place) doesn't turn him, it takes the facing of the next real leg, else keeps his own;
     // the front and back walks are for a long walk mostly up or down the room, never for a shuffle
     facingFor(hh, F) {
+      if (this.faceWalk) return this.faceWalk; // (through a doorway: his back, or his front, however short the step)
       const legs = [[this.x, this.y, this.target.x, this.target.y]];
       let q = [this.target.x, this.target.y];
       for (const p of (this.path || [])) { legs.push([q[0], q[1], p[0], p[1]]); q = p; }
@@ -326,7 +327,12 @@
     frameKey() {
       const k = this.rawKey(), ok = f => f && E.SPRITES[f] && IMG['spr:' + f];
       if (k && !ok(k) && E.SPRITES[k] && E.want) E.want('spr:' + k, true); // a pose still on its way: fetch it next
-      const F = this.F, key = ok(k) ? k : arr(F.idle).concat(arr(F.talk)).find(ok) || k;
+      if (k && !ok(k) && E.SPRITES[k] && this.pose && !ok(this.cur) && !window.FAST) {
+        if (this.waitK !== k) { this.waitK = k; this.waitT = E.time; }
+        if (E.time - this.waitT < 4) return k;
+      } else this.waitK = null;
+      const F = this.F, moving = !this.pose && ok(this.cur) && [F.idle].concat(this.walking ? [F.walk, F.frontWalk, F.backWalk, F.walkStart, F.front, F.back] : Object.values(F.loops || {}).map(l => l.frames), this.talking ? [F.talk] : []).some(l => arr(l).flat().includes(this.cur));
+      const key = ok(k) ? k : moving ? this.cur : this.pose && ok(this.cur) && !this.walking ? this.cur : arr(F.idle).concat(arr(F.talk)).find(ok) || (ok(this.cur) ? this.cur : k); // (a set whose paintings aren't in yet: the frame he's in stays)
       return window.FAST ? key : this.between(key, ok);
     }
     // In-betweens (frames.inbetween: { 'from>to': [frame, ...] }, played backwards for 'to>from'): a big
@@ -370,6 +376,7 @@
         const fps = F.ibFps && (F.ibFps[this.settled + '>' + key] || F.ibFps[key + '>' + this.settled]);
         if (seq.length) { this.ibSeq = seq; this.ibI = 0; this.ibT = 0; this.ibTarget = key; this.ibStep = fps ? 1 / fps : IB_STEP; }
       }
+      while (this.ibSeq && this.ibI < this.ibSeq.length && !ok(this.ibSeq[this.ibI])) this.ibI++; // (let go for memory while the run played: past it, never an empty frame)
       if (this.ibSeq && this.ibI < this.ibSeq.length) return this.ibSeq[this.ibI];
       this.ibSeq = null; this.settled = key;
       return key;
@@ -382,11 +389,16 @@
       if (this.pose !== this.poseWas) {
         const was = this.poseWas && F.poses && F.poses[this.poseWas];
         this.poseWas = this.pose; this.poseT0 = E.time;
-        this.poseOut = !this.pose && was && was.frames ? { frames: was.frames.slice((was.hold != null ? was.hold : was.frames.length - 1) + 1), fps: was.fps, t0: E.time } : null;
+        this.poseOut = !this.pose && was && was.frames ? { frames: was.out || was.frames.slice((was.hold != null ? was.hold : was.frames.length - 1) + 1), fps: was.fps, t0: E.time } : null;
       }
       if (this.pose) {
         const P = (F.poses && F.poses[this.pose]) || this.pose;
-        if (P && P.frames) { this.runOn = true; this.runStep = 1 / P.fps; return P.frames[Math.min(P.hold != null ? P.hold : P.frames.length - 1, Math.floor((E.time - this.poseT0) * P.fps))]; }
+        if (P && P.frames) {
+          this.runOn = true; this.runStep = 1 / P.fps; const n = P.frames.length, i = Math.floor((E.time - this.poseT0) * P.fps);
+          // (loop: k, a run that goes round from its frame k on, at loopFps if it has one, for as long as the pose is held)
+          if (P.loop != null && i >= n) { const m = n - P.loop, f = P.loopFps || P.fps; this.runStep = 1 / f; return P.frames[P.loop + Math.floor((E.time - this.poseT0 - n / P.fps) * f) % m]; }
+          return P.frames[Math.min(P.hold != null ? P.hold : n - 1, i)];
+        }
       }
       if (this.poseOut) {
         const i = Math.floor((E.time - this.poseOut.t0) * this.poseOut.fps);
@@ -414,14 +426,16 @@
         const t = speakLoop(F), i = Math.floor((E.time - (this.talkT0 || 0)) * F.talkFps) % t.length;
         return t[i];
       }
-      if (this.talking) { const t = arr(F.talk); return t.length && this.talkIdx >= 0 ? t[this.talkIdx % t.length] : arr(F.idle)[0]; }
+      if (this.talking) { let t = arr(F.talk); if (E.hasFace && t.some(E.hasFace)) t = t.filter(E.hasFace); /* only paintings whose mouth moves */ return t.length && this.talkIdx >= 0 ? t[this.talkIdx % t.length] : arr(F.idle)[0]; }
       if (this.loopActive()) { const L = F.loops[this.loop]; return L.frames[Math.floor(E.time * L.fps) % L.frames.length]; }
       const id = arr(F.idle), v = id[this.idleIdx % id.length];
       // an idle variant can be a little action, [frame, frame, ...], played through over its hold
-      return Array.isArray(v) ? v[Math.min(v.length - 1, Math.floor((1 - Math.max(0, this.idleT) / (this.idleDur || 1)) * v.length))] : v;
+      if (!Array.isArray(v)) return v;
+      if (v.length > 6) { this.runOn = true; this.runStep = (this.idleDur || 1) / v.length; } // (one drawn as a run: its frames hand over quickly)
+      return v[Math.min(v.length - 1, Math.floor((1 - Math.max(0, this.idleT) / (this.idleDur || 1)) * v.length))];
     }
     bbox() {
-      const h = this.height(), w = h * 0.36;
+      const h = this.height(), w = (this.def && this.def.hitW) || h * 0.36; // (hitW: a figure wider than it is tall, the cat)
       return { x: this.x - w / 2, y: this.y - h, w, h };
     }
     // is the scene point on a painted (non-transparent) pixel of the current frame?
@@ -558,7 +572,8 @@
       if (this.lrRun && arr(F.turnLR).includes(key)) { const pl = !!sp.facesLeft; flipped = this.lrRun.left ? pl : !pl; }
       if (faceTurn && !this.walking && !window.FAST) this.leanV += (looksLeft ? -1 : 1) * LEAN_TURN; // weight onto the new side
       if (ew) { this.lastLooksLeft = looksLeft; this.lastEW = this.dir; } // (lastEW: his last side facing, for smoke.js)
-      if (this.viaT == null && faceTurn && !this.lrRun && this.cur && !window.FAST && frontOK && key !== fk && this.cur !== fk && !this.pose) this.viaT = E.time;
+      const sf = this.c.seatedFrames, seat = !!sf && (sf.test(key) || sf.test(this.cur || '')); // (kneeling or sitting, he doesn't stand up to turn)
+      if (this.viaT == null && faceTurn && !this.lrRun && this.cur && !window.FAST && frontOK && key !== fk && this.cur !== fk && !this.pose && !seat) this.viaT = E.time;
       if (this.viaT != null) {
         if (E.time - this.viaT < TURN_VIA && frontOK) { key = fk; sp = E.SPRITES[fk]; flipped = !!sp.facesLeft; }
         else { this.viaT = null; this.lastFlip = flipped; this.viaOut = true; } // out of the front view: no second turn
@@ -605,6 +620,7 @@
         // inside such a run, frame to frame: a fade of half a frame; into it and out of it, one frame
         const inRun = run && this.ibSeq && this.ibSeq.includes(key) && this.ibSeq.includes(this.prev);
         this.fadeDur = fadeTime({ run, similar, forced, inRun, flat, stepX, turned, edge, plain, via, walking: this.walking, runStep: this.runOn ? this.runStep : this.ibStep, xfNext: this.xfNext });
+        if (!forced && !window.FAST && !canMorph()) this.fadeDur = Math.min(this.fadeDur, FLAT_XF); // no warp to bend one into the other: hardly more than a cut, or two of him show
         this.xfNext = 0;
         this.fadeSim = !!similar;
         this.fadeHand = !!(forced || plain);
@@ -613,12 +629,16 @@
         // of its frames to the next, no dissolve to smear it
         if (E.SPRITES[key] && E.SPRITES[key].cut && this.prev && E.SPRITES[this.prev] && E.SPRITES[this.prev].cut) this.fadeDur = 0;
         this.fadeT = this.prev ? this.fadeDur : 0;
+        const D = this.drawnAt;
+        if (!mid) { this.prevAt = D && this.prev && !this.walking && Math.hypot(D.x - this.x, D.y - this.y) > 3 ? D : null; if (this.prevAt) D.of = this.prev; }
         this.cur = key;
       }
       this.curFlip = flipped;
       const A = this.place(key, flipped);
       if (!A) return;
       let B = this.prev && this.fadeT > 0 ? this.place(this.prev, this.prevFlip) : null;
+      if (B && this.prevAt && this.prevAt.of === this.prev) { const o = this.prevAt, u = 1 - Math.min(1, Math.max(0, 1 - this.fadeT / this.fadeDur) / 0.5), e = u * u * (3 - 2 * u), k = 1 + (o.h / this.height() - 1) * e; B.x = B.x * k + (o.x - this.x) * e; B.y = B.y * k + (o.y - this.y) * e; B.w *= k; B.h *= k; B.s *= k; }
+      this.drawnAt = { x: this.x, y: this.y, h: this.height() };
       // walking: each step frame flows into the next with the ground covered (when the pair has a morph)
       let walkF = 0;
       if (!B && this.walking && walkOpt(this).blend === 'morph' && window.MORPHS && window.WARP !== false && !window.FAST) {
@@ -644,7 +664,7 @@
       const Aq = Q(A), Bq = Q(B), Uq = { x: U.x * q, y: U.y * q, r: U.r * q, b: U.b * q };
       const bwq = Math.round(bw * q), bhq = Math.round(bh * q);
       // standing behind furniture (render.js markOccluded): the figure darkens softly towards the furniture's top edge
-      const yE = this.occEdge != null && !window.FAST ? (this.occEdge - (this.y + U.y)) * q : 0, band = h * OCC_BAND * q, occ = yE > 0 && yE - band < bhq;
+      const yE = this.occEdge != null && !window.FAST ? (this.occEdge - (this.y + U.y)) * q : 0, band = h * OCC_BAND * q, occ = yE > 0 && yE - band < bhq, dark = this.occK != null ? this.occK : 1;
       // A figure holding one painting (no dissolve, no morph, no step in progress) is put together once and kept, with its
       // texture on the GPU (js/warp.js) and its shadow's silhouette (lights.js): until the painting, its face, its size or
       // the furniture's shade on it changes, a frame only bends and lights what is already there. Before, every figure
@@ -653,19 +673,19 @@
       let comp, kept = null;
       if (!B && !walkF && FIGCACHE && window.FIGCACHE !== false) {
         const K = kept = this.fig || (this.fig = { c: document.createElement('canvas'), sig: '', ver: 0 });
-        const sig = key + '|' + (flipped ? 1 : 0) + '|' + imId(A.im) + '.' + (A.im._v || 0) + '|' + bwq + 'x' + bhq + '|' + q + '|' + Aq.w.toFixed(2) + 'x' + Aq.h.toFixed(2) + '|' + (Aq.x - Uq.x).toFixed(2) + ',' + (Aq.y - Uq.y).toFixed(2) + '|' + (occ ? yE.toFixed(2) + ':' + band.toFixed(2) : '');
+        const sig = key + '|' + (flipped ? 1 : 0) + '|' + imId(A.im) + '.' + (A.im._v || 0) + '|' + bwq + 'x' + bhq + '|' + q + '|' + Aq.w.toFixed(2) + 'x' + Aq.h.toFixed(2) + '|' + (Aq.x - Uq.x).toFixed(2) + ',' + (Aq.y - Uq.y).toFixed(2) + '|' + (occ ? yE.toFixed(2) + ':' + band.toFixed(2) + ':' + dark.toFixed(2) : '');
         if (K.sig !== sig) {
           // (a clear margin right and below, as the scratch canvas had: the light pass reads the outline a little way out)
           const m = Math.ceil(h * q * 0.04) + 2, kx = K.c.getContext('2d');
           if (K.c.width !== bwq + m || K.c.height !== bhq + m) { K.c.width = bwq + m; K.c.height = bhq + m; } else kx.clearRect(0, 0, K.c.width, K.c.height);
           blit(kx, Aq, Uq, 1);
-          if (occ) occShade(kx, yE, band, bwq);
+          if (occ) occShade(kx, yE, band, bwq, dark);
           K.sig = sig; K.ver++;
         }
         comp = K.c;
       } else {
         comp = walkF ? composeFrames(Aq, Bq, 1 - walkF, Uq, bwq, bhq, true) : composeFrames(Aq, Bq, B ? this.fadeT / (this.fadeDur || XFADE) : 0, Uq, bwq, bhq, false, this.fadeSim, !!(E.SPRITES[key].rigid || (B && B.sp.rigid)), this.fadeHand);
-        if (occ && comp.getContext) occShade(comp.getContext('2d'), yE, band, bwq);
+        if (occ && comp.getContext) occShade(comp.getContext('2d'), yE, band, bwq, dark);
       }
       const sinkPx = this.sink * h;
       const unlit = !!(E.room && E.room.unlit && E.room.unlit.test(key));
@@ -682,7 +702,7 @@
       const feetBy = -U.y, hipBy = Math.max(1, Math.round(Math.min(feetBy, feetBy + waistDrop(sp) * h / sp.h - h * 0.47))); // (a waist-up painting: from its cut)
       const X0 = this.x + U.x, Y0 = this.y + U.y + sinkPx;
       g.save();
-      if (sinkPx) { g.beginPath(); g.rect(0, 0, W, this.y); g.clip(); }
+      if (sinkPx) { g.beginPath(); g.rect(0, 0, W, this.clipY || this.y); g.clip(); } // (clipY: a rim that cuts him wherever his own feet are)
       if (this.rot) { const cy = this.y - h * 0.5; g.translate(this.x, cy); g.rotate(this.rot); g.translate(-this.x, -cy); } // a figure in the air (Inês thrown)
       // the painting is drawn through a mesh that bends with the figure: breath, sway, head, steps
       const still = (x, y) => [x, y]; // a combined sprite goes through the light pass unbent
@@ -710,11 +730,12 @@
   // the figure cache (drawBody): each picture a figure can be made from gets a number, so a change of painting or face shows
   const FIGCACHE = !/[?&]figcache=0\b/.test(location.search), IM_ID = new WeakMap(); let imN = 0;
   const imId = im => { let n = IM_ID.get(im); if (!n) IM_ID.set(im, n = ++imN); return n; };
-  function occShade(c2, yE, band, bwq) {
+  function occShade(c2, yE, band, bwq, dark) {
     c2.save(); c2.globalCompositeOperation = 'source-atop';
     const gr = c2.createLinearGradient(0, yE - band, 0, yE + 1);
-    gr.addColorStop(0, 'rgba(12,8,5,0)'); gr.addColorStop(0.65, `rgba(12,8,5,${OCC_DARK * 0.45})`); gr.addColorStop(1, `rgba(12,8,5,${OCC_DARK})`);
-    c2.fillStyle = gr; c2.fillRect(0, yE - band, bwq, band + 2); c2.restore();
+    for (const [u, k] of [[0, 0], [0.25, 0.05], [0.5, 0.2], [0.75, 0.52], [1, 1]]) gr.addColorStop(u, `rgba(12,8,5,${(OCC_DARK * dark * k).toFixed(4)})`); // (coming in from nothing: no line where it starts)
+    // (and on below the edge: where the furniture's top runs lower beside them, the shade ended in a straight line across the body)
+    c2.fillStyle = gr; c2.fillRect(0, yE - band, bwq, c2.canvas.height - yE + band); c2.restore();
   }
   // How long one painting takes to give way to the next (s), from what kind of change it is (worked out in drawBody; the
   // first that applies): a frame of a run drawn as one motion, a dissolve the story asked for, a pose with morph data on a

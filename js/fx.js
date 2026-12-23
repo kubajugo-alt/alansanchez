@@ -154,7 +154,7 @@
     g.restore();
   }
   // Drips falling into water, each leaving spreading ripple rings.
-  function drips(g, t, spots, rgb) {
+  function drips(g, t, spots, rgb, ring) { // ring(x, y, q): the caller's own ripple where a drop lands, q 0 to 1 through it
     g.save();
     spots.forEach(([x, y, top, per], i) => {
       const p = ((t + i * 1.7) % per) / per; // fall takes the first 12% of the period
@@ -163,7 +163,8 @@
         g.fillStyle = `rgba(${rgb},0.55)`; g.beginPath(); g.ellipse(x, dy, 1.2, 2.6, 0, 0, Math.PI * 2); g.fill();
       } else {
         const q = (p - 0.12) / 0.5;
-        if (q < 1) for (let k = 0; k < 3; k++) {
+        if (q < 1 && ring) ring(x, y, q);
+        else if (q < 1) for (let k = 0; k < 3; k++) {
           const r = (q - k * 0.12) * 46; if (r <= 0) continue;
           g.strokeStyle = `rgba(${rgb},${(0.35 * (1 - q)).toFixed(3)})`; g.lineWidth = 1.2;
           g.beginPath(); g.ellipse(x, y, r, r * 0.22, 0, 0, Math.PI * 2); g.stroke();

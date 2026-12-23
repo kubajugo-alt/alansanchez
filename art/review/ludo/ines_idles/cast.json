@@ -1,0 +1,180 @@
+{
+ "char": "ines",
+ "fits": [
+  [
+   0.856,
+   1.441,
+   -8,
+   24
+  ],
+  [
+   0.898,
+   1.461,
+   4,
+   4
+  ],
+  [
+   0.828,
+   1.387,
+   36,
+   52
+  ]
+ ],
+ "at": [
+  0,
+  19,
+  35
+ ],
+ "segs": [
+  [
+   "ines_lu_ines_idles_a01",
+   "ines_lu_ines_idles_a02",
+   "ines_lu_ines_idles_a03",
+   "ines_lu_ines_idles_a04",
+   "ines_lu_ines_idles_a05",
+   "ines_lu_ines_idles_a06",
+   "ines_lu_ines_idles_a07",
+   "ines_lu_ines_idles_a08"
+  ],
+  [
+   "ines_lu_ines_idles_b01",
+   "ines_lu_ines_idles_b02",
+   "ines_lu_ines_idles_b03",
+   "ines_lu_ines_idles_b04",
+   "ines_lu_ines_idles_b05",
+   "ines_lu_ines_idles_b06",
+   "ines_lu_ines_idles_b07",
+   "ines_lu_ines_idles_b08"
+  ]
+ ],
+ "meta": {
+  "ines_lu_ines_idles_a01": {
+   "w": 205,
+   "hh": 752,
+   "h": 760.0,
+   "ax": 107.3,
+   "fy": 756.4,
+   "top": 2.9
+  },
+  "ines_lu_ines_idles_a02": {
+   "w": 189,
+   "hh": 751,
+   "h": 760.0,
+   "ax": 90.9,
+   "fy": 754.9,
+   "top": 2.9
+  },
+  "ines_lu_ines_idles_a03": {
+   "w": 190,
+   "hh": 751,
+   "h": 760.0,
+   "ax": 93.7,
+   "fy": 754.1,
+   "top": 2.9
+  },
+  "ines_lu_ines_idles_a04": {
+   "w": 196,
+   "hh": 749,
+   "h": 760.0,
+   "ax": 102.1,
+   "fy": 752.7,
+   "top": 2.9
+  },
+  "ines_lu_ines_idles_a05": {
+   "w": 204,
+   "hh": 749,
+   "h": 760.0,
+   "ax": 112.0,
+   "fy": 751.9,
+   "top": 2.9
+  },
+  "ines_lu_ines_idles_a06": {
+   "w": 204,
+   "hh": 750,
+   "h": 760.0,
+   "ax": 112.5,
+   "fy": 752.6,
+   "top": 2.9
+  },
+  "ines_lu_ines_idles_a07": {
+   "w": 208,
+   "hh": 749,
+   "h": 760.0,
+   "ax": 117.9,
+   "fy": 751.2,
+   "top": 2.9
+  },
+  "ines_lu_ines_idles_a08": {
+   "w": 206,
+   "hh": 748,
+   "h": 760.0,
+   "ax": 116.8,
+   "fy": 749.7,
+   "top": 2.9
+  },
+  "ines_lu_ines_idles_b01": {
+   "w": 215,
+   "hh": 751,
+   "h": 760.0,
+   "ax": 127.2,
+   "fy": 750.8,
+   "top": 2.9
+  },
+  "ines_lu_ines_idles_b02": {
+   "w": 225,
+   "hh": 755,
+   "h": 760.0,
+   "ax": 131.8,
+   "fy": 754.3,
+   "top": 2.9
+  },
+  "ines_lu_ines_idles_b03": {
+   "w": 231,
+   "hh": 758,
+   "h": 760.0,
+   "ax": 132.4,
+   "fy": 757.2,
+   "top": 2.9
+  },
+  "ines_lu_ines_idles_b04": {
+   "w": 235,
+   "hh": 760,
+   "h": 760.0,
+   "ax": 132.2,
+   "fy": 759.3,
+   "top": 3.0
+  },
+  "ines_lu_ines_idles_b05": {
+   "w": 243,
+   "hh": 763,
+   "h": 760.0,
+   "ax": 138.6,
+   "fy": 761.5,
+   "top": 3.0
+  },
+  "ines_lu_ines_idles_b06": {
+   "w": 259,
+   "hh": 769,
+   "h": 760.0,
+   "ax": 150.9,
+   "fy": 766.6,
+   "top": 3.0
+  },
+  "ines_lu_ines_idles_b07": {
+   "w": 262,
+   "hh": 771,
+   "h": 760.0,
+   "ax": 153.0,
+   "fy": 768.8,
+   "top": 3.0
+  },
+  "ines_lu_ines_idles_b08": {
+   "w": 254,
+   "hh": 778,
+   "h": 760.0,
+   "ax": 147.3,
+   "fy": 774.6,
+   "top": 3.0
+  }
+ }
+}

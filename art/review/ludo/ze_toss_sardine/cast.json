@@ -1,0 +1,162 @@
+{
+ "char": "ze",
+ "fits": [
+  [
+   0.802,
+   1.372,
+   52,
+   42
+  ],
+  [
+   0.802,
+   1.372,
+   52,
+   42
+  ],
+  [
+   0.802,
+   1.372,
+   52,
+   42
+  ]
+ ],
+ "at": [
+  0,
+  24,
+  35
+ ],
+ "segs": [
+  [
+   "ze_lu_ze_toss_sardine_a01",
+   "ze_lu_ze_toss_sardine_a02",
+   "ze_lu_ze_toss_sardine_a03",
+   "ze_lu_ze_toss_sardine_a04",
+   "ze_lu_ze_toss_sardine_a05",
+   "ze_lu_ze_toss_sardine_a06",
+   "ze_lu_ze_toss_sardine_a07",
+   "ze_lu_ze_toss_sardine_a08"
+  ],
+  [
+   "ze_lu_ze_toss_sardine_b01",
+   "ze_lu_ze_toss_sardine_b02",
+   "ze_lu_ze_toss_sardine_b03",
+   "ze_lu_ze_toss_sardine_b04",
+   "ze_lu_ze_toss_sardine_b05",
+   "ze_lu_ze_toss_sardine_b06"
+  ]
+ ],
+ "meta": {
+  "ze_lu_ze_toss_sardine_a01": {
+   "w": 363,
+   "hh": 793,
+   "h": 760.0,
+   "ax": 191.0,
+   "fy": 773.2,
+   "top": 3.1
+  },
+  "ze_lu_ze_toss_sardine_a02": {
+   "w": 377,
+   "hh": 793,
+   "h": 760.0,
+   "ax": 200.2,
+   "fy": 773.2,
+   "top": 3.1
+  },
+  "ze_lu_ze_toss_sardine_a03": {
+   "w": 302,
+   "hh": 792,
+   "h": 760.0,
+   "ax": 149.4,
+   "fy": 772.4,
+   "top": 3.1
+  },
+  "ze_lu_ze_toss_sardine_a04": {
+   "w": 326,
+   "hh": 793,
+   "h": 760.0,
+   "ax": 126.3,
+   "fy": 773.1,
+   "top": 3.1
+  },
+  "ze_lu_ze_toss_sardine_a05": {
+   "w": 362,
+   "hh": 793,
+   "h": 760.0,
+   "ax": 126.2,
+   "fy": 773.1,
+   "top": 3.1
+  },
+  "ze_lu_ze_toss_sardine_a06": {
+   "w": 401,
+   "hh": 794,
+   "h": 760.0,
+   "ax": 126.2,
+   "fy": 773.8,
+   "top": 3.1
+  },
+  "ze_lu_ze_toss_sardine_a07": {
+   "w": 428,
+   "hh": 794,
+   "h": 760.0,
+   "ax": 126.1,
+   "fy": 773.8,
+   "top": 3.1
+  },
+  "ze_lu_ze_toss_sardine_a08": {
+   "w": 429,
+   "hh": 794,
+   "h": 760.0,
+   "ax": 126.9,
+   "fy": 773.8,
+   "top": 3.1
+  },
+  "ze_lu_ze_toss_sardine_b01": {
+   "w": 423,
+   "hh": 794,
+   "h": 760.0,
+   "ax": 166.0,
+   "fy": 773.9,
+   "top": 3.1
+  },
+  "ze_lu_ze_toss_sardine_b02": {
+   "w": 422,
+   "hh": 794,
+   "h": 760.0,
+   "ax": 169.0,
+   "fy": 774.0,
+   "top": 3.1
+  },
+  "ze_lu_ze_toss_sardine_b03": {
+   "w": 412,
+   "hh": 794,
+   "h": 760.0,
+   "ax": 166.7,
+   "fy": 774.0,
+   "top": 3.1
+  },
+  "ze_lu_ze_toss_sardine_b04": {
+   "w": 405,
+   "hh": 794,
+   "h": 760.0,
+   "ax": 164.4,
+   "fy": 774.1,
+   "top": 3.1
+  },
+  "ze_lu_ze_toss_sardine_b05": {
+   "w": 395,
+   "hh": 794,
+   "h": 760.0,
+   "ax": 159.7,
+   "fy": 774.1,
+   "top": 3.1
+  },
+  "ze_lu_ze_toss_sardine_b06": {
+   "w": 388,
+   "hh": 794,
+   "h": 760.0,
+   "ax": 155.8,
+   "fy": 774.2,
+   "top": 3.1
+  }
+ }
+}

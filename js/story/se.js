@@ -67,6 +67,8 @@
   // stepping back, and looking up at the arcade (the pit game), where those are painted (they override the moods above)
   Object.assign(VPOSE, { stepback: ['vasco_little_3', 'vasco_cool_1', 'vasco_cool_3', 'vasco_not_here'], callup: ['vasco_sus_3'] });
   for (const k of ['stepback', 'callup']) for (const other of Object.keys(VPOSE)) if (other !== k) VPOSE[other] = VPOSE[other].filter(id => !VPOSE[k].includes(id) || !window.SPRITES['vasco_' + k]);
+  // (his painted laugh has a hand over the mouth: whatever he says laughing, he says in the open one, so the lips can move)
+  VPOSE.amused = VPOSE.amused.concat(VPOSE.laugh); VPOSE.laugh = [];
   for (const [pose, ids] of Object.entries(VPOSE)) if (S.CHARS.vasco.frames.poses[pose]) ids.forEach(id => { S.LINE_POSE[id] = ['vasco', pose]; });
   // his face answers Alan's lines while he's in the scene (the mood each one gets; others, now and then, a smile)
   const VREACT = { alan_vasco_hello: 'amused', alan_relation: 'laugh', alan_romantic: 'tender', alan_vasco_flirt: 'fluster', alan_bottom: 'scandalised',
@@ -102,7 +104,7 @@
     const key = 'pair_vasco_' + k, p = G.player, v = G.npc('vasco');
     if (!window.SPRITES[key] || !v || !v.visible) return null;
     const keep = { pd: p.dir, vp: v.pose }, at = S.pairSpot(key, v.x, v.y);
-    p.x = at.x; p.y = at.y; p.dir = 'e'; p.pose = key; p.pairWho = v.id; v.visible = false;
+    p.x = at.x; p.y = at.y; p.dir = 'e'; p.pose = key; p.pairWho = v.id; v.visible = false; window.Engine.want && window.Engine.want('spr:' + key, true);
     return () => {
       const o = S.pairPartnerAt(key);
       v.x = o.x;
@@ -159,7 +161,7 @@
     // Alan goes up to the exhibit, and she comes over to it too rather than lecturing him from across the room
     const spot = (G.room.hotspots || []).find(h => h.at && /S\.exhibit\('(\w+)'\)/.exec(String(h.look)) && RegExp.$1 === id), p = G.player;
     if (spot && p.visible && !window.FAST && Math.hypot(spot.at[0] - p.x, spot.at[1] - p.y) > 90) { await p.walkTo(spot.at[0], spot.at[1]); p.dir = spot.face || p.dir; }
-    if (ines && ines.visible && !ines.pose && !window.FAST && Math.abs(ines.x - p.x) > 260) { const sd = ines.x < p.x ? -1 : 1; await ines.walkTo(p.x + sd * 150, Math.max(620, Math.min(700, p.y + 4))); }
+    if (ines && ines.visible && !ines.pose && !window.FAST && (Math.abs(ines.x - p.x) > 260 || Math.abs(ines.x - p.x) < 120)) { const sd = ines.x < p.x ? -1 : 1; await ines.walkTo(p.x + sd * 150, Math.max(620, Math.min(700, p.y + 4))); }
     if (ines && ines.visible) { ines.dir = ines.x < G.player.x ? 'e' : 'w'; if (window.SPRITES.ines_plaque) ines.pose = 'plaque'; }
     try { await say(...lines); } finally { if (ines) ines.pose = null; }
     if (ex.need && !seen[id]) { seen[id] = true; F().se_exhibits = Object.keys(EXHIBITS).filter(k => EXHIBITS[k].need && seen[k]).length; }
@@ -177,7 +179,7 @@
     if (F().se_exhibits >= NEED_EX && !F().se_plan_on) return S.inesGo();
     await G.dialog([
       { line: 'alan_ask_ines_se_now', run: () => say(S.hint()) },
-      { line: 'alan_ask_ines_plan', run: () => say(...PLAN) },
+      { line: 'alan_ask_ines_plan', once: true, run: () => say(...PLAN) },
       { line: 'alan_ask_ines_vasco', once: true, run: () => say('ines_vasco') },
       { label: 'Goodbye.', bye: true, run: () => say('ines_bye_se2') }, // she came with him: no minding the shop here
     ]);
@@ -236,32 +238,37 @@
   const pitStage = a => {
     if (!a || a._climb) return; // (S.climbOut stages him itself as he comes over the rim)
     // kneeling or sitting, they'd vanish behind the rim: the camera cheats them up a little so heads and shoulders show
-    if (inPit(a)) { a._pit = true; a.sink = /kneel|ladder|crouch|act_(trowel|brush)/.test(String(a.pose || '') + ' ' + String(a.set || '')) ? PIT_SINK - 0.12 : PIT_SINK; a.h = PIT_H; }
-    else if (a._pit) { a._pit = false; a.sink = 0; a.h = null; }
+    if (inPit(a)) { a._pit = true; a.sink = /kneel|ladder|crouch|act_(trowel|brush)/.test(String(a.pose || '') + ' ' + String(a.set || '')) ? PIT_SINK - 0.12 : PIT_SINK; a.h = PIT_H; a.clipY = PIT_RIM;
+      // a pair painting stands him a little higher (Vasco's feet set it): the rim still cuts them where it is, and once
+      // they're apart he settles back to it
+      const m = window.SPRITES[a.cur]; if (!a.walking && !(m && m.rigid) && !a.pairKey && a.y < PIT_RIM) a.y = Math.min(PIT_RIM, a.y + 0.6);
+    } else if (a._pit) { a._pit = false; a.sink = 0; a.h = null; a.clipY = null; }
   };
   S.PIT_RIM = PIT_RIM;
   // Alan climbs out over the near rim, facing us (no ladder: the user, 23 Oct): three Canva paintings and the Ludo runs
   // between them (frames.climbOut, in once all of it is approved on the Ludo board). While he's in the pit each frame
   // stands on the rim line, sunk to his hands (its meta.rim), so his hands rest on the stone; kneeling on the lip, he comes
   // forward onto the floor at his own size. False (and nothing shown) when it isn't in the game or its frames aren't in.
-  S.climbOut = async function (p) {
-    const seq = (S.CHARS.alan.frames.climbOut || []).filter(k => window.SPRITES[k]), E = window.Engine;
+  // (Vasco the same at his ladder: his runs in js/story/cast.js, his three paintings; from, to: a part of the way only)
+  S.CHARS.vasco.climbSeq = () => { const F = S.CHARS.vasco.frames; return F.climbA && F.climbB && F.climbC ? ['vasco_climb_k1', ...F.climbA, 'vasco_climb_k2', ...F.climbB, 'vasco_climb_k3', ...F.climbC, 'vasco_front'] : []; };
+  S.climbOut = async function (p, X0) {
+    const seq = (p.c.climbSeq ? p.c.climbSeq() : p.c.frames.climbOut || []).filter(k => window.SPRITES[k]), E = window.Engine;
     if (!seq.length || window.FAST) return false;
     if (E.ensure) await Promise.race([E.ensure(seq.map(k => 'spr:' + k)), G.wait(1500)]);
     if (!seq.every(k => E.IMG['spr:' + k])) return false;
-    const X = PIT[0] - 30, LIP = PIT_RIM + 12, FLOOR = PIT[1] + 10, HF = E.scaleAt(FLOOR);
+    const X = X0 || PIT[0] - 30, LIP = PIT_RIM + 12, FLOOR = PIT[1] + 10, HF = E.scaleAt(FLOOR) * (p.c.scale || 1);
     const k3 = seq.findIndex(k => !(window.SPRITES[k].rim > 0)), n = seq.length;
     p._climb = true; p.x = X; p.dir = 's';
     try {
       for (let i = 0; i < n; i++) {
-        const k = seq[i], m = window.SPRITES[k], key = /^alan_climb_k|^alan_front$/.test(k);
+        const k = seq[i], m = window.SPRITES[k], key = /^(alan|vasco)_(climb_k|front$)/.test(k);
         if (m.rim > 0) { p.y = PIT_RIM; p.h = PIT_H; p.sink = m.rim; } // in the pit: the rim cuts him at his hands
         else { const u = (i - k3) / Math.max(1, n - 1 - k3); p.sink = 0; p.y = LIP + (FLOOR - LIP) * u; p.h = PIT_H + (HF - PIT_H) * u; } // on the lip, then forward
         p.crossFade(key ? 0.08 : 0.025); p.pose = k;
         if (i === 0 && window.Sound) Sound.sfx('step_stone', 0.3);
         await G.wait(key ? 220 : 50);
       }
-    } finally { p._climb = false; p._pit = false; p.sink = 0; p.h = null; p.pose = null; p.x = X; p.y = FLOOR; }
+    } finally { p._climb = false; p._pit = false; p.sink = 0; p.h = null; p.clipY = null; p.pose = null; p.x = X; p.y = FLOOR; }
     return true;
   };
   // the heist: Alan's theme from the moment he meets Vasco, Vasco's from the shirt buttons on; Thursday is Vasco's
@@ -271,6 +278,8 @@
     // round the open pit, never into it; once Alan is down in it, along its floor
     get walk() { return F().in_pit ? PIT_WALK : FLOOR_WALK; },
     scale: [565, 250, 716, 345],
+    // the chain is down once he may go up
+    layers: [{ img: 'se_stair_open', x: 25, y: 384, k: 0.5, when: () => F().ch >= 3 && !!F().decoded && !F().thursday }, { img: 'se_stair_open_morning', x: 25, y: 384, k: 0.5, when: () => !!F().thursday }],
     light: { ambient: 'rgb(222,220,214)', base: 0.9, rim: 'rgba(255,245,225,0.18)', rimSide: -1 },
     lights: [
       { x: 660, y: 250, rgb: '238,240,244', power: 0.34, reach: 1400, rim: 0.5, shadow: 0.5, floor: [660, 520], height: 700 }, // daylight from the garth
@@ -285,7 +294,7 @@
       if (gl > 0 && gl < 4) FX.glow(g, 905, 400, 26, '255,248,225', 0.55 * Math.sin(Math.PI * gl / 4));
       S.inesWander();
     },
-    leave() { for (const a of [G.player, G.npc('vasco')]) if (a && a._pit) { a._pit = false; a.sink = 0; a.h = null; } },
+    leave() { for (const a of [G.player, G.npc('vasco')]) if (a && a._pit) { a._pit = false; a.sink = 0; a.h = null; a.clipY = null; } },
     async enter() {
       if (F().ch === 3 && F().vasco_thursday && !F().vasco_cameo) await S.cloisterCh3();
       if (inesAtSe() && F().se_plan_on && !F().key_tossed) S.inesArrive(); // (not awaited: Alan is free to move)
@@ -315,10 +324,10 @@
       { name: 'Founder marks', rect: [612, 516, 150, 70], at: [690, 628], face: 'n', look: () => { F().saw_marks = true; return say('narr_look_pitmarks'); } },
       { name: 'Mould fragments', rect: [812, 384, 140, 72], at: [880, 626], face: 'n', look: () => { F().saw_frags = true; return say('narr_look_frags'); } },
       { name: () => F().ch >= 3 && F().decoded ? 'Stair to the bell tower' : 'Chained stair', rect: [25, 150, 190, 420], at: [130, 610], face: 'n',
-        look: 'narr_look_stair', use: async () => {
+        look: () => say(F().ch >= 3 && F().decoded ? 'narr_look_stair_open' : 'narr_look_stair'), use: async () => {
           if (!(F().ch >= 3 && F().decoded)) return say('alan_stair_chained');
           if (F().vasco_thursday && !F().stair_beat) { F().stair_beat = true; G.player.dir = 'w'; await say('alan_stair'); }
-          await G.goRoom('se_tower', 'map');
+          await G.goRoom('se_tower', 'se_cloister');
         } },
       { name: 'Museum', rect: [1130, 200, 130, 330], at: [1200, 630], exit: 'se_museum', entry: 'se_cloister' },
     ],
@@ -363,7 +372,7 @@
       ask('alan_ask_pit', 'saw_pit', ['vasco_pit']),
       ask('alan_ask_marks', 'saw_marks', ['vasco_marks', 'alan_relation']),
       ask('alan_ask_frags', 'saw_frags', ['vasco_blood', 'alan_romantic']),
-      { line: 'alan_vasco_flirt', run: () => say('vasco_rope') },
+      { line: 'alan_vasco_flirt', once: true, run: () => say('vasco_rope') },
       { label: 'Goodbye.', bye: true },
     ]);
     if (F().dig_questions >= 3 && !F().in_pit) await S.intoPit();
@@ -395,7 +404,7 @@
     await G.dialog([
       { line: 'alan_shirt_ask', when: () => !F().lanyard_taken, bye: true, run: () => S.fixShirt() },
       { line: 'alan_ask_inscription', when: () => F().lanyard_taken && G.has('reserve_key'), bye: true, run: () => S.inscription() },
-      { line: 'alan_vasco_flirt', run: () => say('vasco_rope') },
+      { line: 'alan_vasco_flirt', once: true, run: () => say('vasco_rope') },
       { label: 'Goodbye.', bye: true },
     ]);
   };
@@ -532,7 +541,7 @@
       if (++miss < 2) continue;
       // he's had enough: up the ladder, towards the reserve, until Alan asks him something real
       miss = 0;
-      if (v) { await v.walkTo(PIT_LADDER + 8, PIT_RIM); v.dir = 'w'; if (window.SPRITES.vasco_climb) v.pose = 'climb'; }
+      if (v) { await v.walkTo(PIT_LADDER + 8, PIT_RIM); v.dir = window.SPRITES.vasco_climb ? 'e' : 'w'; if (window.SPRITES.vasco_climb) v.pose = 'climb'; } // (climb is painted looking back to the left, at Alan)
       await say('vasco_ladder', 'alan_rescue');
       if (v) { v.pose = null; await v.walkTo(866, PIT_RIM); v.dir = 'w'; }
       await say('vasco_rescue');
@@ -568,7 +577,16 @@
     // out of the pit: over the near rim (S.climbOut), else straight up as before
     if (!await S.climbOut(p)) { p.x = PIT[0] - 30; p.y = PIT[1] + 10; }
     p.dir = 'e';
-    if (v) { v.x = PIT[0] + 80; v.y = PIT[1] + 12; v.dir = 'w'; }
+    // and Vasco after him, up his ladder: Alan makes room, Vasco steps off the top and comes round to him
+    if (v) {
+      if (window.FAST) { v.x = PIT[0] + 80; v.y = PIT[1] + 12; }
+      else {
+        const room = p.walkTo(PIT[0] - 90, PIT[1] + 12).then(() => { p.dir = 'e'; });
+        await S.vascoOut(v); await room;
+        await v.walkTo(PIT[0] + 80, PIT[1] + 12);
+      }
+      v.dir = 'w'; p.dir = 'e';
+    }
     await say('ines_innocent', 'vasco_flustered');
     await S.withPair('card', () => say('vasco_card'));
     give('vasco_card');
@@ -595,7 +613,7 @@
     S.lore('joaquim_card');
     await say('ines_home');
     // she heads off home with the register; Alan has the charter and the card
-    if (i2 && !window.FAST) await Promise.race([i2.walkTo(-80, 690), T(4000)]);
+    if (i2 && !window.FAST) await Promise.race([i2.walkTo(-80, 690), T(9000)]);
     F().ines_back = false; F().ines_museum = false; G.refreshNpcs();
   };
   S.pitKiss = S.pitEnd; // (the old name)
@@ -664,15 +682,15 @@
   // ---------------------------------------------------------------- documents
   const PAPER = 'close:paper_aged';
   S.readJoaquimCard = () => G.closeup([{ img: PAPER, cls: 'doc-hand', html: `<p style="margin-top:3em">Deposited 1956 by J. Sanches.</p><p>Sealed.</p><p>Not to be exhibited.</p>` }]);
-  S.readCharter = async function () {
+  S.readCharter = async function (quiet) {
     await G.closeup([{ img: PAPER, cls: 'doc-typed', html: `<p style="font-family:'IM Fell English',serif;text-align:center">RULE OF THE BROTHERHOOD OF THE DROWNED BELL<br>Lisbon, 1754</p>
       <p>I. The Sea has taken our husbands, our sons and our ships, and what is taken must be returned.</p>
       <p>II. We have caused a bell to be made, and have baptised it not in the font of the Church but in the font of the Sea, and named it for the Sea.</p>
-      <p>III. The House of Lacerda stood as its godparents, and spoke the promise in its name: that when it rings, the Sea shall come, and bring our drowned home.</p>
+      <p>III. The House of Lacerda stood as its godparents, and spoke the promise in its name: that when it rings, the Sea shall come, and bring our drowned home.</p>` }, { img: PAPER, cls: 'doc-typed', html: `
       <p>IV. The founders have given their blood to the bronze, that the bell may know its fathers.</p>
       <p>V. Nine days the Sea shall pray. On the tenth, it shall be answered.</p>
       <p>VI. Let no brother sleep at the turning of the tide.</p>` }]);
-    await say('alan_charter_read');
+    if (!quiet) await say('alan_charter_read');
   };
   S.ITEMS.brotherhood_charter = { name: 'Charter of the Brotherhood', look: () => S.readCharter() };
   S.ITEMS.reserve_key = { name: "Dr. Teles's reserve key", look: 'alan_toss_wait' };
@@ -683,6 +701,14 @@
 
   // ================================================================ VASCO'S ARC
   // Chapter III, on the way to the tower: Vasco climbs out of the pit with something for Alan
+  // Vasco up his ladder and out of the pit, onto the floor by its near edge
+  S.vascoOut = async function (v) {
+    await v.walkTo(PIT_LADDER, PIT_RIM);
+    if (await S.climbOut(v, PIT_LADDER)) return;
+    if (window.SPRITES.vasco_climb) { v.dir = 'w'; v.crossFade(0.1); v.pose = 'climb'; sfx('ladder_creak', 0.4); await T(700); v.crossFade(0.1); v.pose = null; }
+    v.x = PIT_LADDER;
+    v.y = 626;
+  };
   S.cloisterCh3 = async function () {
     if (F().vasco_cameo) return;
     F().vasco_cameo = true;
@@ -690,13 +716,13 @@
     await G.busy(async () => {
       const p = G.player, v = G.npc('vasco');
       if (v) {
-        if (v._pit || inPit(v)) {
-          await v.walkTo(PIT_LADDER, PIT_RIM);
-          if (window.SPRITES.vasco_climb) { v.pose = 'climb'; sfx('ladder_creak', 0.4); await T(700); v.pose = null; }
-          v.x = PIT_LADDER;
-          v.y = 626;
-        }
-        await v.walkTo(p.x + (p.x < 900 ? 150 : -150), p.y); v.dir = v.x > p.x ? 'w' : 'e'; p.dir = v.x > p.x ? 'e' : 'w';
+        // Alan is on his way to the tower stair when Vasco sees him: he is past the pit, so Vasco comes out on his right,
+        // the side the fragment's painting has him on
+        const go = p.x > 660 ? p.walkTo(660, 645) : null;
+        if (go && !window.FAST) await T(p.x > 1000 ? 1200 : 300);
+        if (v._pit || inPit(v)) await S.vascoOut(v);
+        await go;
+        await v.walkTo(p.x + 150, p.y); v.dir = 'w'; p.dir = 'e';
       }
       await S.withPair('fragment', () => say('vasco_fragment'));
       give('sanches_fragment');
@@ -719,6 +745,8 @@
     F().thursday = true;
     Sound.cue('vasco_theme', { sticky: true }); // Thursday, the coffees, the reserve
     await G.fade(true); G.endStill();
+    // first the front of the Sé, the fog gone (js/story/outside.js)
+    if (S.seMorning) await S.seMorning(on => { const c = S.CHARS.alan.frames.sets && S.CHARS.alan.frames.sets.coffees; G.player.set = on && c && c.walk && c.walk.length ? 'coffees' : null; });
     await G.goRoom('se_cloister', 'map', { instant: true, noEnter: true, noSave: true, pos: [260, 650, 'e'] });
     const p = G.player, v = G.npc('vasco');
     // Vasco is down in the pit with his trowel (it stays in his hand while he talks, when that frame is painted)
@@ -730,28 +758,28 @@
     // two coffees: with an approved carry walk he walks with them (the 'coffees' set), else he holds the pose
     const cs = S.CHARS.alan.frames.sets && S.CHARS.alan.frames.sets.coffees, carry = !!(cs && cs.walk && cs.walk.length);
     const coffees = on => { if (carry) { p.set = on ? 'coffees' : null; p.pose = null; } else p.pose = on && window.SPRITES.alan_coffees ? 'coffees' : null; };
-    coffees(true);
-    await G.fade(false);
+    coffees(true); if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(['alan', 'vasco'].flatMap(c => Object.values(S.CHARS[c].frames.sets[c === 'alan' ? 'coffees' : 'trowel']).flat(3)).filter(k => window.SPRITES[k]).map(k => 'spr:' + k));
+    await T(500); await G.fade(false);
     // Alan comes to the rim and looks down at him
     await p.walkTo(700, 628); p.dir = 'e'; coffees(true);
     await say('alan_romans', 'vasco_closed', 'alan_wait', 'alan_documents', 'vasco_loan');
     coffees(false); trowel(false);
     // he comes up the ladder for his coffee
     if (v) {
-      await v.walkTo(PIT_LADDER, PIT_RIM); v.dir = 'w';
-      if (window.SPRITES.vasco_climb) { v.pose = 'climb'; sfx('ladder_creak', 0.4); await T(700); v.pose = null; }
-      v.x = 800; v.y = 630; v.dir = 'w';
+      const E = window.Engine; // (his cup, ready for the moment the two of them part)
+      if (E.ensure && !window.FAST) E.ensure(Object.keys(window.SPRITES).filter(k => /^vasco_(lu_)?coffee/.test(k)).map(k => 'spr:' + k));
+      await S.vascoOut(v); v.dir = 'w'; await v.walkTo(800, 630); v.dir = 'w';
     }
-    await S.withPair('coffee', () => T(1400));
+    await S.withPair('coffee', async () => { await T(1400); if (v && S.CHARS.vasco.frames.sets.coffee) v.set = 'coffee'; });
     if (v && S.CHARS.vasco.frames.sets.coffee) { // cup in hand; a sip
-      v.pose = window.SPRITES.vasco_coffee_sip ? 'coffee_sip' : null; v.set = 'coffee';
-      await T(1300); v.pose = null;
+      v.set = 'coffee'; await T(500); v.pose = window.SPRITES.vasco_coffee_sip ? 'coffee_sip' : null;
+      await T(1700); v.pose = null; await T(600);
     } else if (v && window.SPRITES.vasco_coffee) v.pose = 'coffee';
     // and the two of them sit down in the hole, on the ladder, out of the wind
     await G.fade(true);
     p.x = 760; p.y = PIT_RIM; p.dir = 'e';
     if (v) { v.x = 860; v.y = PIT_RIM; v.dir = 'w'; }
-    const sat = S.vpair('ladder');
+    const sat = S.vpair('ladder'); if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(['spr:pair_vasco_ladder', 'spr:vasco_stand_up', 'spr:vasco_hand_out']);
     await G.fade(false); await T(800);
     // the Sé strikes nine
     for (let i = 0; i < 9; i++) setTimeout(() => sfx('hour'), window.FAST ? 0 : 400 + i * 1500);
@@ -766,11 +794,13 @@
       await say('vasco_thu_catalogue', 'alan_thu_owe');
     }
     else await T(window.FAST ? 20 : 2500);
-    if (sat) sat();
+    if (F().twin_lent && v && window.SPRITES.vasco_stand_up) v.pose = 'stand_up'; // (out of the painting already getting up)
+    if (sat) await S.pairOut(v, { pose: null });
+    if (F().twin_lent && v) { if (window.SPRITES.vasco_stand_up) v.pose = 'stand_up'; v.x = Math.max(v.x, 905); }
     if (v) v.set = null;
     // he gets up first, and holds out his hand
     if (F().twin_lent) {
-      if (v && window.SPRITES.vasco_stand_up) { v.pose = 'stand_up'; await T(600); }
+      if (v && window.SPRITES.vasco_stand_up) { await T(600); }
       if (v && window.SPRITES.vasco_hand_out) v.pose = 'hand_out';
       await say('vasco_thu_down');
       if (v) v.pose = null;
@@ -874,7 +904,8 @@
       give('twin'); F().twin_lent = true;
       // he doesn't let go of it
       await S.withPair('clapper', async () => { await say('vasco_dust', 'alan_dust'); await T(1400); });
-      if (v) v.set = null; // (Alan has it now)
+      if (v) { v.set = null; v.pose = null; } // (Alan has it now)
+      if (v && !window.FAST && v.x < p.x + 140) { await v.walkTo(p.x + 142, v.y); v.dir = 'w'; } // and he steps away from him
       await say('vasco_not_here', 'alan_withhold_2', 'vasco_thursday_truth');
       F().vasco_thursday = true; // (saves where the heist never happened: this is their Thursday too)
       // back up the stairs; Vasco stays with his crates
@@ -903,20 +934,35 @@
     await say('vasco_love_1', 'alan_love_1', 'vasco_love_2');
     // against the shelving, the tie pulled loose (the painted pair, as in the pit)
     sfx('v_alan_mmm', 0.5);
-    await S.withPair('kiss', async () => { await T(1600); await say('alan_love_tie', 'vasco_love_tie'); });
+    const kissLines = async () => { await T(1600); await say('alan_love_tie', 'vasco_love_tie'); };
     if (S.discreet()) { // Discreet: from the kiss straight to the afterwards, in the dark
+      await S.withPair('kiss', kissLines);
       await G.fade(true);
       await G.say('narr_store', { offscreen: true });
       await say('vasco_after_2', 'alan_after_every');
     } else {
-      sfx('v_vasco_laugh', 0.45);
-      await S.withPair('shirtless', async () => { await T(1400); await say('vasco_love_romans', 'alan_love_romans'); });
-      // the painting and the fade, like every romance in the game: the two of them against the shelves under the work lamp
+      // the kiss (they stay in each other's arms under the painting), the painting, black; then the shirts, black; then the
+      // floor. Every change of picture is made while the screen is black, never showing them apart and dressed in between
+      const E = window.Engine, v1 = G.npc('vasco'), later = ['shirtless', 'after'].map(k => 'spr:pair_vasco_' + k).filter(k => window.SPRITES[k.slice(4)]);
+      const got = E.ensure && !window.FAST ? E.ensure(later) : null;
+      const inKiss = v1 && window.SPRITES.pair_vasco_kiss && await S.pairIn(v1, 'pair_vasco_kiss');
+      await kissLines();
       if (G.hasArt('still:still_store_kiss')) {
         sfx('v_alan_sigh', 0.45);
         await G.showStill('still_store_kiss', () => G.say('narr_store', { offscreen: true }), { zoom: [1.02, 1.14], pan: [[0.5, 0.45], [0.48, 0.4]], keep: true });
+        await G.fade(true);
       } else { await G.fade(true); await T(900); await G.say('narr_store', { offscreen: true }); }
-      await G.fade(true); await T(700);
+      const dark = async () => { G.endStill && G.endStill(); await T(1100); }; // (the painting takes a second to go: all of it in the dark)
+      await dark(); await got;
+      if (inKiss) await S.pairOut(v1);
+      if (window.SPRITES.pair_vasco_shirtless) {
+        const end = S.vpair('shirtless');
+        await G.fade(false);
+        sfx('v_vasco_laugh', 0.45);
+        await T(1400); await say('vasco_love_romans', 'alan_love_romans');
+        await G.fade(true); await T(700);
+        if (end) end();
+      }
       // later: on the floor against the shelves, shirts open, laughing, the clapper between them: the two of them in the
       // room (pair_vasco_after, a cut under the black); the narrator has the last word over them, then the dark
       const after = async () => {
@@ -927,8 +973,7 @@
         await T(600);
         await G.say('narr_fun_4', { offscreen: true }); // the narrator, who isn't fooled, and isn't joking either
       };
-      G.endStill && G.endStill();
-      if (window.SPRITES.pair_vasco_after) { const end = S.vpair('after'); await after(); if (end) end(); }
+      if (window.SPRITES.pair_vasco_after) { const end = S.vpair('after'); await after(); await G.fade(true); if (end) end(); }
       else await S.withPair('shirtless', after);
       F().store_scene = false;
       await G.fade(true);

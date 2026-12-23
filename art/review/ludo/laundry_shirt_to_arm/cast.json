@@ -1,0 +1,99 @@
+{
+ "char": "npc_laundry",
+ "fits": [
+  [
+   0.974,
+   1.415,
+   14,
+   42
+  ],
+  [
+   0.974,
+   1.415,
+   14,
+   42
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "npc_laundry_lu_laundry_shirt_to_arm_a01",
+   "npc_laundry_lu_laundry_shirt_to_arm_a02",
+   "npc_laundry_lu_laundry_shirt_to_arm_a03",
+   "npc_laundry_lu_laundry_shirt_to_arm_a04",
+   "npc_laundry_lu_laundry_shirt_to_arm_a05",
+   "npc_laundry_lu_laundry_shirt_to_arm_a06",
+   "npc_laundry_lu_laundry_shirt_to_arm_a07",
+   "npc_laundry_lu_laundry_shirt_to_arm_a08"
+  ]
+ ],
+ "meta": {
+  "npc_laundry_lu_laundry_shirt_to_arm_a01": {
+   "w": 436,
+   "hh": 769,
+   "h": 760.0,
+   "ax": 224.9,
+   "fy": 767.1,
+   "top": 3.0
+  },
+  "npc_laundry_lu_laundry_shirt_to_arm_a02": {
+   "w": 445,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 225.7,
+   "fy": 767.9,
+   "top": 3.0
+  },
+  "npc_laundry_lu_laundry_shirt_to_arm_a03": {
+   "w": 434,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 225.7,
+   "fy": 767.9,
+   "top": 3.0
+  },
+  "npc_laundry_lu_laundry_shirt_to_arm_a04": {
+   "w": 421,
+   "hh": 769,
+   "h": 760.0,
+   "ax": 226.5,
+   "fy": 767.1,
+   "top": 3.0
+  },
+  "npc_laundry_lu_laundry_shirt_to_arm_a05": {
+   "w": 413,
+   "hh": 769,
+   "h": 760.0,
+   "ax": 227.3,
+   "fy": 767.1,
+   "top": 3.0
+  },
+  "npc_laundry_lu_laundry_shirt_to_arm_a06": {
+   "w": 402,
+   "hh": 769,
+   "h": 760.0,
+   "ax": 227.3,
+   "fy": 767.1,
+   "top": 3.0
+  },
+  "npc_laundry_lu_laundry_shirt_to_arm_a07": {
+   "w": 356,
+   "hh": 765,
+   "h": 760.0,
+   "ax": 212.5,
+   "fy": 763.4,
+   "top": 3.0
+  },
+  "npc_laundry_lu_laundry_shirt_to_arm_a08": {
+   "w": 371,
+   "hh": 765,
+   "h": 760.0,
+   "ax": 229.0,
+   "fy": 763.4,
+   "top": 3.0
+  }
+ }
+}

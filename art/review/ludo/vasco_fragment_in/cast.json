@@ -1,0 +1,135 @@
+{
+ "char": "alan",
+ "fits": [
+  [
+   0.959,
+   1.414,
+   12,
+   20
+  ],
+  [
+   0.959,
+   1.414,
+   12,
+   20
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "alan_lu_vasco_fragment_in_a01",
+   "alan_lu_vasco_fragment_in_a02",
+   "alan_lu_vasco_fragment_in_a03",
+   "alan_lu_vasco_fragment_in_a04",
+   "alan_lu_vasco_fragment_in_a05",
+   "alan_lu_vasco_fragment_in_a06",
+   "alan_lu_vasco_fragment_in_a07",
+   "alan_lu_vasco_fragment_in_a08",
+   "alan_lu_vasco_fragment_in_a09"
+  ]
+ ],
+ "meta": {
+  "alan_lu_vasco_fragment_in_a01": {
+   "w": 532,
+   "hh": 765,
+   "h": 760.0,
+   "ax": 116.5,
+   "fy": 750.6,
+   "top": 3.0,
+   "px": 425.0,
+   "pfy": 769.0,
+   "rigid": true
+  },
+  "alan_lu_vasco_fragment_in_a02": {
+   "w": 529,
+   "hh": 766,
+   "h": 760.0,
+   "ax": 113.6,
+   "fy": 751.4,
+   "top": 3.0,
+   "px": 420.9,
+   "pfy": 769.2,
+   "rigid": true
+  },
+  "alan_lu_vasco_fragment_in_a03": {
+   "w": 532,
+   "hh": 769,
+   "h": 760.0,
+   "ax": 115.1,
+   "fy": 752.2,
+   "top": 3.0,
+   "px": 421.3,
+   "pfy": 769.4,
+   "rigid": true
+  },
+  "alan_lu_vasco_fragment_in_a04": {
+   "w": 537,
+   "hh": 771,
+   "h": 760.0,
+   "ax": 120.3,
+   "fy": 752.2,
+   "top": 3.0,
+   "px": 424.9,
+   "pfy": 768.5,
+   "rigid": true
+  },
+  "alan_lu_vasco_fragment_in_a05": {
+   "w": 544,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 127.8,
+   "fy": 751.5,
+   "top": 3.0,
+   "px": 430.6,
+   "pfy": 766.9,
+   "rigid": true
+  },
+  "alan_lu_vasco_fragment_in_a06": {
+   "w": 548,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 133.1,
+   "fy": 751.6,
+   "top": 3.0,
+   "px": 434.0,
+   "pfy": 766.0,
+   "rigid": true
+  },
+  "alan_lu_vasco_fragment_in_a07": {
+   "w": 551,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 136.1,
+   "fy": 751.6,
+   "top": 3.0,
+   "px": 435.2,
+   "pfy": 765.0,
+   "rigid": true
+  },
+  "alan_lu_vasco_fragment_in_a08": {
+   "w": 553,
+   "hh": 771,
+   "h": 760.0,
+   "ax": 134.7,
+   "fy": 751.6,
+   "top": 3.0,
+   "px": 432.3,
+   "pfy": 764.3,
+   "rigid": true
+  },
+  "alan_lu_vasco_fragment_in_a09": {
+   "w": 547,
+   "hh": 771,
+   "h": 760.0,
+   "ax": 128.7,
+   "fy": 752.4,
+   "top": 3.0,
+   "px": 424.7,
+   "pfy": 764.2,
+   "rigid": true
+  }
+ }
+}

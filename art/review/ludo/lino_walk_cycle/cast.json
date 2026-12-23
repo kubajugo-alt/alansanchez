@@ -1,0 +1,136 @@
+{
+ "char": "npc_lino",
+ "fits": [
+  [
+   0.646,
+   1.464,
+   0,
+   -4
+  ],
+  [
+   0.646,
+   1.464,
+   0,
+   -4
+  ]
+ ],
+ "at": [
+  0,
+  36
+ ],
+ "segs": [
+  [
+   "npc_lino_lu_lino_walk_cycle_a01",
+   "npc_lino_lu_lino_walk_cycle_a02",
+   "npc_lino_lu_lino_walk_cycle_a03",
+   "npc_lino_lu_lino_walk_cycle_a04",
+   "npc_lino_lu_lino_walk_cycle_a05",
+   "npc_lino_lu_lino_walk_cycle_a06",
+   "npc_lino_lu_lino_walk_cycle_a07",
+   "npc_lino_lu_lino_walk_cycle_a08",
+   "npc_lino_lu_lino_walk_cycle_a09",
+   "npc_lino_lu_lino_walk_cycle_a10",
+   "npc_lino_lu_lino_walk_cycle_a11",
+   "npc_lino_lu_lino_walk_cycle_a12"
+  ]
+ ],
+ "meta": {
+  "npc_lino_lu_lino_walk_cycle_a01": {
+   "w": 289,
+   "hh": 742,
+   "h": 760.0,
+   "ax": 140.8,
+   "fy": 728.9,
+   "top": 2.9
+  },
+  "npc_lino_lu_lino_walk_cycle_a02": {
+   "w": 363,
+   "hh": 735,
+   "h": 760.0,
+   "ax": 175.4,
+   "fy": 723.1,
+   "top": 2.9
+  },
+  "npc_lino_lu_lino_walk_cycle_a03": {
+   "w": 366,
+   "hh": 726,
+   "h": 760.0,
+   "ax": 221.6,
+   "fy": 715.2,
+   "top": 2.9
+  },
+  "npc_lino_lu_lino_walk_cycle_a04": {
+   "w": 311,
+   "hh": 727,
+   "h": 760.0,
+   "ax": 203.5,
+   "fy": 720.2,
+   "top": 2.9
+  },
+  "npc_lino_lu_lino_walk_cycle_a05": {
+   "w": 211,
+   "hh": 733,
+   "h": 760.0,
+   "ax": 145.8,
+   "fy": 728.2,
+   "top": 2.9
+  },
+  "npc_lino_lu_lino_walk_cycle_a06": {
+   "w": 216,
+   "hh": 736,
+   "h": 760.0,
+   "ax": 130.0,
+   "fy": 730.3,
+   "top": 2.9
+  },
+  "npc_lino_lu_lino_walk_cycle_a07": {
+   "w": 300,
+   "hh": 733,
+   "h": 760.0,
+   "ax": 158.8,
+   "fy": 728.2,
+   "top": 2.9
+  },
+  "npc_lino_lu_lino_walk_cycle_a08": {
+   "w": 369,
+   "hh": 731,
+   "h": 760.0,
+   "ax": 185.5,
+   "fy": 723.1,
+   "top": 2.9
+  },
+  "npc_lino_lu_lino_walk_cycle_a09": {
+   "w": 383,
+   "hh": 728,
+   "h": 760.0,
+   "ax": 220.1,
+   "fy": 715.2,
+   "top": 2.9
+  },
+  "npc_lino_lu_lino_walk_cycle_a10": {
+   "w": 358,
+   "hh": 731,
+   "h": 760.0,
+   "ax": 218.0,
+   "fy": 716.6,
+   "top": 2.9
+  },
+  "npc_lino_lu_lino_walk_cycle_a11": {
+   "w": 263,
+   "hh": 739,
+   "h": 760.0,
+   "ax": 168.2,
+   "fy": 724.6,
+   "top": 2.9
+  },
+  "npc_lino_lu_lino_walk_cycle_a12": {
+   "w": 211,
+   "hh": 744,
+   "h": 760.0,
+   "ax": 121.3,
+   "fy": 729.6,
+   "top": 2.9
+  }
+ },
+ "step": 0.0403
+}

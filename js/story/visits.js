@@ -7,7 +7,8 @@
 
   // side-on strides for walking in (until painted, the standing frame glides)
   const strides = k => window.SPRITES[k + '_walk1'] ? [k + '_walk1', k + '_walk2'] : [k + '_visit'];
-  S.CHARS.cop_visit = { scale: 1.0, speed: 0.8, frames: { idle: ['cop_visit'], talk: ['cop_visit_talk', 'cop_visit'], walk: strides('cop') } };
+  S.CHARS.cop_visit = { scale: 1.0, speed: 0.8, frames: { idle: ['cop_visit'], talk: ['cop_visit_talk', 'cop_visit'], walk: strides('cop'), poses: { key: 'cop_visit_key' } } };
+  S.LINE_POSE.teixeira_key_first = ['npc_phone', 'key']; // Ferreira's key, held out
   // after the paintings: the officer cuffed on the bed, Duarte on the floor with his guitar (small looping idles)
   S.CHARS.cop_bed = { scale: 1.0, idleHold: [1.6, 2.6], variantHold: [0.9, 1.6], frames: { idle: ['cop_side1', 'cop_side2', 'cop_side3', 'cop_side4'], talk: ['cop_side2', 'cop_side1'] } };
   // the bed pose (approved; ?copbed=old for the old one on the floor): Teixeira up on the bed against the pillows, legs along the mattress,
@@ -19,7 +20,7 @@
       frames: { idle: ['cop_bed1', 'cop_bed2', 'cop_bed1', 'cop_bed3', 'cop_bed1', 'cop_bed4'], talk: ['cop_bed1', 'cop_bed2'] } };
   }
   S.CHARS.guitar_floor = { scale: 1.0, idleHold: [1.2, 2], variantHold: [0.8, 1.4], frames: { idle: ['guitar_floor1', 'guitar_floor3', 'guitar_floor2', 'guitar_floor4'], talk: ['guitar_floor2', 'guitar_floor4'] } };
-  S.CHARS.guitar_visit = { scale: 1.0, speed: 0.75, frames: { idle: ['guitar_visit'], talk: ['guitar_visit_talk', 'guitar_visit'], walk: strides('guitar') } };
+  S.CHARS.guitar_visit = { scale: 1.0, speed: 0.75, frames: { idle: ['guitar_visit'], talk: ['guitar_visit_talk'], walk: strides('guitar') } };
 
   // who is calling today (only while a visit is playing)
   let visitor = null;
@@ -37,7 +38,7 @@
     bgFn: () => visitor === 'cop_bed' ? 'bedroom_after_cop' : visitor === 'guitar_floor' ? 'bedroom_after_guitar' : 'bedroom', noSave: true, music: { id: 'alan_theme', vol: 'quiet' }, ambience: 'shop', floor: 'wood',
     walk: [[330, 500], [860, 500], [1010, 716], [120, 716]], // between the bookshelf and the bed
     // Alan and his visitor are shown as painted here: no room light, rims or cast shadows over them
-    get unlit() { return visitor ? /^(pair_|cop_|guitar_|alan)/ : /^pair_guitar_/; },
+    get unlit() { return visitor ? /^(pair_|cop_|guitar_|duarte_|alan)/ : /^pair_guitar_/; },
     scale: [490, 400, 716, 500],
     light: { ambient: 'rgb(205,180,150)', base: 0.8, rim: 'rgba(255,210,160,0.25)', rimSide: 1 },
     lights: [{ x: 780, y: 268, rgb: '255,200,130', kind: 'gas', seed: 5, glow: 90, ga: 0.3, power: 0.55, reach: 800, floor: [780, 480], height: 260 }],
@@ -54,6 +55,14 @@
       { id: 'npc_guitar', ch: 'guitar_floor', x: 975, y: 706, h: 360, dir: 'w', fixedDir: true, name: 'Duarte', when: () => visitor === 'guitar_floor' },
     ]),
     hotspots: [],
+    // the footboard, bar by bar, in front of whoever lies on the bed (Duarte's visit)
+    occluders: [{ y: 687, when: () => visitor === 'guitar', polys: [
+      [[1050, 397], [1056, 387], [1064, 384], [1071, 387], [1076, 397], [1073, 409], [1072, 418], [1076, 418], [1076, 446], [1071, 450], [1071, 588], [1073, 592], [1073, 655], [1070, 686], [1052, 686], [1050, 655], [1050, 592], [1053, 588], [1053, 450], [1049, 446], [1049, 418], [1053, 409]], // the post and its knob
+      [[1074, 427], [1105, 425], [1130, 416], [1150, 402], [1170, 386], [1195, 375], [1222, 372], [1250, 376], [1280, 384], [1280, 394], [1250, 386], [1222, 382], [1198, 385], [1176, 396], [1156, 412], [1134, 426], [1108, 435], [1074, 437]], // the top rail
+      [[1121, 430], [1131, 430], [1130, 596], [1123, 596]], [[1225, 436], [1231, 436], [1231, 596], [1225, 596]], // the straight bars
+      [[1192, 384], [1198, 386], [1180, 410], [1172, 440], [1173, 596], [1167, 596], [1166, 440], [1174, 408]],
+      [[1072, 594], [1280, 594], [1280, 605], [1072, 605]], // the bottom rail
+    ] }],
     // the bed pose's contact shadow on the bedding (not with ?copbed=old)
     layers: [{ img: 'cop_bed_shadow', x: 834, y: 227, when: () => COP_BED_NEW && visitor === 'cop_bed' }],
   };
@@ -103,6 +112,7 @@
     if (!window.SPRITES[pose]) return; // a frame that was never painted is simply skipped
     const p = G.player;
     let x = p.x;
+    if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(['spr:' + pose]); // (its size sets where he stands: not in yet, the two of them stayed in the middle of the room)
     if (wall != null) { // the left figure's back against the wall, lined up on his torso rather than a raised arm
       const A = p.place(pose, false);
       if (A) x = wall - A.x + (torso == null ? 0 : (TORSO.cuffs - torso) * A.w / A.sp.w);
@@ -128,6 +138,8 @@
     await G.fade(true);
     await G.goRoom('bedroom', null, { instant: true, noEnter: true, noSave: true, pos: at });
     const v = G.npc(who === 'cop' ? 'npc_phone' : 'npc_guitar'); if (v) { v.dir = 'e'; if (vx != null) v.x = vx; }
+    // the paintings of the scene, asked for while the screen is black
+    if (window.Engine.want && !window.FAST) Object.keys(window.SPRITES).filter(k => (who === 'cop' ? /^pair_cop_/ : /^pair_duarte_|^duarte_dn_|^alan_dn_/).test(k)).forEach(k => window.Engine.want('spr:' + k, true));
     G.player.dir = 'w';
     await G.fade(false);
     return v;
@@ -164,6 +176,7 @@
     G.refreshNpcs(true);
     const dress = k => { p.pose = window.SPRITES['alan_dress' + k] ? 'alan_dress' + k : null; };
     p.x = 640; p.y = 650; p.dir = 'e'; dress(1); p.pairWho = p.pairNpc = p.pairKey = null; pairV = null;
+    if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(Object.keys(window.SPRITES).filter(k => /^alan_dress\d/.test(k) || (state === 'cop_bed' ? /^cop_(bed|side)\d?/ : /^guitar_floor/).test(k)).map(k => 'spr:' + k));
     await T(500); await G.fade(false); await T(900); // let the painting finish fading first
     if (state === 'guitar_floor' && S.duarteSong) await S.duarteSong(); // he plays Alan his song, all of it
     for (const [stage, ...lines] of beats) {
@@ -173,7 +186,7 @@
       if (lines.length) await along(lines, 0.25, move); else { await move(); await T(500); }
     }
     await T(300); p.pose = null;
-    p.dir = 'w'; await p.walkTo(-90, 700); // out past the bookshelf and out of the room...
+    p.dir = 'w'; await along2(p, [[500, 700], [110, 712], [-110, 718]]); // out past the bookshelf and out of the room...
     p.visible = false; sfx('stairs', 0.6);  // ...then down the stairs
     if (coda) { await T(500); await say(coda); } // whoever is left behind gets the last word
     if (S.flingBeat) await S.flingBeat(state === 'cop_bed' ? 1 : 2, true); // alone on the stairs
@@ -187,21 +200,27 @@
     for (const [pose, line] of list) { p.pose = pose; await say(line); }
     p.pose = null;
   }
+  // the floor round the shop counter, for whoever comes in from the street or goes out to it: the counter's front corner meets
+  // the floor just below the frame (1112, 745), so the way in and out is along the bottom edge, the shoes cut off by the frame
+  // (S.DOORS.shop in js/story/doors.js has the way)
+  const comeIn = (v, x, y) => S.comeInBy(v, 'street', [[x, y]], { sound: 'door' }); // the door opens, and round the counter
+  const goOut = async (v, ...via) => { for (const q of via) await v.walkTo(...q); return S.leaveBy(v, 'street', { sound: 'door' }); }; // out by the door behind the counter
+  const along2 = (a, pts) => { const w = a.walkTo(...pts[0]); a.path.push(...pts.slice(1)); return w; }; // one walk through all the points, no stop between
   async function arrive(who) {
     await G.player.walkTo(716, 618); // in from the street, out of the doorway
-    sfx('door'); await T(400);
+    if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(Object.keys(window.SPRITES).filter(k => (who === 'cop' ? /^cop_(walk6_|visit)/ : /^guitar_(walk6_|visit)/).test(k)).map(k => 'spr:' + k));
     visitor = who; G.refreshNpcs();
+    { const i = G.npc('ines'); if (i && !window.FAST && Math.hypot(i.x - 610, i.y - 590) > 12) { i.pose = null; await i.walkTo(610, 590); i.dir = 'e'; } } // from her work to her own place, clear of Alan
     G.player.dir = 'e';
     // in from the door side, a few steps across the front of the counter to the rug
     const v = G.npc(who === 'cop' ? 'npc_phone' : 'npc_guitar');
-    if (v && !window.FAST) { const [x, y] = [v.x, v.y]; v.x = 1370; v.y = 700; await v.walkTo(x, y); v.dir = 'w'; }
+    if (v && !window.FAST) { const [x, y] = [v.x, v.y]; await comeIn(v, x, y); v.dir = 'w'; }
   }
 
   // in bed afterwards, cuffed to the headboard, while Alan dresses (also the ?scene=copbed preview)
   const copAfter = () => afterwards('cop_bed', [
     [1, 'phone_key_1', 'alan_key_1'],           // the key turns up in his hat
     [2, 'teixeira_shift'],                       // (phone_key_2/3, alan_key_2/3 no longer play)
-    [() => { sfx('v_alan_chuckle', 0.5); return T(700); }],
     [3, 'alan_persuasive', 'teixeira_keep'],     // ...and the key stays in Alan's pocket
     [() => say('ines_cuff', 'alan_cuff_5')],      // the station is asking after its officer
     [4, 'alan_after_1', 'teixeira_ten'],          // "Ten minutes. Don't go anywhere, Officer." / "Then I'm calling for backup."
@@ -223,12 +242,13 @@
         // the key at the door, and a rain check
         await say('teixeira_doorkey'); p.pose = 'wink'; await say('alan_raincheck'); p.pose = null;
         if (!G.has('fkey')) give('fkey'); // (he handed it over as he came in)
-        const tv = G.npc('npc_phone'); if (tv && !window.FAST) await tv.walkTo(1370, 700);
-        sfx('door'); visitor = null; G.refreshNpcs(); G.autosave();
+        const tv = G.npc('npc_phone'); if (tv && !window.FAST) await goOut(tv);
+        visitor = null; G.refreshNpcs(); G.autosave();
         return;
       }
       F().teixeira_scene = true;
-      await beats([null, 'alan_visit_cop'], ['fluster', 'ines_visit_after']);
+      await beats([null, 'alan_visit_cop']); p.dir = 'w'; await T(200); // to Inês, before he's too flustered to turn
+      await beats(['fluster', 'ines_visit_after']);
       const disc = S.discreet(); // Discreet: straight from the arrival to the afterwards
       const v = disc ? await upstairsDark('cop') : await upstairs('cop', [660, 645, 'w'], 236); // he backs up to the bookshelf: where the paintings have him
       if (!disc) { await say('phone_room_1');
@@ -237,7 +257,7 @@
       pairV = v; // Alan crosses to him; nobody jumps (pair, above)
       // a breath, a gasp, a groan as each frame lands (sound only, no caption), never over the breather's own line
       const VOX = { neck: 'v_cop_moan', shelf: 'v_cop_gasp', jacket: 'v_alan_mmm', tshirt: 'v_cop_whimper', buttons: 'v_alan_groan',
-        shelf2: 'v_cop_moan', belt: 'v_cop_gasp', belt2: 'v_alan_mmm', trousers: 'v_cop_whimper', cuffs_a: 'v_alan_chuckle', cuffs_b: 'v_cop_gasp' };
+        belt2: 'v_alan_mmm', trousers: 'v_cop_whimper', cuffs_a: 'v_alan_chuckle', cuffs_b: 'v_cop_gasp' };
       const voice = id => (window.LINES[id] || [])[0]; // who says a line: 'alan' or 'phone' (Teixeira)
       const shelf = (k, ms, over) => {
         const vx = VOX[k], mine = vx && over && voice(over) === (vx.startsWith('v_alan') ? 'alan' : 'phone');
@@ -296,21 +316,22 @@
       // the opening bars of Amália's fado, the guitarra alone (the synth tune if the recording is missing)
       // his melody on the stool, under the empty-tavern tune (his own song is only ever for Alan's room)
       Sound.cue('tavern_night', { sticky: true });
-      const play = ['npc_guitar', 'npc_guitar_b'].filter(k => window.SPRITES[k]);
+      const L = ((S.CHARS.npc_guitar || {}).frames || {}).loops, play = ['npc_guitar', 'npc_guitar_b'].filter(k => window.SPRITES[k]);
+      if (gv && L && L.play) { S.CHARS.guitar_visit.frames.poses = { play: { frames: L.play.frames, fps: L.play.fps, loop: 0 } }; play.splice(0, 2, 'play'); }
       let pi = 0; const iv = gv && play.length ? setInterval(() => { gv.pose = play[pi++ % play.length]; }, window.FAST ? 20 : 900) : null;
       try { await T(window.FAST ? 20 : 6000); await G.say('narr_melody', { offscreen: true }); await T(window.FAST ? 20 : 3000); }
       finally { if (iv) clearInterval(iv); if (gv) gv.pose = null; }
       Sound.cue(null);
       await say('duarte_shrug', 'duarte_lyrics_stool');
       if (gv) F().lyrics_at = [Math.round(gv.x), Math.round(gv.y)]; F().lyrics_on_stool = true;
-      if (gv && !window.FAST) await gv.walkTo(1370, 700);
-      sfx('door'); visitor = null; G.refreshNpcs(); G.autosave();
+      if (gv && !window.FAST) await goOut(gv);
+      visitor = null; G.refreshNpcs(); G.autosave();
       return;
       }
       F().duarte_scene = true;
       Sound.cue('alan_theme', { sticky: true }); // upstairs: Alan's theme, until Duarte picks up the guitar
       // Alan scarlet; Duarte perfectly at ease
-      await beats([null, 'alan_visit_guitar'], ['fluster', 'ines_visit_after']);
+      await beats([null, 'alan_visit_guitar']); // (Inês said her piece about discussing things when Teixeira called)
       await say('ines_drowning'); await say('alan_schedule'); // the river keeps a timetable
       const disc = S.discreet(); // Discreet: straight from the arrival to the afterwards
       const v = disc ? await upstairsDark('guitar') : await upstairs('guitar', [660, 645, 'w']);
@@ -321,7 +342,7 @@
       pairV = v;
       const d = async (k, ms, ...lines) => { await pair('pair_duarte_' + k, ms); if (lines.length) await say(...lines); };
       const IB = 420; // an in-between painting: held a moment, then on to the next
-      const BED_LIE = { x: 905, y: 660 }; let KNEEL_AT = null; // Alan's boots on the floor by the bed's near side
+      const BED_LIE = { x: 790, y: 612 }; let KNEEL_AT = null; // Alan's boots on the floor by the bed's near side
       await d('book', 400, 'guitar_r1', 'alan_r1');
       await d('book_ib', IB);
       await d('terms', 300, 'guitar_r2', 'alan_r2', 'guitar_r3');
@@ -333,7 +354,7 @@
       sfx('cloth_jacket', 0.35);
       await d('jackets', 300, 'guitar_r6', 'guitar_room_13', 'alan_room_guitar_15'); // his leather; Duarte's buttons
       sfx('v_alan_mmm', 0.4); await d('kiss2', 2400);                     // jackets on the floor, a longer kiss
-      sfx('cloth_shirt', 0.35); sfx('v_duarte_laugh', 0.3); await d('tee', 900);
+      sfx('cloth_shirt', 0.35); await d('tee', 900);
       await d('shirts', 300, 'guitar_room_11', 'alan_room_guitar_11');
       sfx('v_duarte_laugh', 0.4); await d('push', 900);                  // a push in the chest, Alan laughing backwards
       // onto the bed: Alan lying back across it, hands behind his head; Duarte over him, then down on his knees, placed
@@ -341,6 +362,7 @@
       {
         const p = G.player, gv = G.npc('npc_guitar'), SP = window.SPRITES, L = SP.alan_dn_lie, K = SP.duarte_dn_kneel;
         await G.fade(true);
+        if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(['alan_dn_lie', 'duarte_dn_kneel', 'duarte_dn_stand'].filter(k => SP[k]).map(k => 'spr:' + k));
         p.pairWho = p.pairNpc = p.pairKey = null; p.pose = 'alan_dn_lie'; p.dir = 'e'; p.x = BED_LIE.x; p.y = BED_LIE.y;
         const s = p.height() / L.h, lap = { x: p.x + (L.lap[0] - L.ax) * s, y: p.y + (L.lap[1] - L.fy) * s };
         if (gv) {
@@ -400,7 +422,7 @@
       await afterwards('guitar_floor', [
         [1, S.DUARTE_NEW ? 'guitar_room_3r' : 'guitar_room_3'], [2], [3, S.DUARTE_NEW ? 'alan_room_guitar_2r' : 'alan_room_guitar_2'], [4],
         // at the door: the song, written out (a keepsake)
-        [async () => { await say('duarte_lyrics', 'alan_lyrics', 'duarte_lyrics2'); if (!G.has('lyrics_sheet')) { give('lyrics_sheet'); sfx('page'); } }],
+        [async () => { await say('duarte_lyrics', 'alan_lyrics', 'duarte_lyrics2'); if (!G.has('lyrics_sheet')) { give('lyrics_sheet'); } }],
       ], 'guitar_after_1');
     });
     Sound.cue(null);
@@ -415,9 +437,9 @@
     const p = G.player, ines = G.npc('ines');
     visitor = 'guitar'; G.refreshNpcs(true);
     const d = G.npc('npc_guitar');
-    if (d) { d.x = 760; d.y = 600; d.dir = 'w'; }
+    if (d) { d.x = 745; d.y = 622; d.dir = 'w'; }
     if (ines) { ines.pose = null; ines.dir = 'e'; }
-    p.x = 1080; p.y = 700; p.dir = 'w'; p.pose = window.SPRITES.alan_coffees ? 'coffees' : null; // just in from the street door
+    p.x = 970; p.y = 712; p.dir = 'w'; p.pose = window.SPRITES.alan_coffees ? 'coffees' : null; // just in from the street door
     await G.fade(false);
     const face = (k, f) => async () => { if (ines && ines.c.frames.poses && ines.c.frames.poses[k]) ines.pose = k; await f(); if (ines) ines.pose = null; };
     await say('guitar_ines_1');
@@ -425,11 +447,12 @@
     await say('guitar_ines_2');
     await face('teasing', () => say('ines_duarte_2'))();
     sfx('door', 0.3); // he has been standing in the doorway long enough
-    const cups = p.pose; p.pose = null; await p.walkTo(930, 680); p.dir = 'w'; p.pose = cups;
+    const cups = p.pose; p.pose = null; if (cups) p.set = 'coffees'; await p.walkTo(930, 684); p.dir = 'w'; p.set = null; p.pose = cups;
     await say('alan_duarte_ines_1');
+    if (d) d.dir = 'e'; // his thanks are for the bookseller
     await say('guitar_ines_3');
-    if (d && !window.FAST) { await d.walkTo(1370, 700); }
-    sfx('door'); visitor = null; G.refreshNpcs();
+    if (d && !window.FAST) { await goOut(d, [780, 702]); }
+    visitor = null; G.refreshNpcs();
     await G.wait(window.FAST ? 20 : 900);
     await face('amused', () => say('ines_duarte_3'))();
     p.pose = null;
@@ -477,63 +500,63 @@
     G.autosave();
   };
 
-  // ---------------------------------------------------------------- "Meu Lindo Guarda-Livros"
+  // ---------------------------------------------------------------- "Rima para Livreiro"
   // The accept path only: afterwards, on the floor of Alan's room, Duarte plays him the song he
   // wrote about him. Diegetic: the score stops, nothing ducks it, it plays in full, and he plays
-  // along to it (his frames step with the recording's loudness, the warp sways him with it).
+  // along to it (his frames step with the recording's loudness, the warp sways him with it) and
+  // sings it (his mouth from js/songcues.js). The rhymes for "livreiro" stay in Portuguese, glossed.
   // Captions in English, a line at a time, timed from the recording (docs/MUSIC.md).
-  const SONG_CHORUS = [
-    "Oh, my handsome bookkeeper, close the shop up slowly,",
-    "for I've brought my passion with no receipt to sign.",
-    "If the artist tunes his guitar, there's a terrible to-do:",
-    "he wants to touch his fingers; I want his heart.",
-  ];
-  S.GUARDA_LIVROS_LYRICS = [
-    [12.2, "The accountant of Rua do Sol"],
-    [16.5, "has ledger eyes that never get it wrong;"],
-    [21.0, "he balances my spending, checks my accounts,"],
-    [25.2, "and I end up owing him a kiss, interest-free."],
-    [29.0, ''],
-    [29.8, SONG_CHORUS[0]], [34.4, SONG_CHORUS[1]], [38.7, SONG_CHORUS[2]], [42.8, SONG_CHORUS[3]],
-    [48.5, ''],
-    [50.4, "The musician, poor thing, has ink on his hand,"],
-    [54.8, "and swears he's painting a portrait of his love;"],
-    [59.1, "but when he smiles, he loses his way,"],
-    [63.2, "and out comes a sonnet that doesn't add up."],
-    [67.2, ''],
-    [67.9, SONG_CHORUS[0]], [72.8, SONG_CHORUS[1]], [77.0, SONG_CHORUS[2]], [81.2, SONG_CHORUS[3]],
-    [86.2, ''],
-    [87.2, "One asks him for a portrait, another asks for the key;"],
-    [91.5, "the handsome boy works out who pays the best."],
-    [95.6, "I say: “My darling, don't be so serious:"],
-    [100.0, "some accounts close better in private, my love.”"],
-    [105.8, ''],
-    [111.8, "Oh, my handsome bookkeeper, leave the account open,"],
-    [117.1, "for I've a few sums I'd rather settle myself."],
-    [121.2, "If the artist knocks at the door, let him wait in the hall:"],
-    [125.2, "today the book is mine… and I've come to collect love."],
-    [129.3, ''],
-    [129.9, "Close the shop, my dear, but don't close your smile;"],
-    [138.0, "there's a balance between us that's paid with good sense…"],
-    [146.6, "or with no sense at all."],
-    [150.0, ''],
+  S.RIMA_LYRICS = [
+    [15.7, "In the shop where the door has a bell"],
+    [19.4, "lives a boy who hides himself in paper;"],
+    [22.8, "he tidies the novels, but he runs from his fate,"],
+    [26.3, "and keeps his heart in a penny book of ballads."],
+    [30.9, ''],
+    [31.7, "Oh, my handsome bookseller, you said there was no rhyme;"],
+    [37.8, "I found “cheiro”, scent; I found “inteiro”, whole, up there on the stairs."],
+    [44.9, "I found “primeiro”, first, and “verdadeiro”, true, between the dust and the coffee;"],
+    [51.9, "I'm back on Tuesday and on Friday, and the rest is a matter of faith."],
+    [59.8, "He's thirty-seven years old and he asks for andante,"],
+    [64.4, "he makes every kiss into one more joke;"],
+    [68.1, "he always leaves a minute too soon,"],
+    [71.6, "for fear of being left alone on the quay."],
+    [75.5, "I carry twelve strings, and I never needed them all"],
+    [79.2, "until the bookseller set me tuning;"],
+    [82.9, "down below, Inês turns the radio right up,"],
+    [86.6, "and the bell of the bed begins to ring."],
+    [90.8, ''],
+    [92.1, "They say there's a drowned bell in the river"],
+    [98.4, "that rings for those who don't know how to stay;"],
+    [104.8, ''],
+    [106.4, "don't run away, bookseller, for the Tejo is cold,"],
+    [113.2, "and I have a rhyme that is only for you."],
+    [120.0, ''],
+    [137.0, "Oh, my handsome bookseller, don't say now that there isn't one;"],
+    [144.6, "the rhyme was “inteiro”, whole, and whole I'm staying here."],
+    [151.2, "Close the shop up slowly, leave the bell unrung,"],
+    [157.8, "for I didn't come to buy a book:"],
+    [162.4, "I came to teach you how to stay."],
+    [166.6, ''],
+    [168.1, "A rhyme for bookseller? There always is one."],
+    [172.6, "You only have to keep looking."],
+    [175.8, ''],
   ];
   S.duarteSong = async function () {
     const d = G.npc('npc_guitar');
     Sound.cue(null); // the love scene's music gives way; after the song, the room's own, quietly
-    const song = Sound.playSong(Sound.trackUrl('meu_lindo_guarda_livros'), 1.5); // up front, where the voices sit
-    G.card('My Handsome Bookkeeper', '“Meu Lindo Guarda-Livros”  ·  Duarte', 4200); // (not awaited: the guitar has started)
+    const song = Sound.playSong(Sound.trackUrl('rima_para_livreiro'), 1.5); // up front, where the voices sit
+    G.card('A Rhyme for a Bookseller', '“Rima para Livreiro”  ·  Duarte', 4200); // (not awaited: the guitar has started)
     // his playing: the floor frames advance with the music, faster as it swells, held in the quiet bars
-    const frames = ['guitar_floor1', 'guitar_floor3', 'guitar_floor2', 'guitar_floor4'].filter(k => window.SPRITES[k]);
+    const frames = [2, 4, 2, 4, 2, 3, 2, 4, 2, 4, 2, 1].map(n => 'guitar_floor' + n).filter(k => window.SPRITES[k]);
     let ph = 0, fi = 0;
-    if (d) d.perform = 1;
+    if (d) { d.perform = 1; if (window.SONG_CUES) d.sings = { el: song.el, cues: SONG_CUES.rima_para_livreiro }; }
     const iv = d && frames.length ? setInterval(() => {
       const lv = Sound.songLevel();
       ph += 0.04 + lv * 0.5;
-      if (ph >= 1) { ph = 0; fi = (fi + 1) % frames.length; d.pose = frames[fi]; }
+      if (ph >= (/3$/.test(frames[fi]) ? 5 : 1.8)) { ph = 0; fi = (fi + 1) % frames.length; d.pose = frames[fi]; }
     }, window.FAST ? 20 : 120) : null;
-    try { await G.lyrics(song, S.GUARDA_LIVROS_LYRICS, 'guitar'); }
-    finally { if (iv) clearInterval(iv); if (d) { d.perform = 0; d.pose = null; } }
+    try { await G.lyrics(song, S.RIMA_LYRICS, 'guitar'); }
+    finally { if (iv) clearInterval(iv); if (d) { d.perform = 0; d.sings = null; d.pose = null; } }
     await T(900);
   };
 
@@ -546,8 +569,8 @@
     await G.fade(false);
     await say('teixeira_bye'); if (!G.has('fkey')) give('fkey'); // he gave Alan the Ferreira key when he arrived: now he just slips out
     G.player.dir = 'w'; await say('alan_teixeira_sorry'); // (B8)
-    if (v && !window.FAST) await v.walkTo(1370, 700);
-    sfx('door'); visitor = null; G.refreshNpcs(); G.autosave();
+    if (v && !window.FAST) await goOut(v);
+    visitor = null; G.refreshNpcs(); G.autosave();
   };
   S.setVisitor = v => { visitor = v; G.refreshNpcs(true); }; // for testing
 
@@ -580,8 +603,8 @@
   const sheetHere = () => F().lyrics_on_stool && !G.has('lyrics_sheet') && !F().lyrics_taken;
   ROOMS.shop.hotspots.push({ name: "Duarte's lyrics", get rect() { const [x, y] = F().lyrics_at || [640, 640]; return [x - 40, y - 30, 80, 40]; },
     get at() { const [x, y] = F().lyrics_at || [640, 640]; return [x + 70, Math.min(y + 10, 650)]; }, when: sheetHere,
-    look: () => say('duarte_lyrics_stool'),
-    take: async () => { F().lyrics_taken = true; give('lyrics_sheet'); sfx('page'); await S.readLyrics(); } });
+    look: () => S.takeLyrics(), take: () => S.takeLyrics() });
+  S.takeLyrics = async () => { F().lyrics_taken = true; give('lyrics_sheet'); await S.readLyrics(); }; // (looking at it is reading it)
   const prevAnim = ROOMS.shop.anim;
   ROOMS.shop.anim = function (g, t) {
     if (prevAnim) prevAnim.call(this, g, t);

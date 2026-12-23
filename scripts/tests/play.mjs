@@ -38,6 +38,8 @@ const combine = (name, a, b, o = {}) => ({ name, kind: 'combine', args: [a, b], 
 const SHOP_TO_MAP = [go('shop: out to the street', 'Door to the street', 'street'), go('street: the tram stop', 'Tram 28 stop', 'map')];
 const toMapFromStreet = [go('street: the tram stop', 'Tram 28 stop', 'map')];
 const mapTo = (pin, room) => go(`map: ${pin}`, pin, room);
+// ...and the first time in each light, by way of the place's outside (js/story/outside.js)
+const mapOut = (pin, out, door, room) => [mapTo(pin, out), go(`${out}: ${door}`, door, room)];
 const MAP_TO_SHOP = [mapTo('Alfama · Livraria Sanches', 'street'), go('street: into the bookshop', 'Livraria Sanches', 'shop')];
 
 // ---------------------------------------------------------------- the walkthrough
@@ -55,7 +57,7 @@ const STEPS = [
   go('shop: out to the street', 'Door to the street', 'street'),
   use('street: magnifier on the sea-monster tile (optional)', 'Sea-monster tile', 'magnifier', { expect: 'f.mag_monster' }),
   ...toMapFromStreet,
-  mapTo('Polícia Judiciária', 'police'),
+  ...mapOut('Polícia Judiciária', 'police_out', 'The door of the Judiciária', 'police'),
   // the drownings, then the list: Rui goes down to the coroner
   talk('police: Rui, the drownings and the list', 'rui', ['drownings', 'anything else'], { expect: 'f.saw_list && f.rui_out' }),
   // Puzzle I-C: Teixeira, three steps, then he turns to the wall
@@ -66,7 +68,7 @@ const STEPS = [
   use('shop: show Inês the sketch', 'ines', 'sketch', { expect: 'f.knows_brotherhood && f.ines_plan' }),
   ...SHOP_TO_MAP,
   // Puzzle I-D: the Sé
-  mapTo('Sé de Lisboa · museum', 'se_museum'),
+  ...mapOut('Sé de Lisboa', 'se_out', "The cathedral's door", 'se_museum'),
   look('museum: the panorama', 'Panorama of Lisbon, 1700'),
   look('museum: the alminhas panel', 'Alminhas panel', { expect: 'f.se_exhibits >= 2 && f.se_plan_on' }),
   go('museum: into the cloister', 'Cloister', 'se_cloister'),
@@ -94,7 +96,7 @@ const STEPS = [
   // ============================================================ CHAPTER II: The Unexplained Drawer
   go('tavern: out', 'Door', 'street'),
   ...toMapFromStreet,
-  mapTo('Polícia Judiciária', 'police'),
+  ...mapOut('Polícia Judiciária', 'police_out', 'The door of the Judiciária', 'police'),
   talk('police: ask Rui about 1955', 'rui', ['fifty-five', 'Goodbye'], { expect: 'f.askedDrawer' }),
   // Puzzle II-A: salt, coffee, the drawer
   use('police: magnifier on the drawer seam', 'Bottom drawer', 'magnifier', { expect: 'f.salt_seen' }),
@@ -102,7 +104,7 @@ const STEPS = [
   use('police: coffee on the drawer (the 1955 file)', 'Bottom drawer', 'coffee', { expect: "f.drawer_open && has('file55') && f.deaths_known" }),
   go('police: out', 'Door', 'map'),
   // II.2 the lavadouro
-  mapTo('Lavadouro do Alfama', 'lavadouro'),
+  ...mapOut('Lavadouro do Alfama', 'lavadouro_out', 'The washhouse door', 'lavadouro'),
   use("lavadouro: help Celeste wring the sheet; the river, the tile, 1955", "Celeste's sheet", null,
     { answers: ['river', 'this tile', 'refused to sign', 'Goodbye'], expect: 'f.met_celeste && f.lore_turnings && f.lore_bronze && f.knows_1955_boy' }),
   go('lavadouro: out', 'Way out', 'map'),
@@ -122,15 +124,29 @@ const STEPS = [
   ...MAP_TO_SHOP.slice(0, 1),
   go('street: into the bookshop (Inês names Prof. Bastos)', 'Livraria Sanches', 'shop', { expect: "f.bastos_known && f.ch === 2 && room === 'shop'" }),
   ...SHOP_TO_MAP,
-  mapTo('Graça · Prof. Bastos', 'bastos'),
+  // his building (js/story/graca.js): the street, the letter boxes, Dona Ofélia and her key
+  mapTo('Graça · Prof. Bastos', 'bastos_out'),
+  use("graça: ring the professor's bell", 'Bell-plate', null),
+  go("graça: Ferreira's spare in the street door", 'Street door', 'bastos_stair', { expect: "room === 'bastos_stair' && f.bstreet_open" }),
+  go('graça: up the stairs (Dona Ofélia)', 'Stairs up', 'bastos_landing', { expect: "room === 'bastos_landing' && f.ofelia_met" }),
+  use('graça: the spare on the new lock (refused)', "Prof. Bastos's door", 'bkey', { expect: "has('bkey') && !f.bastos_entered" }),
+  talk('graça: Dona Ofélia, every wrong answer, one of them twice', 'ofelia', ['from the police', 'family', 'Let Inês', 'from the police', 'Leave it'], { expect: "(f.of_tried || []).length === 3 && f.of_again && !f.ofelia_won" }),
+  look('graça: the theatre photograph', 'Framed photograph', { expect: 'f.bphoto_seen' }),
+  go('graça: down again', 'Stairs down', 'bastos_stair'),
+  look("graça: the professor's drawings on the letter boxes", 'Letter boxes', { expect: 'f.bshell_seen' }),
+  go('graça: up again', 'Stairs up', 'bastos_landing'),
+  talk('graça: the shell, and the truth', 'ofelia', ['shell on her letter box'], { expect: "f.ofelia_won && has('bkey2') && !has('bkey')" }),
+  talk('graça: Dona Ofélia afterwards (optional)', 'ofelia', ['anything, on Saturday', 'Leave it there']),
+  go("graça: into the professor's flat", "Prof. Bastos's door", 'bastos', { expect: "room === 'bastos' && f.bastos_entered" }),
   { name: 'bastos: a wrong pair, then the eight objects with their books (the key drops out; the rules of the sea)', kind: 'bshelf', target: 'Bookshelves', wrongFirst: true, expect: "(f.bastos_m || []).length === 8 && has('ckey') && (f.sea || []).includes('rules')" },
   use('bastos: his key on the glass case', 'Display case', 'ckey', { expect: 'f.bastos_case_open' }),
-  { name: 'bastos: Play with nothing threaded (refused)', kind: 'brec', target: 'Display case', seq: ['play'], expect: '!f.bastos_lessons' },
+  { name: 'bastos: Play with nothing threaded (refused, and the machine stays open)', kind: 'brec', target: 'Display case', seq: ['play'], stays: true, expect: '!f.bastos_lessons' },
   { name: 'bastos: thread lesson one and play it', kind: 'brec', target: 'Display case', seq: ['rack', 'left', 'head', 'right', 'play'], expect: 'f.bastos_lessons && (f.sea || []).length === 5' },
   { name: 'bastos: the empty box (a rose on the label)', kind: 'brec', target: 'Display case', seq: ['box'], expect: 'f.bastos_box_seen' },
   { name: "bastos: the last reel, in Iemanjá's boat", kind: 'bshelf', target: 'Bookshelves', look: 'iemanja', expect: 'f.bastos_reel_found' },
   { name: 'bastos: thread the last reel and play it', kind: 'brec', target: 'Display case', seq: ['left', 'head', 'right', 'play'], expect: "f.bastos_done && (f.sea || []).includes('collector')" },
-  go('bastos: out', 'Leave the flat', 'map'),
+  go('bastos: out to the landing (Dona Ofélia heard him)', 'Leave the flat', 'bastos_landing', { expect: "room === 'bastos_landing' && f.ofelia_after" }),
+  go('graça: down and away', 'Stairs down', 'map', { expect: "room === 'map' && !has('bkey2')" }),
   // II.3a the Diário
   mapTo('Polícia Judiciária', 'police'),
   talk("police: tell Rui about Ferreira's clocks (his Diário)", 'rui', ["been to Ferreira's", 'Goodbye'], { expect: "has('newspaper') && f.knows_withdrawn" }),
@@ -141,7 +157,7 @@ const STEPS = [
 
   // ============================================================ CHAPTER III: The Weeping Stone
   ...SHOP_TO_MAP,
-  mapTo('Convento do Carmo', 'convent'),
+  ...mapOut('Convento do Carmo', 'carmo_out', 'The great door', 'convent'),
   talk('convent: Tomás, who stood godparent (the charter; Bastos told the rest)', 'tomas', ['stood godparent', 'Goodbye'], { expect: 'f.heard_bells && f.charter_shown' }),
   // Puzzle III-A
   use('convent: glass in the holy-water stoup', 'Holy-water stoup', 'glass', { expect: 'f.glassHoly' }),
@@ -150,14 +166,15 @@ const STEPS = [
   { name: 'convent: ledger on the stone, the cipher wheel turned 7', kind: 'cipher', target: 'Weeping stone', item: 'ledger', turns: 7, expect: 'f.decoded && f.chose_chiado' },
   go('convent: out', 'Way out', 'map'),
   // III.3 the antiques shop: see the case, the clocks, the box
-  mapTo('Antiguidades Lacerda · Chiado', 'antiques'),
+  ...mapOut('Antiguidades Lacerda · Chiado', 'antiques_out', "Lacerda's door", 'antiques'),
   look('antiques: the display case (Alan sketches the tongue)', 'Display case', { expect: 'f.tongue_sketched' }),
   look('antiques: the tagged clocks', 'Tagged clocks', { expect: 'f.saw_jc_clock' }),
   look('antiques: the photograph', 'Photograph', { expect: 'f.saw_afonso' }),
   look('antiques: the music box', 'Music box', { expect: 'f.saw_box' }),
   go('antiques: out', 'Leave the shop', 'map'),
   // III.2 the Sé: Vasco on the way up, Abílio, the four bells
-  mapTo('Sé de Lisboa · bell tower', 'se_cloister', { expect: "room === 'se_cloister' && f.vasco_cameo && has('sanches_fragment')" }),
+  ...mapOut('Sé de Lisboa', 'se_out', "The cathedral's door", 'se_museum'),
+  go('museum: into the cloister (Vasco climbs out with the fragment)', 'Cloister', 'se_cloister', { expect: "room === 'se_cloister' && f.vasco_cameo && has('sanches_fragment')" }),
   use('cloister: up the stair to the bell tower', 'Stair to the bell tower', null, { expect: "room === 'se_tower'" }),
   use('tower: write to Abílio (Joaquim, the blood, the sketch)', 'abilio', 'notebook',
     { answers: ['Joaquim Sanches', "Founders' blood", 'This tongue', 'Goodbye'], expect: 'f.heard_blood && f.knows_twin' }),
@@ -165,10 +182,8 @@ const STEPS = [
   use('tower: magnifier on the second bell', 'Second bell', 'magnifier', { expect: 'f.bell_bastos' }),
   use('tower: magnifier on the third bell', 'Third bell', 'magnifier', { expect: 'f.bell_coutinho' }),
   use('tower: magnifier on the small bell (the order)', 'Small bell', 'magnifier', { expect: 'f.bell_sanches && f.founder_order' }),
-  go('tower: down', 'Stairs down', 'map'),
+  go('tower: down, by the casting pit', 'Stairs down', 'se_cloister'),
   // III.3 step 3: Vasco lends the twin
-  mapTo('Sé de Lisboa · museum', 'se_museum'),
-  go('museum: into the cloister', 'Cloister', 'se_cloister'),
   talk('cloister: ask Vasco for the clapper', 'vasco', ["come to ask you for something"], { expect: "has('twin') && f.twin_lent && room === 'se_museum'" }),
   go('museum: out', 'Way out', 'map'),
   // III.3 step 4: the swap
@@ -194,7 +209,7 @@ const STEPS = [
   combine('cabin: the tongue on the tile (18:25)', 'tongue', 'bunktile', { expect: "f.ze_saved && has('knife') && has('sardine')" }),
   go('cabin: up the ladder', 'Ladder', 'boat'),
   go('boat: back to the quay', 'Back to the quay', 'cais'),
-  use('cais: ring the shop from the telephone box (Chapter V)', 'Telephone box', null, { expect: "f.ch4_done && f.ch === 5 && room === 'shop'" }),
+  use('cais: ring the shop from the public telephone (Chapter V)', 'Public telephone', null, { expect: "f.ch4_done && f.ch === 5 && room === 'shop'" }),
 
   // ============================================================ CHAPTER V: The Drowned Bell
   use('shop: the sardine for Pessoa (the ledger)', 'pessoa', 'sardine', { expect: "f.ledger_found && has('ledger')" }),
@@ -205,9 +220,17 @@ const STEPS = [
   go('street: the Taberna at night (optional)', 'Taberna da Saudade', 'tavern', { expect: "room === 'tavern' && f.amalia_night" }),
   go('tavern: out', 'Door', 'street'),
   ...toMapFromStreet,
-  mapTo('Convento do Carmo · midnight', 'convent_night'),
+  mapTo('Convento do Carmo · midnight', 'carmo_out'),
+  talk('square: Rui, busy not being there', 'rui', [], { expect: 'f.gag_rui' }),
+  go('square: the great door, open by the width of a priest', 'The great door', 'convent_night'),
   talk("convent: Tomás's confession (the lantern)", 'tomas', [], { expect: "f.confessed && has('lantern')" }),
-  use('convent: down the open grate', 'Open grate', null, { expect: "room === 'cistern' && f.finaleIntro" }),
+  use('convent: down the open grate', 'Open grate', null, { expect: "room === 'pass_stair'" }),
+  look('stair: the soot on the wall', 'Soot on the wall', { expect: 'f.saw_soot' }),
+  go('stair: on into the passage', 'Into the passage', 'pass_gallery'),
+  look('gallery: the bell in the rock', 'The bell in the rock', { expect: 'f.saw_wallbell' }),
+  go('gallery: on, towards the light', 'On, towards the light', 'pass_gate'),
+  use('gate: a push', 'Iron gate', null, { expect: 'f.gate_tried && !f.gate_oiled' }),
+  use('gate: lamp oil on the hinge, and through', 'Iron gate', 'lantern', { expect: "room === 'cistern' && f.finaleIntro && has('lantern')" }),
   // Puzzle V-B: the rite
   use('cistern: offer Lacerda the ledger (he drops it in the water)', 'lacerda', 'ledger', { expect: "!has('ledger')" }),
   use("cistern: the knife on Inês's ropes", 'ines', 'knife', { expect: 'f.ines_free' }),
@@ -227,6 +250,8 @@ const pageErrors = [];
 page.on('pageerror', e => pageErrors.push(e.message));
 page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|net::ERR/.test(m.text()) && VERBOSE) console.log('  console error:', m.text()); });
 await page.addInitScript(() => { window.FAST = true; });
+if (process.env.AUDIT) await page.addInitScript({ path: new URL('./lip_probe.js', import.meta.url).pathname });
+const audit = async () => { if (process.env.AUDIT) { const L = await page.evaluate(() => window.__LIPS).catch(() => null); if (L) (await import('fs')).appendFileSync(process.env.AUDIT, JSON.stringify(L) + '\n'); } };
 const t0 = Date.now();
 await page.goto(base, { waitUntil: 'load' });
 await page.waitForSelector('#title.ready', { timeout: 120000 });
@@ -263,7 +288,7 @@ async function report(step, i, why) {
   console.log('  all set flags:', JSON.stringify(info.flags));
   if (pageErrors.length) console.log('  page errors:', pageErrors.join(' | '));
   console.log(JSON.stringify({ won: false, step: i + 1, name: step.name }));
-  await browser.close();
+  await audit(); await browser.close();
   process.exit(1);
 }
 
@@ -340,6 +365,7 @@ async function runStep(step, i) {
     if (s.bshelf) return report(step, i, "Bastos's collection opened unexpectedly");
     // Bastos's recorder: the step's clicks, in order, once
     if (s.brec && step.kind === 'brec') {
+      if (step._clicked && step.stays && !step._left) { step._left = true; await page.evaluate(() => document.querySelector('#brec .cancel').click()); quiet = 0; continue; }
       if (step._clicked) return report(step, i, 'the recorder opened again');
       step._clicked = true;
       await page.evaluate(seq => { const m = document.querySelector('#brec'); for (const k of seq) m.querySelector(`[data-s="${k}"]`).click(); }, step.seq);
@@ -372,6 +398,7 @@ async function runStep(step, i) {
 
 for (let i = 0; i < STEPS.length; i++) await runStep(STEPS[i], i);
 console.error(`${STEPS.length} steps, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+await audit();
 console.log(JSON.stringify({ won: true }));
 await browser.close();
 process.exit(0);

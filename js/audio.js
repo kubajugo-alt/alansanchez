@@ -743,7 +743,7 @@
       bedroom: [['floor_creak', [25, 60], [0.12, 0.2], [-0.6, 0.6]], ['building_creak', [40, 90], [0.1, 0.16], [-0.5, 0.5]], ['tram_distant', [80, 160], [0.06, 0.1], [0.3, 0.8]],
         ['pigeons', [45, 100], [0.08, 0.14], [0.4, 0.9]], ['church_bells_distant', [180, 320], [0.05, 0.09], [-0.6, 0.6]]],
       tavern_night: [['candle_flutter', [20, 45], [0.08, 0.14], [0.3, 0.7]], ['building_creak', [35, 80], [0.1, 0.16], [-0.6, 0.6]], ['dog_distant', [90, 180], [0.05, 0.09], [-0.9, 0.9]]],
-      office: EXTRAS.office.concat([['paper_shuffle', [25, 60], [0.15, 0.25], [-0.5, 0.5]]]),
+      office: EXTRAS.office,
     });
     EXTRAS.street = EXTRAS.street.concat([['canary', [50, 110], [0.1, 0.18], [-0.8, 0.8]], ['voices_window', [45, 100], [0.1, 0.16], [-0.8, 0.8]]]);
     EXTRAS.street_night = EXTRAS.street_night.concat([['voices_window', [90, 180], [0.05, 0.08], [-0.8, 0.8]]]);

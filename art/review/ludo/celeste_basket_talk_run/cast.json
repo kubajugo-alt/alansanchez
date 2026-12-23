@@ -1,0 +1,99 @@
+{
+ "char": "celeste",
+ "fits": [
+  [
+   0.979,
+   1.426,
+   -10,
+   48
+  ],
+  [
+   0.979,
+   1.426,
+   -10,
+   48
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "celeste_lu_celeste_basket_talk_run_a01",
+   "celeste_lu_celeste_basket_talk_run_a02",
+   "celeste_lu_celeste_basket_talk_run_a03",
+   "celeste_lu_celeste_basket_talk_run_a04",
+   "celeste_lu_celeste_basket_talk_run_a05",
+   "celeste_lu_celeste_basket_talk_run_a06",
+   "celeste_lu_celeste_basket_talk_run_a07",
+   "celeste_lu_celeste_basket_talk_run_a08"
+  ]
+ ],
+ "meta": {
+  "celeste_lu_celeste_basket_talk_run_a01": {
+   "w": 390,
+   "hh": 764,
+   "h": 760.0,
+   "ax": 219.6,
+   "fy": 761.5,
+   "top": 3.0
+  },
+  "celeste_lu_celeste_basket_talk_run_a02": {
+   "w": 421,
+   "hh": 764,
+   "h": 760.0,
+   "ax": 219.5,
+   "fy": 761.5,
+   "top": 3.0
+  },
+  "celeste_lu_celeste_basket_talk_run_a03": {
+   "w": 432,
+   "hh": 764,
+   "h": 760.0,
+   "ax": 219.5,
+   "fy": 761.5,
+   "top": 3.0
+  },
+  "celeste_lu_celeste_basket_talk_run_a04": {
+   "w": 433,
+   "hh": 764,
+   "h": 760.0,
+   "ax": 219.5,
+   "fy": 761.4,
+   "top": 3.0
+  },
+  "celeste_lu_celeste_basket_talk_run_a05": {
+   "w": 414,
+   "hh": 764,
+   "h": 760.0,
+   "ax": 219.5,
+   "fy": 761.4,
+   "top": 3.0
+  },
+  "celeste_lu_celeste_basket_talk_run_a06": {
+   "w": 425,
+   "hh": 764,
+   "h": 760.0,
+   "ax": 219.4,
+   "fy": 761.4,
+   "top": 3.0
+  },
+  "celeste_lu_celeste_basket_talk_run_a07": {
+   "w": 453,
+   "hh": 764,
+   "h": 760.0,
+   "ax": 219.4,
+   "fy": 761.4,
+   "top": 3.0
+  },
+  "celeste_lu_celeste_basket_talk_run_a08": {
+   "w": 474,
+   "hh": 765,
+   "h": 760.0,
+   "ax": 219.4,
+   "fy": 761.3,
+   "top": 3.0
+  }
+ }
+}

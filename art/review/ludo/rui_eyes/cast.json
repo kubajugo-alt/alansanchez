@@ -1,0 +1,108 @@
+{
+ "char": "rui",
+ "fits": [
+  [
+   0.981,
+   1.397,
+   46,
+   0
+  ],
+  [
+   0.981,
+   1.397,
+   46,
+   0
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "rui_lu_rui_eyes_a01",
+   "rui_lu_rui_eyes_a02",
+   "rui_lu_rui_eyes_a03",
+   "rui_lu_rui_eyes_a04",
+   "rui_lu_rui_eyes_a05",
+   "rui_lu_rui_eyes_a06",
+   "rui_lu_rui_eyes_a07",
+   "rui_lu_rui_eyes_a08",
+   "rui_lu_rui_eyes_a09"
+  ]
+ ],
+ "meta": {
+  "rui_lu_rui_eyes_a01": {
+   "w": 344,
+   "hh": 764,
+   "h": 760.0,
+   "ax": 179.8,
+   "fy": 760.7,
+   "top": 3.0
+  },
+  "rui_lu_rui_eyes_a02": {
+   "w": 354,
+   "hh": 767,
+   "h": 760.0,
+   "ax": 186.6,
+   "fy": 763.8,
+   "top": 3.0
+  },
+  "rui_lu_rui_eyes_a03": {
+   "w": 353,
+   "hh": 768,
+   "h": 760.0,
+   "ax": 191.1,
+   "fy": 767.6,
+   "top": 3.0
+  },
+  "rui_lu_rui_eyes_a04": {
+   "w": 351,
+   "hh": 764,
+   "h": 760.0,
+   "ax": 191.0,
+   "fy": 771.5,
+   "top": 3.0
+  },
+  "rui_lu_rui_eyes_a05": {
+   "w": 350,
+   "hh": 766,
+   "h": 760.0,
+   "ax": 188.7,
+   "fy": 772.2,
+   "top": 3.0
+  },
+  "rui_lu_rui_eyes_a06": {
+   "w": 345,
+   "hh": 772,
+   "h": 760.0,
+   "ax": 182.6,
+   "fy": 774.6,
+   "top": 3.0
+  },
+  "rui_lu_rui_eyes_a07": {
+   "w": 343,
+   "hh": 775,
+   "h": 760.0,
+   "ax": 179.6,
+   "fy": 775.4,
+   "top": 3.0
+  },
+  "rui_lu_rui_eyes_a08": {
+   "w": 332,
+   "hh": 778,
+   "h": 760.0,
+   "ax": 174.3,
+   "fy": 776.9,
+   "top": 3.0
+  },
+  "rui_lu_rui_eyes_a09": {
+   "w": 324,
+   "hh": 779,
+   "h": 760.0,
+   "ax": 169.7,
+   "fy": 777.0,
+   "top": 3.0
+  }
+ }
+}

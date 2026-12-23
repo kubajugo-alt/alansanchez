@@ -1,0 +1,108 @@
+{
+ "char": "vasco",
+ "fits": [
+  [
+   0.985,
+   1.416,
+   12,
+   56
+  ],
+  [
+   0.985,
+   1.416,
+   12,
+   56
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "vasco_lu_vasco_stand_hand_out_a01",
+   "vasco_lu_vasco_stand_hand_out_a02",
+   "vasco_lu_vasco_stand_hand_out_a03",
+   "vasco_lu_vasco_stand_hand_out_a04",
+   "vasco_lu_vasco_stand_hand_out_a05",
+   "vasco_lu_vasco_stand_hand_out_a06",
+   "vasco_lu_vasco_stand_hand_out_a07",
+   "vasco_lu_vasco_stand_hand_out_a08",
+   "vasco_lu_vasco_stand_hand_out_a09"
+  ]
+ ],
+ "meta": {
+  "vasco_lu_vasco_stand_hand_out_a01": {
+   "w": 315,
+   "hh": 631,
+   "h": 760.0,
+   "ax": 131.1,
+   "fy": 626.6,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_stand_hand_out_a02": {
+   "w": 315,
+   "hh": 684,
+   "h": 760.0,
+   "ax": 131.1,
+   "fy": 679.6,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_stand_hand_out_a03": {
+   "w": 315,
+   "hh": 721,
+   "h": 760.0,
+   "ax": 131.0,
+   "fy": 716.9,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_stand_hand_out_a04": {
+   "w": 314,
+   "hh": 747,
+   "h": 760.0,
+   "ax": 131.0,
+   "fy": 743.0,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_stand_hand_out_a05": {
+   "w": 314,
+   "hh": 763,
+   "h": 760.0,
+   "ax": 132.5,
+   "fy": 758.7,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_stand_hand_out_a06": {
+   "w": 318,
+   "hh": 769,
+   "h": 760.0,
+   "ax": 137.7,
+   "fy": 765.4,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_stand_hand_out_a07": {
+   "w": 316,
+   "hh": 768,
+   "h": 760.0,
+   "ax": 140.6,
+   "fy": 764.0,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_stand_hand_out_a08": {
+   "w": 362,
+   "hh": 763,
+   "h": 760.0,
+   "ax": 145.1,
+   "fy": 759.5,
+   "top": 3.0
+  },
+  "vasco_lu_vasco_stand_hand_out_a09": {
+   "w": 394,
+   "hh": 759,
+   "h": 760.0,
+   "ax": 148.8,
+   "fy": 755.1,
+   "top": 3.0
+  }
+ }
+}

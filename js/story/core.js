@@ -21,11 +21,11 @@
   const S = window.S = { G, F, say, ROOMS: {}, LINE_POSE: {} };
   // art fixes waiting for the user's approval (the visual review, Dec 2026): on only with ?fixes in the address;
   // FIXES_ON lists the ones approved, which every player sees
-  const FIXES_ON = ['clocks', 'monster'];
+  const FIXES_ON = ['clocks'];
   S.fix = name => FIXES_ON.includes(name) || /[?&]fixes\b/.test(location.search);
   // who Alan is talking to on a line, when it isn't the last to speak to him and he doesn't call them by name
   // (speech.js addressee): an npc id, or false to keep the way he's facing (he can't look at her)
-  S.LINE_TO = { alan_key_deny_3: false };
+  S.LINE_TO = { alan_key_deny_3: false, alan_bench_2: false, alan_mender1_thanks: 'npc_mender1', alan_visit_guitar: 'ines' };
   G.lineTo = id => S.LINE_TO[id];
   G.sayChoice = id => say(id); // dialogue choices get the same staging as scripted lines
   // everyone present can react to a line: S.onLine (Inês's) plus any hooks pushed onto S.listeners
@@ -208,6 +208,9 @@
   // Painted frames (js/sprites.js). Sprites face right unless flagged
   // facesLeft; the engine mirrors them. `scale` is relative body height.
   S.CHARS = {
+    // Dona Ofélia Quintas, Prof. Bastos's neighbour (js/story/graca.js): she never leaves her doorway
+    ofelia: { scale: 0.82, talkRest: [2, 4.5], talkGesture: [1.4, 2.6], frames: {
+      idle: ['ofelia_idle'], talk: ['ofelia_talk'], poses: { peek: 'ofelia_peek', refuse: 'ofelia_refuse', listen: 'ofelia_listen', soft: 'ofelia_soft', give: 'ofelia_give' } } },
     alan: { scale: 1, talkRest: [2.5, 5.5], talkGesture: [1.2, 2.2], frames: { // (talkRest: he talks mostly standing, a gesture now and then)
       idle: ['alan_side', 'alan_idle2'], talk: ['alan_talk', 'alan_talk2'],
       // contact, down, passing, up on each foot: the original cycle, on its hand-tuned anchors (even steps)
@@ -215,28 +218,32 @@
       front: 'alan_front', frontWalk: ['alan_front_walk1', 'alan_front', 'alan_front_walk2', 'alan_front'],
       back: 'alan_back', backWalk: ['alan_back_walk1', 'alan_back', 'alan_back_walk2', 'alan_back'],
       poses: { pair_unbutton: 'pair_unbutton', pair_kiss: 'pair_kiss', pair_brow: 'pair_brow', button: 'alan_button', undress1: 'alan_undress1', undress2: 'alan_undress2', undress3: 'alan_undress3', undress4: 'alan_undress4', jacket: 'alan_jacket', jump: 'alan_jump', undress1b: 'alan_undress1b', uboot: 'alan_undress_boot', ubelt: 'alan_undress_belt', fling: 'alan_fling', jwink: 'alan_jacket_wink', jgrin: 'alan_jacket_grin', hands: 'alan_hands', climb: 'alan_climb', undress2a: 'alan_undress2a', undress2b: 'alan_undress2b', unbutton: 'alan_undress_unbutton', ujeans: 'alan_undress_jeans', tdown: 'alan_trunks_down', tstep: 'alan_trunks_step', jcrouch: 'alan_jump_crouch', jrise: 'alan_jump_rise', jfall: 'alan_jump_fall', wsurface: 'alan_wash_surface', wash4: 'alan_wash4', wash5: 'alan_wash5', wash6: 'alan_wash6', tron: 'alan_trunks_on', drip: 'alan_drip', snap: 'alan_trunks_snap', dboot: 'alan_dress_boot', dfinal: 'alan_dress_final', swim: 'alan_swim', swim2: 'alan_swim2', swimwave: 'alan_swim_wave', wash1: 'alan_wash1', wash2: 'alan_wash2', wash3: 'alan_wash3', flirt: 'alan_flirt', wink: 'alan_wink', swoon: 'alan_swoon', fluster: 'alan_fluster', reach: 'alan_reach', read: 'alan_read', ring: 'alan_ring', pickup: 'alan_pickup', write: 'alan_write',
-        drink: 'alan_drink', wring: 'alan_wring', wobble: 'alan_wobble', untie: 'alan_pull', pull: 'alan_pull', phone: 'alan_phone', cut: 'alan_cutpalm' },
-      sets: { lantern: { idle: 'alan_lantern', talk: ['alan_lantern'], walk: ['alan_lwalk1', 'alan_lantern', 'alan_lwalk2', 'alan_lantern'] } } } },
+        drink: 'alan_drink', wring: 'alan_wring', wobble: 'alan_wobble', untie: 'alan_pull', pull: 'alan_pull', phone: 'alan_phone', cut: 'alan_cutpalm',
+        ringReady: 'alan_ring_ready', strike: 'alan_strike', strikeLow: 'alan_strike_low' }, // (his blow with the clapper: S.swing, ch5.js)
+      sets: { lantern: { idle: 'alan_lantern', talk: ['alan_lantern'], walk: ['alan_lwalk1', 'alan_lantern', 'alan_lwalk2', 'alan_lantern'],
+        // the lantern is painted only in the side views: with it he keeps to them (no front, back, turn or first-step frames, where it vanished)
+        front: null, back: null, frontWalk: null, backWalk: null, walkStart: null, walkStop: null, viewTurn: null, turnLR: null } } } },
     ines: { scale: 0.93, frames: {
       idle: ['ines', 'ines_idle2'], talk: ['ines_talk', 'ines_talk2'], walk: ['ines_walk1', 'ines_walk2'],
       poses: { free: 'ines_free', steam: 'ines_steam', wrists: 'ines_wrists', block: 'ines_block', float: 'ines_float' },
       sets: {
         tied: { idle: ['ines_tied', 'ines_tied_struggle'], talk: ['ines_tied_shout', 'ines_tied_struggle'] },
-        lantern: { idle: 'ines_lantern', talk: ['ines_lantern_talk', 'ines_lantern'], walk: ['ines_lwalk1', 'ines_lwalk2'] },
+        lantern: { idle: 'ines_lantern', talk: ['ines_lantern_talk', 'ines_lantern'], walk: ['ines_lwalk1', 'ines_lwalk2'],
+          front: null, back: null, frontWalk: null, backWalk: null, walkStart: null, walkStop: null, viewTurn: null, turnLR: null }, // (as Alan's: it's in her hand in the side views only)
       } } },
     rui: { scale: 0.96, frames: { idle: ['rui', 'rui_idle2', 'rui_idle3'], talk: ['rui_talk', 'rui_talk2'], walk: S.RUI_WALK || ['rui'], // never his coffee and eye-rubbing frames as steps
       front: 'rui_front', // (no cup in the frames below: at the gate he has no coffee)
-      sets: { gate: { idle: ['rui_smoke', 'rui_idle4'], talk: ['rui_talk3', 'rui_smoke', 'rui_talk4'] }, coffee: { idle: 'rui_coffees', talk: 'rui_coffees' } } } },
+      sets: { gate: { idle: 'rui_smoke', talk: ['rui_talk3', 'rui_smoke', 'rui_talk4'] }, coffee: { idle: 'rui_coffees', talk: 'rui_coffees' } } } },
     amalia: { scale: 0.9, frames: {
       idle: ['amalia', 'amalia_idle2'], talk: ['amalia_talk', 'amalia_idle2'], poses: { toast: 'amalia_toast' },
-      sets: { sing: { idle: 'amalia_sing1', talk: ['amalia_sing1', 'amalia_sing2', 'amalia_sing1', 'amalia_idle2'] } } } },
+      sets: { sing: { idle: 'amalia_sing1', talk: ['amalia_sing1', 'amalia_sing2'] } } } },
     tomas: { scale: 0.95, frames: {
       idle: 'tomas', talk: 'tomas_talk', poses: { kneel: 'tomas_kneel' },
       loops: { sweep: { frames: ['tomas_sweepL', 'tomas_sweep', 'tomas_sweepR', 'tomas_sweep'], fps: 1.7 } } } },
-    tomas_night: { scale: 0.95, frames: { idle: 'tomas_night', talk: 'tomas_night_talk', poses: { kneel: 'tomas_kneel' },
-      sets: { pray: { idle: 'tomas_kneel', talk: ['tomas_kneel'] } } } }, // after he gives Alan his lantern
+    tomas_night: { scale: 0.95, frames: { idle: 'tomas_night', talk: 'tomas_night_talk2', poses: { kneel: 'tomas_kneel' },
+      sets: { empty: { idle: 'tomas_night_empty', talk: ['tomas_night_empty'] }, pray: { idle: 'tomas_kneel', talk: ['tomas_kneel'] } } } }, // after he gives Alan his lantern
     lacerda: { scale: 1.0, frames: {
-      idle: ['lacerda', 'lacerda_idle2', 'lacerda_idle3'], talk: ['lacerda_talk', 'lacerda_talk3', 'lacerda_talk4'], front: 'lacerda_front',
+      idle: ['lacerda', 'lacerda_idle3'], talk: ['lacerda_talk', 'lacerda_talk3', 'lacerda_talk4'], front: 'lacerda_front',
       poses: { wind: 'lacerda_wind', warn: 'lacerda_talk2' }, // talks in the stance he stands in; the squarer finger-wag is a pose of its own
       walk: ['lacerda_walk1', 'lacerda_pass1', 'lacerda_walk2', 'lacerda_pass2'] }, frameStep: 0.17 }, // stride, passing, stride, passing: half a step per frame
     lacerda_robe: { scale: 1.02, frames: {
@@ -246,15 +253,17 @@
     celeste: { scale: 0.86, frames: {
       idle: ['celeste', 'celeste_idle2'], talk: ['celeste_talk', 'celeste_talk2'], walk: ['celeste_walkA', 'celeste', 'celeste_walkB', 'celeste'],
       poses: { shout: 'celeste_shout' },
-      sets: { wring: { idle: ['celeste_wring1', 'celeste_wring2'], talk: ['celeste_wring1', 'celeste_wring2'] },
-        basket: { idle: 'celeste_basket', talk: ['celeste_talk', 'celeste_basket'] } } } },
+      sets: { wring: { idle: 'celeste_wring_full', talk: ['celeste_wring_full'] },
+        basket: { idle: 'celeste_basket', talk: ['celeste_basket_talk', 'celeste_basket'] } } } },
     ze: { scale: 1.02, frames: {
       idle: 'ze', talk: ['ze_talk', 'ze_talk2'], walk: ['ze_walkA', 'ze', 'ze_walkB', 'ze'],
-      poses: { burst: 'ze_burst', hammer: 'ze_hammer', toss: 'ze_toss', give: 'ze_give' },
-      sets: { sit: { idle: 'ze_sit', talk: ['ze_sit', 'ze_talk'] } } } },
+      poses: { burst: 'ze_burst', hammer: 'ze_hammer', toss: 'ze_toss', give: 'ze_give', // (the last four: listed so they load with the room)
+        ze_dress: 'ze_dress', ze_strip3: 'ze_strip3', ze_shirtless: 'ze_shirtless', ze_suspenders: 'ze_suspenders' },
+      sets: { calm: { idle: 'ze', talk: ['ze_talk'] }, // once he believes Alan
+         sit: { idle: 'ze_sit', talk: ['ze_sit', 'ze_talk'] } } } },
     abilio: { scale: 0.9, frames: {
-      idle: ['abilio', 'abilio_idle2'], talk: ['abilio_shout1', 'abilio_shout2'], poses: { read: 'abilio_read', point: 'abilio_point' } } },
-    pessoa: { scale: 1, speed: 1.7, frames: {
+      idle: ['abilio_idle2', 'abilio'], talk: ['abilio_shout1', 'abilio_shout2'], poses: { read: 'abilio_read_pad', point: 'abilio_point' } } },
+    pessoa: { scale: 1, speed: 2.5, frames: {
       idle: ['pessoa_sleep', 'pessoa_sleep2'], walk: ['pessoa_walk1', 'pessoa_walk2'],
       poses: { sit: 'pessoa_sit', jump: 'pessoa_jump', eat: 'pessoa_eat' } }, idleHold: [2.2, 3.4], variantHold: [1.8, 2.6] },
   };
@@ -263,13 +272,13 @@
   // what the shared engine asks the story (it reads these when it needs them): the items with a painted icon in
   // art/icons (fx.js), and who refuses an item with a line of their own (engine/input.js)
   window.PAINTED_ICONS = ['notebook', 'sketch', 'bunktile', 'coins', 'key', 'ledger', 'magnifier', 'ginja', 'matches', 'glass', 'holywater', 'coffee', 'file55',
-    'fkey', 'tidecard', 'vkey', 'tongue', 'tongue_wet', 'knife', 'sardine', 'lantern', 'newspaper', 'brotherhood_charter', 'reserve_key', 'vasco_card', 'sanches_fragment', 'lyrics_sheet'];
-  window.FAIL_BY_CHAR = { lacerda: 'alan_fail_lacerda_item', ze: 'alan_fail_ze_item', abilio: 'alan_fail_abilio_item', ines: 'alan_fail_ines_item', rui: 'alan_fail_rui_item' };
+    'fkey', 'bkey', 'bkey2', 'ckey', 'tidecard', 'vkey', 'tongue', 'tongue_wet', 'knife', 'sardine', 'lantern', 'newspaper', 'brotherhood_charter', 'reserve_key', 'vasco_card', 'sanches_fragment', 'lyrics_sheet'];
+  window.FAIL_BY_CHAR = { lacerda: 'alan_fail_lacerda_item', ze: 'alan_fail_ze_item', abilio: 'alan_fail_abilio_item', ines: 'alan_fail_ines_item', rui: 'alan_fail_rui_item', ofelia: 'ofelia_prop' };
   S.ITEMS = {
     notebook: { name: 'Notebook', read: async () => { await S.readNotebook(); const h = S.ch5Hint(); if (h) await say(h); },
       look: async () => { await S.readNotebook(); const h = S.ch5Hint(); await S.posed('write', () => say(h || (F().vasco_thursday ? 'alan_two_numbers' : 'alan_look_notebook'))); } },
     sketch: { name: 'Sketch of the tile', look: 'alan_look_sketch' },
-    bunktile: { name: 'Blue tile', look: 'narr_look_bunktile', with: { tongue: () => S.breakTile(), sanches_fragment: () => say('alan_fragment_tile') } },
+    bunktile: { name: 'Blue tile', look: 'alan_look_bunktile', with: { tongue: () => S.breakTile(), sanches_fragment: () => say('alan_fragment_tile') } },
     coins: { name: () => F().coins === 1 ? 'One escudo coin' : `${F().coins || 0} escudo coins`, look: 'alan_look_coins' },
     key: { name: 'Small iron key', look: 'alan_look_key' },
     ledger: { name: () => F().genealogy_read ? "Grandfather's ledger (genealogy)" : F().decoded ? "Grandfather's ledger (decoded)" : "Grandfather's ledger",
@@ -284,12 +293,40 @@
     fkey: { name: "Key to Ferreira's shop", look: 'alan_look_fkey' },
     tidecard: { name: "Ferreira's tide card", look: () => S.readTideCard() },
     vkey: { name: 'Vitrine key', look: 'alan_look_vkey' },
-    bkey: { name: "Spare key: Prof. F. Bastos, Graça", icon: () => 'key', look: 'alan_spare_bastos' },
+    bkey: { name: "Spare key: Prof. F. Bastos, Graça", look: 'alan_spare_bastos' },
+    bkey2: { name: "Dona Ofélia's key: Prof. Bastos's door", look: 'alan_look_bkey2' },
     tongue: { name: () => F().blood ? 'Bell tongue (blooded)' : 'Bell tongue', icon: () => F().blood ? 'tongue_wet' : 'tongue',
       look: () => say(F().blood ? 'alan_look_tongue_wet' : 'alan_look_tongue') },
     knife: { name: "Zé's knife", look: 'alan_look_knife', with: { tongue: () => G.room && G.room.id === 'cistern' ? S.cutPalm() : say('alan_blood_later') } },
     sardine: { name: 'Sardine', look: 'alan_look_sardine' },
     lantern: { name: "Tomás's lantern", look: 'alan_look_lantern' },
+  };
+
+  // Everything carried can be looked at (the tab on its icon, or a right-click): what Alan thinks of it the first time,
+  // and always a vague word about what it might be for, never anything he doesn't know yet. The papers open first.
+  const USES = {
+    notebook: () => S.ch5Hint() ? null : 'alan_use_notebook', sketch: 'alan_use_sketch', bunktile: 'alan_use_bunktile', coins: 'alan_use_coins',
+    key: () => F().got_ledger ? 'alan_use_key2' : 'alan_use_key', magnifier: 'alan_use_magnifier', ginja: () => F().ginja === 2 ? 'alan_use_ginja' : 'alan_look_ginja_one',
+    ledger: () => F().genealogy_read ? 'alan_use_ledger3' : F().decoded ? 'alan_use_ledger2' : F().stone_read ? 'alan_use_ledger' : 'alan_use_ledger0', matches: () => F().visited_ferreira ? 'alan_use_matches' : 'alan_use_matches0',
+    glass: () => F().glassHoly ? 'alan_use_holywater' : F().ch >= 3 ? 'alan_use_glass' : 'alan_use_glass0', coffee: 'alan_use_coffee', file55: 'alan_use_file55', fkey: 'alan_use_fkey',
+    tidecard: () => F().genealogy_read ? 'alan_use_tidecard' : 'alan_use_tidecard0', vkey: 'alan_use_vkey', bkey: 'alan_use_bkey', bkey2: 'alan_use_bkey2', ckey: 'alan_use_ckey', tongue: () => F().blood ? 'alan_use_tongue_wet' : 'alan_use_tongue',
+    knife: () => F().finaleIntro ? 'alan_use_knife' : 'alan_use_knife0', sardine: 'alan_use_sardine', lantern: 'alan_use_lantern', newspaper: 'alan_use_newspaper', brotherhood_charter: 'alan_use_charter',
+    reserve_key: 'alan_toss_wait', vasco_card: 'alan_use_vasco_card', sanches_fragment: () => F().genealogy_read ? 'alan_use_fragment' : 'alan_use_fragment0', twin: 'alan_use_twin', lyrics_sheet: 'alan_use_lyrics',
+  };
+  const PAPERS = { ledger: () => S.readLedger(true), file55: () => S.readFile55(true), tidecard: () => S.readTideCard(true), newspaper: () => S.readPaper(), brotherhood_charter: () => S.readCharter(true), lyrics_sheet: () => S.readLyrics() };
+  S.inspectItems = function () { // (js/story/main.js, once every item is listed)
+    for (const id in USES) {
+      const it = S.ITEMS[id]; if (!it) continue;
+      const look = it.look, use = USES[id]; it.inspect = PAPERS[id] || id === 'notebook' ? 'Read' : 'Look';
+      it.look = async () => {
+        const hint = typeof use === 'function' ? use() : use, seen = F().looked_at || (F().looked_at = []), k = id + ':' + hint;
+        const again = seen.includes(k); if (!again) seen.push(k);
+        if (again && PAPERS[id]) await PAPERS[id]();
+        else if (id === 'notebook') { await S.readNotebook(); const h = S.ch5Hint(); if (h) await S.posed('write', () => say(h)); else if (!again) await S.posed('write', () => say(F().vasco_thursday ? 'alan_two_numbers' : 'alan_look_notebook')); }
+        else if (!again && look && look !== hint) await (typeof look === 'function' ? look() : say(look));
+        if (hint && !(hint === 'alan_look_ginja_one' && !again)) await say(hint);
+      };
+    }
   };
 
   // ---------------------------------------------------------------- helpers
@@ -304,6 +341,19 @@
     const p = G.player, want = G.has('lantern') && window.SPRITES.alan_lantern ? 'lantern' : null;
     if (p && p.set !== want && (!p.set || p.set === 'lantern')) p.set = want;
   };
+  S.tideToday = () => { if (F().tide_today_said) return; F().tide_today_said = true; return say('alan_tide_today'); }; // (the clock, the wall and the card all lead to it: said once)
+  // A question answered isn't offered again, in this talk or any later one (topics marked once; per room, kept in the save)
+  { const dialog = G.dialog, key = t => (G.room ? G.room.id : '') + ':' + (t.line || t.label);
+    G.dialog = topics => {
+      const asked = F().asked_topics || (F().asked_topics = []);
+      return dialog(topics.map(t => {
+        if (!t.once) return t;
+        const k = key(t), when = t.when, run = t.run;
+        return Object.defineProperties({}, { ...Object.getOwnPropertyDescriptors(t),
+          when: { value: () => !asked.includes(k) && (!when || when()), enumerable: true },
+          run: { value: async () => { if (!asked.includes(k)) asked.push(k); if (run) await run(); }, enumerable: true } });
+      }));
+    }; }
   S.once = (flag, fn) => async (...a) => { if (F()[flag]) return; F()[flag] = true; await fn(...a); };
   // ★ jokes: Inês scores them when she's in the room, never with the same line twice in a game (the ones used are
   // kept in the save); the cat, the kettle and the counter only in the shop. Out of lines: an eye-roll, no words.
@@ -350,19 +400,19 @@
 
   // ---------------------------------------------------------------- map
   // Pins light up as places are learned; finished places stay visitable.
+  const carmoOpen = () => F().ch >= 5 ? !!(F().ledger_found && (F().rui_called || !F().ines_plan) && F().amalia_night) : !!(F().ch2_done && F().ch <= 3);
   S.PINS = [
-    { id: 'street', x: 1060, y: 330, text: 'Alfama · Livraria Sanches', open: () => true },
+    { id: 'street', x: 1060, y: 330, text: 'Alfama · Livraria Sanches', open: () => !(F().ch >= 5 && carmoOpen()) }, // Chapter V: once the Carmo is open, nowhere else is
     { id: 'police', x: 560, y: 205, text: 'Polícia Judiciária', open: () => F().heard_machine && (F().ch || 1) <= 2 },
     { id: 'lavadouro', x: 1150, y: 415, text: 'Lavadouro do Alfama', open: () => F().drawer_open && (F().ch || 1) <= 4 },
     { id: 'ferreira', x: 600, y: 390, text: 'Relojoaria Ferreira · Baixa', open: () => F().drawer_open && (G.has('fkey') || F().ferreira_open) && (F().ch || 1) <= 3 && !S.ferreiraDone(),
       // shown but locked until Teixeira brings the key round
       waiting: () => F().drawer_open && !G.has('fkey') && !F().ferreira_open && (F().ch || 1) <= 3, waitText: 'Waiting for the key' },
-    { id: 'convent', x: 262, y: 318, text: () => F().ch >= 5 ? 'Convento do Carmo · midnight' : 'Convento do Carmo', open: () => (F().ch2_done && F().ch <= 3) || (F().ledger_found && (F().rui_called || !F().ines_plan)) },
-    { id: 'se_museum', x: 828, y: 352, text: 'Sé de Lisboa · museum', open: () => !!F().ines_plan || (F().ch === 3 && !!F().knows_twin) },
-    { id: 'se_tower', x: 870, y: 300, text: 'Sé de Lisboa · bell tower', open: () => F().decoded && F().ch <= 4,
-      go: () => F().ch === 3 && F().vasco_thursday && !F().vasco_cameo ? 'se_cloister' : 'se_tower' }, // Vasco is in the cloister on the way up
+    { id: 'convent', x: 262, y: 318, text: () => F().ch >= 5 ? 'Convento do Carmo · midnight' : 'Convento do Carmo', open: () => carmoOpen() },
+    // one place on the map: the museum, through it the cloister and the casting pit, and from there the stair up the tower
+    { id: 'se_museum', x: 828, y: 352, text: 'Sé de Lisboa', open: () => F().ch !== 5 && (!!F().ines_plan || (F().ch === 3 && !!F().knows_twin) || (!!F().decoded && F().ch <= 4)) }, // (not on the last night)
     { id: 'antiques', x: 410, y: 440, text: 'Antiguidades Lacerda · Chiado', open: () => F().decoded && !F().has_tongue && (F().chose_chiado || !F().decoded_v6) },
-    { id: 'bastos', x: 1010, y: 190, text: 'Graça · Prof. Bastos', open: () => !!F().bastos_known && (F().ch || 1) <= 3 },
+    { id: 'bastos', x: 1010, y: 190, text: 'Graça · Prof. Bastos', open: () => !!F().bastos_known && (F().ch || 1) <= 3, go: () => S.bastosGo() }, // the street, the landing, the flat (js/story/graca.js)
     { id: 'cais', x: 250, y: 585, text: 'Cais do Sodré', open: () => (F().genealogy_read || F().ch3_done) && F().ch === 4 },
   ];
 
@@ -373,7 +423,7 @@
     if (f.ch !== 3) return null;
     if (f.chose_chiado && !f.has_tongue) {
       if (!f.tongue_sketched) return 'antiques';
-      if (!f.knows_twin) return 'se_tower';
+      if (!f.knows_twin) return 'se_museum'; // (up the tower, through the museum and the cloister)
     }
     return null;
   };
@@ -395,6 +445,7 @@
     if (!f.heard_msg3) return 'alan_ch5_hint_machine';
     if (!f.rui_called) return 'alan_ch5_hint_rui';
     if (S.vascoCallDue && S.vascoCallDue()) return 'alan_ch5_hint_vasco';
+    if (!f.night_entered && !f.amalia_night) return 'alan_call_amalia_first';
     if (!f.night_entered) return 'alan_ch5_hint_carmo';
     if (!f.confessed) return 'alan_ch5_hint_tomas';
     return 'alan_ch5_hint_grate';
@@ -437,7 +488,7 @@
       return 'ines_hint_paper_4';
     }
     if (f.ch === 2 && f.heist_done && !f.knows_withdrawn && f.turnings_deduced) return 'ines_hint_rui_theft'; // B7: Rui's news about the Sé
-    if (f.ch === 2 && S.bastosKeyHere && S.bastosKeyHere() && !f.bastos_done) return f.bastos_known || has('bkey') ? 'ines_hint_bastos' : 'ines_hint_spares'; // Prof. Bastos's flat
+    if (f.ch === 2 && S.bastosKeyHere && S.bastosKeyHere() && !f.bastos_done) return S.ofeliaWaits() ? 'ines_hint_ofelia_shop' : f.bastos_known || has('bkey') ? 'ines_hint_bastos' : 'ines_hint_spares'; // Prof. Bastos's flat
     if (!f.decoded && f.ch2_done && S.needBells && S.needBells()) return f.charter_shown ? 'ines_hint_bells2' : 'ines_hint_bells';
     if (!f.decoded) return f.stone_washed ? (f.stone_read ? 'ines_hint_wheel' : 'ines_hint_mag') : (f.ch2_done ? (f.saw_stone ? 'ines_hint_stone' : 'ines_hint_convent') : 'ines_hint_convent');
     // (once Alan has chosen the Chiado, the map marks Lacerda's first: the hint follows the same thread)
@@ -448,29 +499,22 @@
       if (!has('twin')) return 'ines_hint_ask_vasco';
       return has('vkey') ? 'ines_hint_swap' : 'ines_hint_case';
     }
-    if (f.ch === 3 && f.bastos_known && !f.bastos_done) return 'ines_hint_bastos'; // Prof. Bastos's flat (js/story/bastos.js)
+    if (f.ch === 3 && f.bastos_known && !f.bastos_done) return S.ofeliaWaits() ? 'ines_hint_ofelia_shop' : 'ines_hint_bastos'; // Prof. Bastos's flat (js/story/bastos.js)
     return 'ines_hint_ch3_done';
   };
   // The banker's lamp switched off: the painting has it lit, so dim the green
   // shade, put out the bright opal underside, and let the bulb die with a flicker.
   S.lampOut = function (g) {
     const k = S.lampOffAt ? (performance.now() - S.lampOffAt) / 1000 : 9;
-    if (k < 0.45 && Math.sin(k * 60) > 0) return FX.glow(g, 180, 318, 70, '255,215,140', 0.25 * (1 - k / 0.45));
+    if (k < 0.45 && Math.sin(k * 60) > 0) return FX.glow(g, 171, 351, 50, '255,215,140', 0.25 * (1 - k / 0.45));
     g.save();
     g.beginPath();
-    g.moveTo(126, 316);
-    g.lineTo(132, 300);
-    g.lineTo(148, 291);
-    g.lineTo(212, 290);
-    g.lineTo(226, 297);
-    g.lineTo(234, 318);
-    g.lineTo(230, 324);
-    g.lineTo(128, 325);
+    g.moveTo(136, 344); g.lineTo(139, 337); g.lineTo(147, 330); g.lineTo(194, 327); g.lineTo(200, 331); g.lineTo(207, 346); g.lineTo(176, 351); g.lineTo(140, 351);
     g.closePath();
     g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(120,128,118)'; g.fill();
     g.globalCompositeOperation = 'source-over';
-    const u = g.createLinearGradient(0, 319, 0, 326); u.addColorStop(0, 'rgba(46,40,28,0.95)'); u.addColorStop(1, 'rgba(30,24,16,0.9)');
-    g.fillStyle = u; g.beginPath(); g.moveTo(129, 320); g.lineTo(229, 318); g.lineTo(231, 323); g.quadraticCurveTo(180, 327, 129, 325); g.closePath(); g.fill();
+    const u = g.createLinearGradient(0, 346, 0, 353); u.addColorStop(0, 'rgba(46,40,28,0.95)'); u.addColorStop(1, 'rgba(30,24,16,0.9)');
+    g.fillStyle = u; g.beginPath(); g.moveTo(141, 350); g.lineTo(206, 346.5); g.lineTo(190, 350.5); g.lineTo(177, 353.6); g.lineTo(150, 352.4); g.closePath(); g.fill();
     g.restore();
   };
 

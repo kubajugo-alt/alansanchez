@@ -1,0 +1,99 @@
+{
+ "char": "npc_guitar",
+ "fits": [
+  [
+   0.97,
+   1.405,
+   0,
+   40
+  ],
+  [
+   0.97,
+   1.405,
+   0,
+   40
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "npc_guitar_lu_du_talk_hand_a01",
+   "npc_guitar_lu_du_talk_hand_a02",
+   "npc_guitar_lu_du_talk_hand_a03",
+   "npc_guitar_lu_du_talk_hand_a04",
+   "npc_guitar_lu_du_talk_hand_a05",
+   "npc_guitar_lu_du_talk_hand_a06",
+   "npc_guitar_lu_du_talk_hand_a07",
+   "npc_guitar_lu_du_talk_hand_a08"
+  ]
+ ],
+ "meta": {
+  "npc_guitar_lu_du_talk_hand_a01": {
+   "w": 387,
+   "hh": 763,
+   "h": 760.0,
+   "ax": 166.8,
+   "fy": 759.5,
+   "top": 3.0
+  },
+  "npc_guitar_lu_du_talk_hand_a02": {
+   "w": 386,
+   "hh": 760,
+   "h": 760.0,
+   "ax": 167.6,
+   "fy": 758.0,
+   "top": 3.0
+  },
+  "npc_guitar_lu_du_talk_hand_a03": {
+   "w": 384,
+   "hh": 761,
+   "h": 760.0,
+   "ax": 166.9,
+   "fy": 760.2,
+   "top": 3.0
+  },
+  "npc_guitar_lu_du_talk_hand_a04": {
+   "w": 383,
+   "hh": 764,
+   "h": 760.0,
+   "ax": 166.9,
+   "fy": 763.2,
+   "top": 3.0
+  },
+  "npc_guitar_lu_du_talk_hand_a05": {
+   "w": 383,
+   "hh": 767,
+   "h": 760.0,
+   "ax": 166.9,
+   "fy": 766.2,
+   "top": 3.0
+  },
+  "npc_guitar_lu_du_talk_hand_a06": {
+   "w": 403,
+   "hh": 769,
+   "h": 760.0,
+   "ax": 187.3,
+   "fy": 767.7,
+   "top": 3.0
+  },
+  "npc_guitar_lu_du_talk_hand_a07": {
+   "w": 427,
+   "hh": 771,
+   "h": 760.0,
+   "ax": 211.3,
+   "fy": 770.0,
+   "top": 3.0
+  },
+  "npc_guitar_lu_du_talk_hand_a08": {
+   "w": 445,
+   "hh": 772,
+   "h": 760.0,
+   "ax": 230.9,
+   "fy": 771.4,
+   "top": 3.0
+  }
+ }
+}

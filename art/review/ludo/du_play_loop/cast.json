@@ -1,0 +1,171 @@
+{
+ "char": "npc_guitar",
+ "fits": [
+  [
+   0.928,
+   1.411,
+   12,
+   -8
+  ],
+  [
+   0.928,
+   1.411,
+   12,
+   -8
+  ]
+ ],
+ "at": [
+  0,
+  36
+ ],
+ "segs": [
+  [
+   "npc_guitar_lu_du_play_loop_a01",
+   "npc_guitar_lu_du_play_loop_a02",
+   "npc_guitar_lu_du_play_loop_a03",
+   "npc_guitar_lu_du_play_loop_a04",
+   "npc_guitar_lu_du_play_loop_a05",
+   "npc_guitar_lu_du_play_loop_a06",
+   "npc_guitar_lu_du_play_loop_a07",
+   "npc_guitar_lu_du_play_loop_a08",
+   "npc_guitar_lu_du_play_loop_a09",
+   "npc_guitar_lu_du_play_loop_a10",
+   "npc_guitar_lu_du_play_loop_a11",
+   "npc_guitar_lu_du_play_loop_a12",
+   "npc_guitar_lu_du_play_loop_a13",
+   "npc_guitar_lu_du_play_loop_a14",
+   "npc_guitar_lu_du_play_loop_a15",
+   "npc_guitar_lu_du_play_loop_a16"
+  ]
+ ],
+ "meta": {
+  "npc_guitar_lu_du_play_loop_a01": {
+   "w": 361,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 172.8,
+   "fy": 763.8,
+   "top": 3.0
+  },
+  "npc_guitar_lu_du_play_loop_a02": {
+   "w": 361,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 173.6,
+   "fy": 763.8,
+   "top": 3.0
+  },
+  "npc_guitar_lu_du_play_loop_a03": {
+   "w": 360,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 173.6,
+   "fy": 763.8,
+   "top": 3.0
+  },
+  "npc_guitar_lu_du_play_loop_a04": {
+   "w": 360,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 173.6,
+   "fy": 763.8,
+   "top": 3.0
+  },
+  "npc_guitar_lu_du_play_loop_a05": {
+   "w": 361,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 173.6,
+   "fy": 763.1,
+   "top": 3.0
+  },
+  "npc_guitar_lu_du_play_loop_a06": {
+   "w": 361,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 172.8,
+   "fy": 763.1,
+   "top": 3.0
+  },
+  "npc_guitar_lu_du_play_loop_a07": {
+   "w": 362,
+   "hh": 769,
+   "h": 760.0,
+   "ax": 172.8,
+   "fy": 762.3,
+   "top": 3.0
+  },
+  "npc_guitar_lu_du_play_loop_a08": {
+   "w": 363,
+   "hh": 768,
+   "h": 760.0,
+   "ax": 172.8,
+   "fy": 761.6,
+   "top": 3.0
+  },
+  "npc_guitar_lu_du_play_loop_a09": {
+   "w": 365,
+   "hh": 768,
+   "h": 760.0,
+   "ax": 172.8,
+   "fy": 761.6,
+   "top": 3.0
+  },
+  "npc_guitar_lu_du_play_loop_a10": {
+   "w": 365,
+   "hh": 768,
+   "h": 760.0,
+   "ax": 172.8,
+   "fy": 761.6,
+   "top": 3.0
+  },
+  "npc_guitar_lu_du_play_loop_a11": {
+   "w": 366,
+   "hh": 769,
+   "h": 760.0,
+   "ax": 172.8,
+   "fy": 762.3,
+   "top": 3.0
+  },
+  "npc_guitar_lu_du_play_loop_a12": {
+   "w": 365,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 172.8,
+   "fy": 763.1,
+   "top": 3.0
+  },
+  "npc_guitar_lu_du_play_loop_a13": {
+   "w": 364,
+   "hh": 771,
+   "h": 760.0,
+   "ax": 172.8,
+   "fy": 764.6,
+   "top": 3.0
+  },
+  "npc_guitar_lu_du_play_loop_a14": {
+   "w": 364,
+   "hh": 772,
+   "h": 760.0,
+   "ax": 172.8,
+   "fy": 765.3,
+   "top": 3.0
+  },
+  "npc_guitar_lu_du_play_loop_a15": {
+   "w": 364,
+   "hh": 772,
+   "h": 760.0,
+   "ax": 172.8,
+   "fy": 765.3,
+   "top": 3.0
+  },
+  "npc_guitar_lu_du_play_loop_a16": {
+   "w": 364,
+   "hh": 773,
+   "h": 760.0,
+   "ax": 172.8,
+   "fy": 766.1,
+   "top": 3.0
+  }
+ }
+}

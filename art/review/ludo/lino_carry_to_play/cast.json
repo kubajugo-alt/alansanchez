@@ -1,0 +1,117 @@
+{
+ "char": "npc_lino",
+ "fits": [
+  [
+   0.933,
+   1.295,
+   14,
+   62
+  ],
+  [
+   0.933,
+   1.295,
+   14,
+   62
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "npc_lino_lu_lino_carry_to_play_a01",
+   "npc_lino_lu_lino_carry_to_play_a02",
+   "npc_lino_lu_lino_carry_to_play_a03",
+   "npc_lino_lu_lino_carry_to_play_a04",
+   "npc_lino_lu_lino_carry_to_play_a05",
+   "npc_lino_lu_lino_carry_to_play_a06",
+   "npc_lino_lu_lino_carry_to_play_a07",
+   "npc_lino_lu_lino_carry_to_play_a08",
+   "npc_lino_lu_lino_carry_to_play_a09",
+   "npc_lino_lu_lino_carry_to_play_a10"
+  ]
+ ],
+ "meta": {
+  "npc_lino_lu_lino_carry_to_play_a01": {
+   "w": 385,
+   "hh": 828,
+   "h": 760.0,
+   "ax": 240.0,
+   "fy": 821.8,
+   "top": 3.3
+  },
+  "npc_lino_lu_lino_carry_to_play_a02": {
+   "w": 348,
+   "hh": 838,
+   "h": 760.0,
+   "ax": 187.0,
+   "fy": 830.7,
+   "top": 3.3
+  },
+  "npc_lino_lu_lino_carry_to_play_a03": {
+   "w": 280,
+   "hh": 842,
+   "h": 760.0,
+   "ax": 114.5,
+   "fy": 834.7,
+   "top": 3.3
+  },
+  "npc_lino_lu_lino_carry_to_play_a04": {
+   "w": 266,
+   "hh": 835,
+   "h": 760.0,
+   "ax": 107.2,
+   "fy": 829.0,
+   "top": 3.3
+  },
+  "npc_lino_lu_lino_carry_to_play_a05": {
+   "w": 283,
+   "hh": 819,
+   "h": 760.0,
+   "ax": 103.1,
+   "fy": 812.7,
+   "top": 3.3
+  },
+  "npc_lino_lu_lino_carry_to_play_a06": {
+   "w": 347,
+   "hh": 798,
+   "h": 760.0,
+   "ax": 127.6,
+   "fy": 791.4,
+   "top": 3.3
+  },
+  "npc_lino_lu_lino_carry_to_play_a07": {
+   "w": 390,
+   "hh": 768,
+   "h": 760.0,
+   "ax": 145.5,
+   "fy": 765.3,
+   "top": 3.3
+  },
+  "npc_lino_lu_lino_carry_to_play_a08": {
+   "w": 434,
+   "hh": 751,
+   "h": 760.0,
+   "ax": 178.9,
+   "fy": 757.1,
+   "top": 3.3
+  },
+  "npc_lino_lu_lino_carry_to_play_a09": {
+   "w": 447,
+   "hh": 751,
+   "h": 760.0,
+   "ax": 197.7,
+   "fy": 756.3,
+   "top": 3.3
+  },
+  "npc_lino_lu_lino_carry_to_play_a10": {
+   "w": 446,
+   "hh": 751,
+   "h": 760.0,
+   "ax": 218.9,
+   "fy": 755.4,
+   "top": 3.3
+  }
+ }
+}

@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `afd3b72c` (Netlify `6af51495ae15791d2f9aa5ef`, entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-107; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-118; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -26,7 +26,7 @@ them without checking the code and the user.
 - **Stills:** the 26 oil paintings repainted in the cartoon style the user chose (entry 12); 39 stills at 1536x864
   for sharp zooms (entry 15). Title screen and the five puzzle close-ups unchanged, by the user's rule.
 - **Rooms:** small moving details in all 20 rooms drawn over the paintings (entry 21), and cut-out moving parts
-  (lanterns, lamps, the street sign, the moored boats; entry 22). No room painting changed.
+  (lanterns, lamps, the street sign, the moored boats; entry 22). No room painting changed (single objects in five were, entry 115).
 - **Speed:** slow devices drop the warp and parallax by themselves; `?fps` shows a readout (entry 20).
 - **Added 21-22 Oct (entries 40-47):** the bath and Duarte's upstairs scene repainted; the sound pass (docs/SOUND.md);
   talking and blinking for the 70 new frames (Alan's 58, Duarte's 12); every frame change dissolves and every frame
@@ -34,7 +34,8 @@ them without checking the code and the user.
   Lacerda (robe), the washerwoman in black, Rui, Vasco, Zé and Abílio (Abílio's `shout1` colour-corrected too); the
   bench man and the two card players each repainted on one fixed bench / table so the furniture no longer jumps when
   their frames swap (entry 46). `?bath=old`, `?duarte=old`, `?sound=old` still bring back the old versions.
-- **The shop keeps its original painting** (entry 47: three redraw attempts, the user said "keep the original one").
+- **The shop keeps its original painting** (entry 47: three redraw attempts, the user said "keep the original one"); its
+  objects and shelf books were brought to scale in entry 115.
 - **Loading:** images stream in behind the title, and rooms and paintings wait only for their own art (entry 51).
   Saves, input locks, GL context loss and touch examine made robust (entry 50).
 
@@ -1227,7 +1228,7 @@ session lived in the session's scratchpad and are gone; everything that matters 
      he died in bed in his siesta, as Rui's recorded lines say, so the last reel is hidden in Iemanjá's boat instead
      of the bed, and his last tape ends "now I am going to lie down. Only for a minute." The recorder close-up
      (`art/closeups/close_recorder.jpg`, 1536x864, MAHYwwEQlyI; the user: "we will need the close up of the tape
-     recorder for the recording riddle"). Eight object pictures (`art/closeups/bastos/*.jpg`, 400 px; Matsya and the
+     recorder for the recording riddle"). Eight object pictures (`art/closeups/bastos/*.jpg`, 400 px; since entry 115 cut-outs, `*.webp`; Matsya and the
      Iemanjá boat redone on the user's word; the first Gran Canaria idol was refused by Canva's filter and reworded).
      Full-size exports through pages 97-100 of the scratch design DAHYZ-SDzRE (it is at Canva's 100-page limit:
      reuse those pages with update_fill).
@@ -1799,7 +1800,8 @@ session lived in the session's scratchpad and are gone; everything that matters 
      none added (asked the user).
    - **Fix 2, the sea-monster azulejo** (`fix('monster')`): a Canva-painted 4x3 panel of a sea monster holding a bell
      (art/review/fixes/sea_monster_panel.jpg); scripts/street_monster.py turns the bell cobalt and maps its white and blue
-     onto the facade's tiles, day and night -> art/layers/street_monster(_night).webp at the hotspot [300,230,120,90].
+     onto the facade's tiles, day and night -> art/layers/street_monster(_night).webp at the hotspot [300,230,120,90]. (Script and layers gone since
+     entry 115: the panel is in the street painting itself.)
    - **Fix 3, Tomás at 51**: three Canva candidates from his standing sprite (A greying, B spectacles, C bearded),
      waiting for the user's pick before the 8 frames are redrawn.
    - **Checked:** in Chromium at pixel ratio 2, Ferreira lit and the street, with and without `?fixes`, no page
@@ -1945,6 +1947,221 @@ session lived in the session's scratchpad and are gone; everything that matters 
        stuck in "new" and was skipped, as in entry 100. Live: page 200, `/.env` 404; every painting, still and layer, Tomás's
        frames, the changed js and offline.json byte-equal; live smoke bench, tr3, shopjobs pass. Game II deployed the day after (its 170).
      - Don't run `build-manifest.mjs` in the middle of a merge: git lists a conflicted file three times, so offline.json does too.
+108. **The scene list for the one-by-one review** (2026-12-23, the user: "let's list all the scenes in all the rooms, as we will be
+     reviewing and making amendments in them one by one"). `docs/scene_review.md`: every scene of Game I, numbered, by room, with its
+     chapter, whether it always plays, a live `?scene=` preview where one exists, and a status column. Keep the numbers fixed; put
+     agreed changes under the room's table. Built from the rooms' code, `docs/STORY.md`, the steps of `scripts/tests/play.mjs` and
+     `PREVIEW` in `js/story/main.js` (all used but `cop`, the same flirt as `copguard`). No game file changed; nothing deployed.
+109. **The room-by-room review** (2026-12-23, the user: "create an agent for each room that will review each scene in it"). Review only:
+     no game file changed. One agent per room (and one for the opening, transitions, epilogue and documents) filmed the scenes in real time
+     and reported 321 findings: 56 serious, 148 medium, 117 small; 72 need new art, 4 of them serious (scenes 43, 93, 101, 115). All with cause and fix in
+     `docs/scene_review_findings.md`, by room. The serious ones were checked against their film frames or the code. New tools:
+     `scripts/tests/film.mjs` (films a scene with a log of positions, facing and frames) and `scripts/tests/film_sheet.py` (contact sheets).
+     Not judged: smoothness (9-14 fps on this machine), sound, phones. Fixes wait for the user's approval.
+
+110. **The 52 serious findings fixed** (2026-12-23, the user: "Fix the 52 serious ones": the ones of entry 109 that need no new art; 43, 93's
+   blow, 101's strike and 115's phone wait for art). Not deployed. Status per scene: `docs/scene_review.md`. The room paintings are unchanged.
+   - **Where people stand and face:** Rui's, Lino's, Rosa's, Celeste's (quay) and the display case's spots; the ex-votos; the family tree; after the pit
+     (`S.vascoOut`), the fragment, "Not here"; Zé and Alan after the fling; Inês's ropes; Alan at the boat's rail (walk area, `PULL_AT`); the shelf
+     scene upstairs (`pair()` loads its painting first). `facesLeft` was wrong on ten frames of Rui, Abílio and Lacerda (`js/sprites.js`,
+     `scripts/matte.py`); their morph pairs were rebuilt.
+   - **Cut-outs:** the pit's rim (`clipY` on an actor), Abílio's stool, the footboard in front of Alan in the bed (an occluder of `ROOMS.bedroom`),
+     the cistern bell and the plate behind it (`art/layers/cistern_bell.webp`, `cistern_plate.webp`), holes in Alan's shirt (`alan_coffees`).
+   - **Paintings missing at the moment they are needed:** the bath, Zé on deck, Father Tomás kneeling. Engine: `evict()` keeps the frames of everyone
+     who can appear in the room, and an actor whose next frame isn't loaded keeps the one he has.
+   - **Effects:** the tram (its painting is fetched, it moves by the clock, its click area goes with it, a night tint); the bath's splash
+     (`S.bathSplashAt`; the cistern's had overwritten it) and water; Ferreira's darkness on its own canvas; the tile's shards settle; the water arms;
+     the tenth morning is clear, with Inês there.
+   - **Alan's lantern** stays in his hand: side views only, and his reach stops at `alan_lu_lantern_reach_a07` (`js/story/main.js`).
+   - **Reading:** captions show over black (`index.html`), the charter and the notebook's Bell and Sea run on to further pages (`S.listPages`), the
+     engraved name fits the bell, Lesson one can't be skipped by the last reel, map pin and Hammer spots.
+   - **Not settled in the review, looked at on film:** 28 was real and is fixed as described below; 50's captions were missing and show now; 61's
+     glints were real and are clipped to the water.
+   - **Checked:** every changed scene filmed again (`film.mjs`) beside its earlier film; the whole game played to the end (`play.mjs`: won, 148 steps), smoke all
+     43 pass, validator 0 errors, unit 69/69 in both games. Not deployed.
+
+111. **No light on the characters, no expressions on Alan** (2026-12-23, the user: "remove ... the light effects on the characters - they make them look
+   flat", "I don't like Alan's face expressions, I'd rather keep it to sprites we have, without changing his face. Just keep his blinking and talking
+   the way he normally did"). Standing rule from now on, Game I (the expressions; the light went back on, below):
+   - `window.FIGURE_LIGHT = false` in `js/game.js`: `Actor.draw` lays no room colour, light, rim or haze on a figure; they are drawn as painted.
+     Kept: the shadow on the floor, the shade where someone stands behind a counter, and the whole picture's grade (night stays night). Game II
+     doesn't set it, so it is lit as before (`js/engine/actor.js` synced).
+   - `js/story/emotions.js`, the `emo` sets in `js/faces.js` and the 94 `art/faces/*_emo_*` patches removed (entry 88 undone; in git before this).
+     His lip-sync and blinks are the sets he had before them, untouched. `js/engine/faces.js` still knows emotions, for Game II.
+   - **Checked:** 14 rooms side by side with and without the light, night rooms too; a line that used to carry an expression, spoken: only his
+     mouth shapes and eyelids are drawn, no errors or missing files; validator 0 errors, unit 69/69.
+   - **Changed the same day** (the user: "ok, keep the light effects, only remove alan's expressions"): the light on the characters is back exactly as
+     it was (`FIGURE_LIGHT` gone from `js/game.js` and `actor.js`). What stands: no expressions on Alan's face, only his sprites, his blinks and
+     his lip-sync. Never deployed in between.
+
+112. **The cast's missing movement** (2026-12-23, the user: "create an agent for each character of the game and analyse their scenes ... either missing
+   sprites for realistic movement, or ... missing animations connecting different sprites - use ludo to create whatever is missing"). **In progress, not
+   deployed, waiting for the user's look.** 132 gaps found, character by character.
+   - **Paintings made (19, Higgsfield, 19 credits):** Alan `ring_ready`, `strike`, `strike_low`; Vasco `climb_k1..k3`, `coffee`, `coffee_sip`; Celeste
+     `wring_full`, `basket_talk`; Teixeira `visit_key`, `phone_door_blush`; Tomás `night_talk2`, `night_empty`; Abílio `read_pad`; Lacerda `pair_lacerda_grab`;
+     Zé `climb` (not used); `npc_washer1_shock`, `npc_fish_b`. **Five replace paintings that were in the game** (`npc_phone_door_blush`, `vasco_coffee`,
+     `vasco_coffee_sip`, `npc_washer1_shock`, `npc_fish_b`), so they need the user's yes.
+   - **Repairs to existing paintings:** Teixeira's trousers in one navy (`scripts/cop_navy.py`: `cop_visit_talk`, `pair_cop_chest`, `pair_cop_arm` and the
+     `pair_lu_cop_in_*` frames); a hole in Vasco's shirt (`vasco_talk`) and collar (`vasco_pass2`); white scraps in the mender's net (`npc_mender1*`).
+   - **Animation runs (Ludo.ai):** 77 in `scripts/ludo_cast.json` and `ludo_cast2.json`; keyframes on one canvas by `scripts/ludo_compose.py`; settings and
+     wiring per run in `scripts/cast_plan.py`; `scripts/cast_fit.py fit` / `install` writes the frames, `js/sprites.js` and `js/story/cast.js`, which
+     `S.applyCast()` (`main.js`) puts in. Without that script tag the game plays with its paintings only. A run the budget skips or a stop cuts off goes on
+     where it was: run the same `batch` again. 76 wirings in, about 790 frames, 36 MB. Looked at and left out (`off` or a note in `cast_plan.py`): `du_visit_gesture`,
+     `celeste_sheet_down`, `lac_talk_hand`, `mender1_mend` (faces, the sheet or the crate go wrong on the way),
+     `lino_walk_cycle`, `lino_carry_cycle` (uneven steps), `cards_turn_to_listen` (one usable frame). All runs are back; Ludo has 21.91 credits left.
+   - **Story wiring:** Rui walks out by himself; the cat leaps and walks to the radiator and to the sardine; Lino comes round the bar; the blow
+     with the clapper (`S.swing`: ready, back, strike; on the tile bent low); Celeste wrings and talks where she stands; Tomás's hands empty after the
+     lantern; Vasco climbs out of the pit like Alan (`S.climbOut`); Duarte plays on through the song; the lunge and the tug (`ch5.js`).
+   - **Tests:** `scripts/tests/smoke.mjs` opens two scenes at a time (`JOBS=1`: one by one).
+
+113. **Lip-sync for everybody, every sentence** (2026-12-23, the user: "Make sure that every character has a lip sync ... I'd review them all, at every
+   sentence"). Not deployed. Seventeen people had no mouth shapes at all (Amália, Rui, Tomás, Lacerda, Celeste, Zé, Abílio, Lino, the card players, the
+   fishwife, the menders, the nun, the washerwomen, the woman with the washing, the man on the bench); Teixeira, Duarte, Inês and Vasco lacked them in some
+   paintings, and none of the Ludo runs had any.
+   - **Mouths:** one chart per person (six shapes, half and closed eyes, Higgsfield, 17 credits; `scripts/mouth_grid.py`, `art/review/mouths/`), laid on every
+     painting and run frame he can talk in (`scripts/mouth_carry.py <char>`: landmarks, then the face lined up; a bad fit is left out and printed).
+     Paintings with a wide open mouth close their own instead (`scripts/mouth_own.py`). `scripts/mouth_sheet.py` shows the sets. Adding frames for a
+     character: `FACE_CHAR=<c> python3 scripts/face_kit.py find`, then `mouth_carry.py <c>`, then the manifest.
+   - **Engine** (synced to Game II, its entry 172): a speaker's mouths are asked for before his line starts (`wantFaces`), so the first word moves them too;
+     a talk loop uses only the paintings whose mouth moves.
+   - **Story:** what Vasco says laughing he says in `vasco_amused` (`se.js`): in the painted laugh his hand is over his mouth.
+   - **Two timings were missing** (`fish_after_first`, `ze_talk_bunk`).
+   - **Kept without:** a hand, a cup or a paper over the mouth, a turned back, the kisses, sleep, and Alan's bath paintings (his grin stays).
+   - **Tests:** `scripts/tests/lipsync_live.mjs` (everybody on stage saying every line he has, counting the shapes drawn), `lipsync_frames.mjs` (paintings
+     without a set), `AUDIT=<file>` on `smoke.mjs`/`play.mjs` with `lipsync_audit.mjs` (what was really on screen at each line).
+   - **Checked:** `lipsync_live.mjs`: 23 speakers, all 1230 lines move the mouth (Bastos's 10 are a recording, nobody on screen); playthrough won, 148 steps; smoke 43 scenes
+     of Game I and all of Game II pass; validator 0 errors, unit tests 69/69; Amália and Teixeira filmed with their recordings running.
+114. **Duarte's new song, and both singers' mouths** (2026-12-23, the user sent the recording and its words: "we need to replace duarte's song with this one").
+   Not deployed. "Rima para Livreiro" (3:00) takes the place of "Meu Lindo Guarda-Livros" in `S.duarteSong` (`visits.js`): the title card, new English captions
+   timed from the recording (`docs/MUSIC.md`), -23 LUFS like the rest; the old files are gone (git has them). The lyrics sheet Duarte gives him is Amália's
+   fado, as in the book, and stays.
+   - **Singing mouths:** a recorded song moved nobody's lips. `scripts/song_cues.py` makes `js/songcues.js` from the sung words; `actor.sings = {el, cues}` drives
+     the mouth (`js/engine/faces.js`, synced to Game II). Amália's `sing3`-`sing5` got mouths of their own (`mouth_own.py`); with the recording she uses the
+     `amalia_sing4` painting, not its Ludo run, whose lips move at random.
+   - **Checked** with `scripts/tests/song_live.mjs` (both songs, real time).
+115. **Six checks by agents, and their fixes** (2026-12-23, the user asked for one agent each: Alan facing whom he talks to; the others facing him; nobody
+   changing direction between poses; no clothed sprite between poses in the bath and love scenes, no flicker; Duarte's and Teixeira's paths in the bookshop;
+   no sound or phrase twice). Not deployed.
+   - **Duarte's goodbye** is "Bring coffee!" (the user: "Shorten the goodbye"): `guitar_after_1` cut at 1.3 s.
+   - **Direction between poses:** Inês turned her head away from her listener before each line (`ines_talk_a`, off: `ines_talk_b` reversed serves both ways), swung
+     the wrong way at the start of a turn (its first four frames are out), and snapped from profile to front after a walk (`walkStop`/`walkStart` go through her
+     front); spoken to while reading, she comes round by `ines` (`via`, main.js). `facesLeft` on the paintings that look left: Vasco's kneel, trowel and coffee
+     (his sip run's `cast.json` too), Inês's kettle. Out of the loops: `lacerda_idle2`, `npc_washer1_laugh`, `guitar_visit` while he talks. Shorter runs: Lino's
+     offer, the robe's command and surge, the bath's kick (`candidates.json`).
+   - **The bookshop's floor:** both visitors walked through the counter every time they came in or left, and Alan stood in it in `duarteInes`. The way in and out is now
+     along the bottom of the frame, round the counter's corner (`DOOR_WAY`, `comeIn`, `goOut`, `along2` in `visits.js`); Alan leaves the bedroom clear of the bookcase; Inês
+     walks to the kettle before she steams the pages. (NPC `walkTo` goes straight when one end is off the floor: give it points.)
+   - **Doors that open** (`js/story/doors.js`, new; `S.DOORS`): the painted leaf turns on its hinges, cut from the painting itself, with a small picture of
+     what lies behind it (`art/layers/door_*.webp`, `scripts/door_views.py`). The shop, the police office, the bookshop and the tavern from the street, Ferreira's, the
+     museum's reserve, and the hatch of the *Maria Fé*. Alan, Rui, Teixeira and Duarte go in and out by them (`S.leaveBy`, `S.comeInBy`; `DOOR_WAY` above is now
+     `S.DOORS.shop`); a double-click still goes straight through. On the street the bookshop is entered by its own green door; the brown one is "House door".
+   - **Everything carried can be looked at** (`S.inspectItems`, `USES`, core.js): a Look or Read tab on every icon; Alan's own remark the first time, and always a
+     vague word about the use (36 new `alan_use_*` lines, voiced); some change with the story. The papers open again to be read.
+   - **Nothing said twice:** an answered question isn't offered again, in this talk or a later one (`F().asked_topics`); `S.tideToday`, Duarte's second wink,
+     Teixeira's blush, Rosa and Zé answer once; sounds that doubled one another removed; the cistern's hints wait three times longer before the same words.
+   - **Chapter V gates:** the shop door stays shut until message 3, Rui and (with the card and the Thursday) Vasco. The tram stop holds him until he has seen
+     Amália (`alan_call_amalia_first`, new). Then the Carmo opens on the map (`carmoOpen`) and the Alfama closes.
+     **Open:** the Sé's pin has no chapter limit (`ines_plan` alone opens it), so it is still lit beside the Carmo in Chapter V.
+   - **The Sé is one pin,** the museum: cloister and pit through it, the tower by the cloister's stair, and down again to the cloister (`se_tower` no longer leads to the
+     map). Once the ledger is decoded the chain is gone from the stair (`se_stair_open.webp`, `_morning`) and the look says so (`narr_look_stair_open`, new).
+   - **Inês in one place:** `S.inesGone` keeps her out of the shop while she is at the Sé, walking home from it, or at Bastos's flat (until his last tape).
+   - **Rui at the Carmo** speaks only when spoken to (`rui_nothing` no longer follows the lantern).
+   - **Objects in the room paintings** (`scripts/room_objects.py`: only the outlined patch changes; `art/bg` and `art/bg2x`): the police typewriter turned to its
+     typist; a smaller till facing the shopkeeper; an open public telephone on the quay for the red box (hotspot "Public telephone", occluder, `narr_look_phonebox` rewritten
+     and recorded; while Alan rings, `cais_hook.webp` takes the receiver off its hook and a cord runs to his ear); a smaller music box on Lacerda's shelf; the sea-monster
+     panel in the bookshop's wall, day and night (`street_monster.py`, its two layers and `fix('monster')` gone). The police desk phone has two states: as painted, on
+     its cradle; `police_cradle.webp`, receiver lifted, while Teixeira is on duty.
+   - **Lacerda and the music box:** he comes back with the key, goes to the shelf and winds the box there (`lacerda_wind` repainted: bent over, a small key in
+     his fingers); he no longer holds a box of his own.
+   - **The weeping stone** is one design throughout: the bell under a crust of salt by day (`convent_stone_salt.webp`), washed (`convent_stone.webp`), and washed at
+     night (`convent_stone_night.webp`). Before, unwashed or at night, the painting's coat of arms showed.
+   - **Paintings:** new `still_bookshop` for `narr_intro_3`; repainted or corrected: the widows in the cistern (`still_fado_cistern`), Maria's bed (`still_tr1_maria`), the reserve
+     (`still_se_reserve`, now a store and not the museum), the phone call (`still_phone`: one receiver, a smaller till), the epilogue's shop (`still_shop_after`: no tongue on
+     the counter; `narr_epi_shop2` shortened to match and recorded), Lacerda's tagged clocks and the shelf (`close_clocks`, `still_shelf`: the hands at the story's times,
+     `scripts/clock_hands.py`). The tongue's two icons redrawn.
+   - **Bastos's bookshelf close-up is painted** (`#bshelf`, `bastos.js`, `style.css`): a bookcase with eight bound books (`bookcase.webp`, 1600x875, laid out on
+     1920x1050), motif and title drawn on each spine's paper label, spines that light up when pointed at or picked; the eight objects cut out on a tray under it
+     (`tray.webp`), each going up over its book once matched. The old square pictures (`*.jpg`) are gone; the puzzle is the same. The tide jewels' motif redrawn.
+   - **The tape recorder:** in the threading close-up the reels are painted (`reel_l`, `reel_re`, `reel_r.webp`) and the tape runs in two stages, to the head and to the
+     take-up reel. While a tape plays the reels turn as a film (Higgsfield, from the painting itself): `art/video/reels.mp4` / `.webm`, a loop of 108 frames at 24 a
+     second (4.5 s; its last ten dissolve into the ones before the first), 768x448, laid over reels, tape and meter through a feathered mask (`reels_mask.png`,
+     `S.SEA.reels`), fetched when the recorder is opened (`S.seaLoad`). `close_recorder_reels.jpg` is now the film's own still, in the old painting's colours, so nothing
+     jumps when it starts. Until the film can play, or without video, the painted reels are turned by code as before. `scripts/water/reel_loop.py` records how it was made; its sources
+     aren't in the repository.
+   - **The bookshop's objects at real proportions:** the banker's lamp from about 70 cm to about 45, the newspaper and the answering machine, and
+     the shelf books smaller and more numerous (more shelves); the telephone and the magnifier keep the size they had, near enough. New composite in `art/bg` and `art/bg2x` for `shop`, `shop_nomag`, `shop_drawer`, `shop_drawer_nomag`, `shop_night`; the
+     room itself is unchanged. Moved to match: the lamp's light and glow, the moth, the lamp switched off (`S.lampOut`), the hotspots, the counter's occluder, the street
+     door's clip, the machine's red light, and Pessoa's place on the machine. No script makes this composite: `room_objects.py` run again for the till would bring the old
+     sizes back. The stills of the shop (`still_shop_after`, `still_phone`) still show the larger lamp and books.
+   - **Left to do:** `css/style.css` is a shared file and differs from Game II's copy (the validator's one error): `node scripts/sync-engine.mjs --from game1`.
+     `alan_tide_card` is no longer used.
+   - **The final scene's water** (the user: "try to make it look better, more realistic ... satisfying to an art director"; then "the ripple in the finale look cheap"). Filmed with Higgsfield (six films, one remade; about 245 credits, the reels 80 more), cut by `scripts/water/` (its README says how).
+     - The pool (`art/video/cistern.*`, 124 frames) and the flood over the floor (`flood.*`, 80 frames, from a new painting of the hall under water) are loops of the painting itself. The flood follows the old levels: it lies under the figures, thins at its shore, climbs the big pillar's plinth, and a patch of it goes over the feet of whoever stands in it (`S.drawFlood`, `S.drawWading`).
+     - The living water: arms, the breaking wave, the whirlpool and the splash are films on black keyed to sheets (`art/layers/film_*.webp`), played by the same moves as before (`S.living`, `filmPart`; the drawn water stays as the fallback until they load). The arms' bright edges are cut down so they read as water, not glass, and their feet sink into the dark.
+     - The rings are no longer drawn: `js/story/swell.js` (WebGL) bends the picture of the water by real wave trains, so the torches' and the bell's light break on the crests; the note in the air bends the hall the same way, faintly. Kept off the walkway, the platform and the pillars. Drops, the bell's blows, the splash, the arms and Inês afloat all send waves. On a computer too slow for it, half as fine, then the old rings at a fraction of their strength.
+     - A loop returning to its start used to show the old water for a frame or two: the last frame is held (`S.seaFrame`).
+   - **The museum's model ship** stood through its glass lid (the user saw it): the ship repainted smaller inside the case (Canva), only the inside of the case and the strip of wall over it set into `art/bg/se_museum.jpg` and `bg2x`.
+   - **The Sé's pin** goes dark in Chapter V too: on the last night only the Carmo is lit.
+   - **Light on the figures** (`js/warp.js`, `lights.js`, `actor.js`, `render.js`): the edge light follows a blurred outline and takes the paint's own colour, so it fades
+     instead of ending in a line; shadows ease; "Visual effects: Light" brightens rather than covers.
+   - **From the facing and flicker agents:** the old mender turns only his head to Rosa (`npc_mender1_turned`); Inês's work never puts her on top of Alan; Teixeira's
+     cord ends at the receiver in every pose of the pair; second talks with Amália, Tomás, the lyrics sheet, the tide card and the washers no longer repeat. An
+     in-between frame let go for memory while its run plays is passed over (a washerwoman vanished for half a second on a phone).
+   - **From the gates agent:** people in an open doorway or the hatch are drawn at last (`drawInDoor`, doors.js: `draw()` did nothing while `visible` was false, and
+     parallax painted over them) and go through it back or front on (`faceWalk`); a new room never opens on the last one's painting (`Parallax.draw(…, 'now')`);
+     the banker's lamp goes out and the answering machine blinks (the desk's and the counter's cut-outs covered both: `draw` on the occluder); the cat takes a click
+     over his whole width (`hitW`); one cord on the quay telephone; no magnifier on the desk at night once Alan has it (`shop_night_nomag.webp`); the locked door and
+     the telephone in Chapter V name what is really owed; Ferreira's map label no longer lies over the Sé.
+   - **Eleven points from an outside playthrough** (`docs/qa/external_2026-12-23/`, of the version live then): the bell's marks win over Alan standing in front of
+     them (a small target that takes the item in hand); the countdown goes when the ritual ends (`S.dawn`); the harbour clock tells the story's time
+     (`S.harbourClock`, `cais_dial.webp`: the dial without its painted hands) and so does the map; no doubled figures with "Visual effects: Light" (`FLAT_XF`); a wrong
+     move at Bastos's recorder leaves it open; the shelf's pictures load as Alan comes into the flat; the ledger's cipher keeps its words whole; Celeste's sheet is
+     marked on the cloth (`mark`); a song says it can be ended with a click; the menu reads "Visual effects: Full/Light", "Music: On/Off", "Voices: On/Off".
+     Lacerda's tagged clocks were already right (above).
+   - `alan_tide_card` (never spoken) is gone, with its recording. `scripts/room_objects.py` run again would bring back the old sizes in the bookshop.
+   - **Checked:** validator 0 errors in both games, unit tests 69/69 in both; doors, hatch, clock, lamp, map, recorder, cord and the finale seen in the browser. The first runs caught an error of this entry's own (the answering machine's light read `E`, not in scope in `ch1.js`), fixed; then the full playthrough won (147 steps), smoke 43 scenes passed, `story_hints` clean (it needs port 8098).
+116. **Eight small fixes** (2026-12-23, the user: "Add the small fixes to this deploy, all except 9"; nine suggestions of mine, the ninth being screen reader support).
+   - **What moves time on:** Alan says it at the start of Chapter II (`alan_time_2`) and III (`alan_time_3`); IV already has `ines_time`, V its clock.
+   - **The two tongues:** a notebook page from `knows_twin` on, which says where each one is now (`js/story/docs.js`).
+   - **Hints that came too early:** `alan_use_glass0` before Chapter III, `alan_use_matches0` before Ferreira's shop has been seen.
+   - **The blue tile** is a bell in the waves everywhere: the icon, and on Zé's bunk a layer over the painted flower (`art/layers/cabin_belltile.webp`; the painting is unchanged). In the bag he says `alan_look_bunktile`.
+   - **Keys:** `bkey` and `ckey` have icons of their own. **Bells:** a close-up each (`close_bell_<id>.jpg`; Coutinho's is the old picture).
+   - **The weeping stone:** the outer ring turns, as Alan says; the pairs of letters are the same as before (`js/story/ch3.js`).
+   - **The map on the last night:** `art/bg/map_night.jpg` + 2x, made from the day map (same drawing, median shift 1 px), used from Chapter V; the river's day film is off then.
+   - Pictures: Higgsfield, seven edits at 1.5 credits. Five lines recorded (about 230 credits).
+   - **Checked:** all of it seen in the browser, the validator and unit tests; by the user's wish no further full playthrough.
+117. **Prof. Bastos's building, and Dona Ofélia** (2026-12-23, section 1 of `docs/proposals/new_rooms.md`, approved by the user). Built in a worktree; not deployed.
+   - **Three rooms** before the flat, `js/story/graca.js` (new): `bastos_out`, `bastos_stair`, `bastos_landing`, with their own paintings (`art/bg`, `art/bg2x`, depth maps). The
+     map's pin leads to the street, then to the landing once the street door is open, then straight into the flat (`S.bastosGo`, the pin's `go`). The flat's way out is the
+     landing; from there "Stairs down" is the map once the key is won.
+   - **The puzzle:** a menu of three wrong answers (each once; the same one twice gets `ofelia_again`, once in the game, and then the tried ones go) and the right one, offered
+     once the letter boxes and the photograph have both been looked at. `bkey` out, `bkey2` in (own icon, look and hint); `bkey2` goes when they leave after the last tape.
+     Inês's hints on the spot (`S.graceHint`) and in the shop (`ines_hint_ofelia_shop`). `alan_bastos_door` retired for `alan_bastos_door_2`.
+   - **Movement:** Inês walks beside him (`tagAlong`), follows him through each door (it stays open for her: `S.leaveBy` `keep`) and up the stairs (`climb`). A room can stage its
+     own ways out: `room.wayOut(to)`, called by doors.js. The letter boxes and the photograph are looked at from either side, never through somebody.
+   - **Dona Ofélia's mouth:** every line recorded and lip-synced (`lipsync/ofelia/`), with a face set for each pose she speaks in, the hand with the key too; checked line by
+     line in the browser. Her key is a brass Yale type (`art/icons/bkey2.webp`), as painted in her hand; Alan takes it from her palm.
+   - **Laid over the paintings:** Bastos's drawings, the umbrella stand, the photograph, the police tape (its left ends come away as the door opens and are stuck back). The
+     texts for the house front, the letter boxes and the view follow the paintings, not the proposal.
+   - **Old saves:** in the flat already: it stays open and Ofélia only has her talk. Chapter III without the spare: the street door is on the latch, and she says `ofelia_give_short`
+     (the same recording, stopped after "ruin the curtain").
+   - **Tests:** `play.mjs` plays the whole way (every wrong answer, one twice, down for the letter boxes, the key, the after-talk); previews `?scene=graca`, `?scene=ofelia`.
+118. **The outsides and the way under the Carmo** (2026-12-23; `docs/proposals/new_rooms.md`, sections 2 to 5, approved by the user with the paintings).
+   - **Five outsides** (`js/story/outside.js`): the Judiciária (I, II), the washhouse (day, dusk), the Largo do Carmo (day, midnight), the Sé (I, III, Thursday
+     morning), Lacerda's shopfront. A pin goes by the outside the first time in each light, then straight in. Fog, lamp glow, wet reflections, steam and drips
+     are drawn live; the tickets, the lit window, the tin sign, Rui's car, the barometer, the gold lettering and the dry stones are layers
+     (`scripts/outside_layers.py`): the paintings are untouched. Every door opens, the Carmo's and the Sé's with two leaves (`twin` in `doors.js`).
+   - **Inês** walks ahead into the Sé in Chapter I. **Rui** stands in the square at midnight instead of in the nave. **Thursday** begins with the tram going
+     by the steps before the cloister.
+   - **Three passages** (`js/story/passages.js`): the grate leads to the stair, the gallery and the gate, then the recorded cistern scene. The voices ahead are
+     caption lines that never stop him, muffled by room (`scripts/deep_voices.py`). The gate needs the lantern's oil. No saves, as in the cistern.
+   - **Doors:** whoever goes through a door keeps their back to us while it opens and shuts (everybody used to turn to the front for a moment).
+   - **Old saves:** one in the night nave goes on by the grate; one past `finaleIntro` or a death in the cistern stays in the cistern.
+   - **57 lines** voiced, Alan's 22 with lip-sync cues.
+   - **Checked:** screenshots of every outside in every light and every door; the passages by clicks from the grate to the cistern; old saves (nave, cistern,
+     a death); `validate.mjs`, `unit.mjs`; `play.mjs` follows the new route and won (162 steps, with the recorder step as corrected in 18f9fcdf).
+   - **116 to 118 together:** each branch's own playthrough won (160 and 162 steps); on the merged game every outside door, Bastos's stairs, the gate into the cistern and the
+     lines at the start of Chapters II and III were clicked through; smoke passed 43 scenes, `story_hints` clean. No full playthrough of the merged game, by the user's wish.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

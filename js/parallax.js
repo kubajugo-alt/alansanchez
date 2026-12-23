@@ -76,7 +76,7 @@ window.Parallax = (function () {
     // a live painting (what moves in it is drawn into it every frame) goes up every other frame: a full-screen upload a
     // frame was the heaviest thing in those rooms on a phone, and its small motions read the same at 30 a second
     liveN++;
-    if (bg !== bgIm || (live && liveN % 2 === 0)) { upload(tBg, 0, bg); bgIm = bg; }
+    if (bg !== bgIm || live === 'now' || (live && liveN % 2 === 0)) /* ('now': another room or painting) */ { upload(tBg, 0, bg); bgIm = bg; }
     if (depth !== dIm) { upload(tD, 1, depth); dIm = depth; depthData(depth); }
     // drawn at the painting buffer's own size (render.js: the screen's pixel count, engine/base.js render scale)
     const cw = bg.width || W, ch = bg.height || H;

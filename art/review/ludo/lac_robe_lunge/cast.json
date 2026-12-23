@@ -1,0 +1,108 @@
+{
+ "char": "lacerda_robe",
+ "fits": [
+  [
+   0.943,
+   1.42,
+   26,
+   46
+  ],
+  [
+   0.943,
+   1.42,
+   26,
+   46
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "lacerda_robe_lu_lac_robe_lunge_a01",
+   "lacerda_robe_lu_lac_robe_lunge_a02",
+   "lacerda_robe_lu_lac_robe_lunge_a03",
+   "lacerda_robe_lu_lac_robe_lunge_a04",
+   "lacerda_robe_lu_lac_robe_lunge_a05",
+   "lacerda_robe_lu_lac_robe_lunge_a06",
+   "lacerda_robe_lu_lac_robe_lunge_a07",
+   "lacerda_robe_lu_lac_robe_lunge_a08",
+   "lacerda_robe_lu_lac_robe_lunge_a09"
+  ]
+ ],
+ "meta": {
+  "lacerda_robe_lu_lac_robe_lunge_a01": {
+   "w": 338,
+   "hh": 758,
+   "h": 760.0,
+   "ax": 207.5,
+   "fy": 752.0,
+   "top": 3.0
+  },
+  "lacerda_robe_lu_lac_robe_lunge_a02": {
+   "w": 398,
+   "hh": 729,
+   "h": 760.0,
+   "ax": 277.4,
+   "fy": 726.0,
+   "top": 3.0
+  },
+  "lacerda_robe_lu_lac_robe_lunge_a03": {
+   "w": 481,
+   "hh": 675,
+   "h": 760.0,
+   "ax": 271.4,
+   "fy": 688.0,
+   "top": 3.0
+  },
+  "lacerda_robe_lu_lac_robe_lunge_a04": {
+   "w": 483,
+   "hh": 659,
+   "h": 760.0,
+   "ax": 248.4,
+   "fy": 674.7,
+   "top": 3.0
+  },
+  "lacerda_robe_lu_lac_robe_lunge_a05": {
+   "w": 458,
+   "hh": 638,
+   "h": 760.0,
+   "ax": 212.7,
+   "fy": 643.4,
+   "top": 3.0
+  },
+  "lacerda_robe_lu_lac_robe_lunge_a06": {
+   "w": 460,
+   "hh": 629,
+   "h": 760.0,
+   "ax": 230.5,
+   "fy": 627.8,
+   "top": 3.0
+  },
+  "lacerda_robe_lu_lac_robe_lunge_a07": {
+   "w": 478,
+   "hh": 623,
+   "h": 760.0,
+   "ax": 238.0,
+   "fy": 621.9,
+   "top": 3.0
+  },
+  "lacerda_robe_lu_lac_robe_lunge_a08": {
+   "w": 505,
+   "hh": 603,
+   "h": 760.0,
+   "ax": 263.2,
+   "fy": 603.3,
+   "top": 3.0
+  },
+  "lacerda_robe_lu_lac_robe_lunge_a09": {
+   "w": 493,
+   "hh": 595,
+   "h": 760.0,
+   "ax": 267.0,
+   "fy": 589.9,
+   "top": 3.0
+  }
+ }
+}

@@ -1,0 +1,171 @@
+{
+ "char": "npc_lino",
+ "fits": [
+  [
+   0.985,
+   1.417,
+   56,
+   -8
+  ],
+  [
+   0.985,
+   1.417,
+   56,
+   -8
+  ]
+ ],
+ "at": [
+  0,
+  36
+ ],
+ "segs": [
+  [
+   "npc_lino_lu_lino_wipe_a01",
+   "npc_lino_lu_lino_wipe_a02",
+   "npc_lino_lu_lino_wipe_a03",
+   "npc_lino_lu_lino_wipe_a04",
+   "npc_lino_lu_lino_wipe_a05",
+   "npc_lino_lu_lino_wipe_a06",
+   "npc_lino_lu_lino_wipe_a07",
+   "npc_lino_lu_lino_wipe_a08",
+   "npc_lino_lu_lino_wipe_a09",
+   "npc_lino_lu_lino_wipe_a10",
+   "npc_lino_lu_lino_wipe_a11",
+   "npc_lino_lu_lino_wipe_a12",
+   "npc_lino_lu_lino_wipe_a13",
+   "npc_lino_lu_lino_wipe_a14",
+   "npc_lino_lu_lino_wipe_a15",
+   "npc_lino_lu_lino_wipe_a16"
+  ]
+ ],
+ "meta": {
+  "npc_lino_lu_lino_wipe_a01": {
+   "w": 302,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 152.9,
+   "fy": 764.8,
+   "top": 3.0
+  },
+  "npc_lino_lu_lino_wipe_a02": {
+   "w": 301,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 152.9,
+   "fy": 764.8,
+   "top": 3.0
+  },
+  "npc_lino_lu_lino_wipe_a03": {
+   "w": 300,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 152.9,
+   "fy": 764.8,
+   "top": 3.0
+  },
+  "npc_lino_lu_lino_wipe_a04": {
+   "w": 301,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 153.7,
+   "fy": 764.8,
+   "top": 3.0
+  },
+  "npc_lino_lu_lino_wipe_a05": {
+   "w": 306,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 155.9,
+   "fy": 764.8,
+   "top": 3.0
+  },
+  "npc_lino_lu_lino_wipe_a06": {
+   "w": 308,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 156.7,
+   "fy": 764.8,
+   "top": 3.0
+  },
+  "npc_lino_lu_lino_wipe_a07": {
+   "w": 309,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 157.4,
+   "fy": 764.8,
+   "top": 3.0
+  },
+  "npc_lino_lu_lino_wipe_a08": {
+   "w": 315,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 161.1,
+   "fy": 764.8,
+   "top": 3.0
+  },
+  "npc_lino_lu_lino_wipe_a09": {
+   "w": 318,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 163.4,
+   "fy": 764.8,
+   "top": 3.0
+  },
+  "npc_lino_lu_lino_wipe_a10": {
+   "w": 315,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 161.9,
+   "fy": 764.8,
+   "top": 3.0
+  },
+  "npc_lino_lu_lino_wipe_a11": {
+   "w": 311,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 158.9,
+   "fy": 764.8,
+   "top": 3.0
+  },
+  "npc_lino_lu_lino_wipe_a12": {
+   "w": 302,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 152.9,
+   "fy": 764.8,
+   "top": 3.0
+  },
+  "npc_lino_lu_lino_wipe_a13": {
+   "w": 297,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 150.7,
+   "fy": 764.8,
+   "top": 3.0
+  },
+  "npc_lino_lu_lino_wipe_a14": {
+   "w": 297,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 151.5,
+   "fy": 764.8,
+   "top": 3.0
+  },
+  "npc_lino_lu_lino_wipe_a15": {
+   "w": 299,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 152.2,
+   "fy": 764.8,
+   "top": 3.0
+  },
+  "npc_lino_lu_lino_wipe_a16": {
+   "w": 303,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 153.7,
+   "fy": 764.8,
+   "top": 3.0
+  }
+ }
+}

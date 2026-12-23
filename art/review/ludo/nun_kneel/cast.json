@@ -1,0 +1,135 @@
+{
+ "char": "npc_nun",
+ "fits": [
+  [
+   0.982,
+   1.381,
+   56,
+   72
+  ],
+  [
+   0.988,
+   1.513,
+   12,
+   -148
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "npc_nun_lu_nun_kneel_a01",
+   "npc_nun_lu_nun_kneel_a02",
+   "npc_nun_lu_nun_kneel_a03",
+   "npc_nun_lu_nun_kneel_a04",
+   "npc_nun_lu_nun_kneel_a05",
+   "npc_nun_lu_nun_kneel_a06",
+   "npc_nun_lu_nun_kneel_a07",
+   "npc_nun_lu_nun_kneel_a08",
+   "npc_nun_lu_nun_kneel_a09",
+   "npc_nun_lu_nun_kneel_a10",
+   "npc_nun_lu_nun_kneel_a11",
+   "npc_nun_lu_nun_kneel_a12"
+  ]
+ ],
+ "meta": {
+  "npc_nun_lu_nun_kneel_a01": {
+   "w": 323,
+   "hh": 756,
+   "h": 760.0,
+   "ax": 154.3,
+   "fy": 737.7,
+   "top": 3.0
+  },
+  "npc_nun_lu_nun_kneel_a02": {
+   "w": 319,
+   "hh": 743,
+   "h": 760.0,
+   "ax": 159.3,
+   "fy": 717.3,
+   "top": 3.0
+  },
+  "npc_nun_lu_nun_kneel_a03": {
+   "w": 334,
+   "hh": 724,
+   "h": 760.0,
+   "ax": 170.3,
+   "fy": 690.6,
+   "top": 3.0
+  },
+  "npc_nun_lu_nun_kneel_a04": {
+   "w": 340,
+   "hh": 704,
+   "h": 760.0,
+   "ax": 169.1,
+   "fy": 667.1,
+   "top": 3.0
+  },
+  "npc_nun_lu_nun_kneel_a05": {
+   "w": 357,
+   "hh": 659,
+   "h": 760.0,
+   "ax": 172.3,
+   "fy": 635.7,
+   "top": 2.9
+  },
+  "npc_nun_lu_nun_kneel_a06": {
+   "w": 376,
+   "hh": 638,
+   "h": 760.0,
+   "ax": 185.8,
+   "fy": 617.9,
+   "top": 2.9
+  },
+  "npc_nun_lu_nun_kneel_a07": {
+   "w": 349,
+   "hh": 617,
+   "h": 760.0,
+   "ax": 197.0,
+   "fy": 608.5,
+   "top": 2.9
+  },
+  "npc_nun_lu_nun_kneel_a08": {
+   "w": 363,
+   "hh": 614,
+   "h": 760.0,
+   "ax": 214.4,
+   "fy": 614.1,
+   "top": 2.9
+  },
+  "npc_nun_lu_nun_kneel_a09": {
+   "w": 381,
+   "hh": 624,
+   "h": 760.0,
+   "ax": 231.7,
+   "fy": 632.5,
+   "top": 2.9
+  },
+  "npc_nun_lu_nun_kneel_a10": {
+   "w": 391,
+   "hh": 633,
+   "h": 760.0,
+   "ax": 243.1,
+   "fy": 644.4,
+   "top": 2.9
+  },
+  "npc_nun_lu_nun_kneel_a11": {
+   "w": 396,
+   "hh": 636,
+   "h": 760.0,
+   "ax": 250.9,
+   "fy": 648.8,
+   "top": 2.8
+  },
+  "npc_nun_lu_nun_kneel_a12": {
+   "w": 382,
+   "hh": 638,
+   "h": 760.0,
+   "ax": 269.8,
+   "fy": 646.5,
+   "top": 2.8
+  }
+ }
+}

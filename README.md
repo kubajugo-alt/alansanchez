@@ -125,7 +125,7 @@ ELEVENLABS_API_KEY=... node scripts/generate-voices.mjs --force    # everything
 **Chapter IV: Coutinho**
 11. **Cais do Sodré:** ask Celeste about Zé and which boat. Knock on the hatch, then pull the mooring line twice. Show Zé the tide card.
 12. **Cabin:** take the tile from the bunk (the hammer won't do it), then use the bell's tongue on the bunk to break it in time.
-13. Use the telephone box on the quay.
+13. Use the public telephone on the quay.
 
 **Chapter V: The Drowned Bell**
 14. **Bookshop at night:** feed Pessoa the sardine, play the machine, then phone Rui.

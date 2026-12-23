@@ -1,0 +1,99 @@
+{
+ "char": "alan",
+ "fits": [
+  [
+   0.966,
+   1.324,
+   50,
+   66
+  ],
+  [
+   0.966,
+   1.324,
+   50,
+   66
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "alan_lu_ring_ready_up_a01",
+   "alan_lu_ring_ready_up_a02",
+   "alan_lu_ring_ready_up_a03",
+   "alan_lu_ring_ready_up_a04",
+   "alan_lu_ring_ready_up_a05",
+   "alan_lu_ring_ready_up_a06",
+   "alan_lu_ring_ready_up_a07",
+   "alan_lu_ring_ready_up_a08"
+  ]
+ ],
+ "meta": {
+  "alan_lu_ring_ready_up_a01": {
+   "w": 310,
+   "hh": 713,
+   "h": 760.0,
+   "ax": 134.1,
+   "fy": 708.6,
+   "top": 3.2
+  },
+  "alan_lu_ring_ready_up_a02": {
+   "w": 333,
+   "hh": 701,
+   "h": 760.0,
+   "ax": 134.1,
+   "fy": 696.6,
+   "top": 3.2
+  },
+  "alan_lu_ring_ready_up_a03": {
+   "w": 351,
+   "hh": 694,
+   "h": 760.0,
+   "ax": 134.2,
+   "fy": 689.5,
+   "top": 3.2
+  },
+  "alan_lu_ring_ready_up_a04": {
+   "w": 384,
+   "hh": 691,
+   "h": 760.0,
+   "ax": 133.4,
+   "fy": 686.3,
+   "top": 3.2
+  },
+  "alan_lu_ring_ready_up_a05": {
+   "w": 415,
+   "hh": 687,
+   "h": 760.0,
+   "ax": 165.3,
+   "fy": 686.3,
+   "top": 3.2
+  },
+  "alan_lu_ring_ready_up_a06": {
+   "w": 380,
+   "hh": 735,
+   "h": 760.0,
+   "ax": 179.7,
+   "fy": 731.7,
+   "top": 3.2
+  },
+  "alan_lu_ring_ready_up_a07": {
+   "w": 380,
+   "hh": 814,
+   "h": 760.0,
+   "ax": 179.8,
+   "fy": 810.7,
+   "top": 3.2
+  },
+  "alan_lu_ring_ready_up_a08": {
+   "w": 384,
+   "hh": 809,
+   "h": 760.0,
+   "ax": 183.8,
+   "fy": 805.1,
+   "top": 3.2
+  }
+ }
+}

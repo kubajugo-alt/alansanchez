@@ -16,7 +16,7 @@
   });
 
   // ================================================================ BOOKSHOP
-  const PESSOA_AT = S.PESSOA_AT = { desk: [250, 452, 'w'], radiator: [765, 362, 'w'], machine: [1015, 372, 'w'], floor: [700, 600, 'e'] };
+  const PESSOA_AT = S.PESSOA_AT = { desk: [250, 452, 'w'], radiator: [765, 362, 'e'], machine: [1030, 387, 'w'], floor: [700, 600, 'e'] };
   const MAG_RECT = [278, 414, 62, 32]; // the brass magnifying glass on the desk, right of where Pessoa sleeps
   // the ledger comes out of grandfather's open drawer only when Alan takes it; then the drawer shuts
   async function takeLedger() {
@@ -26,7 +26,9 @@
     await G.wait(window.FAST ? 20 : 300);
     sfx('drawer_scrape', 0.5); await joke('alan_take_ledger');
   }
-  S.inesGone = () => F().ch >= 5 || (F().ch === 4 && !!F().ze_saved) || !!(S.inesAtSe && S.inesAtSe() && F().se_visited); // (Inês's own `when`, turned round)
+  // she is in one place at a time: at the Sé for the heist, at Prof. Bastos's flat until his tape is heard, taken in Chapter V
+  S.inesGone = () => F().ch >= 5 || (F().ch === 4 && !!F().ze_saved) || !!(S.inesAtSe && S.inesAtSe() && F().se_visited) || !!(F().ines_back || F().ines_museum) || (F().ch === 2 && !!F().bastos_entered && !F().bastos_done);
+  const blink = () => (!F().heard_machine || (F().ch >= 5 && !F().heard_msg3)) && Math.floor(window.Engine.time * 2) % 2 === 0; // the machine's red light
   const pessoaSpot = () => F().ch >= 5 && !F().ledger_found ? 'machine' : F().lampOff ? 'radiator' : 'desk';
   ROOMS.shop = {
     door: 'shop_bell', // the sound between rooms (engine/rooms.js passSound)
@@ -40,17 +42,19 @@
     scale: [535, 362, 716, 482],
     // the grandfather desk: whoever stands behind it (Inês shelving books at 345, 550) is hidden by its right pedestal
     // and the hutch's side; its front sits on the floor at y 560 (Alan at the desk, 380, 600, stands in front)
-    occluders: [{ y: 560, polys: [[[0, 300], [240, 300], [245, 350], [275, 385], [300, 410], [336, 418], [336, 556], [320, 562], [0, 580]]] }],
+    occluders: [{ y: 560, get draw() { return F().ch < 5 && F().lampOff ? S.lampOut : null; }, polys: [[[0, 300], [240, 300], [245, 350], [275, 385], [300, 410], [336, 418], [336, 556], [320, 562], [0, 580]]] },
+      // the counter and what stands on it, for whoever goes round behind it to the door (js/story/doors.js)
+      { base: [[787, 485], [1115, 643], [1280, 650]], get draw() { return blink() ? g => FX.glow(g, 1054, 393, 10, '255,40,20', 0.9) : null; }, polys: [[[785, 359], [874, 357], [880, 300], [882, 262], [925, 262], [925, 300], [952, 300], [979, 330], [984, 366], [1001, 379], [1025, 376], [1060, 383], [1061, 354], [1070, 345], [1100, 343], [1122, 352], [1127, 367], [1119, 370], [1125, 394], [1280, 422], [1280, 720], [1115, 720], [1115, 643], [787, 485]]] }],
     light: () => F().ch >= 5 ? { ambient: 'rgb(120,140,180)', base: 0.62 } : { ambient: 'rgb(214,192,165)', base: 0.86, rim: 'rgba(210,225,240,0.22)', rimSide: -1 },
     lights: () => F().ch >= 5 ? [
-      { x: 178, y: 305, rgb: '200,255,190', glow: 110, ga: 0.22, power: 0.5, reach: 700, floor: [178, 600], height: 420 },
+      { x: 171, y: 350, rgb: '200,255,190', glow: 80, ga: 0.22, power: 0.5, reach: 700, floor: [178, 600], height: 420 },
       { x: 1130, y: 200, rgb: '150,175,230', power: 0.3, reach: 1000, rim: 0.35, floor: [1100, 560], height: 700 }, // open door, night
     ] : [
       { x: 630, y: 170, rgb: '215,225,235', power: 0.32, reach: 1200, rim: 0.5, shadow: 0.55, floor: [630, 470], height: 900 },
-      { x: 178, y: 305, rgb: '255,215,140', kind: 'gas', seed: 1, glow: 90, ga: 0.16, power: 0.3, reach: 650, floor: [178, 600], height: 420, when: () => !F().lampOff },
+      { x: 171, y: 350, rgb: '255,215,140', kind: 'gas', seed: 1, glow: 66, ga: 0.16, power: 0.3, reach: 650, floor: [178, 600], height: 420, when: () => !F().lampOff },
     ],
-    entries: { default: [400, 600, 'w'], street: [880, 600, 'w'], map: [880, 600, 'w'] },
-    layers: [],
+    entries: { default: [400, 600, 'w'], street: [850, 604, 'w'], map: [850, 604, 'w'] },
+    layers: [{ img: 'shop_night_nomag', x: 256, y: 410, k: 0.5, when: () => F().ch >= 5 && !!F().magTaken }],
     animBack(g, t) {
       if (F().ch < 5) S.windowFog(g, t, [430, 32, 410, 282], '235,238,240', 0.16);
       else S.windowFog(g, t, [430, 32, 410, 282], '120,130,165', 0.12); // night: the fog still at the glass
@@ -68,18 +72,17 @@
       }
     },
     anim(g, t) {
-      if (F().ch >= 5) FX.moth(g, t, 172, 334, 34, 10, 2); // night: a moth round the green lamp
+      if (F().ch >= 5) FX.moth(g, t, 170, 362, 26, 9, 2); // night: a moth round the green lamp
       if (F().ch < 5 && F().lampOff) S.lampOut(g);
       if (F().ch < 5) { FX.shaft(g, [[420, 30], [850, 30], [860, 716], [380, 716]], '210,220,230', 0.05); FX.motes(g, t, 420, 60, 430, 520, 40, '255,240,210'); }
-      if (!F().heard_machine || (F().ch >= 5 && !F().heard_msg3)) if (Math.floor(t * 2) % 2 === 0) FX.glow(g, 1062, 384, 14, '255,40,20', 0.9);
       if (F().ch === 3 && F().steaming && !(S.kettleHeld && S.kettleHeld())) FX.wisps(g, t, 520, 345, { n: 6, rise: 80, spread: 10, a: 0.14, size: 10 }); // the kettle in Inês's hand steams in her painting
     },
     npcs: [
-      { id: 'ines', x: 610, y: 590, dir: 'w', name: 'Inês', when: () => F().ch < 5 && !(F().ch === 4 && F().ze_saved) && !(S.inesAtSe && S.inesAtSe() && F().se_visited), look: 'narr_look_ines', talk: () => S.talkInes(),
+      { id: 'ines', x: 610, y: 590, dir: 'w', name: 'Inês', when: () => !S.inesGone(), look: 'narr_look_ines', talk: () => S.talkInes(),
         items: { sketch: () => S.inesSketch(), notebook: () => S.inesSketch(), ledger: () => S.inesLedger(), tongue: () => say(F().twin_swapped ? 'ines_vandal2' : 'ines_vandal'), twin: () => say('ines_hint_swap'), any: 'alan_fail_ines_item' } },
       // sortY: on the desk (or the radiator, the machine) he lies on top of the furniture, so the desk cut out in front of
       // whoever stands behind it (Inês) is never drawn over him (it hid him from 21 Oct)
-      { id: 'pessoa', h: 46, x: 0, y: 0, dir: 'w', fixedDir: true, sortY: 565, name: 'Pessoa', when: () => !(F().ch >= 5 && F().pessoa_fed), init: a => {
+      { id: 'pessoa', h: 46, hitW: 74, x: 0, y: 0, dir: 'w', fixedDir: true, sortY: 565, name: 'Pessoa', when: () => !(F().ch >= 5 && F().pessoa_fed), init: a => {
         const p = PESSOA_AT[pessoaSpot()];
         a.x = p[0];
         a.y = p[1];
@@ -102,7 +105,7 @@
           await say('alan_unlock');
         }, any: 'alan_fail_02' } },
       { name: 'Ledger', rect: [212, 472, 72, 30], at: [380, 600], face: 'w', when: () => F().shop_drawer && !F().got_ledger && F().ch < 5, look: 'narr_look_ledger_drawer', take: () => takeLedger(), use: () => takeLedger() },
-      { name: "Banker's lamp", rect: [118, 286, 118, 70], at: [380, 600], face: 'w', look: () => say(F().lampOff && F().ch < 5 ? 'narr_look_lamp_off' : 'narr_look_lamp_banker'),
+      { name: "Banker's lamp", rect: [134, 324, 74, 126], at: [380, 600], face: 'w', look: () => say(F().lampOff && F().ch < 5 ? 'narr_look_lamp_off' : 'narr_look_lamp_banker'),
         use: async () => {
           if (F().ch >= 5) { sfx('lamp_switch'); return say('alan_lamp_machine'); }
           if (F().lampOff) return say('alan_lamp_again');
@@ -129,22 +132,21 @@
         // the first time: Inês rang the quay twice while he was busy (no joke)
         if (!F().kettle_rang_seen) { F().kettle_rang_seen = true; await say(F().ze_romance ? 'alan_kettle_rang' : 'alan_kettle_rang_b'); }
       } },
-      { name: 'Sugar tin', rect: [672, 355, 54, 60], at: [690, 562], face: 'n', look: 'narr_look_tin',
+      { name: 'Sugar tin', rect: [638, 380, 36, 38], at: [655, 562], face: 'n', look: 'narr_look_tin',
         take: async () => { if (F().tinTaken) return say('alan_fail_take'); F().tinTaken = true; give('key'); await say('alan_sugar_tin'); } },
       { name: 'Radiator', rect: [736, 352, 58, 150], at: [760, 560], face: 'n', look: 'narr_look_radiator' },
-      { name: 'Cash register', rect: [850, 212, 180, 170], at: [820, 566], face: 'e', look: () => say(F().coinsTaken ? 'alan_register_empty' : 'alan_look_register'),
+      { name: 'Cash register', rect: [872, 256, 116, 126], at: [820, 566], face: 'e', look: () => say(F().coinsTaken ? 'alan_register_empty' : 'alan_look_register'),
         take: async () => {
           if (F().coinsTaken) return say('alan_register_empty');
           F().coinsTaken = true;
           give('coins', 3);
-          sfx('coin');
           await say('alan_take_coins');
         } },
-      { name: 'Answering machine', rect: [955, 366, 120, 40], at: [830, 570], face: 'e', look: () => say(F().ch >= 5 && !F().heard_msg3 ? 'narr_look_machine' : F().heard_machine ? 'narr_look_machine_heard' : 'narr_look_machine'), use: () => S.playMachine() }, // blinking again in Chapter V, until message 3
+      { name: 'Answering machine', rect: [980, 374, 80, 36], at: [830, 570], face: 'e', look: () => say(F().ch >= 5 && !F().heard_msg3 ? 'narr_look_machine' : F().heard_machine ? 'narr_look_machine_heard' : 'narr_look_machine'), use: () => S.playMachine() }, // blinking again in Chapter V, until message 3
       { name: 'Telephone', rect: [1062, 340, 66, 58], at: [830, 570], face: 'e', look: 'narr_look_phone', use: () => S.usePhone(), items: { vasco_card: () => S.callVasco() } },
-      { name: 'Newspaper', rect: [1035, 400, 222, 62], at: [880, 610], face: 'e', look: () => say('narr_look_news', 'alan_news') },
+      { name: 'Newspaper', rect: [1078, 408, 142, 46], at: [880, 610], face: 'e', look: () => say('narr_look_news', 'alan_news') },
       { name: 'Salt on the floor', rect: [500, 578, 520, 18], when: () => F().ch >= 5, look: 'narr_look_salt_line' },
-      { name: 'Door to the street', rect: [1025, 10, 205, 390], at: [900, 590], exit: 'street', entry: 'shop', locked: () => !F().heard_machine || (F().ch >= 5 && !F().heard_msg3) || (F().ch >= 5 && F().ines_plan && !F().rui_called) || S.vascoCallDue(), lockedLine: () => F().ch >= 5 ? (!F().heard_msg3 ? 'alan_ch5_hint_machine' : F().rui_called ? 'alan_call_vasco_first' : 'alan_call_rui_first') : 'alan_door_first' }, // Chapter V: the machine (it names the Carmo), then Rui
+      { name: 'Door to the street', rect: [1025, 10, 205, 390], at: [900, 590], exit: 'street', entry: 'shop', locked: () => !F().heard_machine || (F().ch >= 5 && !F().heard_msg3) || (F().ch >= 5 && F().ines_plan && !F().rui_called) || S.vascoCallDue(), lockedLine: () => F().ch >= 5 ? (!F().ledger_found ? 'alan_ch5_hint_cat' : !F().heard_msg3 ? 'alan_ch5_hint_machine' : F().rui_called ? 'alan_call_vasco_first' : 'alan_call_rui_first') : 'alan_door_first' }, // Chapter V: the machine (it names the Carmo), then Rui
     ],
     async enter() { if (F().ch >= 5 && !F().ines_gone_seen) { F().ines_gone_seen = true; await say('alan_ines_gone'); G.tip('ch5'); } }, // (the notebook is the hint now: S.ch5Hint)
   };
@@ -173,17 +175,28 @@
   }
   S.pessoaToRadiator = async function () {
     const p = G.npc('pessoa'); if (!p) return;
-    p.pose = 'jump'; sfx('cat_land'); await G.wait(window.FAST ? 20 : 350); p.pose = null;
-    p.h = 40; p.x = 350; p.y = 560; // down beside the desk, not inside it
-    await p.walkTo(735, 545);
-    p.pose = 'jump'; await G.wait(window.FAST ? 20 : 300); p.pose = null;
-    const r = PESSOA_AT.radiator; p.x = r[0]; p.y = r[1]; p.h = 46; p.dir = 'w';
+    const w = ms => G.wait(window.FAST ? 20 : ms), r = PESSOA_AT.radiator;
+    p.pose = 'sit'; await w(1100); // awake, up, a look at the dark lamp
+    p.dir = 'e'; await catLeap(p, 350, 560, 40); // down beside the desk, not inside it
+    p.pose = null; await p.walkTo(735, 545);
+    p.pose = 'sit'; await w(450);
+    await catLeap(p, r[0], r[1], 46);
+    p.pose = 'sit'; await w(700); p.pose = null; // (and down to sleep)
   };
+  // one leap: stretched out the whole way, along an arc; the paws land, and only then does the painting change
+  async function catLeap(p, x, y, h) {
+    p.crossFade(0.05); p.pose = 'jump';
+    const run = ((S.CHARS.pessoa.frames.inbetween || {})['pessoa_sit>pessoa_jump'] || []).length;
+    if (run) await G.wait(window.FAST ? 0 : run / 16 * 1000);
+    const x0 = p.x, y0 = p.y, h0 = p.h, up = 26 + Math.max(0, y0 - y) * 0.12, t0 = performance.now(), ms = window.FAST ? 20 : 260 + Math.hypot(x - x0, y - y0) * 0.6;
+    await new Promise(done => { const step = () => { const k = Math.min(1, (performance.now() - t0) / ms); p.x = x0 + (x - x0) * k; p.y = y0 + (y - y0) * k - Math.sin(k * Math.PI) * up; p.h = h0 + (h - h0) * k; if (k < 1) requestAnimationFrame(step); else done(); }; step(); });
+    sfx('cat_land', 0.6); p.crossFade(0.01); // (a cut as the paws touch down)
+  }
   S.feedPessoa = async function () {
     if (F().ch < 5) return say('alan_fail_09');
     const p = G.npc('pessoa'); G.takeItem('sardine');
-    p.pose = 'jump'; sfx('cat_chirp'); await G.wait(window.FAST ? 20 : 400);
-    p.x = 900; p.y = 640; p.h = 58; p.pose = 'eat'; sfx('cat_eat'); // on the floor in front of the counter
+    sfx('cat_chirp'); p.pose = 'sit'; await G.wait(window.FAST ? 20 : 900);
+    p.dir = 'w'; await catLeap(p, 900, 640, 58); p.pose = 'eat'; sfx('cat_eat'); // on the floor in front of the counter
     F().ledger_found = true; give('ledger');
     await say('alan_pessoa');
     // Inês left it open at the last page: Afonso Lacerda's last words (it pays off in the cistern)
@@ -216,7 +229,7 @@
   };
   S.usePhone = async function () {
     if (F().ch >= 5) {
-      if (F().rui_called) return S.done();
+      if (F().rui_called) return S.vascoCallDue() ? say('alan_ch5_hint_vasco') : S.done();
       if (!F().heard_msg3) return say('alan_phone_ch5_early');
       await posed('phone', async () => {
         sfx('phone_pickup'); sfx('phone_dial_long'); await G.wait(window.FAST ? 20 : 2600);
@@ -357,12 +370,9 @@
       { x: 240, y: 430, rgb: '255,210,140', glow: 70, ga: 0.12, power: 0.15, reach: 400, shadow: false },
       { x: 720, y: 60, rgb: '225,228,232', power: 0.2, reach: 1400, rim: 0.3, shadow: 0.3, floor: [720, 420], height: 1200 },
     ],
-    entries: { default: [545, 640, 's'], shop: [370, 600, 's'], tavern: [1075, 628, 's'], map: [545, 640, 's'] },
+    entries: { default: [545, 640, 's'], shop: [250, 604, 's'], tavern: [1075, 628, 's'], map: [545, 640, 's'] },
     // the shop sign and the bracket lantern stir on their hooks (scripts/swing_cut.py)
     layers: [
-      // the sea-monster azulejo holding the bell (the painting had only patterned tiles there): scripts/street_monster.py
-      { img: 'street_monster', x: 300, y: 230, w: 120, h: 90, when: () => S.fix('monster') && !S.streetNight() },
-      { img: 'street_monster_night', x: 300, y: 230, w: 120, h: 90, when: () => S.fix('monster') && S.streetNight() },
       ...['', '_night'].map(n => ({ when: () => S.streetNight() === !!n, n })).flatMap(({ when, n }) => [
         { img: 'street_sign' + n + '_under', x: 1139, y: 255, k: 0.5, when }, { img: 'street_lantern' + n + '_under', x: 1104, y: n ? 279 : 296, k: 0.5, when },
         { img: 'street_sign' + n, x: 1147, y: 263, k: 0.5, when, pivot: [1190, 266], swing: t => 1.6 * Math.sin(t * 0.8) },
@@ -389,19 +399,23 @@
     occluders: [{ y: 206, poly: [[60, 150], [215, 150], [215, 215], [60, 215]] }], // balcony railing in front of the laundry woman
     hotspots: [
       { name: 'Old azulejos', rect: [0, 0, 440, 140], look: 'narr_look_azulejo' },
-      { name: 'Sea-monster tile', rect: [300, 230, 120, 90], at: [360, 600], face: 'n', look: () => say('narr_look_azulejo', 'alan_look_monster'),
+      { name: 'Sea-monster tile', rect: [316, 219, 97, 99], at: [360, 600], face: 'n', look: () => say('narr_look_azulejo', 'alan_look_monster'),
         items: { magnifier: async () => { F().mag_monster = true; await joke('alan_mag_monster'); } } },
-      { name: 'Bookshop window', rect: [30, 320, 250, 230], look: 'narr_look_shelves' },
+      { name: 'Bookshop window', rect: [30, 320, 160, 230], look: 'narr_look_shelves' },
       { name: 'Street lamp', rect: [455, 140, 95, 410], look: () => say(S.streetNight() ? 'narr_look_lamp_night' : 'narr_look_lamp') },
       { name: 'The Alfama', rect: [600, 90, 300, 440], look: 'narr_look_street' },
-      { name: 'Tram', rect: [0, 560, 1280, 160], when: () => S.tramVisible(), look: 'alan_npc_tram' },
-      { name: 'Livraria Sanches', rect: [322, 335, 95, 205], at: [368, 595], exit: 'shop', entry: 'street' },
+      { name: 'Tram', get rect() { return S.tramRect(); }, when: () => S.tramVisible(), look: 'alan_npc_tram' },
+      { name: 'House door', rect: [322, 335, 95, 205], at: [368, 595], face: 'n', look: 'narr_look_azulejo' },
+      { name: 'Livraria Sanches', rect: [196, 318, 82, 238], at: [240, 594], exit: 'shop', entry: 'street' },
       { name: 'Taberna da Saudade', rect: [1035, 280, 90, 270], at: [1078, 612], exit: 'tavern', entry: 'street', look: 'narr_look_tavern_door', locked: () => !F().heard_song && !(F().reserve_raided || (F().knows_brotherhood && !F().ines_plan)), lockedLine: 'alan_tavern_shut' },
-      { name: 'Tram 28 stop', rect: [515, 255, 55, 280], at: [548, 612], exit: 'map', entry: 'street', look: 'narr_look_tram' },
+      { name: 'Tram 28 stop', rect: [515, 255, 55, 280], at: [548, 612], exit: 'map', entry: 'street', locked: () => F().ch >= 5 && !F().amalia_night, lockedLine: 'alan_call_amalia_first', // Chapter V: Amália first, then the Carmo
+        look: 'narr_look_tram' },
     ],
   };
   // the tram passes along the foreground rails now and then, bell ringing
-  let tramNext = 20, tramX = null;
+  let tramNext = 20, tramX = null, tramW = 0, tramT = 0, tramNight = null;
+  // where the car is (its click area goes with it; the ground beside it stays free to walk on)
+  S.tramRect = () => { const x = Math.max(0, tramX || 0); return [x, 130, Math.max(1, Math.min(1280, (tramX || 0) + tramW) - x), 584]; };
   S.tramVisible = () => tramX != null;
   S.tramNow = () => { tramNext = 0; }; // test hook: the next car comes now
   // the overhead contact wire over the front rails: hung from span wires every few metres, sagging a
@@ -424,15 +438,26 @@
     g.beginPath(); for (let x = -10; x <= 1290; x += 10) { if (x === -10) g.moveTo(x, y(x) - 1); else g.lineTo(x, y(x) - 1); } g.stroke();
     g.restore();
   };
+  // the same car after dark: the street's blue over it, its windows lit from inside
+  const nightTram = im => {
+    if (tramNight) return tramNight;
+    const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d');
+    x.drawImage(im, 0, 0); x.globalCompositeOperation = 'multiply'; x.fillStyle = 'rgb(96,106,142)'; x.fillRect(0, 0, c.width, c.height);
+    x.globalCompositeOperation = 'destination-in'; x.drawImage(im, 0, 0);
+    return (tramNight = c);
+  };
   S.drawTram = function (g, t) {
     const im = G.image('spr:prop_tram') || G.image('lay:prop_tram');
     // full size: a Remodelado car is about 1.8 people tall at the body, and runs on the front rails
     const h = 670, w = im ? im.width * h / im.height : 0, gy = 714, k = im ? h / im.height : 1;
-    if (!window.FAST && tramX == null && t > tramNext && !G.isBusy) { tramX = 1500; Sound.sfx('tram', 0.85, 0.95 + Math.random() * 0.1); }
+    // (no car until its painting is here: it is fetched as soon as Alan is in the street)
+    if (!im) { tramX = null; if (window.Engine.want) window.Engine.want('spr:prop_tram', true); }
+    tramW = w;
+    if (im && !window.FAST && tramX == null && t > tramNext && !G.isBusy) { tramX = 1500; tramT = t; Sound.sfx('tram', 0.85, 0.95 + Math.random() * 0.1); }
     if (window.FAST || tramX == null || !im) { S.drawWire(g, null); return; }
-    tramX -= 520 / 60;
+    tramX -= 520 * Math.max(0, Math.min(0.1, t - tramT)); tramT = t; // by the clock, not by the picture
     g.save(); g.fillStyle = 'rgba(0,0,0,0.4)'; g.beginPath(); g.ellipse(tramX + w / 2, gy - 4, w * 0.48, 16, 0, 0, 7); g.fill(); g.restore();
-    g.drawImage(im, tramX, gy - h, w, h);
+    g.drawImage(S.streetNight && S.streetNight() ? nightTram(im) : im, tramX, gy - h, w, h);
     // the wire goes over the pole's wheel, which runs pressed up against it
     S.drawWire(g, [tramX + POLE_TIP[0] * k, gy - h + POLE_TIP[1] * k]);
     if (tramX < -w) { tramX = null; tramNext = t + 45 + Math.random() * 25; }
@@ -440,14 +465,15 @@
 
   // ================================================================ MAP
   ROOMS.map = {
-    name: 'Lisbon', bg: 'map', parallax: false, player: false, vignette: 0.3, noSave: true,
+    name: 'Lisbon', bg: 'map', bgs: ['map_night'], bgFn: () => F().ch >= 5 ? 'map_night' : 'map', parallax: false, player: false, vignette: 0.3, noSave: true,
     music: 'map_lisbon',
     anim(g, t) {
-      if (!S.seaLoop(g, 'map')) { // the river's loop, if it has one (js/story/sea.js; the map has no parallax, so it goes here), else the light below
+      const night = F().ch >= 5; // the last night: the same city, dark (art/bg/map_night)
+      if (night || !S.seaLoop(g, 'map')) { // the river's loop, if it has one (js/story/sea.js; the map has no parallax, so it goes here), else the light below
       g.save(); g.beginPath(); [[180, 610], [300, 580], [490, 555], [740, 535], [1000, 525], [1200, 475], [1210, 560], [1100, 640], [900, 672], [600, 680], [300, 662], [150, 620]].forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y));
-      g.clip(); g.globalAlpha = 0.5; FX.water(g, t * 0.5, 150, 480, 1060, 200, '230,240,250'); g.restore(); } // light on the river
-      FX.wisps(g, t, 449, 598, { n: 4, rise: 22, spread: 12, rgb: '235,235,230', a: 0.16, size: 5, speed: 0.25 }); // the steamer's funnel
-      FX.drawClouds(g, S.dayClouds, t, 4, 60, 0.15); // haze drifting over the city
+      g.clip(); g.globalAlpha = night ? 0.16 : 0.5; FX.water(g, t * 0.5, 150, 480, 1060, 200, night ? '170,190,225' : '230,240,250'); g.restore(); } // light on the river
+      FX.wisps(g, t, 449, 598, { n: 4, rise: 22, spread: 12, rgb: night ? '120,130,150' : '235,235,230', a: 0.16, size: 5, speed: 0.25 }); // the steamer's funnel
+      FX.drawClouds(g, S.dayClouds, t, 4, 60, night ? 0.04 : 0.15); // haze drifting over the city
       for (const m of S.PINS) {
         const open = m.open(), seen = F()['seen_' + m.id] || (m.waiting && m.waiting());
         if (!open && !seen) continue;
@@ -464,7 +490,7 @@
       }
       if (F().clock) {
         g.font = "700 26px 'Cinzel', serif";
-        g.fillStyle = 'rgba(40,24,10,0.85)';
+        g.fillStyle = night ? 'rgba(236,214,170,0.9)' : 'rgba(40,24,10,0.85)';
         g.textAlign = 'right';
         g.fillText(F().clock, 1240, 690);
         g.textAlign = 'left';
@@ -473,7 +499,7 @@
     hotspots: S.PINS.filter(m => m.waiting).map(m => ({ name: m.text + ' (' + m.waitText + ')', rect: [m.x - 30, m.y - 60, 60, 80], when: m.waiting,
       look: () => G.toast(m.waitText), use: () => G.toast(m.waitText) })).concat(S.PINS.map(m => ({ name: m.text, rect: [m.x - 30, m.y - 60, 60, 80], when: m.open,
       exit: m.go || (m.id === 'convent' ? (() => F().ch >= 5 ? 'convent_night' : 'convent') : m.id), entry: 'map', look: () => G.goRoom(m.go ? m.go() : m.id === 'convent' && F().ch >= 5 ? 'convent_night' : m.id, 'map') }))),
-    labels: S.PINS.map(m => ({ x: m.x, y: m.y - 14, text: m.text, when: m.open })).concat(S.PINS.filter(m => m.waiting).map(m => ({ x: m.x, y: m.y - 14, text: m.text + ' · ' + m.waitText, when: m.waiting }))),
+    labels: S.PINS.map(m => ({ x: m.x, y: m.y - 14, text: m.text, when: m.open })).concat(S.PINS.filter(m => m.waiting).map(m => ({ x: m.x, y: m.y - 14, text: m.text.replace(/ · .*/, '') + ' · ' + m.waitText /* (without the district: it would lie over the Sé's pin) */, when: m.waiting }))),
     enter() { for (const m of S.PINS) if (m.open()) F()['seen_' + m.id] = true; },
   };
 
@@ -482,7 +508,7 @@
   // round that end to the door (the last step is taken in front of the desk, clear of it).
   // Teixeira stands at the other end, in front, on the desk phone.
   S.RUI_DESK = [540, 562];
-  S.RUI_EXIT = [[285, 562], [228, 604], [150, 650]]; // (he crosses the desk's front line already clear of its end)
+  S.RUI_EXIT = [[285, 562], [225, 560]]; // (he crosses the desk's front line already clear of its end)
   S.COP_AT = [950, 672];
   // Teixeira at the desk phone. The set (approved) all faces the door: the phone at his ear (Canva) and, by Gemini from
   // it, twirling the cord, a look at his watch, his weight on the other hip, talking. ?copdoor=old brings back the old
@@ -507,12 +533,12 @@
     ],
     entries: { default: [160, 655, 'e'], map: [160, 655, 'e'] },
     async enter() { S.copFace(); }, // (the curator's withdrawn complaint is now Alan's question: alan_ask_theft)
-    layers: [{ img: 'police_drawer', x: 1006, y: 452, k: 0.5, when: () => F().drawer_open }, { img: 'police_cradle', x: 796, y: 340, k: 0.5, when: () => S.copOnDuty() }], // the desk phone with its receiver lifted: Teixeira has it
+    layers: [{ img: 'police_drawer', x: 1006, y: 452, k: 0.5, when: () => F().drawer_open }, { img: 'police_cradle', x: 763, y: 339, k: 0.5, when: () => S.copOnDuty() }], // the desk phone with its receiver lifted: Teixeira has it
     // Rui and the officer stand behind the desk: the desk and what's on it are traced
     occluders: [{ y: 600, polys: [
       [[320, 397], [945, 397], [945, 426], [930, 428], [930, 606], [336, 606], [336, 428], [320, 426]],
       // the typewriter (paper, platen knobs, carriage), the file stack, the evidence bag on its papers, the mug
-      [[369, 326], [377, 320], [442, 320], [445, 326], [448, 337], [465, 334], [477, 339], [484, 347], [478, 356], [474, 361], [481, 373], [489, 378], [489, 394], [484, 404], [378, 405], [374, 397], [374, 361], [366, 354], [363, 346], [366, 340], [375, 337], [383, 334], [384, 330]],
+      [[387, 313], [451, 313], [453, 333], [468, 333], [478, 336], [485, 340], [484, 350], [477, 353], [472, 360], [479, 374], [485, 378], [485, 390], [468, 403], [370, 403], [366, 399], [366, 391], [371, 357], [367, 351], [359, 349], [358, 338], [366, 334], [388, 334]],
       [[497, 376], [521, 366], [571, 367], [575, 371], [577, 387], [575, 399], [561, 401], [497, 401], [494, 391], [495, 378]],
       [[616, 344], [680, 343], [680, 381], [697, 381], [699, 403], [580, 403], [581, 394], [597, 383], [615, 381]],
       [[723, 368], [733, 366], [733, 362], [740, 360], [767, 360], [770, 364], [770, 404], [734, 404], [733, 392], [724, 390]], [[806, 372], [811, 357], [834, 350], [871, 350], [890, 357], [894, 371], [886, 381], [891, 408], [776, 408], [776, 391], [812, 386], [818, 381]], // the desk phone, traced
@@ -531,8 +557,8 @@
       FX.moth(g, t, 720, 42, 80, 16, 4, 'rgba(20,20,18,0.8)'); // a fly round the fluorescent tube
     },
     npcs: [
-      { id: 'rui', x: S.RUI_DESK[0], y: S.RUI_DESK[1], h: 365, dir: 'e', at: [500, 645], name: 'Inspector Mendonça', look: 'narr_look_rui', talk: () => S.talkRui(), when: () => !F().rui_out,
-        items: { coffee: () => say('rui_coffee'), file55: () => say('rui_times'), any: 'alan_fail_rui_item' } },
+      { id: 'rui', x: S.RUI_DESK[0], y: S.RUI_DESK[1], h: 365, dir: 'e', at: [690, 645], face: 'w', name: 'Inspector Mendonça', look: 'narr_look_rui', talk: () => S.talkRui(), when: () => !F().rui_out,
+        items: { coffee: () => say('rui_coffee'), file55: () => F().rui_times_said ? S.done() : say('rui_times'), any: 'alan_fail_rui_item' } },
     ],
     ambient: [
       { id: 'npc_phone', name: 'Officer Teixeira', ...S.copStationFrames(), x: S.COP_AT[0], y: S.COP_AT[1], dir: 'w', at: [S.COP_AT[0] + 105, S.COP_AT[1] + 33], face: 'w', look: 'alan_npc_phone', talk: () => S.flirtCop(), when: () => S.copOnDuty(), variantHold: [3, 6], overlay: (g, a) => S.copCord(g, a), items: { any: 'alan_fail_rui_item' } }, // front right, at the end of the desk, on the desk phone (the Inspector keeps to the other end)
@@ -577,9 +603,9 @@
         }, any: 'alan_fail_rui_item' } },
       { name: "Rui's coffee", rect: [724, 356, 56, 50], look: 'narr_look_coffee' },
       // today's Diário de Notícias on the front desk: weather, football, and the tides
-      { name: 'Newspaper', rect: [491, 365, 90, 38], at: [540, 645], face: 'n', when: () => !F().paper_taken, look: 'alan_paper',
+      { name: 'Newspaper', rect: [491, 365, 90, 38], at: [540, 645], face: 'n', when: () => !F().paper_taken, look: () => { F().paper_seen = true; return say('alan_paper'); },
         take: async () => { if (!F().ferreira_told) return say('alan_paper_wait'); await S.takePaper(); } }, // only once Rui has offered it (B9)
-      { name: 'Door', rect: [70, 40, 120, 510], at: [150, 645], exit: 'map', entry: 'police' },
+      { name: 'Door', rect: [70, 40, 120, 510], at: [235, 622], exit: 'map', entry: 'police' },
     ],
   };
   // Rui's Diário lies on the papers he stands in front of: once he's offered it, Alan reaches past him for it
@@ -587,16 +613,17 @@
     if (F().paper_taken || G.has('newspaper')) return;
     const p = G.player;
     if (p.visible && !window.FAST) { await p.walkTo(600, 645); p.dir = 'w'; p.pose = 'reach'; await G.wait(500); p.pose = null; }
-    F().paper_taken = true; give('newspaper'); sfx('page'); await say('alan_paper');
+    F().paper_taken = true; give('newspaper'); if (!F().paper_seen) { F().paper_seen = true; await say('alan_paper'); }
   };
   S.takeFile = async function () {
     if (G.has('file55')) return say('alan_look_file');
-    give('file55'); sfx('page');
+    give('file55');
     await S.readFile55();
     await posed('read', () => say('alan_read_file'));
     await say('alan_lacerda_name_2'); // no suspect named over a surname (alan_lacerda_name retired)
     // the key to Ferreira's comes round later with Teixeira (rui_key no longer plays);
     // saves from before the flirt became a puzzle get it straight away, as before
+    F().rui_times_said = true;
     if (F().flirted_cop) await say('rui_times', 'rui_avo', 'rui_key_2'); // he'll find a way (it turns out to be Teixeira, unannounced)
     else { await say('rui_times', 'rui_avo', 'rui_key'); give('fkey'); await say('alan_accident'); }
     F().deaths_known = true; S.lore && S.lore('file1955');
@@ -605,7 +632,7 @@
     if (!F().metRui) { F().metRui = true; await say('rui_hello'); await joke('alan_rui_hello'); }
     await S.gossip('rui');
     await G.dialog([
-      { line: 'alan_ask_murders', run: async () => {
+      { line: 'alan_ask_murders', once: true, run: async () => {
         await say('rui_murders_1', 'rui_murders_2');
         if (!F().ruiMurders) await joke('alan_rui_locked');
         F().ruiMurders = true;
@@ -676,9 +703,9 @@
         items: { ginja: () => S.giveGinja(), any: 'alan_fail_08' } },
     ],
     ambient: [
-      { id: 'npc_lino', name: 'Senhor Lino', frames: ['npc_lino', 'npc_lino_b'], talkFrames: ['npc_lino_talk', 'npc_lino_b'], talk: () => S.talkLino(), items: { coins: () => S.buyGinja() }, x: 1160, y: 520, h: 360, dir: 'w', look: 'alan_npc_lino', when: () => F().ch < 5, idleHold: [2.5, 5], variantHold: [1.6, 3] },
+      { id: 'npc_lino', name: 'Senhor Lino', frames: ['npc_lino', 'npc_lino_b'], talkFrames: ['npc_lino_talkr', 'npc_lino_b'], talk: () => S.talkLino(), items: { coins: () => S.buyGinja() }, x: 1160, y: 520, h: 360, dir: 'w', at: [1226, 655], face: 'w', look: 'alan_npc_lino', when: () => F().ch < 5, idleHold: [2.5, 5], variantHold: [2.6, 3.4] },
       { id: 'npc_cards', name: 'Sueca players', anim: { seated: true }, frames: ['npc_cards', 'npc_cards_b'], talkFrames: ['npc_cards_b', 'npc_cards'], talk: S.chat('chat_cards', ['cards_talk_1', 'alan_cards_1'], ['cards_talk_2']), x: 355, y: 610, h: 292, look: 'alan_npc_cards', when: () => F().ch < 5, variantHold: [0.9, 1.5] },
-      { id: 'npc_guitar', name: 'Duarte', anim: { seated: true }, frames: ['npc_guitar', 'npc_guitar_b'], talkFrames: ['npc_guitar_talk1', 'npc_guitar_talk2', 'npc_guitar_talk3'], x: 676, y: 606, h: 326, at: [812, 648], face: 'w', look: 'alan_npc_guitar', talk: () => S.flirtGuitar(), when: () => F().ch < 5 && !F().duarte_scene }, // gone for good once he has visited Alan
+      { id: 'npc_guitar', name: 'Duarte', loop: 'play', anim: { seated: true }, frames: ['npc_guitar', 'npc_guitar_b'], talkFrames: ['npc_guitar_talk1', 'npc_guitar_talk2', 'npc_guitar_talk3'], x: 676, y: 606, h: 326, at: [812, 648], face: 'w', look: 'alan_npc_guitar', talk: () => S.flirtGuitar(), when: () => F().ch < 5 && !F().duarte_scene }, // gone for good once he has visited Alan
       { id: 'npc_couple', name: 'A couple', frames: ['npc_couple', 'npc_couple_b'], x: 770, y: 610, h: 285, look: 'alan_npc_couple', when: () => false }, // retired: Alan and Duarte need the room
     ],
     occluders: [{ y: 600, polys: [[[880, 365], [1280, 365], [1280, 590], [880, 590]]], draw: g => {
@@ -763,16 +790,18 @@
     await say('alan_give_ginja');
     F().ginja = 1; G.renderInv();
     sfx('glass_clink');
+    am.idleIdx = 1; am.idleT = 30; await G.wait(window.FAST ? 20 : 700); // (from the stance the toast starts in)
     am.pose = 'toast'; G.player.pose = 'drink';
     await say('amalia_toast', 'alan_toast');
     am.pose = null; G.player.pose = null; G.takeItem('ginja');
+    await G.wait(window.FAST ? 20 : 800);
     if (!G.has('glass') && !F().glassUsed) S.glassFloor = true; // she sets her glass down at her feet to sing
     // the song: the room freezes, the guitarist plays, Amália sings
     G.cutscene = true;
     try {
       const gui = G.npc('npc_guitar'); if (gui) gui.idleIdx = 1;
       if (!S.SINO_SONG) Sound.playMusic('fado');
-      am.set = 'sing';
+      if (!S.SINO_SONG) am.set = 'sing';
       // the whole room plays its part (js/story/fado.js): Lino's bass, Duarte, the card players, Alan;
       // the recorded fado with English captions, the old spoken verses as the fallback
       await S.fadoPerformance(am, S.SINO_SONG ? Sound.playSong(S.SINO_SONG) : null);
@@ -796,9 +825,8 @@
     await S.ch1End();
   };
   S.talkAmalia = async function () {
-    if (F().ch >= 5) return say('amalia_alone');
-    await say('amalia_hello');
-    if (!F().amalia_hello_2) { F().amalia_hello_2 = true; await say('amalia_hello_2'); } // the first time only
+    if (F().ch >= 5) return S.done(); // (she said it as he came in)
+    if (!F().amalia_hello_2) { F().amalia_hello_2 = true; await say('amalia_hello'); await say('amalia_hello_2'); } // the first time only
     await S.gossip('amalia');
     await G.dialog([
       { line: 'alan_ask_amalia_who', once: true, run: async () => {
@@ -810,7 +838,7 @@
       } }, // the photograph opens on its own: it's the key to the box
       { line: 'alan_ask_amalia_fog', once: true, run: () => say('amalia_fog') },
       { line: 'alan_ask_amalia_photo', once: true, when: () => false, run: () => say('amalia_photo') }, // folded into the Joaquim topic
-      { line: 'alan_ask_amalia_song', when: () => F().knows_brotherhood && F().saw_photo && !F().heard_song, run: async () => { await say('amalia_conditions'); F().askedSong = true; } },
+      { line: 'alan_ask_amalia_song', when: () => F().knows_brotherhood && F().saw_photo && !F().heard_song && !F().askedSong, run: async () => { await say('amalia_conditions'); F().askedSong = true; } },
       { label: 'Offer her a ginjinha.', when: () => G.has('ginja') && F().askedSong && !F().heard_song, get bye() { return !!F().duarte_flirt; }, run: () => S.giveGinja() },
       { line: 'alan_ask_amalia_box', once: true, when: () => F().saw_box && F().saw_photo && !F().amalia_box, run: async () => { await say('amalia_box_mine', 'alan_proof'); F().amalia_box = true; } },
       { label: 'Could you sing it again?', when: () => F().heard_song, once: true, run: () => say('amalia_sung') },
@@ -822,13 +850,21 @@
   S.copFace = function () {
     const cop = G.npc('npc_phone'); if (!cop) return;
     const wall = !!F().teixeira_wall && !F().teixeira_flirt; // scarlet, he turns his back on the room
-    cop.def.flip = wall; cop.dir = 'w';
+    cop.def.flip = wall;
+    // his back to Alan, whichever side Alan is on
+    cop.dir = wall && G.player.x < cop.x ? 'e' : 'w';
+    if (S.copTalk && !wall && G.player.x > cop.x) { cop.def.flip = true; cop.dir = 'e'; } // talking: he turns from the door to Alan
+  };
+  // Rui on his feet: standing straight (no coffee mid-stride)
+  const ruiWalk = async (rui, pts) => {
+    rui.idleIdx = 0; rui.idleT = 30; rui.h = 365;
+    try { for (const [x, y] of pts) await rui.walkTo(x, y); } finally { rui.idleT = 4; }
   };
   S.ruiLeaves = async function () {
     await say('rui_leave'); // the coroner is waiting downstairs
     await say('rui_watch');
     const rui = G.npc('rui');
-    if (rui) { for (const [x, y] of S.RUI_EXIT) await rui.walkTo(x, y); sfx('door'); rui.visible = false; } // behind the desk and round its end, not through it
+    if (rui) { await ruiWalk(rui, S.RUI_EXIT); await S.leaveBy(rui, 'corridor', { sound: 'door' }); } // behind the desk and round its end, not through it
     F().rui_out = true; S.copFace();
   };
   // Alan has his sketch and goes back to thank his distraction; the Inspector walks in on the two
@@ -844,8 +880,10 @@
     await say('alan_cop_thanks');
     F().rui_out = false;
     if (!rui) { G.refreshNpcs(); rui = G.npc('rui'); } // (Alan left the room and came back: the Inspector wasn't there)
-    if (rui) { rui.x = S.RUI_EXIT[S.RUI_EXIT.length - 1][0]; rui.y = S.RUI_EXIT[S.RUI_EXIT.length - 1][1]; rui.dir = 'e'; rui.visible = true; }
-    sfx('door'); await T(250);
+    let inside = null;
+    if (rui) { rui.h = 365; rui.idleIdx = 0; rui.idleT = 30; inside = S.comeInBy(rui, 'corridor', [], { sound: 'door' }).then(() => { rui.dir = 'e'; }); } // the door opens on them
+    else sfx('door');
+    await T(500);
     // caught: both step smartly apart
     if (cop) {
       if (paired) await S.pairOut(cop, { dir: 'w' });
@@ -854,23 +892,23 @@
       p.dir = 'w'; p.pose = 'fluster';
     }
     if (rui) {
-      const back = S.RUI_EXIT.slice(0, -1).reverse().concat([S.RUI_DESK]);
-      await rui.walkTo(back[0][0], back[0][1]); // a few steps in, and he stops: what's this?
+      await inside; // a few steps in, and he stops: what's this?
       rui.dir = 'e';
     }
     await say('rui_back_1');
     await say('teixeira_back');
     await say('alan_back');
     if (cop) cop.pose = null; p.pose = null;
-    if (rui) { const back = S.RUI_EXIT.slice(0, -2).reverse().concat([S.RUI_DESK]); for (const [x, y] of back) await rui.walkTo(x, y); rui.dir = 'e'; }
+    if (rui) { const back = S.RUI_EXIT.slice(0, -1).reverse().concat([S.RUI_DESK]); await ruiWalk(rui, back); rui.dir = 'e'; }
     await say('rui_back_3'); // a friend's warning ('rui_back_2' no longer plays)
     F().teixeira_flirt = true; F().flirted_cop = true; S.copFace();
   };
-  S.flirtCop = async function () {
+  S.flirtCop = async () => { S.copTalk = true; try { await flirtCop(); } finally { S.copTalk = false; S.copFace(); } };
+  const flirtCop = async function () {
     const cop = G.npc('npc_phone'), p = G.player, T = ms => G.wait(window.FAST ? 20 : ms);
     const copPose = k => { if (cop) cop.pose = k; };
     // before the Inspector leaves, and after the sketch: just a blush
-    if (!F().rui_out || F().teixeira_wall) { copPose(S.copReact('blush')); await say('phone_flirt_1'); copPose(null); return; }
+    if (!F().rui_out || F().teixeira_wall) { copPose(S.copReact('blush')); if (F().cop_flirt_said) await G.wait(window.FAST ? 20 : 1600); else { F().cop_flirt_said = true; await say('phone_flirt_1'); } copPose(null); return; }
     // the pair frames: Alan steps to the spot where the painting leaves Teixeira exactly where he stands
     const pairUp = async k => !!(cop && window.SPRITES[k]) && S.pairIn(cop, k);
     const unpair = () => (p.pairKey ? S.pairOut(cop, { dir: 'w' }) : null); // facing him again
@@ -910,7 +948,7 @@
   S.flirtGuitar = async function () {
     const gt = G.npc('npc_guitar'), p = G.player;
     const gPose = k => { if (gt) gt.pose = k; };
-    if (F().duarte_flirt) { gPose('npc_guitar_wink'); await say('guitar_flirt_1'); gPose(null); return; }
+    if (F().duarte_flirt) { gPose('npc_guitar_wink'); await G.wait(window.FAST ? 20 : 1600); gPose(null); return; } // (a wink: his line was said the first time)
     if (!F().askedSong) { gPose('npc_guitar_lean'); await say('duarte_listen'); gPose(null); return; }
     const talking = window.SPRITES.npc_guitar_talk1 ? null : 'npc_guitar_lean';
     const step = () => F().duarte_step || 0;
@@ -941,10 +979,22 @@
   // leaves the base, lies across the front of the desk and rises to the receiver in Teixeira's hand
   // (or in the pair frame when Alan is with him). CORD_AT: where the cord meets the receiver in
   // each frame, as fractions of the painting (unmirrored).
-  S.CORD_AT = { npc_phone_door1: [0.286, 0.176], npc_phone_door2: [0.306, 0.178], npc_phone_door3: [0.30, 0.157], npc_phone_door4: [0.306, 0.178], npc_phone_door_talk: [0.306, 0.178], npc_phone_door_blush: [0.39, 0.15], npc_phone_door_shock: [0.30, 0.24], npc_phone_door_embarrassed: [0.56, 0.52],
+  S.CORD_AT = { npc_phone_door1: [0.286, 0.176], npc_phone_door2: [0.306, 0.178], npc_phone_door3: [0.30, 0.157], npc_phone_door4: [0.306, 0.178], npc_phone_door_talk: [0.306, 0.178], npc_phone_door_blush: [0.315, 0.232], npc_phone_door_shock: [0.30, 0.24], npc_phone_door_embarrassed: [0.56, 0.52],
     npc_phone: [0.3088, 0.1887], npc_phone_b: [0.5327, 0.2045], npc_phone_blush: [0.3351, 0.2503], npc_phone_proud: [0.6652, 0.5268],
     pair_cop_chest: [0.2225, 0.3719], pair_cop_arm: [0.2154, 0.1873],
+    pair_lu_cop_in_chest_a01: [0.254, 0.223], pair_lu_cop_in_chest_a02: [0.239, 0.230], pair_lu_cop_in_chest_a03: [0.248, 0.280], pair_lu_cop_in_chest_a04: [0.225, 0.314], pair_lu_cop_in_chest_a05: [0.225, 0.332],
+    pair_lu_cop_in_chest_a06: [0.192, 0.351], pair_lu_cop_in_chest_a07: [0.208, 0.351], pair_lu_cop_in_chest_a08: [0.214, 0.353], pair_lu_cop_in_chest_a09: [0.214, 0.354],
     npc_phone_talk: [0.3088, 0.1887], npc_phone_b_talk: [0.5327, 0.2045], npc_phone_b2: [0.5327, 0.2045], npc_phone_b3: [0.5327, 0.2045] };
+  // the frames between two of Teixeira's paintings: the receiver goes from one's place to the other's (told from his feet)
+  S.cordFrames = () => {
+    const F = (S.CHARS.npc_phone || {}).frames || {}, P = window.SPRITES, C = S.CORD_AT;
+    for (const [k, run] of Object.entries(F.inbetween || {})) {
+      const [a, b] = k.split('>'), at = s => { const m = P[s]; return [(C[s][0] * m.w - m.ax) / m.h, (C[s][1] * m.hh - m.fy) / m.h]; };
+      if (!C[a] || !C[b]) continue;
+      const A = at(a), B = at(b);
+      run.forEach((f, i) => { const u = (i + 1) / (run.length + 1), m = P[f]; if (m && !C[f]) C[f] = [((A[0] + (B[0] - A[0]) * u) * m.h + m.ax) / m.w, ((A[1] + (B[1] - A[1]) * u) * m.h + m.fy) / m.hh]; });
+    }
+  };
   // Alan goes round the front of the officer to his right-hand side, never behind his back (A22)
   S.toCop = async function (p, cop) {
     if (p.x < cop.x + 60) await p.walkTo(Math.max(cop.x - 40, Math.min(p.x, cop.x + 40)), Math.min(712, cop.y + 36));
@@ -952,7 +1002,7 @@
   };
   // his gestures follow what he says: scarlet on the flustered lines, squared up on the refusal's second go
   Object.assign(S.LINE_POSE, { phone_flirt_1: ['npc_phone', 'blush'], teixeira_mae1: ['npc_phone', 'blush'], teixeira_nodraw_2: ['npc_phone', 'blush'] });
-  S.CORD_DESK = [[800, 381], [806, 396], [818, 409], [872, 412], [916, 411]]; // from the base to the desk's front corner
+  S.CORD_DESK = [[803, 392], [808, 403], [822, 410], [872, 412], [916, 411]]; // from the base to the desk's front corner
   S.coilPath = function (g, pts, amp) {
     // a coiled cord: little loops along the path, a dark line and a faint highlight
     const seg = []; let L = 0;
@@ -982,7 +1032,9 @@
   };
   S.copCord = function (g, a) {
     const end = S.cordEnd(a); if (!end) return;
-    const [x0, y0] = S.CORD_DESK[S.CORD_DESK.length - 1], [x1, y1] = end;
+    // it meets the cord on the desk at the desk's corner, or, when he stands in front of the corner, where that cord goes behind him
+    let [x0, y0] = S.CORD_DESK[S.CORD_DESK.length - 1]; const [x1, y1] = end;
+    for (let i = 0; i < 20 && x0 > 846 && a.opaqueAt(x0, y0); i++) x0 -= 4;
     // slack: the cord drops from the receiver in a loose hanging loop, then climbs to the desk's corner
     const drop = Math.max(40, Math.min(150, (y0 - y1) * 0.9 + 40));
     const c1 = [x1 - (x1 - x0) * 0.1, y1 + drop], c2 = [x0 + (x1 - x0) * 0.15, y0 + 30];
@@ -1031,5 +1083,6 @@
   S.ch1End = async function () {
     await G.say('narr_ch1_end', { offscreen: true });
     await S.chapter(2, 'narr_ch2_card');
+    await say('alan_time_2'); // what moves the clock on: the answers, not the walking
   };
 })();

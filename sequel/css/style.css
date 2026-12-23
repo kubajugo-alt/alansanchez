@@ -112,7 +112,7 @@ body.calm #title { animation: none; }
   font-family: 'Cinzel', serif; font-weight: 700; color: var(--gold); background: rgba(28,18,10,.92);
   border: 1px solid rgba(224,184,102,.6); cursor: pointer; font-size: 1em; padding: .35em 1em;
 }
-#menu button.off { opacity: .45; text-decoration: line-through; }
+#menu button.off { opacity: .6; }
 #menu button:hover, .modal button:hover { background: #4a3218; color: #fff0c8; }
 #dialog {
   position: absolute; left: 10%; right: 10%; bottom: 3%; display: none; flex-direction: column; gap: .3em; padding: .7em;
@@ -125,6 +125,7 @@ body.calm #title { animation: none; }
 /* ---------- toast, fade, chapter card ---------- */
 #toast { position: absolute; top: 3%; left: 50%; transform: translateX(-50%); padding: .3em 1em; background: var(--panel); border: 1px solid var(--gold-dim); opacity: 0; transition: opacity .3s; pointer-events: none; font-family: 'Cinzel', serif; }
 #toast.on { opacity: 1; }
+#game:has(#clock.on) #toast { top: 11%; } /* (under the clock, not behind it) */
 /* a room or painting still on its way (slow connection): a quiet note over the black */
 #loadnote { position: absolute; right: 2.5%; bottom: 4%; z-index: 60; color: var(--gold-dim); font-family: 'Cinzel', serif; letter-spacing: .1em; opacity: 0; transition: opacity .4s; pointer-events: none; }
 #loadnote.on { opacity: .85; animation: loadPulse 1.6s ease-in-out infinite; }
@@ -195,7 +196,7 @@ body.calm #title { animation: none; }
 #closeup .page h3 { font: 700 1.2em 'IM Fell English', serif; margin: 0 0 0.6em; text-align: center; letter-spacing: 0.04em; }
 #closeup .page p { margin: 0 0 0.7em; }
 .doc-ledger { font-family: 'IM Fell English', serif; color: #3a2414; }
-.doc-ledger .cipher { letter-spacing: 0.22em; font-size: 0.95em; word-break: break-all; opacity: 0.85; }
+.doc-ledger .cipher { letter-spacing: 0.22em; font-size: 0.95em; word-break: normal; word-spacing: 0.12em; opacity: 0.85; }
 .doc-hand { font-family: 'Homemade Apple', cursive; color: #2a2a4a; font-size: 0.9em; line-height: 1.9; }
 .doc-typed { font-family: 'Special Elite', monospace; color: #1d1d1d; font-size: 0.92em; }
 .doc-typed .stamp { position: absolute; right: 8%; top: 10%; transform: rotate(-14deg); border: 3px solid rgba(170,20,20,0.75); color: rgba(170,20,20,0.8); font: 700 1.5em 'Special Elite', monospace; padding: 0.1em 0.4em; letter-spacing: 0.1em; }
@@ -204,33 +205,40 @@ body.calm #title { animation: none; }
 .doc-table th { font-family: 'IM Fell English', serif; font-size: 1.1em; color: #3a2414; }
 .doc-table .circled { border: 2px solid rgba(160,30,30,0.7); border-radius: 50%; }
 .doc-label { position: absolute; left: 0; right: 0; text-align: center; font: 700 1.6em 'Cinzel', serif; color: #e9d29a; text-shadow: 0 2px 6px #000; letter-spacing: 0.12em; }
-.doc-engrave { position: absolute; left: 0; right: 0; top: 44%; text-align: center; font: 700 2.4em 'Cinzel', serif; letter-spacing: 0.25em; color: rgba(40,30,15,0.85); text-shadow: 1px 1px 0 rgba(255,230,170,0.45), -1px -1px 0 rgba(0,0,0,0.5); }
+/* on the bronze only: the bell's edge is at about 76% of the painting */
+.doc-engrave { position: absolute; left: 2%; right: 24%; top: 44%; text-align: center; white-space: nowrap; font: 700 2.1em 'Cinzel', serif; letter-spacing: 0.12em; color: rgba(34,24,10,0.92); text-shadow: 1px 1.5px 0 rgba(255,236,184,0.9), -1px -1px 0 rgba(0,0,0,0.65); }
 .doc-tags { position: absolute; inset: 0; }
 .doc-tags span { position: absolute; font: 700 1.05em 'Special Elite', monospace; color: #3a2a10; background: #d9c07a; border-radius: 3px; padding: 0.05em 0.35em; transform: rotate(-4deg); box-shadow: 1px 2px 3px rgba(0,0,0,0.5); }
 /* Prof. Bastos's flat (js/story/bastos.js): the collection and its books; the recorder */
-#bshelf { background: rgba(14, 11, 8, .95); padding: 2% 3%; }
-#bshelf h2 { font-size: 1.6em; margin: 0 0 .1em; }
-#bshelf .hint { font-size: 1em; margin: 0 0 .6em; }
-#bshelf .objs { display: grid; grid-template-columns: repeat(8, 1fr); gap: .6em; width: 92%; min-height: 9.5vw; margin-bottom: 1em; }
-#bshelf .obj, #bshelf .onshelf { padding: 0; margin: 0; border: 2px solid transparent; border-radius: 4px; background: none; overflow: hidden; line-height: 0; }
-#bshelf .obj img { width: 100%; aspect-ratio: 1; display: block; }
-#bshelf .obj.sel, #bshelf .spine.sel { border-color: var(--gold); box-shadow: 0 0 14px rgba(224,184,102,.6); }
-#bshelf .books { display: grid; grid-template-columns: repeat(8, 1fr); gap: .6em; width: 92%; padding: .5em .5em 0; background: linear-gradient(#2a1a10, #3b2616); border-bottom: 1.2em solid #5a3a22; box-shadow: 0 10px 24px rgba(0,0,0,.6); }
-#bshelf .slot { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
-#bshelf .gap { display: block; height: 4.6vw; }
-#bshelf .onshelf { width: 4.6vw; margin-bottom: .2em; }
-#bshelf .onshelf img { width: 100%; aspect-ratio: 1; display: block; }
-#bshelf .spine { width: 70%; height: 15vw; margin: 0; padding: .6em .2em; display: flex; flex-direction: column; align-items: center; gap: .5em; border: 2px solid rgba(0,0,0,.4); border-radius: 3px 3px 0 0; color: #f0dfb8; background-image: linear-gradient(90deg, rgba(0,0,0,.35), rgba(255,255,255,.08) 30%, rgba(0,0,0,.25)); }
-#bshelf .spine svg { width: 72%; background: #e9dcc0; color: #3a2a1a; border-radius: 2px; padding: 8%; box-sizing: border-box; }
-#bshelf .spine span { writing-mode: vertical-rl; font-family: 'IM Fell English', serif; font-size: .95em; letter-spacing: .05em; }
+#bshelf { background: rgba(14, 11, 8, .96); padding: 1.2% 3%; }
+#bshelf h2 { font-size: 1.5em; margin: 0; }
+#bshelf .hint { font-size: 1em; margin: 0 0 .5em; }
+/* the painted bookcase, 1920 x 1050: sizes inside it are in hundredths of its width (cqw) */
+#bshelf .case { position: relative; width: min(94%, 108vh); aspect-ratio: 1920 / 1050; flex: none; container-type: inline-size; box-shadow: 0 10px 34px rgba(0,0,0,.75); }
+#bshelf .case .pic { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#bshelf .spine, #bshelf .obj, #bshelf .onshelf { margin: 0; padding: 0; border: 0; background: none; line-height: 0; }
+#bshelf .spine { position: absolute; top: 35.05%; height: 57.14%; border-radius: .5cqw; color: #ecd08a; transition: transform .16s, box-shadow .16s; }
+#bshelf .spine i { position: absolute; width: 6.04cqw; height: 4.8cqw; display: flex; align-items: center; justify-content: center; }
+#bshelf .spine svg { width: 4.5cqw; height: 4.5cqw; color: #2e1c0e; }
+#bshelf .spine span { position: absolute; left: 0; right: 0; top: 25.5%; height: 14.5%; display: flex; flex-direction: column; justify-content: center; text-align: center; font: 1.52cqw/1.12 'IM Fell English', serif; letter-spacing: .02em; text-shadow: 0 .06cqw .1cqw rgba(0,0,0,.55), 0 0 .3cqw var(--lit, transparent); }
+#bshelf .spine:hover, #bshelf .spine:focus-visible { box-shadow: 0 0 0 .14cqw rgba(255,226,160,.55), 0 0 1.6cqw rgba(255,214,130,.28); }
+#bshelf .spine.sel { box-shadow: 0 0 0 .2cqw var(--gold), 0 0 2.2cqw rgba(224,184,102,.65); }
+#bshelf .onshelf { position: absolute; width: 9.9cqw; height: 19.6%; top: 4.1%; }
+#bshelf .objs { display: grid; grid-template-columns: repeat(8, 1fr); width: min(94%, 108vh); height: min(12.5vw, 15vh); margin: .7em 0 0; padding: .4em 1.2em; box-sizing: border-box; background: linear-gradient(rgba(10,6,3,.1), rgba(10,6,3,.5)), url('../art/closeups/bastos/tray.webp') center / 100% 100%; border: 1px solid #5a3a22; border-radius: 4px; box-shadow: inset 0 0 26px rgba(0,0,0,.75); }
+#bshelf .objs, #bshelf .controls { order: 1; } /* (under the bookcase, but first in the tab order) */
+#bshelf .objs.none { visibility: hidden; }
+#bshelf .obj { min-width: 0; min-height: 0; padding: .3em; border-radius: 4px; }
+#bshelf .obj img, #bshelf .onshelf img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; display: block; filter: brightness(1.12) drop-shadow(0 .25em .2em rgba(0,0,0,.75)); }
+#bshelf .obj:hover img, #bshelf .obj:focus-visible img, #bshelf .onshelf:hover img, #bshelf .onshelf:focus-visible img { filter: brightness(1.22) drop-shadow(0 0 .45em rgba(255,214,130,.6)); }
+#bshelf .obj.sel { background: rgba(224,184,102,.16); box-shadow: 0 0 0 2px var(--gold), 0 0 14px rgba(224,184,102,.6); }
 #brec { background: rgba(8, 7, 6, .95); padding: 1.5% 2%; }
 #brec .deck { position: relative; width: min(88%, 145vh); line-height: 0; box-shadow: 0 18px 50px rgba(0,0,0,.75); }
 #brec .deck img { width: 100%; display: block; }
+#brec .deck .r { position: absolute; pointer-events: none; filter: brightness(.92) drop-shadow(0 .25em .3em rgba(0,0,0,.55)); }
+#brec .deck .r1, #brec .deck .r3, #brec .t { opacity: 0; transition: opacity .25s; }
+#brec .deck .r.on, #brec .t.on { opacity: 1; }
 #brec .tape { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-#brec .tape circle { fill: rgba(40,32,26,.92); stroke: #b8a888; stroke-width: .35; }
-#brec .tape .r2 { fill: rgba(60,52,44,.5); stroke-dasharray: 1 .8; }
-#brec .tape .t { fill: none; stroke: #4a3020; stroke-width: .5; }
-#brec .tape .t.half { stroke-dasharray: 9 40; }
+#brec .tape .t { fill: none; stroke: #3a2016; stroke-width: 5; stroke-linejoin: round; filter: drop-shadow(0 2px 1px rgba(0,0,0,.5)); }
 #brec .spot { position: absolute; margin: 0; padding: 0; background: transparent; border: 2px solid transparent; border-radius: 6px; }
 #brec .spot:hover, #brec .spot:focus-visible { border-color: rgba(255,226,160,.7); background: rgba(255,226,160,.08); }
 #brec .state { font-size: 1.15em; margin: .7em 0 .2em; min-height: 1.4em; color: #e8d8b0; }

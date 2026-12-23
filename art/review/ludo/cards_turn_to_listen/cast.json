@@ -1,0 +1,36 @@
+{
+ "char": "npc_cards",
+ "fits": [
+  [
+   0.969,
+   1.074,
+   30,
+   -2
+  ],
+  [
+   0.969,
+   1.074,
+   30,
+   -2
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "npc_cards_lu_cards_turn_to_listen_a01"
+  ]
+ ],
+ "meta": {
+  "npc_cards_lu_cards_turn_to_listen_a01": {
+   "w": 944,
+   "hh": 764,
+   "h": 760.0,
+   "ax": 490.7,
+   "fy": 762.3,
+   "top": 3.9
+  }
+ }
+}

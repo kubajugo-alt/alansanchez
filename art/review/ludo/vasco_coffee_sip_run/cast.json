@@ -1,0 +1,117 @@
+{
+ "char": "vasco",
+ "fits": [
+  [
+   0.971,
+   1.347,
+   42,
+   -8
+  ],
+  [
+   0.971,
+   1.347,
+   42,
+   -8
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "vasco_lu_vasco_coffee_sip_run_a01",
+   "vasco_lu_vasco_coffee_sip_run_a02",
+   "vasco_lu_vasco_coffee_sip_run_a03",
+   "vasco_lu_vasco_coffee_sip_run_a04",
+   "vasco_lu_vasco_coffee_sip_run_a05",
+   "vasco_lu_vasco_coffee_sip_run_a06",
+   "vasco_lu_vasco_coffee_sip_run_a07",
+   "vasco_lu_vasco_coffee_sip_run_a08",
+   "vasco_lu_vasco_coffee_sip_run_a09"
+  ]
+ ],
+ "meta": {
+  "vasco_lu_vasco_coffee_sip_run_a01": {
+   "w": 267,
+   "hh": 809,
+   "h": 760.0,
+   "ax": 132.0,
+   "fy": 796.2,
+   "top": 3.1,
+   "facesLeft": true
+  },
+  "vasco_lu_vasco_coffee_sip_run_a02": {
+   "w": 264,
+   "hh": 809,
+   "h": 760.0,
+   "ax": 131.2,
+   "fy": 796.2,
+   "top": 3.1,
+   "facesLeft": true
+  },
+  "vasco_lu_vasco_coffee_sip_run_a03": {
+   "w": 264,
+   "hh": 808,
+   "h": 760.0,
+   "ax": 131.2,
+   "fy": 796.1,
+   "top": 3.1,
+   "facesLeft": true
+  },
+  "vasco_lu_vasco_coffee_sip_run_a04": {
+   "w": 267,
+   "hh": 807,
+   "h": 760.0,
+   "ax": 131.9,
+   "fy": 795.3,
+   "top": 3.1,
+   "facesLeft": true
+  },
+  "vasco_lu_vasco_coffee_sip_run_a05": {
+   "w": 268,
+   "hh": 807,
+   "h": 760.0,
+   "ax": 131.9,
+   "fy": 795.3,
+   "top": 3.1,
+   "facesLeft": true
+  },
+  "vasco_lu_vasco_coffee_sip_run_a06": {
+   "w": 270,
+   "hh": 807,
+   "h": 760.0,
+   "ax": 132.7,
+   "fy": 795.3,
+   "top": 3.1,
+   "facesLeft": true
+  },
+  "vasco_lu_vasco_coffee_sip_run_a07": {
+   "w": 270,
+   "hh": 807,
+   "h": 760.0,
+   "ax": 134.3,
+   "fy": 795.3,
+   "top": 3.1,
+   "facesLeft": true
+  },
+  "vasco_lu_vasco_coffee_sip_run_a08": {
+   "w": 273,
+   "hh": 806,
+   "h": 760.0,
+   "ax": 136.6,
+   "fy": 794.5,
+   "top": 3.1,
+   "facesLeft": true
+  },
+  "vasco_lu_vasco_coffee_sip_run_a09": {
+   "w": 273,
+   "hh": 806,
+   "h": 760.0,
+   "ax": 138.2,
+   "fy": 794.5,
+   "top": 3.1,
+   "facesLeft": true
+  }
+ }
+}

@@ -1,0 +1,167 @@
+{
+ "char": "npc_washer2",
+ "fits": [
+  [
+   0.988,
+   1.417,
+   4,
+   -8
+  ],
+  [
+   0.988,
+   1.417,
+   4,
+   -8
+  ]
+ ],
+ "at": [
+  0,
+  36
+ ],
+ "segs": [
+  [
+   "npc_washer2_lu_w2_scrub_a01",
+   "npc_washer2_lu_w2_scrub_a02",
+   "npc_washer2_lu_w2_scrub_a03",
+   "npc_washer2_lu_w2_scrub_a04",
+   "npc_washer2_lu_w2_scrub_a05",
+   "npc_washer2_lu_w2_scrub_a06",
+   "npc_washer2_lu_w2_scrub_a07",
+   "npc_washer2_lu_w2_scrub_a08",
+   "npc_washer2_lu_w2_scrub_a09",
+   "npc_washer2_lu_w2_scrub_a10",
+   "npc_washer2_lu_w2_scrub_a11",
+   "npc_washer2_lu_w2_scrub_a12",
+   "npc_washer2_lu_w2_scrub_a13",
+   "npc_washer2_lu_w2_scrub_a14"
+  ]
+ ],
+ "meta": {
+  "npc_washer2_lu_w2_scrub_a01": {
+   "w": 392,
+   "hh": 769,
+   "h": 760.0,
+   "ax": 185.4,
+   "fy": 765.6,
+   "top": 3.0,
+   "facesLeft": true
+  },
+  "npc_washer2_lu_w2_scrub_a02": {
+   "w": 396,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 190.2,
+   "fy": 766.4,
+   "top": 3.0,
+   "facesLeft": true
+  },
+  "npc_washer2_lu_w2_scrub_a03": {
+   "w": 390,
+   "hh": 766,
+   "h": 760.0,
+   "ax": 184.9,
+   "fy": 762.6,
+   "top": 3.0,
+   "facesLeft": true
+  },
+  "npc_washer2_lu_w2_scrub_a04": {
+   "w": 387,
+   "hh": 762,
+   "h": 760.0,
+   "ax": 180.4,
+   "fy": 758.9,
+   "top": 3.0,
+   "facesLeft": true
+  },
+  "npc_washer2_lu_w2_scrub_a05": {
+   "w": 387,
+   "hh": 759,
+   "h": 760.0,
+   "ax": 177.5,
+   "fy": 755.9,
+   "top": 3.0,
+   "facesLeft": true
+  },
+  "npc_washer2_lu_w2_scrub_a06": {
+   "w": 390,
+   "hh": 760,
+   "h": 760.0,
+   "ax": 177.5,
+   "fy": 756.7,
+   "top": 3.0,
+   "facesLeft": true
+  },
+  "npc_washer2_lu_w2_scrub_a07": {
+   "w": 400,
+   "hh": 764,
+   "h": 760.0,
+   "ax": 186.0,
+   "fy": 761.1,
+   "top": 3.0,
+   "facesLeft": true
+  },
+  "npc_washer2_lu_w2_scrub_a08": {
+   "w": 400,
+   "hh": 769,
+   "h": 760.0,
+   "ax": 187.5,
+   "fy": 765.6,
+   "top": 3.0,
+   "facesLeft": true
+  },
+  "npc_washer2_lu_w2_scrub_a09": {
+   "w": 396,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 187.2,
+   "fy": 766.4,
+   "top": 3.0,
+   "facesLeft": true
+  },
+  "npc_washer2_lu_w2_scrub_a10": {
+   "w": 390,
+   "hh": 766,
+   "h": 760.0,
+   "ax": 184.9,
+   "fy": 762.6,
+   "top": 3.0,
+   "facesLeft": true
+  },
+  "npc_washer2_lu_w2_scrub_a11": {
+   "w": 384,
+   "hh": 762,
+   "h": 760.0,
+   "ax": 178.9,
+   "fy": 758.9,
+   "top": 3.0,
+   "facesLeft": true
+  },
+  "npc_washer2_lu_w2_scrub_a12": {
+   "w": 386,
+   "hh": 759,
+   "h": 760.0,
+   "ax": 176.5,
+   "fy": 755.9,
+   "top": 3.0,
+   "facesLeft": true
+  },
+  "npc_washer2_lu_w2_scrub_a13": {
+   "w": 390,
+   "hh": 761,
+   "h": 760.0,
+   "ax": 176.7,
+   "fy": 758.2,
+   "top": 3.0,
+   "facesLeft": true
+  },
+  "npc_washer2_lu_w2_scrub_a14": {
+   "w": 399,
+   "hh": 767,
+   "h": 760.0,
+   "ax": 185.0,
+   "fy": 763.4,
+   "top": 3.0,
+   "facesLeft": true
+  }
+ }
+}

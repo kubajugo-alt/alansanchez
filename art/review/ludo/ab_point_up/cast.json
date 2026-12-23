@@ -1,0 +1,108 @@
+{
+ "char": "abilio",
+ "fits": [
+  [
+   0.985,
+   1.335,
+   52,
+   -48
+  ],
+  [
+   0.972,
+   1.222,
+   92,
+   52
+  ]
+ ],
+ "at": [
+  0,
+  35
+ ],
+ "segs": [
+  [
+   "abilio_lu_ab_point_up_a01",
+   "abilio_lu_ab_point_up_a02",
+   "abilio_lu_ab_point_up_a03",
+   "abilio_lu_ab_point_up_a04",
+   "abilio_lu_ab_point_up_a05",
+   "abilio_lu_ab_point_up_a06",
+   "abilio_lu_ab_point_up_a07",
+   "abilio_lu_ab_point_up_a08",
+   "abilio_lu_ab_point_up_a09"
+  ]
+ ],
+ "meta": {
+  "abilio_lu_ab_point_up_a01": {
+   "w": 330,
+   "hh": 768,
+   "h": 760.0,
+   "ax": 238.5,
+   "fy": 764.7,
+   "top": 3.2
+  },
+  "abilio_lu_ab_point_up_a02": {
+   "w": 366,
+   "hh": 768,
+   "h": 760.0,
+   "ax": 245.0,
+   "fy": 765.8,
+   "top": 3.2
+  },
+  "abilio_lu_ab_point_up_a03": {
+   "w": 416,
+   "hh": 770,
+   "h": 760.0,
+   "ax": 246.0,
+   "fy": 769.7,
+   "top": 3.2
+  },
+  "abilio_lu_ab_point_up_a04": {
+   "w": 432,
+   "hh": 774,
+   "h": 760.0,
+   "ax": 236.5,
+   "fy": 773.7,
+   "top": 3.3
+  },
+  "abilio_lu_ab_point_up_a05": {
+   "w": 426,
+   "hh": 777,
+   "h": 760.0,
+   "ax": 231.8,
+   "fy": 776.0,
+   "top": 3.3
+  },
+  "abilio_lu_ab_point_up_a06": {
+   "w": 414,
+   "hh": 779,
+   "h": 760.0,
+   "ax": 229.5,
+   "fy": 778.4,
+   "top": 3.3
+  },
+  "abilio_lu_ab_point_up_a07": {
+   "w": 405,
+   "hh": 781,
+   "h": 760.0,
+   "ax": 225.5,
+   "fy": 780.8,
+   "top": 3.3
+  },
+  "abilio_lu_ab_point_up_a08": {
+   "w": 406,
+   "hh": 812,
+   "h": 760.0,
+   "ax": 224.8,
+   "fy": 811.5,
+   "top": 3.3
+  },
+  "abilio_lu_ab_point_up_a09": {
+   "w": 413,
+   "hh": 852,
+   "h": 760.0,
+   "ax": 218.3,
+   "fy": 855.6,
+   "top": 3.3
+  }
+ }
+}

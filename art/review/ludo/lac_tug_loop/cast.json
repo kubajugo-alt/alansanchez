@@ -1,0 +1,219 @@
+{
+ "char": "lacerda_robe",
+ "fits": [
+  [
+   0.962,
+   1.118,
+   56,
+   -8
+  ],
+  [
+   0.962,
+   1.118,
+   56,
+   -8
+  ]
+ ],
+ "at": [
+  0,
+  36
+ ],
+ "segs": [
+  [
+   "lacerda_robe_lu_lac_tug_loop_a01",
+   "lacerda_robe_lu_lac_tug_loop_a02",
+   "lacerda_robe_lu_lac_tug_loop_a03",
+   "lacerda_robe_lu_lac_tug_loop_a04",
+   "lacerda_robe_lu_lac_tug_loop_a05",
+   "lacerda_robe_lu_lac_tug_loop_a06",
+   "lacerda_robe_lu_lac_tug_loop_a07",
+   "lacerda_robe_lu_lac_tug_loop_a08",
+   "lacerda_robe_lu_lac_tug_loop_a09",
+   "lacerda_robe_lu_lac_tug_loop_a10",
+   "lacerda_robe_lu_lac_tug_loop_a11",
+   "lacerda_robe_lu_lac_tug_loop_a12",
+   "lacerda_robe_lu_lac_tug_loop_a13",
+   "lacerda_robe_lu_lac_tug_loop_a14",
+   "lacerda_robe_lu_lac_tug_loop_a15",
+   "lacerda_robe_lu_lac_tug_loop_a16"
+  ]
+ ],
+ "meta": {
+  "lacerda_robe_lu_lac_tug_loop_a01": {
+   "w": 958,
+   "hh": 650,
+   "h": 760.0,
+   "ax": 714.0,
+   "fy": 642.8,
+   "top": 3.8,
+   "px": 251.8,
+   "pfy": 645.9,
+   "rigid": true
+  },
+  "lacerda_robe_lu_lac_tug_loop_a02": {
+   "w": 952,
+   "hh": 650,
+   "h": 760.0,
+   "ax": 708.3,
+   "fy": 642.8,
+   "top": 3.8,
+   "px": 246.1,
+   "pfy": 645.9,
+   "rigid": true
+  },
+  "lacerda_robe_lu_lac_tug_loop_a03": {
+   "w": 943,
+   "hh": 651,
+   "h": 760.0,
+   "ax": 698.9,
+   "fy": 643.8,
+   "top": 3.8,
+   "px": 236.7,
+   "pfy": 646.9,
+   "rigid": true
+  },
+  "lacerda_robe_lu_lac_tug_loop_a04": {
+   "w": 933,
+   "hh": 653,
+   "h": 760.0,
+   "ax": 689.4,
+   "fy": 645.7,
+   "top": 3.8,
+   "px": 227.2,
+   "pfy": 648.8,
+   "rigid": true
+  },
+  "lacerda_robe_lu_lac_tug_loop_a05": {
+   "w": 936,
+   "hh": 657,
+   "h": 760.0,
+   "ax": 678.1,
+   "fy": 649.4,
+   "top": 3.8,
+   "px": 215.9,
+   "pfy": 652.5,
+   "rigid": true
+  },
+  "lacerda_robe_lu_lac_tug_loop_a06": {
+   "w": 942,
+   "hh": 659,
+   "h": 760.0,
+   "ax": 679.1,
+   "fy": 651.3,
+   "top": 3.8,
+   "px": 216.9,
+   "pfy": 654.4,
+   "rigid": true
+  },
+  "lacerda_robe_lu_lac_tug_loop_a07": {
+   "w": 939,
+   "hh": 657,
+   "h": 760.0,
+   "ax": 680.0,
+   "fy": 649.4,
+   "top": 3.8,
+   "px": 217.8,
+   "pfy": 652.5,
+   "rigid": true
+  },
+  "lacerda_robe_lu_lac_tug_loop_a08": {
+   "w": 932,
+   "hh": 655,
+   "h": 760.0,
+   "ax": 680.9,
+   "fy": 647.5,
+   "top": 3.8,
+   "px": 218.7,
+   "pfy": 650.6,
+   "rigid": true
+  },
+  "lacerda_robe_lu_lac_tug_loop_a09": {
+   "w": 926,
+   "hh": 651,
+   "h": 760.0,
+   "ax": 681.9,
+   "fy": 643.8,
+   "top": 3.8,
+   "px": 219.7,
+   "pfy": 646.9,
+   "rigid": true
+  },
+  "lacerda_robe_lu_lac_tug_loop_a10": {
+   "w": 931,
+   "hh": 652,
+   "h": 760.0,
+   "ax": 680.9,
+   "fy": 644.7,
+   "top": 3.8,
+   "px": 218.7,
+   "pfy": 647.8,
+   "rigid": true
+  },
+  "lacerda_robe_lu_lac_tug_loop_a11": {
+   "w": 938,
+   "hh": 654,
+   "h": 760.0,
+   "ax": 680.0,
+   "fy": 646.6,
+   "top": 3.8,
+   "px": 217.8,
+   "pfy": 649.7,
+   "rigid": true
+  },
+  "lacerda_robe_lu_lac_tug_loop_a12": {
+   "w": 943,
+   "hh": 657,
+   "h": 760.0,
+   "ax": 680.0,
+   "fy": 649.4,
+   "top": 3.8,
+   "px": 217.8,
+   "pfy": 652.5,
+   "rigid": true
+  },
+  "lacerda_robe_lu_lac_tug_loop_a13": {
+   "w": 925,
+   "hh": 659,
+   "h": 760.0,
+   "ax": 680.9,
+   "fy": 651.3,
+   "top": 3.8,
+   "px": 218.7,
+   "pfy": 654.4,
+   "rigid": true
+  },
+  "lacerda_robe_lu_lac_tug_loop_a14": {
+   "w": 927,
+   "hh": 647,
+   "h": 760.0,
+   "ax": 682.8,
+   "fy": 639.0,
+   "top": 3.8,
+   "px": 220.6,
+   "pfy": 642.1,
+   "rigid": true
+  },
+  "lacerda_robe_lu_lac_tug_loop_a15": {
+   "w": 926,
+   "hh": 652,
+   "h": 760.0,
+   "ax": 682.8,
+   "fy": 644.7,
+   "top": 3.8,
+   "px": 220.6,
+   "pfy": 647.8,
+   "rigid": true
+  },
+  "lacerda_robe_lu_lac_tug_loop_a16": {
+   "w": 927,
+   "hh": 653,
+   "h": 760.0,
+   "ax": 682.8,
+   "fy": 645.7,
+   "top": 3.8,
+   "px": 220.6,
+   "pfy": 648.8,
+   "rigid": true
+  }
+ }
+}

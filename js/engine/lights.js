@@ -59,10 +59,13 @@
       const fall = Math.max(0, 1 - d / (l.reach || 900));
       // a lantern held at arm's length warms its carrier, it doesn't flood them
       const I = l.power * l.f * Math.pow(fall, 1.4) * (who && l.owner === who ? 0.45 : 1);
-      if (I > 0.01) out.push({ l, I, dx: l.x - x, dy: l.y - y, d });
+      if (I > 0.002) out.push({ l, I, dx: l.x - x, dy: l.y - y, d });
     }
     return out;
   }
+  const ease = u => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
+  // a gradient that starts and ends without an edge: from the colour at a to nothing at 0
+  const soften = (gr, rgb, a) => { for (let i = 0; i <= 8; i++) gr.addColorStop(i / 8, `rgba(${rgb},${(a * (1 - ease(i / 8))).toFixed(4)})`); };
   const litBuf = document.createElement('canvas'), lg = litBuf.getContext('2d');
   const silBuf = document.createElement('canvas'), sg = silBuf.getContext('2d');
   // the silhouette at a quarter size: drawn back up smoothed it is the soft shadow (a canvas blur filter per light per
@@ -74,7 +77,8 @@
     // (no round contact shadow under the feet: the user, 2026-11-04, "I don't like that round one - I'd remove it from the
     // engine totally, for all games"; a figure is grounded by the shadows its room's lights cast)
     // cast shadows, one per light, stretched away from it across the floor
-    const casters = lights.filter(o => o.l.shadow !== false && o.I > 0.03 && o.l.owner !== a);
+    // (a weak light's shadow comes in gradually as they near it: no shadow that pops up under a walking figure)
+    const gone = 0.015, casters = lights.filter(o => o.l.shadow !== false && o.I > gone && o.l.owner !== a);
     if (!casters.length) return;
     const sw = Math.max(1, Math.round(bw / 4)), sh = Math.max(1, Math.round(bh / 4));
     const softBuf = kept ? (kept.soft || (kept.soft = document.createElement('canvas'))) : softShared, soft = softBuf.getContext('2d');
@@ -105,7 +109,7 @@
       const ex = vx * len, ey = vy * len * 0.42;
       // strength follows the light (and its flicker), but stays readable
       if (a.alpha < 0.6) continue; // a figure fading in or out casts no shadow (two overlapping ones would double up)
-      const alpha = Math.min(0.62, 0.1 + o.I * 2.4) * (typeof o.l.shadow === 'number' ? o.l.shadow : 1) * Math.min(1, o.l.f) * a.alpha;
+      const alpha = Math.min(0.62, 0.1 + o.I * 2.4) * (typeof o.l.shadow === 'number' ? o.l.shadow : 1) * Math.min(1, o.l.f) * a.alpha * ease((o.I - gone) / 0.035);
       g.save();
       g.globalAlpha = alpha;
       g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'medium';
@@ -139,6 +143,9 @@
       out.push({ x: cx + o.dx * q, y: cy + o.dy * q, rgb: tint, I: o.I * (o.l.fill != null ? o.l.fill : 0.35) / 0.65, rim: Math.min(0.55, o.I * (o.l.rim != null ? o.l.rim : 0.8)) });
     }
     out.sort((a, b) => b.I - a.I);
+    // the shader takes four: with more, the fourth fades out as a fifth comes level with it, so nothing jumps when they
+    // trade places on a walk (what it held back goes to the room's level, below)
+    if (out.length > 4) { const k = 1 - Math.min(1, out[4].I / Math.max(1e-6, out[3].I)); out[3].I *= k; out[3].rim *= k; out.length = 4; }
     // same average brightness as the flat lighting had; only the modelling changes
     const fills = lights.reduce((t, o) => t + o.I * (o.l.fill != null ? o.l.fill : 0.35), 0);
     const flat = Math.max(0.3, Math.min(1, base + fills));
@@ -159,14 +166,13 @@
       const m = (L.ambient || 'rgb(255,255,255)').match(/\d+/g).map(Number);
       lg.globalCompositeOperation = 'multiply';
       lg.fillStyle = `rgb(${m.map(v => Math.round(v * level)).join(',')})`; lg.fillRect(0, 0, w, h);
-      lg.globalCompositeOperation = 'destination-in';
-      lg.drawImage(comp, 0, 0, w, h, 0, 0, w, h);
     }
-    lg.globalCompositeOperation = 'source-atop';
+    // light brightens the paint in its own colour (soft light), it isn't laid over it: a plain film greyed black hair and dark cloth
+    lg.globalCompositeOperation = 'soft-light';
     if (L.rim) { // soft, steady key light (daylight through a window, etc.)
       const side = L.rimSide || 1;
-      const gr = lg.createLinearGradient(side > 0 ? w : 0, 0, side > 0 ? w * 0.45 : w * 0.55, 0);
-      gr.addColorStop(0, L.rim); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      const c = rgba(L.rim, 0.3), gr = lg.createLinearGradient(side > 0 ? w : 0, 0, side > 0 ? w * 0.3 : w * 0.7, 0);
+      soften(gr, c.slice(0, 3).map(v => Math.round(v * 255)).join(','), c[3]);
       lg.fillStyle = gr; lg.fillRect(0, 0, w, h);
     }
     const cx = -U.x, cy = -U.y - figH * 0.55; // chest, in buffer coords
@@ -175,10 +181,12 @@
       if (a < 0.02) continue;
       const n = Math.hypot(o.dx, o.dy) || 1, ux = o.dx / n, uy = o.dy / n;
       const r = figH * 0.3;
-      const gr = lg.createLinearGradient(cx + ux * r, cy + uy * figH * 0.5, cx - ux * r * 0.2, cy - uy * figH * 0.1);
-      gr.addColorStop(0, `rgba(${o.l.rgb},${a.toFixed(3)})`); gr.addColorStop(1, `rgba(${o.l.rgb},0)`);
+      const gr = lg.createLinearGradient(cx + ux * r, cy + uy * figH * 0.5, cx - ux * r * 0.5, cy - uy * figH * 0.25);
+      soften(gr, o.l.rgb, Math.min(0.8, a * 1.7));
       lg.fillStyle = gr; lg.fillRect(0, 0, w, h);
     }
+    lg.globalCompositeOperation = 'destination-in'; lg.drawImage(comp, 0, 0, w, h, 0, 0, w, h); // (only on the figure)
+    lg.globalCompositeOperation = 'source-atop';
     if (L.fog) { lg.fillStyle = L.fog; lg.fillRect(0, 0, w, h); }
     lg.globalCompositeOperation = 'source-over';
     return litBuf;
