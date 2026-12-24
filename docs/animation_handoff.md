@@ -2168,7 +2168,7 @@ session lived in the session's scratchpad and are gone; everything that matters 
    - The committed `offline.json` listed ten files more than once (built while git still held the merge's conflicts); rebuilt. The live one, built by Netlify, never had them.
 120. **The right item refused when Alan stood in front of the object** (2026-12-23, found by game-qa on the live build; the user: "make the tweak the game qa found"). Not deployed.
    - `targetAt` in `js/engine/input.js` (shared; copied to Game II): whoever or whatever takes the item in hand wins over Alan, however big it is, unless he has a use for it himself. Entry 115 had done this for small targets only.
-   - **Checked:** `scripts/tests/items_on_alan.mjs` (new) stands him in front of every object that takes an item: 17 were refused in the live version (coffee machine, drawer, Bastos's doors, the Se's reserve, the iron gate...), none now.
+   - **Checked:** `scripts/tests/items_on_alan.mjs` (new) stands him in front of every object that takes an item, whenever in the story: 20 were refused in the live version (coffee machine, the tide clock, drawer, Bastos's doors, the Se's reserve, the iron gate...), none now.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
