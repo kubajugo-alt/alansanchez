@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-141; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-142; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2363,6 +2363,16 @@ Duarte playing 65 to 13, his guitar 15.5 to 0; chest in a pair 0 to 11.
 
 Game I from a clean export of `66ed675c`, on the user's word. Netlify `6b2d939dd90242414e68b97d`. Before, on the export: six smoke scenes, lip-sync on 62 lines (0 bad). After: `offline.json`, all code and 100-odd
 pictures and sounds byte-identical, `.env` 404, live smoke on three scenes. Not in it: the moving details (`life.js`), not yet shown to the user. Game II not deployed. No full playthrough.
+
+### 142. Small life in the rooms: water, fog, gulls, pigeons, with their sounds (2026-12-24, the user: "Looks good, do these have sound effects?")
+
+`js/story/life.js` (new) and `art/life/`; the paintings and the engine are untouched. The painted water moves inside hand-traced masks (quay, boat, washhouse with its running tap, map), fog lies behind things by the depth
+maps in twelve rooms, painted gulls glide in place of the pen strokes, the two on the quay and two pigeons in the tower are alive, pigeons peck in five squares by day and go up when Alan comes near. `?life=0` turns it all off.
+Light effects keep the birds and drop the rest; calm motion stops what crosses the picture. No gull lands (`mender1_talk_1`). Cistern, tank, fountain, clocks and bells untouched.
+- Sounds: the rooms' ambience already had the tap, water, gulls and pigeons at random. New: `hear()` plays the same recordings from the bird one sees: `pigeon_wings` as each goes up, `pigeons` now and then as one looks
+  about (not within 22 s), `gulls` on about 70 % of passes. None but the wings while somebody talks. No new file.
+- Heaviest to draw: the quay and the boat (about 3 ms a frame here, in software); if a phone finds them slow take their two lines out of `FOG`. Not tried on a phone.
+- Checked: every room filmed before and after; the three sounds seen to fire at the bird's place; six smoke scenes, unit, validator. Not deployed.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
