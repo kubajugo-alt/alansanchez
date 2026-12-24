@@ -392,7 +392,7 @@
   // the paintings of the scene after the tile, fetched while the player is still busy with it (and kept in use, so memory
   // doesn't let go of them): no "Loading" in the middle of it
   let artT = 0;
-  const ROMANCE = /^(pair_(unbutton|kiss|brow)|ze_(dress|strip3|shirtless|suspenders|give|toss)|alan_(jacket|undress([1-4]|2a)|dress([1-4]|_final)|strike_table|mallet_up|mallet_down|ring|ring_ready))$|^alan_lu_ring_/;
+  const ROMANCE = /^(ze_(dress|strip3|shirtless|suspenders|give|toss)|alan_(jacket|undress([1-4]|2a)|dress([1-4]|_final)|strike_table|mallet_up|mallet_down|ring|ring_ready))$|^alan_lu_ring_/;
   S.romanceArt = function () {
     const E = window.Engine, R = S.CHARS.alan.frames.pairRunIn || {}, Q = S.CHARS.alan.frames.pairRun || {};
     if (!E.want || window.FAST) return;
@@ -696,17 +696,18 @@
       await say('ze_rom_hold_2');
       await T(1400);
       await G.say('narr_rom_choice', { offscreen: true });
-      if (ze) { await p.walkTo(ze.x + 95, ze.y); p.dir = 'w'; } // Alan closes the gap himself
+      if (ze && E.ensure && !window.FAST && !S.discreet()) E.ensure(S.ZE_RUNS.em.map(k => 'spr:' + k)); // (the embrace, fetched while they talk)
+      if (ze) { await p.walkTo(ze.x + S.ZE_RUNS.dist * ze.height() / 720, ze.y); p.dir = 'w'; } // Alan closes the gap himself
       await say('ze_rom_take'); // and from there Zé is in charge
       await say('alan_rom_1', 'ze_rom_2');
       const home = p.x;
       if (!S.discreet()) { // Discreet: straight from the build-up to the afterwards
-      // the two of them as one painted pair: Zé on the left, Alan on the right (Alan steps into it, Zé stays put)
-      if (!ze || !await S.pairIn(ze, 'pair_unbutton')) { p.dir = 'e'; p.pose = 'pair_unbutton'; }
-      sfx('sheet_slap', 0.2); sfx('v_ze_sigh', 0.5);
-      await T(2200);
-      await S.pairStep('pair_kiss'); sfx('v_alan_mmm', 0.5); await T(1200); sfx('v_ze_moan', 0.45); await T(1300);
-      await S.pairStep('pair_brow'); sfx('v_alan_sigh', 0.45); await T(1600);
+      // Zé takes hold of him, the kiss, forehead to forehead: one movement with both men in every frame, on Zé's place (js/story/embrace.js)
+      if (ze) {
+        if (E.ensure && !window.FAST) await E.ensure(S.ZE_RUNS.em.map(k => 'spr:' + k));
+        const run = S.zeRun(ze, 'em'); await T(75); p.visible = false; await run; // (Alan goes once he is in the frames)
+        ze.pose = S.ZE_RUNS.em[S.ZE_RUNS.em.length - 1]; await T(1500);
+      }
       await G.showStill('still_ze_kiss', () => G.say('narr_rom_1', { offscreen: true }), { zoom: [1.02, 1.16], pan: [[0.5, 0.5], [0.46, 0.38]], keep: true });
       // afterwards, in the bunk: Alan finished, Zé with a cigarette and very pleased with himself
       await G.fade(true); await T(600);
@@ -719,7 +720,7 @@
       if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(S.ZE_RUNS.dr.map(k => 'spr:' + k));
       // apart again, putting themselves back together: Alan as after the bath (js/story/dressing.js), Zé a little behind him
       const D = S.dressing('w');
-      p.x = home + 60; p.dir = 'w'; p.pairWho = p.pairNpc = p.pairKey = null; await D.stand();
+      p.visible = true; p.x = home + 60; p.dir = 'w'; p.pairWho = p.pairNpc = p.pairKey = null; await D.stand();
       if (ze) { ze.visible = true; ze.pose = 'ze_dr00'; ze.x = home - 230; S.zeHeap = null; }  // (across the clothes on the floor from him, his sweater in his hand again)
       await T(500); await G.fade(false);
       await say('alan_rom_2');

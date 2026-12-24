@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-136; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-137; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2312,6 +2312,20 @@ The user: every mouth in every pose checked in fine detail, three independent re
 - The mouth and blink patches of the four (`art/faces/ines_eyeroll_*`, `ines_lu_ines_eyeroll_a06-08_*`) got the same eyes, so
   they don't go blank while she speaks. Game II has no such sprite.
 - Checked: before and after side by side, enlarged; her lines spoken live (`lipsync_live`), the shop's smoke scenes, validator, unit. Not deployed.
+
+### 137. The embrace in Zé's cabin, one movement (2026-12-24, the user: "Yas" to the film)
+
+- No. 2 on the list of scenes to bring up to the bath scene. Was: three paintings (`pair_unbutton`, `pair_kiss`, `pair_brow`)
+  one after another, Zé 7% smaller in them than standing, a brace back on his shoulder.
+- Now 120 frames `art/sprites/ze_em000-119.webp`, about 8 s at 17 a second, both men in each: he uncrosses his arms, draws Alan in, the kiss,
+  his hand to Alan's neck, forehead to forehead. Cut from one take made from `ze_bare` and `alan_side`; its second half came as a
+  close-up and is set back, at its size, on the standing legs. Colours matched to the two sprites; the first six frames melt
+  from the standing sprites into the take.
+- `js/story/embrace.js` (generated: frame list, sounds by frame, `S.ZE_RUNS.dist`, sizes), played by `S.zeRun(ze, 'em')` in
+  `S.romance` (`js/story/ch4.js`) on Zé's place and scale; Alan's own figure goes once he is in the frames and is back after the bunk.
+  Fetched while they talk before it. Skipped in Discreet, as before. The three pair paintings stay in the folder, unused here.
+- Decoded size about 129 MB while it plays; not measured on a phone.
+- Checked: filmed in the game with voices and sounds and looked at frame by frame at the start; smoke, validator, unit. Not deployed.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
