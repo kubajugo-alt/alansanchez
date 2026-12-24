@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-137; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-138; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2326,6 +2326,16 @@ The user: every mouth in every pose checked in fine detail, three independent re
   Fetched while they talk before it. Skipped in Discreet, as before. The three pair paintings stay in the folder, unused here.
 - Decoded size about 129 MB while it plays; not measured on a phone.
 - Checked: filmed in the game with voices and sounds and looked at frame by frame at the start; smoke, validator, unit. Not deployed.
+
+### 138. The sound effects, reviewed and improved (2026-12-24, the user: "install the sounds")
+
+All 296 files of `audio/sfx/` measured (onset, level, bandwidth, clipping, loop joins) and read against every `sfx()` call. 237 left alone; 39 repaired (same recording: trim, level, EQ, loop join);
+20 replaced by new recordings (ElevenLabs sound effects, about 560 credits); 39 further takes (`_2`, `_3`, `_4`) for sounds that repeat; 17 sounds that had no recording: 115 files, 7.6 MB. The worst before: `ui_click`,
+`relay_click`, `corridor_steps`, the `cloth_*` and `sardine_catch` all but silent; `tavern_laugh` a glass; `cuckoo_clock` without a cuckoo; the ticking loops stumbling at the join; locked doors, the shop bell, Alan
+landing on the bed with nothing. Code: 13 lines in `ch2.js`, `ch5.js`, `se.js`, `visits.js` (`sheet_slap` was doing duty for shirts and jackets; new names `water_scoop`, `water_lick`, `bed_land`).
+Story sounds: `drip_hangup` keeps its drips and their spacing, 1.55 s less silence before them; `clock_chime` is one stroke; Ferreira's clocks untouched. No shared engine file changed. Judged by measurement, not by ear
+(the user had the before/after page). The sequel has 59 of the old files as its own copies: not touched.
+Checked: validator, unit tests, smoke on the scenes that use them.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

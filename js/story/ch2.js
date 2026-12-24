@@ -415,7 +415,7 @@
       p.x = BEHIND.x; p.h = BEHIND.h; p.sink = 0.0001; p.noShade = false;
       p.pose = 'alan_bn_x_raise'; p.cur = p.prev = null; p.y = BEHIND.y + 150; await bob(0, 460, pop); await T(620);
       await bob(9, 130, down);                                            // (a dip, to throw)
-      p.dir = 'w'; p.pose = 'alan_bn_fling'; p.cur = p.prev = null; p.x = BEHIND.x - 15; const m = window.SPRITES.alan_bn_boxers, q = BEHIND.h / m.h; sfx('sheet_slap', 0.2);
+      p.dir = 'w'; p.pose = 'alan_bn_fling'; p.cur = p.prev = null; p.x = BEHIND.x - 15; const m = window.SPRITES.alan_bn_boxers, q = BEHIND.h / m.h; sfx('cloth_shirt', 0.3);
       bathThings.trunks = { img: 'boxers', w: m.w * q, h: m.hh * q, fly: { t0: now(), ms: 880, x0: p.x - m.dx * q, y0: BEHIND.y + m.dy * q + 6, x1: landing.x, y1: landing.y - 3, up: 46, spin: -9.42, squash: 0.5, then: () => { bathThings.trunks = landing; sfx('cloth_sweater', 0.3); } } };
       await bob(0, 150, down); await T(560);
       await bob(190, 330, down); await T(90); p.x = BEHIND.x; p.dir = 'e'; p.pose = 'alan_bn_reach'; p.cur = p.prev = null; await bob(0, 260, down); // down on his hands again
@@ -442,7 +442,7 @@
       // up again, blowing the water out, his hair slicked back, then washing for as long as the telling lasts
       p.x = TANK.x; p.y = TANK.y; p.h = TANK.h; p.sink = 0.4; p.visible = true; p.dir = 'e'; p.pose = 'bath_swim'; p.cur = p.prev = null;
       const s0 = now(), up = B.rise.length / 15 * 1000, lap = B.bathe.length / 15 * 1000; let on = true;
-      (async () => { for (let i = 0; on; i++) { await T(s0 + up + i * lap + B.scoop / 15 * 1000 - now()); if (on && !window.FAST) { sfx('splash', 0.12); S.bathSplashAt(p.x + 12, TANK.y, 0.25); } if (window.FAST) await T(200); } })();
+      (async () => { for (let i = 0; on; i++) { await T(s0 + up + i * lap + B.scoop / 15 * 1000 - now()); if (on && !window.FAST) { sfx('water_scoop', 0.3); S.bathSplashAt(p.x + 12, TANK.y, 0.25); } if (window.FAST) await T(200); } })();
       S.bathSplashAt(TANK.x, TANK.y, 0.35); await dunk(0.0001, 260);
       const out = need('haul', 'down', 'shorts');
       await say('narr_bath');

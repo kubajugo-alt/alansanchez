@@ -782,7 +782,7 @@
     const sat = S.vpair('ladder'); if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(['spr:pair_vasco_ladder', 'spr:vasco_stand_up', 'spr:vasco_hand_out']);
     await G.fade(false); await T(800);
     // the Sé strikes nine
-    for (let i = 0; i < 9; i++) setTimeout(() => sfx('hour'), window.FAST ? 0 : 400 + i * 1500);
+    for (let i = 0; i < 9; i++) setTimeout(() => sfx('hour', 0.8, 1), window.FAST ? 0 : 400 + i * 1500);
     await G.say('narr_thursday', { offscreen: true });
     await T(window.FAST ? 20 : 1200);
     await G.say('narr_thursday_2', { offscreen: true }); // an ordinary Thursday: the Sé strikes nine

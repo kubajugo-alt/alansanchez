@@ -793,7 +793,7 @@
   S.floatTick = function (t) {
     const ines = G.npc('ines'); if (!ines || !F().ines_afloat || F().won) return;
     ines.x = FLOAT_AT[0]; ines.y = FLOAT_AT[1] + Math.sin(t * 1.6) * 2.5;
-    if (t - lapAt > 3.4) { lapAt = t; sfx('water_lap', 0.25); } // the water lapping round her
+    if (t - lapAt > 3.4) { lapAt = t; sfx('water_lick', 0.3); } // the water lapping round her
   };
   const WARN = 6; // seconds before he moves by himself: he raises his hand and the water answers
   let warned = false, raceT = 0;

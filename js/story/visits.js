@@ -265,23 +265,23 @@
       };
       // each move made inside the line that goes with it (along, above): nobody stops to let the other speak
       p.dir = 'e';
-      await along(['alan_room_cop_1'], 0.35, async () => { sfx('sheet_slap', 0.2); await shelf('neck', 0, 'alan_room_cop_1'); }); // he crosses as he says it, straight into his neck
+      await along(['alan_room_cop_1'], 0.35, async () => { sfx('cloth_jacket', 0.3); await shelf('neck', 0, 'alan_room_cop_1'); }); // he crosses as he says it, straight into his neck
       await say('phone_room_2', 'alan_room_cop_2'); // "Alan. It's Alan.", into his neck
       await along(['alan_room_cop_5'], 0.15, () => shelf('shelf', 0, 'alan_room_cop_5')); // his wrists pinned above his head on "Hands where I can see them"
       await along(['phone_room_5'], 0.3, () => shelf('jacket', 0, 'phone_room_5')); // wrists still pinned, the jacket shrugged off as he squeaks
-      sfx('sheet_slap', 0.2);
+      sfx('cloth_shirt', 0.35);
       await along(['phone_room_6', 'alan_room_cop_6', 'teixeira_yes'], 0, () => shelf('tshirt', 0, 'phone_room_6')); // the t-shirt as he asks: and he says yes, clearly
       await along(['alan_room_cop_4', 'phone_room_4'], 0.2, () => shelf('buttons', 0, 'alan_room_cop_4')); // "Too many buttons", undoing them
       // the bookshelf, close up: his shirt open, the books going over
-      sfx('sheet_slap', 0.25); sfx('v_cop_moan', 0.5);
+      sfx('cloth_shirt', 0.35); sfx('v_cop_moan', 0.5);
       await G.showStill('still_cop_shelf', () => G.say('narr_room_cop', { offscreen: true }), { zoom: [1.02, 1.14], pan: [[0.5, 0.45], [0.47, 0.38]], keep: true });
       await G.fade(true); G.endStill(); await shelf('shelf2', 0); await T(300); await G.fade(false);
       await T(450); // back in the room: the shirt open, his hand on the officer's chest
       await along(['alan_room_cop_7', 'phone_room_7'], 0.15, () => shelf('belt', 0, 'alan_room_cop_7')); // tugging at the duty belt as he asks what it's for
       await along(['alan_room_cop_8'], 0.05, () => shelf('belt2', 0, 'alan_room_cop_8')); // his trousers halfway, peering round him
-      await along(['phone_room_8', 'phone_room_9', 'alan_room_cop_9'], 0.4, () => { sfx('sheet_slap', 0.25); return shelf('trousers', 0, 'phone_room_8'); }); // Alan's own come down as he asks for the form
+      await along(['phone_room_8', 'phone_room_9', 'alan_room_cop_9'], 0.4, () => { sfx('cloth_sweater', 0.4); return shelf('trousers', 0, 'phone_room_8'); }); // Alan's own come down as he asks for the form
       // his own handcuffs
-      await along(['alan_cuff_1'], 0, () => { sfx('sheet_slap', 0.25); return shelf('cuffs', 0, 'alan_cuff_1'); });
+      await along(['alan_cuff_1'], 0, () => { sfx('cloth_shirt', 0.3); return shelf('cuffs', 0, 'alan_cuff_1'); });
       await along(['phone_cuff_1'], 0, () => shelf('cuffs_a', 0, 'phone_cuff_1')); // twirling them on a finger; the officer backs off
       await along(['alan_cuff_2'], 0, () => shelf('cuffs_b', 0, 'alan_cuff_2')); // dangling them in front of his face
       sfx('handcuff_click', 0.8);
@@ -362,6 +362,7 @@
       sfx('v_duarte_laugh', 0.4); await d('push', 900);                  // a push in the chest, Alan laughing backwards
       // onto the bed: Alan lying back across it, hands behind his head; Duarte over him, then down on his knees, placed
       // so his palms land on Alan's thighs (the lap and hands points painted into the two sprites)
+      sfx('bed_land', 0.6);
       {
         const p = G.player, gv = G.npc('npc_guitar'), SP = window.SPRITES, L = SP.alan_dn_lie, K = SP.duarte_dn_kneel;
         await G.fade(true);
@@ -396,19 +397,19 @@
         await pair('pair_guitar_' + k, vox ? 1200 : 450); if (lines.length) await say(...lines);
       };
       await g('j0', 'guitar_room_5', 'alan_room_guitar_4');               // lapels: "Shall we tune up?"
-      sfx('sheet_slap', 0.25);
+      sfx('cloth_jacket', 0.4);
       await g('jackets', 'guitar_room_10', 'alan_room_guitar_9');         // peeling the leather off
       await g('j1', 'alan_room_guitar_10');                               // the suit jacket next
       await g('j2', 'guitar_room_11', 'alan_room_guitar_11');             // his hand on Alan's stomach
       await g('u1', 'alan_room_guitar_12');                               // Duarte's shirt coming off
       await g('u2', 'guitar_room_12', 'alan_room_guitar_13');             // the last sleeve
-      sfx('sheet_slap', 0.25); await g('shirtfly', 'alan_room_guitar_5'); // "Encore!"
+      sfx('cloth_shirt', 0.4); await g('shirtfly', 'alan_room_guitar_5'); // "Encore!"
       await g('s1', 'guitar_room_4');                                     // "First belt off wins"
       await g('s2', 'alan_room_guitar_14');                               // the whip
       await g('undress2', 'alan_room_guitar_3');                          // "Best of three. Trousers."
       await g('d1', 'guitar_room_13', 'alan_room_guitar_15');             // buttons, slowly / not slowly
       await g('d2', 'guitar_room_8', 'alan_room_guitar_8');               // the double bass
-      sfx('sheet_slap', 0.3);
+      sfx('cloth_sweater', 0.4);
       await g('hop', 'guitar_room_14', 'alan_room_guitar_16');            // never fallen over...
       await g('h1', 'guitar_room_15');                                    // ...on purpose
       await g('h2');
