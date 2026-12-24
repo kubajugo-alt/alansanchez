@@ -15,6 +15,10 @@ Another game: add a row, or give the address when calling the agent.
 
 Standing checks for `drowned-bell`: Alan's personality, sexuality and background without stereotype; Inês's agency; Vasco's characterisation; Lisbon in 1995 and its history; the rules of the supernatural. The game has a content setting (full or discreet): test both. Its stage is 1280×720, scaled to the window.
 
+What to give extra attention while playing (no spoilers): faces and mouths of everybody who speaks, breathing and small body movement, how one pose runs into the next in scenes between two people, birds, fog and water and what they pass behind, sounds against voices, clothes that stay the same from shot to shot.
+
+What changed since the last run is listed per game in `changes_<slug>.md` (now: `changes_drowned-bell.md`). It is full of spoilers: open it only after the blind phase, then verify every row.
+
 ## `defects.json`
 
 An array of objects:

@@ -26,7 +26,7 @@ At the start record: exact URL, date, build identity (deploy id or header, versi
 ## Method: three phases, kept apart
 
 ### A. Blind player experience (first, always)
-Before and during this phase do NOT open source code, docs (other than `docs/qa/README.md`), previous QA reports, walkthroughs, tests, lines, or the global state of the page. If you learn a solution by accident, say so in the log and mark the puzzle "not blind".
+Before and during this phase do NOT open source code, docs (other than `docs/qa/README.md`), `docs/qa/changes_*.md`, previous QA reports, walkthroughs, tests, lines, or the global state of the page. If you learn a solution by accident, say so in the log and mark the puzzle "not blind".
 - Fresh profile, new game, normal speed, no cheat, debug, fast or preview parameters. Play every chapter from the opening to the credits.
 - Play with a script-driven real browser (Playwright: `mouse.move`, `mouse.click`, `keyboard`, `touchscreen`), deciding each action from SCREENSHOTS you look at. Only visible things may guide you: no `page.evaluate` that reads game state, no DOM ids, no hidden text. Reading the visible caption or dialogue text from the screenshot is right; you may use the accessible text of visible DOM dialogue only to transcribe what is on screen, and you must say so.
 - Keep one long-lived browser session (e.g. a small Node server or REPL holding the page, driven by commands from your shell) so the game keeps running while you think; save the storage state at each checkpoint. Since the game runs on while you think, keep two clocks: wall time, and active play time (the time from an action to the end of its response plus an honest reading time). Report tool delay separately, and use pause if a player could.
@@ -36,6 +36,7 @@ Before and during this phase do NOT open source code, docs (other than `docs/qa/
 - Never call the game completed unless you reached the credits in this phase by play. If you didn't, say exactly where you stopped.
 
 ### B. Technical and exploratory
+- First the change review. If `docs/qa/changes_<slug>.md` exists, read it now (never before or during phase A: it is all spoilers) and verify every row on the running build at normal speed, with evidence, whether or not you met it in phase A. The report gets a section "Changes since the last run": one line per row, `works` / `defect <ID>` / `not reached`, with its basis. Then check each finding of the last register against this build and set its `status`. Respect the user's decisions listed there.
 - Now read the implementation, existing tests and docs (code map, story bible, sound and music notes). Watch console, network, failed assets.
 - Run the project's own end-to-end progression test separately from phase A, plus the validator, unit and other suites that apply. Judge what they cover and what they don't.
 - Alternative choices, wrong solutions, repeated interactions, odd item combinations, revisits, backtracking, failure and recovery.
@@ -44,7 +45,7 @@ Before and during this phase do NOT open source code, docs (other than `docs/qa/
 
 ### C. Cross-device and audiovisual
 - Desktop and mobile layouts, several viewports, portrait and landscape, touch, mouse, keyboard; reduced motion and accessibility settings; each browser engine that is really available (say which weren't).
-- Look at real screenshots, frame sequences and recordings of every location, character, cutscene, close-up and screen. Sample transitions frame by frame for flicker, ghosting, pops, wrong costume, foot sliding and direction jumps.
+- Look at real screenshots, frame sequences and recordings of every location, character, cutscene, close-up and screen. Sample transitions frame by frame for flicker, ghosting, pops, wrong costume, foot sliding and direction jumps. In every scene with two people check each join between a movement and a standing pose, and that skin tone, build, height, stubble or moustache and clothes stay the same. For everybody who speaks, look at the mouth, chin and neck enlarged, on several shapes. For everything that flies, drifts or flows, check what it passes behind.
 - Capture the audio the game really plays (tap the WebAudio output or record the media stream) and measure it: loudness and true peak of dialogue, music and effects, balance, clipping, gaps, abrupt cuts, overlap, repeats, sync of caption, speech and mouth. Use speech recognition for intelligibility and words that differ from the caption. You can't hear: label delivery, emotion, musical taste and pronunciation as untested unless measured, and score only what evidence supports.
 
 Never report a category as passed because you saw no failure. Label every statement's basis: `observed`, `automated`, `code`, or `untested`.
@@ -90,7 +91,7 @@ The report has, in this order:
 4. Scene-by-scene visual and audio observations.
 5. Puzzle-by-puzzle assessment (the seven points).
 6. Detailed category reviews.
-7. Prioritised defect register with steps and evidence links.
+7. Changes since the last run (one verdict per row), then the prioritised defect register with steps and evidence links.
 8. Coverage matrix: passed / failed / partially tested / untested, with the basis.
 9. Scorecard 0-10 for graphics, art direction, animation, music, sound effects, voice acting, narrative, characters, puzzle design, gameplay, UX, accessibility, technical stability; justify each; N/A where evidence is insufficient.
 10. Strongest features worth protecting.

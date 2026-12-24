@@ -1,0 +1,44 @@
+# What changed since the last full QA (SPOILERS: read only after phase A)
+
+For `game-qa`. Last full run: `2026-12-23b_drowned-bell`, live deploy `6b2c3d92c39f53c4d1f9f27c` (master `3cfe7536`, handoff log up to entry 119). Everything below is newer. The detail of each point is the entry of that number
+in `docs/animation_handoff.md`. After phase A visit EVERY row on purpose (state manipulation allowed), at normal speed, and give each a verdict in the report: works / defect / not reached. Whoever changes the game keeps this list going; it is emptied after a full run.
+
+## Rows to verify
+
+| # | Entry | What is new | What to look at hardest |
+|---|---|---|---|
+| 1 | 120 | The item in hand is never refused because Alan stands in front of its target | Use items while he covers the object (TDB-001) |
+| 2 | 122 | Finale: Lacerda falls right, Ines left and loses the lantern; she comes out wet and dripping; a retry resets it | Both outcomes, a retry, a reload |
+| 3 | 122 | The map: each pin lands outside its place; the clockmaker has an outside | Every pin, day and night; his clocks stand at 03:12 everywhere |
+| 4 | 122 | Duarte's two song sheets; talk about the second song; longer talk with Rui and Tomas at the last night's gate and grate; the closed tavern has furniture | Sheets in the bag at both text sizes; no repeats |
+| 5 | 122, 123 | Calmer talking poses; Rui walks forwards; the bag no longer opens by itself; clicks during a line are kept; busy and skip cursors | TDB-002, 003, 009, 010 |
+| 6 | 123 | The rite: a running clock, warnings before Lacerda gains, the tongue stays in hand between strokes | Tension, fairness, failing on purpose, slow and fast play (TDB-014, 015) |
+| 7 | 123 | Keyboard alone, Text: Large in documents, phone buttons and portrait note, one figure in the tank on Light effects | TDB-011, 016, 017, 018 |
+| 8 | 124 | Ze's cabin floods in four steps; the hatch, the hammer, the drained cabin, the wet men | Danger, timing, reload in mid-flood, Full and Discreet (TDB-004, 006) |
+| 9 | 125, 126, 132 | Alan's white round-neck T-shirt with two short sleeves everywhere, never a buttoned shirt; one continuous dressing the morning after (Teixeira, Duarte, Ze) | Any frame with buttons, bare-shoulder gaps, low jeans |
+| 10 | 127 | New lines in the scene with Ze: he is why Alan sees that he wants Vasco, not fun | Does it land; does it lead to Thursday |
+| 11 | 128 | 37 lines reworded and recorded again | Caption against speech (recognition), dates and years agree across the game |
+| 12 | 129, 130, 139 | Thirty cut-scene paintings redone, one more for Duarte | Faces the same person as the sprite (Alan stubble only, Duarte and Ze moustached, Teixeira clean-shaven), style, light, camera moves (TDB-007) |
+| 13 | 131 | The washhouse bath: one continuous movement, trunks walk, Celeste's loop | Flicker, skin tone, height and build constant from pose to pose |
+| 14 | 132, 133, 137 | Ze's undressing and dressing (braces down, torso bare) and the embrace in his cabin | Joins between runs and standing poses, faces |
+| 15 | 135, 136, 139 | 935 mouth sets repaired; Ines's rolling eyes have pupils; Duarte speaks while leaning | Every speaker close up: mouth, chin, neck, moustache; no speaker with a still mouth |
+| 16 | 138 | Sounds: 39 repaired, 20 replaced, 39 further takes, 17 that were missing | Balance against voices, joins of loops, repeats close together, any action now doubled or silent |
+| 17 | 139 | Duarte upstairs: book, kiss, jackets, shirts, a push, Alan falls onto the room's own bed, Duarte leans in | Foot sliding, Alan on (not in or beside) the bed, the bedpost in front, Duarte's neck, line in sync |
+| 18 | 140 | Breath: only chest and head move, in all figures and in paintings of two; hands and held things still | Guitar, books, cups, chairs moving; wobbling faces; stiff figures; seams at neck or arms |
+| 19 | 142, 143 | Moving water (quay, boat, washhouse, map), fog by depth, gulls, pigeons that walk and fly up, with sounds | Birds BEHIND clock, lamps, masts, ropes, trees, roofs, laundry, columns, window bars; pigeons against Alan and people; dark slots or halos in the fog; water smeared over boats or stone; frame rate on the quay and the boat; `?life=0` for comparison |
+
+Then go through the 51 findings of the last register (`2026-12-23b_drowned-bell/defects.json`), keep their IDs and set each to `open`, `fixed` or `regressed` in the new one, with the evidence.
+
+## Regression risks
+
+- The breath, the running frames and the moving details all touch the same drawing: watch frame time and memory over a long session, and the menu's Visual effects (Full, Light), calm motion and Text: Large in combination.
+- About 40 MB more to download, most of it Duarte's scene: watch for a pause or a black screen before it and before Ze's.
+- Old saves: start one made before a scene, reload inside it.
+- "Play offline": the pack holds the new pictures.
+
+## The user's decisions (report a fault in the doing, not the choice)
+
+- The scene with Ze is not optional, on purpose. The love scenes show heat, not nudity; Discreet skips them.
+- Alan has no facial expressions of his own: poses, blinking and talking only. The light effects on the figures stay.
+- Still open by the user's choice, known: daylight against the hour (TDB-008), the last puzzle's answer (012), notebook goals (019), who is told what Alan learns (024), one autosave and one slot (036).
+- The gulls never land (a mender says so). The sleeping man on the bench, kissing faces and figures on Light effects are held nearly still on purpose.

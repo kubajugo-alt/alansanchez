@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-143; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-144; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2382,6 +2382,13 @@ them with it; what a room draws in its `anim` (quay, boat, Carmo, shop) is kept 
 spot they rose from. The bird that crossed the bell loft in front of the bells is gone. The quay's fog no longer half covers the middle boat, and drifts over the far masts (`art/life/f_cais.png`) instead of leaving a dark slot round each.
 A new painting with birds needs its own outline and a line in `SKY`; without them its birds are drawn over everything, as before.
 - Checked: twelve rooms photographed with the sky filled with birds, thin masts and ropes enlarged; smoke, unit, validator.
+
+### 144. Deployed: entries 142 and 143; the QA agent briefed on every change since its last run (2026-12-24, the user: "once done deploy everything and after that run the qa agent")
+
+Game I from a clean export (commit of entry 143). Netlify `6b2d998077941a62dbf76239`. Before, on the export: nine smoke scenes. After: 187 files byte-identical (all code, `art/life/`, a sample of sprites and sounds), `.env` 404,
+live smoke on three scenes. Game II not deployed.
+`docs/qa/changes_drowned-bell.md` (new): nineteen rows for entries 120-143, regression risks, the user's decisions; the agent reads it only after its blind phase and gives each row a verdict (`.claude/agents/game-qa.md`,
+`docs/qa/README.md`). **Whoever changes the game adds a row; it is emptied after a full run.** Full run started on this build, report only.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
