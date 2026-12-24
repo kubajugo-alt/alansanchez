@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-123; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-124; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2172,7 +2172,7 @@ session lived in the session's scratchpad and are gone; everything that matters 
 
 121. **Full QA of the live version** (2026-12-24, `game-qa`, report only; no game file changed). Live deploy `6b2c3d92c39f53c4d1f9f27c` played from New Game to The End by mouse, about 3 h 50 of play, no blocker, one hint. 51 findings: P0 0, P1 1 (the refused item, fixed in 120), P2 18, P3 29, P4 3. Report, register and evidence: `docs/qa/2026-12-23b_drowned-bell/`. No finding is to be fixed without the user's go-ahead.
 
-122. **Nine points of the user's own play-through, and their 42 new lines** (2026-12-24; words and pictures approved by the user). Not deployed. Point 1 (Zé's cabin floods) is built apart and waits for approval.
+122. **Nine points of the user's own play-through, and their 42 new lines** (2026-12-24; words and pictures approved by the user). Not deployed. Point 1 (Zé's cabin floods): entry 124.
    - **Finale** (`ch5.js`, `core.js`, `se.js`): Lacerda falls on the right, Inês on the left and loses the lantern (`S.throwInes`, `lamp_lost`); out of the water she is wet and drips (`S.drawWet`, `S.drawPuddle`). A retry resets it. In Thursday's scene the standing shirtless moment is gone: after the kiss, the sitting scene.
    - **Map** (`outside.js`): every pin lands outside its place; only the map leads out of the street side. New outside `ferreira_out` (its clocks at 03:12).
    - **Duarte** leaves both songs (`lyrics_sheet`, `sino_sheet`; `SAVE_VERSION` 2); Alan and Inês talk over O Sino Afogado (`S.sinoTalk`). Rui at the Carmo's gate (`S.talkRuiGate`) and Tomás about the grate at night (`S.tomasGrate`) say more. The tavern at night: the same table with its chairs upside down, and Duarte's stool (`scripts/tavern_night_furniture.py`).
@@ -2189,6 +2189,14 @@ session lived in the session's scratchpad and are gone; everything that matters 
    - **Dawn** (023): one long look at the river for both lines; `still_tr5_receiver` is unused.
    - **Credits** (036) remove only the autosave. **Keyboard** (018): I, arrows, Enter, L, R, Escape work the bag, and the rite can be played by keys alone. **Text: Large** (017) enlarges documents (songs in more pages, a mark when a page scrolls). **Phones** (016): 44 px buttons apart, the menu in reach in portrait, a note to turn the phone.
    - **Checked:** new `scripts/tests/input_ui.mjs` passes; bath recorded frame by frame on Light (one figure); rite at real speed (31.5 s to his next step with one hint in between); smoke all pass; story_hints, items_on_alan (0), a11y, robustness, tips, captions, touch_press; lip-sync: every character on stage, Alan's first 170 lines (his others not rerun; the 13 `_deep_` lines are spoken out of sight); unit 72/72 both; validators 0 errors. `qol.mjs` keeps its two old failures. Game II: documents at Medium and Large, smoke (30 scenes and the new game; not every scene was reached in the time). No full playthrough.
+
+124. **Zé's cabin fills (Chapter IV)** (2026-12-24; point 1 of the user's play-through; its pictures and 15 lines approved by the user). Not deployed.
+   - On the way down the hatch slams and black water rises in four steps (`F().cabin_water` 1 to 4, 42 s of free time each, and once for the hammer), held under the bench top: it never drowns them. The ladder is refused until the tile breaks. Hammer and tongue strike on the bench (`TILE_AT`, `BENCH_AT`), Zé at `ZE_AT`, clear of the swing. The break drains the cabin, opens the hatch, shows the quay in fog at 18:25, then both men wet (`S.soak`, `S.dryOff`).
+   - The water is `js/story/water.js`, ported from Game II, with a 2D fallback (`?water=2d`). `S.romanceArt` loads the next scene's pictures ahead (TDB-006); the skies of its two stills are graded live, files untouched. New: 6 sprites, 2 layers, preview `?scene=cabin`. `alan_tile_pocket` is no longer used.
+   - The 15 lines are recorded with mouth cues; `ze_shout` and `ze_brace` have mouths of their own (`scripts/mouth_own.py`).
+   - A loaded save skips a room's `enter`, so the hatch stood open and Zé calm after a reload in mid-flood: `S.cabinRestore`, on the first frame drawn.
+   - **The user's decision on TDB-005:** the love scene with Zé is not optional (it never was). He is also how Alan finds out that he no longer needs fun but love, and Vasco. Lines that say so are drafted, waiting for approval.
+   - **Checked:** played by mouse at normal speed on Full and Discreet from an older save, with a reload in mid-flood; lip-sync 34 of 34 of Zé's lines; smoke (cabin, romance, finale, bath, tr4, new game); unit 72/72; validator 0 errors. Not checked: a real phone; `play.mjs` (its new step not run).
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

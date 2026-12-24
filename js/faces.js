@@ -27304,5 +27304,41 @@ window.FACES = {
    "closed"
   ],
   "ok": true
+ },
+ "ze_shout": {
+  "box": [
+   258,
+   83,
+   55,
+   60
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "ze_brace": {
+  "box": [
+   291,
+   101,
+   63,
+   50
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
  }
 };

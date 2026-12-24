@@ -79,6 +79,8 @@
     } },
     // the whole opening, from the fog over Lisbon to Inês waking Alan
     intro: { flags: { ch: 1, clock: '11:00' }, room: 'shop', pos: [815, 616, 'e'], run: () => opening() },
+    // the cabin: the hatch slams, the water comes up (then it's the player's: tile, hammer, tongue)
+    cabin: { flags: { ch: 4, ze_awake: true, ze_believes: true }, room: 'cabin', pos: [520, 620, 'e'], run: async () => { G.giveItem('tongue', true); G.giveItem('notebook', true); G.giveItem('sanches_fragment', true); } },
     romance: { flags: { ch: 4, ze_awake: true, ze_believes: true, ze_in_cabin: true, ze_saved: true }, room: 'cabin', pos: [560, 640, 'e'], run: () => S.romance() },
     // the ending: free Inês, light the bell, then the last strike with Lacerda already up the walkway (the race is skipped)
     finale: { flags: { ch: 5, tomas_confessed: true }, room: 'cistern', pos: [520, 640, 'e'], run: async () => {

@@ -13,7 +13,7 @@ const STAGE = [
   ['washer1', 'lavadouro', { ch: 2, lav_entered: true }], ['washer2', 'lavadouro', { ch: 2, lav_entered: true }], ['celeste', 'cais', { ch: 4, cais_entered: true }],
   ['lacerda', 'antiques', { ch: 3, decoded: true, lac_suit_seen: true }], ['abilio', 'se_tower', { ch: 3, decoded: true }], ['vasco', 'se_cloister', { ch: 3, vasco_thursday: true, decoded: true }],
   ['fish', 'cais', { ch: 4, cais_entered: true }], ['mender1', 'cais', { ch: 4, cais_entered: true }], ['mender2', 'cais', { ch: 4, cais_entered: true }],
-  ['ze', 'cabin', { ch: 4, ze_awake: true, ze_believes: true, ze_in_cabin: true }], ['alan', 'shop', { ch: 1 }],
+  ['ze', 'cabin', { ch: 4, ze_awake: true, ze_believes: true, ze_in_cabin: true, ze_saved: true }], ['alan', 'shop', { ch: 1 }],
 ].filter(s => !only || only.split(',').includes(s[0]));
 const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
 let lines = 0, bad = 0; const todo = STAGE.slice();

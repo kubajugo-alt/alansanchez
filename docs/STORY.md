@@ -784,7 +784,7 @@ The clock reads 18:05.
 
 1.  Knock on the hatch: snoring (**alan_knock**: "Zé! It's your life calling! He's screening."). Shout: snoring. Look through the porthole: fog on the glass, a shape in a bunk, something blue on the blanket.
 
-2.  Ask Celeste how to wake him (back on the quay). The hint is optional: once he has knocked, Alan can try the line.
+2.  Ask Celeste how to wake him (back on the quay). The hint is optional: once he has knocked, looking at the mooring line says what it is good for (**narr_look_line_2**), and Alan can try it.
 
 3.  Use the mooring line. It's a bowline swollen tight with wet; Alan fails the first time ("I know two knots, and they're both called 'tangled'."). Celeste shouts from the quay: "Pull the tail back through the loop, menino! You want it undone, not your opinion of it!"
 
@@ -804,25 +804,29 @@ Zé is furious, unshaven, in mourning. "You've got ten seconds, and then you're 
 
 Showing the 1955 file is optional: the drowned dockworker was his grandfather (**ze_file**).
 
-### IV.5 The cabin: breaking the tile
+### IV.5 The cabin: shut in with the tile
 
 The cabin is narrow; a photo of Maria is nailed above the bunk. The blanket around the tile is soaked, and the puddle is spreading uphill.
+
+As they come down the timbers groan and **the hatch slams shut above them**. The daylight goes, the lantern swings. Zé goes up the ladder and throws himself at it twice: "It won't shift. \[beat\] It only bolts from the inside." (**ze_hatch_1**) / "Does it often do that?" / "Never." On the bunk the blanket stops dripping and begins to pour (**narr_cabin_water**), and black water covers the boards. Zé knows what it is: "No. No. She was in her bed. \[beat\] That's how it does it." (**ze_water_1**). Alan jokes, thinly: "You did say I'd end up in the river. I didn't think you'd have it brought in." (**alan_cabin_river**)
+
+The water rises in steps, to the ankles, the knees, the thighs, the waist: about every forty seconds of the player's own time, and after the hammer fails. Each step is a cry from Zé (**ze_rise_2**, **ze_rise_3** from the hatch again: "I never learned to swim. \[beat\] They tell you it only makes it slower.", **ze_rise_4**: "Mãe. \[beat\] Mãe, not like this."), then once a plea that is also the hint (**ze_rise_hint**: "What else have you got in that coat? Anything!"). It stops just under the top of the bench and never drowns them: the hurry is Zé's, the player can always think. The ladder is refused until the tile is broken (**ze_hatch_2**).
 
 **Puzzle IV-C: break the tile.**
 
 1.  Take the tile. It is heavy and colder than it should be.
 
-2.  Use Zé's hammer (on the bench) on it: it bounces. **alan_hammer**: "It bounced. Like hitting the sea."
+2.  Use Zé's hammer on it, **on the bench, above the water**: it bounces. **alan_hammer**: "It bounced. Like hitting the sea." The water comes up a step for the blow.
 
-3.  Use the tongue on the tile. **alan_ask_tongue**: "Bronze breaks what iron won't. So, Zé. How do you feel about tongues?" Zé: "Just do it." It shatters. One low note rolls out over the river, and the fog shivers.
+3.  Use the tongue on the tile, on the bench again. **alan_ask_tongue**: "Bronze breaks what iron won't. So, Zé. How do you feel about tongues?" The water surges for the bench. Zé: "Just do it." It shatters. One low note, the water drops away through the boards, and the hatch falls open on the evening.
 
 Logic: Celeste's line in II.2 ("nothing breaks it but what the bell remembers: bronze"); the tongue is the only bronze the player owns; the hammer failing confirms that ordinary tools won't work.
 
-The harbour clock strikes 18:25. The puddle runs back down through the boards. **narr_turn**: "At twenty-five past six the river turned, and for the first time in nine days, nobody drowned."
+The harbour clock strikes 18:25. **narr_turn**: "At twenty-five past six the river turned, and for the first time, a tile lay on a bed and nobody drowned."
 
 ### IV.6 Zé
 
-A quiet scene. **alan_turned**: "Twenty-five past six. \[pause\] Your mother would have wanted you awake for this." Zé learns his mother knew (**ze_knew**: "She just told me to keep my boots on in a fog."); Alan tells him about the founders in two sentences and a joke (**alan_two_sentences**).
+A quiet scene, the two of them soaked, in the silence, alive (**ze_alive**: "It's gone. \[beat\] It's gone."). What follows comes out of that relief. **alan_turned**: "Twenty-five past six. \[pause\] Your mother would have wanted you awake for this." Zé learns his mother knew (**ze_knew**: "She just told me to keep my boots on in a fog."); Alan tells him about the founders in two sentences and a joke (**alan_two_sentences**).
 
 **The romance.** **ze_rom_1**: "That thing took my mother. And a bookseller breaks it with a bell's tongue. Come here." The sweater comes off. **ze_rom_admire**: "I don't get men like you down here, bookseller. The river sends me sardines." Alan hesitates: "Zé... there's someone. Sort of. A man with a trowel, who doesn't know I lie to him." (**alan_rom_hesitate**) Zé steps back and leaves him the door: "Then go home to him. \[beat\] You're still standing here." (**ze_rom_hold_2**) **narr_rom_choice**: "...Then Alan Sanches, who had never once in his life made the first move, made it." From there Zé is in charge (**ze_rom_take**, **ze_rom_2**: "Stop talking, Sanches."): painted pairs, a painting (**narr_rom_1**), a quick tumble onto the bunk (**narr_rom_2**). Then dressing again, Zé back in his braces: "Button your shirt, bookseller. You've still got a bell to ring." / "Yes, Captain." **gag_ze**: "Celeste will ask why you were down here so long." / "Tide tables. Very dense. So many columns." And, to himself: "Thursday. I'll tell him Thursday." (**alan_rom_guilt**). **narr_fun_3**: "It was good. For the first time in his life, good wasn't the same as enough." In Discreet mode the scene goes from the build-up straight to the afterwards.
 
@@ -1150,6 +1154,7 @@ Story state stays as plain flags on F(). The table lists the story flags in the 
 | ze_believes        | Tide card shown to Zé (IV.4)                           | The cabin                                               |
 | ze_saved           | Tongue on tile (IV.5)                                  | Zé's romance, knife and sardine                         |
 | fragment_given     | Fragment of Sanches bronze given to Zé after ze_saved (IV.6) | Nothing gated; adds alan_thu_fragment on Thursday (epilogue) |
+| cabin_water        | The hatch has slammed (IV.5): the step the water has reached, 1 to 4 | The ladder, Zé, the water     |
 | ze_romance         | The cabin (IV.6)                                       | Rosa's dig on the quay                                  |
 | ch4_done           | The quay telephone (IV.6)                              | **End of Ch. IV**                                       |
 | ledger_found       | Sardine on Pessoa (V.1)                                | Message 3                                               |

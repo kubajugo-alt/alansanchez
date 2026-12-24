@@ -219,7 +219,8 @@
       back: 'alan_back', backWalk: ['alan_back_walk1', 'alan_back', 'alan_back_walk2', 'alan_back'],
       poses: { pair_unbutton: 'pair_unbutton', pair_kiss: 'pair_kiss', pair_brow: 'pair_brow', button: 'alan_button', undress1: 'alan_undress1', undress2: 'alan_undress2', undress3: 'alan_undress3', undress4: 'alan_undress4', jacket: 'alan_jacket', jump: 'alan_jump', undress1b: 'alan_undress1b', uboot: 'alan_undress_boot', ubelt: 'alan_undress_belt', fling: 'alan_fling', jwink: 'alan_jacket_wink', jgrin: 'alan_jacket_grin', hands: 'alan_hands', climb: 'alan_climb', undress2a: 'alan_undress2a', undress2b: 'alan_undress2b', unbutton: 'alan_undress_unbutton', ujeans: 'alan_undress_jeans', tdown: 'alan_trunks_down', tstep: 'alan_trunks_step', jcrouch: 'alan_jump_crouch', jrise: 'alan_jump_rise', jfall: 'alan_jump_fall', wsurface: 'alan_wash_surface', wash4: 'alan_wash4', wash5: 'alan_wash5', wash6: 'alan_wash6', tron: 'alan_trunks_on', drip: 'alan_drip', snap: 'alan_trunks_snap', dboot: 'alan_dress_boot', dfinal: 'alan_dress_final', swim: 'alan_swim', swim2: 'alan_swim2', swimwave: 'alan_swim_wave', wash1: 'alan_wash1', wash2: 'alan_wash2', wash3: 'alan_wash3', flirt: 'alan_flirt', wink: 'alan_wink', swoon: 'alan_swoon', fluster: 'alan_fluster', reach: 'alan_reach', read: 'alan_read', ring: 'alan_ring', pickup: 'alan_pickup', write: 'alan_write',
         drink: 'alan_drink', wring: 'alan_wring', wobble: 'alan_wobble', untie: 'alan_pull', pull: 'alan_pull', phone: 'alan_phone', cut: 'alan_cutpalm',
-        ringReady: 'alan_ring_ready', strike: 'alan_strike', strikeLow: 'alan_strike_low' }, // (his blow with the clapper: S.swing, ch5.js)
+        ringReady: 'alan_ring_ready', strike: 'alan_strike', strikeLow: 'alan_strike_low', // (his blow with the clapper: S.swing, ch5.js)
+        strikeTable: 'alan_strike_table', malletUp: 'alan_mallet_up', malletDown: 'alan_mallet_down' }, // (on the bench in Zé's cabin, ch4.js)
       sets: { lantern: { idle: 'alan_lantern', talk: ['alan_lantern'], walk: ['alan_lwalk1', 'alan_lantern', 'alan_lwalk2', 'alan_lantern'],
         // the lantern is painted only in the side views: with it he keeps to them (no front, back, turn or first-step frames, where it vanished)
         front: null, back: null, frontWalk: null, backWalk: null, walkStart: null, walkStop: null, viewTurn: null, turnLR: null } } } },
@@ -261,8 +262,10 @@
     ze: { scale: 1.02, frames: {
       idle: 'ze', talk: ['ze_talk', 'ze_talk2'], walk: ['ze_walkA', 'ze', 'ze_walkB', 'ze'],
       poses: { burst: 'ze_burst', hammer: 'ze_hammer', toss: 'ze_toss', give: 'ze_give', // (the last four: listed so they load with the room)
+        shove: 'ze_shove', brace: 'ze_brace', shout: 'ze_shout', // the cabin filling
         ze_dress: 'ze_dress', ze_strip3: 'ze_strip3', ze_shirtless: 'ze_shirtless', ze_suspenders: 'ze_suspenders' },
       sets: { calm: { idle: 'ze', talk: ['ze_talk'] }, // once he believes Alan
+         panic: { idle: 'ze_brace', talk: ['ze_shout'] }, // shut in with the water rising
          sit: { idle: 'ze_sit', talk: ['ze_sit', 'ze_talk'] } } } },
     abilio: { scale: 0.9, frames: {
       idle: ['abilio_idle2', 'abilio'], talk: ['abilio_shout1', 'abilio_shout2'], poses: { read: 'abilio_read_pad', point: 'abilio_point' } } },
