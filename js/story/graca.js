@@ -14,8 +14,8 @@
   const late = () => F().ch === 3; // an older save, already in Chapter III: the afternoon is further on
 
   // ---------------------------------------------------------------- where the map's pin leads
-  // the street the first time, straight to the landing once the street door is open, straight into the flat once he has been in it
-  S.bastosGo = () => F().bastos_entered ? 'bastos' : F().bstreet_open ? 'bastos_landing' : 'bastos_out';
+  // always the street: up the stairs from there, and down them again to leave
+  S.bastosGo = () => 'bastos_out';
   // Dona Ofélia met, her key not earned yet (Inês's hint in the shop, js/story/core.js)
   S.ofeliaWaits = () => !!F().ofelia_met && !opened();
 
@@ -90,9 +90,9 @@
       { x: 900, y: -60, rgb: '232,237,244', power: 0.3, reach: 1500, rim: 0.35, shadow: 0.35, floor: [900, 470], height: 900 },
       { x: 970, y: 235, rgb: '255,214,150', glow: 46, ga: 0.22, power: 0.06, reach: 320, rim: 0.12, shadow: false, floor: [970, 560], height: 330 },
     ],
-    entries: { default: [760, 640, 'w'], map: [760, 640, 'w'], bastos_stair: [300, 590, 'e'] },
+    entries: { default: [760, 640, 'w'], get map() { return F().bstreet_open ? [400, 600, 'w'] : [760, 640, 'w']; }, /* by the door, once it is open */ bastos_stair: [300, 590, 'e'] },
     anim(g, t) { tagAlong(); FX.wisps(g, t, 1010, 470, { n: 4, rise: 12, spread: 60, rgb: '232,234,236', a: 0.12, size: 22, speed: 0.12 }); },
-    npcs: [Object.assign(ines(() => 'ines_hint_bstreet'), { init: nearHim(1) })],
+    npcs: [Object.assign(ines(() => F().bstreet_open ? S.graceHint() : 'ines_hint_bstreet'), { init: nearHim(1) })],
     hotspots: [
       { name: 'The house', rect: [40, 0, 780, 270], at: [560, 620], face: 'n', look: 'narr_look_bhouse' },
       { name: 'Street door', rect: [222, 276, 165, 240], at: STREET_DOOR, face: 'n', exit: goIn, look: 'narr_look_bhouse',
@@ -223,7 +223,7 @@
       { x: 125, y: 45, rgb: '230,236,244', power: 0.34, reach: 1250, rim: 0.4, shadow: 0.45, floor: [300, 430], height: 620 },
       { x: 884, y: 278, rgb: '255,196,120', power: 0.3, reach: 420, rim: 0.3, shadow: 0.25, floor: [912, 445], height: 190, when: open },
     ],
-    entries: { default: [540, 560, 'e'], get map() { return UP(); }, get bastos_stair() { return UP(); }, bastos: [618, 486, 's'] },
+    entries: { default: [540, 560, 'e'], get bastos_stair() { return UP(); }, bastos: [618, 486, 's'] },
     layers: [ // the theatre photograph between the two doors; over it all, what moves on the doors
       { img: 'graca_photo', x: 716, y: 186, k: 0.47, over: overDoors },
       { img: 'graca_tape', x: 0, y: 0, k: 0.5, when: () => false },
@@ -259,10 +259,10 @@
       { name: 'Framed photograph', rect: [720, 188, 88, 72], at: [674, 484], face: 'n', look: () => S.theatrePhoto(), reach: false },
       { name: 'Stairs down', rect: [0, 318, 480, 240], at: [412, 492], face: 'w', exit: () => {
         if (F().bastos_done && G.has('bkey2')) G.takeItem('bkey2'); // the flat is done with
-        return opened() ? 'map' : 'bastos_stair';
+        return 'bastos_stair';
       }, look: 'alan_look_bstairs' },
     ],
-    wayOut: to => to === 'bastos' ? cut => bothThrough(to, cut, [540, 500]) : to === 'map' || to === 'bastos_stair' ? async cut => {
+    wayOut: to => to === 'bastos' ? cut => bothThrough(to, cut, [540, 500]) : to === 'bastos_stair' ? async cut => {
       const p = G.player, i = G.npc('ines'); along = false; stairs = true; [p, i].forEach(behindEdge);
       const way = CLIMB_UP.slice(0, 3).reverse();
       climb(p, way, landSize, { keep: true, dir: 'w' });

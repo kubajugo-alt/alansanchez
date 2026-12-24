@@ -322,10 +322,13 @@
       try { await T(window.FAST ? 20 : 6000); await G.say('narr_melody', { offscreen: true }); await T(window.FAST ? 20 : 3000); }
       finally { if (iv) clearInterval(iv); if (gv) gv.pose = null; }
       Sound.cue(null);
-      await say('duarte_shrug', 'duarte_lyrics_stool');
-      if (gv) F().lyrics_at = [Math.round(gv.x), Math.round(gv.y)]; F().lyrics_on_stool = true;
+      F().lyrics_on_stool = true; // both sheets on the seat, as he stands up from it
+      await say('duarte_shrug', 'duarte_lyrics_stool', 'duarte_sino_stool');
       if (gv && !window.FAST) await goOut(gv);
       visitor = null; G.refreshNpcs(); G.autosave();
+      await T(500);
+      await G.player.walkTo(...STOOL_AT); G.player.dir = 'e'; await T(200);
+      await S.takeLyrics();
       return;
       }
       F().duarte_scene = true;
@@ -422,8 +425,9 @@
       await afterwards('guitar_floor', [
         [1, S.DUARTE_NEW ? 'guitar_room_3r' : 'guitar_room_3'], [2], [3, S.DUARTE_NEW ? 'alan_room_guitar_2r' : 'alan_room_guitar_2'], [4],
         // at the door: the song, written out (a keepsake)
-        [async () => { await say('duarte_lyrics', 'alan_lyrics', 'duarte_lyrics2'); if (!G.has('lyrics_sheet')) { give('lyrics_sheet'); } }],
-      ], 'guitar_after_1');
+        [async () => { await say('duarte_lyrics', 'alan_lyrics', 'duarte_lyrics2'); if (!G.has('lyrics_sheet')) { give('lyrics_sheet'); }
+          await say('duarte_sino_1', 'alan_sino_why', 'duarte_sino_2'); if (!G.has('sino_sheet')) { give('sino_sheet'); } }],
+      ], 'guitar_after_1', () => S.sinoTalk());
     });
     Sound.cue(null);
   };
@@ -560,7 +564,20 @@
     await T(900);
   };
 
-  S.ITEMS.lyrics_sheet = { name: "Duarte's lyrics", look: () => S.readLyrics() };
+  S.ITEMS.lyrics_sheet = { name: "Duarte's own song, written out", look: () => S.readLyrics() };
+  S.ITEMS.sino_sheet = { name: "'O Sino Afogado', every verse", look: () => S.readSino() };
+  // Duarte gone, Alan reads Amália's song to Inês over the kettle: what the verses say against what they already know
+  // (the ledger decoded, the founders' order, the song heard). Said once, while she is there to say it to
+  S.sinoTalk = async function (stool) {
+    const f = F(), ines = G.npc('ines'), p = G.player;
+    if (f.sino_talk || !f.heard_song || !f.decoded || !f.founder_order || !ines || !ines.visible) return;
+    f.sino_talk = true;
+    p.dir = ines.x < p.x ? 'w' : 'e';
+    if (stool) await say('alan_rima_bed', 'ines_rima_bed');
+    if (!window.FAST) await S.readSino();
+    await say('alan_sino_1', 'ines_sino_1', 'alan_sino_2', 'ines_sino_2', 'alan_sino_3', 'ines_sino_3', 'alan_sino_4', 'ines_sino_4');
+    G.autosave();
+  };
   S.teixeiraKey = async function () {
     await G.fade(true);
     visitor = 'cop'; G.refreshNpcs();
@@ -599,24 +616,33 @@
     G.player.pose = 'fluster'; await say(next[1]); G.player.pose = null;
   };
 
-  // declined, Duarte leaves the song written out where his stool stood: a pick-up
+  // declined, Duarte leaves both songs on the stool he played on, and Alan picks them up (an old save may have left them there).
+  // The stool is there from the moment he gets up until the chapter ends; the two sheets lie on its seat until they are taken
+  const STOOL_SEAT = [858, 473], STOOL_AT = [764, 668]; // where he played (866, 684)
   const sheetHere = () => F().lyrics_on_stool && !G.has('lyrics_sheet') && !F().lyrics_taken;
-  ROOMS.shop.hotspots.push({ name: "Duarte's lyrics", get rect() { const [x, y] = F().lyrics_at || [640, 640]; return [x - 40, y - 30, 80, 40]; },
-    get at() { const [x, y] = F().lyrics_at || [640, 640]; return [x + 70, Math.min(y + 10, 650)]; }, when: sheetHere,
-    look: () => S.takeLyrics(), take: () => S.takeLyrics() });
-  S.takeLyrics = async () => { F().lyrics_taken = true; give('lyrics_sheet'); await S.readLyrics(); }; // (looking at it is reading it)
-  const prevAnim = ROOMS.shop.anim;
-  ROOMS.shop.anim = function (g, t) {
-    if (prevAnim) prevAnim.call(this, g, t);
-    if (!sheetHere()) return;
-    const [x, y] = F().lyrics_at || [640, 640];
-    g.save(); g.translate(x, y - 8); g.rotate(-0.08);
-    g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(-22, -6, 46, 16);
-    g.fillStyle = '#efe6cf'; g.fillRect(-24, -10, 46, 16);
-    g.strokeStyle = 'rgba(60,50,90,0.6)'; g.lineWidth = 1;
-    for (let i = -6; i <= 2; i += 4) { g.beginPath(); g.moveTo(-20, i); g.lineTo(14, i); g.stroke(); }
-    g.restore();
+  const stoolHere = () => F().lyrics_on_stool && (F().ch === 3 || sheetHere());
+  ROOMS.shop.hotspots.push({ name: 'The two songs', rect: [STOOL_SEAT[0] - 52, STOOL_SEAT[1] - 24, 104, 62], at: STOOL_AT, face: 'e', when: sheetHere, look: () => S.takeLyrics(), take: () => S.takeLyrics() });
+  S.takeLyrics = async () => {
+    F().lyrics_taken = true; give('lyrics_sheet'); if (!G.has('sino_sheet')) give('sino_sheet');
+    const talked = F().sino_talk; await S.sinoTalk(true);
+    if (talked === F().sino_talk && !window.FAST) await S.readSino(); // (nobody to read it to)
   };
+  const sheets = g => { // lying flat on the round seat, his on top, hers showing under it
+    if (!sheetHere()) return;
+    for (const [dx, dy, r, c] of [[9, -2, 0.35, '#d6dbdc'], [-5, 1, -0.2, '#e6dcc2']]) {
+      g.save(); g.translate(STOOL_SEAT[0] + dx, STOOL_SEAT[1] + dy); g.transform(1, 0, -0.35, 0.3, 0, 0); g.rotate(r);
+      g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(-18, -20, 42, 52);
+      g.fillStyle = c; g.fillRect(-20, -26, 42, 54);
+      g.strokeStyle = 'rgba(50,50,100,0.5)'; g.lineWidth = 1.6;
+      for (let i = 0; i < 6; i++) { const y = -19 + i * 8; g.beginPath(); g.moveTo(-15, y); g.lineTo(i % 3 === 2 ? 4 : 15, y); g.stroke(); }
+      g.restore();
+    }
+  };
+  ROOMS.shop.layers = (ROOMS.shop.layers || []).concat({ img: 'shop_stool', x: 783, y: 457.5, k: 0.5, when: stoolHere, over: sheets });
+  // whoever passes behind it goes behind the seat and the legs
+  ROOMS.shop.occluders = (ROOMS.shop.occluders || []).concat({ y: 639, when: stoolHere, draw: sheets, polys: [
+    [[812, 474], [822, 465], [842, 462], [872, 462], [894, 465], [903, 474], [902, 484], [890, 490], [870, 493], [846, 493], [824, 490], [813, 484]],
+    [[832, 492], [846, 492], [848, 638], [834, 638]], [[815, 488], [826, 490], [811, 621], [800, 621]], [[880, 491], [891, 489], [914, 624], [902, 626]] ] });
 
   // a visit happens the next time Alan walks in from the street with Inês minding the shop
   const prevEnter = ROOMS.shop.enter;

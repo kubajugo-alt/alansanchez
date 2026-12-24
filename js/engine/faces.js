@@ -101,7 +101,7 @@
     if (a.sings) { c = a.sings.cues; t = a.sings.el.currentTime; } // a recorded song: {el, cues}, set by the story
     else {
       const sp = E.speaking, id = sp && sp.actor === a && window.Sound && Sound.voiceId && Sound.voiceId();
-      if (!id || id !== sp.id) { a.lip = null; return null; }
+      if (!id || id !== sp.id) { a.lip = null; return a.calmPose >= 0 && !a.sings ? 'A' : null; } // (a talking painting held between lines: its mouth shut)
       c = cues(a.talkWho || a.ch, id); t = Sound.voiceTime();
     }
     if (!c || t == null) { a.lip = null; return null; }

@@ -231,4 +231,5 @@ if want('door_nave_night_in'): # the ajar door: what is painted in its gap alrea
     im = crop(bg('carmo_out_night'), 925, 312, 982, 482); gl = cv2.imread('art/layers/out_carmogreen.webp', cv2.IMREAD_UNCHANGED).astype(np.float32)[24:364, 20:110]; al = gl[..., 3:] / 255
     im[:, :90] = im[:, :90] * (1 - al) + gl[..., :3] * al; im[:, 62:114] = im[:, 10:62][:, ::-1]; save('door_nave_night_in', im)
 view('door_se_in', 'se_museum', 560, 40, 730, 480, 133, 183, 1.8, .55)
+view('door_ferreira_in', 'ferreira', 330, 60, 480, 500, 120, 294, 1.8, .34, (1.15, 1, .92)) # no light in there but the door's
 view('door_antiques_in', 'antiques', 540, 60, 760, 480, 109, 236, 1.4, .85)

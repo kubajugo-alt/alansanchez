@@ -35,7 +35,7 @@
 
   // ---------------------------------------------------------------- art the engine preloads
   // the room paintings with a 2x upscale (art/bg2x/: engine.js uses them on screens drawn above 1280 px)
-  window.BG2X = ['antiques', 'bastos', 'bastos_out', 'bastos_stair', 'bastos_landing', 'bastos_landing_open', 'bedroom', 'bedroom_after_cop', 'bedroom_after_guitar', 'boat', 'cabin', 'cais', 'cistern', 'cold_open', 'convent', 'convent_night', 'ferreira', 'ferreira_drawer', 'ferreira_drawer_empty', 'lavadouro', 'lavadouro_tall_smalltowel', 'lavadouro_tall_notowel', 'map', 'police', 'se_cloister', 'se_cloister_morning', 'se_museum', 'se_store', 'se_tower', 'shop', 'shop_drawer', 'shop_drawer_nomag', 'shop_night', 'shop_nomag', 'street', 'street_night', 'tavern', 'tavern_night', 'tavern_noguitar', 'antiques_out', 'carmo_out', 'carmo_out_night', 'lavadouro_out', 'lavadouro_out_dusk', 'pass_gallery', 'pass_gate', 'pass_stair', 'police_out', 'se_out', 'se_out_late', 'se_out_morning', 'map_night'];
+  window.BG2X = ['antiques', 'bastos', 'bastos_out', 'bastos_stair', 'bastos_landing', 'bastos_landing_open', 'ferreira_out', 'bedroom', 'bedroom_after_cop', 'bedroom_after_guitar', 'boat', 'cabin', 'cais', 'cistern', 'cold_open', 'convent', 'convent_night', 'ferreira', 'ferreira_drawer', 'ferreira_drawer_empty', 'lavadouro', 'lavadouro_tall_smalltowel', 'lavadouro_tall_notowel', 'map', 'police', 'se_cloister', 'se_cloister_morning', 'se_museum', 'se_store', 'se_tower', 'shop', 'shop_drawer', 'shop_drawer_nomag', 'shop_night', 'shop_nomag', 'street', 'street_night', 'tavern', 'tavern_night', 'tavern_noguitar', 'antiques_out', 'carmo_out', 'carmo_out_night', 'lavadouro_out', 'lavadouro_out_dusk', 'pass_gallery', 'pass_gate', 'pass_stair', 'police_out', 'se_out', 'se_out_late', 'se_out_morning', 'map_night'];
   window.STILLS = ['still_intro', 'still_bookshop', 'still_madragoa', 'still_maria_sleep', 'still_maria_tile', 'still_maria_list', 'still_maria_water', 'still_maria_dawn',
     'still_newspaper', 'still_1755', 'still_1955_a', 'still_1955_b', 'still_1955_c', 'still_city_morning', 'still_drawer', 'still_shop_after',
     'still_phone', 'still_amalia_box', 'still_tavern_full', 'still_quay_sweater', 'still_abilio_ring', 'still_shelf', 'still_ze_kiss', 'still_ze_bunk', 'still_cop_shelf', 'still_guitar_bed', 'still_cop_bed', 'still_cigarettes'].concat(window.EXTRA_STILLS || []);
@@ -86,6 +86,7 @@
       await S.cutRopes(); await S.giveLantern();
       Object.assign(F(), { blood: true, struck: ['sanches', 'coutinho', 'bastos'], strikes: 3, water: 3, lac_stage: 3 });
       const lac = G.npc('lacerda'); if (lac) { lac.x = 500; lac.y = 462; lac.def.fixedDir = false; lac.dir = 'e'; lac.set = 'race'; } // (ch5.js STAGES[3])
+      S.setAfloat();
       await G.wait(window.FAST ? 20 : 700);
       await S.strike('ferreira');
     } },
@@ -109,12 +110,12 @@
     celeste: { flags: { ch: 2, heard_machine: true }, room: 'lavadouro', pos: [760, 650, 'w'], run: async () => { await S.talkCeleste(); await S.wringSheet(); } },
     // the rooms after the visits: the officer gone from the station, Duarte gone from the tavern
     stationafter: { flags: { ch: 2, visit_cop: true, flirted_cop: true }, room: 'police', pos: [560, 680, 'w'], run: async () => {} },
-    tavernafter: { flags: { ch: 2, visit_guitar: true, flirted_guitar: true }, room: 'tavern', pos: [720, 660, 'w'], run: async () => {} },
+    tavernafter: { flags: { ch: 4, visit_guitar: true, flirted_guitar: true, duarte_scene: true }, room: 'tavern', pos: [720, 660, 'w'], run: async () => {} },
     // the visits: Teixeira's, walking into the shop from the street once the drawer is open (Inês minding the shop);
     // Duarte's, while Inês steams the ledger at the end of Chapter III (S.ch3End)
     copbed: { flags: { ch: 2, heard_machine: true, flirted_cop: true, drawer_open: true, visit_cop: true, teixeira_scene: true }, room: 'bedroom', pos: [640, 650, 'e'], run: () => S.copAfter() },
     visitcop: { flags: { ch: 2, heard_machine: true, flirted_cop: true, drawer_open: true }, room: 'street', pos: [640, 660, 'e'], run: () => G.goRoom('shop', 'street') },
-    visitguitar: { flags: { ch: 3, heard_machine: true, flirted_guitar: true, visit_cop: true, ch3_done: true, steaming: true, pages_steaming: true }, room: 'shop', pos: [716, 618, 'w'], run: () => S.visitGuitar() },
+    visitguitar: { flags: { ch: 3, heard_machine: true, heard_song: true, decoded: true, founder_order: true, heard_bells: true, flirted_guitar: true, visit_cop: true, ch3_done: true, steaming: true, pages_steaming: true }, room: 'shop', pos: [716, 618, 'w'], run: () => S.visitGuitar() },
     // the Sé: the museum with Inês, and the cloister with the dig questions done (Vasco about to show Alan the pit)
     semuseum: { flags: { ch: 1, heard_machine: true, knows_brotherhood: true, ines_plan: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('se_museum', 'map') },
     sepit: { flags: { ch: 1, heard_machine: true, knows_brotherhood: true, ines_plan: true, se_visited: true, se_exhibits: 4, se_plan_on: true, saw_pit: true, saw_marks: true, saw_frags: true, met_vasco: true },
@@ -150,9 +151,13 @@
     outlav: { flags: { ch: 2, heard_machine: true, drawer_open: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('lavadouro_out', 'map') },
     outlavdusk: { flags: { ch: 4, met_celeste: true, drawer_open: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('lavadouro_out', 'map') },
     outcarmo: { flags: { ch: 3, ch2_done: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('carmo_out', 'map') },
-    outcarmonight: { flags: { ch: 5, ledger_found: true, rui_called: true, amalia_night: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('carmo_out', 'map') },
+    tavernnight: { flags: { ch: 5, ledger_found: true, heard_msg3: true, rui_called: true }, room: 'street', pos: [640, 660, 'e'], run: () => G.goRoom('tavern', 'street') },
+    // midnight in the nave: Tomás, who saw them go down
+    tomasnight: { flags: { ch: 5, ledger_found: true, rui_called: true, amalia_night: true }, room: 'carmo_out', pos: [900, 560, 'n'], run: () => G.goRoom('convent_night', 'map') },
+    outcarmonight: { flags: { ch: 5, ledger_found: true, rui_called: true, amalia_night: true, knows_1955_boy: true, amalia_box: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('carmo_out', 'map') },
     outse: { flags: { ch: 1, heard_machine: true, knows_brotherhood: true, ines_plan: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('se_out', 'map') },
     outse3: { flags: { ch: 3, knows_brotherhood: true, ines_plan: true, heist_done: true, se_visited: true, decoded: true, chose_chiado: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('se_out', 'map') },
+    outferreira: { flags: { ch: 2, heard_machine: true, drawer_open: true }, room: 'map', pos: [640, 660, 'e'], run: () => { ['fkey', 'matches', 'key'].forEach(i => G.giveItem(i, true)); return G.goRoom('ferreira_out', 'map'); } },
     outlacerda: { flags: { ch: 3, decoded: true, chose_chiado: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('antiques_out', 'map') },
     passstair: { flags: { ch: 5, ledger_found: true, rui_called: true, amalia_night: true, night_entered: true, confessed: true, has_lantern: true }, room: 'convent_night', pos: [740, 650, 'e'], run: () => { ['tongue', 'lantern', 'knife', 'ledger'].forEach(i => G.giveItem(i, true)); return G.goRoom('pass_stair'); } },
     passgallery: { flags: { ch: 5, ledger_found: true, rui_called: true, amalia_night: true, night_entered: true, confessed: true, has_lantern: true, pass_1: true }, room: 'convent_night', pos: [740, 650, 'e'], run: () => { ['tongue', 'lantern', 'knife', 'ledger'].forEach(i => G.giveItem(i, true)); return G.goRoom('pass_gallery'); } },

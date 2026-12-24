@@ -122,6 +122,7 @@
   // her face answers Alan: jokes get a look, tender lines a softer one, flirting a smirk
   const LINES = window.LINES || {};
   const pickR = l => l.filter(k => P[k])[Math.floor(Math.random() * l.filter(k => P[k]).length)];
+  let reactAt = -1e9; // (one look, then she lets a few lines go by: a new face on every line was restless)
   S.onLine = function (id) {
     if (!/^(alan_|gag_alan_)/.test(id)) return null;
     const a = G.npc('ines'); if (!a || !a.visible || a.set || a.walking || (a.pose && !String(a.pose).startsWith('act_'))) return null;
@@ -131,7 +132,8 @@
     else if (/flirt|wink|handsome|gorgeous|date|kiss/.test(id + ' ' + low)) k = pickR(['teasing', 'scandalised', 'amused']);
     else if (/!\s*$|\bwhat\?|no way|stole|steal|murder/.test(low)) k = pickR(['scandalised', 'impressed', 'annoyed']);
     else if (Math.random() < 0.45) k = pickR(['amused', 'deadpan', 'teasing', 'amused', 'impressed']);
-    if (!k) return null;
+    if (!k || a.calmPose >= 0 || performance.now() - reactAt < 20000) return null;
+    reactAt = performance.now();
     const prev = a.pose; a.pose = k;
     if (a.dir !== (G.player && G.player.x > a.x ? 'e' : 'w') && G.player) a.dir = G.player.x > a.x ? 'e' : 'w';
     return () => { if (a.pose === k) a.pose = String(prev || '').startsWith('act_') ? null : prev; };

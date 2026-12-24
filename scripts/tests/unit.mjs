@@ -265,6 +265,28 @@ g.STILLS = ['still_one'];
   ok('close-up: closing it gives the game back', E.busy === b0 && cu.classList.contains('hidden'));
 }
 
+// ---------------------------------------------------------------- calm talk (window.TALK_CALM, Game I's js/game.js)
+{
+  E.CHARS.talker = { frames: { idle: ['ines_side', 'ines_idle2'], talk: ['ines_talk', 'alan_talk', 'ines_wave'] } };
+  const hadFace = E.hasFace, setting = g.TALK_CALM, t0 = E.time, sp0 = E.speaking, busy0 = E.busy;
+  E.hasFace = () => true;
+  // six lines of 4 s, half a second apart; how often the painting changes, and how often in the middle of a line
+  const run = calm => {
+    g.TALK_CALM = calm; const a = new E.Actor('talker', 'talker', 400, 680, 'e'); let last = null, all = 0, mid = 0; E.busy = 1;
+    for (let l = 0; l < 6; l++) for (const [on, s] of [[true, 4], [false, 0.5]]) {
+      a.talking = on; E.speaking = on ? { actor: a, id: 'l' + l } : null;
+      for (let i = 0; i < s * 60; i++) { E.time += 1 / 60; a.update(1 / 60); const k = [].concat(a.rawKey())[0]; if (last !== null && k !== last) { all++; if (on && i) mid++; } last = k; }
+    }
+    a.talking = false; E.busy = 0; for (let i = 0; i < 120; i++) { E.time += 1 / 60; a.update(1 / 60); }
+    return { all, mid, after: a.calmPose };
+  };
+  const calm = [...Array(12)].map(() => run({ lines: [3, 5], gap: 9 })), old = [...Array(12)].map(() => run(undefined));
+  ok('calm talk: no change of position inside a line, and few between lines', calm.every(r => r.mid === 0 && r.all <= 3), calm);
+  ok('calm talk: the conversation over, he stands again', calm.every(r => r.after === null));
+  ok('calm talk: without the setting the old gestures play as before', old.every(r => r.mid >= 4 && r.after == null), old);
+  E.hasFace = hadFace; g.TALK_CALM = setting; E.time = t0; E.speaking = sp0; E.busy = busy0; delete E.CHARS.talker;
+}
+
 // ---------------------------------------------------------------- items
 {
   Game.state.inv = []; sounds.length = 0;

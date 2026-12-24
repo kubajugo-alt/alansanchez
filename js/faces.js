@@ -27224,5 +27224,85 @@ window.FACES = {
    "closed"
   ],
   "ok": true
+ },
+ "ines_wet": {
+  "box": [
+   77,
+   34,
+   53,
+   78
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "closed"
+  ],
+  "ok": true
+ },
+ "ines_wet_talk": {
+  "box": [
+   80,
+   35,
+   51,
+   78
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "closed"
+  ],
+  "ok": true
+ },
+ "ines_wet_climb": {
+  "box": [
+   148,
+   35,
+   54,
+   83
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "closed"
+  ],
+  "ok": true
+ },
+ "ines_wet_float": {
+  "box": [
+   175,
+   35,
+   62,
+   87
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "closed"
+  ],
+  "ok": true
  }
 };

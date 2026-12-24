@@ -219,7 +219,7 @@
       { name: 'Treasury reserve', rect: [944, 140, 96, 300], at: [1000, 620], face: 'n', look: 'narr_look_reserve', use: 'alan_reserve_locked',
         items: { reserve_key: 'alan_lanyard_far', any: 'alan_reserve_locked' } },
       { name: 'Cloister', rect: [1150, 90, 130, 500], at: [1200, 640], exit: 'se_cloister', entry: 'se_museum' },
-      { name: 'Way out', rect: [0, 620, 50, 96], at: [30, 690], exit: 'map', entry: 'se_museum' },
+      { name: 'Way out', rect: [0, 620, 50, 96], at: [30, 690], exit: 'se_out', entry: 'se_museum' },
     ],
     async enter() {
       if (inesAtSe() && !F().se_visited) { F().se_visited = true; await say('ines_se_hello'); await S.inesPlan(); }
@@ -936,15 +936,14 @@
     sfx('v_alan_mmm', 0.5);
     const kissLines = async () => { await T(1600); await say('alan_love_tie', 'vasco_love_tie'); };
     if (S.discreet()) { // Discreet: from the kiss straight to the afterwards, in the dark
-      await S.withPair('kiss', kissLines);
-      await G.fade(true);
+      await S.withPair('kiss', async () => { await kissLines(); await G.fade(true); }); // (dark while they are still in each other's arms)
       await G.say('narr_store', { offscreen: true });
       await say('vasco_after_2', 'alan_after_every');
     } else {
-      // the kiss (they stay in each other's arms under the painting), the painting, black; then the shirts, black; then the
-      // floor. Every change of picture is made while the screen is black, never showing them apart and dressed in between
-      const E = window.Engine, v1 = G.npc('vasco'), later = ['shirtless', 'after'].map(k => 'spr:pair_vasco_' + k).filter(k => window.SPRITES[k.slice(4)]);
-      const got = E.ensure && !window.FAST ? E.ensure(later) : null;
+      // the kiss (they stay in each other's arms under the painting), the painting, black; then the two of them on the floor.
+      // The change of picture is made while the screen is black, never showing them standing or apart in between
+      const E = window.Engine, v1 = G.npc('vasco');
+      const got = E.ensure && !window.FAST && window.SPRITES.pair_vasco_after ? E.ensure(['spr:pair_vasco_after']) : null;
       const inKiss = v1 && window.SPRITES.pair_vasco_kiss && await S.pairIn(v1, 'pair_vasco_kiss');
       await kissLines();
       if (G.hasArt('still:still_store_kiss')) {
@@ -952,21 +951,15 @@
         await G.showStill('still_store_kiss', () => G.say('narr_store', { offscreen: true }), { zoom: [1.02, 1.14], pan: [[0.5, 0.45], [0.48, 0.4]], keep: true });
         await G.fade(true);
       } else { await G.fade(true); await T(900); await G.say('narr_store', { offscreen: true }); }
-      const dark = async () => { G.endStill && G.endStill(); await T(1100); }; // (the painting takes a second to go: all of it in the dark)
-      await dark(); await got;
+      G.endStill && G.endStill(); await T(1100); // (the painting takes a second to go: all of it in the dark)
+      await got;
       if (inKiss) await S.pairOut(v1);
-      if (window.SPRITES.pair_vasco_shirtless) {
-        const end = S.vpair('shirtless');
-        await G.fade(false);
-        sfx('v_vasco_laugh', 0.45);
-        await T(1400); await say('vasco_love_romans', 'alan_love_romans');
-        await G.fade(true); await T(700);
-        if (end) end();
-      }
       // later: on the floor against the shelves, shirts open, laughing, the clapper between them: the two of them in the
       // room (pair_vasco_after, a cut under the black); the narrator has the last word over them, then the dark
       const after = async () => {
         await G.fade(false);
+        sfx('v_vasco_laugh', 0.45);
+        await T(900); await say('vasco_love_romans', 'alan_love_romans');
         sfx('v_alan_chuckle', 0.45);
         await T(700);
         await say('vasco_after_1', 'alan_after_v', 'vasco_after_3', 'alan_after_know', 'vasco_after_2', 'alan_after_every');
@@ -974,7 +967,7 @@
         await G.say('narr_fun_4', { offscreen: true }); // the narrator, who isn't fooled, and isn't joking either
       };
       if (window.SPRITES.pair_vasco_after) { const end = S.vpair('after'); await after(); await G.fade(true); if (end) end(); }
-      else await S.withPair('shirtless', after);
+      else await S.withPair('kiss', after);
       F().store_scene = false;
       await G.fade(true);
       return;

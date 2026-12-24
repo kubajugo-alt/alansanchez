@@ -264,6 +264,7 @@
         if (E.speaking && E.speaking.actor === this) {
           if (lvl >= 0.06) this.voiced = true; else if (this.voiced && this.quietT > 0.28) { this.voiced = false; E.phraseEndT = E.time; }
         }
+        if (window.TALK_CALM) this.calmTalk(window.TALK_CALM); else {
         const n = arr(F.talk).length, rest = this.c.talkRest, gest = this.c.talkGesture || [0.8, 1.8];
         const any = (r) => r[0] + Math.random() * (r[1] - r[0]);
         // (c.talkRest: he talks mostly in his standing pose, the mouth moving, and only now and then gestures: each
@@ -277,9 +278,10 @@
             this.talkIdx = this.lastTalk = n > 1 ? (prev + 1 + Math.floor(Math.random() * (n - 1))) % n : 0; this.talkT = any(gest);
           }
         }
-      } else { this.talkIdx = this.c.talkRest ? -2 : 0; this.talkT = 0; this.quietT = 0; this.lvl = 0; }
+        }
+      } else { this.talkIdx = this.c.talkRest ? -2 : 0; this.talkT = 0; this.quietT = 0; this.lvl = 0; if (this.calmPose != null) this.calmRest(window.TALK_CALM); }
       const nIdle = arr(F.idle).length;
-      if (!(E.cutscene && this.def && this.def.ambient)) this.idleT -= dt; // ambient extras freeze during cutscenes
+      if (!(E.cutscene && this.def && this.def.ambient) && !this.calmIdle()) this.idleT -= dt; // ambient extras freeze during cutscenes
       if (this.idleT <= 0) {
         const vh = this.c.variantHold || [2, 4.5], ih = this.c.idleHold || [4, 10];
         if (this.idleIdx === 0 && nIdle > 1) {
@@ -307,7 +309,31 @@
         else this.turnT = 0;
       }
     }
-    loopActive() { const F = this.F; return !!(this.loop && F.loops && F.loops[this.loop] && !this.engaged && this.resumeT <= 0 && !this.talking); }
+    // Calm talk (window.TALK_CALM = { lines: [min, max], gap: s }, set by the game; without it none of this runs): whoever
+    // speaks keeps one position for whole lines, `lines` of his own lines at a time, standing and one gesture by turns. A
+    // position is only ever chosen as a line starts, and it is held, mouth shut, while the others have their say (paintings
+    // with a face set; the rest go back to standing between lines); `gap` seconds without a word, or the scene over, and he
+    // stands again. Lips, eyelids, breath and the listening tilt go on as ever; poses a scene asks for by name come first.
+    // the talk paintings whose mouth moves, and whether he can speak standing as he is
+    talkSet() { let t = arr(this.F.talk); if (E.hasFace && t.some(E.hasFace)) t = t.filter(E.hasFace); return t; }
+    standKey() { const id = arr(this.F.idle), v = id[this.idleIdx % id.length], f = [].concat(id[0])[0]; return typeof v === 'string' && E.hasFace && E.hasFace(v) ? v : f; }
+    calmTalk(C) {
+      this.calmAt = E.time;
+      if (this.calmIn) return;
+      this.calmIn = true;
+      const n = this.talkSet().length, stands = !n || !!(E.hasFace && E.hasFace(this.standKey())), some = () => C.lines[0] + Math.floor(Math.random() * (C.lines[1] - C.lines[0] + 1));
+      const other = () => { const p = this.lastTalk != null ? this.lastTalk : Math.floor(Math.random() * n); return this.lastTalk = n > 1 ? (p + 1 + Math.floor(Math.random() * (n - 1))) % n : 0; };
+      if (this.calmPose == null || (this.calmPose === -1 && !stands)) { this.calmPose = stands ? -1 : other(); this.calmLeft = 1 + Math.floor(Math.random() * C.lines[1]); }
+      else if (--this.calmLeft <= 0) { this.calmPose = this.calmPose >= 0 && stands ? -1 : n ? other() : -1; this.calmLeft = some(); }
+    }
+    calmRest(C) {
+      this.calmIn = false;
+      if (!C || this.walking || E.time - this.calmAt > (E.busy ? C.gap : 1.4)) this.calmPose = null;
+      else if (this.pose && this.calmPose >= 0) { this.calmPose = -1; this.calmLeft = C.lines[0]; } // a pose of the scene's own: out of it he stands
+    }
+    // in a calm conversation: no new idle position (a little action already under way plays out)
+    calmIdle() { const id = arr(this.F.idle); return this.calmPose != null && !Array.isArray(id[this.idleIdx % id.length]); }
+    loopActive() { const F = this.F; return !!(this.calmPose == null && this.loop && F.loops && F.loops[this.loop] && !this.engaged && this.resumeT <= 0 && !this.talking); }
     stop() {
       if (this.walking && !window.FAST) this.leanV -= (this.dir === 'e' ? 1 : this.dir === 'w' ? -1 : 0) * LEAN_SETTLE; // planted: the body rocks back a touch
       if (this.walking) this.stopAt = E.time;
@@ -425,6 +451,11 @@
       if (this.talking && F.talkFps && arr(F.talk).length) {
         const t = speakLoop(F), i = Math.floor((E.time - (this.talkT0 || 0)) * F.talkFps) % t.length;
         return t[i];
+      }
+      if (this.calmPose != null && (this.talking || this.calmPose >= 0)) {
+        const t = this.talkSet(), k = this.calmPose >= 0 && t.length ? t[this.calmPose % t.length] : null;
+        if (this.talking) return k || this.standKey();
+        if (k && E.hasFace && E.hasFace(k)) return k;
       }
       if (this.talking) { let t = arr(F.talk); if (E.hasFace && t.some(E.hasFace)) t = t.filter(E.hasFace); /* only paintings whose mouth moves */ return t.length && this.talkIdx >= 0 ? t[this.talkIdx % t.length] : arr(F.idle)[0]; }
       if (this.loopActive()) { const L = F.loops[this.loop]; return L.frames[Math.floor(E.time * L.fps) % L.frames.length]; }

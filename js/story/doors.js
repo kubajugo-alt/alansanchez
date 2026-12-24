@@ -288,6 +288,8 @@
       finally { canvas.removeEventListener('dblclick', dbl); E.exitWalk = was; E.busy--; }
       if (out) opts = Object.assign({}, opts, { sound: null });
     }
+    // out of a room whose way out isn't painted, into a street where its door closes behind him: that is heard
+    if (back && back !== H && !out && !staged && opts.sound === undefined && !from.door && !ROOMS[id].door) opts = Object.assign({}, opts, { sound: 'door' });
     if (back) {
       back.k = 1; if (back.stop) back.stop();
       const iv = setInterval(() => { if (E.room && E.room.id === id && !dark()) { clearInterval(iv); setTimeout(() => { if (back === H) S.hatch(0, 520); else swing(back, 0, 520); }, 320); } }, 40);

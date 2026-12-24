@@ -38,8 +38,9 @@ const combine = (name, a, b, o = {}) => ({ name, kind: 'combine', args: [a, b], 
 const SHOP_TO_MAP = [go('shop: out to the street', 'Door to the street', 'street'), go('street: the tram stop', 'Tram 28 stop', 'map')];
 const toMapFromStreet = [go('street: the tram stop', 'Tram 28 stop', 'map')];
 const mapTo = (pin, room) => go(`map: ${pin}`, pin, room);
-// ...and the first time in each light, by way of the place's outside (js/story/outside.js)
+// ...always by way of the place's outside (js/story/outside.js), going in and coming out
 const mapOut = (pin, out, door, room) => [mapTo(pin, out), go(`${out}: ${door}`, door, room)];
+const outBy = (name, hotspot, out, o) => [go(name, hotspot, out, o), go(`${out}: back to the map`, 'Back to the map', 'map')];
 const MAP_TO_SHOP = [mapTo('Alfama · Livraria Sanches', 'street'), go('street: into the bookshop', 'Livraria Sanches', 'shop')];
 
 // ---------------------------------------------------------------- the walkthrough
@@ -63,7 +64,7 @@ const STEPS = [
   // Puzzle I-C: Teixeira, three steps, then he turns to the wall
   talk('police: charm Teixeira', 'npc_phone', ['shoulders', 'oak bookcase', 'bicep'], { expect: 'f.teixeira_wall' }),
   use('police: notebook on the evidence bag', 'Evidence bag', 'notebook', { expect: "f.sketched_tile && has('sketch') && f.flirted_cop" }),
-  go('police: out', 'Door', 'map'),
+  ...outBy('police: out', 'Door', 'police_out'),
   ...MAP_TO_SHOP,
   use('shop: show Inês the sketch', 'ines', 'sketch', { expect: 'f.knows_brotherhood && f.ines_plan' }),
   ...SHOP_TO_MAP,
@@ -81,7 +82,7 @@ const STEPS = [
   talk('cloister: the inscription, the toss, keep him talking', 'vasco',
     ['little mark down there', 'Ask the cat', 'Who drops a coin', 'Why do you do this', 'It suits you'],
     { expect: "f.heist_done && f.vasco_thursday && has('brotherhood_charter') && has('vasco_card')" }),
-  go('museum: out', 'Way out', 'map'),
+  ...outBy('museum: out', 'Way out', 'se_out'),
   ...MAP_TO_SHOP.slice(0, 1),
   go('street: into the bookshop (Inês reads the register)', 'Livraria Sanches', 'shop', { expect: "room === 'shop' && f.reserve_raided" }),
   // Puzzle I-B: the song
@@ -102,24 +103,24 @@ const STEPS = [
   use('police: magnifier on the drawer seam', 'Bottom drawer', 'magnifier', { expect: 'f.salt_seen' }),
   use('police: last coin in the coffee machine', 'Coffee machine', 'coins', { expect: "has('coffee')" }),
   use('police: coffee on the drawer (the 1955 file)', 'Bottom drawer', 'coffee', { expect: "f.drawer_open && has('file55') && f.deaths_known" }),
-  go('police: out', 'Door', 'map'),
+  ...outBy('police: out', 'Door', 'police_out'),
   // II.2 the lavadouro
   ...mapOut('Lavadouro do Alfama', 'lavadouro_out', 'The washhouse door', 'lavadouro'),
   use("lavadouro: help Celeste wring the sheet; the river, the tile, 1955", "Celeste's sheet", null,
     { answers: ['river', 'this tile', 'refused to sign', 'Goodbye'], expect: 'f.met_celeste && f.lore_turnings && f.lore_bronze && f.knows_1955_boy' }),
-  go('lavadouro: out', 'Way out', 'map'),
+  ...outBy('lavadouro: out', 'Way out', 'lavadouro_out'),
   // II.1a Teixeira's visit brings the Ferreira key (declined: the short way)
   ...MAP_TO_SHOP.slice(0, 1),
   go("street: into the bookshop (Teixeira's visit)", 'Livraria Sanches', 'shop', { answers: ['Just the key'], expect: "room === 'shop' && f.visit_cop && has('fkey')" }),
   ...SHOP_TO_MAP,
   // II.3 Relojoaria Ferreira
-  mapTo('Relojoaria Ferreira · Baixa', 'ferreira'),
+  ...mapOut('Relojoaria Ferreira · Baixa', 'ferreira_out', "Ferreira's door", 'ferreira'),
   use('ferreira: matches on the oil lamp', 'Oil lamp', 'matches', { expect: 'f.ferreira_lit' }),
   look('ferreira: read the repair book', 'Repair book', { expect: 'f.read_repair' }),
   use("ferreira: desk key on the tide clock", 'Tide clock', 'key', { expect: 'f.tide_wound && f.tide_known' }),
   { name: "ferreira: the drawer lock, 0312", kind: 'lock', target: 'Desk drawer', code: '0312', expect: "f.drawer_unlocked && has('tidecard')" },
   take('ferreira: the spares off the board (the vitrine, Prof. Bastos)', 'Key board', { expect: "has('vkey') && has('bkey')" }),
-  go('ferreira: out', 'Door', 'map'),
+  ...outBy('ferreira: out', 'Door', 'ferreira_out'),
   // II.3b Prof. Bastos's flat (js/story/bastos.js): Ferreira's spare to the shop, Inês names him; the collection, the recorder, the last reel
   ...MAP_TO_SHOP.slice(0, 1),
   go('street: into the bookshop (Inês names Prof. Bastos)', 'Livraria Sanches', 'shop', { expect: "f.bastos_known && f.ch === 2 && room === 'shop'" }),
@@ -146,12 +147,14 @@ const STEPS = [
   { name: "bastos: the last reel, in Iemanjá's boat", kind: 'bshelf', target: 'Bookshelves', look: 'iemanja', expect: 'f.bastos_reel_found' },
   { name: 'bastos: thread the last reel and play it', kind: 'brec', target: 'Display case', seq: ['left', 'head', 'right', 'play'], expect: "f.bastos_done && (f.sea || []).includes('collector')" },
   go('bastos: out to the landing (Dona Ofélia heard him)', 'Leave the flat', 'bastos_landing', { expect: "room === 'bastos_landing' && f.ofelia_after" }),
-  go('graça: down and away', 'Stairs down', 'map', { expect: "room === 'map' && !has('bkey2')" }),
+  go('graça: down again, done', 'Stairs down', 'bastos_stair', { expect: "room === 'bastos_stair' && !has('bkey2')" }),
+  go('graça: out to the street', 'Street door', 'bastos_out'),
+  go('graça: back to the city', 'Back to the city', 'map'),
   // II.3a the Diário
-  mapTo('Polícia Judiciária', 'police'),
+  ...mapOut('Polícia Judiciária', 'police_out', 'The door of the Judiciária', 'police'),
   talk("police: tell Rui about Ferreira's clocks (his Diário)", 'rui', ["been to Ferreira's", 'Goodbye'], { expect: "has('newspaper') && f.knows_withdrawn" }),
   combine('the Diário on the notebook (the turnings)', 'newspaper', 'notebook', { expect: 'f.turnings_deduced && f.ch2_ready' }),
-  go('police: out', 'Door', 'map'),
+  ...outBy('police: out', 'Door', 'police_out'),
   ...MAP_TO_SHOP.slice(0, 1),
   go('street: into the bookshop (Inês pulls it together, Chapter III)', 'Livraria Sanches', 'shop', { expect: 'f.ch2_done && f.ch === 3' }),
 
@@ -164,14 +167,14 @@ const STEPS = [
   use('convent: holy water on the weeping stone', 'Weeping stone', 'glass', { expect: 'f.stone_washed' }),
   use('convent: magnifier on the stone', 'Weeping stone', 'magnifier', { expect: 'f.stone_read' }),
   { name: 'convent: ledger on the stone, the cipher wheel turned 7', kind: 'cipher', target: 'Weeping stone', item: 'ledger', turns: 7, expect: 'f.decoded && f.chose_chiado' },
-  go('convent: out', 'Way out', 'map'),
+  ...outBy('convent: out', 'Way out', 'carmo_out'),
   // III.3 the antiques shop: see the case, the clocks, the box
   ...mapOut('Antiguidades Lacerda · Chiado', 'antiques_out', "Lacerda's door", 'antiques'),
   look('antiques: the display case (Alan sketches the tongue)', 'Display case', { expect: 'f.tongue_sketched' }),
   look('antiques: the tagged clocks', 'Tagged clocks', { expect: 'f.saw_jc_clock' }),
   look('antiques: the photograph', 'Photograph', { expect: 'f.saw_afonso' }),
   look('antiques: the music box', 'Music box', { expect: 'f.saw_box' }),
-  go('antiques: out', 'Leave the shop', 'map'),
+  ...outBy('antiques: out', 'Leave the shop', 'antiques_out'),
   // III.2 the Sé: Vasco on the way up, Abílio, the four bells
   ...mapOut('Sé de Lisboa', 'se_out', "The cathedral's door", 'se_museum'),
   go('museum: into the cloister (Vasco climbs out with the fragment)', 'Cloister', 'se_cloister', { expect: "room === 'se_cloister' && f.vasco_cameo && has('sanches_fragment')" }),
@@ -185,12 +188,13 @@ const STEPS = [
   go('tower: down, by the casting pit', 'Stairs down', 'se_cloister'),
   // III.3 step 3: Vasco lends the twin
   talk('cloister: ask Vasco for the clapper', 'vasco', ["come to ask you for something"], { expect: "has('twin') && f.twin_lent && room === 'se_museum'" }),
-  go('museum: out', 'Way out', 'map'),
+  ...outBy('museum: out', 'Way out', 'se_out'),
   // III.3 step 4: the swap
-  mapTo('Antiguidades Lacerda · Chiado', 'antiques'),
+  ...mapOut('Antiguidades Lacerda · Chiado', 'antiques_out', "Lacerda's door", 'antiques'),
   talk('antiques: ask Lacerda about the music box (he goes for its key)', 'lacerda', ['music box'], { expect: 'f.lac_away' }),
   use('antiques: vitrine key on the case', 'Display case', 'vkey', { expect: 'f.case_open' }),
-  use('antiques: the twin for the tongue (Lacerda comes back)', 'Display case', 'twin', { expect: "has('tongue') && f.twin_swapped && room === 'map'" }),
+  use('antiques: the twin for the tongue (Lacerda comes back)', 'Display case', 'twin', { expect: "has('tongue') && f.twin_swapped && room === 'antiques_out'" }),
+  go('antiques_out: back to the map', 'Back to the map', 'map'),
   // III.5 the shop: the chapter ends; Duarte's visit (declined)
   ...MAP_TO_SHOP.slice(0, 1),
   go("street: into the bookshop (end of Chapter III, Duarte's visit)", 'Livraria Sanches', 'shop',
@@ -221,7 +225,7 @@ const STEPS = [
   go('tavern: out', 'Door', 'street'),
   ...toMapFromStreet,
   mapTo('Convento do Carmo · midnight', 'carmo_out'),
-  talk('square: Rui, busy not being there', 'rui', [], { expect: 'f.gag_rui' }),
+  talk('square: Rui, busy not being there', 'rui', ['fourth tile', 'out by dawn', 'Goodbye'], { expect: 'f.gag_rui && f.rui_sq_bye' }),
   go('square: the great door, open by the width of a priest', 'The great door', 'convent_night'),
   talk("convent: Tomás's confession (the lantern)", 'tomas', [], { expect: "f.confessed && has('lantern')" }),
   use('convent: down the open grate', 'Open grate', null, { expect: "room === 'pass_stair'" }),

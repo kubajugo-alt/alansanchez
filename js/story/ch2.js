@@ -66,7 +66,7 @@
       { name: "Celeste's sheet", rect: [843, 448, 437, 230], mark: [917, 480], at: [780, 640], face: 'e', look: 'narr_look_sheets', use: () => S.wringSheet(), take: () => S.wringSheet() },
       // easter egg: once Celeste knows him, the rinsing tank is fair game
       { name: 'Rinsing tank', rect: [880, 438, 400, 52], at: [800, 640], face: 'e', when: () => F().met_celeste && F().ch < 4, look: 'narr_look_basins', use: () => S.bathEgg() },
-      { name: 'Way out', rect: [0, 560, 60, 156], at: [30, 660], exit: 'map', entry: 'lavadouro' },
+      { name: 'Way out', rect: [0, 560, 60, 156], at: [30, 660], exit: 'lavadouro_out', entry: 'lavadouro' },
     ],
     async enter() { if (!F().lav_entered) { F().lav_entered = true; await say('alan_enter_lavadouro'); } },
   };
@@ -799,17 +799,17 @@
           if (S.bastosKeyHere() && !F().bkeyTaken) { F().bkeyTaken = true; give('bkey'); await say('alan_spare_bastos'); } // Prof. Bastos's door (js/story/bastos.js)
         } },
       { name: 'Shutters', rect: [0, 60, 100, 370], when: lit, look: 'narr_look_shutters' },
-      { name: 'Door', rect: [1067, 160, 150, 420], at: [1100, 650], exit: 'map', entry: 'ferreira', look: 'narr_look_tape' },
+      { name: 'Door', rect: [1067, 160, 150, 420], at: [1100, 650], exit: 'ferreira_out', entry: 'ferreira', look: 'narr_look_tape' },
     ],
     async enter() {
-      F().visited_ferreira = true;
-      if (!F().ferreira_open) {
-        F().ferreira_open = true; G.takeItem('fkey'); sfx('door_sealed');
-        await say('alan_ferreira_sealed'); await say('narr_ferreira_dark');
-      }
+      const first = !F().visited_ferreira; F().visited_ferreira = true;
+      if (!F().ferreira_open) { S.ferreiraUnseal(); await say('alan_ferreira_sealed'); } // (said at the door outside, js/story/outside.js, unless he went straight through)
+      if (first) await say('narr_ferreira_dark');
     },
     leave() { S.checkCh2(); },
   };
+
+  S.ferreiraUnseal = () => { F().ferreira_open = true; G.takeItem('fkey'); sfx('door_sealed'); };
 
   // the chapter closes in the shop once both threads are done
   // the tide card is essential later (Zé): once the turnings are understood Alan pockets it,

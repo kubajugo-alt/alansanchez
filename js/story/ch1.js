@@ -605,7 +605,7 @@
       // today's Diário de Notícias on the front desk: weather, football, and the tides
       { name: 'Newspaper', rect: [491, 365, 90, 38], at: [540, 645], face: 'n', when: () => !F().paper_taken, look: () => { F().paper_seen = true; return say('alan_paper'); },
         take: async () => { if (!F().ferreira_told) return say('alan_paper_wait'); await S.takePaper(); } }, // only once Rui has offered it (B9)
-      { name: 'Door', rect: [70, 40, 120, 510], at: [235, 622], exit: 'map', entry: 'police' },
+      { name: 'Door', rect: [70, 40, 120, 510], at: [235, 622], exit: 'police_out', entry: 'police' },
     ],
   };
   // Rui's Diário lies on the papers he stands in front of: once he's offered it, Alan reaches past him for it
@@ -688,6 +688,11 @@
         { img: 'tavern_lantern_l' + n, x: 427, y: 56, k: 0.5, when, pivot: [453, 58], swing: t => 1.3 * Math.sin(t * 1.05), over: n ? null : (g, t) => FX.flame(g, t, 452, 195, 16, 1) },
         { img: 'tavern_lantern_r' + n, x: n ? 956 : 957, y: 66, k: 0.5, when, pivot: [985, 68], swing: t => 1.1 * Math.sin(t * 0.9 + 1.7), over: (g, t) => FX.flame(g, t, 983, 176, 17, 3) },
       ]),
+      // closing time: the card table with its two chairs upside down on it, and Duarte's stool, empty as soon as he is gone
+      // for good (scripts/tavern_night_furniture.py; the floor starts at 614, so everyone passes in front)
+      { img: 'tav_table_night', x: 227.5, y: 365, k: 0.5, when: () => F().ch >= 5 },
+      { img: 'tav_stool_night', x: 626.5, y: 446, k: 0.5, when: () => F().ch >= 5 },
+      { img: 'tav_stool', x: 626.5, y: 446, k: 0.5, when: () => F().ch < 5 && F().duarte_scene },
     ],
     animBack(g, t) {
       S.windowFog(g, t, [28, 135, 50, 395], '120,130,170', 0.16); FX.glow(g, 50, 268, 16, '255,200,130', 0.22 * FX.flicker(t, 4)); // the street through the open door
