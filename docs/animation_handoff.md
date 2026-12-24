@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-134; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-136; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2287,6 +2287,31 @@ clean export. Netlify `6b2d73031d290368da71f684` (the first upload got a 500 fro
 scenes of the smoke test passed on the export of `97bbd3dd`, and `romance visitcop visitguitar bath` again on the final one. Live: page 200,
 `/.env` 404, offline.json, index.html and 13 changed files byte-identical; live smoke `romance bath visitcop`. Not in it: the repaired talking faces for the
 rest of the cast, and the embrace in Zé's cabin (in work).
+
+### 135. The talking faces, every speaker (2026-12-24)
+
+The user: every mouth in every pose checked in fine detail, three independent reviewers, then the changes made. Shown before and after, approved ("Yeah").
+
+- **What was wrong.** Mouth patches cut from another drawing of the same person: wrong angle or size, a second lip line, chins stretched or
+  doubled, collars torn away, moustaches on people without one, a shout for a plain "ah".
+- **What is new.** 935 of 1,260 sets in `js/faces.js` with their patches in `art/faces/` (boxes changed too: the two go together). Each mouth is made
+  by parting the painting's own lips and moving its own jaw, so skin, light and angle are the painting's; teeth a dim upper strip, tongue
+  and dark the rest; round shapes softened. Alan's 211 approved in-between poses (`alan_lu_*`, put in by `S.loadApproved`) are among them.
+- **Four pictures painted in mid-shout** (`ze_shout`, `npc_fish_b`, `celeste_shout`, `ines_tied_shout`) now have a painted closed mouth to talk from.
+- 28 patches no set lists any more are deleted. The patches weigh 76 MB, before 165 MB.
+- **Known, small:** a soft shadow under the chin in `alan_lu_wobble_a04`-`a09`; the wide shape is a big step in Alan's washing and swimming
+  poses (nothing is said there); `vasco_lu_vasco_clapper_lift_run_a06`, `_a09` keep still behind the bell.
+- **Checked:** three reviewers' findings worked through; every set enlarged on sheets; `lipsync_live` 107 of 107 lines; validator 0 errors;
+  unit 72/72 in both games; the smoke walk of all 61 scenes passed. Not deployed.
+
+### 136. Inês's eye-roll has eyes (2026-12-24)
+
+- The user: the rolled eyes "look creepy", keep the sprite, add the pupils, just looking up. `art/sprites/ines_eyeroll.webp` and
+  its three talking heads `ines_lu_ines_eyeroll_a06/a07/a08` were painted with blank whites. Dark brown irises now sit tucked
+  under the upper lids, looking up and away, the whites shaded under the lid; the lids, brows and mouth are as they were.
+- The mouth and blink patches of the four (`art/faces/ines_eyeroll_*`, `ines_lu_ines_eyeroll_a06-08_*`) got the same eyes, so
+  they don't go blank while she speaks. Game II has no such sprite.
+- Checked: before and after side by side, enlarged; her lines spoken live (`lipsync_live`), the shop's smoke scenes, validator, unit. Not deployed.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
