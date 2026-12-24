@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-129; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-130; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2223,6 +2223,14 @@ session lived in the session's scratchpad and are gone; everything that matters 
 ### 129. The cigarette painting repainted (24 Dec)
 
 `still_cigarettes.jpg` (visits.js, over `narr_key_later`): Alan had a film star's face, a nearly black jacket and a lighter. Repainted on Higgsfield (model `auto`, edit, 2k, four tries, 6 credits) after the user saw a before/after and said yes: his face and hair as in `still_phone`, brown jacket, warm white T-shirt, a match; same street and tiles. The boxes' false lettering was painted out by code. What works for the others: the tool keeps an old face it can see, so blur the figure out of the scene first and give it `still_phone` (cropped to the man) and the sprite as references. Checked: looked at full size beside `still_phone` and the sprite; validator. Not played through.
+
+### 130. Twenty-nine cut-scene paintings redone (2026-12-24)
+
+The rest of `docs/stills_review_2026-12-24.md` after the cigarette picture (129), each looked at and corrected by the user, then put in the game under its old name: tr1_se_fog, tr2_ines, tr3_case, tr4_shop, 1955_a/b/c, amalia_box, tavern_full, city_morning, drawer, abilio_ring, newspaper, maria_tile/list/water/dawn, fado_harbour/cistern/lowering/wave/alfama, store_kiss, ze_kiss, ze_bunk, cop_shelf, cop_bed (`art/stills/`), duarte_bed_kiss, duarte_bed_laugh (`art/review/stills/`). `still_tr5_dawn` was tried and left as it was: the old one has the better light.
+
+- **What the user asked for**: one realistic oil style with the game's own faces (Alan stubble only, Duarte and Zé moustached, Teixeira clean-shaven; nobody cartoonish); deep shadow and lamplight kept; Alan's bed as it stands in his room; Zé's scene in the evening, so a dim blue-grey hatch; the second Zé picture is the two of them afterwards, Zé smoking; the second Duarte picture is him playing the guitar in bed; Teixeira's shirt whole and open at the bookcase; Teixeira cuffed to the headboard, helpless, hunting for the key that is in the band of his own cap (`alan_key_1`) while Alan watches.
+- **Code**: the fog drawn over the old hatches (`skyOver`, ch4.js) is gone, the new pictures have it painted in; camera moves re-aimed for ze_kiss, ze_bunk, cop_shelf, cop_bed, duarte_bed_laugh (visits.js, ch4.js) and maria_dawn (coldopen.js: the tile is on the pillow now, so its caption is back at the bottom).
+- **Checked**: every painting photographed in the running game at the start and the end of its camera move; validator, unit tests, smokes of the scenes that show them. Not deployed.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

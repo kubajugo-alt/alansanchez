@@ -406,24 +406,6 @@
   const trace = (g, P) => { g.beginPath(); P.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x, y)); g.closePath(); };
   const openings = g => { trace(g, SKY); g.moveTo(724, 209); g.arc(695, 209, 29, 0, 7); };
   function duskSky(g) { g.save(); openings(g); g.clip(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(122,125,140)'; g.fillRect(420, 60, 320, 190); g.restore(); }
-  // the same fog in the openings of the two paintings that follow (drawn over them live: their own skies are a blue
-  // afternoon and a clear night)
-  const skyOver = which => (g, t, im) => {
-    g.save(); g.beginPath();
-    if (which === 'kiss') {
-      const k = im.width / 1536; g.scale(k, k);
-      trace(g, [[843, 0], [871, 52], [880, 66], [1000, 85], [1170, 85], [1173, 74], [1208, 74], [1212, 85], [1240, 85], [1274, 0]]); g.moveTo(1415, 266); g.arc(1351, 266, 64, 0, 7); g.clip();
-      g.globalCompositeOperation = 'saturation'; g.fillStyle = 'rgb(128,128,128)'; g.fillRect(800, 0, 660, 340);
-      g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(140,143,158)'; g.fillRect(800, 0, 660, 340);
-    } else {
-      const k = im.width / 1280; g.scale(k, k);
-      trace(g, [[355, 62], [561, 62], [527, 121], [380, 121]]); g.moveTo(653, 195); g.arc(623, 195, 30.5, 0, 7); g.clip();
-      const f = g.createLinearGradient(0, 60, 0, 225); f.addColorStop(0, 'rgb(74,77,88)'); f.addColorStop(1, 'rgb(88,91,102)');
-      g.globalCompositeOperation = 'lighten'; g.fillStyle = f; g.fillRect(340, 55, 320, 180);
-      g.globalCompositeOperation = 'saturation'; g.fillStyle = 'rgba(100,104,118,0.7)'; g.fillRect(340, 55, 320, 180);
-    }
-    g.restore();
-  };
   // the two boards coming together over the opening, and the daylight gone from round the ladder
   S.drawHatchShut = function (g) {
     const k = S.shutK, im = G.image('lay:cabin_hatch'); if (!(k > 0) || !im) return;
@@ -716,13 +698,13 @@
       await T(2200);
       await S.pairStep('pair_kiss'); sfx('v_alan_mmm', 0.5); await T(1200); sfx('v_ze_moan', 0.45); await T(1300);
       await S.pairStep('pair_brow'); sfx('v_alan_sigh', 0.45); await T(1600);
-      await G.showStill('still_ze_kiss', () => G.say('narr_rom_1', { offscreen: true }), { zoom: [1.02, 1.16], pan: [[0.5, 0.45], [0.5, 0.4]], keep: true, over: skyOver('kiss') });
-      // a quick tumble onto the bunk, the same night
+      await G.showStill('still_ze_kiss', () => G.say('narr_rom_1', { offscreen: true }), { zoom: [1.02, 1.16], pan: [[0.5, 0.5], [0.46, 0.38]], keep: true });
+      // afterwards, in the bunk: Alan finished, Zé with a cigarette and very pleased with himself
       await G.fade(true); await T(600);
       await G.showStill('still_ze_bunk', async () => {
         await G.fade(false); sfx('v_alan_groan', 0.45); await T(1600);
         await G.say('narr_rom_2', { offscreen: true });
-      }, { zoom: [1.0, 1.1], pan: [[0.55, 0.55], [0.6, 0.5]], keep: true, over: skyOver('bunk') });
+      }, { zoom: [1.0, 1.1], pan: [[0.55, 0.52], [0.43, 0.42]], keep: true });
       await G.fade(true); G.endStill();
       } else { await G.fade(true); if (ze) ze.visible = false; await T(900); }
       if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(['alan_jacket', 'alan_undress4', 'alan_dress1', 'alan_dress2', 'alan_undress2a', 'alan_dress4', 'alan_dress_final', 'ze_shirtless', 'ze_dress', 'ze_suspenders'].map(k => 'spr:' + k));

@@ -275,7 +275,7 @@
       await along(['alan_room_cop_4', 'phone_room_4'], 0.2, () => shelf('buttons', 0, 'alan_room_cop_4')); // "Too many buttons", undoing them
       // the bookshelf, close up: his shirt open, the books going over
       sfx('sheet_slap', 0.25); sfx('v_cop_moan', 0.5);
-      await G.showStill('still_cop_shelf', () => G.say('narr_room_cop', { offscreen: true }), { zoom: [1.02, 1.14], pan: [[0.5, 0.45], [0.45, 0.4]], keep: true });
+      await G.showStill('still_cop_shelf', () => G.say('narr_room_cop', { offscreen: true }), { zoom: [1.02, 1.14], pan: [[0.5, 0.45], [0.47, 0.38]], keep: true });
       await G.fade(true); G.endStill(); await shelf('shelf2', 0); await T(300); await G.fade(false);
       await T(450); // back in the room: the shirt open, his hand on the officer's chest
       await along(['alan_room_cop_7', 'phone_room_7'], 0.15, () => shelf('belt', 0, 'alan_room_cop_7')); // tugging at the duty belt as he asks what it's for
@@ -286,7 +286,8 @@
       await along(['phone_cuff_1'], 0, () => shelf('cuffs_a', 0, 'phone_cuff_1')); // twirling them on a finger; the officer backs off
       await along(['alan_cuff_2'], 0, () => shelf('cuffs_b', 0, 'alan_cuff_2')); // dangling them in front of his face
       sfx('handcuff_click', 0.8);
-      // later: the two of them in bed, Alan smoking, the officer dozing on his shoulder; cap and cuffs on the bedpost
+      // later: the officer cuffed to the headboard, feeling about in the pillows for a key that is in the band of the cap on his own
+      // head (Alan finds it there: alan_key_1); Alan leans on the foot of the bed and says nothing
       if (G.hasArt('still:still_cop_bed')) {
         await G.fade(true);
         await G.showStill('still_cop_bed', async () => {
@@ -294,7 +295,7 @@
           sfx('v_cop_whimper', 0.5); await T(900);
           await G.say('narr_cuff', { offscreen: true }); // over the painting, only the narrator
           sfx('v_alan_chuckle', 0.45); await T(1200);
-        }, { zoom: [1.0, 1.1], pan: [[0.45, 0.5], [0.55, 0.5]], keep: true });
+        }, { zoom: [1.0, 1.12], pan: [[0.55, 0.5], [0.4, 0.42]], keep: true });
       }
       }
       await G.fade(true); G.endStill();
@@ -385,7 +386,7 @@
         { zoom: [1.0, 1.1], pan: [[0.5, 0.45], [0.48, 0.4]], keep: true });
       sfx('v_duarte_laugh', 0.4);
       await G.showStill('../review/stills/still_duarte_bed_laugh', () => G.say('narr_room_guitar_r', { offscreen: true }),
-        { cross: true, zoom: [1.04, 1.12], pan: [[0.5, 0.45], [0.55, 0.5]], keep: true });
+        { cross: true, zoom: [1.02, 1.12], pan: [[0.54, 0.5], [0.45, 0.42]], keep: true });
       } else if (!disc) { await say('guitar_room_1', 'alan_room_guitar_1');
       // the same energy from both sides: shirts off together, and a race for the bed
       pairV = v; // Duarte on the left, Alan on the right: Alan steps into the painting, Duarte stays put
