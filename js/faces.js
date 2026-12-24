@@ -28688,5 +28688,27 @@ window.FACES = {
    "closed"
   ],
   "ok": true
+ },
+ "pair_dr8_end__guitar": {
+  "box": [
+   156,
+   86,
+   37,
+   40
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "closed"
+  ],
+  "ok": true
  }
 };

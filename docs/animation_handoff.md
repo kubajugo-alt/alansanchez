@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-138; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-140; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2336,6 +2336,28 @@ landing on the bed with nothing. Code: 13 lines in `ch2.js`, `ch5.js`, `se.js`, 
 Story sounds: `drip_hangup` keeps its drips and their spacing, 1.55 s less silence before them; `clock_chime` is one stroke; Ferreira's clocks untouched. No shared engine file changed. Judged by measurement, not by ear
 (the user had the before/after page). The sequel has 59 of the old files as its own copies: not touched.
 Checked: validator, unit tests, smoke on the scenes that use them.
+
+### 139. Duarte's flat: one continuous movement, Alan lands on the room's own bed (2026-12-24, the user: "Please do")
+
+`S.visitGuitar`, third of the list after the bath (131). Eight runs of frames, both men in each (`pair_dr1`..`pair_dr8`, 17 a second, 666 frames, about 40 MB), take the place of the still pairs' fades: the book,
+the arm, the kiss, the jackets, the shirts, the push, the fall, the lean. The user's directions: Alan is pushed, falls and lies on the bed, which is the painting's, not the sprite's; no kneeling; Duarte leans
+towards him for the instrument line; a new painting after it.
+- `js/story/duarteruns.js` (`S.DUARTE_RUNS`, generated) and `S.duarteRun(k, to)` in `visits.js`. Where they stand is worked out backwards from where Alan lands (`BED`): the hips travel about 300 px, he meets the
+  mattress sitting and tips back, so nobody slides. `upstairs(who, at, vx, vy)` now takes the visitor's spot too: that is what sets the place.
+- The bedpost stands in front of him, `duarte_bed_shade` lies on the blanket under him, shed clothes stay on the floor (`duarte_heap_2/4/5`).
+- The lean is not from a film: a filmed deep bend pushed his head out like a turtle's (the user, twice). It is his own upright painting bent 17 degrees along the torso with 3 more in the head, neck and shoulders as painted.
+- `guitar_room_9` is lip-synced on `pair_dr8_end` (`FACES['pair_dr8_end__guitar']`). `still_duarte_bed_kiss` repainted: his hand on Alan's stomach, both laughing.
+- Not measured: memory on a phone.
+- Checked: the scene filmed from start to end and looked at, no errors; smoke, validator, unit. Not deployed.
+
+### 140. Breath and heads: only the chest and the head move (2026-12-24, the user: "Please do"; both games)
+
+After Matt Long's figures. `motion()` in `js/engine/actor.js` rewritten: per person a chest oval that swells and a head that turns on its own neck, hands and what they hold kept still; `js/warp.js` a finer mesh for small chests.
+`js/breath.js` (generated, one per game; 3967 paintings here) says where each head, neck, chest and held thing is; in paintings of two each has a breath of their own. Head travel, thousandths of the height: Alan standing 17.5 to 6.7,
+Duarte playing 65 to 13, his guitar 15.5 to 0; chest in a pair 0 to 11.
+- **After adding or redrawing sprites**: `scripts/breath/run.sh 1 <address>` (2 for Game II), about six minutes. A painting it does not know moves at half strength, a pair not at all.
+- Left: kissing faces are held still; a guitar still shifts a little between its painted frames; a bare-chested man on the floor moves almost only his head; with Light effects or on a slow device figures stand still.
+- Checked: every room of both games and a walk, a pair and a run in each, no errors; 24 lines of lip-sync; 11 smoke scenes with 139 in; validators, unit (both games). Not tried on a phone. Not deployed.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
