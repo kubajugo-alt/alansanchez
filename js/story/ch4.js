@@ -391,7 +391,7 @@
   // the paintings of the scene after the tile, fetched while the player is still busy with it (and kept in use, so memory
   // doesn't let go of them): no "Loading" in the middle of it
   let artT = 0;
-  const ROMANCE = /^(pair_(unbutton|kiss|brow)|ze_(dress|strip3|shirtless|suspenders|give|toss)|alan_(jacket|undress[1-4]|dress[1-4]|button|strike_table|mallet_up|mallet_down|ring|ring_ready))$|^alan_lu_ring_/;
+  const ROMANCE = /^(pair_(unbutton|kiss|brow)|ze_(dress|strip3|shirtless|suspenders|give|toss)|alan_(jacket|undress[1-4]|dress([1-4]|_final)|strike_table|mallet_up|mallet_down|ring|ring_ready))$|^alan_lu_ring_/;
   S.romanceArt = function () {
     const E = window.Engine, R = S.CHARS.alan.frames.pairRunIn || {}, Q = S.CHARS.alan.frames.pairRun || {};
     if (!E.want || window.FAST) return;
@@ -465,7 +465,7 @@
   // their clothes darkened up to where the water came, and dripping (E.skinTint, js/engine/actor.js: a painting is
   // changed before it is lit); not on the paintings of them undressed, or together
   let wetTo = { alan: 0, ze: 0 }, wetK = { alan: 0, ze: 0 }, wetVer = 2e9;
-  const BARE = /undress|dress\d|jacket|button|shirtless|strip|pair|ze_dress|suspenders/, wetCv = new WeakMap();
+  const BARE = /undress|dress(\d|_final)|jacket|shirtless|strip|pair|ze_dress|suspenders/, wetCv = new WeakMap();
   S.soak = v => { wetTo = { alan: v, ze: v }; };
   S.dryOff = () => { wetTo = { alan: 0, ze: 0 }; };
   function wetTint(actor, key, im) {
@@ -725,10 +725,10 @@
       }, { zoom: [1.0, 1.1], pan: [[0.55, 0.55], [0.6, 0.5]], keep: true, over: skyOver('bunk') });
       await G.fade(true); G.endStill();
       } else { await G.fade(true); if (ze) ze.visible = false; await T(900); }
-      if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(['alan_jacket', 'alan_undress4', 'alan_dress1', 'alan_dress2', 'alan_dress3', 'alan_dress4', 'alan_button', 'ze_shirtless', 'ze_dress', 'ze_suspenders'].map(k => 'spr:' + k));
+      if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(['alan_jacket', 'alan_undress4', 'alan_dress1', 'alan_dress2', 'alan_dress3', 'alan_dress4', 'alan_dress_final', 'ze_shirtless', 'ze_dress', 'ze_suspenders'].map(k => 'spr:' + k));
       // apart again, putting themselves back together (Alan's washhouse frames, played backwards)
       p.x = home; p.dir = 'w'; p.pose = 'jacket'; p.pairWho = p.pairNpc = p.pairKey = null; // nothing on but the jacket held in front
-      if (ze) { ze.visible = true; ze.pose = 'ze_shirtless'; }
+      if (ze) { ze.visible = true; ze.pose = 'ze_shirtless'; ze.x = home - 165; } // (a step apart, so neither dresses in front of the other)
       await T(500); await G.fade(false);
       await say('alan_rom_2');
       if (ze) ze.pose = 'ze_dress';
@@ -739,7 +739,7 @@
       if (D(2)) { p.pose = D(2); await T(800); }                           // hopping into them
       p.pose = D(3) || 'undress2'; await T(800);                           // the tee coming down
       p.pose = D(4) || 'undress1'; if (ze) ze.pose = 'ze_suspenders'; await T(800); // jacket back on
-      p.pose = 'button';
+      p.pose = 'button'; // (settling the jacket on his shoulders: he wears a T-shirt, there is nothing to button)
       await say('ze_rom_3');
       if (ze) ze.pose = null; p.pose = null;
       await say('alan_rom_3', 'gag_ze', 'gag_alan_ze');
