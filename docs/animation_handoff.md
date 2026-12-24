@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-125; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-127; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2202,8 +2202,16 @@ session lived in the session's scratchpad and are gone; everything that matters 
    - Every painting of Alan was looked at. Wrong: `alan_button` (a white shirt with buttons) and Alan's open placket in `pair_kiss` and `pair_brow`. The pose `button` now shows `alan_dress_final` (jacket collar over the T-shirt); `alan_button` is no longer used. The two pairs have the round neck of `pair_unbutton`, painted by `scripts/ze_pair_tee.py` (it needs the originals, in git before this entry), which also removes the white specks at Alan's hair, the pale gap inside Zé's strap and the blue on the tee, and brings Zé's trousers in `pair_unbutton` to the yellow of the other two.
    - While they dress Zé stands a step further off (`home - 165`).
    - `still_cop_bed` (Teixeira's pale shirt on the chair) stays as it is: the user's decision.
-   - **Open:** `ze_rom_3` still says "Button your shirt, bookseller"; the new wording waits for the user's approval, with the lines of entry 124.
+   - The words of `ze_rom_3` followed in entry 127.
    - **Checked:** the scene played at normal speed on Full, every pose photographed; smoke romance and cabin; unit 72/72; validator 0 errors.
+
+126. **The T-shirt pose with the jeans too low is gone** (2026-12-24; user: replace it everywhere). `alan_dress3` is no longer shown; `S.dressKey(3)` (core.js) gives `alan_undress2a` instead (jeans belted, the jacket over the same shoulder as in `alan_dress4`), in all three places that dress him: after Teixeira and after Duarte (`afterwards`, visits.js), Zé's cabin (ch4.js), and the older bath (ch2.js). Not deployed.
+   - **Checked:** photographed after Teixeira and at Zé's; after Duarte it is the same function (`afterwards`), run by smoke; the older bath is no longer reachable. Unit 72/72; validator 0 errors.
+
+127. **What the scene with Zé is for** (2026-12-24; the user approved the eight lines). Not deployed.
+   - Six new lines between the tide-tables joke and "Thursday. I'll tell him Thursday" (`alan_rom_tell`, `ze_rom_tell`, `alan_rom_today`, `ze_rom_trowel`, `alan_rom_vasco`, `ze_rom_other`): Alan hears himself say that it isn't fun he wants, it's Vasco. In Full and in Discreet. "The other thing" is what the narrator takes up in `narr_fun_4`.
+   - Two recorded again: `ze_rom_3` ("Get your jacket on, bookseller": he has no shirt to button) and `narr_rom_choice` (Zé is no longer the first move he ever meant). STORY.md IV.6 follows.
+   - **Checked:** the words by transcription; mouth cues for all; the scene played at normal speed; lip-sync of these lines.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

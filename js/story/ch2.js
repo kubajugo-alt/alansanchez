@@ -333,11 +333,11 @@
       await say('celeste_bath_2');
       await pose('tron', 850);                                            // into the trunks behind the jacket
       if (!(await pose('snap', 750))) { p.pose = 'undress4'; await T(750); } // trunks back on: the waistband snaps
-      const dress = async (k, ms) => { if (window.SPRITES['alan_dress' + k]) { p.pose = 'alan_dress' + k; await T(ms); } };
+      const dress = async (k, ms) => { const key = S.dressKey(k); if (key) { p.pose = key; await T(ms); } };
       await dress(1, 700);                                                // jeans in hand
       if (window.SPRITES.alan_dress2) { p.pose = 'alan_dress2'; await hop(-5, 4, 140); } // hopping into them
       await pose('dboot', 750);                                           // boots
-      await dress(3, 800);                                                // tee over the head
+      await dress(3, 800);                                                // the tee coming down
       await dress(4, 800);                                                // the jacket goes on
       await pose('dfinal', 0);                                            // collar up
       await joke('alan_bath_3');

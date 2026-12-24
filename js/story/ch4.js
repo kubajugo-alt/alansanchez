@@ -391,7 +391,7 @@
   // the paintings of the scene after the tile, fetched while the player is still busy with it (and kept in use, so memory
   // doesn't let go of them): no "Loading" in the middle of it
   let artT = 0;
-  const ROMANCE = /^(pair_(unbutton|kiss|brow)|ze_(dress|strip3|shirtless|suspenders|give|toss)|alan_(jacket|undress[1-4]|dress([1-4]|_final)|strike_table|mallet_up|mallet_down|ring|ring_ready))$|^alan_lu_ring_/;
+  const ROMANCE = /^(pair_(unbutton|kiss|brow)|ze_(dress|strip3|shirtless|suspenders|give|toss)|alan_(jacket|undress([1-4]|2a)|dress([1-4]|_final)|strike_table|mallet_up|mallet_down|ring|ring_ready))$|^alan_lu_ring_/;
   S.romanceArt = function () {
     const E = window.Engine, R = S.CHARS.alan.frames.pairRunIn || {}, Q = S.CHARS.alan.frames.pairRun || {};
     if (!E.want || window.FAST) return;
@@ -725,7 +725,7 @@
       }, { zoom: [1.0, 1.1], pan: [[0.55, 0.55], [0.6, 0.5]], keep: true, over: skyOver('bunk') });
       await G.fade(true); G.endStill();
       } else { await G.fade(true); if (ze) ze.visible = false; await T(900); }
-      if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(['alan_jacket', 'alan_undress4', 'alan_dress1', 'alan_dress2', 'alan_dress3', 'alan_dress4', 'alan_dress_final', 'ze_shirtless', 'ze_dress', 'ze_suspenders'].map(k => 'spr:' + k));
+      if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(['alan_jacket', 'alan_undress4', 'alan_dress1', 'alan_dress2', 'alan_undress2a', 'alan_dress4', 'alan_dress_final', 'ze_shirtless', 'ze_dress', 'ze_suspenders'].map(k => 'spr:' + k));
       // apart again, putting themselves back together (Alan's washhouse frames, played backwards)
       p.x = home; p.dir = 'w'; p.pose = 'jacket'; p.pairWho = p.pairNpc = p.pairKey = null; // nothing on but the jacket held in front
       if (ze) { ze.visible = true; ze.pose = 'ze_shirtless'; ze.x = home - 165; } // (a step apart, so neither dresses in front of the other)
@@ -733,7 +733,7 @@
       await say('alan_rom_2');
       if (ze) ze.pose = 'ze_dress';
       // dressing again, the same frames as after the bath and upstairs: trunks, jeans, tee, jacket
-      const D = k => window.SPRITES['alan_dress' + k] ? 'alan_dress' + k : null;
+      const D = S.dressKey;
       p.pose = 'undress4'; await T(700);                                   // trunks back on
       if (D(1)) { p.pose = D(1); await T(700); }                           // jeans in hand
       if (D(2)) { p.pose = D(2); await T(800); }                           // hopping into them
@@ -743,7 +743,10 @@
       await say('ze_rom_3');
       if (ze) ze.pose = null; p.pose = null;
       await say('alan_rom_3', 'gag_ze', 'gag_alan_ze');
-      await T(600); await say('alan_rom_guilt'); // the trowel man deserves the truth
+      // what the night was for: saying it, he hears that it isn't fun he wants any more, it's somebody to tell, and who
+      await T(700); await say('alan_rom_tell', 'ze_rom_tell'); await T(300); await say('alan_rom_today', 'ze_rom_trowel', 'alan_rom_vasco');
+      await T(500); await say('ze_rom_other');
+      await T(700); await say('alan_rom_guilt'); // the trowel man deserves the truth
     });
   };
   S.ch4End = async function () {

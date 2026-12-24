@@ -42,6 +42,8 @@
   const CONTENT_KEY = 'drowned-bell-content';
   S.content = () => { try { return localStorage.getItem(CONTENT_KEY); } catch (e) { return null; } };
   S.setContent = v => { try { localStorage.setItem(CONTENT_KEY, v); } catch (e) { /* private mode: lasts this session */ } S._content = v; };
+  // his clothes going back on, stage by stage; 3 is the tee coming down with the jeans belted (alan_dress3 wore them too low)
+  S.dressKey = k => { const key = k === 3 ? 'alan_undress2a' : 'alan_dress' + k; return window.SPRITES[key] ? key : null; };
   S.discreet = () => (S.content() || S._content) === 'discreet';
 
   // ---------------------------------------------------------------- combined sprites (Alan with someone)

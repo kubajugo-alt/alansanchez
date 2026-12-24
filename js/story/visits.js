@@ -174,9 +174,9 @@
     const p = G.player, ready = ['cop_bed', 'guitar_floor'].includes(state) && window.SPRITES[state === 'cop_bed' ? 'cop_side1' : 'guitar_floor1'];
     visitor = ready ? state : (state === 'cop_bed' ? 'cop' : 'guitar');
     G.refreshNpcs(true);
-    const dress = k => { p.pose = window.SPRITES['alan_dress' + k] ? 'alan_dress' + k : null; };
+    const dress = k => { p.pose = S.dressKey(k); };
     p.x = 640; p.y = 650; p.dir = 'e'; dress(1); p.pairWho = p.pairNpc = p.pairKey = null; pairV = null;
-    if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(Object.keys(window.SPRITES).filter(k => /^alan_dress\d/.test(k) || (state === 'cop_bed' ? /^cop_(bed|side)\d?/ : /^guitar_floor/).test(k)).map(k => 'spr:' + k));
+    if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(Object.keys(window.SPRITES).filter(k => /^alan_(dress[124]|undress2a)$/.test(k) || (state === 'cop_bed' ? /^cop_(bed|side)\d?/ : /^guitar_floor/).test(k)).map(k => 'spr:' + k));
     await T(500); await G.fade(false); await T(900); // let the painting finish fading first
     if (state === 'guitar_floor' && S.duarteSong) await S.duarteSong(); // he plays Alan his song, all of it
     for (const [stage, ...lines] of beats) {
