@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-131; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-132; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2253,6 +2253,25 @@ The user approved the new scene from a video, and calls it the benchmark for eve
 - **Checked:** the whole scene filmed frame by frame; Celeste's flicker measure from +0.60 to below 0; validator 0 errors; unit 72/72 in both
   games; smoke `bath laundry celeste outlav`; in real time on a phone's memory budget (300 MB): no picture late, no errors,
   the most held 430 MB.
+
+### 132. The morning-after dressing as continuous movements; Zé's undressing (2026-12-24)
+
+First of the 19 scenes measured against the bath (131). The user approved it from a video.
+
+- **Alan** dresses the same way everywhere now: `S.dressing(side)` (`js/story/dressing.js`) gives `stand, jeans, tee, teeOn, jacket, done`
+  from the bath's runs, with 27 frames of him coming up from the floor with each garment (`alan_bt_up_t/s/j*`). Used after Teixeira and
+  Duarte (`visits.js`) and in Zé's cabin (`ch4.js`).
+- **Zé**: `S.zeRun(ze, 'un' | 'dr')` (`ch4.js`) plays `S.ZE_RUNS` (`js/story/zeruns.js`, generated): 84 frames off (braces down, bib folded,
+  sweater over the head, let fall, arms crossed) and 78 on, at 17 a second, sounds on frame numbers. The straps hang and his torso is
+  bare (`ze_bare`), as the user asked. The sweater he drops (`ze_heap.webp`, painted for the cabin's lamplight) is drawn by the
+  cabin from `S.zeHeap` until the night is over. In the morning he talks as `ze_dr00`, the sweater in his hand; he dresses beside Alan.
+- **The method.** Approved key pictures as start, middle and end references to an image-to-video model (one 8 s take, 192 frames, plain green
+  ground); key; one affine fit on the first and last picture; colour graded to `ze` and `ze_bare`; every second frame; the first and last
+  six frames melt into the standing sprites. A close-up of the face as reference makes the take zoom in; a reference with a grin or
+  without the moustache passes that on. "Eyes to the right" kept him looking at Alan.
+- **Checked:** both parts filmed frame by frame in the game with their voices, no jump between frames and no page errors; the heap keeps its
+  colour from the fall on; validator 0 errors; unit 72/72 in both games; smoke `copbed visitcop visitguitar romance`. Not measured on a phone's memory
+  budget. Not deployed.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

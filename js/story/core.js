@@ -265,7 +265,7 @@
       idle: 'ze', talk: ['ze_talk', 'ze_talk2'], walk: ['ze_walkA', 'ze', 'ze_walkB', 'ze'],
       poses: { burst: 'ze_burst', hammer: 'ze_hammer', toss: 'ze_toss', give: 'ze_give', // (the last four: listed so they load with the room)
         shove: 'ze_shove', brace: 'ze_brace', shout: 'ze_shout', // the cabin filling
-        ze_dress: 'ze_dress', ze_strip3: 'ze_strip3', ze_shirtless: 'ze_shirtless', ze_suspenders: 'ze_suspenders' },
+        ze_suspenders: 'ze_suspenders', ze_bare: 'ze_bare' }, // (the braces come off before the sweater does)
       sets: { calm: { idle: 'ze', talk: ['ze_talk'] }, // once he believes Alan
          panic: { idle: 'ze_brace', talk: ['ze_shout'] }, // shut in with the water rising
          sit: { idle: 'ze_sit', talk: ['ze_sit', 'ze_talk'] } } } },

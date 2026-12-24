@@ -308,6 +308,7 @@
       { img: 'cabin_nohammer', x: 8, y: 377, k: 0.5, when: () => mallet }, // the bench without the mallet, while it's in Alan's hands
       { img: 'cabin_hatch', x: 420, y: 64, k: 0.5, when: () => false }], // the hatch's two boards (drawn by S.drawHatchShut)
     animFg(g, t) {
+      if (S.zeHeap && S.zeHeap.im.complete) { const o = S.zeHeap; g.drawImage(o.im, o.x, o.y, o.w, o.h); } // his sweater where he let it fall (painted in this lamplight already)
       S.cabinSpill(g, t); // off the bunk into the cabin
       if (!S.strikeSettled()) S.drawStrike(g, t);
       S.drawWetDrips(g, t);
@@ -447,7 +448,7 @@
   // their clothes darkened up to where the water came, and dripping (E.skinTint, js/engine/actor.js: a painting is
   // changed before it is lit); not on the paintings of them undressed, or together
   let wetTo = { alan: 0, ze: 0 }, wetK = { alan: 0, ze: 0 }, wetVer = 2e9;
-  const BARE = /undress|dress(\d|_final)|jacket|shirtless|strip|pair|ze_dress|suspenders/, wetCv = new WeakMap();
+  const BARE = /undress|dress(\d|_final)|jacket|shirtless|strip|pair|ze_dress|ze_b(are|races)|ze_(un|dr)\d|suspenders/, wetCv = new WeakMap();
   S.soak = v => { wetTo = { alan: v, ze: v }; };
   S.dryOff = () => { wetTo = { alan: 0, ze: 0 }; };
   function wetTint(actor, key, im) {
@@ -659,12 +660,24 @@
     await say('alan_sardine', 'ze_river', 'ze_river_2', 'alan_river_2');
   };
   // Zé and Alan: one quick, fierce moment in the lantern light, then back to the night's business
+  // Zé out of his sweater ('un') or back into it ('dr'), one movement each (js/story/zeruns.js), its sounds on its frames;
+  // the sweater he drops stays on the boards (S.zeHeap, drawn by the cabin) when he moves on
+  S.zeRun = async function (ze, k) {
+    const R = S.ZE_RUNS, T = ms => G.wait(window.FAST ? 20 : Math.max(0, ms)), now = () => performance.now(), fr = ze.c.frames, set = ze.set && fr.sets && fr.sets[ze.set], Fz = set && set.poses ? set : fr, id = 'zr_' + k;
+    if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(R[k].map(f => 'spr:' + f));
+    Fz.poses = Object.assign({}, Fz.poses, { [id]: { frames: R[k], fps: R.fps } });
+    const heap = new Image(); if (k === 'un') heap.src = 'art/sprites/ze_heap.webp';
+    ze.pose = id; const t0 = now();
+    for (const [s, v, n] of R.snd[k]) { await T(t0 + n * 1000 / R.fps - now()); sfx(s, v); }
+    await T(t0 + R[k].length * 1000 / R.fps - now());
+    if (k === 'un') { const H = R.heap, q = ze.height() / H.h; S.zeHeap = { im: heap, x: ze.x + H.dx * q, y: ze.y + H.dy * q, w: H.w * q, h: H.hh * q }; }
+  };
   S.romance = async function () {
     if (F().ze_romance) return;
     F().ze_romance = true;
     const ze = G.npc('ze'), p = G.player, E = window.Engine;
     const T = ms => G.wait(window.FAST ? 20 : ms);
-    const zeArt = E.ensure && !window.FAST ? E.ensure(['ze_dress', 'ze_strip3', 'ze_shirtless', 'ze_suspenders'].filter(k => window.SPRITES[k]).map(k => 'spr:' + k)) : null;
+    const zeArt = E.ensure && !window.FAST ? E.ensure(S.ZE_RUNS.un.concat('ze_bare').map(k => 'spr:' + k)) : null;
     S.romanceArt(); S.dryOff(); // (the wet goes out of their clothes before any of the paintings that follow)
     await G.busy(async () => {
       if (ze) { ze.pose = null; await p.walkTo(ze.x + 120, ze.y); p.dir = 'w'; ze.dir = 'e'; }
@@ -672,12 +685,8 @@
       // the sweater comes off over his head
       if (ze) {
         await zeArt;
-        ze.pose = 'ze_dress';
-        await T(800);
-        ze.pose = 'ze_strip3';
-        sfx('sheet_slap', 0.25);
-        await T(900);
-        ze.pose = 'ze_shirtless';
+        await S.zeRun(ze, 'un'); // the braces first, or it can't come off
+        ze.pose = 'ze_bare';
       }
       // he's already half in love with someone else: he says so, Zé leaves him the door, and Alan chooses
       await G.wait(window.FAST ? 20 : 700);
@@ -707,23 +716,18 @@
       }, { zoom: [1.0, 1.1], pan: [[0.55, 0.52], [0.43, 0.42]], keep: true });
       await G.fade(true); G.endStill();
       } else { await G.fade(true); if (ze) ze.visible = false; await T(900); }
-      if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(['alan_jacket', 'alan_undress4', 'alan_dress1', 'alan_dress2', 'alan_undress2a', 'alan_dress4', 'alan_dress_final', 'ze_shirtless', 'ze_dress', 'ze_suspenders'].map(k => 'spr:' + k));
-      // apart again, putting themselves back together (Alan's washhouse frames, played backwards)
-      p.x = home; p.dir = 'w'; p.pose = 'jacket'; p.pairWho = p.pairNpc = p.pairKey = null; // nothing on but the jacket held in front
-      if (ze) { ze.visible = true; ze.pose = 'ze_shirtless'; ze.x = home - 165; } // (a step apart, so neither dresses in front of the other)
+      if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(S.ZE_RUNS.dr.map(k => 'spr:' + k));
+      // apart again, putting themselves back together: Alan as after the bath (js/story/dressing.js), Zé a little behind him
+      const D = S.dressing('w');
+      p.x = home + 60; p.dir = 'w'; p.pairWho = p.pairNpc = p.pairKey = null; await D.stand();
+      if (ze) { ze.visible = true; ze.pose = 'ze_dr00'; ze.x = home - 230; S.zeHeap = null; }  // (across the clothes on the floor from him, his sweater in his hand again)
       await T(500); await G.fade(false);
       await say('alan_rom_2');
-      if (ze) ze.pose = 'ze_dress';
-      // dressing again, the same frames as after the bath and upstairs: trunks, jeans, tee, jacket
-      const D = S.dressKey;
-      p.pose = 'undress4'; await T(700);                                   // trunks back on
-      if (D(1)) { p.pose = D(1); await T(700); }                           // jeans in hand
-      if (D(2)) { p.pose = D(2); await T(800); }                           // hopping into them
-      p.pose = D(3) || 'undress2'; await T(800);                           // the tee coming down
-      p.pose = D(4) || 'undress1'; if (ze) ze.pose = 'ze_suspenders'; await T(800); // jacket back on
-      p.pose = 'button'; // (settling the jacket on his shoulders: he wears a T-shirt, there is nothing to button)
-      await say('ze_rom_3');
-      if (ze) ze.pose = null; p.pose = null;
+      await Promise.all([D.jeans(true), T(1700).then(() => say('ze_rom_3'))]);
+      // his sweater while Alan does the T-shirt and the jacket: over the head, down, braces up
+      const his = ze ? T(450).then(() => S.zeRun(ze, 'dr')) : null;
+      await D.teeOn(); await D.jacket(); await his; D.done();
+      if (ze) ze.pose = null;
       await say('alan_rom_3', 'gag_ze', 'gag_alan_ze');
       // what the night was for: saying it, he hears that it isn't fun he wants any more, it's somebody to tell, and who
       await T(700); await say('alan_rom_tell', 'ze_rom_tell'); await T(300); await say('alan_rom_today', 'ze_rom_trowel', 'alan_rom_vasco');

@@ -174,18 +174,17 @@
     const p = G.player, ready = ['cop_bed', 'guitar_floor'].includes(state) && window.SPRITES[state === 'cop_bed' ? 'cop_side1' : 'guitar_floor1'];
     visitor = ready ? state : (state === 'cop_bed' ? 'cop' : 'guitar');
     G.refreshNpcs(true);
-    const dress = k => { p.pose = S.dressKey(k); };
-    p.x = 640; p.y = 650; p.dir = 'e'; dress(1); p.pairWho = p.pairNpc = p.pairKey = null; pairV = null;
-    if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(Object.keys(window.SPRITES).filter(k => /^alan_(dress[124]|undress2a)$/.test(k) || (state === 'cop_bed' ? /^cop_(bed|side)\d?/ : /^guitar_floor/).test(k)).map(k => 'spr:' + k));
+    const D = S.dressing('e');
+    p.x = state === 'cop_bed' ? 640 : 608; p.y = 650; await D.stand(); p.pairWho = p.pairNpc = p.pairKey = null; pairV = null;
+    if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(Object.keys(window.SPRITES).filter(k => (state === 'cop_bed' ? /^cop_(bed|side)\d?/ : /^guitar_floor/).test(k)).map(k => 'spr:' + k));
     await T(500); await G.fade(false); await T(900); // let the painting finish fading first
     if (state === 'guitar_floor' && S.duarteSong) await S.duarteSong(); // he plays Alan his song, all of it
     for (const [stage, ...lines] of beats) {
       if (typeof stage === 'function') { await stage(); continue; }
-      // he dresses while they talk: the stage comes a quarter of the way into its first line
-      const move = async () => { dress(stage); if (stage === 2) for (let i = 0; i < 4; i++) { p.x -= 5; await T(140); } };
-      if (lines.length) await along(lines, 0.25, move); else { await move(); await T(500); }
+      // he dresses while the other one talks ('jeans', 'tee' or 'jacket', from early in the line), and looks up to say his own
+      if (!stage) await say(...lines); else if (lines.length) await along(lines, 0.12, () => D[stage]()); else await D[stage]();
     }
-    await T(300); p.pose = null;
+    await T(300); D.done();
     p.dir = 'w'; await along2(p, [[500, 700], [110, 712], [-110, 718]]); // out past the bookshelf and out of the room...
     p.visible = false; sfx('stairs', 0.6);  // ...then down the stairs
     if (coda) { await T(500); await say(coda); } // whoever is left behind gets the last word
@@ -219,11 +218,11 @@
 
   // in bed afterwards, cuffed to the headboard, while Alan dresses (also the ?scene=copbed preview)
   const copAfter = () => afterwards('cop_bed', [
-    [1, 'phone_key_1', 'alan_key_1'],           // the key turns up in his hat
-    [2, 'teixeira_shift'],                       // (phone_key_2/3, alan_key_2/3 no longer play)
-    [3, 'alan_persuasive', 'teixeira_keep'],     // ...and the key stays in Alan's pocket
-    [() => say('ines_cuff', 'alan_cuff_5')],      // the station is asking after its officer
-    [4, 'alan_after_1', 'teixeira_ten'],          // "Ten minutes. Don't go anywhere, Officer." / "Then I'm calling for backup."
+    [null, 'phone_key_1', 'alan_key_1'],           // the key turns up in his hat
+    ['jeans', 'teixeira_shift'], [null, 'alan_persuasive'], // (phone_key_2/3, alan_key_2/3 no longer play)
+    ['tee', 'teixeira_keep'],                     // ...and the key stays in Alan's pocket
+    ['jacket', 'ines_cuff'], [null, 'alan_cuff_5'],     // the station is asking after its officer
+    [null, 'alan_after_1', 'teixeira_ten'],          // "Ten minutes. Don't go anywhere, Officer." / "Then I'm calling for backup."
   ], 'phone_after_2', async () => { if (S.inesKey) await S.inesKey(); await S.teixeiraKey(); });
   S.copAfter = () => G.busy(copAfter);
 
@@ -424,7 +423,7 @@
       }
       await G.fade(true); G.endStill();
       await afterwards('guitar_floor', [
-        [1, S.DUARTE_NEW ? 'guitar_room_3r' : 'guitar_room_3'], [2], [3, S.DUARTE_NEW ? 'alan_room_guitar_2r' : 'alan_room_guitar_2'], [4],
+        ['jeans', S.DUARTE_NEW ? 'guitar_room_3r' : 'guitar_room_3'], [null, S.DUARTE_NEW ? 'alan_room_guitar_2r' : 'alan_room_guitar_2'], ['teeOn'], ['jacket'],
         // at the door: the song, written out (a keepsake)
         [async () => { await say('duarte_lyrics', 'alan_lyrics', 'duarte_lyrics2'); if (!G.has('lyrics_sheet')) { give('lyrics_sheet'); }
           await say('duarte_sino_1', 'alan_sino_why', 'duarte_sino_2'); if (!G.has('sino_sheet')) { give('sino_sheet'); } }],
