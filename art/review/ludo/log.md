@@ -319,3 +319,4 @@
 | 2026-12-23 16:43 | improve | hydra | file:cards_turn_to_listen_a -> file:cards_turn_to_listen_b | improve | art/review/ludo/cards_turn_to_listen/ | 3 |
 | 2026-12-23 23:45 | hydra | hydra | file:rui_side_walk_a | heavy tired man walks slowly in place, steady even steps, seen from the side, coffee cup held steady in front of him, other arm swinging a little | art/review/ludo/rui_side_walk/ | 9 |
 | 2026-12-23 23:46 | improve | hydra | file:rui_side_walk_a | improve | art/review/ludo/rui_side_walk/ | 3 |
+| 2026-12-24 11:03 | hydra | hydra | alan_bn_walk | Walks steadily in place at an easy pace, seen from behind at the same angle, legs and arms alternating, looking back over his shoulder with a grin | art/review/ludo/bn_trunks_walk/ | 9 |
