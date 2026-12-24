@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-140; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-141; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2358,6 +2358,11 @@ Duarte playing 65 to 13, his guitar 15.5 to 0; chest in a pair 0 to 11.
 - **After adding or redrawing sprites**: `scripts/breath/run.sh 1 <address>` (2 for Game II), about six minutes. A painting it does not know moves at half strength, a pair not at all.
 - Left: kissing faces are held still; a guitar still shifts a little between its painted frames; a bare-chested man on the floor moves almost only his head; with Light effects or on a slow device figures stand still.
 - Checked: every room of both games and a walk, a pair and a run in each, no errors; 24 lines of lip-sync; 11 smoke scenes with 139 in; validators, unit (both games). Not tried on a phone. Not deployed.
+
+### 141. Deployed: entries 135-140 (2026-12-24, the user: "Ok then I like the game to go live")
+
+Game I from a clean export of `66ed675c`, on the user's word. Netlify `6b2d939dd90242414e68b97d`. Before, on the export: six smoke scenes, lip-sync on 62 lines (0 bad). After: `offline.json`, all code and 100-odd
+pictures and sounds byte-identical, `.env` 404, live smoke on three scenes. Not in it: the moving details (`life.js`), not yet shown to the user. Game II not deployed. No full playthrough.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
