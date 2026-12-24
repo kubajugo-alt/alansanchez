@@ -2359,3 +2359,6 @@ the Sea, one glimpse only, no line gives it a voice; the Sea is never funny.
    mesh warp, no frame of the last room's painting on entering another (`parallax.js`, `render.js`), a small target that takes the item in hand wins over the player
    (`input.js`), "Visual effects", "Music" and "Voices" say On, Off, Full or Light in the menu (`saves.js`), a song says it can be ended with a click (`speech.js`).
    Later the same day, again from Game I (its entry 120): whatever takes the item in hand wins over the player standing in front of it, however big it is (`input.js`). Not deployed here.
+   24 December, again from Game I (its entry 123): the last click during a line is kept, busy and skip cursors, the bag shut during scenes and worked by keys (`input.js`, `inventory.js`), "Text: Large" enlarges
+   documents and a page that scrolls says so (`stills.js`, `style.css`), corner buttons and menu on phones (`style.css`), calmer talk poses only where `TALK_CALM` is set (Game II sets it nowhere), a cut instead of a doubled
+   figure on Light (`actor.js`). Checked here: documents at both sizes, 30 smoke scenes and the new game, unit 72/72, validator 0 errors. Not deployed.

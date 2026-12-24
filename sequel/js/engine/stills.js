@@ -106,6 +106,12 @@
     return new Promise(resolve => {
       let i = 0; E.busy++;
       const page = closeEl.querySelector('.page'), prev = closeEl.querySelector('.prev'), next = closeEl.querySelector('.next');
+      // a page longer than its paper (Text: Large) scrolls: wheel, finger, up and down keys, or the mark at its foot
+      let more = closeEl.querySelector('.more');
+      if (!more) { more = document.createElement('button'); more.className = 'more off'; more.textContent = '\u25be'; more.title = 'More below'; closeEl.appendChild(more); }
+      const markMore = () => more.classList.toggle('off', page.scrollHeight - page.clientHeight - page.scrollTop < 6 || getComputedStyle(page).overflowY !== 'auto');
+      more.onclick = ev => { ev.stopPropagation(); page.scrollTop += page.clientHeight * 0.7; };
+      page.onscroll = markMore;
       const show = () => {
         const p = pages[i];
         page.className = 'page ' + (p.cls || '');
@@ -119,6 +125,7 @@
           page.appendChild(c);
           p.canvas.draw(c);
         }
+        page.scrollTop = 0; setTimeout(markMore, 0); // (after the page's own drawing)
         if (p.mount) p.mount(page, show);   // an interactive page (the notebook's puzzles, js/story/puzzles.js): wire it up, redraw with show()
         prev.style.visibility = i > 0 ? 'visible' : 'hidden';
         next.style.visibility = i < pages.length - 1 ? 'visible' : 'hidden';

@@ -69,7 +69,7 @@
   S.readTideCard = async function (quiet) {
     const rows = S.tideRows().map((r, i) => `<tr><th>${i + 1}</th>${tideCells(r, i, F().ze_believes)}</tr>`).join('');
     await G.closeup([{ img: PAPER, cls: '', html: `<h3 style="font-family:'IM Fell English',serif">Viragens da maré</h3><table class="doc-table"><tr><th>dia</th><th colspan="4">turnings</th></tr>${rows}</table>
-      <p class="doc-hand" style="margin-top:0.8em">The river keeps strange hours in fog. — F.</p>` }]);
+      <p class="doc-hand" style="margin-top:0.8em">The river keeps strange hours in fog. —&nbsp;F.</p>` }]);
     if (!quiet && !F().tidecard_looked) { F().tidecard_looked = true; await say('alan_look_tidecard'); }
   };
 
@@ -117,9 +117,13 @@
   // Amália's fado as Duarte wrote it out: in Portuguese, and in English for the foreigner
   S.LYRICS_PT = `<h3 style="font-family:'Homemade Apple',cursive;font-size:1.05em;margin:0 0 .4em">O Sino Afogado</h3><p style="margin:0 0 .55em">Nove dias jaz a névoa<br>sobre o rio, sobre o cais;<br>nove noites dorme o bronze<br>onde não o ouvem mais.</p><p style="margin:0 0 .55em">Os fundidores, por medo,<br>cortaram-lhe a língua um dia,<br>e ataram-no com o sangue<br>que nas veias lhes corria.</p><p style="margin:0 0 .55em">Ai, meu amor de fundidor,<br>não me fales do teu sino;<br>que eu já sei que o mar é longo<br>e o teu sangue é teu destino.</p><p style="margin:0 0 .55em">Onde o Carmo reza sem tecto,<br>a pedra chora sal frio;<br>vira as letras sete vezes,<br>filho do bronze e do rio.</p><p style="margin:0 0 .55em">Se o medo te prender, amor,<br>como prendeu quem o fez,<br>o mar espera, o mar é longo:<br>toca-o ao contrário, de vez.</p><p style="margin:0 0 .55em">Ai, meu amor de fundidor,<br>não me fales do teu sino;<br>que eu já sei que o mar é longo<br>e o teu sangue é teu destino.</p>`;
   S.LYRICS_EN = `<h3 style="font-family:'Homemade Apple',cursive;font-size:1.05em;margin:0 0 .4em">The Drowned Bell</h3><p style="margin:0 0 .55em">Nine days the fog lies<br>over the river, over the quay;<br>nine nights the bronze sleeps<br>where no one hears it any more.</p><p style="margin:0 0 .55em">The founders, out of fear,<br>cut out its tongue one day,<br>and bound it with the blood<br>that ran in their veins.</p><p style="margin:0 0 .55em">Oh, my bell-founder love,<br>don't speak to me of your bell;<br>for I know the sea is long,<br>and your blood is your fate.</p><p style="margin:0 0 .55em">Where the Carmo prays without a roof,<br>the stone weeps cold salt;<br>turn the letters seven times,<br>son of the bronze and the river.</p><p style="margin:0 0 .55em">If fear holds you, love,<br>as it held those who made it,<br>the sea waits, the sea is long:<br>ring it backward, once and for all.</p><p style="margin:0 0 .55em">Oh, my bell-founder love,<br>don't speak to me of your bell;<br>for I know the sea is long,<br>and your blood is your fate.</p>`;
-  const song = (html, size = '0.62em;line-height:1.45', end = '') => ({ img: PAPER, cls: 'doc-hand', html: `<div style="font-size:${size}">${html}${end}</div>` });
+  const song = html => ({ img: PAPER, cls: 'doc-hand', html: `<div style="font-size:.92em;line-height:1.55">${html}</div>` });
+  // a sheet's verses, n to a page and never one alone on the last (a whole song on one page was too small to read); end: signed at the foot of the last
+  const songPages = (title, ps, n, end = '') => ps.reduce((out, v, i) => { if (i % n === 0 && !(i && i === ps.length - 1)) out.push([]); out[out.length - 1].push(v); return out; }, [])
+    .map((l, i, all) => song((i ? '' : `<h3 style="font-family:'Homemade Apple',cursive;font-size:1.05em;margin:0 0 .4em">${title}</h3>`) + l.join('') + (i === all.length - 1 ? end : '')));
+  const split = html => songSplit(html).slice(1), titleOf = html => html.match(/<h3[^>]*>(.*?)<\/h3>/)[1], songSplit = html => html.split(/(?=<p )/);
   const D = '<p style="text-align:right;margin-top:.6em">D.</p>';
-  S.readSino = () => G.closeup([song(S.LYRICS_PT), song(S.LYRICS_EN, undefined, D)]);
+  S.readSino = () => G.closeup([S.LYRICS_PT, S.LYRICS_EN].flatMap((h, i) => songPages(titleOf(h), split(h), 4, i ? D : '')));
   // and his own song, "Rima para Livreiro": the words he sings in Alan's room, the English from its captions (S.RIMA_LYRICS)
   S.RIMA_PT = [
     'Na loja onde a porta tem sino,|mora um rapaz que se esconde em papel.|Arruma os romances, mas foge ao destino|e guarda o coração num livro de cordel.',
@@ -130,11 +134,11 @@
     'Ai, meu lindo livreiro, já não digas que não há:|a rima era inteiro, e inteiro fico cá.|Fecha a loja devagar, deixa o sino por tocar,|que eu não vim comprar um livro: vim ensinar-te a ficar.',
     'Rima para livreiro? Há sempre.|É só continuar a procurar.',
   ];
-  const verses = (title, list) => `<h3 style="font-family:'Homemade Apple',cursive;font-size:1.05em;margin:0 0 .4em">${title}</h3>` + list.map(v => `<p style="margin:0 0 .55em">${v.replace(/\|/g, '<br>')}</p>`).join('');
+  const verses = list => list.map(v => `<p style="margin:0 0 .55em">${v.split('|').map(x => `<span style="display:block;padding-left:1.2em;text-indent:-1.2em">${x}</span>`).join('')}</p>`);
   S.readLyrics = () => {
     const en = S.RIMA_LYRICS.map(l => l[1]).filter(Boolean), of = [4, 4, 4, 4, 4, 5, 2]; let n = 0;
-    const EN = of.map(k => en.slice(n, n += k).join('|')), size = '0.54em;line-height:1.42';
-    return G.closeup([song(verses('Rima para Livreiro', S.RIMA_PT), size), song(verses('A Rhyme for a Bookseller', EN), size, D)]);
+    const EN = of.map(k => en.slice(n, n += k).join('|'));
+    return G.closeup([...songPages('Rima para Livreiro', verses(S.RIMA_PT), 2), ...songPages('A Rhyme for a Bookseller', verses(EN), 2, D)]);
   };
   // the Diário de Notícias: weather, football, and a week of tides. The fog came on the night of Monday 6 November
   // 1995 (Novel I), so day 1 is Tuesday 7 and today, the ninth day, is Wednesday 15 (the tenth dawn is Thursday 16)

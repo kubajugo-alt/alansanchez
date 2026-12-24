@@ -484,6 +484,7 @@
       // board: sitting on the edge, then out over the rim, then down): his seat on the rim's top, legs over the front
       S.bathTowelTaken = true; // the towel is off the tank's corner from here
       swimmer = null; p.sink = 0; onTank = true; p.h = SEAT.h; p.x = SEAT.x; p.y = SEAT.y; p.dir = 'e'; p.pose = 'alan_bn_sit'; // (painted facing left)
+      p.cur = p.prev = null; // (a cut in the dark: the last painting hung from the rim, this one sits on it)
       await G.fade(false);
       await T(900);
       // out over the rim by the corner, then down off it (drawn just in front of the tank)

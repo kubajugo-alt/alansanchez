@@ -16,17 +16,20 @@
     if (!silent) { Sound.sfx(ITEM_SFX[id] || 'pickup', 0.8); flashInv(); }
   }
   function takeItem(id) { E.state.inv = E.state.inv.filter(i => i !== id); if (E.selItem === id) E.selItem = null; renderInv(); }
-  function flashInv() {
-    invBar.classList.add('show', 'flash');
-    setTimeout(() => invBar.classList.remove('flash'), 900);
-    setTimeout(() => { if (!E.invHover && !E.selItem) invBar.classList.remove('show'); }, 1800);
+  let flashT1 = null, flashT2 = null;
+  function flashInv() { // (giving: seen even while a line is up; the bag is otherwise shut then, input.js)
+    invBar.classList.add('show', 'flash', 'giving'); clearTimeout(flashT1); clearTimeout(flashT2);
+    flashT1 = setTimeout(() => invBar.classList.remove('flash'), 900);
+    flashT2 = setTimeout(() => { invBar.classList.remove('giving'); if (wrap.classList.contains('staged') || (!E.invHover && !E.selItem)) invBar.classList.remove('show'); }, 1800);
   }
   function itemName(id) { const it = ITEMS[id]; return typeof it.name === 'function' ? it.name() : it.name; }
   function renderInv() {
+    const held = document.activeElement && invEl.contains(document.activeElement) && document.activeElement.dataset.id; // (the slot the keyboard is on)
     invEl.innerHTML = '';
     E.state.inv.forEach(id => {
       const slot = document.createElement('div');
       slot.className = 'slot' + (E.selItem === id ? ' selected' : '');
+      slot.dataset.id = id; slot.tabIndex = -1; slot.setAttribute('role', 'button'); slot.setAttribute('aria-label', itemName(id)); // (the arrow keys: input.js)
       const c = document.createElement('canvas'); c.width = 96; c.height = 96;
       c.getContext('2d').drawImage(iconFor(id), 0, 0, 96, 96);
       slot.appendChild(c);
@@ -41,6 +44,7 @@
       slot.onmouseenter = () => { if (!E.busy) E.showHoverText(E.selItem && E.selItem !== id ? `Use ${itemName(E.selItem)} with ${itemName(id)}` : itemName(id), slot); };
       slot.onmouseleave = () => E.hideHover();
       invEl.appendChild(slot);
+      if (held === id) slot.focus({ preventScroll: true });
     });
     updateCursor();
     const nb = $('#nb-btn'); if (nb) nb.classList.toggle('hidden', !E.state.inv.includes('notebook'));
@@ -56,7 +60,9 @@
     E.busy++; try { await E.runHandler(ITEMS[id].inspect ? ITEMS[id].look : ITEMS[id].read || ITEMS[id].look); } finally { E.busy--; E.updateHover(); }
   }
   async function lookItem(id) {
+    const room = E.room;
     E.busy++; try { await E.runHandler(ITEMS[id].look); } finally { E.busy--; }
+    if (E.room === room && !E.cutscene && !E.busy) E.bagBack();
   }
   function clickItem(id) {
     if (E.busy) return;

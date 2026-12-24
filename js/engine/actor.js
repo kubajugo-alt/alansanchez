@@ -573,6 +573,7 @@
       } finally { this.x = x; this.y = y; }
     }
     drawBody() {
+      this.drawnAt = this.posNow; this.posNow = [this.x, this.y, this.height()]; // (where the last drawing had him)
       let key = this.frameKey();
       if (key.startsWith('rig:')) E.rigDraw(this);
       let sp = E.SPRITES[key];
@@ -623,6 +624,10 @@
         const mid = !run && this.prev && this.fadeT > 0 && this.fadeT / (this.fadeDur || XFADE) > 0.5;
         if (!mid) this.prevFlip = this.curFlip != null ? this.curFlip : flipped; // the outgoing frame keeps the facing it was drawn with
         this.prev = this.cur && (!inCycle || stepX) ? (mid ? this.prev : this.cur) : null;
+        // a scene that dissolves every change (crossFadeAll), without the mesh warp, and he is set down somewhere else as the
+        // painting changes (off a rim onto the floor): a straight cut, or the old painting hangs beside the new one
+        const was = this.drawnAt;
+        if (this.prev && this.xfAll > 0 && was && !this.walking && !canMorph() && (Math.hypot(this.x - was[0], this.y - was[1]) > 6 || Math.abs(this.height() / was[2] - 1) > 0.04)) this.prev = null;
         // a mouth or gesture change while speaking is a clean frame swap, never a mesh morph
         const tf = this.talking && !this.walking && !this.pose ? arr(F.talk).concat(arr(F.idle).flat()) : null;
         const talkSwap = !!(tf && tf.includes(key) && tf.includes(this.prev));

@@ -52,9 +52,9 @@ t = cut(T, ts * 2, ts * 2); s = cut(S, kx * 2, ky * 2)
 f = lambda x, y, b, a, c: ((x - b[0]) * a * 2, (y - b[1]) * c * 2)
 tf = [(*f(537, 1000, T, ts, ts), 34, 9, 1), (*f(908, 1000, T, ts, ts), 34, 9, 1), (*f(575, 872, T, ts, ts), 26, 7, .8), (*f(870, 872, T, ts, ts), 26, 7, .8), (*f(715, 945, T, ts, ts), 190, 40, .6)]
 sf = [(*f(x, y, S, kx, ky), 18, 6, 1) for x, y in ((1524, 912), (1710, 955), (1808, 902), (1625, 862))] + [(*f(1667, 908, S, kx, ky), 78, 24, .6)]
-NL, NR = (0.15, 0.16, 0.24), (0.25, 0.21, 0.25)
+NL, NR = (0.27, 0.27, 0.37), (0.50, 0.38, 0.36) # (brighter than the room's own dark: the narrator talks about it, so it has to be seen)
 save('tav_table_night', lit(t, NL, NR, 0.4), tf, 24, 0.75)
-save('tav_stool_night', lit(s, (0.23, 0.21, 0.27), (0.33, 0.25, 0.25), 0.35), sf, 24, 0.75)
+save('tav_stool_night', lit(s, (0.33, 0.29, 0.34), (0.52, 0.38, 0.35), 0.35), sf, 24, 0.75)
 save('tav_stool', lit(s, (0.66, 0.54, 0.44), (0.72, 0.58, 0.46)), sf, 24, 0.55)
 # in the shop he sits the other way round, at 0.64 of his painting (866, 684)
 hx, hy = 0.56 * 0.64, 0.48 * 0.64

@@ -58,7 +58,7 @@
 
   const ines = () => { const a = G.npc('ines'); return a && a.visible && G.room === S.ROOMS.shop ? a : null; };
   const quiet = () => !G.isBusy && !G.cutscene && !document.querySelector('#dialog.open');
-  let job = null, phase = 'rest', until = 0, lastJob = null, swapAt = 0, frame = 0;
+  let job = null, phase = 'rest', until = 0, lastJob = null, swapAt = 0, frame = 0, errand = null;
   const end = a => {
     if (a && a.pose && String(a.pose).startsWith('act_')) a.pose = null;
     job = null;
@@ -88,7 +88,7 @@
     if (window.FAST || !JOBS.length) return;
     const a = ines(); if (!a) { job = null; phase = 'rest'; return; }
     if (a.set || (a.pose && !String(a.pose).startsWith('act_'))) return;   // a scene has her
-    if (!quiet() || a.talking || a.engaged) { if (a.walking) a.stop(); if (job) end(a); return; }  // something's happening: drop it, look up
+    if (!quiet() || a.talking || a.engaged) { if (a.walking && a.resolve === errand) a.stop(); if (job) end(a); return; }  // something's happening: drop it, look up (a walk the scene asked for goes on)
     const now = performance.now();
     if (phase === 'rest' && now > until) {
       const p = G.player, clear = j => Math.hypot(j.at[0] - p.x, (j.at[1] - p.y) * 1.5) > 150; // not where Alan stands: she'd work behind him
@@ -96,7 +96,7 @@
       job = pool[Math.floor(Math.random() * pool.length)]; lastJob = job;
       phase = 'walk'; a.pose = null; a.walkTo(job.at[0], job.at[1]).then(() => {
         if (job && phase === 'walk') { phase = 'work'; a.dir = job.dir; until = performance.now() + 7000 + Math.random() * 7000; swapAt = 0; }
-      });
+      }); errand = a.resolve;
     } else if (phase === 'work') {
       if (job.k === 'kettle' && PUT && !bookDown) {
         a.pose = 'act_kettle_put';

@@ -572,6 +572,7 @@
     const f = F(), ines = G.npc('ines'), p = G.player;
     if (f.sino_talk || !f.heard_song || !f.decoded || !f.founder_order || !ines || !ines.visible) return;
     f.sino_talk = true;
+    if (!window.FAST && Math.abs(ines.x - p.x) < 130) { const x = ines.x > p.x + 20 && p.x < 700 ? p.x + 170 : p.x - 170; await ines.walkTo(...window.Engine.clampToPoly(x, 610, G.room.walk)); } // (out from behind him)
     p.dir = ines.x < p.x ? 'w' : 'e';
     if (stool) await say('alan_rima_bed', 'ines_rima_bed');
     if (!window.FAST) await S.readSino();

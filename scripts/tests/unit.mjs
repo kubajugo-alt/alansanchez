@@ -21,7 +21,7 @@ const ctx2d = new Proxy(function () {}, {
 });
 function el(tag) {
   const e = {
-    tagName: tag || 'div', children: [], width: 0, height: 0, textContent: '', disabled: false, value: '', title: '', offsetParent: {}, _html: '',
+    tagName: tag || 'div', children: [], width: 0, height: 0, textContent: '', disabled: false, value: '', title: '', offsetParent: {}, dataset: {}, tabIndex: 0, _html: '',
     style: new Proxy({}, { get: (t, k) => k === 'setProperty' ? (() => {}) : (t[k] || ''), set: (t, k, v) => { t[k] = v; return true; } }),
     classList: { s: new Set(), add(...a) { a.forEach(x => this.s.add(x)); }, remove(...a) { a.forEach(x => this.s.delete(x)); }, contains(c) { return this.s.has(c); },
       toggle(c, on) { if (on === undefined) on = !this.s.has(c); if (on) this.s.add(c); else this.s.delete(c); return on; } },

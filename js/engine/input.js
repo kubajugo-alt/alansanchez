@@ -10,8 +10,44 @@
   // bottom edge, like the antiques shop's door, stays clickable with the bar open)
   E.invEl.addEventListener('mouseenter', () => { E.invHover = true; invBar.classList.add('show'); });
   E.invEl.addEventListener('mouseleave', () => { E.invHover = false; if (!E.selItem) invBar.classList.remove('show'); });
-  $('#bag').addEventListener('click', e => { e.stopPropagation(); invBar.classList.toggle('show'); });
+  $('#bag').addEventListener('click', e => { e.stopPropagation(); if (!staged) invBar.classList.toggle('show'); });
   $('#nb-btn').addEventListener('click', e => { e.stopPropagation(); E.readItem('notebook'); });
+
+  // ---------------------------------------------------------------- while the player can't act
+  // staged: a line, a scene, a painting or a choice is up. The bag shuts and the hover name goes (the wrap's `staged` class;
+  // an item just given still shows), and the bottom edge opens the bag again only once the pointer has been seen above it:
+  // left where the last choice was clicked, it doesn't.
+  // Where a click goes meanwhile: with a line up it moves the line on; anywhere else in the locked stretches (the gaps
+  // between lines, Alan's walk to a thing) the last one is kept, and carried out if the game is free within KEEP_MS.
+  const KEEP_MS = 1000;
+  let staged = false, bagWait = false, keptClick = null, skipClick = null, lockAt = 0, lockCls = '';
+  function shutBag() {
+    invBar.classList.remove('show');
+    if (E.invEl.contains(document.activeElement)) document.activeElement.blur();
+  }
+  const skipLineAt = e => { skipClick = { x: e.clientX, y: e.clientY, at: performance.now() }; E.skipFn(); };
+  function keepClick(e, look) {
+    if (!E.room || E.cutscene || E.still || E.dialogResolve) return;
+    const now = performance.now(), s = skipClick;
+    if (s && now - s.at < 400 && Math.hypot(e.clientX - s.x, e.clientY - s.y) < 14) return; // (the second half of a double-click on a line)
+    keptClick = { clientX: e.clientX, clientY: e.clientY, look, at: now, room: E.room.id };
+  }
+  // once a frame (render.js)
+  function inputTick() {
+    const now = performance.now(), s = !!(E.speaking || E.cutscene || E.still || E.dialogResolve);
+    if (s !== staged) {
+      staged = s; wrap.classList.toggle('staged', s);
+      if (s) { bagWait = true; shutBag(); hideHover(); }
+    }
+    if (!E.busy || E.dialogResolve) lockAt = 0; else if (!lockAt) lockAt = now;
+    const cls = E.dialogResolve ? '' : E.skipFn ? 'c-skip' : lockAt && now - lockAt > 250 ? 'c-busy' : '';
+    if (cls !== lockCls) { lockCls = cls; if (cls) canvas.className = cls; else updateHover(); }
+    if (keptClick) {
+      const k = keptClick;
+      if (now - k.at > KEEP_MS || !E.room || E.room.id !== k.room) keptClick = null;
+      else if (!E.busy && !staged) { keptClick = null; (k.look ? lookClick : sceneClick)(k); }
+    }
+  }
 
   function targetAt(x, y) {
     if (!E.room) return null;
@@ -60,7 +96,7 @@
   }
   const CURSOR_CLASS = { exit: 'c-exit', talk: 'c-talk', use: 'c-use', take: 'c-use', look: 'c-look' };
   function updateHover() {
-    if (E.busy || !E.room || mouse.x < 0) { hideHover(); canvas.className = ''; return; }
+    if (E.busy || !E.room || mouse.x < 0) { hideHover(); canvas.className = lockCls; return; }
     hoverTarget = targetAt(mouse.x, mouse.y);
     if (!hoverTarget) { canvas.className = ''; hideHover(); return; }
     canvas.className = E.selItem ? '' : CURSOR_CLASS[defaultVerb(hoverTarget.def)];
@@ -87,24 +123,31 @@
   canvas.addEventListener('mousemove', e => {
     kbAt = -1; // (the mouse takes over from the keyboard)
     mouse = sceneCoords(e); updateHover();
-    if (mouse.y > H - 60 && !E.busy) invBar.classList.add('show');
+    if (mouse.y <= H - 60 && !E.busy && !staged) bagWait = false;
+    if (mouse.y > H - 60 && !E.busy && !bagWait) invBar.classList.add('show');
     else if (!E.invHover && !E.selItem && mouse.y < H - 140) invBar.classList.remove('show');
   });
   canvas.addEventListener('mouseleave', () => { mouse = { x: -1, y: -1 }; hideHover(); });
   canvas.addEventListener('contextmenu', e => {
     e.preventDefault();
-    if (E.skipFn) { E.skipFn(); return; }
-    if (E.busy) return;
+    if (E.skipFn) { skipLineAt(e); return; }
+    if (E.busy) { keepClick(e, true); return; }
+    lookClick(e);
+  });
+  function lookClick(e) {
     if (E.selItem) { E.selItem = null; E.renderInv(); updateHover(); return; }
     const p = sceneCoords(e), t = targetAt(p.x, p.y);
     if (t) interact(t, 'look');
-  });
+  }
   let pressFired = 0; // when a long-press examined something: the click the browser sends on lifting the finger is swallowed
   canvas.addEventListener('click', e => {
     if (pressFired && performance.now() - pressFired < 1500) { pressFired = 0; return; } // (else it would skip the line just begun)
     pressFired = 0;
-    if (E.skipFn) { E.skipFn(); return; }
-    if (E.busy || !E.room) return;
+    if (E.skipFn) { skipLineAt(e); return; }
+    if (E.busy || !E.room) { keepClick(e); return; }
+    sceneClick(e);
+  });
+  function sceneClick(e) {
     const p = sceneCoords(e);
     const t = targetAt(p.x, p.y);
     if (!t) {
@@ -113,7 +156,7 @@
       return;
     }
     interact(t, E.selItem ? 'item' : defaultVerb(t.def));
-  });
+  }
   // ---------------------------------------------------------------- show what can be clicked (H, the ◎ button)
   const marksEl = $('#marks'); let marksT = null;
   function showHotspots() {
@@ -145,7 +188,8 @@
 
   // ---------------------------------------------------------------- playing by keyboard
   // Tab / Shift+Tab step through what can be clicked in the room, left to right (its name shows as on hover); Enter
-  // does what a click would (with the selected item, if any), L looks at it
+  // does what a click would (with the selected item, if any), L looks at it. I opens the bag on its first item: the left and
+  // right arrows step along it, Enter takes the item in hand (again: puts it back), L looks at it, R reads it; Escape puts it back
   let kbAt = -1, kbList = [];
   function clickables() {
     const out = [];
@@ -155,9 +199,18 @@
       if (c) out.push({ t: { kind: 'hot', def: h }, x: c[0], y: c[1] });
     }
     for (const a of E.npcs) if (a.visible && a.def && a.def.name) out.push({ t: { kind: 'npc', actor: a, def: a.def }, x: a.x, y: a.y - a.height() * 0.55 });
+    // (Alan himself, while something is in hand: the knife, a drink)
+    if (E.selItem && E.player.visible) out.push({ t: { kind: 'self', def: { name: 'Alan', items: (E.room.self && E.room.self.items) || {} } }, x: E.player.x, y: E.player.y - E.player.height() * 0.55 });
     return out.sort((p, q) => p.x - q.x);
   }
+  const slotNow = () => { const a = document.activeElement; return a && a.classList && a.classList.contains('slot') && E.invEl.contains(a) ? a : null; };
+  function slotStep(dir) {
+    const ss = [...E.invEl.querySelectorAll('.slot')], i = ss.indexOf(slotNow()); if (!ss.length) return;
+    const el = ss[i < 0 ? (dir > 0 ? 0 : ss.length - 1) : (i + dir + ss.length) % ss.length];
+    kbAt = -1; el.focus({ preventScroll: true }); showHoverText(el.title, el);
+  }
   function kbStep(dir) {
+    if (slotNow()) slotNow().blur();
     kbList = clickables(); if (!kbList.length) return;
     kbAt = kbAt < 0 ? (dir > 0 ? 0 : kbList.length - 1) : (kbAt + dir + kbList.length) % kbList.length;
     const k = kbList[kbAt]; mouse = { x: k.x, y: k.y }; hoverTarget = k.t;
@@ -188,6 +241,8 @@
     const cu = $('#closeup');
     if (cu && !cu.classList.contains('hidden')) {
       const b = e.key === 'Escape' ? '.x' : e.key === 'ArrowLeft' ? '.prev' : e.key === 'ArrowRight' ? '.next' : null;
+      const pg = cu.querySelector('.page'), dy = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+      if (dy && pg.scrollHeight > pg.clientHeight + 2) { pg.scrollTop += dy * pg.clientHeight * 0.3; e.preventDefault(); return; } // (a page longer than the paper)
       if (b) { const el = cu.querySelector(b); if (el && el.offsetParent !== null) el.click(); e.preventDefault(); return; }
     }
     // dialogue choices: up and down move between them (Enter picks; 1-9 as before)
@@ -198,12 +253,18 @@
     }
     const inGame = E.room && !E.busy && !E.dialogResolve && !E.cutscene && $('#title').classList.contains('hidden') && !document.querySelector('.modal:not(.hidden)') && !$('#menu').classList.contains('open');
     if (e.key === 'Tab' && inGame) { kbStep(e.shiftKey ? -1 : 1); e.preventDefault(); return; }
+    const slot = inGame && slotNow(), bagUp = invBar.classList.contains('show') || !!E.selItem;
+    if (inGame && bagUp && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { slotStep(e.key === 'ArrowRight' ? 1 : -1); e.preventDefault(); return; }
+    if (slot && e.key === 'Enter') { slot.click(); e.preventDefault(); return; }
+    if (slot && (e.key === 'l' || e.key === 'L')) { slot.oncontextmenu(e); return; }
+    if (slot && (e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey) { const rb = slot.querySelector('.read'); if (rb) rb.click(); return; }
+    if (inGame && e.key === 'Escape' && E.selItem) { E.selItem = null; E.renderInv(); updateHover(); e.preventDefault(); return; }
     if ((e.key === 'Enter' || e.key === 'l' || e.key === 'L') && inGame && kbAt >= 0 && kbList[kbAt]) {
       const t = kbList[kbAt].t; kbAt = -1; hideHover(); e.preventDefault();
       interact(t, e.key === 'Enter' ? (E.selItem ? 'item' : defaultVerb(t.def)) : 'look'); return;
     }
     if (e.key === 'Escape' || e.key === '.' || e.key === ' ') { if (E.skipFn) { E.skipFn(); e.preventDefault(); } return; }
-    if ((e.key === 'i' || e.key === 'I') && !E.still) invBar.classList.toggle('show');
+    if ((e.key === 'i' || e.key === 'I') && !staged && !e.ctrlKey && !e.metaKey) { if (invBar.classList.contains('show')) { shutBag(); hideHover(); } else { invBar.classList.add('show'); if (inGame) slotStep(1); } }
     if ((e.key === 'h' || e.key === 'H') && !e.ctrlKey && !e.metaKey && !e.altKey && $('#title').classList.contains('hidden')) showHotspots();
     if ((e.key === 'n' || e.key === 'N') && !e.ctrlKey && !e.metaKey && !e.altKey && $('#title').classList.contains('hidden')) E.readItem('notebook'); // (not on the title screen)
     const n = parseInt(e.key, 10);
@@ -328,5 +389,7 @@
     E.player.pose = null;
   }
 
-  Object.assign(E, { defaultVerb, updateHover, showHoverText, hideHover, runHandler, interact, reach });
+  // (the bag opened by the player's own act on an item in it: left open after the line)
+  const bagBack = () => { bagWait = false; invBar.classList.add('show'); };
+  Object.assign(E, { inputTick, bagBack, defaultVerb, updateHover, showHoverText, hideHover, runHandler, interact, reach });
 })();

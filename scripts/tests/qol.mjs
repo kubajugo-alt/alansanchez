@@ -23,15 +23,15 @@ const open = async (init, fast = true) => {
   ok('Continue in the shop plays a due chapter end', r.done, JSON.stringify(r));
   // the version, and the file round trip
   const v = await page.evaluate(async () => { for (let i = 0; i < 300 && (Game.isBusy || Engine.cutscene); i++) await new Promise(r => setTimeout(r, 100)); Game.autosave(); return JSON.parse(localStorage.getItem('drowned-bell-save-v3')).v; });
-  ok('saves carry a version', v === 1, 'v=' + v);
+  ok('saves carry a version', v === 2, 'v=' + v);
   const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 10000 }), page.evaluate(() => document.getElementById('opt-export').click())]);
   const file = (process.env.OUT || '/tmp') + '/save_test.json'; await dl.saveAs(file);
   const j = JSON.parse(fs.readFileSync(file, 'utf8'));
-  ok('Save to file downloads the game', j.room && j.flags && j.v === 1, dl.suggestedFilename() + ' room=' + j.room + ' ch=' + j.flags.ch);
+  ok('Save to file downloads the game', j.room && j.flags && j.v === 2, dl.suggestedFilename() + ' room=' + j.room + ' ch=' + j.flags.ch);
   await page.close();
   const p2 = await open(null, true);
   await p2.setInputFiles('input[type=file]', file);
-  const r2 = await p2.evaluate(async () => { for (let i = 0; i < 100 && !Game.room; i++) await new Promise(r => setTimeout(r, 100)); return { room: Game.room && Game.room.id, ch: Game.state && Game.state.flags.ch, title: document.getElementById('title').classList.contains('hidden') }; });
+  const r2 = await p2.evaluate(async () => { for (let i = 0; i < 100 && !(Game.room && document.getElementById('title').classList.contains('hidden')); i++) await new Promise(r => setTimeout(r, 100)); return { room: Game.room && Game.room.id, ch: Game.state && Game.state.flags.ch, title: document.getElementById('title').classList.contains('hidden') }; });
   ok('Load from file (from the title screen)', r2.room === j.room && r2.ch === j.flags.ch && r2.title, JSON.stringify(r2) + p2.errs.join('|'));
   await p2.close();
 }

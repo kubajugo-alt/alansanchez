@@ -11,7 +11,8 @@
   const T = ms => G.wait(fast() ? 20 : ms);
 
   // ---------------------------------------------------------------- the paintings
-  // [still, narrator line, pan from → to (centre of view, 0..1), zoom from → to]
+  // [still, narrator line, pan from → to (centre of view, 0..1), zoom from → to, seconds the move lasts (9)]; the same still
+  // twice running stays up and goes on moving
   const L2R = [[0.42, 0.5], [0.58, 0.5]], R2L = [[0.58, 0.5], [0.42, 0.5]], UP = [[0.5, 0.58], [0.5, 0.42]], DOWN = [[0.5, 0.42], [0.5, 0.58]];
   const IN = [1.06, 1.16], OUT = [1.16, 1.06];
   S.TRANSITIONS = {
@@ -19,7 +20,7 @@
     2: [['still_tr2_lavadouro', 'narr_tr2_1', R2L, IN], ['still_tr2_ines', 'narr_tr2_3', L2R, OUT]], // (the tide-clock painting's line is merged into the first)
     3: [['still_tr3_bells', 'narr_tr3_1', UP, IN], ['still_tr3_tomas', 'narr_tr3_2', L2R, IN], ['still_tr3_case', 'narr_tr3_3', R2L, OUT]],
     4: [['still_tr4_boat', 'narr_tr4_1', L2R, IN], ['still_tr4_shop', 'narr_tr4_2', R2L, IN], ['still_tr4_machine', 'narr_tr4_3', DOWN, IN]],
-    5: [['still_tr5_cistern', 'narr_tr5_1', UP, IN], ['still_tr5_dawn', 'narr_tr5_2', L2R, OUT], ['still_tr5_receiver', 'narr_tr5_3', R2L, IN]],
+    5: [['still_tr5_cistern', 'narr_tr5_1', UP, IN], ['still_tr5_dawn', 'narr_tr5_2', L2R, OUT, 17], ['still_tr5_dawn', 'narr_tr5_3', L2R, OUT]], // (one long look at the dawn for both lines: the telephone belongs to the last picture of the game)
   };
   // O Sino Afogado: [seconds into the recording, painting] (S.SINO_LYRICS in ch1.js has the sung lines);
   // null brings back the live room for the final refrain
@@ -69,8 +70,8 @@
     skipAll = () => { skipped = true; onSkip(); };
     try {
       for (let i = 0; i < shots.length && !skipped; i++) {
-        const [name, line, pan, zoom] = shots[i];
-        G.stillTo(name, { cross: i > 0, dur: 9, pan, zoom, rate: i > 0 ? 1.6 : 2.2, vignette: 0.5 });
+        const [name, line, pan, zoom, dur] = shots[i];
+        if (!i || shots[i - 1][0] !== name) G.stillTo(name, { cross: i > 0, dur: dur || 9, pan, zoom, rate: i > 0 ? 1.6 : 2.2, vignette: 0.5 });
         if (i === 0 && wasBlack) await G.fade(false);
         await Promise.race([T(i === 0 ? 900 : 1100), skipP]);
         if (skipped) break;

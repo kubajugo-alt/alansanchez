@@ -149,17 +149,18 @@
     hotspots: [
       { name: 'Waterline marks', rect: [990, 280, 160, 300], look: 'narr_look_marks' },
       { name: 'Walkway', rect: [210, 410, 560, 150], look: 'narr_look_walkway' },
-      { name: 'The Drowned Bell', rect: [533, 60, 236, 330], reach: false, look: () => say(F().lamp_lost ? 'narr_lamp_lost' : F().bell_lit ? 'narr_bell_lit' : 'narr_look_bell'),
+      { name: 'The Drowned Bell', rect: [533, 60, 236, 330], reach: false, look: 'narr_look_bell',
         use: () => say(!F().bell_lit ? 'alan_too_dark' : !F().blood ? 'alan_need_blood' : 'ines_hint_lastfirst'),
         items: { tongue: () => S.strike(null), any: 'alan_fail_09' } },
       ...Object.keys(MARKS).map(id => ({ name: () => `${id[0].toUpperCase() + id.slice(1)} mark`, rect: [MARKS[id][0] - 26, MARKS[id][1] - 22, 52, 44], reach: false,
-        when: () => F().bell_lit, look: () => say(F().lamp_lost ? 'narr_lamp_lost' : 'narr_bell_lit'), items: { tongue: () => S.strike(id), any: 'alan_fail_09' } })),
+        when: () => F().bell_lit, look: () => S.markHint(), use: () => F().strikes && G.has('tongue') ? S.strike(id) : S.markHint(), items: { tongue: () => S.strike(id), any: 'alan_fail_09' } })),
       { name: 'Black water', rect: [160, 395, 850, 150], look: 'narr_look_cistern' },
     ],
     self: { items: { knife: () => S.cutPalm(), any: 'alan_fail_06' } },
     async enter() {
       // the finale's own frames, loaded now rather than when first needed (the surge, the throw, afloat, the grab)
       G.ensure(FINALE_FRAMES);
+      if (!F().won) S.riteClock();
       if (F().finaleIntro) return;
       F().finaleIntro = true; F().water = 0; F().strikes = 0;
       Sound.cue('lacerda_theme'); // Lacerda, with Inês tied up behind him
@@ -690,7 +691,7 @@
   // past where she stood; 4 at the platform: too late)
   const STAGES = [null, [272, 556], [372, 520], [500, 462], CAUSEWAY_END];
   const RACE_GAP = 25; // seconds he gives Alan between notes before he gains a stage on his own
-  let raceAt = 0;
+  let raceAt = 0, bracing = false;
   // he doesn't walk: he rides a swell of the water along the walkway, robe flying, and the room shakes. The swell is
   // smaller each time (the sea slipping away from him); the last step, onto the platform, is a lunge with no water at all
   const FINALE_FRAMES = ['robe_walk1', 'robe_pass1', 'robe_command', 'robe_grab', 'robe_surge', 'robe_terror', 'robe_lunge', 'ines_block', 'ines_thrown', 'ines_wet_float', 'ines_wet_climb', 'ines_wet', 'ines_wet_talk', 'alan_pull', 'pair_lacerda_grab', 'alan_ring_ready', 'alan_ring', 'alan_strike']
@@ -744,7 +745,7 @@
   S.lacAdvance = async function (to) {
     const lac = G.npc('lacerda'); if (!lac || S.dead) return;
     F().lac_stage = Math.max(F().lac_stage || 0, to);
-    const [x, y] = STAGES[F().lac_stage];
+    const [x, y] = STAGES[F().lac_stage]; S.riteClock();
     if (F().lac_stage >= 4) await S.lungeTo(lac, x, y); else await S.surgeTo(lac, x, y);
     if (F().lac_stage >= 4 && F().strikes < 4) return S.cisternDeath(true); // he has the hand
   };
@@ -794,9 +795,25 @@
     ines.x = FLOAT_AT[0]; ines.y = FLOAT_AT[1] + Math.sin(t * 1.6) * 2.5;
     if (t - lapAt > 3.4) { lapAt = t; sfx('water_lap', 0.25); } // the water lapping round her
   };
+  const WARN = 6; // seconds before he moves by himself: he raises his hand and the water answers
+  let warned = false, raceT = 0;
+  // his time starts again after each blow and each step he gains; a line said meanwhile only holds it (it used to start it
+  // again, so Inês's own hints kept him where he was)
+  const raceReset = () => { raceAt = null; if (warned) { warned = false; const l = G.npc('lacerda'); if (l && l.pose === 'command') l.pose = null; } };
   S.raceTick = function (t) {
-    if (!F().race || F().won || S.dead || G.isBusy) { raceAt = t; return; }
-    if (t - raceAt > (window.FAST ? 6 : RACE_GAP)) { raceAt = t; G.busy(() => S.lacAdvance((F().lac_stage || 0) + 1)); }
+    // between blows Alan stands braced on the platform, the clapper up at his shoulder (not while he walks or speaks)
+    const p = G.player, up = F().race && !F().won && !S.dead && p.y < 470;
+    if (p.pose === 'ringReady' && bracing && (!up || p.walking || p.talking)) { p.crossFade(0.12); p.pose = null; bracing = false; }
+    else if (up && !p.pose && !p.walking && !p.talking && !p.pairKey && !G.isBusy) { p.dir = 'w'; p.crossFade(0.12); p.pose = 'ringReady'; bracing = true; }
+    const dt = t - raceT; raceT = t;
+    if (!F().race || F().won || S.dead) { raceReset(); return; }
+    if (raceAt === null || raceAt > t) raceAt = t;
+    if (G.isBusy) { raceAt = Math.min(t, raceAt + dt); return; }
+    if (!warned && !window.FAST && t - raceAt > RACE_GAP - WARN) {
+      warned = true; const lac = G.npc('lacerda'); if (lac && !lac.pose) lac.pose = 'command';
+      sfx('water_rise', 0.6, 0.8); S.quake(0.35); const c = document.getElementById('clock'); c.classList.remove('tick'); void c.offsetWidth; c.classList.add('tick');
+    }
+    if (t - raceAt > (window.FAST ? 6 : RACE_GAP)) { raceReset(); G.busy(() => S.lacAdvance((F().lac_stage || 0) + 1)); }
   };
   // Alan's blow with the clapper (the bell here, the tile in Zé's cabin): raised over the shoulder, then down; it returns as
   // it lands. swingDone lets him hold the blow a moment before he straightens up
@@ -807,14 +824,21 @@
     p.pose = 'ring'; await w(700);
     if (P[blow]) { p.crossFade(0.04); p.pose = blow; await w(260); }   // (a blow is quick: no picture over picture)
   };
-  S.swingDone = () => { const p = G.player, k = p.pose; setTimeout(() => { if (p.pose === k) { p.crossFade(0.08); p.pose = null; } }, window.FAST ? 0 : 320); };
+  S.swingDone = () => { const p = G.player, k = p.pose; bracing = false; setTimeout(() => { if (p.pose === k) { p.crossFade(0.08); p.pose = null; } }, window.FAST ? 0 : 320); };
+  // a mark clicked with nothing in hand: what is still missing. (Once he has struck, the clapper stays in his hand: a click on
+  // a mark is the next blow.) The narrator's lines about the marks are heard once each, as the light comes and goes.
+  S.markHint = () => say(!F().blood ? 'alan_need_blood' : 'ines_hint_lastfirst');
+  // the clock over the rite: half past twelve as he comes in, and every step Lacerda gains (after each blow, or by himself when
+  // Alan is slow) takes it on; the turning, 00:35, is the fourth note, or Lacerda's hand on the bell
+  const RITE = ['00:30', '00:31', '00:32', '00:34', '00:35'];
+  S.riteClock = n => G.setClock(RITE[Math.max(0, Math.min(4, n == null ? Math.max(F().strikes || 0, F().lac_stage || 0) : n))]);
   S.strike = async function (id) {
     if (!F().bell_lit) return say('alan_too_dark');
     if (!F().blood) return say('alan_need_blood');
-    if (!id) return say(F().lamp_lost ? 'narr_lamp_lost' : 'narr_bell_lit');
+    if (!id) return S.markHint();
     await G.ensure(FINALE_FRAMES); // his commanding poses, before anything needs them
     await S.toPlatform();
-    const p = G.player; await S.swing('strike');
+    const p = G.player; await S.swing('strike'); raceReset();
     const struck = F().struck || (F().struck = []);
     const want = ORDER[struck.length];
     const PITCH = { sanches: 1.18, coutinho: 1.06, bastos: 0.94, ferreira: 0.84 };
@@ -827,7 +851,8 @@
     }
     struck.push(id); F().strikes = (F().strikes || 0) + 1;
     S.bellHit('back'); S.swingDone();
-    if (struck.length === 4) { F().race = false; await say('alan_ringback'); return S.silence(); }
+    if (struck.length === 4) { F().race = false; S.riteClock(4); await say('alan_ringback'); return S.silence(); }
+    S.riteClock();
     if (await raise(1)) return;
     const lac = G.npc('lacerda');
     const wait = ms => G.wait(window.FAST ? 10 : ms);
@@ -880,6 +905,7 @@
       await say('lacerda_death');
       sfx('splash');
       await G.fade(true);
+      G.setClock(null); // (no clock over the black)
       document.querySelector('#death .msg').textContent = LINES.narr_death[1];
       F()._deathStep5 = !!step5 && F().blood;
       G.showModal('death', true);
@@ -906,7 +932,7 @@
       const ines = G.npc('ines');
       if (ines) { ines.x = LAMP_SPOT[0]; ines.y = LAMP_SPOT[1]; ines.dir = 'e'; ines.def.fixedDir = false; }
     }
-    F().water = 0; F().strikes = 0; F().struck = []; F().race = false; F().lac_stage = 0; F().ines_afloat = F().ines_wet = F().lamp_lost = false; flying = null;
+    F().water = 0; F().strikes = 0; F().struck = []; F().race = false; F().lac_stage = 0; S.riteClock(0); bracing = false; F().ines_afloat = F().ines_wet = F().lamp_lost = false; flying = null;
     { const lac = G.npc('lacerda'); S.tugOff(lac); if (lac) { lac.set = null; lac.pose = null; } const i = G.npc('ines'); if (i) { i.rot = 0; i.sink = 0; i.pose = null; if (F().bell_lit) i.set = 'lantern'; } G.player.pose = null; }
     await G.fade(false);
   };
@@ -1044,7 +1070,7 @@
     G.showModal('ending', true);
     await G.fade(false);
     G.cutscene = false;
-    try { localStorage.removeItem('drowned-bell-save-v3'); localStorage.removeItem('drowned-bell-save-v3-manual'); } catch (e) { /* ignore */ }
+    try { localStorage.removeItem('drowned-bell-save-v3'); } catch (e) { /* ignore */ } // (the game's own save only: the one the player made in the menu stays theirs, and Continue opens it)
   };
   document.getElementById('btn-again').onclick = () => location.reload();
 })();

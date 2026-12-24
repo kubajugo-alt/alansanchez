@@ -205,6 +205,7 @@
     // drawn at the screen's pixel count, laid out in scene px (base.js: the render scale)
     const RS = E.syncRenderScale(); g.setTransform(RS, 0, 0, RS, 0, 0); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
     const c = !!E.still; if (c !== cine) { cine = c; E.wrap.classList.toggle('cine', c); } // the buttons step aside for a painting
+    E.inputTick(); // the bag and the cursor while the player can't act, and a click kept from then (input.js)
     if (E.room) {
       E.player.update(dt); E.npcs.forEach(a => a.update(dt));
       E.idleSmokeTick(dt);

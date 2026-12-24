@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-121; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-123; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2171,6 +2171,24 @@ session lived in the session's scratchpad and are gone; everything that matters 
    - **Checked:** `scripts/tests/items_on_alan.mjs` (new) stands him in front of every object that takes an item, whenever in the story: 20 were refused in the live version (coffee machine, the tide clock, drawer, Bastos's doors, the Se's reserve, the iron gate...), none now.
 
 121. **Full QA of the live version** (2026-12-24, `game-qa`, report only; no game file changed). Live deploy `6b2c3d92c39f53c4d1f9f27c` played from New Game to The End by mouse, about 3 h 50 of play, no blocker, one hint. 51 findings: P0 0, P1 1 (the refused item, fixed in 120), P2 18, P3 29, P4 3. Report, register and evidence: `docs/qa/2026-12-23b_drowned-bell/`. No finding is to be fixed without the user's go-ahead.
+
+122. **Nine points of the user's own play-through, and their 42 new lines** (2026-12-24; words and pictures approved by the user). Not deployed. Point 1 (Zé's cabin floods) is built apart and waits for approval.
+   - **Finale** (`ch5.js`, `core.js`, `se.js`): Lacerda falls on the right, Inês on the left and loses the lantern (`S.throwInes`, `lamp_lost`); out of the water she is wet and drips (`S.drawWet`, `S.drawPuddle`). A retry resets it. In Thursday's scene the standing shirtless moment is gone: after the kiss, the sitting scene.
+   - **Map** (`outside.js`): every pin lands outside its place; only the map leads out of the street side. New outside `ferreira_out` (its clocks at 03:12).
+   - **Duarte** leaves both songs (`lyrics_sheet`, `sino_sheet`; `SAVE_VERSION` 2); Alan and Inês talk over O Sino Afogado (`S.sinoTalk`). Rui at the Carmo's gate (`S.talkRuiGate`) and Tomás about the grate at night (`S.tomasGrate`) say more. The tavern at night: the same table with its chairs upside down, and Duarte's stool (`scripts/tavern_night_furniture.py`).
+   - **Calmer talk**: `window.TALK_CALM` (read by `engine/actor.js`, `faces.js`): a new position every 3 to 5 lines. Rui's walk is 14 frames, forwards.
+   - Inês steps out from behind Alan before they talk at the stool. Her idle life (`ines.js`) stopped any walk a scene asked for within 200 ms; now it only stops its own errands.
+   - **Checked:** each scene in the browser; the later checks under 123. Not checked: old real saves, Alan's turn at Lacerda's door.
+
+123. **Ten fixes from the QA of 23 December** (2026-12-24, asked for by the user). Not deployed. Engine files copied to Game II.
+   - **Clicks during a line** (TDB-002, `engine/input.js`): the last click is kept for up to a second and carried out; the cursor says busy (`c-busy`) or skippable (`c-skip`).
+   - **The bag** (003): shut while a line, scene or painting is up (`staged`), and opens again only when the pointer has been above it.
+   - **The four strokes** (015): once he has struck, the marks take the tongue without picking it from the bag.
+   - **The finale's clock** (014) runs 00:15 to 00:35 (`passages.js`, `RITE`, `S.riteClock`). Lacerda raises his hand 6 s before he gains a stage; Alan stands braced between blows. Inês's hint used to start Lacerda's 25 s again and so could hold him for ever: a line now only pauses it.
+   - **The tank** (011): when a forced dissolve on Light would leave the old painting beside the new one (he is set down more than 6 px away), `drawBody` cuts (`drawnAt`, `posNow`).
+   - **Dawn** (023): one long look at the river for both lines; `still_tr5_receiver` is unused.
+   - **Credits** (036) remove only the autosave. **Keyboard** (018): I, arrows, Enter, L, R, Escape work the bag, and the rite can be played by keys alone. **Text: Large** (017) enlarges documents (songs in more pages, a mark when a page scrolls). **Phones** (016): 44 px buttons apart, the menu in reach in portrait, a note to turn the phone.
+   - **Checked:** new `scripts/tests/input_ui.mjs` passes; bath recorded frame by frame on Light (one figure); rite at real speed (31.5 s to his next step with one hint in between); smoke all pass; story_hints, items_on_alan (0), a11y, robustness, tips, captions, touch_press; lip-sync: every character on stage, Alan's first 170 lines (his others not rerun; the 13 `_deep_` lines are spoken out of sight); unit 72/72 both; validators 0 errors. `qol.mjs` keeps its two old failures. Game II: documents at Medium and Large, smoke (30 scenes and the new game; not every scene was reached in the time). No full playthrough.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
