@@ -139,7 +139,7 @@
   // band of the picture it keeps to; ground: a thinner bank along the floor beyond the middle distance, from y0 to y1
   const FOG = {
     street: () => night() ? { a: 0.34, rgb: '84,96,130', far: [0.62, 0.95], band: [0.02, 0.86] } : { a: 0.5, rgb: '222,226,226', far: [0.62, 0.95], band: [-0.1, 0.86] },
-    cais: () => ({ a: 0.42, rgb: '150,154,172', far: [0.66, 0.95], band: [0.05, 0.98], ground: 0.25, gy: [0.6, 0.72], left: 0.2 }),
+    cais: () => ({ lie: 'f_cais.png', a: 0.42, rgb: '150,154,172', far: [0.84, 0.97], band: [0.05, 0.98], ground: 0.25, gy: [0.6, 0.72], left: 0.2 }),
     boat: () => ({ a: 0.44, rgb: '168,172,182', far: [0.62, 0.92], band: [-0.1, 0.9] }),
     lavadouro_out: () => dusk() ? { a: 0.3, rgb: '96,108,150', far: [0.6, 0.95], band: [-0.1, 0.84] } : { a: 0.46, rgb: '224,226,224', far: [0.6, 0.95], band: [-0.1, 0.84] },
     carmo_out: () => night() ? { a: 0.26, rgb: '76,92,150', far: [0.6, 0.95], band: [0.1, 0.84], ground: 0.3, gy: [0.62, 0.74] } : { a: 0.42, rgb: '214,206,226', far: [0.6, 0.95], band: [-0.1, 0.84], ground: 0.3, gy: [0.62, 0.74] },
@@ -164,10 +164,10 @@
   }
   function fog(g, id, t) {
     const c = FOG[id] && FOG[id](); if (!c || !full() || !init()) return;
-    const dn = E.room.depth, d = dn && E.IMG['depth:' + dn], n = pic('cloud.png'); if (!d || !n) return;
+    const dn = E.room.depth, d = dn && E.IMG['depth:' + dn], n = pic('cloud.png'), lie = c.lie && pic(c.lie); if (!d || !n || (c.lie && !lie)) return; // (lie: the quay's depth without its far masts: the fog drifts over those, or each would stand in a dark slot)
     const im = pass('fog', 256, 144, 1 / 6, t, () => {
       const { p, u } = progs.fog; gl.useProgram(p); drop(k => k === 'd:' + dn || /^[sm]:/.test(k));
-      tex(0, 'd:' + dn, () => { const q = board(640, 360), x = q.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(d, 0, 0, 640, 360); return q; });
+      tex(0, 'd:' + dn, () => { const q = board(640, 360), x = q.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(lie || d, 0, 0, 640, 360); return q; });
       tex(1, 'cloud', () => n, true);
       const q = c.rgb.split(','), gy = c.gy || [2, 3];
       gl.uniform4f(u.uF, c.far[0], c.far[1], c.left == null ? -1 : c.left, c.ground || 0); gl.uniform4f(u.uY, c.band[0], c.band[1], gy[0], gy[1]);
@@ -205,6 +205,18 @@
   // FX.birds' own terms (a band of sky, how many, how often, their colour and size), drawn with the painted gull: long
   // glides, a few slow beats, each on a path of its own. Black bats and the like keep the old stroke.
   const birds0 = FX.birds;
+  // Whatever stands against the sky is in front of them: masts, rigging, lamps, the clock, trees, roofs, window bars. Each
+  // painting with birds has the outline of its open sky (art/life/sky_<painting>.webp), and a bird shows through that only.
+  // They are drawn into the painting (animBack), so the parallax moves them with it: what a room draws in its anim waits a frame.
+  const SKY = { street: 1, cais: 1, boat: 1, carmo_out: 1, carmo_out_night: 1, se_out: 1, se_out_late: 1, se_out_morning: 1, bastos_out: 1, se_cloister: 1, se_cloister_morning: 1, shop: 1 };
+  const skyKey = () => { const b = E.curBg(); return SKY[b] ? b : /^lavadouro_tall/.test(b) ? 'lavadouro_tall_smalltowel' : null; };
+  const LATER = { cais: null, boat: null, carmo_out: null, shop: null }; let inBack = false;
+  let air = null, airX = null;
+  function behind(g, m, x, y, fn) { // fn draws round (120, 100) of a small board; only what m leaves open is laid down
+    if (!air) { air = board(240, 200); airX = air.getContext('2d'); } const X = Math.round(x) - 120, Y = Math.round(y) - 100;
+    airX.globalCompositeOperation = 'source-over'; airX.clearRect(0, 0, 240, 200); fn(airX, x - X, y - Y);
+    airX.globalCompositeOperation = 'destination-in'; m(airX, X, Y); g.drawImage(air, X, Y);
+  }
   const hash = n => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
   const FLY = SHEET.gullfly.fly, GLIDE = 6, B0 = 10, B1 = 57; // (frames 0-8 the glide, 10-57 the beats, back into the glide)
   function wing(t, s) { // which frame at time t: glides of a few seconds, then two or three beats
@@ -217,8 +229,16 @@
     const c = board(im.width, im.height), x = c.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'source-atop'; x.globalAlpha = 0.72; x.fillStyle = `rgb(${rgb})`; x.fillRect(0, 0, c.width, c.height);
     const ks = Object.keys(inks); if (ks.length > 1) delete inks[ks[0]]; return (inks[rgb] = c);
   }
+  let bats = null, batsX = null;
   FX.birds = function (g, t, opts) {
-    const m = /rgba?\((\d+), ?(\d+), ?(\d+)(?:, ?([\d.]+))?\)/.exec((opts || {}).color || ''); if (!m || +m[1] + +m[2] + +m[3] < 60) return birds0.call(this, g, t, opts);
+    const id = E.room && Object.keys(LATER).find(k => ROOMS[k] === E.room); if (id && !inBack) { LATER[id] = { off: t - E.time, opts, at: E.time }; return; }
+    if (E.room === ROOMS.se_tower) return; // (it crossed the loft in front of the bells)
+    const key = skyKey(), m0 = key && pic('sky_' + key + '.webp'); if (key && !m0) return;
+    const m = /rgba?\((\d+), ?(\d+), ?(\d+)(?:, ?([\d.]+))?\)/.exec((opts || {}).color || ''); if (!m || +m[1] + +m[2] + +m[3] < 60) {
+      if (!m0) return birds0.call(this, g, t, opts);
+      if (!bats) { bats = board(W, 330); batsX = bats.getContext('2d'); } batsX.globalCompositeOperation = 'source-over'; batsX.clearRect(0, 0, W, 330); birds0.call(this, batsX, t, opts);
+      batsX.globalCompositeOperation = 'destination-in'; batsX.drawImage(m0, 0, 0); g.drawImage(bats, 0, 0); return;
+    }
     const im = ink(`${m[1]},${m[2]},${m[3]}`); if (!im) return; if (calm()) return;
     const { y0 = 40, y1 = 200, n = 3, period = 26, size = 7, x0 = -60, x1 = W + 60 } = opts, L = x1 - x0 + 120;
     const P = period * 1.6, cyc = Math.floor(t / P), h = i => hash(cyc * 7.3 + i * 3.1 + y0); if (h(9) < 0.3) return; // an empty sky some of the time
@@ -226,7 +246,8 @@
     for (let i = 0; i < n; i++) {
       const go = 0.18 * h(20 + i) + 0.1 * i, q = (t / P % 1 - go) / (0.62 + 0.12 * h(30 + i)); if (q <= 0 || q >= 1 || (i && h(50 + i) < 0.35)) continue;
       const x = dir > 0 ? x0 - 60 + L * q : x1 + 60 - L * q, y = y0 + (y1 - y0) * (0.15 + 0.6 * h(40 + i)) + 14 * Math.sin(q * 4.4 + 6 * h(60 + i)) + 4 * Math.sin(t * 0.9 + i * 2) - 26 * (h(70 + i) - 0.5) * q;
-      put(g, im, FLY[wing(t, cyc * 5 + i * 17)], x, y, size * (0.8 + 0.45 * h(80 + i)) * 3.3 / 120, dir > 0, a);
+      const one = (c, X, Y) => put(c, im, FLY[wing(t, cyc * 5 + i * 17)], X, Y, size * (0.8 + 0.45 * h(80 + i)) * 3.3 / 120, dir > 0, a);
+      if (m0) behind(g, (c, X, Y) => c.drawImage(m0, -X, -Y), x, y, one); else one(g, x, y);
     }
   };
 
@@ -327,6 +348,15 @@
     for (const [x, y, lo, hi] of spots.slice(0, n)) { if (Math.abs(x - px) < 130 && E.player.y < y + 60) continue; const X = clamp(x + rand(-14, 14), lo, hi); if (flock.some(o => Math.abs(o.x - X) < 50)) continue; flock.push(new Pigeon({ x: X, y: y + rand(-2, 2), lo, hi, k: 0.165 * tall(y) / 105 * rand(0.94, 1.06), flip: Math.random() < 0.5 })); }
     flock.sort((a, b) => a.y - b.y);
   }
+  // going up they pass behind what stands nearer than the spot they rose from (the depth map says what does)
+  let near = null, nearKey = null;
+  function nearer(b) {
+    const dn = E.room.depth, d = dn && E.IMG['depth:' + dn]; if (!d) return null;
+    const c0 = near || (near = board(640, 360)), key = dn + '|' + Math.round(b.y / 12); if (nearKey === key) return c0; nearKey = key;
+    const x = c0.getContext('2d', { willReadFrequently: true }); x.globalCompositeOperation = 'copy'; x.drawImage(d, 0, 0, 640, 360); x.globalCompositeOperation = 'source-over';
+    const I = x.getImageData(0, 0, 640, 360), D = I.data, f = D[(Math.min(359, Math.round(b.y / 2)) * 640 + Math.round(clamp(b.x, 0, W - 2) / 2)) * 4] / 255;
+    for (let i = 0; i < D.length; i += 4) D[i + 3] = 255 * (1 - clamp((D[i] / 255 - f - 0.05) / 0.05, 0, 1)); x.putImageData(I, 0, 0); return c0;
+  }
   function pigeons(g, id, t) {
     const c = FLOCK[id]; if (!flock.length) return; const im = sheet('pigeon', val(c.mul), ...val(c.veil), 0.5); if (!im) return;
     const p = E.player, walking = p.visible && p.walking && !E.dialogResolve, PX = window.Parallax, px = PX && PX.active && E.room.depth;
@@ -334,10 +364,14 @@
       if (b.gone) continue;
       if (walking && t - came > 0.8 && Math.hypot(p.x - b.x, (p.y - b.y) * 1.6) < tall(b.y) * 0.5 + 30 * b.pace) { b.scare(0); for (const o of flock) if (o !== b && Math.abs(o.x - b.x) < 160) o.scare(rand(0.12, 0.6)); }
       b.tick(t);
-      if (px) { const a = PX.at(b.x, b.y), q = PX.unzoom(a[0], a[1]); g.save(); g.translate(q[0] - b.x, q[1] - b.y); b.draw(g, im, c.wet); g.restore(); } // (it stands on the stones, so it slides with them)
-      else b.draw(g, im, c.wet);
+      if (px) { const a = PX.at(b.x, b.y), q = PX.unzoom(a[0], a[1]); g.save(); g.translate(q[0] - b.x, q[1] - b.y); rise(g, b, im, c.wet); g.restore(); } // (it stands on the stones, so it slides with them)
+      else rise(g, b, im, c.wet);
     }
     if (flock.every(b => b.gone)) { flock = []; delete lit.pigeon; }
+  }
+  function rise(g, b, im, wet) {
+    const m = b.act === 'off' && b.fy < -4 && nearer(b); if (!m) return b.draw(g, im, wet);
+    const x = b.at(), y = b.y + b.fy - 19 * (b.cyc || 0) * b.k - 40 * b.k; behind(g, (c, X, Y) => c.drawImage(m, -X, -Y, W, H), x, y, (c, X, Y) => { c.save(); c.translate(X - x, Y - y); b.draw(c, im, 0); c.restore(); });
   }
   function loft(g, t) {
     const im = sheet('pigeon', '134,126,128', '40,42,52', 0.06, 0.55); if (!im) return;
@@ -346,23 +380,15 @@
 
   // ---------------------------------------------------------------- a gull close by, now and then, over the river
   const PASS = { cais: [150, 330, 0.62], boat: [60, 250, 0.7], bastos_out: [60, 190, 0.4] }; let over = null, overNext = 0;
-  // it keeps to the far air: masts, walls and lamps hide it (the depth map again, once, as a mask of what is far)
-  const sky = {}; let air = null, airX = null;
-  function skyMask() {
-    const dn = E.room.depth, d = dn && E.IMG['depth:' + dn]; if (!d) return null; if (sky.key === dn) return sky.c;
-    const c = board(640, 360), x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(d, 0, 0, 640, 360); const I = x.getImageData(0, 0, 640, 360), D = I.data;
-    for (let i = 0; i < D.length; i += 4) { const f = clamp((1 - D[i] / 255 - 0.84) / 0.1, 0, 1); D[i + 3] = 255 * f; } x.putImageData(I, 0, 0); sky.key = dn; return (sky.c = c);
-  }
   function passing(g, id, t) {
     const c = PASS[id]; if (!c || calm()) return;
     if (!over) { if (!overNext || t < overNext - 400) overNext = t + rand(6, 26); if (t < overNext) return; const d = Math.random() < 0.5 ? -1 : 1; over = { t0: t, d, y: rand(c[0], c[1]), k: c[2] * rand(0.75, 1.15), v: rand(120, 165), s: rand(0, 99), dip: rand(-70, 40), cry: Math.random() < 0.7 ? rand(0.2, 0.55) : 9 }; }
     const q = (t - over.t0) * over.v, x = over.d > 0 ? -110 + q : W + 110 - q, u = q / (W + 220); if (u > 1 || u < 0) { over = null; overNext = t + rand(38, 110); return; }
     const im = ink(id === 'bastos_out' ? '206,210,214' : '158,162,174'); if (!im) return;
     if (u > over.cry) { over.cry = 9; if (!E.dialogResolve) hear('gulls', x, id === 'bastos_out' ? 0.22 : 0.34, 20); }
-    const m = skyMask(); if (!m) return; if (!air) { air = board(240, 200); airX = air.getContext('2d'); }
-    const y = over.y + over.dip * Math.sin(u * 3.1) + 7 * Math.sin(t * 0.8 + over.s), X = Math.round(x) - 120, Y = Math.round(y) - 100;
-    airX.globalCompositeOperation = 'source-over'; airX.clearRect(0, 0, 240, 200); put(airX, im, FLY[wing(t, over.s)], x - X, y - Y, over.k, over.d > 0, 0.85);
-    airX.globalCompositeOperation = 'destination-in'; airX.drawImage(m, -X, -Y, W, H); g.drawImage(air, X, Y);
+    const m = skyKey() && pic('sky_' + skyKey() + '.webp'); if (!m) return;
+    const y = over.y + over.dip * Math.sin(u * 3.1) + 7 * Math.sin(t * 0.8 + over.s);
+    behind(g, (c, X, Y) => c.drawImage(m, -X, -Y), x, y, (c, X, Y) => put(c, im, FLY[wing(t, over.s)], X, Y, over.k, over.d > 0, 0.85));
   }
 
   // ---------------------------------------------------------------- the washhouse tap: it runs, and its rings cross the tank
@@ -381,7 +407,8 @@
   const wrap = (id, hook, fn, before) => { const r = ROOMS[id]; if (!r) return; const old = r[hook]; live[id] = 1; r[hook] = function (g, t) { if (before) fn(g, t); if (old) old.call(r, g, t); if (!before) fn(g, t); }; };
   for (const id in FOG) wrap(id, 'animBack', (g, t) => fog(g, id, t));
   for (const id in FLOCK) if (!FLOCK[id].tower) wrap(id, 'anim', (g, t) => pigeons(g, id, t));
-  for (const id in PASS) wrap(id, 'anim', (g, t) => passing(g, id, t));
+  for (const id in PASS) wrap(id, 'animBack', (g, t) => passing(g, id, t));
+  for (const id in LATER) wrap(id, 'animBack', (g, t) => { const b = LATER[id]; if (!b || Math.abs(t - b.at) > 0.5) return; inBack = true; try { FX.birds(g, t + b.off, b.opts); } finally { inBack = false; } });
   wrap('se_tower', 'animBack', (g, t) => loft(g, t));
   // the quay: the gulls stand on bollards that are painted again over whoever walks behind them, so they are drawn there too
   wrap('cais', 'animBack', (g, t) => { for (const b of GULLS) gullDraw(g, b, t); });
