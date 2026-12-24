@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-128; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-129; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2219,6 +2219,10 @@ session lived in the session's scratchpad and are gone; everything that matters 
    - **Two small departures from the review's text:** Bastos says "seventeen fifty-five" in words; Alan's last line in the cistern is "Come on. Up. Inês, I want to see it without the fog." (the first take ran "Up, Inês" into one word).
    - **Sound:** 37 lines recorded with the cast's voices, levelled to -21.5 LUFS. Bastos's keeps the light tape sound. `bastos_tape_4` and `bastos_last_3` were 9 to 10 dB quieter than his other tapes: raised to match, same takes.
    - **Checked:** every take transcribed against its text (the only differences are how the Portuguese names are spelled); the mouths move on every new line of the cast on stage (`lipsync_live.mjs`, which now takes `IDS=`); smoke street, tavern, cistern, ending, bastostapes, cais pass; unit 72/72; validator 0 errors. No full playthrough.
+
+### 129. The cigarette painting repainted (24 Dec)
+
+`still_cigarettes.jpg` (visits.js, over `narr_key_later`): Alan had a film star's face, a nearly black jacket and a lighter. Repainted on Higgsfield (model `auto`, edit, 2k, four tries, 6 credits) after the user saw a before/after and said yes: his face and hair as in `still_phone`, brown jacket, warm white T-shirt, a match; same street and tiles. The boxes' false lettering was painted out by code. What works for the others: the tool keeps an old face it can see, so blur the figure out of the scene first and give it `still_phone` (cropped to the man) and the sprite as references. Checked: looked at full size beside `still_phone` and the sprite; validator. Not played through.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
