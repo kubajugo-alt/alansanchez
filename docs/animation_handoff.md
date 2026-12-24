@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-127; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-128; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2212,6 +2212,13 @@ session lived in the session's scratchpad and are gone; everything that matters 
    - Six new lines between the tide-tables joke and "Thursday. I'll tell him Thursday" (`alan_rom_tell`, `ze_rom_tell`, `alan_rom_today`, `ze_rom_trowel`, `alan_rom_vasco`, `ze_rom_other`): Alan hears himself say that it isn't fun he wants, it's Vasco. In Full and in Discreet. "The other thing" is what the narrator takes up in `narr_fun_4`.
    - Two recorded again: `ze_rom_3` ("Get your jacket on, bookseller": he has no shirt to button) and `narr_rom_choice` (Zé is no longer the first move he ever meant). STORY.md IV.6 follows.
    - **Checked:** the words by transcription; mouth cues for all; the scene played at normal speed; lip-sync of these lines.
+
+128. **Every spoken line checked, 37 changed** (2026-12-24; user: "check every single line", then approved 37 of the 40 findings). The review is `docs/line_review_2026-12-24.md` (1,610 used lines read in their scenes; 53 unused ones left out). Not deployed.
+   - **Changed:** all of its findings except 10 ("Grandfather's flat"), 14 ("the last one I have") and 19 ("Mãe"), which stay by decision. Mostly wrong times, a missing name or year in a clue (Lacerda's confession, Bastos's rule, the Lacerda priest), and the two tellings of 1955 (Celeste and Tomás now agree). Vasco says on the phone that Thursday is tomorrow.
+   - **New line:** `narr_look_housedoor`, the house door in the street (it repeated the old tiles' line).
+   - **Two small departures from the review's text:** Bastos says "seventeen fifty-five" in words; Alan's last line in the cistern is "Come on. Up. Inês, I want to see it without the fog." (the first take ran "Up, Inês" into one word).
+   - **Sound:** 37 lines recorded with the cast's voices, levelled to -21.5 LUFS. Bastos's keeps the light tape sound. `bastos_tape_4` and `bastos_last_3` were 9 to 10 dB quieter than his other tapes: raised to match, same takes.
+   - **Checked:** every take transcribed against its text (the only differences are how the Portuguese names are spelled); the mouths move on every new line of the cast on stage (`lipsync_live.mjs`, which now takes `IDS=`); smoke street, tavern, cistern, ending, bastostapes, cais pass; unit 72/72; validator 0 errors. No full playthrough.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

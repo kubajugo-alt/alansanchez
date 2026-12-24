@@ -405,7 +405,7 @@
       { name: 'Street lamp', rect: [455, 140, 95, 410], look: () => say(S.streetNight() ? 'narr_look_lamp_night' : 'narr_look_lamp') },
       { name: 'The Alfama', rect: [600, 90, 300, 440], look: 'narr_look_street' },
       { name: 'Tram', get rect() { return S.tramRect(); }, when: () => S.tramVisible(), look: 'alan_npc_tram' },
-      { name: 'House door', rect: [322, 335, 95, 205], at: [368, 595], face: 'n', look: 'narr_look_azulejo' },
+      { name: 'House door', rect: [322, 335, 95, 205], at: [368, 595], face: 'n', look: 'narr_look_housedoor' },
       { name: 'Livraria Sanches', rect: [196, 318, 82, 238], at: [240, 594], exit: 'shop', entry: 'street' },
       { name: 'Taberna da Saudade', rect: [1035, 280, 90, 270], at: [1078, 612], exit: 'tavern', entry: 'street', look: 'narr_look_tavern_door', locked: () => !F().heard_song && !(F().reserve_raided || (F().knows_brotherhood && !F().ines_plan)), lockedLine: 'alan_tavern_shut' },
       { name: 'Tram 28 stop', rect: [515, 255, 55, 280], at: [548, 612], exit: 'map', entry: 'street', locked: () => F().ch >= 5 && !F().amalia_night, lockedLine: 'alan_call_amalia_first', // Chapter V: Amália first, then the Carmo
