@@ -2367,3 +2367,7 @@ the Sea, one glimpse only, no line gives it a voice; the Sea is never funny.
    24 December, again from Game I (its entry 140): breath and heads: only the chest and the head move, hands and what they hold stay still, each person in a painting of two has their own breath
    (`actor.js`, `warp.js`). This game's data is `js/breath.js` (generated: `scripts/breath/run.sh 2 <address>` after sprites are added; 2033 paintings). Checked here: every room, a pair and a run, no errors; smoke lobby,
    dinner, bar, vasco; unit 72/72, validator 0 errors. Not deployed.
+
+173. **Deployed: the engine syncs of entries 171 and 172** (2026-12-24, the user: "Sure", to deploying it). A clean export of the branch at `58d2c68b`;
+   `play.mjs` on it: won, 132 steps, no errors; smoke prologue, lobby, tue, dinner, bar, vasco. New for the player: only chest and head breathe, clicks during a line
+   are kept, larger text in documents, phone buttons. Netlify `6b2d9f1234302d9d6b084fe4`. Live: all code byte-equal, `/.env` 404, live smoke on three scenes (the prologue failed once, on the first load after the upload, then passed twice). Story, rooms and art unchanged.
