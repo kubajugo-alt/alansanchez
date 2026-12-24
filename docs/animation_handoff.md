@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-132; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-133; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2272,6 +2272,13 @@ First of the 19 scenes measured against the bath (131). The user approved it fro
 - **Checked:** both parts filmed frame by frame in the game with their voices, no jump between frames and no page errors; the heap keeps its
   colour from the fall on; validator 0 errors; unit 72/72 in both games; smoke `copbed visitcop visitguitar romance`. Not measured on a phone's memory
   budget. Not deployed.
+
+### 133. Mouths of the five new dressing pictures (2026-12-24)
+
+Found on the way to the deploy, in the pictures entry 132 brought: `ze_bare` and `ze_dr00` had mouth patches cut from the old painting, so a
+blue collar and a yellow strap showed round his chin while he spoke bare-chested; `alan_bt_up_t8/j8/s8` lost the chin at D. New patches parted from
+each picture's own lips (`js/faces.js`, `art/faces/`); no G and H for the three of Alan (the engine falls back, as for the rest of the cast).
+Checked enlarged in every shape, before and after. The same repair for the rest of the cast is waiting for the user's look.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
