@@ -62,7 +62,7 @@
         await p.walkTo(300, 690); await G.wait(2600);
       }
     } },
-    bath: { flags: { ch: 2, met_celeste: true }, room: 'lavadouro', pos: [800, 640, 'e'], run: () => S.bathEgg() },
+    bath: { flags: { ch: 2, met_celeste: true }, room: 'lavadouro', pos: [770, 650, 'e'], run: () => S.bathEgg() },
     cop: { flags: { ch: 1 }, room: 'police', pos: [420, 690, 'w'], run: () => S.flirtCop() },
     // the Judiciária with the Inspector out and Teixeira guarding the evidence (the flirt, then the sketch)
     copguard: { flags: { ch: 1, metRui: true, ruiMurders: true, saw_list: true, rui_out: true }, room: 'police', pos: [700, 660, 'e'], run: () => { G.giveItem('notebook', true); return S.flirtCop(); } },

@@ -2362,3 +2362,5 @@ the Sea, one glimpse only, no line gives it a voice; the Sea is never funny.
    24 December, again from Game I (its entry 123): the last click during a line is kept, busy and skip cursors, the bag shut during scenes and worked by keys (`input.js`, `inventory.js`), "Text: Large" enlarges
    documents and a page that scrolls says so (`stills.js`, `style.css`), corner buttons and menu on phones (`style.css`), calmer talk poses only where `TALK_CALM` is set (Game II sets it nowhere), a cut instead of a doubled
    figure on Light (`actor.js`). Checked here: documents at both sizes, 30 smoke scenes and the new game, unit 72/72, validator 0 errors. Not deployed.
+   24 December, again from Game I (its entry 131): a loop's frames hand over inside their own time and wait until the actor has come into the loop
+   (no double figure, no jump back), and an actor's `noShade` (`actor.js`). Checked here: unit 72/72, validator 0 errors. Not deployed.

@@ -65,7 +65,7 @@
       { name: 'Arches', rect: [416, 128, 588, 240], look: 'narr_look_lav_arches' },
       { name: "Celeste's sheet", rect: [843, 448, 437, 230], mark: [917, 480], at: [780, 640], face: 'e', look: 'narr_look_sheets', use: () => S.wringSheet(), take: () => S.wringSheet() },
       // easter egg: once Celeste knows him, the rinsing tank is fair game
-      { name: 'Rinsing tank', rect: [880, 438, 400, 52], at: [800, 640], face: 'e', when: () => F().met_celeste && F().ch < 4, look: 'narr_look_basins', use: () => S.bathEgg() },
+      { name: 'Rinsing tank', rect: [880, 438, 400, 52], at: [770, 650], face: 'e', when: () => F().met_celeste && F().ch < 4, look: 'narr_look_basins', use: () => S.bathEgg() },
       { name: 'Way out', rect: [0, 560, 60, 156], at: [30, 660], exit: 'lavadouro_out', entry: 'lavadouro' },
     ],
     async enter() { if (!F().lav_entered) { F().lav_entered = true; await say('alan_enter_lavadouro'); } },
@@ -76,7 +76,6 @@
   // his black trunks, flung over his shoulder: an arc, a spin, a heap on the stones
   S.drawShorts = function (g) {
     if (!shorts) return;
-    if (shorts.img) return drawBoxers(g);
     const k = Math.min(1, (performance.now() - shorts.t0) / 700);
     const x = shorts.x0 + (shorts.x1 - shorts.x0) * k, y = shorts.y0 + (shorts.y1 - shorts.y0) * k - Math.sin(k * Math.PI) * 140;
     g.save(); g.translate(x, y); g.rotate(k < 1 ? k * 9 : 0.3); g.scale(1, k < 1 ? 1 : 0.55);
@@ -85,27 +84,6 @@
     g.strokeStyle = 'rgba(120,110,100,0.5)'; g.lineWidth = 1; g.strokeRect(-14, -10, 28, 20);
     g.restore();
   };
-  // the new scene: the boxers Canva painted over his throw, cut out (alan_bn_boxers), thrown for real from
-  // where they were painted: up a little past his hand, then down over the front of the tank, spinning, to land flat
-  // on the stones where he'll climb out (the user: "naturally fly to the front of the tank"); there till he picks them up
-  let boxersImg = null;
-  S.throwBoxers = function (p, to) {
-    const m = window.SPRITES.alan_bn_boxers; if (!m) return;
-    if (!boxersImg) { boxersImg = new Image(); boxersImg.src = m.src || 'art/sprites/alan_bn_boxers.webp'; } // (a sprite since 22 Oct: no src of its own)
-    const k = p.height() / m.h, D = to.y - (p.y + m.dy * k), R = 50; // R: how far they rise above where they leave his hand
-    const v = -2 * R - Math.sqrt(4 * R * R + 4 * R * D);            // a thrown body: y = y0 + v u + a u^2, u from 0 to 1
-    shorts = { img: boxersImg, m, k, x0: p.x + m.dx * k, y0: p.y + m.dy * k, x1: to.x, y1: to.y, v, a: D - v, ms: 1150, t0: performance.now() };
-  };
-  function drawBoxers(g) {
-    const b = shorts, u = Math.min(1, (performance.now() - b.t0) / (window.FAST ? 1 : b.ms));
-    if (!b.img.complete || !b.img.naturalWidth) return;
-    const x = b.x0 + (b.x1 - b.x0) * u, y = b.y0 + b.v * u + b.a * u * u, w = b.m.w * b.k, h = b.m.hh * b.k;
-    g.save();
-    if (u >= 1) { g.fillStyle = 'rgba(0,0,0,0.28)'; g.beginPath(); g.ellipse(x, y + 4, w * 0.5, h * 0.16, 0, 0, 7); g.fill(); }
-    g.translate(x, y); g.rotate(u < 1 ? u * Math.PI * 3 : 0.12); if (u >= 1) g.scale(1, 0.5); // flat on the stones once down
-    g.drawImage(b.img, -w / 2, -h / 2, w, h);
-    g.restore();
-  }
   // ripples where he swims, drawn over the cut of the swimming frames
   // where his arms reach past the water to the rim (the push out), the ripples pass behind them: drawn on their own
   // canvas, the painting's arms (all but its middle fifth, his body) cut out of them, then laid over the room
@@ -161,7 +139,7 @@
     splash = { x, y, s, t0: performance.now(), drops };
   };
   S.drawSplash = function (g, t) {
-    S.drawShorts(g); S.drawSwimWater(g, t);
+    S.drawBathThings(g); S.drawShorts(g); S.drawSwimWater(g, t);
     if (!splash) return;
     if (!splash.drops) { const o = splash; S.bathSplashAt(o.x, o.y, 0.8); splash.t0 = o.t0; } // the old scene's splashes
     const sp = splash, T0 = (performance.now() - sp.t0) / 1000, s = sp.s, life = 0.9 + 0.9 * s;
@@ -353,170 +331,151 @@
   // round behind it (drawn waist-up at the waterline, the wall hiding the rest) and flings the underwear out over the
   // wall: the washerwomen see everything, the painting doesn't. Out again by the corner where Celeste's towel hangs,
   // he takes it and dresses under it, the undressing frames played backwards.
+// The bath, drawn as continuous movements: each run of frames is one filmed movement (undressing, getting down off the
+  // tank, dressing...), and every run (js/story/bathruns.js) begins on the picture the last one ended on, at one scale, so nothing jumps.
+  // The clothes lying by him are painted into the runs; while he is away in the tank they are props (S.drawBathThings).
+  S.bathRuns = function (F) {
+    if (F.bathTidy) return; F.bathTidy = true;
+    const B = S.BATH_RUNS;
+    F.poses = Object.assign({}, F.poses, { bath_walk: { frames: B.walk, fps: 18, loop: 0 }, bath_swim: { frames: B.rise.concat(B.bathe), fps: 15, loop: B.rise.length } });
+    for (const k of ['jacket', 'tee', 'boots', 'jeans', 'haul', 'down', 'shorts', 'dress', 'coat', 'settle']) if (B[k]) F.poses['bath_' + k] = { frames: B[k], fps: B.fps[k] || 16 };
+  };
+  // the things lying about or in the air: { img, x, y (its middle), w, h, rot, sy } or one flying: { fly: {x0,y0,x1,y1,up,ms,spin}, then }
+  const bathThings = {}, thingImg = {};
+  const thingOf = k => { if (!thingImg[k]) { thingImg[k] = new Image(); thingImg[k].src = k === 'boxers' ? 'art/sprites/alan_bn_boxers.webp' : 'art/sprites/alan_bt_' + k + '.webp'; } return thingImg[k]; };
+  S.drawBathThings = function (g) {
+    for (const id in bathThings) {
+      const o = bathThings[id], im = thingOf(o.img); if (!im.complete || !im.naturalWidth) continue;
+      let { x, y } = o, rot = 0, a = 1, sq = 1;
+      if (o.fly) {
+        const f = o.fly, u = Math.min(1, (performance.now() - f.t0) / (window.FAST ? 1 : f.ms));
+        x = f.x0 + (f.x1 - f.x0) * u; y = f.y0 + (f.y1 - f.y0) * u * u - f.up * 4 * u * (1 - u); rot = (f.spin || 0) * u; sq = 1 - (f.squash || 0) * u * u;
+        if (u >= 1) { if (!f.done) { f.done = true; if (f.then) f.then(); } if (!bathThings[id] || bathThings[id] !== o) continue; }
+      } else { g.save(); g.globalAlpha = 0.34; g.fillStyle = '#000'; g.filter = 'blur(4px)'; g.beginPath(); g.ellipse(x, y + o.h * 0.38, o.w * 0.5, o.h * 0.16, 0, 0, 7); g.fill(); g.restore(); }
+      g.save(); g.translate(x, y); g.rotate(rot); g.scale(1, sq); g.globalAlpha = a; g.filter = 'brightness(' + (o.lit || S.BATH_LIT) + ')'; g.drawImage(im, -o.w / 2, -o.h / 2, o.w, o.h); g.restore();
+    }
+  };
+  S.BATH_LIT = 0.8; // how the washhouse light falls on what lies there (matched to him standing beside it)
   S.bathNew = async function () {
-    const p = G.player, c = G.npc('celeste'), T = ms => G.wait(window.FAST ? 20 : ms);
+    const p = G.player, c = G.npc('celeste'), T = ms => G.wait(window.FAST ? 20 : Math.max(0, ms));
     if (F().bathed) return say('alan_bath_3');
-    S.bathTowelTaken = false; // Celeste's towel still on the tank's corner
-    // behind the tank: on the floor past its far rim, the wall hiding him from the waist down (the user's board, step 9)
-    // at his full size, as in the water (the user: "not scaled down"). With the taller tank: its far rim at
-    // y 401-417, the water's surface from there to the near rim's inner edge at 449; in the water his waterline is
-    // just short of that edge, in the middle of the surface (the tank's outline is off while he swims, as before)
-    // (the user: near the tank's western end, its far rim plainly hiding him; his torso is 32 px right of the anchor;
-    // the frame's cut 40 px below the far rim, so the rim hides him from the navel down: he stands behind it)
-    // h: the waist-up frames are fitted to his head size standing (scripts/bath_new_fit.py), so they are drawn at his
-    // standing height in this room (360 at the tank's front): the same size of torso as when we see him whole
-    // (the user: "the walking behind the tank alignment is still not right": he is where his walk ended, feet at y 555
-    // just behind the back wall, so his size there, 271, and his waist 0.5 of that above his feet)
-    const BEHIND = S.BATH_TALL ? { x: 900, y: 420, h: 271 } : { x: 1120, y: 472, h: 360 };
-    const TANK = S.BATH_TALL ? { x: 1070, y: 442, h: 360 } : WASH;
-    const RIM = { x: 1000, y: 461, water: 432 };  // the push out: palms on the near rim's top, fingers over its edge, his waist in the water behind
-    // up the tank's left side to the depth of its back wall (on the floor at y 563), then along behind it to BEHIND
-    const WALK = [[{ x: 800, y: 560 }, 900], [{ x: BEHIND.x, y: 555 }, 700]];
-    const BOXERS = { x: 795, y: 668 };
-    const CORNER = { x: 805, y: 684 };
-    const SEAT = { x: 910, y: 615, h: 360 };      // sitting on the front rim: the painting's seat (row 400, 100 px right of its anchor) on the rim's top, y 452              // on the tank's front-left corner (its outline stops at y 680) // where they land: just in front of where he climbs out (x 770, y 650)
+    S.bathRuns(p.F);
+    const B = S.BATH_RUNS, now = () => performance.now(), clearThings = () => { for (const k in bathThings) delete bathThings[k]; };
+    S.bathTowelTaken = false; clearThings(); // Celeste's towel still on the tank's corner
+    const STAND = { x: 770, y: 650 };             // where he undresses, gets down and dresses: the clothes lie by it
+    const BEHIND = { x: 945, y: 420, h: 271 };    // behind the tank, its far rim hiding him from the waist down
+    const TANK = { x: 1070, y: 442, h: 360 };     // in the water: his waterline
+    const RIM = { x: 1000, y: 461, water: 432 };  // the push out: palms on the near rim, his waist in the water behind
+    const WALK = [[{ x: 806, y: 562 }, 1150], [{ x: BEHIND.x, y: 555 }, 1110]]; // up the tank's side, then along behind it
+    const need = (...ks) => (window.Engine.ensure && !window.FAST ? window.Engine.ensure([].concat(...ks.map(k => B[k] || [k])).map(k => 'spr:' + k)) : Promise.resolve());
     await G.busy(async () => {
-      // the whole undressing, painting by painting, ready before it starts (asked for as he speaks): one still on its way
-      // showed him dressed for a moment
-      const art = window.Engine.ensure && !window.FAST ? window.Engine.ensure(Object.keys(window.SPRITES).filter(k => /^alan_(lu_)?bn_|^(npc_washer1|npc_washer2|npc_laundry|celeste)_shock$/.test(k)).map(k => 'spr:' + k)) : null;
-      await say('alan_bath_1'); await art;
-      p.dir = 'e';
-      // every painting dissolves into the next (the user: "a smooth crossfade between the frames"); off at the end
-      p.crossFadeAll(0.16);
-      // flip: the painting mirrored for this step (the user's board: "flip so he faces right/left")
-      const show = async (k, ms, flip) => { p.dir = flip ? 'w' : 'e'; p.pose = k; if (ms) await T(ms); };
-      const hop = async (dx, n, ms) => { for (let i = 0; i < n; i++) { p.x += dx; await T(ms); } };
-      const SHOCK = [['npc_washer1', 'npc_washer1_shock'], ['npc_washer2', 'npc_washer2_shock'], ['npc_laundry', 'npc_laundry_shock'], ['celeste', 'celeste_shock']];
+      const first = need('jacket', 'tee'); ['heap', 'trunks', 'towel', 'boxers'].forEach(thingOf);
+      await say('alan_bath_1'); await first; await need('boots', 'jeans');
+      const S0 = now(), x0 = p.x, y0 = p.y;
+      if (Math.hypot(x0 - STAND.x, y0 - STAND.y) > 3) await p.walkTo(STAND.x, STAND.y);
+      p.x = STAND.x; p.y = STAND.y; p.dir = 'e';
+      const K = () => p.height() / 540; // the runs' own scale, here
+      p.crossFadeAll(0.07);
+      // one movement, played to its end. snd: [sound, volume, the frame it belongs to]; at: { frame: something that happens then }
+      const run = async (k, o) => {
+        o = o || {}; await need(k); if (o.next) need(...o.next);
+        const f = 1000 / p.F.poses['bath_' + k].fps, t0 = now(); p.pose = 'bath_' + k;
+        const todo = (o.snd || []).map(([id, v, n]) => [n, () => sfx(id, v)]).concat(Object.entries(o.at || {}).map(([n, fn]) => [+n, fn])).sort((a, b) => a[0] - b[0]);
+        for (const [n, fn] of todo) { await T(t0 + n * f - now()); fn(); }
+        await T(t0 + B[k].length * f - now());
+      };
+      // the onlookers: one after another, not as a row; and they look away now and then
+      const SHOCK = [['celeste', 'celeste_shock', 0], ['npc_washer2', 'npc_washer2_shock', 380], ['npc_washer1', 'npc_washer1_shock', 900], ['npc_laundry', 'npc_laundry_shock', 1500]];
+      let shock = 0;
       const shocked = on => {
-        for (const [id, k] of SHOCK) {
-          const w = G.npc(id);
-          if (w && w.visible && window.SPRITES[k]) { if (on && id === 'celeste') { w.set = null; w.loop = null; } w.pose = on ? k : null; }
+        const n = ++shock;
+        for (const [id, k, ms] of SHOCK) {
+          const w = G.npc(id); if (!w || !w.visible || !window.SPRITES[k]) continue;
+          setTimeout(() => { if (on && n !== shock) return; if (on && id === 'celeste') { w.set = null; w.loop = null; } w.pose = on ? k : null; }, window.FAST ? 0 : on ? ms : ms / 3);
         }
       };
-      // the order and holds of the user's board (art/review board/bath, 2026-10-21), with an in-between painting
-      // (alan_bn_x_*, IB ms) after each of its steps (the user: "double the number of frames ... more fluid")
-      const IB = 420;
-      sfx('sheet_slap', 0.25); await show('alan_bn_jacket_shrug', 800);  // the jacket off the shoulders
-      await show('alan_bn_x_jacket_arm', IB);                            // one arm out
-      await show('alan_bn_jacket_off', 800);                             // ...and in his hand
-      await show('alan_bn_x_jacket_drop', IB);                           // dropped, a hand to his tee
-      shocked(true);
-      await show('alan_bn_tee_lift', 800, true);                        // the tee lifted, his stomach showing
-      await show('alan_bn_x_tee_up', IB);                                // up to his armpits
-      sfx('sheet_slap', 0.3); await show('alan_bn_tee', 800);            // over his head
-      await show('alan_bn_x_tee_toss', IB);                              // tossed aside, a hand to the belt
-      await show('alan_bn_belt', 800);                                   // the belt
-      await show('alan_bn_x_unbutton', IB);                              // the jeans unbuttoned
-      await show('alan_bn_jeans_half', 600);                             // jeans halfway down
-      await show('alan_bn_x_jeans_knees', IB);                           // at his knees, a foot coming out
-      p.dir = 'w'; p.pose = 'alan_bn_jeans_off'; await hop(5, 4, 175); // hopping out of them
-      await show('alan_bn_x_kick', IB);                                  // kicked away
-      await show('alan_bn_pants', 900);                                  // in his underwear, a grin back
-      await show('alan_bn_x_turn', IB);                                  // turning to go
-      // off round the back of the tank, on the floor all the way (smaller as he goes, by the room's depth): up its left
-      // side to the depth of its back wall, then along behind it, the tank hiding him from the waist down as he goes
-      await show('alan_bn_walk', 0);
-      const wk0 = performance.now(); // his two strides, a painting each, every 280 ms as he goes
+      await run('jacket', { next: ['tee'], snd: [['cloth_jacket', 0.45, 9]] });
+      await run('tee', { next: ['boots'], snd: [['cloth_jacket', 0.25, 11], ['cloth_shirt', 0.45, 37], ['cloth_sweater', 0.2, 58]], at: { 34: () => shocked(true) } });
+      await run('boots', { next: ['jeans'], snd: [['step_stone', 0.4, 13], ['step_stone', 0.35, 20], ['step_stone', 0.2, 28]] });
+      await run('jeans', { next: ['walk', 'alan_bn_reach', 'alan_bn_x_raise', 'alan_bn_fling'], snd: [['belt_buckle', 0.4, 1], ['cloth_sweater', 0.35, 8], ['cloth_sweater', 0.25, 41]] });
+      const lie = (id, x) => { const m = B.props[x], q = K(); bathThings[id] = { img: x, w: m.w * q, h: m.hh * q, x: STAND.x + (m.dx + m.w / 2) * q, y: STAND.y + (m.dy + m.hh / 2) * q }; return bathThings[id]; };
+      lie('heap', 'heap'); const landing = lie('trunks', 'trunks'); delete bathThings.trunks; // (his clothes stay where he left them)
+      // off round the back of the tank, on the floor all the way (smaller as he goes, by the room's depth)
+      p.crossFadeAll(0.12); p.pose = 'bath_walk'; p.noShade = true;
       for (const [to, ms] of WALK) {
-        const x0 = p.x, y0 = p.y, t0 = performance.now(), d = window.FAST ? 20 : ms;
-        for (let u = 0; u < 1;) {
-          u = Math.min(1, (performance.now() - t0) / d);
-          p.x = x0 + (to.x - x0) * u; p.y = y0 + (to.y - y0) * u - Math.abs(Math.sin(u * Math.PI * 3)) * 2; // a step bob
-          p.pose = Math.floor((performance.now() - wk0) / 280) % 2 ? 'alan_bn_x_walk2' : 'alan_bn_walk';
-          await G.wait(16);
-        }
+        const ax = p.x, ay = p.y, t0 = now(), d = window.FAST ? 20 : ms;
+        for (let u = 0; u < 1;) { u = Math.min(1, (now() - t0) / d); p.x = ax + (to.x - ax) * u; p.y = ay + (to.y - ay) * u; await G.wait(16); }
       }
-      // where the walk ended: the waist-up paintings at his size there, their cut just under the far rim
-      if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(['spr:alan_bn_reach']);
-      p.dir = 'e'; p.x = BEHIND.x; p.y = BEHIND.y; p.h = BEHIND.h; p.sink = 0.0001; p.pose = 'alan_bn_reach'; // reaching down to them
-      p.cur = p.prev = null; // (a straight cut: dissolving, the walking figure showed standing on the rim)
-      await T(900);
-      p.pose = 'alan_bn_x_raise'; await T(IB);                           // straightening up, the boxers at his shoulder
-      p.pose = 'alan_bn_fling';
-      await T(300);
-      S.throwBoxers(p, BOXERS); sfx('sheet_slap', 0.2);
-      await T(700);
+      await need('alan_bn_reach', 'alan_bn_x_raise', 'alan_bn_fling');
+      // he ducks out of sight behind the wall, and comes up with them; flicks them away over the front of the tank
+      const bob = async (dy, ms, k) => { const a = p.y, t0 = now(), d = window.FAST ? 20 : ms; for (let u = 0; u < 1;) { u = Math.min(1, (now() - t0) / d); p.y = a + (BEHIND.y + dy - a) * k(u); await G.wait(16); } };
+      const down = u => u * u * (3 - 2 * u), pop = u => 1 - (1 - u) ** 3 * (1 + 2.2 * u); // (up a touch past his height, and settling)
+      { const t0 = now(), d = window.FAST ? 20 : 400; for (let u = 0; u < 1;) { u = Math.min(1, (now() - t0) / d); p.sink = 0.62 * down(u); await G.wait(16); } }
+      sfx('cloth_sweater', 0.2); await T(420);
+      p.x = BEHIND.x; p.h = BEHIND.h; p.sink = 0.0001; p.noShade = false;
+      p.pose = 'alan_bn_x_raise'; p.cur = p.prev = null; p.y = BEHIND.y + 150; await bob(0, 460, pop); await T(620);
+      await bob(9, 130, down);                                            // (a dip, to throw)
+      p.dir = 'w'; p.pose = 'alan_bn_fling'; p.cur = p.prev = null; p.x = BEHIND.x - 15; const m = window.SPRITES.alan_bn_boxers, q = BEHIND.h / m.h; sfx('sheet_slap', 0.2);
+      bathThings.trunks = { img: 'boxers', w: m.w * q, h: m.hh * q, fly: { t0: now(), ms: 880, x0: p.x - m.dx * q, y0: BEHIND.y + m.dy * q + 6, x1: landing.x, y1: landing.y - 3, up: 46, spin: -9.42, squash: 0.5, then: () => { bathThings.trunks = landing; sfx('cloth_sweater', 0.3); } } };
+      await bob(0, 150, down); await T(560);
+      await bob(190, 330, down); await T(90); p.x = BEHIND.x; p.dir = 'e'; p.pose = 'alan_bn_reach'; p.cur = p.prev = null; await bob(0, 260, down); // down on his hands again
       if (c) { c.dir = c.x < p.x ? 'e' : 'w'; c.set = null; c.pose = 'shout'; }
       await say('celeste_bath_1');
       if (c) c.pose = window.SPRITES.celeste_shock ? 'celeste_shock' : null;
-      await say('alan_bath_2');
-      p.pose = 'alan_bn_x_crouch'; await T(IB);                          // gathering himself to jump
-      // over the rim and in: a cannonball from behind the tank (its far wall hides his feet as he leaves), up and over,
-      // down onto the water; there he goes under: his feet held at the waterline and the painting sunk below it (the
-      // user: "actually fall into water"), the splash as he hits
-      p.pose = 'alan_bn_cannonball'; p.h = BEHIND.h;
-      const J = { x0: BEHIND.x, y0: 400, x1: TANK.x, y1: TANK.y, up: 230, ms: window.FAST ? 40 : 650 }, j0 = performance.now();
+      const wet = need('rise', 'bathe', 'alan_bn_x_crouch', 'alan_bn_cannonball');
+      await say('alan_bath_2'); await wet;
+      p.pose = 'alan_bn_x_crouch'; await T(300);                         // gathering himself to jump
+      // over the rim and in: a low cannonball from behind the tank, down onto the water, and under
+      p.pose = 'alan_bn_cannonball'; p.cur = p.prev = null; p.h = BEHIND.h;
+      const J = { x0: BEHIND.x + 14, y0: 418, x1: TANK.x, y1: TANK.y, up: 105, ms: window.FAST ? 40 : 560 }, j0 = now();
       for (let u = 0; u < 1;) {
-        u = Math.min(1, (performance.now() - j0) / J.ms);
+        u = Math.min(1, (now() - j0) / J.ms);
         p.x = J.x0 + (J.x1 - J.x0) * u; p.y = J.y0 + (J.y1 - J.y0) * u * u - J.up * 4 * u * (1 - u);
-        p.h = BEHIND.h + (TANK.h - BEHIND.h) * u; // nearer as he comes over: from his size behind the tank to his size in it
-        if (u > 0.5) onTank = true; // coming down over the water: the tank no longer hides him
+        p.h = BEHIND.h + (TANK.h - BEHIND.h) * u; // nearer as he comes over
+        if (u > 0.4) onTank = true;               // coming down over the water: the tank no longer hides him
         await G.wait(16);
       }
-      sfx('splash'); S.bathSplashAt(TANK.x, TANK.y, 1); swimmer = { y: TANK.y }; onTank = false; // in: the ring round him
-      const s0 = performance.now(), sms = window.FAST ? 20 : 260;
-      for (let u = 0; u < 1;) { u = Math.min(1, (performance.now() - s0) / sms); p.sink = 0.6 * u * u; await G.wait(16); }
-      p.visible = false; p.sink = 0.0001; // (no floor shadow on the water)
-      const up = window.Engine.ensure && !window.FAST ? window.Engine.ensure(['spr:alan_bn_x_surface']) : null;
-      await T(650); await up;
-      swimmer = { y: TANK.y }; p.x = TANK.x; p.y = TANK.y; p.h = TANK.h; p.visible = true; p.dir = 'e'; p.pose = 'alan_bn_x_surface'; // up, blowing water
+      const dunk = async (to, ms) => { const a = p.sink, t0 = now(), d = window.FAST ? 20 : ms; for (let u = 0; u < 1;) { u = Math.min(1, (now() - t0) / d); p.sink = Math.max(0.0001, a + (to - a) * (to > a ? u * u : 1 - (1 - u) * (1 - u))); await G.wait(16); } };
+      sfx('splash'); S.bathSplashAt(TANK.x, TANK.y, 1); swimmer = { y: TANK.y }; onTank = false;
+      await dunk(0.62, 230); p.visible = false;
       await T(700);
-      let on = true;
-      (async () => {
-        let i = 0;
-        const SWIM = [['alan_bn_hair', 1000, true], ['alan_bn_x_hands_down', IB], ['alan_bn_relax', 1100], ['alan_bn_x_scoop', IB, true],
-          ['alan_bn_splash', 1000, true], ['alan_bn_x_wipe', IB]]; // the board's order and mirrors, an in-between after each
-        while (on) {
-          const [k, ms, flip] = SWIM[i % SWIM.length]; p.dir = flip ? 'w' : 'e'; p.pose = k;
-          if (k === 'alan_bn_splash') { sfx('splash', 0.12); S.bathSplashAt(p.x + 25, TANK.y, 0.3); } // water thrown up at his face
-          await T(ms); i++;
-        }
-      })();
+      // up again, blowing the water out, his hair slicked back, then washing for as long as the telling lasts
+      p.x = TANK.x; p.y = TANK.y; p.h = TANK.h; p.sink = 0.4; p.visible = true; p.dir = 'e'; p.pose = 'bath_swim'; p.cur = p.prev = null;
+      const s0 = now(), up = B.rise.length / 15 * 1000, lap = B.bathe.length / 15 * 1000; let on = true;
+      (async () => { for (let i = 0; on; i++) { await T(s0 + up + i * lap + B.scoop / 15 * 1000 - now()); if (on && !window.FAST) { sfx('splash', 0.12); S.bathSplashAt(p.x + 12, TANK.y, 0.25); } if (window.FAST) await T(200); } })();
+      S.bathSplashAt(TANK.x, TANK.y, 0.35); await dunk(0.0001, 260);
+      const out = need('haul', 'down', 'shorts');
       await say('narr_bath');
-      on = false; await T(60);
-      // hands on the near rim, pushing himself up to get out (his body in the water 40 px above them)
-      p.dir = 'e'; p.x = RIM.x; p.y = RIM.y; swimmer = { y: RIM.water }; p.pose = 'alan_bn_rim'; sfx('splash', 0.3); S.bathSplashAt(RIM.x, RIM.water, 0.35);
-      await T(800);
-      p.pose = 'alan_bn_x_haul'; await T(IB + 200);                      // up on locked arms
+      const left = (now() - s0 - up) % lap; if (!window.FAST && now() - s0 > up && left > lap * 0.12) await T(lap - left); // (he finishes what he is doing)
+      on = false;
+      sfx('splash', 0.25); S.bathSplashAt(p.x, TANK.y, 0.4); await dunk(0.62, 280); p.visible = false; // under, and across to the near side
+      await out; await T(420);
+      p.x = RIM.x; p.y = RIM.y; swimmer = { y: RIM.water }; p.sink = 0.0001; p.visible = true; p.pose = 'bath_haul'; p.cur = p.prev = null;
+      sfx('splash', 0.3); S.bathSplashAt(RIM.x, RIM.water, 0.45);
+      await T(B.haul.length / p.F.poses.bath_haul.fps * 1000 + 260);     // up on his arms, a grin over the rim
       await G.fade(true);
       shocked(false); if (c) c.pose = null;
-      // up onto the tank's front edge, Celeste's towel snatched off the corner beside him and over his lap (the user's
-      // board: sitting on the edge, then out over the rim, then down): his seat on the rim's top, legs over the front
-      S.bathTowelTaken = true; // the towel is off the tank's corner from here
-      swimmer = null; p.sink = 0; onTank = true; p.h = SEAT.h; p.x = SEAT.x; p.y = SEAT.y; p.dir = 'e'; p.pose = 'alan_bn_sit'; // (painted facing left)
-      p.cur = p.prev = null; // (a cut in the dark: the last painting hung from the rim, this one sits on it)
-      await G.fade(false);
-      await T(900);
-      // out over the rim by the corner, then down off it (drawn just in front of the tank)
-      onTank = false; p.h = null; p.x = 790; p.y = 660; await show('alan_bn_x_swing', IB); // legs round, off the edge
-      p.x = 770; p.y = 650; await show('alan_bn_climb', 800); // (his boxers at his feet)
-      p.x = CORNER.x - 10; p.y = CORNER.y - 8; await show('alan_bn_x_climb_down', IB); // (painted facing left)
-      p.x = CORNER.x - 15; p.y = CORNER.y; await show('alan_bn_stepdown', 700);  // (painted facing left)
-      p.x = 770; p.y = 650;
-      await show('alan_bn_x_tuck', IB, true);                           // down, the towel tucked in
-      await show('alan_bn_towel', 0, true);
+      // sitting on the tank's edge in Celeste's towel; down off it
+      S.bathTowelTaken = true; swimmer = null; p.sink = 0; onTank = true; p.h = null; p.x = STAND.x; p.y = STAND.y;
+      p.pose = { frames: [B.down[0]], fps: 1 }; p.cur = p.prev = null; p.F.poses.bath_sit = B.down[0]; p.pose = 'bath_sit';
+      await G.fade(false); await T(500);
+      await run('down', { next: ['shorts'], snd: [['step_wet', 0.45, 14], ['step_wet', 0.3, 17]] });
+      onTank = false;
+      { const d = B.down, n = d.length; p.F.poses.bath_neck = { frames: [1, 2, 3, 4, 5, 4, 3, 2].map(i => d[n - i]), fps: 7, loop: 8, loopFps: 7 }; p.pose = 'bath_neck'; } // rubbing the back of his neck while she talks
       await say('celeste_bath_2');
-      shorts = null; // the painted ones in his hand now
-      await show('alan_bn_x_pick_up', IB, true);                        // his boxers picked up off the floor
-      await show('alan_bn_pants_on', 900, true);                        // stepping into the boxers
-      await show('alan_bn_x_shorts_knees', IB, true);                   // up to his knees under the towel
-      await show('alan_bn_pants_up', 900, true);                        // ...pulled up under the towel
-      await show('alan_bn_x_jeans_ready', IB, true);                    // the towel dropped, the jeans held open
-      p.dir = 'e'; p.pose = 'alan_bn_jeans_off'; await hop(-4, 3, 200); // back into the jeans
-      await show('alan_bn_y_jeans_up', IB, true);                       // pulled up
-      await show('alan_bn_zip', 600, true);                              // the fly
-      await show('alan_bn_y_button', IB, true);                         // buttoned
-      await show('alan_bn_belt', 600, true);                             // the belt buckled
-      await show('alan_bn_y_tee_ready', IB, true);                      // the tee held up
-      await show('alan_bn_tee', 800, true);                              // the tee back on
-      await show('alan_bn_y_tee_down', IB, true);                       // pulled down
-      await show('alan_bn_jacket_off', 700, true);                       // the jacket picked up
-      await show('alan_bn_y_jacket_on', IB, true);                      // an arm in, swinging it on
-      await show('alan_bn_dressed', 0, true);                           // collar up
+      await need('shorts', 'dress'); clearThings();                      // (from here his clothes are in the painting with him)
+      await run('shorts', { next: ['dress'], snd: [['cloth_sweater', 0.2, 14], ['cloth_sweater', 0.3, 38]] });
+      const fling = () => { const m = B.props.towel, q = K(); bathThings.towel = { img: 'towel', w: m.w * q, h: m.hh * q, lit: S.BATH_LIT, fly: { t0: now(), ms: 420, x0: STAND.x + (m.dx + m.w / 2) * q, y0: STAND.y + (m.dy + m.hh / 2) * q, x1: 918, y1: 482, up: 22, spin: 0.5, squash: 0.35, then: () => { S.bathTowelTaken = false; delete bathThings.towel; sfx('sheet_slap', 0.25); } } }; };
+      await run('dress', { next: ['coat'], snd: [['cloth_sweater', 0.35, 26], ['cloth_sweater', 0.25, 38], ['step_stone', 0.35, 72], ['step_stone', 0.4, 86], ['belt_buckle', 0.4, 91]], at: { 10: fling } }); // the towel back where it hung
+      await run('coat', { snd: [['cloth_shirt', 0.45, 24], ['cloth_jacket', 0.3, 42], ['cloth_jacket', 0.45, 56]] });
+      await T(180);
+      p.dir = 'w'; p.cur = p.prev = null; await run('settle');            // his hands down again, as he always stands
+      p.pose = null; await T(140); p.crossFadeAll(0); p.h = null;
       await joke('alan_bath_3');
-      p.crossFadeAll(0); p.pose = null;
       F().bathed = true;
-      await T(1400);
+      for (const k in p.F.poses) if (k.startsWith('bath_')) delete p.F.poses[k]; // (or every room he enters would fetch these 500 frames)
+      p.F.bathTidy = false;
+      await T(900);
       await S.laundryRemark();
     });
   };

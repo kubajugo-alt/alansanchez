@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-130; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-131; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2231,6 +2231,28 @@ The rest of `docs/stills_review_2026-12-24.md` after the cigarette picture (129)
 - **What the user asked for**: one realistic oil style with the game's own faces (Alan stubble only, Duarte and Zé moustached, Teixeira clean-shaven; nobody cartoonish); deep shadow and lamplight kept; Alan's bed as it stands in his room; Zé's scene in the evening, so a dim blue-grey hatch; the second Zé picture is the two of them afterwards, Zé smoking; the second Duarte picture is him playing the guitar in bed; Teixeira's shirt whole and open at the bookcase; Teixeira cuffed to the headboard, helpless, hunting for the key that is in the band of his own cap (`alan_key_1`) while Alan, seen from behind down to the waist, watches.
 - **Code**: the fog drawn over the old hatches (`skyOver`, ch4.js) is gone, the new pictures have it painted in; camera moves re-aimed for ze_kiss, ze_bunk, cop_shelf, cop_bed, duarte_bed_laugh (visits.js, ch4.js) and maria_dawn (coldopen.js: the tile is on the pillow now, so its caption is back at the bottom).
 - **Checked**: every painting photographed in the running game at the start and the end of its camera move; validator, unit tests, smokes of the scenes that show them. Not deployed.
+
+### 131. The washhouse bath rebuilt as continuous movements; Celeste's flicker (2026-12-24)
+
+The user approved the new scene from a video, and calls it the benchmark for every scene that combines several sprites.
+
+- **How it works.** `S.bathNew` (`js/story/ch2.js`) plays runs of frames (`S.BATH_RUNS`, `js/story/bathruns.js`): jacket, tee, boots,
+  jeans, the walk in his trunks (`alan_bn_tw*`), rise, bathe (loops), haul, down, shorts (with the towel let down), dress, coat,
+  settle. Each run begins on the picture the last one ended on, at one scale (540), cut frame to frame (`cut`), never dissolved.
+  Sounds and props hang on frame numbers. His clothes are painted into the runs; while he is away they are props
+  (`S.drawBathThings`). Each run is loaded just ahead (`need`), and the poses are taken off him afterwards.
+- **The method, for the next scene.** Film one movement at a time between approved paintings; key out; line up on his feet;
+  then correct every frame against the approved paintings: build (shoulders and body drawn in 3 to 6%), skin (shading, colour
+  variation and brush grain measured from ten paintings), leather colour. Where a take didn't match (the throw), the approved
+  paintings are used, with the movement done in code. Then film the game itself and compare every frame with its neighbour.
+- **Engine** (`actor.js`, synced to Game II): a loop's frames hand over inside half a frame, and the loop waits on its first frame
+  until the actor has come into it. Before, every 0.11 s frame got a 0.2 s dissolve: Celeste's wringing always showed two of
+  her, and on her way back to it she jumped to folded arms again and again. New `noShade` on an actor: no shade from furniture
+  they are walking round (his legs looked see-through beside the tank).
+- The first throw's code (`S.throwBoxers`) is gone. The preview `?scene=bath` starts him where he undresses (770, 650).
+- **Checked:** the whole scene filmed frame by frame; Celeste's flicker measure from +0.60 to below 0; validator 0 errors; unit 72/72 in both
+  games; smoke `bath laundry celeste outlav`; in real time on a phone's memory budget (300 MB): no picture late, no errors,
+  the most held 430 MB.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

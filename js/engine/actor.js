@@ -458,7 +458,15 @@
         if (k && E.hasFace && E.hasFace(k)) return k;
       }
       if (this.talking) { let t = arr(F.talk); if (E.hasFace && t.some(E.hasFace)) t = t.filter(E.hasFace); /* only paintings whose mouth moves */ return t.length && this.talkIdx >= 0 ? t[this.talkIdx % t.length] : arr(F.idle)[0]; }
-      if (this.loopActive()) { const L = F.loops[this.loop]; return L.frames[Math.floor(E.time * L.fps) % L.frames.length]; }
+      if (this.loopActive()) {
+        // it waits on its first frame until she has fully come into it (from folded arms), then runs: each frame gives way
+        // to the next inside its own time. (A dissolve longer than a frame showed two of her, and jumped back to the old pose.)
+        const L = F.loops[this.loop], into = !L.frames.includes(this.cur) || (this.prev && this.fadeT > 0 && !L.frames.includes(this.prev));
+        if (into || this.loopT0 == null) this.loopT0 = E.time;
+        if (into) return L.frames[0];
+        this.runOn = true; this.runStep = 0.5 / L.fps;
+        return L.frames[Math.floor((E.time - this.loopT0) * L.fps) % L.frames.length];
+      }
       const id = arr(F.idle), v = id[this.idleIdx % id.length];
       // an idle variant can be a little action, [frame, frame, ...], played through over its hold
       if (!Array.isArray(v)) return v;
@@ -700,7 +708,7 @@
       const Aq = Q(A), Bq = Q(B), Uq = { x: U.x * q, y: U.y * q, r: U.r * q, b: U.b * q };
       const bwq = Math.round(bw * q), bhq = Math.round(bh * q);
       // standing behind furniture (render.js markOccluded): the figure darkens softly towards the furniture's top edge
-      const yE = this.occEdge != null && !window.FAST ? (this.occEdge - (this.y + U.y)) * q : 0, band = h * OCC_BAND * q, occ = yE > 0 && yE - band < bhq, dark = this.occK != null ? this.occK : 1;
+      const yE = this.occEdge != null && !window.FAST ? (this.occEdge - (this.y + U.y)) * q : 0, band = h * OCC_BAND * q, occ = yE > 0 && yE - band < bhq, dark = this.noShade ? 0 : this.occK != null ? this.occK : 1;
       // A figure holding one painting (no dissolve, no morph, no step in progress) is put together once and kept, with its
       // texture on the GPU (js/warp.js) and its shadow's silhouette (lights.js): until the painting, its face, its size or
       // the furniture's shade on it changes, a frame only bends and lights what is already there. Before, every figure
