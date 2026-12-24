@@ -287,7 +287,7 @@
       await along(['alan_cuff_2'], 0, () => shelf('cuffs_b', 0, 'alan_cuff_2')); // dangling them in front of his face
       sfx('handcuff_click', 0.8);
       // later: the officer cuffed to the headboard, feeling about in the pillows for a key that is in the band of the cap on his own
-      // head (Alan finds it there: alan_key_1); Alan leans on the foot of the bed and says nothing
+      // head (Alan finds it there: alan_key_1); Alan stands at the foot of the bed, his back to us, and says nothing
       if (G.hasArt('still:still_cop_bed')) {
         await G.fade(true);
         await G.showStill('still_cop_bed', async () => {
@@ -295,7 +295,7 @@
           sfx('v_cop_whimper', 0.5); await T(900);
           await G.say('narr_cuff', { offscreen: true }); // over the painting, only the narrator
           sfx('v_alan_chuckle', 0.45); await T(1200);
-        }, { zoom: [1.0, 1.12], pan: [[0.55, 0.5], [0.4, 0.42]], keep: true });
+        }, { zoom: [1.0, 1.12], pan: [[0.55, 0.5], [0.42, 0.42]], keep: true });
       }
       }
       await G.fade(true); G.endStill();
