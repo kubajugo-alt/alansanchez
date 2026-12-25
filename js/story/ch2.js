@@ -661,6 +661,9 @@
     });
     g.restore();
   };
+  // the front of the bench is carved with waves, and hides the drawer's lock: winding the tide clock slides a strip of it aside
+  let lockWaits = false; // (while the clock is being wound: the lock shows on the narrator's word)
+  const lockShown = () => !!F().tide_wound && !lockWaits && !F().drawer_unlocked;
   let dark = null; // the unlit workshop's darkness, with the door's light left out of it
   ROOMS.ferreira = {
     door: 'door', // the sound between rooms (engine/rooms.js passSound)
@@ -671,7 +674,10 @@
     walk: [[0, 615], [1280, 615], [1280, 716], [0, 716]],
     scale: [615, 335, 716, 382],
     // every wall clock stopped at 03:12, as the story says (the painting shows 10:10): scripts/ferreira_clocks.py
-    layers: [{ img: 'ferreira_0312', x: 0, y: 0, w: 1280, h: 720, when: () => S.fix('clocks') }],
+    layers: [{ img: 'ferreira_0312', x: 0, y: 0, w: 1280, h: 720, when: () => S.fix('clocks') },
+      { img: 'ferreira_waves', x: 476, y: 476, w: 328, h: 19, when: () => !F().drawer_unlocked },
+      { img: 'ferreira_waves_open', x: 476, y: 476, w: 328, h: 19, when: () => !!F().drawer_unlocked }, // (the drawer pulled out hides the middle)
+      { img: 'ferreira_lock', x: 629, y: 472, w: 52, h: 26, when: lockShown }],
     light: () => lit() ? { ambient: 'rgb(180,140,95)', base: 0.48, flickerShade: 0.25 } : { ambient: 'rgb(70,70,85)', base: 0.35 },
     lights: () => lit() ? [
       { x: 523, y: 372, rgb: '255,190,110', kind: 'flame', seed: 6, glow: 160, ga: 0.32, power: 0.8, reach: 900, rim: 0.7, floor: [523, 620], height: 260 },
@@ -735,16 +741,25 @@
         items: { key: async () => {
           if (F().tide_wound) return S.done();
           if (!F().got_ledger) return say('alan_key_desk_first');
-          G.takeItem('key'); F().tide_wound = true; sfx('clock_wind'); Sound.ambience('ferreira');
-          await joke('alan_clock_wound');
-          await S.showTideClock(true);
-          await say('narr_tideclock_runs');
-          // (alan_turnings no longer plays here: Alan works it out from the newspaper instead)
-          F().tide_known = true; await say(F().turnings_deduced ? 'alan_clock_agrees' : 'alan_clock_puzzled');
-          await S.tideToday(); // 18:25 and 00:35
+          lockWaits = true;
+          try {
+            G.takeItem('key'); F().tide_wound = true; sfx('clock_wind'); Sound.ambience('ferreira');
+            await joke('alan_clock_wound');
+            await S.showTideClock(true);
+            F().tide_known = true; await say(F().turnings_deduced ? 'alan_clock_agrees' : 'alan_clock_puzzled');
+            if (F().drawer_unlocked) return; // (a save from when the lock was in plain sight)
+            // the bench answers: a strip of the carving slides aside, and there is the lock
+            const p = G.player;
+            setTimeout(() => { sfx('drawer_scrape', 0.35); lockWaits = false; }, window.FAST ? 0 : 6200);
+            await say('narr_bench_lock');
+            lockWaits = false; p.dir = 'w';
+            await joke('alan_bench_lock');
+          } finally { lockWaits = false; }
         }, any: 'alan_fail_02' } },
+      { name: 'Carved bench front', rect: [476, 470, 328, 30], at: [800, 640], face: 'w', when: () => lit() && !F().tide_wound && !F().drawer_unlocked,
+        look: 'alan_look_bench', use: 'alan_look_bench' },
       { name: 'Desk drawer', rect: [560, 470, 160, 30], at: [800, 640], face: 'w', // beside the drawer, not in front of it
-        when: () => lit() && !F().drawer_unlocked,
+        when: () => lit() && lockShown(),
         look: 'alan_drawer_lock', use: () => S.ferreiraDrawer(), take: () => S.ferreiraDrawer() },
       { name: 'Tide card', rect: [628, 486, 66, 32], at: [800, 640], face: 'w', when: () => lit() && F().drawer_unlocked && !G.has('tidecard') && !F().tidecardTaken,
         look: async () => { if (F().tidecard_looked) return S.done(); F().tidecard_looked = true; await say('alan_look_tidecard'); }, take: async () => {
@@ -785,7 +800,7 @@
     // the last piece found in the shop itself: the chapter ends here, not on the next way in
     if (f.ch2_ready && f.ch === 2 && !f.ch2_done && G.room && G.room.id === 'shop') return S.ch2End();
   };
-  // Puzzle II-E: Ferreira's drawer has a clockmaker's lock; every clock in the shop says 03:12
+  // Puzzle II-E: Ferreira's drawer has a clockmaker's lock, shown once the tide clock runs; every clock in the shop says 03:12
   S.ferreiraDrawer = async function () {
     if (F().drawer_unlocked) return;
     if (!F().lock_tried) { F().lock_tried = true; await say('alan_drawer_lock'); }
@@ -800,7 +815,7 @@
       await S.readTideCard(); await S.tideToday();
     }
   };
-  // Puzzle II-D: the newspaper's tide table against Rui's times of death
+  // Puzzle II-D: Ferreira's tide table against Rui's times of death
   S.deduce = async function () {
     if (F().turnings_deduced) return S.done();
     if (!F().deaths_known) return say('alan_deduce_times');
@@ -812,8 +827,9 @@
     if (!(F().lore || []).includes('celeste')) S.lore && S.lore('turnings');
     await S.checkCh2();
   };
-  S.ITEMS.newspaper = { name: 'Diário de Notícias', look: async () => { await S.readPaper(); await say('alan_paper'); }, with: { notebook: () => S.deduce() } };
-  S.ITEMS.notebook.with = Object.assign(S.ITEMS.notebook.with || {}, { newspaper: () => S.deduce() });
+  // (his own table: nothing to fetch from Rui, whose Diário stays on his desk)
+  S.ITEMS.tidecard.with = Object.assign(S.ITEMS.tidecard.with || {}, { notebook: () => S.deduce() });
+  S.ITEMS.notebook.with = Object.assign(S.ITEMS.notebook.with || {}, { tidecard: () => S.deduce() });
   S.ch2End = async function () {
     if (F().ch2_done) return;
     F().ch2_done = true;

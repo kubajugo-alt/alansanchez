@@ -335,7 +335,7 @@
     if (!F().sketched_tile) return say('alan_fail_ines_item');
     if (F().knows_brotherhood) return say(S.hint());
     await say('alan_show_sketch', 'ines_sketch_1', 'ines_sketch_2');
-    if (F().saw_list) { await say('ines_sketch_founders'); await joke('alan_founders'); }
+    if (F().saw_list) { await say('ines_sketch_founders'); await joke('alan_founders'); await say('ines_danger_1', 'alan_danger_1', 'ines_danger_2', 'alan_danger_2', 'ines_danger_3'); }
     if (F().mag_monster) await say('ines_monster');
     await say('ines_reserve', 'ines_plan', 'alan_why', 'ines_why_2');
     await S.posed('fluster', () => say('alan_deny_why_2'));
@@ -615,17 +615,9 @@
         }, any: 'alan_fail_rui_item' } },
       { name: "Rui's coffee", rect: [724, 356, 56, 50], look: 'narr_look_coffee' },
       // today's Diário de Notícias on the front desk: weather, football, and the tides
-      { name: 'Newspaper', rect: [491, 365, 90, 38], reach: false, at: [640, 645], face: 'n', when: () => !F().paper_taken, look: () => { F().paper_seen = true; return say('alan_paper'); },
-        take: async () => { if (!F().ferreira_told) return say('alan_paper_wait'); await S.takePaper(); } }, // only once Rui has offered it (B9)
+      { name: 'Newspaper', rect: [491, 365, 90, 38], reach: false, at: [640, 645], face: 'n', look: 'alan_paper', take: 'alan_paper_wait' },
       { name: 'Door', rect: [70, 40, 120, 510], at: [235, 622], exit: 'police_out', entry: 'police' },
     ],
-  };
-  // Rui's Diário lies on the papers he stands in front of: once he's offered it, Alan reaches past him for it
-  S.takePaper = async function () {
-    if (F().paper_taken || G.has('newspaper')) return;
-    const p = G.player;
-    if (p.visible && !window.FAST) { await p.walkTo(640, 645); p.dir = 'w'; p.pose = window.Engine.reachPose ? 'table' : 'reach'; await G.wait(760); p.pose = null; }
-    F().paper_taken = true; give('newspaper'); if (!F().paper_seen) { F().paper_seen = true; await say('alan_paper'); }
   };
   S.takeFile = async function () {
     if (G.has('file55')) return say('alan_look_file');
@@ -663,14 +655,6 @@
       { line: 'alan_ask_fog', once: true, run: async () => { await say('rui_fog'); F().rui_fog_heard = true; } },
       { line: 'alan_what_now', once: true, when: () => !!F().rui_fog_heard, run: () => say('rui_mother_2') }, // his mother's message, again
       { line: 'alan_ask_theft', when: () => S.theftDue(), run: () => S.theftTalk(true) },
-      { line: 'alan_tell_ferreira', when: () => F().ch === 2 && !!F().ferreira_lit && !!F().tide_wound && !F().ferreira_told, run: async () => { // the tide clock runs only once he's wound it
-        await say('rui_paper');
-        F().ferreira_told = true;
-        await S.takePaper();
-        if (S.theftDue()) await S.theftTalk(false);
-      } },
-      // (a save from before he handed it over: the Diário is under his elbow, so ask for it)
-      { label: 'Your Diário, Inspector?', when: () => !!F().ferreira_told && !F().paper_taken && !G.has('newspaper'), run: async () => { await say('rui_paper'); await S.takePaper(); } },
       { label: 'Goodbye.', bye: true, run: () => say('rui_bye') },
     ]);
   };

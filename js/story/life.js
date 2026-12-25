@@ -416,7 +416,7 @@
   // ---------------------------------------------------------------- put into the rooms
   const wrap = (id, hook, fn, before) => { const r = ROOMS[id]; if (!r) return; const old = r[hook]; live[id] = 1; r[hook] = function (g, t) { if (before) fn(g, t); if (old) old.call(r, g, t); if (!before) fn(g, t); }; };
   for (const id in FOG) wrap(id, 'animBack', (g, t) => fog(g, id, t));
-  for (const id in FLOCK) if (!FLOCK[id].tower) wrap(id, 'anim', (g, t) => pigeons(g, id, t));
+  for (const id in FLOCK) if (!FLOCK[id].tower) wrap(id, 'anim', (g, t) => pigeons(g, id, t), id === 'street' || id === 'se_out'); // (under the tram that goes by in front of them)
   for (const id in PASS) wrap(id, 'animBack', (g, t) => passing(g, id, t));
   for (const id in LATER) wrap(id, 'animBack', (g, t) => { const b = LATER[id]; if (!b || Math.abs(t - b.at) > 0.5) return; inBack = true; try { FX.birds(g, t + b.off, b.opts); } finally { inBack = false; } });
   wrap('se_tower', 'animBack', (g, t) => loft(g, t));

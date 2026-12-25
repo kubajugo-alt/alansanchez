@@ -91,7 +91,6 @@ html, body { margin: 0; height: 100%; background: #000; color: var(--ink); font-
 @media (pointer: coarse) {
   #game { --btn: max(calc(var(--u) * 2.6), 44px); --btn-step: calc(var(--btn) + max(calc(var(--u) * .6), 8px)); }
   #bag, #menu-btn, #nb-btn, #hot-btn { font-size: max(1em, 18px); }
-  #tip { top: calc(1.5% + var(--btn) + 6px); }
   #menu.open { position: fixed; z-index: 40; top: 0; right: 0; bottom: 0; width: min(300px, 80vw); padding: 64px 10px 14px; gap: 8px; overflow-y: auto; background: rgba(12, 8, 5, .94); border-left: 1px solid rgba(224,184,102,.4); }
   #menu.open button, #menu.open label { flex: none; min-height: 44px; font-size: 16px; }
   #game:has(#menu.open) #menu-btn { position: fixed; z-index: 41; top: 10px; right: 10px; }
@@ -100,7 +99,7 @@ html, body { margin: 0; height: 100%; background: #000; color: var(--ink); font-
 /* a phone held upright: the picture is a strip across the middle; say so under it */
 @media (pointer: coarse) and (orientation: portrait) {
   #frame { flex-direction: column; }
-  #frame::after { content: "Turn your phone on its side for a bigger picture"; margin-top: 18px; padding: 0 24px; text-align: center; font: 700 17px/1.35 'Cinzel', serif; color: var(--gold); }
+  #frame::after { content: "Turn the screen on its side for a bigger picture"; margin-top: 18px; padding: 0 24px; text-align: center; font: 700 17px/1.35 'Cinzel', serif; color: var(--gold); }
 }
 /* calm motion (the menu, or the device's reduced-motion setting): no drifting title */
 body.calm #title { animation: none; }
@@ -127,6 +126,17 @@ body.calm #title { animation: none; }
 #inventory .slot { position: relative; }
 #inventory .slot .read { position: absolute; left: 50%; bottom: -.2em; transform: translateX(-50%); font: 700 .62em 'Cinzel', serif; color: var(--gold); background: rgba(20,13,8,.92); border: 1px solid rgba(224,184,102,.6); border-radius: .3em; padding: .05em .45em; cursor: pointer; }
 #inventory .slot .read:hover { color: #ffe9b0; border-color: #ffe9b0; }
+/* touch, after the plain rules it changes: the tip under the ◎ button; the bag's items a finger wide, in as many rows as they
+   need; with one in hand and the bag folded, only that one shows, so the picture is free to use it on */
+@media (pointer: coarse) {
+  #tip { top: calc(1.5% + var(--btn) + 6px); font-size: calc(max(.95em, 13px) * var(--cap, 1)); max-width: 80%; }
+  #hot-btn { font-size: max(1.1em, 20px); }
+  #tip button { min-width: 32px; min-height: 32px; margin: -6px -6px -6px 0; }
+  #invbar { height: auto; max-height: 82%; padding-top: 10px; }
+  #inventory { flex-wrap: wrap; gap: 6px; padding: 6px; max-width: 98%; max-height: 100%; overflow-y: auto; min-height: 60px; }
+  #inventory .slot { width: max(5em, 48px); height: max(5em, 48px); }
+  #game.holding #invbar:not(.show) .slot:not(.selected) { display: none; }
+}
 /* ---------- menu and dialogue choices ---------- */
 #menu { position: absolute; top: 9%; right: 1.2%; display: none; flex-direction: column; gap: .3em; }
 #menu.open { display: flex; }
@@ -187,6 +197,9 @@ body.calm #title { animation: none; }
 #cipher { background: rgba(10, 10, 14, .96); }
 #cipher .hint { font-style: italic; }
 #cipher .wheel { font-family: 'Cinzel', serif; font-size: 1.35em; letter-spacing: .4em; margin: .5em 0 1em; padding: .6em 1.2em; border: 1px solid #5a5a6a; background: #191920; border-radius: .3em; }
+#cipher .wheel canvas { display: block; width: calc(var(--u) * 21); height: calc(var(--u) * 21); touch-action: none; cursor: grab; }
+#cipher .wheel:has(canvas) { padding: 0; margin: 0 0 .1em; border: none; background: none; }
+#cipher .wheel canvas ~ .outer, #cipher .wheel canvas ~ .inner { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #cipher .outer { color: #e8e4dc; }
 #cipher .inner { color: var(--gold); }
 #cipher .ledger-line { font-size: 1.35em; margin: .2em 0; display: flex; gap: 1em; }
@@ -219,6 +232,11 @@ body.calm #title { animation: none; }
 #closeup .page canvas.draw { position: absolute; inset: 0; width: 100%; height: 100%; }
 #closeup button { font: 700 clamp(14px, 2vw, 26px) 'Cinzel', serif; color: #f1dca8; background: rgba(30,20,10,0.8); border: 1px solid #8c6a30; border-radius: 6px; padding: 0.2em 0.6em; cursor: pointer; }
 #closeup .x { position: absolute; top: 3%; right: 3%; }
+/* the arrows are drawn (the characters came out as orange emoji on some phones) */
+#closeup .prev, #closeup .next, #cipher .left, #cipher .right { font-size: 0; display: inline-flex; align-items: center; justify-content: center; width: calc(var(--u) * 2.6); min-width: 34px; height: calc(var(--u) * 2.6); min-height: 34px; padding: 0; }
+#closeup .prev::before, #closeup .next::before, #cipher .left::before, #cipher .right::before { content: ''; width: 34%; height: 46%; background: linear-gradient(#ffe6a8, #b8862f); clip-path: polygon(100% 0, 100% 100%, 0 50%); }
+#closeup .next::before, #cipher .right::before { clip-path: polygon(0 0, 100% 50%, 0 100%); }
+@media (pointer: coarse) { #closeup .prev, #closeup .next, #closeup .x, #cipher .left, #cipher .right { min-width: 44px; min-height: 44px; } }
 #closeup .page h3 { font: 700 1.2em 'IM Fell English', serif; margin: 0 0 0.6em; text-align: center; letter-spacing: 0.04em; }
 #closeup .page p { margin: 0 0 0.7em; }
 .doc-ledger { font-family: 'IM Fell English', serif; color: #3a2414; }
@@ -282,3 +300,15 @@ body.calm #title { animation: none; }
 #offline .prog { font-variant-numeric: tabular-nums; font-size: .95em; }
 #offline .btns button { font-size: 1.05em; padding: .3em 1.1em; }
 #title .menu button.quiet { font-size: .95em; opacity: .8; }
+/* the title on a phone or tablet: buttons a finger high, words that can be read, and what a finger does (last: it changes rules above) */
+#title .small.touch { display: none; }
+@media (pointer: coarse) {
+  #title { padding: 3% 3% 2%; }
+  #title .menu { flex-wrap: wrap; justify-content: center; gap: 8px; }
+  #title .menu button, #title .menu button.quiet { min-height: 44px; margin: 0; padding: 0 1.1em; font-size: max(1.35em, 15px); }
+  #title .small { font-size: max(1em, 12px); line-height: 1.3; margin: .3em 0; }
+  #title:has(.small.touch) .small.mouse { display: none; } #title .small.touch { display: block; }
+  .modal button { min-height: 44px; font-size: max(1.35em, 15px); }
+}
+@media (pointer: coarse) { #cipher { padding: 1%; } #cipher h2 { margin: 0; font-size: 1.6em; } #cipher .hint { margin: .1em 0; } #cipher .wheel canvas { width: calc(var(--u) * 18); height: calc(var(--u) * 18); } #cipher .controls { margin-top: .2em; } #cipher .controls button { margin: 0 .3em; } }
+@media (pointer: coarse) and (orientation: portrait) { #cipher h2 { display: none; } #cipher .wheel canvas { width: calc(var(--u) * 14); height: calc(var(--u) * 14); } #cipher .ledger-line { margin: 0; } }

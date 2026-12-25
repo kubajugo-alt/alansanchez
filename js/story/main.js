@@ -266,7 +266,8 @@
       pose('stretch');
       await say('alan_wake_stretch');
       pose(null);
-      await say('ines_intro_2', 'alan_intro_3', 'gag_ines_1', 'gag_alan_ines_1', 'ines_intro_3');
+      await say('ines_intro_2', 'alan_intro_3', 'gag_ines_1', 'gag_alan_ines_1',
+        'ines_intro_ten', 'alan_intro_gramps', 'ines_intro_heart', 'alan_intro_heart', 'ines_intro_fogcame', 'ines_intro_3');
       await S.joke('alan_intro_4');
       await say('ines_intro_4');
     });

@@ -3094,14 +3094,25 @@ window.SPRITES = {
   "pfy": 576.5,
   "rigid": true
  },
- "pair_vasco_lanyard": {
-  "w": 369,
+ "pair_vasco_shirt": {
+  "w": 390,
   "hh": 715,
   "h": 720,
-  "ax": 83.9,
+  "ax": 92.5,
   "fy": 704.5,
   "top": 3.1,
-  "px": 254.4,
+  "px": 268.4,
+  "pfy": 711.5,
+  "rigid": true
+ },
+ "pair_vasco_collar": {
+  "w": 390,
+  "hh": 715,
+  "h": 720,
+  "ax": 92.5,
+  "fy": 704.5,
+  "top": 3.1,
+  "px": 268.4,
   "pfy": 711.5,
   "rigid": true
  },

@@ -104,7 +104,7 @@
     opts = opts || {};
     if (closeOpen) closeOpen(); // (a second one opened over the first took its buttons: the first never closed and left the game busy)
     return new Promise(resolve => {
-      let i = 0; E.busy++;
+      let i = 0, closed = false; E.busy++;
       const page = closeEl.querySelector('.page'), prev = closeEl.querySelector('.prev'), next = closeEl.querySelector('.next');
       // a page longer than its paper (Text: Large) scrolls: wheel, finger, up and down keys, or the mark at its foot
       let more = closeEl.querySelector('.more');
@@ -112,10 +112,22 @@
       const markMore = () => more.classList.toggle('off', page.scrollHeight - page.clientHeight - page.scrollTop < 6 || getComputedStyle(page).overflowY !== 'auto');
       more.onclick = ev => { ev.stopPropagation(); page.scrollTop += page.clientHeight * 0.7; };
       page.onscroll = markMore;
+      // the page comes up with its painting on it: fetched and decoded first, asked for again if it failed (a blank card before)
+      const picture = async k => {
+        for (let n = 0; k && n < 3 && !closed; n++) {
+          if (!IMG[k] && E.ensure) await Promise.race([E.ensure([k]).catch(() => {}), new Promise(r => setTimeout(r, 6000))]);
+          const src = (IMG[k] || {}).src || (E.srcOf && E.srcOf(k)); if (!src) return '';
+          const im = new Image(); im.src = src;
+          try { await Promise.race([im.decode(), new Promise((r, no) => setTimeout(no, 6000))]); return src; } catch (e) { /* again */ }
+        }
+        return '';
+      };
       const show = () => {
         const p = pages[i];
         page.className = 'page ' + (p.cls || '');
-        page.style.backgroundImage = p.img ? `url(${(IMG[p.img] || {}).src || (E.srcOf && E.srcOf(p.img)) || ''})` : 'none';
+        const src = p.img && ((IMG[p.img] || {}).src || (E.srcOf && E.srcOf(p.img)) || '');
+        page.style.backgroundImage = p.img ? `url(${src})` : 'none';
+        if (p.img && !window.FAST) picture(p.img).then(s => { if (s && !closed && pages[i] === p) page.style.backgroundImage = `url(${s})`; });
         page.innerHTML = p.html || '';
         if (p.canvas) {
           const c = document.createElement('canvas');
@@ -131,7 +143,6 @@
         next.style.visibility = i < pages.length - 1 ? 'visible' : 'hidden';
         Sound.sfx('page');
       };
-      let closed = false;
       const close = () => {
         if (closed) return;
         closed = true; if (closeOpen === close) closeOpen = null;
@@ -143,9 +154,9 @@
       prev.onclick = ev => { ev.stopPropagation(); if (i > 0) { i--; show(); } };
       next.onclick = ev => { ev.stopPropagation(); if (i < pages.length - 1) { i++; show(); } };
       closeEl.onclick = ev => { if (ev.target === closeEl || ev.target.classList.contains('x')) close(); };
-      closeOpen = close; closeEl.classList.remove('hidden'); show();
-      if (window.FAST) setTimeout(close, 60);
-      else if (opts.auto) setTimeout(close, opts.auto);
+      closeOpen = close;
+      const up = () => { if (closed) return; closeEl.classList.remove('hidden'); show(); if (window.FAST) setTimeout(close, 60); else if (opts.auto) setTimeout(close, opts.auto); };
+      if (window.FAST || !pages[0].img) up(); else picture(pages[0].img).then(up);
     });
   }
 

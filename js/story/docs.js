@@ -67,8 +67,8 @@
   const tideCells = (r, i, mark) => [0, 1, 2, 3].map(k => `<td class="${mark && DEATHS[i] && DEATHS[i][0] === r[k] ? 'circled' : ''}">${r[k] === undefined ? '' : hm(r[k])}</td>`).join('');
   const hm = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
   S.readTideCard = async function (quiet) {
-    const rows = S.tideRows().map((r, i) => `<tr><th>${i + 1}</th>${tideCells(r, i, F().ze_believes)}</tr>`).join('');
-    await G.closeup([{ img: PAPER, cls: '', html: `<h3 style="font-family:'IM Fell English',serif">Viragens da maré</h3><table class="doc-table"><tr><th>dia</th><th colspan="4">turnings</th></tr>${rows}</table>
+    const rows = S.tideRows().map((r, i) => `<tr><th>${i + FOG_DAY1}</th>${tideCells(r, i, F().ze_believes)}</tr>`).join('');
+    await G.closeup([{ img: PAPER, cls: '', html: `<h3 style="font-family:'IM Fell English',serif">Viragens da maré</h3><table class="doc-table"><tr><th>Nov.</th><th colspan="4">turnings</th></tr>${rows}</table>
       <p class="doc-hand" style="margin-top:0.8em">The river keeps strange hours in fog. —&nbsp;F.</p>` }]);
     if (!quiet && !F().tidecard_looked) { F().tidecard_looked = true; await say('alan_look_tidecard'); }
   };
@@ -140,15 +140,9 @@
     const EN = of.map(k => en.slice(n, n += k).join('|'));
     return G.closeup([...songPages('Rima para Livreiro', verses(S.RIMA_PT), 2), ...songPages('A Rhyme for a Bookseller', verses(EN), 2, D)]);
   };
-  // the Diário de Notícias: weather, football, and a week of tides. The fog came on the night of Monday 6 November
-  // 1995 (Novel I), so day 1 is Tuesday 7 and today, the ninth day, is Wednesday 15 (the tenth dawn is Thursday 16)
-  const FOG_DAY1 = 7, WEEKDAY = ['Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom', 'Seg'];
-  S.readPaper = () => {
-    const rows = S.tideRows().slice(0, 9).map((r, i) => `<tr><th>${WEEKDAY[i % 7]} ${i + FOG_DAY1}</th>${tideCells(r, i)}</tr>`).join('');
-    return G.closeup([{ img: PAPER, cls: '', html: `<h3 style="font-family:'IM Fell English',serif;letter-spacing:.08em">DIÁRIO DE NOTÍCIAS</h3>
-      <p style="font-size:.75em;margin:.2em 0 .6em">NEVOEIRO CONTINUA SOBRE A CIDADE · Benfica empata em Setúbal · O tempo: frio, nevoeiro cerrado</p>
-      <h4 style="margin:.2em 0">Marés · preia-mar e baixa-mar, Cais do Sodré</h4><table class="doc-table">${rows}</table>` }]);
-  };
+  // The fog came on the night of Monday 6 November 1995 (Novel I), so day 1 is Tuesday 7 and today, the ninth day,
+  // is Wednesday 15 (the tenth dawn is Thursday 16)
+  const FOG_DAY1 = 7;
   // the deduction, in Alan's notebook: the three deaths against the tide table
   S.deductionPage = () => {
     const rows = S.tideRows().slice(0, 9);
@@ -231,10 +225,10 @@
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
-  } } }], { auto: ticking ? 4200 : 0 });
+  } } }]);
 
   S.showPhoto = () => G.closeup([{ img: 'close:close_photo1934', cls: 'wide' }]);
   S.showPorthole = () => G.closeup([{ img: 'close:close_porthole', cls: 'square' }]);
   S.showClocks = () => G.closeup([{ img: 'close:close_clocks', cls: 'land', html: `<div class="doc-tags"><span style="left:11%;top:79%">F. 03:12</span><span style="left:33.5%;top:79%">B. 13:28</span><span style="left:56%;top:79%">C. 06:01</span><span style="left:79%;top:79%">J.C. 18:23</span></div>` }]);
-  S.showBellMark = (text, id) => G.closeup([{ img: (window.CLOSEUPS || []).includes('close_bell_' + id) ? 'close:close_bell_' + id : 'close:close_bronze', cls: 'land', html: `<div class="doc-engrave">${text}</div>` }], { auto: 2600 });
+  S.showBellMark = (text, id) => G.closeup([{ img: (window.CLOSEUPS || []).includes('close_bell_' + id) ? 'close:close_bell_' + id : 'close:close_bronze', cls: 'land', html: `<div class="doc-engrave">${text}</div>` }]);
 })();

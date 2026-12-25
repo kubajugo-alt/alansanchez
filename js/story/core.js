@@ -38,7 +38,7 @@
     alan_ask_ines_grandpa: 'Grandfather and bells.', alan_ask_ines_fate: 'The Brotherhood, after 1755.', alan_ask_ines_se_now: 'What now?', alan_ask_ines_plan: 'The plan, again.', alan_ask_ines_vasco: 'The curator.',
     // Rui
     alan_ask_murders: 'The drownings.', alan_ask_victims: 'The victims.', alan_ask_list: 'Anything else found?', alan_ask_strange: 'Seen this before?', alan_ask_1955: 'The year 1955.', alan_ask_fog: 'The fog.',
-    alan_what_now: 'His mother.', alan_ask_theft: 'The Sé break-in.', alan_tell_ferreira: "Ferreira's clocks.",
+    alan_what_now: 'His mother.', alan_ask_theft: 'The Sé break-in.',
     // Amália, Teixeira, Duarte
     alan_ask_amalia_who: 'Grandfather.', alan_ask_amalia_fog: 'The fog.', alan_ask_amalia_photo: 'The photograph.', alan_ask_amalia_song: 'The fado.', alan_ask_amalia_box: "Lacerda's music box.",
     alan_flirt_cop_1: 'Admire the uniform.', alan_flirt_cop_2: 'Test the fabric.', alan_flirt_cop_3: 'Go for the arm.', alan_flirt_guitar_1: 'Admire the instrument.', alan_flirt_guitar_2: 'Ask about lessons.',
@@ -57,7 +57,7 @@
     // Dona Ofélia
     alan_ask_of_name: 'Her name.', alan_ask_of_saturday: 'Saturday.', alan_ask_of_night: 'That night.', alan_ask_of_shoes: 'What she saw.',
     // Vasco: at the pit, and keeping him talking (a tone each, not the line)
-    alan_ask_vasco_twin: 'Ask him. Honestly.', alan_ask_pit: 'The pit.', alan_ask_marks: 'The marks.', alan_ask_frags: 'The clay.', alan_vasco_flirt: 'Try a line.', alan_shirt_ask: 'His shirt.', alan_ask_inscription: 'The mark by his boot.',
+    alan_ask_vasco_twin: 'Ask him. Honestly.', alan_ask_pit: 'The pit.', alan_ask_marks: 'The marks.', alan_ask_frags: 'The clay.', alan_vasco_flirt: 'Try a line.', alan_flirt_2: 'Try a line.', alan_flirt_3: 'Try another line.', alan_flirt_4: 'One more line.', alan_shirt_ask: 'His shirt.', alan_ask_inscription: 'The mark by his boot.',
     alan_layers: 'Blame the cat.', alan_layers_much: 'Offer yourself for dating.', alan_layers_little: 'Nod along.',
     alan_coins_2: 'Take his side.', alan_coins_much: 'Make it about you.', alan_coins_little: 'Ask the price.',
     alan_why_dig: 'Think about it.', alan_why_much: 'Be a rogue.', alan_why_little: 'Think about coffee.',
@@ -267,6 +267,7 @@
       idle: ['ines', 'ines_idle2'], talk: ['ines_talk', 'ines_talk2'], walk: ['ines_walk1', 'ines_walk2'],
       poses: { free: 'ines_free', steam: 'ines_steam', wrists: 'ines_wrists', block: 'ines_block', thrown: 'ines_thrown' },
       sets: {
+        freed: { idle: ['ines_wrists'], talk: ['ines_wrists'] }, // (cut loose in the cistern: her book is up in the shop)
         tied: { idle: ['ines_tied', 'ines_tied_struggle'], talk: ['ines_tied_shout', 'ines_tied_struggle'] },
         lantern: { idle: 'ines_lantern', talk: ['ines_lantern_talk', 'ines_lantern'], walk: ['ines_lwalk1', 'ines_lwalk2'],
           front: null, back: null, frontWalk: null, backWalk: null, walkStart: null, walkStop: null, viewTurn: null, turnLR: null }, // (as Alan's: it's in her hand in the side views only)
@@ -317,7 +318,7 @@
   // what the shared engine asks the story (it reads these when it needs them): the items with a painted icon in
   // art/icons (fx.js), and who refuses an item with a line of their own (engine/input.js)
   window.PAINTED_ICONS = ['notebook', 'sketch', 'bunktile', 'coins', 'key', 'ledger', 'magnifier', 'ginja', 'matches', 'glass', 'holywater', 'coffee', 'file55',
-    'fkey', 'bkey', 'bkey2', 'ckey', 'tidecard', 'vkey', 'tongue', 'tongue_wet', 'knife', 'sardine', 'lantern', 'newspaper', 'brotherhood_charter', 'reserve_key', 'vasco_card', 'sanches_fragment', 'lyrics_sheet', 'sino_sheet'];
+    'fkey', 'bkey', 'bkey2', 'ckey', 'tidecard', 'vkey', 'tongue', 'tongue_wet', 'knife', 'sardine', 'lantern', 'brotherhood_charter', 'reserve_key', 'vasco_card', 'sanches_fragment', 'lyrics_sheet', 'sino_sheet'];
   window.FAIL_BY_CHAR = { lacerda: 'alan_fail_lacerda_item', ze: 'alan_fail_ze_item', abilio: 'alan_fail_abilio_item', ines: 'alan_fail_ines_item', rui: 'alan_fail_rui_item', ofelia: 'ofelia_prop' };
   S.ITEMS = {
     notebook: { name: 'Notebook', read: async () => { await S.readNotebook(); const h = S.ch5Hint(); if (h) await say(h); },
@@ -355,10 +356,10 @@
     ledger: () => F().genealogy_read ? 'alan_use_ledger3' : F().decoded ? 'alan_use_ledger2' : F().stone_read ? 'alan_use_ledger' : 'alan_use_ledger0', matches: () => F().visited_ferreira ? 'alan_use_matches' : 'alan_use_matches0',
     glass: () => F().glassHoly ? 'alan_use_holywater' : F().ch >= 3 ? 'alan_use_glass' : 'alan_use_glass0', coffee: 'alan_use_coffee', file55: 'alan_use_file55', fkey: 'alan_use_fkey',
     tidecard: () => F().genealogy_read ? 'alan_use_tidecard' : 'alan_use_tidecard0', vkey: 'alan_use_vkey', bkey: 'alan_use_bkey', bkey2: 'alan_use_bkey2', ckey: 'alan_use_ckey', tongue: () => F().blood ? 'alan_use_tongue_wet' : 'alan_use_tongue',
-    knife: () => F().finaleIntro ? 'alan_use_knife' : 'alan_use_knife0', sardine: 'alan_use_sardine', lantern: 'alan_use_lantern', newspaper: 'alan_use_newspaper', brotherhood_charter: 'alan_use_charter',
+    knife: () => F().finaleIntro ? 'alan_use_knife' : 'alan_use_knife0', sardine: 'alan_use_sardine', lantern: 'alan_use_lantern', brotherhood_charter: 'alan_use_charter',
     reserve_key: 'alan_toss_wait', vasco_card: 'alan_use_vasco_card', sanches_fragment: () => F().genealogy_read ? 'alan_use_fragment' : 'alan_use_fragment0', twin: 'alan_use_twin', lyrics_sheet: 'alan_use_lyrics', sino_sheet: 'alan_use_sino',
   };
-  const PAPERS = { ledger: () => S.readLedger(true), file55: () => S.readFile55(true), tidecard: () => S.readTideCard(true), newspaper: () => S.readPaper(), brotherhood_charter: () => S.readCharter(true), lyrics_sheet: () => S.readLyrics(), sino_sheet: () => S.readSino() };
+  const PAPERS = { ledger: () => S.readLedger(true), file55: () => S.readFile55(true), tidecard: () => S.readTideCard(true), brotherhood_charter: () => S.readCharter(true), lyrics_sheet: () => S.readLyrics(), sino_sheet: () => S.readSino() };
   S.inspectItems = function () { // (js/story/main.js, once every item is listed)
     for (const id in USES) {
       const it = S.ITEMS[id]; if (!it) continue;
@@ -524,13 +525,8 @@
     if (!f.knows_1955_boy) return 'ines_hint_file';
     // the clockmaker's lock: once tried, or once everything else in the chapter is done and the tide card it holds
     // is all that's missing (Ch. II can't end without it, and the convent stays shut till then)
-    if (f.ch === 2 && !f.drawer_unlocked && !has('tidecard') && !f.tidecardTaken && (f.lock_tried || f.turnings_deduced)) return 'ines_hint_clocks';
-    if (f.ch === 2 && !f.turnings_deduced) { // B9: Ferreira's -> Rui -> his Diário -> the notebook
-      if (!has('newspaper') && !f.ferreira_told) return 'ines_hint_paper_2';
-      if (!has('newspaper')) return 'ines_hint_paper_3';
-      if (!f.lore_turnings) return 'ines_hint_river';
-      return 'ines_hint_paper_4';
-    }
+    if (f.ch === 2 && !f.drawer_unlocked && !has('tidecard') && !f.tidecardTaken) return 'ines_hint_clocks';
+    if (f.ch === 2 && !f.turnings_deduced) return f.lore_turnings ? 'ines_hint_paper_4' : 'ines_hint_river'; // the tide table on the notebook
     if (f.ch === 2 && f.heist_done && !f.knows_withdrawn && f.turnings_deduced) return 'ines_hint_rui_theft'; // B7: Rui's news about the Sé
     if (f.ch === 2 && S.bastosKeyHere && S.bastosKeyHere() && !f.bastos_done) return S.ofeliaWaits() ? 'ines_hint_ofelia_shop' : f.bastos_known || has('bkey') ? 'ines_hint_bastos' : 'ines_hint_spares'; // Prof. Bastos's flat
     if (!f.decoded && f.ch2_done && S.needBells && S.needBells()) return f.charter_shown ? 'ines_hint_bells2' : 'ines_hint_bells';

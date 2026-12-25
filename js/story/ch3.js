@@ -16,7 +16,7 @@
       { x: 1158, y: 440, rgb: '255,150,90', kind: 'candle', seed: 3, glow: 60, ga: 0.25, power: 0.18, reach: 360, shadow: false },
     ],
     entries: { default: [70, 670, 'e'], map: [70, 670, 'e'] },
-    layers: [{ img: 'convent_stone_salt', x: 14, y: 88, k: 0.5, when: () => !F().stone_washed }, { img: 'convent_stone', x: 14, y: 88, k: 0.5, when: () => F().stone_washed }],
+    layers: [{ img: 'cipher_wheel', x: 0, y: 0, when: () => false }, { img: 'cipher_ring', x: 0, y: 0, when: () => false }, /* the cipher's stone, openCipher */ { img: 'convent_stone_salt', x: 14, y: 88, k: 0.5, when: () => !F().stone_washed }, { img: 'convent_stone', x: 14, y: 88, k: 0.5, when: () => F().stone_washed }],
     animBack(g, t) {
       FX.masked(g, G.mask(), m => {
         if (F().dawn) { // a clear sky after nine days: blue above, gold towards the horizon, a few thin clouds
@@ -132,6 +132,38 @@
 
   // ---------------------------------------------------------------- the cipher wheel
   // shift 7, from Amália's fado
+  // the stone's round relief with its two rings of letters: the outer one turns, a letter at a time, over the inner one
+  // (art: scripts/cipher_wheel.py). A drag turns it too. Returns { to(k) }
+  function stoneWheel(box, turn) {
+    const { ABC } = S.cipher, N = 760, C = N / 2, A = Math.PI * 2 / 26;
+    let c = box.querySelector('canvas'); if (!c) { c = document.createElement('canvas'); c.width = c.height = N; box.prepend(c); }
+    const g = c.getContext('2d'), E = window.Engine, pic = k => E.IMG['lay:' + k], names = ['cipher_wheel', 'cipher_ring'];
+    let at = 0, want = 0, raf = 0, drag = null;
+    const letter = (ch, a, r, size, gold) => { // cut into the stone: its shadowed edge above, its lit edge below, wherever the ring has turned it
+      const x = C + Math.sin(a) * r, y = C - Math.cos(a) * r, put = (dx, dy, f) => { g.save(); g.translate(x + dx, y + dy); g.rotate(a); g.fillStyle = f; g.fillText(ch, 0, 0); g.restore(); };
+      g.font = `700 ${size}px 'Cinzel', serif`; put(1.4, 1.8, 'rgba(255,238,200,0.42)'); put(-1, -1.4, 'rgba(10,6,2,0.75)'); put(0, 0, gold ? '#f0c878' : '#2c2114');
+    };
+    const draw = () => {
+      raf = 0; if (!c.isConnected) return;
+      at += (want - at) * 0.24; if (Math.abs(want - at) < 0.002 || window.FAST) at = want;
+      g.clearRect(0, 0, N, N); g.textAlign = 'center'; g.textBaseline = 'middle';
+      const [a, b] = names.map(pic); if (a) g.drawImage(a, 0, 0, N, N);
+      if (b) { g.save(); g.translate(C, C); g.rotate(at * A); g.drawImage(b, -C, -C, N, N); g.restore(); }
+      const l = g.createLinearGradient(N * 0.2, N * 0.1, N * 0.8, N * 0.95); l.addColorStop(0, 'rgba(255,240,205,0.20)'); l.addColorStop(0.5, 'rgba(0,0,0,0)'); l.addColorStop(1, 'rgba(0,0,0,0.42)');
+      g.save(); g.beginPath(); g.arc(C, C, C * 0.992, 0, 7); g.clip(); g.fillStyle = l; g.fillRect(0, 0, N, N); g.restore();
+      for (let i = 0; i < 26; i++) { letter(ABC[i], i * A, C * 0.662, 40, i === 0); letter(ABC[i], (i + at) * A, C * 0.882, 47, false); }
+      if (at !== want) raf = requestAnimationFrame(draw);
+    };
+    const go = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    Promise.resolve(E.ensure && E.ensure(names.map(n => 'lay:' + n))).then(go, go);
+    if (document.fonts && document.fonts.load) document.fonts.load("700 40px 'Cinzel'").then(go, () => {});
+    const ang = e => { const r = c.getBoundingClientRect(); return Math.atan2(e.clientX - r.left - r.width / 2, -(e.clientY - r.top - r.height / 2)); };
+    c.onpointerdown = e => { drag = ang(e); c.setPointerCapture(e.pointerId); };
+    c.onpointermove = e => { if (drag == null) return; let d = ang(e) - drag; d = Math.atan2(Math.sin(d), Math.cos(d)); if (Math.abs(d) > A * 0.75) { const s = Math.sign(d); drag += s * A; turn(s); } };
+    c.onpointerup = c.onpointercancel = () => { drag = null; };
+    go();
+    return { to(k) { want = k; go(); } };
+  }
   S.openCipher = function () {
     const { ABC, shift, PLAIN } = S.cipher;
     const CIPHER = shift(PLAIN, 7);
@@ -139,8 +171,11 @@
     if (F().decoded) return say('alan_look_ledger_decoded');
     return new Promise(resolve => {
       const m = document.getElementById('cipher');
-      let k = 0;
+      let k = 0, turned = 0;
+      const step = s => { k = (k + 26 + s) % 26; turned += s; sfx('stone_notch', 0.7, 0.9 + Math.random() * 0.2); upd(); };
+      const wheel = stoneWheel(m.querySelector('.wheel'), step);
       const upd = () => {
+        wheel.to(turned);
         m.querySelector('.outer').textContent = shift(ABC, (26 - k) % 26); // the outer ring turns, the inner stands still
         m.querySelector('.inner').textContent = ABC;
         m.querySelector('.ct').textContent = CIPHER;
@@ -148,8 +183,8 @@
         m.querySelector('.shift').textContent = '';
       };
       upd();
-      m.querySelector('.left').onclick = () => { k = (k + 25) % 26; sfx('stone_notch', 0.7, 0.9 + Math.random() * 0.2); upd(); };
-      m.querySelector('.right').onclick = () => { k = (k + 1) % 26; sfx('stone_notch', 0.7, 0.9 + Math.random() * 0.2); upd(); };
+      m.querySelector('.left').onclick = () => step(-1);
+      m.querySelector('.right').onclick = () => step(1);
       const close = async ok => {
         G.showModal('cipher', false);
         if (ok === null) return resolve();

@@ -83,7 +83,7 @@
   // for the hand: each correct strike lets him gain a stage, dawdling or a wrong strike too, and if he
   // reaches the platform before the fourth note, the water has Alan. Six marks of water, as before.
   const ORDER = ['sanches', 'coutinho', 'bastos', 'ferreira'];
-  const MARKS = { ferreira: [585, 232], coutinho: [692, 226], sanches: [604, 316], bastos: [706, 322] };
+  const MARKS = { ferreira: [604, 232], coutinho: [692, 226], sanches: [604, 316], bastos: [706, 322] };
   const PLATFORM = [690, 420], CAUSEWAY_END = [600, 428]; // on the platform's front band; the walkway's top, where it meets it
   ROOMS.cistern = {
     quiet: true, // the sound between rooms (engine/rooms.js passSound)
@@ -126,7 +126,7 @@
       if (F().sinkAt) FX.drips(g, t, [[F().sinkAt[0], F().sinkAt[1], F().sinkAt[1] - 1, 1.2]], '170,255,210', dropRing());
       if (S.seaFrame && S.film('arm')) S.drawFlood(g, t);
       S.drawPuddle(g, t);
-      S.drawMarks(g, t);
+      S.drawMarks(g, t); S.drawMarkLabels(g);
       S.drawBellHit(g, t);
       if (F().ringing) for (let i = 0; i < 3; i++) { // the fourth note drawn back in: rings close on the bell, brighter as they reach it
         const r = 480 - ((t * 220) + i * 160) % 480;
@@ -136,13 +136,13 @@
       S.drawSplashes(g, t, true);
       S.idleHint(t); S.raceTick(t); S.floatTick(t);
     },
-    animFg(g, t) { S.drawMarkLabels(g); if (S.seaFrame && S.film('arm')) S.drawWading(g, t); else S.drawFlood(g, t); S.drawVortex(g, t); drawLamp(g); S.drawWet(g, t); S.drawLiving(g, t); S.drawSplashes(g, t); if (F().won) { g.fillStyle = 'rgba(255,200,140,0.08)'; g.fillRect(0, 0, 1280, 720); } },
+    animFg(g, t) { if (S.seaFrame && S.film('arm')) S.drawWading(g, t); else S.drawFlood(g, t); S.drawVortex(g, t); drawLamp(g); S.drawWet(g, t); S.drawLiving(g, t); S.drawSplashes(g, t); if (F().won) { g.fillStyle = 'rgba(255,200,140,0.08)'; g.fillRect(0, 0, 1280, 720); } },
     npcs: [
       { id: 'lacerda', ch: 'lacerda_robe', x: 845, y: 572, dir: 'w', fixedDir: true, name: 'Lacerda', when: () => !F().won,
         look: 'narr_look_lacerda_robe', talk: () => say('lacerda_patient'), // ("You killed him." was said once, on the way in)
         take: () => S.cisternDeath(),
         items: { ledger: () => S.giveLedger(), tongue: () => S.cisternDeath(), knife: () => S.cisternDeath(), any: 'alan_fail_lacerda_item' } },
-      { id: 'ines', x: 1078, y: 640, dir: 'w', fixedDir: true, set: () => F().bell_lit ? 'lantern' : F().ines_free ? null : 'tied', name: 'Inês',
+      { id: 'ines', x: 1078, y: 640, dir: 'w', fixedDir: true, set: () => F().bell_lit ? 'lantern' : F().ines_free ? 'freed' : 'tied', name: 'Inês',
         look: () => say(F().ines_free ? 'narr_look_ines' : 'narr_look_ines_tied'), talk: () => say(S.cisternHint()),
         items: { knife: () => S.cutRopes(), lantern: () => S.giveLantern(), any: 'alan_fail_ines_item' } },
     ],
@@ -289,12 +289,12 @@
       if (own > 0) FX.glow(g, x, y, 40, '120,235,255', (a + 0.14) * own);
     }
   };
-  // their names, drawn over the figures (animFg) so Alan and Lacerda never hide them
+  // their names, on the bronze: behind whoever stands in front of the bell
   S.drawMarkLabels = function (g) {
-    if (!F().bell_lit || F().won) return;
+    if (!F().bell_lit || F().won || document.querySelector('#marks.on')) return; // (H shows the same names)
     g.font = "700 12px 'Cinzel', serif"; g.textAlign = 'center';
     for (const id of Object.keys(MARKS)) {
-      const [x, y] = MARKS[id], done = (F().struck || []).includes(id);
+      const [x0, y] = MARKS[id], x = x0 + (id === 'ferreira' ? 13 : 0), done = (F().struck || []).includes(id); // (the longest name, on the bronze and not off its edge)
       g.fillStyle = done ? 'rgba(200,255,225,0.95)' : ownLight() > 0.5 ? 'rgba(205,245,255,0.95)' : 'rgba(255,235,190,0.92)'; g.fillText(id.toUpperCase(), x, y + 4);
     }
     g.textAlign = 'left';
@@ -652,7 +652,7 @@
     if (!window.FAST) await G.player.walkTo(1010, 646);
     G.player.dir = 'e'; G.player.pose = 'reach'; sfx('rope_cut'); // close to her, and turned to her
     await G.wait(window.FAST ? 20 : 700); G.player.pose = null;
-    F().ines_free = true; ines.idleIdx = 0; ines.set = null; ines.pose = 'free'; ines.def.fixedDir = false; // (the ropes drop off her as she straightens)
+    F().ines_free = true; ines.idleIdx = 0; ines.set = 'freed'; ines.pose = 'free'; ines.def.fixedDir = false; // (the ropes drop off her as she straightens)
     await say('ines_free', 'alan_cat');
     await say('ines_whisper'); // Bastos's rule: the sea obeys the hand on the bell
     ines.pose = null;

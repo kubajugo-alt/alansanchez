@@ -154,10 +154,10 @@ const STEPS = [
   go('graça: down again, done', 'Stairs down', 'bastos_stair', { expect: "room === 'bastos_stair' && !has('bkey2')" }),
   go('graça: out to the street', 'Street door', 'bastos_out'),
   go('graça: back to the city', 'Back to the city', 'map'),
-  // II.3a the Diário
+  // II.3a Rui's news of the theft, and the two lists side by side
   ...mapOut('Polícia Judiciária', 'police_out', 'The door of the Judiciária', 'police'),
-  talk("police: tell Rui about Ferreira's clocks (his Diário)", 'rui', ["been to Ferreira's", 'Goodbye'], { expect: "has('newspaper') && f.knows_withdrawn" }),
-  combine('the Diário on the notebook (the turnings)', 'newspaper', 'notebook', { expect: 'f.turnings_deduced && f.ch2_ready' }),
+  talk('police: the news from the Sé', 'rui', ['break-in', 'Goodbye'], { expect: 'f.knows_withdrawn' }),
+  combine('the tide table on the notebook (the turnings)', 'tidecard', 'notebook', { expect: 'f.turnings_deduced && f.ch2_ready' }),
   ...outBy('police: out', 'Door', 'police_out'),
   ...MAP_TO_SHOP.slice(0, 1),
   go('street: into the bookshop (Inês pulls it together, Chapter III)', 'Livraria Sanches', 'shop', { expect: 'f.ch2_done && f.ch === 3' }),

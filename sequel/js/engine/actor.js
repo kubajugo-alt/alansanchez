@@ -41,6 +41,7 @@
   const PAIR_STEP = 0.16;       // one pair painting to the next (an unbutton, a kiss): a quick dissolve
   const canMorph = () => !!(window.Warp && window.WARP !== false && !window.FAST && Warp.ok); // the mesh warp is running
   const XFADE_SHORT = 0.1, FLAT_XF = 0.06;
+  const APART = 9, APART_XF = 0.045; // the face more than this far from where it was (scene px): two or three frames, no longer
   // Walking (the walk lab, ?scene=walklab, compares the settings; window.WALK overrides them):
   //   lock    how much of the planted foot's slide is taken out: while a walk frame is up the figure is drawn where it
   //           stood when that frame began (1: the foot stays put, then the next frame steps on; 0: it glides)
@@ -499,6 +500,12 @@
       if (A.flipped) u = 1 - u;
       return E.alphaAt(A.im, u, v) > 40;
     }
+    // how far his face moves between two paintings (scene px; js/faces.js knows where each has it). null: not known
+    headGap(a, af, b, bf) {
+      const at = (k, f) => { const F = window.FACES && window.FACES[k], A = F && F.box && this.place(k, f); if (!A) return null;
+        const [x, y, w, h] = F.box, u = (x + w / 2) / A.sp.w; return [A.x + (f ? 1 - u : u) * A.w, A.y + (y + h / 2) * A.s]; };
+      const p = at(a, af), q = at(b, bf); return p && q ? Math.hypot(p[0] - q[0], p[1] - q[1]) : null;
+    }
     // sprite placement relative to the feet, in scene px
     place(key, flipped) {
       const sp = E.SPRITES[key], im = IMG['spr:' + key];
@@ -641,7 +648,7 @@
       this.lastFlip = flipped;
       // a turn with no painted front view: the old facing dissolves into the new one (a mirror flip, softened)
       const turned = faceTurn && !this.lrRun && !frontOK && !this.walking && !window.FAST && this.curFlip != null && this.curFlip !== flipped;
-      if (turned && key === this.cur) { this.prev = key; this.prevFlip = this.curFlip; this.fadeDur = this.fadeT = TURN_XF; this.fadeSim = true; this.fadeHand = false; }
+      if (turned && key === this.cur) { this.prev = key; this.prevFlip = this.curFlip; this.fadeDur = this.fadeT = this.headGap(key, flipped, key, this.curFlip) > APART ? APART_XF : TURN_XF; this.fadeSim = true; this.fadeHand = false; }
       if (key !== this.cur) {
         // a walk frame to the next (in any of its cycles: side, front, back) is a step, blended as WALK says
         const inCycle = this.walking && this.cycle().includes(key) && [F.walk, F.frontWalk, F.backWalk].some(c => arr(c).includes(this.cur));
@@ -685,6 +692,8 @@
         const inRun = run && this.ibSeq && this.ibSeq.includes(key) && this.ibSeq.includes(this.prev);
         this.fadeDur = fadeTime({ run, similar, forced, inRun, flat, stepX, turned, edge, plain, via, walking: this.walking, runStep: this.runOn ? this.runStep : this.ibStep, xfNext: this.xfNext });
         if (!forced && !window.FAST && !canMorph()) this.fadeDur = Math.min(this.fadeDur, FLAT_XF); // no warp to bend one into the other: hardly more than a cut, or two of him show
+        // a dissolve between two paintings with the head in two places shows two of him: hardly more than a cut
+        if (this.prev && !forced && !morph && !run && !(this.xfAll > 0) && this.fadeDur > APART_XF && this.headGap(key, flipped, this.prev, this.prevFlip) > APART) this.fadeDur = APART_XF;
         this.xfNext = 0;
         this.fadeSim = !!similar;
         this.fadeHand = !!(forced || plain);

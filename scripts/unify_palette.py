@@ -45,7 +45,7 @@ PAIRS = {'pair_brow': (.45, 1), 'pair_kiss': (.5, 1), 'pair_unbutton': (.5, 1),
                                                    'shirtfly', 'u1', 'u2', 'undress2', 'l1', 'l2']},
          'pair_guitar_lesson': (.45, 1),
          **{f'pair_vasco_{k}': (0, .48) for k in ['card', 'catch', 'clapper', 'coffee', 'fragment', 'kiss', 'kneel', 'ladder',
-                                                   'lanyard', 'shirtless', 'thumb']},
+                                                   'shirt', 'collar', 'shirtless', 'thumb']},
          **{f'pair_wring_{k}': (.55, 1) for k in '123'}}
 WARM = list(dict.fromkeys(WARM + (list(PAIRS) if '--pairs' in sys.argv else [])))
 # shared frames where Alan is shirtless: only his jeans are corrected (his skin reads as leather)

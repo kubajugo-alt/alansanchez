@@ -199,7 +199,7 @@ SMILING = {'alan_undress4', 'pair_cop_belt', 'pair_cop_belt2', 'pair_cop_buttons
            'vasco_climb', 'vasco_coffee', 'vasco_delight', 'vasco_find', 'vasco_fluster', 'vasco_front', 'vasco_give', 'vasco_kneel_talk', 'vasco_trowel'}
 
 # the same, for a partner's face in a pair painting (keyed by the frame, so kept apart from Alan's own list)
-PARTNER_SMILING = {'vasco': {'pair_vasco_card', 'pair_vasco_catch', 'pair_vasco_coffee', 'pair_vasco_fragment', 'pair_vasco_lanyard',
+PARTNER_SMILING = {'vasco': {'pair_vasco_card', 'pair_vasco_catch', 'pair_vasco_coffee', 'pair_vasco_fragment', 'pair_vasco_shirt', 'pair_vasco_collar',
                              'pair_vasco_shirtless', 'pair_vasco_thumb', 'pair_vasco_ladder', 'pair_vasco_after'}}
 
 

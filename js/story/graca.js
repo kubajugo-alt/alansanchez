@@ -28,7 +28,8 @@
   function beside(x, y, now) {
     const h = E.scaleAt(y), gap = h * 0.52, sd = (RAIL[G.room.id] && RAIL[G.room.id](x)) || (now < x ? -1 : 1);
     const at = s => E.clampToPoly(x + s * gap, y - (y > 500 ? 8 : 0), roomWalk());
-    const a = at(sd); return Math.abs(a[0] - x) > gap * 0.7 ? a : at(-sd);
+    let a = at(sd); if (Math.abs(a[0] - x) <= gap * 0.7) a = at(-sd);
+    return G.room.id === 'bastos_landing' && a[1] < 540 && a[0] > 480 && a[0] < 730 ? E.clampToPoly(478, 512, roomWalk()) : a; // (never before Bastos's door)
   }
   function tagAlong() {
     const i = along && G.npc('ines'), p = G.player; if (!i || !i.visible || !p.visible || i.engaged || i.pose) return;

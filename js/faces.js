@@ -2219,28 +2219,6 @@ window.FACES = {
   ],
   "ok": true
  },
- "pair_vasco_lanyard": {
-  "box": [
-   100,
-   89,
-   39,
-   65
-  ],
-  "mouths": [
-   "A",
-   "B",
-   "C",
-   "D",
-   "D_40",
-   "D_70",
-   "E",
-   "F"
-  ],
-  "eyes": [
-   "closed"
-  ],
-  "ok": true
- },
  "pair_vasco_shirtless": {
   "box": [
    115,
@@ -2984,28 +2962,6 @@ window.FACES = {
    62,
    57,
    75
-  ],
-  "mouths": [
-   "A",
-   "B",
-   "C",
-   "D",
-   "D_40",
-   "D_70",
-   "E",
-   "F"
-  ],
-  "eyes": [
-   "closed"
-  ],
-  "ok": true
- },
- "pair_vasco_lanyard__vasco": {
-  "box": [
-   193,
-   60,
-   50,
-   59
   ],
   "mouths": [
    "A",
@@ -28712,23 +28668,114 @@ window.FACES = {
   "ok": true
  },
  "pair_guitar_lesson__guitar": {
- "box": [
-  148,
-  188,
-  48,
-  48
- ],
- "mouths": [
-  "A",
-  "B",
-  "C",
-  "D",
-  "D_40",
-  "D_70",
-  "E",
-  "F"
- ],
- "eyes": [],
- "ok": true
-}
+  "box": [
+   148,
+   188,
+   48,
+   48
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "pair_vasco_shirt__vasco": {
+  "box": [
+   207,
+   53,
+   55,
+   62
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "closed"
+  ],
+  "ok": true
+ },
+ "pair_vasco_collar__vasco": {
+  "box": [
+   207,
+   52,
+   50,
+   64
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "closed"
+  ],
+  "ok": true
+ },
+ "pair_vasco_collar": {
+  "box": [
+   103,
+   43,
+   58,
+   76
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "C_40",
+   "C_70",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "E_40",
+   "E_70",
+   "F",
+   "F_40",
+   "F_70"
+  ],
+  "eyes": [
+   "half",
+   "closed"
+  ],
+  "ok": true
+ },
+ "pair_vasco_shirt": {
+  "box": [
+   104,
+   60,
+   62,
+   62
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ }
 };

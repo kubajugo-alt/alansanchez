@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-152; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-153; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2479,6 +2479,25 @@ At the user's word ("start with the clothes on the floor, then follow to other p
 - `S.quayGuilt` and `S.quayBack` (`js/story/ch4.js`): once, on the quay after the boat, before Celeste teases him. He lands facing the river (`entries.boat` is a getter), and turns when Celeste speaks. Preview `?scene=quayafter`.
 - Checked: both scenes filmed at normal speed with sound, no errors; from the cabin to the quay in Full and Discreet, he faces the river, then turns; smoke romance pass; validator 0 errors. A full playthrough with logs 151 and 152 was won (196 steps, 1233 s).
 - Open: Celeste's and Rosa's quay lines still count "five" (new words with the user).
+
+### 153. New words, the clock that opens the bench, ten fixes, the shirt and the collar (25 December 2026)
+
+- **Words** (amendments 9, 14, 15, 29, 32; approved, 33 takes recorded with mouth cues): the opening says more of Grandfather and of why both are afraid
+  for Alan; in the museum Inês says aloud that the fourth name is Sanches before she wants the Sé; four funnier answers from Vasco; the drawer that "won't
+  open"; his mother is Lorraine, as in Book IV; Celeste and the fish-seller no longer count. Vasco's flirts come one at a time (`se.js`), none twice.
+- **The tide clock opens Ferreira's bench** (37, 38; `js/story/ch2.js`): the front is carved wood (`ferreira_waves`); winding the tide clock slides a strip aside
+  (`ferreira_waves_open`, `ferreira_lock`) and shows the four-wheel lock, 0312, unchanged (the user: keep the code lock). The tide table from the drawer on
+  the notebook gives the turnings. Rui's newspaper is only to look at; the item is gone (old saves drop it).
+- **Ten fixes** (QA and the user's report): close-ups wait for their decoded picture and stay until closed (`stills.js`); no two Alans in a crossfade when the head
+  moves (`headGap`, `actor.js`); on phones the tip, the bag (48 px, in rows), the title and its help text; drawn gold arrows, the cipher wheel in carved stone
+  (`scripts/cipher_wheel.py`), it turns by dragging too; Inês without her book in the cistern once untied (`freed`); a click on the empty corner of a person's box goes to
+  what is behind (`input.js`); Inês never in Alan's way at Bastos's door, and she moves on when hidden behind him; names on the bell drawn behind people; pigeons under the tram.
+- **`pair_vasco_lanyard` is gone** (17). My warp of it pinched Alan's forearm (the user: redraw it). Two new paintings (Canva, from the height-corrected
+  figures): `pair_vasco_shirt`, his hands on the fourth button (`S.fixShirt`), and `pair_vasco_collar`, his near hand at the collar (after the key comes back). Equal heights,
+  the key on its cord. Vasco's shirt and the mud on his trousers brought to his other paintings. Mouths: Vasco's and Alan's carried (`mouth_carry.py`), the beard's tone
+  matched; for Alan's bowed head in `shirt` a sheet of its own. `js/breath.js`: only these two entries added.
+- Checked: validator 0 errors, unit 72/72 in both games, `map_rule.mjs`, `input_ui.mjs`, `tips.mjs`, `touch_press.mjs`; the bench, the wheel, the bag and the title photographed on desktop
+  and phone, both new pit pictures in the room; the full playthrough on the release is in entry 154.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

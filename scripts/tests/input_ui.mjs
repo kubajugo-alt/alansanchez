@@ -17,7 +17,7 @@ const enter = (p, room, flags, inv, pos) => p.evaluate(async ([room, flags, inv,
   Game.sandbox(); Object.assign(Game.flags, flags); Game.state.inv = inv; await Game.goRoom(room, null, { noEnter: true, instant: true, noSave: true, pos }); Game.renderInv();
   await Engine.ensure(['spr:alan_walk1']);
 }, [room, flags, inv, pos]);
-const ITEMS15 = ['notebook', 'key', 'ledger', 'coins', 'newspaper', 'file55', 'tidecard', 'lyrics_sheet', 'sketch', 'matches', 'tongue', 'vasco_card', 'knife', 'magnifier', 'lantern'];
+const ITEMS15 = ['notebook', 'key', 'ledger', 'coins', 'bunktile', 'file55', 'tidecard', 'lyrics_sheet', 'sketch', 'matches', 'tongue', 'vasco_card', 'knife', 'magnifier', 'lantern'];
 
 async function busyAndBag() {
   const p = await open({ viewport: { width: 1280, height: 720 } });
@@ -99,7 +99,7 @@ async function phone(w, h) {
   });
   ok(`phone ${w}x${h}: buttons apart, 44 px`, !r.cross && r.small >= 43.9, JSON.stringify(r.b.map(a => a.map(Math.round))));
   ok(`phone ${w}x${h}: every menu row reachable, 44 px`, m.every(x => x[2] && (x[3] !== 'BUTTON' || x[1] >= 44)), JSON.stringify(m.filter(x => !x[2] || x[1] < 44)) + ' ' + m.length + ' rows');
-  if (h > w) ok('phone upright: asked to turn it', /Turn your phone/.test(r.note));
+  if (h > w) ok('phone upright: asked to turn it', /Turn the screen on its side/.test(r.note));
   await p.tap('#menu-btn'); await p.waitForTimeout(100); ok(`phone ${w}x${h}: the menu shuts`, await p.evaluate(() => !document.getElementById('menu').classList.contains('open')));
   await p.close();
 }

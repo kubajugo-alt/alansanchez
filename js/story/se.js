@@ -53,7 +53,7 @@
     deflate: ['vasco_little_1', 'vasco_little_3', 'vasco_little_4', 'vasco_little_5'],
     worried: ['vasco_fall'],
     scandalised: ['vasco_much_3'],
-    amused: ['vasco_rope', 'vasco_closed', 'vasco_loan'],
+    amused: ['vasco_flirt_2', 'vasco_flirt_4', 'vasco_closed', 'vasco_loan'],
     hopeful: ['vasco_cameo', 'vasco_thursday_then', 'vasco_thursday_truth', 'vasco_thu_down', 'vasco_after_2'] };
   // the twin and the reserve (Chapter III), and Thursday's debt
   Object.assign(VPOSE, { deflate: VPOSE.deflate.concat(['vasco_hook', 'vasco_thu_pause', 'vasco_not_here']),
@@ -71,7 +71,7 @@
   VPOSE.amused = VPOSE.amused.concat(VPOSE.laugh); VPOSE.laugh = [];
   for (const [pose, ids] of Object.entries(VPOSE)) if (S.CHARS.vasco.frames.poses[pose]) ids.forEach(id => { S.LINE_POSE[id] = ['vasco', pose]; });
   // his face answers Alan's lines while he's in the scene (the mood each one gets; others, now and then, a smile)
-  const VREACT = { alan_vasco_hello: 'amused', alan_relation: 'laugh', alan_romantic: 'tender', alan_vasco_flirt: 'fluster', alan_bottom: 'scandalised',
+  const VREACT = { alan_vasco_hello: 'amused', alan_relation: 'laugh', alan_romantic: 'tender', alan_vasco_flirt: 'fluster', alan_flirt_2: 'amused', alan_flirt_3: 'fluster', alan_flirt_4: 'amused', alan_bottom: 'scandalised',
     alan_close: 'fluster', alan_thursday: 'delight',
     alan_fine: 'worried', alan_cameo: 'delight', alan_romans: 'tender', alan_wait: 'hopeful', alan_documents: 'amused', alan_pit_ladder: 'fluster',
     alan_ask_pit: 'delight', alan_ask_marks: 'delight', alan_ask_frags: 'delight', alan_layers: 'laugh', alan_toss_ines: 'worried', alan_shirt_ask: 'fluster', alan_coins_2: 'delight', alan_why_dig: 'tender', alan_quiet_2: 'laugh', alan_collar_3: 'tender',
@@ -98,7 +98,7 @@
   if (window.SPRITES.vasco_kneel_down) S.CHARS.vasco.frames.poses.kneeldown = 'vasco_kneel_down';
   // Alan and Vasco painted together (Alan left, Vasco right): played as Alan's pose with Vasco hidden.
   // The painting stands on Alan's feet; Vasco's painted feet land where Vasco stood (S.pairIn / S.pairOut)
-  ['catch', 'lanyard', 'thumb', 'kneel', 'kiss', 'card', 'fragment', 'coffee', 'ladder', 'clapper', 'shelf', 'tie', 'after'].forEach(k => { S.CHARS.alan.frames.poses['pair_vasco_' + k] = 'pair_vasco_' + k; });
+  ['catch', 'shirt', 'collar', 'thumb', 'kneel', 'kiss', 'card', 'fragment', 'coffee', 'ladder', 'clapper', 'shelf', 'tie', 'after'].forEach(k => { S.CHARS.alan.frames.poses['pair_vasco_' + k] = 'pair_vasco_' + k; });
   // (a cut: under a fade to black, or a scene that has just placed the two of them)
   S.vpair = function (k) {
     const key = 'pair_vasco_' + k, p = G.player, v = G.npc('vasco');
@@ -375,11 +375,16 @@
       ask('alan_ask_pit', 'saw_pit', ['vasco_pit']),
       ask('alan_ask_marks', 'saw_marks', ['vasco_marks', 'alan_relation']),
       ask('alan_ask_frags', 'saw_frags', ['vasco_blood', 'alan_romantic']),
-      { line: 'alan_vasco_flirt', once: true, run: () => say('vasco_rope') },
+      ...flirts(['alan_vasco_flirt', 'alan_flirt_3']),
       { label: 'Goodbye.', bye: true },
     ]);
     if (F().dig_questions >= 3 && !F().in_pit) await S.intoPit();
   };
+
+  // Alan's lines, one at a time and never the same one twice, each with its own answer (two at the rim, the rest down in the pit)
+  const FLIRT = { alan_vasco_flirt: 'vasco_flirt_1', alan_flirt_2: 'vasco_flirt_2', alan_flirt_3: 'vasco_flirt_3', alan_flirt_4: 'vasco_flirt_4' };
+  const flirts = ids => { const used = F().vflirts || (F().vflirts = []); return ids.map(id => ({ line: id,
+    when: () => ids.find(k => !used.includes(k)) === id, run: () => { used.push(id); return say(FLIRT[id]); } })); };
 
   // down the ladder: Alan slips, Vasco catches him
   S.intoPit = async function () {
@@ -407,7 +412,7 @@
     await G.dialog([
       { line: 'alan_shirt_ask', when: () => !F().lanyard_taken, bye: true, run: () => S.fixShirt() },
       { line: 'alan_ask_inscription', when: () => F().lanyard_taken && G.has('reserve_key'), bye: true, run: () => S.inscription() },
-      { line: 'alan_vasco_flirt', once: true, run: () => say('vasco_rope') },
+      ...flirts(['alan_flirt_2', 'alan_flirt_4', 'alan_vasco_flirt', 'alan_flirt_3']),
       { label: 'Goodbye.', bye: true },
     ]);
   };
@@ -418,9 +423,9 @@
     const p = G.player, v = G.npc('vasco');
     await say('vasco_shirt_1', 'alan_shirt_1');
     if (v && !window.FAST) { await p.walkTo(Math.max(PIT_X[0] + 20, v.x - 110), PIT_RIM); p.dir = 'e'; v.dir = 'w'; }
-    // close: Alan's hands at his collar (the lanyard frame), Vasco looking at his face
+    // close: Alan's hands at his collar (the shirt frame), Vasco looking at his face
     Sound.cue('vasco_theme', { xf: 4 }); // the shirt buttons: Alan's theme gives way to Vasco's
-    await S.withPair('lanyard', async () => {
+    await S.withPair('shirt', async () => {
       await say('vasco_shirt_2', 'alan_shirt_2');
       sfx('key_jingle', 0.12);
       await G.say('narr_shirt', { offscreen: true });
@@ -577,7 +582,7 @@
     if (v) { v.pose = null; v.dir = 'w'; }
     // and back where it came from, with the same hands
     await say('alan_collar_2');
-    await S.withPair('lanyard', () => say('vasco_collar_2'));
+    await S.withPair('collar', () => say('vasco_collar_2'));
     await say('alan_collar_3');
     await G.say('narr_key_clip_2', { offscreen: true });
     F().in_pit = false; F().heist_done = true; F().key_returned = true;

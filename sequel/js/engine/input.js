@@ -81,7 +81,9 @@
     // a click on someone's painted body is always that person
     for (const a of people) if (inBox(a) && a.opaqueAt(x, y)) return { kind: 'npc', actor: a, def: a.def };
     if (best && bestA < 5000) return { kind: 'hot', def: best };
-    for (const a of people) if (inBox(a)) return { kind: 'npc', actor: a, def: a.def };
+    // beside someone, in the empty corners of their box: what is behind them, unless the click all but touches them
+    const near = a => [[-12, 0], [12, 0], [0, -12], [0, 12]].some(d => a.opaqueAt(x + d[0], y + d[1]));
+    for (const a of people) if (inBox(a) && (!best || near(a))) return { kind: 'npc', actor: a, def: a.def };
     return best ? { kind: 'hot', def: best } : null;
   }
   function nameOf(t) { const n = t.def.name; return typeof n === 'function' ? n() : n; }

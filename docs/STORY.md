@@ -28,7 +28,7 @@ The main changes:
 
 This pass records the game as it is built; no story was invented. The walkthrough had fallen behind the code in several places, so every chapter was checked against it.
 
-- **Rui's Diário (II.3a, new).** Rui offers his paper when Alan tells him about Ferreira's tide clock, and Alan reaches past him and takes it there and then (the desk hotspot sat behind Rui). Old saves can ask for it. The turnings are now worked out from the Diário and the notebook; the tide clock only agrees.
+- **The tide clock opens Ferreira's bench (II.3, 25 December).** The four-wheel lock (0312) is hidden behind the carved front of the bench until Alan winds the tide clock; the tide table lies in the drawer, and that table on the notebook gives the turnings. Rui's Diário is only something to look at on his desk (it was a second copy of the same table, and a second trip).
 
 - **Teixeira (I.4, II.1a, new).** Rui leaves for the coroner after the list; Teixeira guards the bag and is flirted round to the wall before Alan can sketch. In Ch. II he brings the Ferreira key to the shop the next time Alan walks in from the street once the drawer is open, with the choice to take him upstairs (and Inês and the handcuff key an hour later).
 
@@ -252,7 +252,7 @@ Five chapters over one day, each ending on a turn in what Alan knows. The in-gam
 | Ch. | Title                  | Clock       | Question the player answers                                | Rooms                                       | New this chapter                                                |
 |-----|------------------------|-------------|------------------------------------------------------------|---------------------------------------------|-----------------------------------------------------------------|
 | I   | The Fog                | 11:00–13:30 | What is killing people, and why is our name on the list?   | shop, street, police, se_museum, se_cloister, tavern | Pessoa desk gag, dripping hang-up, Teixeira, the Sé heist, Duarte, matches, glass |
-| II  | The Unexplained Drawer | 13:30–15:30 | Has this happened before, and when do they die?            | police, shop (bedroom), lavadouro, ferreira | All new chapter: 1955 file, Teixeira's visit, Celeste, tide clock, Rui's Diário, vitrine key |
+| II  | The Unexplained Drawer | 13:30–15:30 | Has this happened before, and when do they die?            | police, shop (bedroom), lavadouro, ferreira | All new chapter: 1955 file, Teixeira's visit, Celeste, tide clock, vitrine key |
 | III | The Weeping Stone      | 15:30–17:15 | What is the bell, who is ringing it, and how do I stop it? | convent, se_cloister, se_tower, antiques, se_store, tavern (opt.), shop (bedroom) | The bell's baptism, holy-water stone, the midpoint choice, Abílio, founder order, the J.C. clock, the twin, Duarte's visit |
 | IV  | The Founders' Blood    | 17:15–18:25 | Who is the next to die, and can I get there first?         | shop, cais, boat, cabin                     | All new chapter: Zé, the tile broken with the tongue            |
 | V   | The Drowned Bell       | 19:00–dawn  | Can I do what my grandfather couldn't?                     | shop, tavern, convent_night, cistern | Pessoa on the machine, the calls to Rui and Vasco, Tomás's confession, the five-step rite |
@@ -281,6 +281,7 @@ The bell-legend, Chiado clock and shop-sign paintings and their lines (**narr_in
 
 - **ines_wake_up**: "Alan! It's eleven o'clock! Even the cat has done more today!" **alan_wake_up** (called down the stairs): "I'm thirty-seven, Inês! At my age you don't wake up. You resurface!"
 
+- New on 25 December, before the news from Madragoa: the ten days since the funeral, Grandfather at the desk with the light on, and why they are both afraid for Alan (**ines_intro_ten**, **alan_intro_gramps**, **ines_intro_heart**, **alan_intro_heart**, **ines_intro_fogcame**). He has not seen his mother for years, and no longer says that he sees her all the time (**gag_alan_ines_1**).
 - **ines_intro_3**: "And there's been another one. A fishwife in Madragoa. Door locked, windows shut. Drowned in her own bed." **alan_intro_4**: "Must have been a very small wave."
 
 ### I.2 The shop
@@ -357,6 +358,7 @@ Then the new lead: she has seen that seal before, on a sealed case in the Sé's 
 
 **Puzzle I-D: the reserve key.** Goal: get the curator's key to Inês and keep him busy while she's inside.
 
+- **Alan is on the list.** With the four names known, Inês says it aloud before any plan: three founders' families dead in ten days, and the fourth is Sanches (**ines_danger_1** to **ines_danger_3**, **alan_danger_1**, **alan_danger_2**). The Sé follows from that.
 - **The museum** ("Lisboa e o Mar, 1700–1755"). Inês lays out the plan (**ines_plan_se_1** to **ines_plan_se_3**): the iron door behind the desk is the reserve; the curator is out in the cloister digging a bell pit; he'll talk all day to someone who knows why this city was afraid of the sea. Two exhibits are required (the panorama of Lisbon in 1700 and the alminhas panel) and four are optional (the gold of the fleets, the sailors' ex-votos, the *História Trágico-Marítima*, the engraving of 1 November 1755); each is a short Inês and Alan exchange. Then **ines_go**: "Go and be interested in it. Genuinely. He'll smell flattery."
 
 - **The cloister.** Dr. Vasco Teles, curator of the treasury, in the Sanches casting pit (**vasco_hello**: "Please don't step on the Moors."). Look at the pit, the founder marks and the mould fragments, then ask him about each; on the third question he insists Alan see the bottom (**vasco_bottom**). Alan slips on the ladder and lands in Vasco's arms (**vasco_close**: "Careful. It's eighteenth-century.").
@@ -445,7 +447,7 @@ Do not add a joke to alan_list_hand; play it with \[pause\].
 
 13:30–15:30. Alan learns that this happened in 1955, that his grandfather was there, and that the victims die when the river turns. Rooms: police, shop (Teixeira's visit), lavadouro, ferreira. After the drawer, the lavadouro and Ferreira threads can be played in either order; the chapter closes in the shop once Celeste has been met and shown the file, the tide clock has run, the turnings have been worked out from Rui's Diário, the tide card is in Alan's pocket, and Prof. Bastos's last tape has been heard (II.3b).
 
-**narr_ch2_card**: "There is a drawer in every city that will not close. In Lisbon it was on the first floor of the Judiciária, and it had been open for forty years."
+**narr_ch2_card**: "There is a drawer in every city that will not open. In Lisbon it was on the first floor of the Judiciária, and it had been stuck for forty years."
 
 ### II.1 The drawer
 
@@ -525,23 +527,23 @@ Police tape, shutters down. Teixeira's key is used on arrival: **alan_ferreira_s
 
 1.  Read the repair book on the bench. Ferreira's last entries: a tide clock "for myself, because the river is keeping time and I want to see it"; "Lacerda, vitrine lock, spare cut. (He asked twice.)"; and a 1961 note: "All my founder locks share one key-square. Ferreira, Bastos, Coutinho, Sanches. Old habit. Old families." **alan_repair_hint**: the desk key should fit anything he made for us.
 
-2.  The brass tide clock on the bench is unwound, and its winding key is missing. Use Joaquim's desk key on it (Ferreira made the Sanches desk lock). It ticks, and its tide dial swings.
+2.  The brass tide clock on the bench is unwound, and its winding key is missing. Use Joaquim's desk key on it (Ferreira made the Sanches desk lock). It ticks, and its tide dial swings, and a strip of the carving on the front of the bench slides aside: the lock (**narr_bench_lock**, **alan_bench_lock**). Before that the bench is only carved wood (**alan_look_bench**).
 
-3.  If Alan hasn't yet worked out the turnings: **alan_clock_puzzled** ("Why would a clockmaker care what the river's doing?"); if he has: **alan_clock_agrees** ("Ferreira worked it out too. He just ran out of time."). Either way, **alan_tide_today**: today's turnings are 18:25 and 00:35.
+3.  If Alan hasn't yet worked out the turnings: **alan_clock_puzzled** ("Why would a clockmaker care what the river's doing?"); if he has: **alan_clock_agrees** ("Ferreira worked it out too. He just ran out of time."). Looked at again later, the clock gives today's turnings (**alan_tide_today**: 18:25 and 00:35).
 
-**Puzzle II-E: the clockmaker's lock.** Ferreira's desk drawer has a four-dial lock. Every clock in the shop gives the combination: 0312. **alan_0312**: "The minute he died. The clocks have been telling everyone for days. Nobody asked them." Inside is the tide card, Ferreira's handwritten table of the turnings for the whole fog; Alan pockets it there and then.
+**Puzzle II-E: the clockmaker's lock.** Ferreira's desk drawer has a four-dial lock, to be seen only once the tide clock runs. Every clock in the shop gives the combination: 0312. **alan_0312**: "The minute he died. The clocks have been telling everyone for days. Nobody asked them." Inside is the tide card, Ferreira's handwritten table of the turnings for the whole fog; Alan pockets it there and then.
 
 **Free pickup:** the key board by the door has a hook tagged "Antig. L., vitrine (dup.)". Take the vitrine key. **alan_spare**: "Ferreira kept spares of everyone's locks. A clockmaker's revenge."
 
 The workshop stays on the map afterwards, as every place does (see the map rule).
 
-### II.3a Rui's Diário
+### II.3a The turnings
 
 **Puzzle II-D: the turnings.** Goal: see that the deaths fall on the tide.
 
-1.  Back at the Judiciária, tell Rui about the tide clock (**alan_tell_ferreira**). **rui_paper**: "The tide tables are in the Diário every morning. Mine's on the desk. Take it; I've read the football." The paper lies on the desk behind him, and Alan reaches past him and takes it there and then (**alan_paper**: "Weather, football, and the tides. In that order of importance, apparently."). Before Rui has offered it, Alan won't lift it (**alan_paper_wait**). A save from before the hand-over was moved can ask for it with "Your Diário, Inspector?".
+Use the tide table from Ferreira's drawer on the notebook. With Rui's times of death and Celeste's river, Alan circles the three deaths on it: every one two minutes before a turning. **alan_deduce**: "They don't die at night. They die when the river turns." **alan_turnings_celeste**: "Celeste was right. Celeste is always right, apparently." Flag: turnings_deduced. (Without the times he needs Rui; without the river he needs Celeste.)
 
-2.  Use the Diário on the notebook. With Rui's times of death and Celeste's river, Alan circles the three deaths on the paper's tide table: every one two minutes before a turning. **alan_deduce**: "They don't die at night. They die when the river turns." **alan_turnings_celeste**: "Celeste was right. Celeste is always right, apparently." Flag: turnings_deduced. (Without the times he needs Rui; without the river he needs Celeste.)
+Rui's Diário lies on his desk to be looked at (**alan_paper**); Alan won't lift it (**alan_paper_wait**).
 
 While Alan is at the station after the heist, he can also ask about the Sé (**alan_ask_theft**). **rui_withdrawn_2**: the curator came in and withdrew the complaint himself, "'On loan to a scholar,' he says. I didn't ask which scholar." **alan_covered**: "...He covered for me." Flag: knows_withdrawn (used in III.3).
 
@@ -586,7 +588,7 @@ Inês pulls it together: Joaquim was in that cistern in 1955, and a church that 
 | alan_enter_ferreira  | Enter the workshop           | "Every clock stopped at the same minute. The only man in Lisbon who died on time."                    |
 | alan_lamp_lit        | Matches on oil lamp          | "Let there be light. Or a modest glow, like my career."                                               |
 | alan_clock_wound ★   | Key on tide clock            | "It's turning. First thing in this city that's turned on for me in years."                            |
-| alan_deduce          | Diário on the notebook       | "They don't die at night. They die when the river turns."                                             |
+| alan_deduce          | Tide table on the notebook   | "They don't die at night. They die when the river turns."                                             |
 
 ### Chapter II card
 
@@ -1053,7 +1055,7 @@ Everything carried can be looked at (a Look or Read tab on its icon, or a right-
 
 | Item             | Found (ch., room)                   | Used on (ch., room)                                                                                    | Removed after    |
 |------------------|-------------------------------------|--------------------------------------------------------------------------------------------------------|------------------|
-| Notebook         | Start                               | Evidence bag, sketch (I, police); Abílio (III, se_tower); the Diário (II); holds the founder order, the lore notes and the phone numbers | Never |
+| Notebook         | Start                               | Evidence bag, sketch (I, police); Abílio (III, se_tower); the tide table (II); holds the founder order, the lore notes and the phone numbers | Never |
 | Sketch of the tile | Notebook on the evidence bag (I, police) | Inês (I, shop); Celeste (II, lavadouro)                                                           | Never            |
 | Coins ×3         | Register (I, shop)                  | Bar, 2 ginjinhas (I, tavern); coffee machine (II, police)                                              | Last coin spent  |
 | Desk key         | Sugar tin (I, shop)                 | Grandfather's desk (I, shop); tide clock (II, ferreira)                                                | Tide clock       |
@@ -1069,8 +1071,7 @@ Everything carried can be looked at (a Look or Read tab on its icon, or a right-
 | Coffee           | Machine (II, police)                | Drawer seam (II, police)                                                                               | Drawer           |
 | 1955 file        | Drawer (II, police)                 | Celeste (II, lavadouro); Tomás (III, opt.); Zé (IV, opt.)                                              | Never            |
 | Ferreira key     | Teixeira (II, shop)                 | Workshop door (II, ferreira, automatic)                                                                | Door             |
-| Diário de Notícias | Rui's desk, once he offers it (II, police) | Notebook (II, the deduction)                                                                | Never            |
-| Tide card        | Ferreira's desk drawer, lock 0312 (II, ferreira) | Zé (IV, boat)                                                                             | Never            |
+| Tide card        | Ferreira's desk drawer, lock 0312 (II, ferreira) | Notebook (II, the deduction); Zé (IV, boat)                                                                             | Never            |
 | Vitrine key      | Key board (II, ferreira)            | Glass case (III, antiques)                                                                             | Never            |
 | Fragment of Sanches bronze | Vasco (III, se_cloister)  | (a keepsake) Optional: the tile in the cabin (IV, alan_fragment_tile: it fails, nothing consumed); Zé after the tile breaks (IV, alan_fragment_ze / ze_fragment: he keeps it by Maria's photograph; sets fragment_given) | Given to Zé (optional), else never |
 | Bell tongue (the twin) | Vasco (III, se_store)         | Glass case swap (III, antiques)                                                                        | Swap             |
@@ -1121,9 +1122,7 @@ Story state stays as plain flags on F(). The table lists the story flags in the 
 | ferreira_lit       | Matches on the oil lamp (II.3)                         | Workshop hotspots; telling Rui (II.3a)                  |
 | tide_wound, tide_known | Desk key on the tide clock (II.3)                  | Ch. II gate                                             |
 | drawer_unlocked    | 0312 on Ferreira's desk lock (II.3)                    | Tide card                                               |
-| ferreira_told      | Telling Rui about the tide clock (II.3a)               | The Diário                                              |
-| paper_taken        | Taking the Diário (II.3a)                              | The deduction                                           |
-| turnings_deduced   | Diário on the notebook (II.3a)                         | Ch. II gate                                             |
+| turnings_deduced   | Tide table on the notebook (II.3a)                      | Ch. II gate                                             |
 | knows_withdrawn    | Asking Rui about the Sé (II.3a)                        | The straight question to Vasco (III.3)                  |
 | ch2_ready, ch2_done | met_celeste + tide_known + knows_1955_boy + turnings_deduced + tide card | **End of Ch. II** (in the shop); convent on map |
 | charter_shown, heard_bells | Charter to Tomás, the bells topic (III.1)      | The stone; the order (III.2)                            |
@@ -1431,5 +1430,5 @@ Where the bible was silent or contradicted itself, the build made these choices.
 14. **The theft counter.** While Lacerda is in the back room, each interaction with a hotspot counts as an action (walking doesn't). After three actions he returns (at once, once the swap is made). If Alan has lifted the tongue without swapping it he says `lacerda_putback`; if he hasn't touched it, `lacerda_another`. Either way everything resets, and the player can ask about the box again.
 15. **Content: Full or Discreet.** Asked once, before the first new game, and changeable from the menu at any time. Discreet goes from each romantic build-up straight to its afterwards and hides those paintings; every joke and every clue stays.
 16. **The gossip.** Everyone who saw Alan with Teixeira or Duarte (Inês, Celeste, Amália, Rui), and later the Sé's bell-ringer and the Carmo's priest about the curator, makes one remark per conversation, in order, each once; Alan denies everything, flustered. Gossip refers to today only; the game is one day.
-17. **Rui's Diário** lies on the papers on Rui's desk, behind where he stands. Alan takes it the moment Rui offers it, reaching past him; a save from before that change can ask for it ("Your Diário, Inspector?").
+17. **Rui's Diário** lies on the papers on Rui's desk: something to look at, no longer an item (25 December). A save that carries it drops it on loading.
 18. **Alan's idle cigarette.** Twenty seconds without input and he lights up; never in a church (the Sé, the Carmo) and never mid-scene.
