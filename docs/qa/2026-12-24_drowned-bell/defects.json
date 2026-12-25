@@ -1,0 +1,2687 @@
+[
+ {
+  "id": "TDB-001",
+  "title": "The right item is refused when Alan stands in front of the object",
+  "category": "gameplay",
+  "severity": "P1",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "II, and 20 objects in all chapters",
+   "place": "Judiciária, Relojoaria Ferreira, Graça, Sé, gate under the Carmo and others",
+   "subject": "Coffee machine, bottom drawer, tide clock, Bastos's doors, treasury reserve, iron gate…"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Chapter II, Judiciária: walk up to the coffee machine so that Alan covers it.",
+   "Take the coins from the bag and click the machine (on Alan's figure).",
+   "Then walk to the other side of the room and do the same."
+  ],
+  "expected": "The coin goes into the machine wherever Alan stands.",
+  "actual": "A generic joke (\"If that worked, someone would have done it already\"). From across the room the same action works. Same with coffee on the drawer and the iron key on the tide clock.",
+  "frequency": "coin 3/3, coffee 2/2, key 2/2 in play; 20 objects in the automated check",
+  "reproduced": true,
+  "impact": "The game tells the player that the right answer is wrong. In the blind run it cost 13 further attempts and about 10 minutes, and led me to ask for a hint that repeated what had just been refused.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch2/use_near_137.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch2/use_near_170.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch2/use_near_tideclock_refused.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch2/use_far_tideclock_ok.jpg"
+  ],
+  "suspected_cause": "Confirmed in code: js/engine/input.js targetAt() returns \"Alan\" for any click inside his box while an item is held, unless the object is smaller than 5000 px².",
+  "recommendation": "Ship the branch change (c83802c6): an object that takes the item in hand wins over Alan.",
+  "acceptance_criteria": [
+   "scripts/tests/items_on_alan.mjs reports 0 objects on the deployed build.",
+   "Coin, coffee and tide key are accepted with Alan standing in front of each.",
+   "The knife can still be used on Alan himself in the cistern."
+  ],
+  "effort": "S",
+  "status": "fixed",
+  "branch_note": "Run of 2026-12-24: items_on_alan.mjs: 123 tries in 33 rooms, 0 on Alan; no refusal in the blind run."
+ },
+ {
+  "id": "TDB-002",
+  "title": "Clicks are dropped or eaten without any sign while a line, a gap between lines or a scene is running",
+  "category": "ux",
+  "severity": "P2",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "II, III, V",
+   "place": "Cistern, gallery under the Carmo, shop",
+   "subject": "Player input"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Cistern: cut Inês's ropes, then at once give her the lantern.",
+   "Or: gallery, click \"The tank\" while a far voice is still speaking.",
+   "Or: close the notebook in Chapter V and click an object straight away."
+  ],
+  "expected": "The action happens, is queued, or the cursor shows that the game is busy.",
+  "actual": "Nothing happens (no line, no step, the item stays in hand), or the click skips Alan's line instead of acting. The same action works a moment later.",
+  "frequency": "lantern 1/2, tank 1/2, after the notebook 1/1 in play; a line that eats the next click follows 3 of 4 notebook closings (automated)",
+  "reproduced": true,
+  "impact": "Correct actions look wrong, worst in the finale. Same point as DB-008 of the outside playthrough: still there.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch5/salt_not_visible.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch5/passage2_tank.jpg"
+  ],
+  "suspected_cause": "Code: the canvas click handler returns silently when Engine.busy is set and no line can be skipped (110 ms after each line, up to 220 ms for a turn, 180 ms before a line can be skipped, plus voice loading and scripted walks). In Chapter V closing the notebook starts a hint of about 6 s (alan_ch5_hint_*), so the next click is a skip.",
+  "recommendation": "Keep the last click made while busy and run it when the game is free (if under about 1 s old), and show a busy cursor while input is locked.",
+  "acceptance_criteria": [
+   "A click made up to 1 s before control returns is carried out.",
+   "While input is locked the cursor differs from the free one.",
+   "Lantern on Inês works at the first try at any moment after the ropes."
+  ],
+  "effort": "M",
+  "status": "fixed",
+  "branch_note": "Run of 2026-12-24: Clicks during a line are kept and the busy cursor shows (input_ui.mjs); no lost click in the blind run."
+ },
+ {
+  "id": "TDB-003",
+  "title": "The bag opens by itself after conversations and stays open over scenes",
+  "category": "ux",
+  "severity": "P2",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "II to IV",
+   "place": "All rooms with choices or items given",
+   "subject": "Bag"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Pick \"Goodbye.\" or any low choice in a conversation.",
+   "Leave the pointer there and wait for the talk to end.",
+   "Click where the pointer is; or let a cutscene start."
+  ],
+  "expected": "The bag opens only when asked for, and leaves the screen in any scene.",
+  "actual": "The bag pops up under the pointer and the next click picks an item by accident. When an item is given with the pointer low, the bag stays open through the whole next scene: over Lacerda's cutaway, narration, and into the first scene of Chapter IV; over the tile scene, with the label \"Use Bell tongue with Blue tile\".",
+  "frequency": "7 times in one play",
+  "reproduced": true,
+  "impact": "Accidental item picks; the bag covers narration and spoils staged moments.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch3/lacerda_cutaway_bag_open.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch3/interlude_ch4_bag_open.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch4/tile_break_sheet.jpg"
+  ],
+  "suspected_cause": "Code: input.js opens the bar on any mousemove below y 660 and hides it only on a later mousemove; nothing closes it when a cutscene starts (the \"cine\" class is set for paintings only).",
+  "recommendation": "Close the bag and clear the hover label whenever a cutscene or line starts; after a conversation require the pointer to leave the bottom edge before it can open again.",
+  "acceptance_criteria": [
+   "With the pointer resting at the bottom through a conversation, the bag stays shut.",
+   "No bag and no hover label in any frame of Lacerda's cutaway, the tile scene and the Chapter IV opening."
+  ],
+  "effort": "S",
+  "status": "fixed",
+  "branch_note": "Run of 2026-12-24: The bag stayed shut after every conversation of the blind run; input_ui.mjs passes."
+ },
+ {
+  "id": "TDB-004",
+  "title": "Zé's rescue carries no danger",
+  "category": "gameplay",
+  "severity": "P2",
+  "classification": "design concern",
+  "basis": "observed",
+  "location": {
+   "chapter": "IV",
+   "place": "Cabin of the Maria Fé",
+   "subject": "Zé, the tile, Alan"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Show Zé the tide table at 18:05 and go down.",
+   "Take the tile, combine it with the bronze tongue."
+  ],
+  "expected": "The player feels that Zé is minutes from drowning.",
+  "actual": "Zé stands calm with folded arms, no water comes in, the clock moves only when the story says so. The painted puddle almost vanishes when the tile is taken (the line has just said it is spreading uphill). Alan smiles while he warns him, and swings the clapper over Zé, glued to him.",
+  "frequency": "1/1",
+  "reproduced": true,
+  "impact": "The countdown built by three deaths has no climax, and the love scene that follows seems unearned. The user reports the same.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch4/cabin_1820.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch4/tile_break_sheet.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch4/alan_smiles_warning_ze.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch4/overlap_ze.jpg",
+   "evidence/TDB-004/flood.jpg"
+  ],
+  "suspected_cause": "Design. The stain is part of the layer that is swapped when the tile goes (cabin_notile).",
+  "recommendation": "Hatch slams, water rises over the boards, Zé loses his calm, and breaking the tile stops it (the user's own proposal). No fail state is needed. Keep the water's mark on the floor afterwards.",
+  "acceptance_criteria": [
+   "From the taking of the tile to its breaking, water is visible and rising.",
+   "Zé has an alarmed pose and at least one line of fear.",
+   "Alan and Zé do not overlap during the blow."
+  ],
+  "effort": "L",
+  "status": "fixed",
+  "branch_note": "Run of 2026-12-24: Four steps of water, the hatch shuts, Zé calls out at each; reload in mid-flood restores the step. Waiting for ever is still safe, which is fair here."
+ },
+ {
+  "id": "TDB-005",
+  "title": "The night with Zé happens without the player's choice, right after Vasco's trust",
+  "category": "narrative",
+  "severity": "P2",
+  "classification": "design concern",
+  "basis": "observed",
+  "location": {
+   "chapter": "IV",
+   "place": "Cabin of the Maria Fé",
+   "subject": "Alan, Zé, Vasco"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Play Vasco's scenes in Chapter III, then save Zé."
+  ],
+  "expected": "A step this personal is the player's, as it is with Duarte and Teixeira.",
+  "actual": "Alan says that a man is \"still waiting for the truth from me\", the narrator says he should have gone, and he stays. No choice is offered, although both other romances offer one.",
+  "frequency": "1/1",
+  "reproduced": true,
+  "impact": "I had just worked for Vasco's trust and felt the decision taken out of my hands. Later lines and the finale's joke rest on it.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch4/ze_scene_sheet.jpg"
+  ],
+  "suspected_cause": "Design (S.romance runs from S.breakTile).",
+  "recommendation": "Either offer \"Stay\" / \"Go home to him\" with the same items and a short second version of the later lines, or keep it canonical and give Alan one clear sentence of why he stays.",
+  "acceptance_criteria": [
+   "Both answers lead to the knife and the sardine.",
+   "Vasco's, Celeste's and Inês's later lines fit the answer given."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: Known, the user's decision: the scene is not optional. The branch rewords it (row 25)."
+ },
+ {
+  "id": "TDB-006",
+  "title": "About 25 seconds of black \"Loading…\" in the middle of the love scene",
+  "category": "technical",
+  "severity": "P2",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "IV",
+   "place": "Cabin of the Maria Fé",
+   "subject": "Preloading"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Play the scene with Zé on a cold cache over the network, content Full."
+  ],
+  "expected": "No loading inside a scene.",
+  "actual": "Black from 02:11:22 to 02:11:47 with \"Loading…\". The console names art/sprites/alan_undress4.webp as slow.",
+  "frequency": "1/1 live; 0/2 local",
+  "reproduced": true,
+  "impact": "Kills the mood at the most intimate moment. PARTIALLY TESTED: my line runs through a proxy, so the length may be shorter elsewhere.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch4/black_loading_25s.jpg"
+  ],
+  "suspected_cause": "Code: after the fade to black S.romance awaits Engine.ensure() for eight sprites that nothing fetched beforehand.",
+  "recommendation": "Request those sprites when Alan goes down the ladder, and never await images behind a black screen.",
+  "acceptance_criteria": [
+   "On an emulated 10 Mbit/s line with a cold cache the black lasts under 2 s."
+  ],
+  "effort": "S",
+  "status": "fixed",
+  "branch_note": "Run of 2026-12-24: No black longer than 1.7 s in 1,800 filmed frames of the scene (Full); none in the blind run (Discreet)."
+ },
+ {
+  "id": "TDB-007",
+  "title": "The picture that closes Duarte's scene shows another Alan, another room and another style",
+  "category": "graphics",
+  "severity": "P2",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "III",
+   "place": "Bedroom over the bookshop",
+   "subject": "still_guitar_bed"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Chapter III: accept Duarte's visit, content Full."
+  ],
+  "expected": "The same men, bed, room and painting style as in the scene.",
+  "actual": "An inked, comic-like picture with a different bed and window; Alan has auburn hair.",
+  "frequency": "1/1",
+  "reproduced": true,
+  "impact": "Breaks the illusion in a scene that is otherwise finely drawn.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch3/duarte_bed_still_offmodel.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch3/bedroom_after.jpg"
+  ],
+  "suspected_cause": "An older picture kept from before the restyle (hypothesis).",
+  "recommendation": "Repaint it from the current references of both men and of the bedroom.",
+  "acceptance_criteria": [
+   "Hair, bed, window and brushwork match bedroom_after.jpg side by side."
+  ],
+  "effort": "M",
+  "status": "fixed",
+  "branch_note": "Run of 2026-12-24: The painting was redone: same Alan (stubble), same iron bed, same style."
+ },
+ {
+  "id": "TDB-008",
+  "title": "The light outside contradicts the hour and the fog from one picture to the next",
+  "category": "graphics",
+  "severity": "P2",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "I to IV",
+   "place": "Tavern, museum, relojoaria, bedroom, Sé, cabin",
+   "subject": "Windows, doors and skies"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Chapter I, 13:30: look through the tavern's door.",
+   "Chapter III, 15:30: stand before the Sé, then go in and look at the arch.",
+   "Chapter IV, 18:25: watch the skies in the cabin and the pictures."
+  ],
+  "expected": "One hour, one weather.",
+  "actual": "Tavern door shows blue night at 13:30; relojoaria door shows night rain at 13:30; bedroom window shows dusk and city lights in the early afternoon; the Sé stands in dark dusk at 15:30 and one click later the museum looks on a sunlit garden, in the ninth day of fog; hatch and porthole show white daylight at 18:20; three skies in one scene at 18:25.",
+  "frequency": "every visit",
+  "reproduced": true,
+  "impact": "The plot runs on the clock and the fog, so these are clues that lie.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch1/tavern_1330_night_door.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch1/a058.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch2/relojoaria_dark_night_door.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch2/bedroom_dusk_window.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch3/se_dusk_1530.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch3/museum_sunny_after_dusk.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch4/cabin_1820.jpg",
+   "evidence/TDB-008/tdb008_street_quay_same_hour.jpg",
+   "evidence/TDB-008/litwindow.jpg",
+   "evidence/TDB-008/nightshop.jpg",
+   "evidence/TDB-008/bluesky.jpg"
+  ],
+  "suspected_cause": "Code: these rooms have one painting for all hours (museum, bedroom, relojoaria, cabin); the tavern changes only in Chapter V; se_out turns \"late\" from Chapter III on.",
+  "recommendation": "Add a painted window layer per hour for the six openings; use the grey Sé at 15:30 and keep the dusk one for later.",
+  "acceptance_criteria": [
+   "For each room and chapter the view through openings agrees with the outside of the same place."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: Known, left open by choice. Clearest pair now: in Chapter IV at 17:40 the quay is night and the Alfama street is full daylight. Also: bookshop window full of light on the last night while the shop inside is dark; blue sky beyond the museum arch (branch row 22 puts fog there: check against branch)."
+ },
+ {
+  "id": "TDB-009",
+  "title": "Rui walks backwards",
+  "category": "animation",
+  "severity": "P2",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "I",
+   "place": "Judiciária",
+   "subject": "rui_lu_rui_walk_a01 to a09"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Chapter I: draw the tile while Teixeira looks away and let Rui come back; or ?scene=copreturn."
+  ],
+  "expected": "Rui walks the way his body faces.",
+  "actual": "His body and feet point down-left while only his head looks right, and he moves right: he slides backwards. The rest of the cast is drawn in profile when walking.",
+  "frequency": "2/2 (entering and going to the desk)",
+  "reproduced": true,
+  "impact": "Comic where it should not be. Reported by the user as well.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/TDB-009/ruiwalk.jpg",
+   "../2026-12-23b_drowned-bell/evidence/TDB-009/ruiret.jpg",
+   "../2026-12-23b_drowned-bell/evidence/TDB-009/all_walks_facing_right.jpg"
+  ],
+  "suspected_cause": "Confirmed: the nine frames themselves are drawn three-quarter to the left and the run is wired as facing right.",
+  "recommendation": "Redraw the run in profile like the rest of the cast. Mirroring is not enough: his head would then look back.",
+  "acceptance_criteria": [
+   "In every frame chest, hips and shoes point the way he moves.",
+   "His step length matches the ground he covers."
+  ],
+  "effort": "M",
+  "status": "fixed",
+  "branch_note": "Run of 2026-12-24: Rui walks forwards (blind run and room films)."
+ },
+ {
+  "id": "TDB-010",
+  "title": "Speakers change pose about once a second",
+  "category": "animation",
+  "severity": "P2",
+  "classification": "confirmed defect",
+  "basis": "automated",
+  "location": {
+   "chapter": "all",
+   "place": "All conversations",
+   "subject": "Inês above all; Duarte, Alan"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Play ?scene=duarteines and count the paintings used during each line."
+  ],
+  "expected": "A pose is held for a phrase or a thought.",
+  "actual": "Inês speaking: 7 changes in 6.9 s, 10 in 7.7 s, 7 in 3.1 s, 6 in 6.1 s, 12 in 6.2 s. Duarte: 8 in 8.9 s. Listeners change too (5 in 9 s).",
+  "frequency": "every line measured",
+  "reproduced": true,
+  "impact": "Reads as fidgeting and takes the eyes from the words. The user reports the same.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/TDB-010/pose_log_duarteines.txt"
+  ],
+  "suspected_cause": "The talk lists alternate whole paintings while mouth movement is handled separately (hypothesis).",
+  "recommendation": "Hold one body pose for the length of a line (or at least 3 to 4 s) and move only mouth, eyes and head; change on a new line or thought.",
+  "acceptance_criteria": [
+   "tools/poses.py shows at most one body change per 3 s for speakers and one per 6 s for listeners."
+  ],
+  "effort": "M",
+  "status": "fixed",
+  "branch_note": "Run of 2026-12-24: Talking poses hold for the length of a phrase; no restless changes noticed in the blind run or in 5,000 film frames."
+ },
+ {
+  "id": "TDB-011",
+  "title": "With \"Visual effects: Light\" a second, headless body appears as Alan leaves the tank",
+  "category": "animation",
+  "severity": "P2",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "II",
+   "place": "Lavadouro, rinsing tank",
+   "subject": "alan_bn_x_haul to alan_bn_sit"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Set Visual effects: Light.",
+   "Play the bath (or ?scene=bath) to where he sits on the edge."
+  ],
+  "expected": "One figure (entry 118 promises no doubled figures on Light).",
+  "actual": "A pale torso with two arms hangs under him on the front of the tank, or a pale seated figure stands above the hauling one, for several frames.",
+  "frequency": "2/2",
+  "reproduced": true,
+  "impact": "A ghost in a comic scene. Light is what the game chooses by itself on slow machines, so many players get it.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch2/tank_ghost.jpg",
+   "../2026-12-23b_drowned-bell/evidence/TDB-011/tank_frames_light.jpg"
+  ],
+  "suspected_cause": "The two paintings are cross-faded although their anchor differs: one is hung from the rim, the other from the floor.",
+  "recommendation": "On Light cut between these two paintings, and mark every pair whose anchor changes as \"no cross-fade\".",
+  "acceptance_criteria": [
+   "Frame by frame on Light, the whole bath never shows two figures of Alan."
+  ],
+  "effort": "S",
+  "status": "fixed",
+  "branch_note": "Run of 2026-12-24: One figure at the tank on Light (190 frames filmed; input_ui.mjs covers the way out)."
+ },
+ {
+  "id": "TDB-012",
+  "title": "The game gives away its last puzzle twice before the player reaches it",
+  "category": "puzzle",
+  "severity": "P2",
+  "classification": "design concern",
+  "basis": "observed",
+  "location": {
+   "chapter": "I and III",
+   "place": "Bookshop; bell tower",
+   "subject": "Order of the four marks"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Read the ledger with the shift of seven in Chapter I.",
+   "Look at the four bells with the lens in Chapter III."
+  ],
+  "expected": "The player finds \"last to first\" by putting the dates together.",
+  "actual": "The ledger can be decoded some ten minutes into the game and names the Lacerdas, the reversed order, the tide and the blood. In the tower, after the fourth date, Alan recites the full reversed order and it is written in the notebook.",
+  "frequency": "1/1",
+  "reproduced": true,
+  "impact": "The finale asks the player only to carry out what he was told. Other solutions are also spoken aloud (desk key and tide clock, \"blessed water on a cursed stone\", Inês on Dona Ofélia's shell).",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch3/belltower.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch3/weeping_stone_ui.jpg"
+  ],
+  "suspected_cause": "Design (S.orderKnown).",
+  "recommendation": "Let Alan note the four dates and stop. Keep the full order for \"What now?\". In Chapter I show the ledger's last lines as stuck or stained, so they are read in Chapter III.",
+  "acceptance_criteria": [
+   "The notebook has names and dates without the order until the player strikes, or asks for help twice.",
+   "The ledger does not name the rite in Chapter I."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: Known, left open by choice. Inês's hint in the rite, \"Last to first... Who came last?\", now also gives it."
+ },
+ {
+  "id": "TDB-013",
+  "title": "Waking Zé cannot be reasoned out",
+  "category": "puzzle",
+  "severity": "P2",
+  "classification": "design concern",
+  "basis": "observed",
+  "location": {
+   "chapter": "IV",
+   "place": "Deck of the Maria Fé",
+   "subject": "Mooring line"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Look through the porthole, knock, then try everything on the deck."
+  ],
+  "expected": "A clue leads to the mooring line.",
+  "actual": "The clapper on the porthole, the bronze on the hatch and the ship's bell get generic jokes while a man is about to die. The first click on the line makes Celeste, who is not in the picture, explain the trick; the second click does it.",
+  "frequency": "1/1",
+  "reproduced": true,
+  "impact": "Solved by clicking, at the point where the story should run fastest.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch4/ze_wakes_sheet.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch4/porthole.jpg"
+  ],
+  "suspected_cause": "Design (S.mooring).",
+  "recommendation": "Plant the rule earlier (Celeste on the quay: \"A Coutinho sleeps through cannon, but touch his ropes…\"), and give the bell, the shout and the knock answers that point to it.",
+  "acceptance_criteria": [
+   "A tester who has not seen the scene names the line before clicking it.",
+   "No generic refusal for any item on hatch, porthole or bell."
+  ],
+  "effort": "S",
+  "status": "fixed",
+  "branch_note": "Run of 2026-12-24: The mooring line text now says that Zé sleeps through noise but \"might not sleep through that\", and Celeste shouts the rule. Solved blind in 95 s without a hint."
+ },
+ {
+  "id": "TDB-014",
+  "title": "The finale shows no time and no pressure",
+  "category": "gameplay",
+  "severity": "P2",
+  "classification": "design concern",
+  "basis": "observed",
+  "location": {
+   "chapter": "V",
+   "place": "Largo do Carmo to the cistern",
+   "subject": "Clock, Alan, Lacerda"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Enter the Carmo at 00:10 and play to the last stroke."
+  ],
+  "expected": "00:35, named again and again as the last turning, comes closer.",
+  "actual": "The clock reads 00:10 from the square to the last stroke, over the paintings of 1955 and over the death screen. Between strokes Alan falls back to his relaxed standing pose. Lacerda does gain a stage every 25 s, but nothing tells the player.",
+  "frequency": "1/1; code",
+  "reproduced": true,
+  "impact": "The best-prepared scene of the game plays as a list of clicks.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch5/first_stroke.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch5/third_stroke_alan_pose.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch5/finale_sheet_1.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch5/tomas_1955_sheet.jpg",
+   "evidence/TDB-014/bell34.jpg"
+  ],
+  "suspected_cause": "Code: setClock(\"00:10\") is set in two rooms and never moved; RACE_GAP 25 s has no picture or sound.",
+  "recommendation": "Move the clock through the passages (00:15, 00:20, 00:25), tick from 00:30 in the rite and stop at 00:35 with the fourth note. Hide it over paintings and the death screen. Give Alan a braced pose between strokes, and warn before Lacerda moves.",
+  "acceptance_criteria": [
+   "The clock shows 00:35 at the fourth stroke.",
+   "No clock over the 1955 paintings or the death screen.",
+   "Alan never uses his idle pose while the race is on."
+  ],
+  "effort": "M",
+  "status": "fixed",
+  "branch_note": "Run of 2026-12-24: A clock runs over the rite (00:31 to 00:35), the water climbs a carved scale, Lacerda raises his arm with a rush of water before each step."
+ },
+ {
+  "id": "TDB-015",
+  "title": "In the rite the tongue must be taken from the bag again for each stroke, and a bare click replays a long narration",
+  "category": "ux",
+  "severity": "P2",
+  "classification": "design concern",
+  "basis": "observed",
+  "location": {
+   "chapter": "V",
+   "place": "Cistern",
+   "subject": "Bell marks, bag"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Strike the first mark.",
+   "Click the second mark without opening the bag."
+  ],
+  "expected": "He is holding the clapper; the next click strikes.",
+  "actual": "He needs bag, clapper and mark for each of four strokes, with 15 items across the full width of the screen. A click on a mark without it replays \"Inês lifts the lantern high… two hundred and forty years of patience\" (about 10 s) in mid-chase.",
+  "frequency": "4/4",
+  "reproduced": true,
+  "impact": "Turns the climax into inventory work.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch5/second_stroke.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch5/cistern.jpg"
+  ],
+  "suspected_cause": "Code: every use clears the held item; the marks' look is narr_bell_lit.",
+  "recommendation": "Keep the tongue in hand after the first stroke, and answer a bare click with a short line or a strike.",
+  "acceptance_criteria": [
+   "After the first stroke each further stroke is one click on a mark.",
+   "narr_bell_lit is heard once."
+  ],
+  "effort": "S",
+  "status": "fixed",
+  "branch_note": "Run of 2026-12-24: After a right stroke the tongue stays in hand and a click on a mark strikes. After a wrong one it does not: see TDB-056."
+ },
+ {
+  "id": "TDB-016",
+  "title": "On phones the corner buttons cover each other, the menu is tiny, and in portrait part of it is out of reach",
+  "category": "ux",
+  "severity": "P2",
+  "classification": "confirmed defect",
+  "basis": "automated",
+  "location": {
+   "chapter": "all",
+   "place": "Any room",
+   "subject": "Corner buttons, menu, bag tabs"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Chromium 159 with touch and mobile emulation",
+  "preconditions": "None",
+  "steps": [
+   "Open the game at 844x390 and at 390x844 with touch.",
+   "Look at the three buttons at the top right; open the menu."
+  ],
+  "expected": "Separate targets of at least 44 px; everything reachable; portrait players are told to turn the phone.",
+  "actual": "Landscape: the three 44 px circles overlap and ✦ (the bag) is almost hidden; menu rows are 19 px high with 8.7 px text; Read and Look tabs are 21x10 px. Portrait: the picture is 390x219 px, ☰ covers ✦ so a tap for the bag opens the menu, rows are 12 px high, and Save to file, Load from file and Play offline are cut off. No hint to turn the phone.",
+  "frequency": "2/2 sizes",
+  "reproduced": true,
+  "impact": "The bag, the heart of the game, is hard to open by touch. Emulated phone; real devices not tested.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/TDB-016/phone_landscape.jpg",
+   "../2026-12-23b_drowned-bell/evidence/TDB-016/phone_portrait.jpg",
+   "evidence/TDB-016/phoneP_2menu.jpg"
+  ],
+  "suspected_cause": "Code: min-width 44 px for coarse pointers while the buttons' distances stay in em of the scaled stage (css/style.css).",
+  "recommendation": "Lay the buttons in a row with a gap; for coarse pointers use a full-height menu with 44 px rows and scrolling; ask for landscape in portrait.",
+  "acceptance_criteria": [
+   "At 844x390 no two buttons intersect and each is at least 44x44 px.",
+   "Every menu entry can be reached at 390x844.",
+   "Portrait shows a turn-your-phone note."
+  ],
+  "effort": "M",
+  "status": "fixed",
+  "branch_note": "Run of 2026-12-24: Buttons at least 44 px apart and the menu reachable at 390x844, 844x390 and 768x1024. The title screen is still tiny: see TDB-053."
+ },
+ {
+  "id": "TDB-017",
+  "title": "\"Text: Large\" does not enlarge documents, and on big screens documents stay at 18 px",
+  "category": "accessibility",
+  "severity": "P2",
+  "classification": "confirmed defect",
+  "basis": "automated",
+  "location": {
+   "chapter": "all",
+   "place": "Notebook, ledger, letters, newspaper",
+   "subject": "Close-ups"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Set Text: Large and open the notebook.",
+   "Open it at 1920x1080."
+  ],
+  "expected": "The text setting applies to what must be read; text grows with the picture.",
+  "actual": "Computed size 18 px at Small, Large and default alike. At 1920x1080 it stays 18 px on a page 1000 px tall; on a phone it is 12 px in landscape and 9 px in portrait, in a joined handwriting face. Duarte's song sheet is set at 0.62 of that: about 11 px at 1280x720.",
+  "frequency": "9 of 9 pages; 5 of 5 sizes",
+  "reproduced": true,
+  "impact": "The clues are in the documents. Players who need larger text cannot get it.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/TDB-017/notebook_1920x1080.jpg",
+   "../2026-12-23b_drowned-bell/evidence/TDB-017/song_sheet_11px.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch2/newspaper_handwritten.jpg"
+  ],
+  "suspected_cause": "Code: --cap is applied to captions, choices, names and tips only; the close-up uses a clamped size.",
+  "recommendation": "Multiply document sizes by --cap, let the clamp grow with the stage, paginate or scroll, and offer a plain typeface.",
+  "acceptance_criteria": [
+   "Large is at least 1.25 times Medium in every document, with nothing cut.",
+   "At 1920x1080 document text is at least 27 px."
+  ],
+  "effort": "M",
+  "status": "fixed",
+  "branch_note": "Run of 2026-12-24: Documents grow by 1.25 at Large and are 27 px at 1920x1080 (input_ui.mjs)."
+ },
+ {
+  "id": "TDB-018",
+  "title": "The game cannot be finished with the keyboard alone",
+  "category": "accessibility",
+  "severity": "P2",
+  "classification": "confirmed defect",
+  "basis": "automated",
+  "location": {
+   "chapter": "all, blocking in V",
+   "place": "Bag; cistern",
+   "subject": "Item selection; using an item on Alan"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "In the cistern press I, then 1 to 9 and 0.",
+   "Press Tab through everything in the room."
+  ],
+  "expected": "Every item and every target can be reached.",
+  "actual": "Only the first nine of 15 items have a key: tongue (11), knife (13) and lantern (15) have none, and the slots cannot take focus. Tab never offers Alan himself, on whom the knife can be used.",
+  "frequency": "1/1",
+  "reproduced": true,
+  "impact": "Rooms, choices and documents work by keyboard, which makes the dead end at the finale worse.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/TDB-018/cistern_tab.jpg"
+  ],
+  "suspected_cause": "Code: keys 1 to 9 only; slots are div elements without tabindex; clickables() leaves the player out.",
+  "recommendation": "Make slots buttons in the Tab order while the bag is open (or arrow keys and Enter), and add Alan to the list while an item is held.",
+  "acceptance_criteria": [
+   "The finale can be completed with the mouse unplugged."
+  ],
+  "effort": "S",
+  "status": "fixed",
+  "branch_note": "Run of 2026-12-24: The rite was played through with the keyboard alone (input_ui.mjs)."
+ },
+ {
+  "id": "TDB-019",
+  "title": "Notebook: no current goal, key facts missing, closed on the map",
+  "category": "ux",
+  "severity": "P2",
+  "classification": "design concern",
+  "basis": "observed",
+  "location": {
+   "chapter": "all",
+   "place": "Notebook, map",
+   "subject": "Goals and clues"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "After Bastos's tapes, or after the heist, open the notebook.",
+   "Open it on the map.",
+   "Use the tide card on it."
+  ],
+  "expected": "The notebook says what Alan knows and what he means to do next.",
+  "actual": "It opens at page 1 each time and holds no aim. The three times of death, heard once from Rui, are written nowhere until the newspaper is used. The tide card used on it is refused with a joke while the newspaper with the same figures is accepted. On the map it answers \"Not now\", though Alan's own hint says to read it.",
+  "frequency": "each 1/1; tide card 2/2",
+  "reproduced": true,
+  "impact": "After the tapes and after the heist I did not know what to do next.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch3/notebook_not_now_on_map.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch2/tidecard_refused.jpg"
+  ],
+  "suspected_cause": "Code: the notebook's pages come from flags, none states an aim; tidecard has no pairing with it.",
+  "recommendation": "First page \"What now\", rewritten at each step; add a page with the three times when Rui says them; accept the tide card; allow the notebook on the map; reopen where it was left.",
+  "acceptance_criteria": [
+   "At every checkpoint the first page names the next aim.",
+   "Tide card on notebook gives the page of turnings or says what is missing.",
+   "N opens the notebook on the map."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: Known, left open by choice. The notebook opens at page 1 (the shopping list) each time; the \"think it through\" thought comes only when it is closed."
+ },
+ {
+  "id": "TDB-020",
+  "title": "Items and people answer with the wrong text, or with a joke where a real answer is due",
+  "category": "narrative",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "all",
+   "place": "Several",
+   "subject": "Refusals and descriptions"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Click the House door in the Alfama; the Fado poster in the tavern; the corkboard.",
+   "Use the sketch of the tile on the sea-monster tile.",
+   "Click Odete for the first time; speak twice to Amália on the last night."
+  ],
+  "expected": "Each thing is answered for what it is.",
+  "actual": "House door gives the text about the tiles; Fado poster the text of the whole room; the corkboard \"three bedrooms, three bodies\" before eight pictures of empty streets; Shop window the text of the barometer; ship's bell and grandfather clock share a generic text; the natural sketch on tile is refused; Odete's first words are \"Done that already\"; after Amália's farewell the game says \"That's done. Keep moving, Alan.\"; the box of the last reel still says it is empty after the reel is found.",
+  "frequency": "each 1/1",
+  "reproduced": true,
+  "impact": "Small cuts in a script that is otherwise this precise. The last-night one spoils a strong moment.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch1/a013.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch2/lavadouro_entry.jpg",
+   "evidence/TDB-020/carmo.jpg",
+   "evidence/TDB-020/stairdeep.jpg"
+  ],
+  "suspected_cause": "Shared fallbacks and hotspots pointing at a neighbour's line.",
+  "recommendation": "Write the missing lines; give scenes that ended in emotion a silent look instead of the \"done\" line.",
+  "acceptance_criteria": [
+   "Each case listed has its own text.",
+   "No \"done\" line after Amália's farewell, Tomás's confession or Ofélia's talk."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: House door fixed. Still: the fado poster gives the text of the whole room, the shop window outside the barometer text, ship's bell and grandfather clock a shared text. New: \"Ruined arches\" of the Carmo use the washhouse text (\"a century of steam\"); \"The bell in the rock\" and \"Worn stone\" below the Carmo give the same 25 s narration twice; the corkboard text (three bedrooms) against pictures of streets."
+ },
+ {
+  "id": "TDB-021",
+  "title": "What the text says and what the picture shows differ",
+  "category": "graphics",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "I to V",
+   "place": "Several",
+   "subject": "Props and scenery"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Compare the line and the picture at each place listed."
+  ],
+  "expected": "They agree.",
+  "actual": "Lacerda's cobbles \"were dry\": painted wet. Bookshop door \"standing open\": drawn shut. \"Salt on the floor\": nothing drawn. \"On his shoulders\" (1955): carried under the arm. Rui's cigarette glows \"in the car\": he stands beside it without one. Bastos's floor looks \"as if a man had only just stepped out\": still strewn after tidying. The banker's lamp is off and its pool of light stays. The display cases do not change when opened. Inês's spectacles lie on the desk in the cutscene and not after. Six bell-pushes and seven letter boxes in Graça. The first newspaper is Diário do Tejo in the painting and Diário de Notícias everywhere else. Rui's window is on the \"first floor\", the drawer on the \"second\". The tide clock ticks but its dials stand still.",
+  "frequency": "each 1/1",
+  "reproduced": true,
+  "impact": "Players of this kind of game read the pictures for clues.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch3/lacerda_cobbles_wet.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch5/shop_dark_door_shut.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch5/salt_not_visible.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch5/tomas_1955_sheet.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch2/floor_still_messy.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch1/intro_newspaper.jpg",
+   "evidence/TDB-021/lacerda_wet.jpg",
+   "evidence/TDB-021/litter.jpg",
+   "evidence/TDB-021/1955b.jpg",
+   "evidence/TDB-021/tideclock.jpg",
+   "evidence/TDB-021/nightshop.jpg"
+  ],
+  "suspected_cause": "Text and paintings were made apart.",
+  "recommendation": "Change the cheaper side of each pair; begin with the cobbles, the shop door and the salt, which carry the story.",
+  "acceptance_criteria": [
+   "Each pair listed agrees."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: Dates and the drawer's floor now agree. Still or new: Lacerda's cobbles \"were dry\" but shine wet; \"a line of salt\" on the dark shop's floor is not drawn; Bastos's flat \"tidied\" but strewn; Inês takes the Iemanjá book and it stays on the shelf; the water of 1955 \"at my chin\" stands at the men's thighs; the bell of the epilogue has its tongue and a lantern although both are gone; Diário do Tejo in the prologue; the tide clock's hands turn beside their hubs."
+ },
+ {
+  "id": "TDB-022",
+  "title": "The tavern on the last night has no tables or chairs",
+  "category": "graphics",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "V",
+   "place": "Taberna da Saudade",
+   "subject": "tavern_night"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Chapter V: enter the tavern."
+  ],
+  "expected": "\"The chairs are up on the tables.\"",
+  "actual": "An empty floor: tables, chairs and Duarte's stool are gone.",
+  "frequency": "1/1",
+  "reproduced": true,
+  "impact": "The narrator describes a picture that is not there. Reported by the user as well.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch5/tavern_no_tables.jpg"
+  ],
+  "suspected_cause": "tavern_night was painted without them.",
+  "recommendation": "Paint the day's tables with the chairs upside down on them, and keep the stool.",
+  "acceptance_criteria": [
+   "Same tables in the same places as by day, chairs on top, the stool where Duarte sat."
+  ],
+  "effort": "S",
+  "status": "fixed",
+  "branch_note": "Run of 2026-12-24: Tables with the chairs up stand in the closed tavern."
+ },
+ {
+  "id": "TDB-023",
+  "title": "\"Climbed out of a hole in a church\" is told over a hand on a telephone",
+  "category": "graphics",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "V",
+   "place": "Interlude after the rite",
+   "subject": "still_tr5_receiver with narr_tr5_3"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Finish the rite and watch the third picture."
+  ],
+  "expected": "The picture shows the two at dawn.",
+  "actual": "Alan's hand with the receiver, which belongs to the call to his mother five minutes later.",
+  "frequency": "2/2",
+  "reproduced": true,
+  "impact": "Confusing, and it spends the last image of the epilogue too early.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch5/interlude_phone_mismatch.jpg"
+  ],
+  "suspected_cause": "Confirmed in code: transitions.js pairs the two.",
+  "recommendation": "A painting of the grate and the two of them in the sun, or drop the third shot.",
+  "acceptance_criteria": [
+   "The telephone is first seen in the epilogue."
+  ],
+  "effort": "S",
+  "status": "fixed",
+  "branch_note": "Run of 2026-12-24: The line now stands over a fitting painting."
+ },
+ {
+  "id": "TDB-024",
+  "title": "Nobody is told what Alan learns, and Rui and Tomás hardly react on the last night",
+  "category": "narrative",
+  "severity": "P3",
+  "classification": "design concern",
+  "basis": "observed",
+  "location": {
+   "chapter": "II, III, V",
+   "place": "Shop, Judiciária, Carmo",
+   "subject": "Inês, Rui, Tomás"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "After Bastos's last tape speak to Inês and Rui.",
+   "At midnight speak to Rui outside and Tomás inside."
+  ],
+  "expected": "A dead man's tape naming a \"collector\" is news for the inspector. A kidnapping is the first thing anyone speaks of.",
+  "actual": "No topic about the tapes; Rui answers with two running jokes. At midnight Rui talks only of Teixeira, then \"I didn't see you go in\". Tomás never mentions that Lacerda took Inês down past him.",
+  "frequency": "1/1",
+  "reproduced": true,
+  "impact": "Weakens the stakes and makes two good characters look indifferent. The user reports the last-night part too.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch5/carmo_midnight.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch5/nave_midnight.jpg",
+   "evidence/TDB-024/navenight.jpg"
+  ],
+  "suspected_cause": "No lines written for these states.",
+  "recommendation": "A topic \"Bastos recorded something\" for both; four to six lines with Rui about why he cannot go in; Tomás says who went down and when.",
+  "acceptance_criteria": [
+   "Rui and Tomás each name Inês or Lacerda in their first exchange on the last night."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: Partly fixed: Rui and Tomás speak about Lacerda and Inês at the gate and the grate, with no repeat of the old jokes. The rest is open by the user's choice."
+ },
+ {
+  "id": "TDB-025",
+  "title": "Figures stand on top of each other",
+  "category": "animation",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "I to IV",
+   "place": "Shop, tavern, Judiciária, cloister, museum, lavadouro",
+   "subject": "Alan and others"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Talk to Lino, Amália, Rui, Teixeira; enter the lavadouro; choose Teixeira's visit."
+  ],
+  "expected": "Speakers stand apart and faces stay clear.",
+  "actual": "Alan stands inside a card player, over Amália, Lino, Rui and Teixeira, in front of the evidence bag, in front of the woman with the washing on arrival, and glued to Zé; in the shop three people crowd and hide the cat; in the museum he stands between a rope and its post. He also often keeps his back to what he is using.",
+  "frequency": "at least 10 places",
+  "reproduced": true,
+  "impact": "Untidy staging; also the cause of TDB-001. The outside playthrough saw the same (DB-009).",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch1/overlap_cardplayer.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch2/overlap_rui.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch2/teixeira_shop.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch3/cloister_overlap.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch3/museum_rope_layer.jpg",
+   "evidence/TDB-025/arrive_laundress.jpg",
+   "evidence/TDB-025/crowd_shop.jpg",
+   "evidence/TDB-025/stoneback.jpg"
+  ],
+  "suspected_cause": "approach() keeps a distance only when the room gives no fixed spot; crowds and ropes are not considered.",
+  "recommendation": "Check each fixed spot (def.at) against the boxes of the people in the room, in a script, and move those that intersect.",
+  "acceptance_criteria": [
+   "A script finds no standing spot where Alan covers more than 15% of a named person."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: Still: Alan arrives in front of the woman with the washing (3 of 3); in the shop Inês, Alan and Teixeira stand inside each other; he stands with his back to the weeping stone while he studies it. Branch row 24 gives him new hand poses: check against branch."
+ },
+ {
+  "id": "TDB-026",
+  "title": "Inês wanders into the player's way",
+  "category": "ux",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "I, II",
+   "place": "Shop, Graça",
+   "subject": "Inês"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Point at the kettle or at Bastos's door while she walks by."
+  ],
+  "expected": "The click goes to what was pointed at.",
+  "actual": "She steps in front and takes the click; once her name stayed on the cash register after she had left. On the landing she stands before the sealed door.",
+  "frequency": "at least 3 times in one play",
+  "reproduced": true,
+  "impact": "Wrong actions through no fault of the player.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch1/a016.jpg",
+   "evidence/TDB-026/overlap.jpg"
+  ],
+  "suspected_cause": "The name is refreshed only by a mouse move; a click on her painted body always wins.",
+  "recommendation": "Refresh the name every frame; let a click go to what was under a still pointer when a passer-by covers it; keep her off the approach spots.",
+  "acceptance_criteria": [
+   "With a still pointer the name always matches what a click would do."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: Seen again in the shop and in Graça (blind run). Branch row 24 changes her idle work: check against branch."
+ },
+ {
+  "id": "TDB-027",
+  "title": "The choice panel hides the people who are talking",
+  "category": "ux",
+  "severity": "P3",
+  "classification": "design concern",
+  "basis": "observed",
+  "location": {
+   "chapter": "all",
+   "place": "All conversations",
+   "subject": "Choice panel"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Talk to Tomás in Chapter III (seven choices)."
+  ],
+  "expected": "The speaker's face and hands stay visible.",
+  "actual": "Seven choices cover both figures up to the chest; two cover Vasco in the pit. Wrapped choices have no hanging indent, so a second line looks like another choice. When every topic is used, a panel with the single word \"Goodbye\" still blocks the room.",
+  "frequency": "every long menu",
+  "reproduced": true,
+  "impact": "Reading and acting compete.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch3/tomas_choices.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch1/a067.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch2/choice_no_indent.jpg"
+  ],
+  "suspected_cause": "The panel grows from the bottom to 80% of the width.",
+  "recommendation": "At most four rows in view, hanging indent, and end the talk when only \"Goodbye\" is left.",
+  "acceptance_criteria": [
+   "With seven topics the panel is under 30% of the height.",
+   "A lone \"Goodbye\" is never shown."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: The panel itself is low now, but a panel with nothing but \"Goodbye\" blocked the room 12 times in the blind run."
+ },
+ {
+  "id": "TDB-028",
+  "title": "Captions cover faces and run to five lines",
+  "category": "ux",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "II, V",
+   "place": "Lavadouro, shop, cistern",
+   "subject": "Captions"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Talk to Celeste beside Alan; hear Inês on Bastos in the shop; hear Inês's plan in the cistern."
+  ],
+  "expected": "At most three lines, no face covered.",
+  "actual": "Celeste's caption lies over Alan's face; one of Inês's runs to five lines; her whispered plan covers Lacerda's face, who seems to hear it.",
+  "frequency": "3 places",
+  "reproduced": true,
+  "impact": "Hides acting; one line loses its sense of secrecy.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch2/subtitle_over_face.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch2/five_line_caption.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch5/caption_over_lacerda.jpg",
+   "evidence/TDB-028/1955b.jpg"
+  ],
+  "suspected_cause": "The caption is centred over the speaker at 52% width whatever is beneath.",
+  "recommendation": "Split lines over 110 characters, and slide the caption sideways off other faces.",
+  "acceptance_criteria": [
+   "No caption over three lines at Medium.",
+   "No caption box over another speaker's head."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: Inês still reaches four and five lines at Medium (shop, end of Chapter II); in the 1955 painting the narration covers the bell's tongue, the point of the picture."
+ },
+ {
+  "id": "TDB-029",
+  "title": "Lacerda fades out at the waist behind his counter",
+  "category": "graphics",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "III",
+   "place": "Antiguidades Lacerda",
+   "subject": "lacerda"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Enter the shop and look at the edge of the counter."
+  ],
+  "expected": "The counter cuts him with a clean edge.",
+  "actual": "He becomes transparent towards the waist.",
+  "frequency": "each visit",
+  "reproduced": true,
+  "impact": "He looks like a hologram on his first appearance.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch3/lacerda_waist_fade.jpg",
+   "evidence/TDB-029/lacerdafade.jpg"
+  ],
+  "suspected_cause": "A soft mask instead of the counter as occluder (hypothesis).",
+  "recommendation": "Use the counter's outline as an occluder.",
+  "acceptance_criteria": [
+   "At 200% zoom there is no transparency above the counter's edge."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: Unchanged."
+ },
+ {
+  "id": "TDB-030",
+  "title": "Zé comes out of the hatch like a lift",
+  "category": "animation",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "automated",
+  "location": {
+   "chapter": "IV",
+   "place": "Deck of the Maria Fé",
+   "subject": "S.upHatch"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Pull the mooring line twice and watch frame by frame."
+  ],
+  "expected": "The lid opens, then he climbs out.",
+  "actual": "His head lies over the closed lid for three to four frames before it opens. Then he rises stiffly with folded arms, hangs in the air above the hatch, and lands in the angry pose in one frame.",
+  "frequency": "2/2 (play and film)",
+  "reproduced": true,
+  "impact": "Meant to be a shock, reads as a glitch.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/TDB-030/ze_hatch_frames_12fps.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch4/ze_wakes_sheet.jpg",
+   "evidence/TDB-030/ze_lift.jpg"
+  ],
+  "suspected_cause": "The figure is drawn above the door layer until the leaf has turned, and moves with one painting.",
+  "recommendation": "Open the lid first, clip him to the opening, use two climbing poses.",
+  "acceptance_criteria": [
+   "No frame shows him over a closed lid or with his feet in the air."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: Improved: the lid opens before he comes. He still rises with folded arms, hangs above the hatch and is in the angry pose two frames after landing (1/1, 12 frames a second)."
+ },
+ {
+  "id": "TDB-031",
+  "title": "The weeping stone's cipher and the notebook sketches fall below the game's craft",
+  "category": "graphics",
+  "severity": "P3",
+  "classification": "subjective observation",
+  "basis": "observed",
+  "location": {
+   "chapter": "I, III",
+   "place": "Carmo; notebook",
+   "subject": "Cipher panel, sketches"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Open the cipher on the weeping stone; compare the tape recorder and Bastos's shelf."
+  ],
+  "expected": "A carved ring, as lovingly made as the recorder.",
+  "actual": "Plain letters on black. The sketches in the notebook are flat vector drawings on a painted page.",
+  "frequency": "1/1",
+  "reproduced": true,
+  "impact": "The solution of the longest clue chain in the game arrives in its plainest screen.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch3/weeping_stone_ui.jpg",
+   "../2026-12-23b_drowned-bell/evidence/TDB-031/notebook_sketch.jpg",
+   "evidence/TDB-031/wheel.jpg"
+  ],
+  "suspected_cause": "—",
+  "recommendation": "A painted stone ring that turns with sound; pencil or ink sketches.",
+  "acceptance_criteria": [
+   "The cipher shows the stone of the room."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: The cipher is still plain letters in a web panel, while its text speaks of an \"outer ring\". The most visible drop in craft left in the game."
+ },
+ {
+  "id": "TDB-032",
+  "title": "The foundry marks are flat lettering, one hangs off the bell, and Alan hides two",
+  "category": "graphics",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "V",
+   "place": "Cistern",
+   "subject": "Marks on the bell"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Light the bell and look at FERREIRA; strike a mark and look again; press H."
+  ],
+  "expected": "Marks cast into the bronze, all on the bell, all visible.",
+  "actual": "Cream type laid flat over the curved bronze; FERREIRA lies half on the dark background; Alan on the platform stands before COUTINHO and BASTOS; with H their names are printed over the marks and cannot be read.",
+  "frequency": "each time",
+  "reproduced": true,
+  "impact": "The last thing the player works with looks pasted on.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch5/marks_outside_bell.jpg",
+   "../2026-12-23b_drowned-bell/evidence/TDB-032/marks_with_H.jpg",
+   "../2026-12-23b_drowned-bell/evidence/TDB-032/alan_covers_marks.jpg",
+   "evidence/TDB-032/marksover.jpg",
+   "evidence/TDB-032/marksoverlap.jpg"
+  ],
+  "suspected_cause": "Code: text drawn at fixed points (MARKS), FERREIRA is centred on x 585, and the shoulder of the bell begins at about 580.",
+  "recommendation": "Paint each mark in relief following the curve, move FERREIRA about 35 px right, stand Alan further right, leave the marks out of the H names.",
+  "acceptance_criteria": [
+   "All four marks lie on bronze and stay visible with Alan on the platform."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: Worse with the lights on: names lie flat over the bell and over Alan and Lacerda, and with the hotspots shown every name stands there twice and labels collide."
+ },
+ {
+  "id": "TDB-033",
+  "title": "The map's clock stands still for three chapters and then appears twice",
+  "category": "ux",
+  "severity": "P3",
+  "classification": "design concern",
+  "basis": "observed",
+  "location": {
+   "chapter": "I to IV",
+   "place": "Map",
+   "subject": "Clock"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Visit five places in Chapter I and look at the map each time; open it in Chapter IV."
+  ],
+  "expected": "A city clock that says something true.",
+  "actual": "11:00 all through Chapter I, 13:30 through Chapter II, even after a scene where Alan is away \"an hour\". In Chapter IV the hour is painted on the map and shown at the top as well. Alan's line that \"it's the answers that take an hour or two each\" explains it, but only from Chapter II.",
+  "frequency": "1/1",
+  "reproduced": true,
+  "impact": "Undercuts a story about hours.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch4/map_two_clocks.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch2/map.jpg",
+   "evidence/TDB-033/nightmap.jpg"
+  ],
+  "suspected_cause": "Design: time moves by chapter.",
+  "recommendation": "Move the clock by a quarter of an hour at story beats, or show no hour on the map before Chapter IV; hide the overlay on the map.",
+  "acceptance_criteria": [
+   "Only one clock on the map."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: 13:30 all through Chapter II, 11:00 all through I. On the last night the map says 19:00 while its only pin says \"midnight\"."
+ },
+ {
+  "id": "TDB-034",
+  "title": "The sea turns clear, something looks up, and the picture stays the same",
+  "category": "graphics",
+  "severity": "P3",
+  "classification": "design concern",
+  "basis": "observed",
+  "location": {
+   "chapter": "V",
+   "place": "Cistern",
+   "subject": "End of the rite"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Watch from Lacerda's end to Inês on the floor."
+  ],
+  "expected": "The one supernatural sight of the game is seen.",
+  "actual": "\"For a moment the black water went clear, and there was no floor… something enormous\": the painting does not change. Inês falls on the same side as Lacerda, keeps the lantern alight in the water, and walks out dry. All of it plays at about a fifth of the screen's height, without a closer view.",
+  "frequency": "2/2",
+  "reproduced": true,
+  "impact": "The narrator does the work of the finale. The user asks for the fall to the other side, the lost lantern and the wet clothes.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/TDB-034/end_of_rite_full_effects.jpg",
+   "../2026-12-23b_drowned-bell/evidence/TDB-034/chase_full_effects.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch5/finale_sheet_7.jpg",
+   "evidence/TDB-034/nofloor.jpg"
+  ],
+  "suspected_cause": "Design.",
+  "recommendation": "One painting of the clear, bottomless water; a wet Inês; her fall to the left; the lantern lost.",
+  "acceptance_criteria": [
+   "A picture or effect shows the depth while the line is spoken.",
+   "Inês is wet from the fall to the interlude."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: Three narrator lines (about 35 s) tell of clear water, steps without a floor and something enormous; the picture stays as it was."
+ },
+ {
+  "id": "TDB-035",
+  "title": "Lacerda never comes back while Alan is at his case",
+  "category": "gameplay",
+  "severity": "P3",
+  "classification": "design concern",
+  "basis": "observed",
+  "location": {
+   "chapter": "III",
+   "place": "Antiguidades Lacerda",
+   "subject": "The swap"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Ask for the music box, then wait and try things on the case."
+  ],
+  "expected": "\"One moment\" means a moment.",
+  "actual": "He stays away as long as you like.",
+  "frequency": "1/1",
+  "reproduced": true,
+  "impact": "The game's best heist has no risk.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch3/lacerda_shop.jpg",
+   "evidence/TDB-035/tongue_line.jpg"
+  ],
+  "suspected_cause": "Design.",
+  "recommendation": "Footsteps and humming that come nearer; after about 40 s he returns with a dry line and one can ask again.",
+  "acceptance_criteria": [
+   "Waiting 60 s brings him back with nothing lost."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: Lacerda never comes back; the pun on slipping him \"the tongue\" is spoken beside him without effect."
+ },
+ {
+  "id": "TDB-036",
+  "title": "Saves: one autosave and one slot, nothing kept under the Carmo or in the epilogue, and the credits erase the player's own save",
+  "category": "technical",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "automated",
+  "location": {
+   "chapter": "all",
+   "place": "Menu; passages; cistern; epilogue",
+   "subject": "Saving"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Reload in the cistern and choose Continue.",
+   "Save, start a new game, look at what Continue loads.",
+   "Finish the game and look for the saved game."
+  ],
+  "expected": "A manual save stays until the player removes it; nothing long is lost.",
+  "actual": "Reloading in the passages or the cistern puts you back in the nave (about 10 minutes). New Game replaces the autosave without asking. Nothing is saved in the 5 min 30 of the epilogue. At the credits both the autosave and the manual save are deleted, without a word (only \"Save to file\" survives).",
+  "frequency": "reload 2/2; New Game 1/1; credits 1/1",
+  "reproduced": true,
+  "impact": "No one can go back to a favourite scene after the end, and a closed tab costs the finale.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/TDB-036/reload_returns_to_nave.jpg",
+   "../2026-12-23b_drowned-bell/evidence/TDB-036/menu_and_save.jpg"
+  ],
+  "suspected_cause": "Code: noSave rooms; autosave() stops after F().dawn; the epilogue calls removeItem on both keys.",
+  "recommendation": "Save on entering each passage and the cistern; ask before New Game replaces a game; at the credits remove only the autosave; three slots or a list of chapters.",
+  "acceptance_criteria": [
+   "The manual save survives the credits.",
+   "Reload in the cistern returns to the cistern's start.",
+   "New Game asks when a game exists."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: Partly fixed: the credits now keep the player's own save. One autosave and one slot are the user's choice. Still: a save made under the Carmo resumes in the nave at 00:10, about 10 minutes earlier, without a word about it."
+ },
+ {
+  "id": "TDB-037",
+  "title": "The death screen explains nothing and keeps the clock",
+  "category": "ux",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "automated",
+  "location": {
+   "chapter": "V",
+   "place": "Cistern",
+   "subject": "Death screen"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Strike FERREIRA three times."
+  ],
+  "expected": "A hint at the mistake.",
+  "actual": "\"Perhaps try something a little less... direct\": written for attacking Lacerda, shown also for the wrong order and for being too slow. \"00:10\" stays on the black.",
+  "frequency": "1/1",
+  "reproduced": true,
+  "impact": "Retrying itself works well: ropes, lamp and blood are kept.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/TDB-037/death.jpg",
+   "evidence/TDB-037/death_screen.jpg"
+  ],
+  "suspected_cause": "One text for three causes; the clock is above the modal.",
+  "recommendation": "Three texts, the one for the order pointing at the dates; hide the clock.",
+  "acceptance_criteria": [
+   "Each cause has its own text."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: The clock is gone. The text is still \"something a little less... direct\" for the wrong order and for being too slow (2 of 2)."
+ },
+ {
+  "id": "TDB-038",
+  "title": "\"Discreet\" still shows the undressing and the men in their underwear",
+  "category": "ux",
+  "severity": "P3",
+  "classification": "design concern",
+  "basis": "automated",
+  "location": {
+   "chapter": "II to IV",
+   "place": "Lavadouro, bedroom, cabin",
+   "subject": "Content setting"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Set Content: Discreet; play the bath, Teixeira's and Duarte's visits, and Zé's scene."
+  ],
+  "expected": "What a player who asks for discretion expects.",
+  "actual": "The love scenes and their paintings are skipped as promised. But Alan strips to his trunks at the tank, stands in trunks before Teixeira who lies cuffed on the bed, and in Zé's cabin appears naked behind his jacket and dresses step by step.",
+  "frequency": "4/4",
+  "reproduced": true,
+  "impact": "A player who streams or plays among others is caught out.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/TDB-038/ze_discreet.jpg",
+   "../2026-12-23b_drowned-bell/evidence/TDB-038/teixeira_discreet.jpg",
+   "../2026-12-23b_drowned-bell/evidence/TDB-038/duarte_discreet.jpg",
+   "evidence/TDB-038/duartesit.jpg"
+  ],
+  "suspected_cause": "Code: only the middle of each scene checks S.discreet().",
+  "recommendation": "In Discreet open the \"afterwards\" already dressed and shorten the tank to jacket and shirt; or say on the choice screen what remains.",
+  "acceptance_criteria": [
+   "In Discreet no frame shows a character in underwear, or the choice says so."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: Unchanged in the washhouse and in the bedroom (Alan in trunks, step by step dressing)."
+ },
+ {
+  "id": "TDB-039",
+  "title": "Unfinished controls: raw browser buttons, a plain throwing bar, an options menu that Escape does not close",
+  "category": "ux",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "I",
+   "place": "Start, cloister, menu",
+   "subject": "Interface"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Start a new game; throw the key; open ☰ and press Escape."
+  ],
+  "expected": "The game's own look and the usual keys.",
+  "actual": "\"Full\" and \"Discreet\" are white system buttons, the first control a player sees. The throwing bar is a plain box with an 11 px sans-serif label; the marker crosses it in 1.3 s with a zone of about 0.2 s. (The game does help: the zone grows by half after three misses and the throw cannot fail after five. The player is not told.) Escape closes documents but not the menu. The tip on choosing lines comes after the first choices.",
+  "frequency": "each 1/1; Escape 2/2",
+  "reproduced": true,
+  "impact": "A poor first impression, and two controls that look unfinished.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch1/content_choice.jpg",
+   "../2026-12-23b_drowned-bell/evidence/TDB-039/options_menu.jpg",
+   "evidence/TDB-039/menu_esc.jpg"
+  ],
+  "suspected_cause": "Inline styles in main.js askContent(); no Escape branch for #menu.",
+  "recommendation": "Use the game's button style and typeface in both places; close the menu with Escape. Optionally bring the existing help forward to the second miss.",
+  "acceptance_criteria": [
+   "The buttons match those of the title screen.",
+   "The throwing bar uses the game's typeface at 14 px or more.",
+   "Escape closes the menu."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: Escape now closes documents and lets go of an item, not the menu; nor does a click outside it. The two content buttons and the throwing bar are unchanged."
+ },
+ {
+  "id": "TDB-040",
+  "title": "Bastos's shelf: objects shift under the pointer, wrong pairs can pass in silence",
+  "category": "puzzle",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "II",
+   "place": "Bastos's flat",
+   "subject": "Shelf puzzle, flower book"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Place an object and click the next at once.",
+   "Make a wrong pair.",
+   "After the empty box, click the book with the flower."
+  ],
+  "expected": "Objects stay put; each try gets an answer.",
+  "actual": "The row closes up after each placement, so a quick click takes another object. Some wrong pairs give no answer. The book with the flower gives nothing; the small boat above it is the hotspot.",
+  "frequency": "shift each time; silent pair 1; book 1/1",
+  "reproduced": true,
+  "impact": "Friction in one of the two best puzzles.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch2/bastos_collection.jpg"
+  ],
+  "suspected_cause": "The tray is a grid that is laid out again.",
+  "recommendation": "Leave a gap where an object was; answer every wrong pair; accept the book as well as the boat.",
+  "acceptance_criteria": [
+   "Objects never move.",
+   "A click on the flower book finds the reel."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: The rose is on the book's label but only the small boat above it answers; a wrong pair throws the player out of the close-up."
+ },
+ {
+  "id": "TDB-041",
+  "title": "Way-finding: exits along the bottom share their place with the bag, and arrivals are uneven",
+  "category": "ux",
+  "severity": "P3",
+  "classification": "design concern",
+  "basis": "observed",
+  "location": {
+   "chapter": "I to III",
+   "place": "Lacerda's shop, map, Graça, Judiciária",
+   "subject": "Exits and arrivals"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Leave Lacerda's with the bag open.",
+   "Go down from Bastos's landing.",
+   "Return to the Judiciária."
+  ],
+  "expected": "One rule for arriving and leaving.",
+  "actual": "Lacerda's exit is a strip under the bag. Going up to Bastos takes four rooms, going down jumps from the landing to the map. A first visit arrives outside, later ones inside, so the new outsides are seen once and cannot be visited again. Inês takes the reserve key and leaves by the left although the museum is on the right.",
+  "frequency": "1/1 each",
+  "reproduced": true,
+  "impact": "The user asks that Alan always arrive outside.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch3/lacerda_exit_strip.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch2/graca_outside.jpg"
+  ],
+  "suspected_cause": "Design (S.bastosGo and \"first time in each light\").",
+  "recommendation": "Always arrive outside, with a double click on the pin to go straight in; put Lacerda's exit at the door.",
+  "acceptance_criteria": [
+   "Every pin leads outside.",
+   "No exit lies under the open bag."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: Fixed: every pin of Chapters I to IV lands outside its place. Still: Lacerda's exit lies under the bag, three hotspots say \"Leave the shop\"."
+ },
+ {
+  "id": "TDB-042",
+  "title": "Modern things in 1995 and 1755",
+  "category": "narrative",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "I, III",
+   "place": "Judiciária, Carmo, Chiado",
+   "subject": "Rui's cup, painting of 1755, Lacerda's sign"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Look at Rui's hand; the painting of the earthquake; the sign of the shop."
+  ],
+  "expected": "Lisbon of 1995; quays of 1755.",
+  "actual": "Rui carries a paper cup with a plastic lid and sleeve, in a room with a coin-operated machine; lamp posts of a later century stand on the quay in 1755; the shop's sign and door are lettered in English.",
+  "frequency": "each time",
+  "reproduced": true,
+  "impact": "The rest of the period work is so careful (weekdays, barracks, football, the moon) that these stand out.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/TDB-042/rui_cup.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch3/quake_1755.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch3/lacerda_shop.jpg",
+   "evidence/TDB-042/rui_cup.jpg"
+  ],
+  "suspected_cause": "Image generation defaults (hypothesis).",
+  "recommendation": "A plain plastic cup or a small glass; oil lanterns or none; \"Antiguidades\".",
+  "acceptance_criteria": [
+   "No lidded cup in any of Rui's frames.",
+   "The shop's painted lettering is Portuguese."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: Rui's paper cup with a plastic lid is still there; the star badges on Teixeira are American in shape. Lamp posts of 1755 not looked at again."
+ },
+ {
+  "id": "TDB-043",
+  "title": "Documents: a white edge on the photograph, three caption styles in one reading, labels wider than their tags",
+  "category": "graphics",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "I to III",
+   "place": "Close-ups",
+   "subject": "Photograph, ledger, tagged clocks, newspaper"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Open the old photograph, the ledger at the stone, the tagged clocks, the newspaper."
+  ],
+  "expected": "Clean cut-outs, one hand per document.",
+  "actual": "A hard white rectangle round the torn photograph; the quoted ledger in three type styles; typed labels wider than the paper tags; a printed newspaper whose tide figures are in small handwriting.",
+  "frequency": "each 1/1",
+  "reproduced": true,
+  "impact": "Polish of the objects the player looks at longest.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch1/photo_white_edge.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch3/ledger_three_styles.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch3/tagged_clocks.jpg",
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch2/newspaper_handwritten.jpg",
+   "evidence/TDB-043/photo.jpg",
+   "evidence/TDB-043/tags.jpg"
+  ],
+  "suspected_cause": "—",
+  "recommendation": "Cut the photograph's edge, use one style for the ledger, narrow the labels, set the paper in type.",
+  "acceptance_criteria": [
+   "Each listed close-up corrected."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: White edge round the photograph, typed strips askew over the clock tags. New: the Rule of 1754 is set in a typewriter face; the 1955 file and the tide card have Portuguese that nobody translates in full."
+ },
+ {
+  "id": "TDB-044",
+  "title": "Opening the menu or a document and pressing Tab pushes the whole scene up",
+  "category": "accessibility",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "automated",
+  "location": {
+   "chapter": "all",
+   "place": "Any room",
+   "subject": "Focus on the hidden bag"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Open the notebook (N) or the menu.",
+   "Press Tab."
+  ],
+  "expected": "Focus stays inside the open window and the picture stays still.",
+  "actual": "The stage scrolls 108 px up (#game.scrollTop 108), because focus goes to the Read tabs of the hidden bag. The top buttons leave the frame. It comes back only when focus moves on.",
+  "frequency": "2/2",
+  "reproduced": true,
+  "impact": "This is the \"bag pushes the scene up\" of the outside playthrough (DB-003). With the mouse alone I never saw it in five and a half hours.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/TDB-044/scene_pushed_up.jpg"
+  ],
+  "suspected_cause": "Confirmed: overflow hidden elements still scroll to a focused child; the bag is only moved out of view by a transform.",
+  "recommendation": "visibility: hidden (or inert) on the closed bag; keep Tab inside the open window; overflow: clip on #game.",
+  "acceptance_criteria": [
+   "scrollTop stays 0 through 40 presses of Tab with menu, notebook and choices open."
+  ],
+  "effort": "S",
+  "status": "fixed",
+  "branch_note": "Run of 2026-12-24: 14 presses of Tab in the open menu: nothing scrolls."
+ },
+ {
+  "id": "TDB-045",
+  "title": "Long stretches without play",
+  "category": "gameplay",
+  "severity": "P3",
+  "classification": "subjective observation",
+  "basis": "observed",
+  "location": {
+   "chapter": "I, II",
+   "place": "Opening; bedroom",
+   "subject": "Pacing"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Start a new game; accept Teixeira's visit."
+  ],
+  "expected": "—",
+  "actual": "3 min 50 from the choice of content to the first click. Teixeira's visit upstairs lasts about 5 minutes with little to do, in the afternoon in which three people are dead and a fourth is awaited; he says \"I'm on duty! They'll send a car!\" and is then left cuffed for an hour. Charm is the tool in three puzzles of Chapter I in a row.",
+  "frequency": "1/1",
+  "reproduced": true,
+  "impact": "Written with wit, and Inês's rebuke answers it well, but the tension built at the washhouse is gone.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch2/teixeira_shop.jpg"
+  ],
+  "suspected_cause": "Design. Taste is involved.",
+  "recommendation": "Give the player two or three choices upstairs; have the radio or the clock press him; let Teixeira himself say that it can wait.",
+  "acceptance_criteria": [
+   "No stretch over 2 minutes without a decision, outside the opening and the epilogue."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: About 4 min from New game to the first own click; in Duarte's song about 3 min with two nearly still figures and no caption saying that it can be skipped."
+ },
+ {
+  "id": "TDB-046",
+  "title": "The project's tests do not cover what players do, and two checks fail",
+  "category": "technical",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "automated",
+  "location": {
+   "chapter": "—",
+   "place": "scripts/tests",
+   "subject": "Regression suite"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Serve the export on 8098 and run qol.mjs; run validate.mjs on a clean export."
+  ],
+  "expected": "Green suites that catch this report's defects.",
+  "actual": "qol.mjs fails 2 of 8: its saved game for the due end of Chapter II lacks the now required Bastos flags (a stale test), and the double-click through an exit took 5.1 s against 6.9 s (measured under load 7). validate.mjs reports 24 errors, all for the shared engine differing from Game II's copy. offline.mjs never noticed the end of the download and hung until my 25-minute limit (1/1, cause unknown), although the same steps through the same buttons finish in under a minute. touch_press, qol, a11y and story_hints ignore the URL given. play.mjs wins (175 steps, 19.5 min) but calls Game.act() with waits cut, so it cannot see TDB-001, 002, 003, 006, 010 or 011.",
+  "frequency": "1/1",
+  "reproduced": true,
+  "impact": "\"All tests pass\" says little about how the game plays.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/TDB-046/qol_a11y_touch_hints.txt",
+   "../2026-12-23b_drowned-bell/evidence/TDB-046/robustness_loading_captions.txt",
+   "../2026-12-23b_drowned-bell/evidence/TDB-046/play.txt",
+   "../2026-12-23b_drowned-bell/evidence/TDB-046/smoke.txt"
+  ],
+  "suspected_cause": "Tests written around the script API.",
+  "recommendation": "Repair the two checks, find out why offline.mjs can hang, honour the URL everywhere, and add one real-pointer run per chapter at normal speed.",
+  "acceptance_criteria": [
+   "All suites green on a clean export on any port.",
+   "A pointer-driven run of Chapter II uses the coin from in front of the machine."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: play.mjs wins (191 steps, 1,512 s). Still failing: qol.mjs 2 of 8, validate.mjs 24 errors for the shared engine; lipsync_live.mjs reports \"lines 0, bad 0\", that is, it measures nothing and passes; no test looks at what stands in front of what (TDB-052)."
+ },
+ {
+  "id": "TDB-047",
+  "title": "A line stayed on screen for half a minute",
+  "category": "technical",
+  "severity": "P3",
+  "classification": "unverified hypothesis",
+  "basis": "observed",
+  "location": {
+   "chapter": "I",
+   "place": "Cloister",
+   "subject": "\"…about my hole\""
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Chapter I, cloister, end of the three-choice talk with Vasco."
+  ],
+  "expected": "The next scene follows.",
+  "actual": "The caption stood for 33 s (22:42:22 to 22:42:55) before the scene went on by itself.",
+  "frequency": "1/1 live; not reproduced",
+  "reproduced": false,
+  "impact": "Feels like a freeze; a player may reload.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch1/a080.jpg"
+  ],
+  "suspected_cause": "Unknown. A line waits for its voice to end; a stalled audio clock or a slow image would do it. My machine may be the cause.",
+  "recommendation": "End a line after its known length plus 3 s whatever the audio clock says, and log it.",
+  "acceptance_criteria": [
+   "With the audio context suspended in mid-line the scene goes on within length plus 3 s."
+  ],
+  "effort": "S",
+  "status": "fixed",
+  "branch_note": "Run of 2026-12-24: Not seen in 4 h 18 min of play and 7 films or recordings."
+ },
+ {
+  "id": "TDB-048",
+  "title": "Two hundred years or two hundred and forty",
+  "category": "narrative",
+  "severity": "P4",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "V",
+   "place": "Rite and interlude",
+   "subject": "Numbers and names"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Listen to narr_turned_away, narr_tr5_1 and narr_look_lacerda_robe."
+  ],
+  "expected": "One number.",
+  "actual": "\"Two hundred and forty years\" at the bell; \"for the first time in two hundred years\" in the interlude two minutes later. Dona Celeste and Inspector Rui share the surname Mendonça and nobody remarks on it. Inês quotes \"nineteen fifty-five\" before anyone has told her.",
+  "frequency": "1/1",
+  "reproduced": true,
+  "impact": "Small.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch5/ending_627-1.jpg"
+  ],
+  "suspected_cause": "—",
+  "recommendation": "Use 240 throughout; make them aunt and nephew in one line, or change a name.",
+  "acceptance_criteria": [
+   "One figure in all lines."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: The bell now has 240 years everywhere but in the painting that closes Chapter V: \"for the first time in two hundred years, it said no\" (narr_tr5_1). The surname Mendonça has become a story point."
+ },
+ {
+  "id": "TDB-049",
+  "title": "Credits of three lines",
+  "category": "narrative",
+  "severity": "P4",
+  "classification": "design concern",
+  "basis": "observed",
+  "location": {
+   "chapter": "V",
+   "place": "The End",
+   "subject": "Credits"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Finish the game."
+  ],
+  "expected": "A place to thank the song, the voices and the city.",
+  "actual": "Three lines (story and code, painted art and voices, a dedication); nothing on the two songs, the score or the sources of the history.",
+  "frequency": "1/1",
+  "reproduced": true,
+  "impact": "After such an ending one wants to stay.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/playthrough/ch5/the_end.jpg"
+  ],
+  "suspected_cause": "—",
+  "recommendation": "A slow roll over the morning painting with \"O Sino Afogado\" or Duarte's song.",
+  "acceptance_criteria": [
+   "Songs and music are credited."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: Unchanged: three lines, no singer, no composer. The last scene shines through behind the text."
+ },
+ {
+  "id": "TDB-050",
+  "title": "Audio polish: peaks over 0 dBTP in 14 effects, late starts in two lines",
+  "category": "audio",
+  "severity": "P4",
+  "classification": "confirmed defect",
+  "basis": "automated",
+  "location": {
+   "chapter": "all",
+   "place": "audio/",
+   "subject": "Files"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Measure every file with tools/loud.py."
+  ],
+  "expected": "True peaks at or under -1 dBTP; speech starts at once.",
+  "actual": "14 of 296 effects peak above -0.1 dBTP (highest +1.5), so do three voice lines (alan_slip +1.0, alan_two_sentences +0.1, narr_look_ines 0.0); the game's limiter catches them: no clipped sample in five recordings. alan_of_truth starts after 0.96 s, alan_mender1_thanks after 0.74 s. Bastos's tapes 4, 4b and last_3 are about 9 dB under the other voices (they may be meant so).",
+  "frequency": "all files",
+  "reproduced": true,
+  "impact": "Barely audible.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/TDB-050/loudness_all_files.csv"
+  ],
+  "suspected_cause": "—",
+  "recommendation": "Normalise the 17 files and trim the two starts.",
+  "acceptance_criteria": [
+   "No file above -1 dBTP."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Run of 2026-12-24: 10 effects above 0 dBTP (tile_shatter +1.5, amb_washhouse +1.1), voices alan_slip +1.0 and alan_two_sentences +0.1; two late starts as before. No clipped sample in six captured scenes."
+ },
+ {
+  "id": "TDB-051",
+  "title": "Alan holds the words of \"O Sino Afogado\" and says they are not evidence",
+  "category": "narrative",
+  "severity": "P3",
+  "classification": "design concern",
+  "basis": "automated",
+  "location": {
+   "chapter": "III",
+   "place": "Bookshop",
+   "subject": "Duarte's song sheet"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720, Visual effects Light unless said",
+  "preconditions": "None",
+  "steps": [
+   "Chapter III: accept Duarte's visit and read the sheet he leaves.",
+   "Use the sheet on people and things."
+  ],
+  "expected": "A sheet that states the rite is recognised as a clue.",
+  "actual": "The sheet has the whole fado in Portuguese and English, with \"turn the letters seven times\" and \"ring it backward, once and for all\". Alan's only comment is \"It isn't evidence. I'm keeping it anyway.\" Nobody discusses it, and the notebook takes nothing from it.",
+  "frequency": "1/1",
+  "reproduced": true,
+  "impact": "A good clue is turned into a keepsake. The user asks for the words of both songs and a talk with Inês about them; the sheet has this song only, not Duarte's own.",
+  "evidence": [
+   "../2026-12-23b_drowned-bell/evidence/TDB-051/song_sheet.jpg"
+  ],
+  "suspected_cause": "Design: one general line (alan_use_lyrics) for every use.",
+  "recommendation": "Add the words of Duarte's own song, and after he leaves a short talk in which Inês and Alan read the two lines about the letters and the bell.",
+  "acceptance_criteria": [
+   "After Duarte leaves, Inês has a topic about the sheet.",
+   "The sheet shows both songs."
+  ],
+  "effort": "S",
+  "status": "fixed",
+  "branch_note": "Run of 2026-12-24: The sheet has both songs, and Alan and Inês talk it through after Duarte leaves."
+ },
+ {
+  "id": "TDB-052",
+  "title": "Pigeons stand in mid-air on the side of the passing tram",
+  "category": "graphics",
+  "severity": "P2",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "V, epilogue",
+   "place": "Square of the Sé",
+   "subject": "Pigeons and tram"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720; blind run on Visual effects Light, Discreet; local copy of the same commit on Full",
+  "preconditions": "Thursday morning after the finale; the flock is there 85% of the time",
+  "steps": [
+   "Finish the finale and watch the epilogue to Thursday at the Sé."
+  ],
+  "expected": "The tram passes in front of the pigeons that peck by the wall.",
+  "actual": "One to three pigeons are drawn over the yellow body of the tram and seem to walk on it, for about two seconds.",
+  "frequency": "3 of 3 showings",
+  "reproduced": true,
+  "impact": "In the calm last scene the eye goes to the fault; occlusion was asked for in this very change.",
+  "evidence": [
+   "evidence/TDB-052/pigeontram.jpg",
+   "evidence/TDB-052/tram_pigeons1.jpg"
+  ],
+  "suspected_cause": "life.js draws the flock after the room's own anim, in which se_out draws its tram (code). The street is right, because its tram is in animFg.",
+  "recommendation": "Draw the tram of se_out in the front layer, or hide the flock while tram.x is set.",
+  "acceptance_criteria": [
+   "10 epilogues: no pigeon over the tram.",
+   "A test photographs the tram at the Sé with the flock forced on."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Not mentioned in rows 20 to 25; check against branch."
+ },
+ {
+  "id": "TDB-053",
+  "title": "On a phone the title screen cannot be read and its buttons are too small",
+  "category": "ux",
+  "severity": "P2",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "Start",
+   "place": "Title screen, menu",
+   "subject": "Buttons, help text, slider names"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720; blind run on Visual effects Light, Discreet; local copy of the same commit on Full",
+  "preconditions": "Phone or tablet",
+  "steps": [
+   "Open the game at 390x844 and at 844x390."
+  ],
+  "expected": "Buttons at least 44 px high, text at least 12 px, help for touch.",
+  "actual": "New game and Continue are 57x15 px upright and 99x25 px on the side (letters of 6.6 and 11.7 px); the help is 4.9 and 8.7 px high and speaks of left-click and right-click; the names of the volume sliders are about 4 px high; a tablet is told to turn its \"phone\".",
+  "frequency": "3 of 3 sizes",
+  "reproduced": true,
+  "impact": "The first thing a phone player meets; hard to hit, and the help does not fit the device.",
+  "evidence": [
+   "evidence/TDB-053/phoneP_0title.jpg",
+   "evidence/TDB-053/phoneL_0title.jpg",
+   "evidence/TDB-053/phoneL_2menu.jpg"
+  ],
+  "suspected_cause": "The title is scaled with the 1280x720 stage, while the game buttons already have a size of their own on touch screens.",
+  "recommendation": "Give the title and the slider names the same minimum sizes as the corner buttons; a touch text (tap, long press).",
+  "acceptance_criteria": [
+   "At 390x844 and 844x390 each title button is at least 44 px high.",
+   "No text under 12 px.",
+   "The help names tap and long press on touch devices."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Not mentioned in rows 20 to 25; check against branch."
+ },
+ {
+  "id": "TDB-054",
+  "title": "Labels are cut off at the edge of the picture",
+  "category": "ux",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "I to V",
+   "place": "Judiciária, Sé, Graça, Carmo, Lacerda, cabin",
+   "subject": "Exit names and \"Use ... with ...\""
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720; blind run on Visual effects Light, Discreet; local copy of the same commit on Full",
+  "preconditions": "None",
+  "steps": [
+   "Point at the exit at the left or right edge, or press the hotspot button."
+  ],
+  "expected": "The whole name is readable.",
+  "actual": "\"k to the map\", \"Back to the\" and \"Use Bell tongue with Blue ti\" run out of the picture.",
+  "frequency": "every time, 6 places",
+  "reproduced": true,
+  "impact": "Exits are the names one needs most.",
+  "evidence": [
+   "evidence/TDB-054/clip_label.jpg",
+   "evidence/TDB-054/clip_right.jpg",
+   "evidence/TDB-054/uselabelcut.jpg"
+  ],
+  "suspected_cause": "The label is centred on the hotspot and not held inside the stage.",
+  "recommendation": "Clamp the label to 8 px inside the stage.",
+  "acceptance_criteria": [
+   "No label leaves the stage in any room at Medium and Large (test over all hotspots)."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Not mentioned in rows 20 to 25; check against branch."
+ },
+ {
+  "id": "TDB-055",
+  "title": "Close-ups with a close button shut by themselves",
+  "category": "ux",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "III, IV",
+   "place": "Bell tower, Maria Fé",
+   "subject": "Foundry marks, porthole"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720; blind run on Visual effects Light, Discreet; local copy of the same commit on Full",
+  "preconditions": "None",
+  "steps": [
+   "Use the magnifying glass on a bell, or look through the porthole, and do nothing."
+  ],
+  "expected": "A view with a cross stays until it is closed.",
+  "actual": "The marks go after about 2.5 s, the porthole after about 4 s. The first view of the Sanches bell came as a plain cream card without a picture (1 of 2).",
+  "frequency": "4 of 4; cream card 1 of 2",
+  "reproduced": true,
+  "impact": "The dates on the bells are the key to the last puzzle and there is hardly time to note them.",
+  "evidence": [
+   "evidence/TDB-055/blankbell.jpg",
+   "evidence/TDB-055/porthole.jpg"
+  ],
+  "suspected_cause": "A timed view uses the frame of the documents; the picture was not loaded when the time began (guess).",
+  "recommendation": "Keep them open until closed; start the time only when the picture is there.",
+  "acceptance_criteria": [
+   "The view stays 60 s without input.",
+   "Never a card without its bronze."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Not mentioned in rows 20 to 25; check against branch."
+ },
+ {
+  "id": "TDB-056",
+  "title": "After a wrong stroke the tongue leaves the hand and a click only repeats the hint",
+  "category": "gameplay",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "V",
+   "place": "Cistern, rite",
+   "subject": "Bell tongue"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720; blind run on Visual effects Light, Discreet; local copy of the same commit on Full",
+  "preconditions": "State set to the rite on the local copy",
+  "steps": [
+   "Strike a wrong mark first.",
+   "Click the right mark."
+  ],
+  "expected": "The blow falls, as after a right stroke.",
+  "actual": "Inês says \"Last to first\" again; the tongue must be taken out of the bag once more, while the water stands higher.",
+  "frequency": "2 of 2",
+  "reproduced": true,
+  "impact": "Punishes the player who learns from the mistake; what was cured in TDB-015 is back for him.",
+  "evidence": [],
+  "suspected_cause": "The bare click counts as a blow only once a right stroke has been made (code).",
+  "recommendation": "Keep the tongue in hand after any stroke.",
+  "acceptance_criteria": [
+   "Wrong stroke, then a bare click on the right mark: it strikes."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Not mentioned in rows 20 to 25; check against branch."
+ },
+ {
+  "id": "TDB-057",
+  "title": "The bag shuts while the player is choosing",
+  "category": "ux",
+  "severity": "P3",
+  "classification": "design concern",
+  "basis": "observed",
+  "location": {
+   "chapter": "IV, V",
+   "place": "Cabin, cistern",
+   "subject": "Bag"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720; blind run on Visual effects Light, Discreet; local copy of the same commit on Full",
+  "preconditions": "A character speaks on a timer",
+  "steps": [
+   "Open the bag in the cistern before giving the lantern.",
+   "Wait for Inês's reminder."
+  ],
+  "expected": "An open bag stays until the player closes it.",
+  "actual": "Her reminder closed the bag under the pointer (1 of 1). In the flooded cabin the bag opened by its button was gone three times before the pointer arrived, under machine load 9 to 14 (partially tested).",
+  "frequency": "1 of 1; 3 of 3 under load",
+  "reproduced": false,
+  "impact": "Costs time in the two scenes with a threat.",
+  "evidence": [],
+  "suspected_cause": "Row 5 shuts the bag for every line, also the ones nobody asked for.",
+  "recommendation": "Hold back timed lines while the bag is open or an item is in hand.",
+  "acceptance_criteria": [
+   "Bag open for 60 s in the cistern: it stays open."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Not mentioned in rows 20 to 25; check against branch."
+ },
+ {
+  "id": "TDB-058",
+  "title": "Two transparent Alans when he turns towards a person",
+  "category": "animation",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "all",
+   "place": "Shop, Judiciária, bedroom",
+   "subject": "Alan"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720; blind run on Visual effects Light, Discreet; local copy of the same commit on Full",
+  "preconditions": "None",
+  "steps": [
+   "Talk to Teixeira in the shop and watch Alan between two lines."
+  ],
+  "expected": "One figure turns, or the picture is cut.",
+  "actual": "For one or two frames of 1/12 s two half transparent Alans with two heads stand side by side, up to 40 px apart.",
+  "frequency": "at least 4, in 3 scenes; 2 in one minute of conversation",
+  "reproduced": true,
+  "impact": "Reads as a ghost in a game where ghosts mean something; most visible in the joins where he steps up to somebody.",
+  "evidence": [
+   "evidence/TDB-058/ghost.jpg",
+   "evidence/TDB-058/ghost_strip.jpg",
+   "evidence/TDB-058/ghost_cop.jpg"
+  ],
+  "suspected_cause": "Cross-fade between poses with different hip positions.",
+  "recommendation": "Cut, or fade in under 60 ms, when head or hip moves by more than 10 px between the two poses.",
+  "acceptance_criteria": [
+   "Film the shop conversation at 24 frames a second: no frame with two heads."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Not mentioned in rows 20 to 25; check against branch."
+ },
+ {
+  "id": "TDB-059",
+  "title": "The recovered reel is not acknowledged anywhere",
+  "category": "ux",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "II",
+   "place": "Bastos's flat",
+   "subject": "Second reel"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720; blind run on Visual effects Light, Discreet; local copy of the same commit on Full",
+  "preconditions": "None",
+  "steps": [
+   "Click the small boat that hides the reel.",
+   "Look in the bag, click the box of the reel, look at the recorder."
+  ],
+  "expected": "A line and an item, or the reel lying by the recorder.",
+  "actual": "No item, no message; the box \"is empty\", the machine has \"nothing threaded\". Only a click straight on the left spindle shows that Alan has it.",
+  "frequency": "1 of 1 (blind)",
+  "reproduced": true,
+  "impact": "Two minutes of doubt just before the best speech of the chapter.",
+  "evidence": [],
+  "suspected_cause": "The reel is a flag and not an item.",
+  "recommendation": "Show the reel in the bag, or lay it beside the recorder with a line.",
+  "acceptance_criteria": [
+   "After the find something visible says that Alan has the reel."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Not mentioned in rows 20 to 25; check against branch."
+ },
+ {
+  "id": "TDB-060",
+  "title": "The bell's tongue has a different shape and colour in each picture",
+  "category": "graphics",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "II to V",
+   "place": "Lacerda, reserve, cistern, paintings",
+   "subject": "Bell tongue, twin"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720; blind run on Visual effects Light, Discreet; local copy of the same commit on Full",
+  "preconditions": "None",
+  "steps": [
+   "Compare the case at Lacerda's, the twin in Vasco's hands, the bag, the painting that opens Chapter IV and the 1955 painting."
+  ],
+  "expected": "One object, and its twin told apart by one clear sign.",
+  "actual": "A brass drum on a long shank in the case; green with patina in Vasco's hands, yet brass in the bag; a dark green ball on a short shank in the painting.",
+  "frequency": "every time",
+  "reproduced": true,
+  "impact": "The object on which plot and swap depend cannot be recognised.",
+  "evidence": [
+   "evidence/TDB-060/clapperball.jpg",
+   "evidence/TDB-060/greenclapper.jpg"
+  ],
+  "suspected_cause": "Painted at different times without a common model.",
+  "recommendation": "Fix one design sheet and repaint the two outliers.",
+  "acceptance_criteria": [
+   "All pictures show the same drum and shank."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Not mentioned in rows 20 to 25; check against branch."
+ },
+ {
+  "id": "TDB-061",
+  "title": "The hotspot button works on a black screen and shows the old room",
+  "category": "ux",
+  "severity": "P4",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "all",
+   "place": "Between rooms",
+   "subject": "Hotspot button"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720; blind run on Visual effects Light, Discreet; local copy of the same commit on Full",
+  "preconditions": "None",
+  "steps": [
+   "Click the hotspot button while a room fades out."
+  ],
+  "expected": "Nothing, or the names of the new room.",
+  "actual": "The rings and names of the room just left hang over black.",
+  "frequency": "3 of 3",
+  "reproduced": true,
+  "impact": "Looks broken.",
+  "evidence": [
+   "evidence/TDB-061/hs_black.jpg"
+  ],
+  "suspected_cause": "The button does not ask whether a change of room is running.",
+  "recommendation": "Ignore it while busy.",
+  "acceptance_criteria": [
+   "Clicking it during ten changes of room never shows a ring."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Not mentioned in rows 20 to 25; check against branch."
+ },
+ {
+  "id": "TDB-062",
+  "title": "Clothes and things change between two pictures of the visits",
+  "category": "graphics",
+  "severity": "P4",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "II, III, V",
+   "place": "Bedroom, square of the Sé",
+   "subject": "Jacket, guitar case, uniform, handcuffs, coffees"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720; blind run on Visual effects Light, Discreet; local copy of the same commit on Full",
+  "preconditions": "Content Full for the first three",
+  "steps": [
+   "Watch Teixeira's and Duarte's visits; watch Alan enter the cloister on Thursday."
+  ],
+  "expected": "Each thing keeps its look and place.",
+  "actual": "Alan's leather jacket on the floor is gone the moment the T-shirt lands on it; Duarte's brown guitar case is black afterwards and he sits on air beside the bed; Teixeira's shirt turns from navy with a silver badge to near black with a gold one and back; his belt is open in one frame and buckled in the next (seen with lines skipped quickly); the free handcuff hangs open in front of the bed rail; Alan carries two coffees across the square and none into the cloister.",
+  "frequency": "1 of 1 each",
+  "reproduced": true,
+  "impact": "Small breaks in scenes that are otherwise continuous.",
+  "evidence": [
+   "evidence/TDB-062/jacket1.jpg",
+   "evidence/TDB-062/jacket2.jpg",
+   "evidence/TDB-062/duartesit.jpg",
+   "evidence/TDB-062/epicloister.jpg"
+  ],
+  "suspected_cause": "Runs and single paintings from different batches.",
+  "recommendation": "Lay the shirt beside the jacket; one case colour; hook the cuff to the rail; give him the cups in the cloister.",
+  "acceptance_criteria": [
+   "Each listed pair of pictures agrees."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Not mentioned in rows 20 to 25; check against branch."
+ },
+ {
+  "id": "TDB-063",
+  "title": "Beyond an open street door the umbrella stand is a pasted piece",
+  "category": "graphics",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "II",
+   "place": "Hall in Graça",
+   "subject": "Open door, umbrella stand"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720; blind run on Visual effects Light, Discreet; local copy of the same commit on Full",
+  "preconditions": "None",
+  "steps": [
+   "Enter the hall and look at the street door before it shuts."
+  ],
+  "expected": "The open leaf hides the stand or stands behind it cleanly.",
+  "actual": "A pale-edged cut-out of the wall with the stand lies over the dark door leaf.",
+  "frequency": "2 of 2",
+  "reproduced": true,
+  "impact": "First sight of a new place.",
+  "evidence": [
+   "evidence/TDB-063/hall.jpg"
+  ],
+  "suspected_cause": "The mask of the stand was cut from the picture with the door shut.",
+  "recommendation": "Repaint the strip for the open door.",
+  "acceptance_criteria": [
+   "No pale edge at 200% zoom."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Row 22 (clean edges, views through all doors) may change it: check against branch."
+ },
+ {
+  "id": "TDB-064",
+  "title": "Text that only one picture explains: Portuguese papers and joined-up cipher",
+  "category": "accessibility",
+  "severity": "P3",
+  "classification": "design concern",
+  "basis": "observed",
+  "location": {
+   "chapter": "II",
+   "place": "Notebook, case file",
+   "subject": "Ledger, file 55/114, tide card"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720; blind run on Visual effects Light, Discreet; local copy of the same commit on Full",
+  "preconditions": "None",
+  "steps": [
+   "Read the coded pages of the ledger and the file of 1955."
+  ],
+  "expected": "Every clue can be read by a player without Portuguese; single letters of a cipher can be told apart.",
+  "actual": "The coded pages are in a joined capital script in which letters are hard to separate; the file is only in Portuguese and Alan gives the gist without the dock worker, the acolyte and the washerwoman; the tide card mixes both languages.",
+  "frequency": "every time",
+  "reproduced": true,
+  "impact": "The player who wants to solve the cipher by hand must guess letters; those three names pay off three chapters later.",
+  "evidence": [
+   "evidence/TDB-064/cursive.jpg"
+  ],
+  "suspected_cause": "",
+  "recommendation": "A clearer hand for the cipher; a line under the file with a short translation, as in the fado.",
+  "acceptance_criteria": [
+   "Each cipher letter is recognised by five testers.",
+   "The file has an English line for each witness."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Not mentioned in rows 20 to 25; check against branch."
+ },
+ {
+  "id": "TDB-065",
+  "title": "The game takes the last step of several puzzles itself",
+  "category": "puzzle",
+  "severity": "P3",
+  "classification": "design concern",
+  "basis": "observed",
+  "location": {
+   "chapter": "II, V",
+   "place": "Ferreira's workshop, newspaper, gate below the Carmo",
+   "subject": "Desk key, tide marks, hinge"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720; blind run on Visual effects Light, Discreet; local copy of the same commit on Full",
+  "preconditions": "None",
+  "steps": [
+   "Look at the clockmaker's desk; use the newspaper with the notebook; look at the gate's hinge."
+  ],
+  "expected": "The player makes the link and the game confirms it.",
+  "actual": "Alan says aloud which key fits; the red boxes are drawn round the matching tides at once; one look at the hinge brings oil, lantern and open gate without a choice. The drawer opens with 0312, which the dead man could not have set.",
+  "frequency": "every time",
+  "reproduced": true,
+  "impact": "Takes the small triumph away in a game whose best puzzles let the player do the last step.",
+  "evidence": [],
+  "suspected_cause": "",
+  "recommendation": "Let the player pick the three tides; let him use the oil; a line that says why the drawer has that number (he was told the hour, or the lock is driven by the clocks).",
+  "acceptance_criteria": [
+   "Each of the three needs a deliberate act of the player."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Not mentioned in rows 20 to 25; check against branch."
+ },
+ {
+  "id": "TDB-066",
+  "title": "Lacerda walks through Inês on the walkway and neither notices",
+  "category": "animation",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "V",
+   "place": "Cistern, rite",
+   "subject": "Lacerda, Inês"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720; blind run on Visual effects Light, Discreet; local copy of the same commit on Full",
+  "preconditions": "Local copy; the rite left alone after the first right stroke",
+  "steps": [
+   "Wait at the bell for 90 s."
+  ],
+  "expected": "She braces, steps aside or is pushed.",
+  "actual": "At his second step he passes the place where she stands with the lantern; the figures cross and she keeps her pose. After \"Try again\" she also holds the lantern away from the bell (1 of 1).",
+  "frequency": "1 of 1",
+  "reproduced": true,
+  "impact": "Takes the threat out of the only race of the game.",
+  "evidence": [
+   "evidence/TDB-066/retrylamp.jpg"
+  ],
+  "suspected_cause": "",
+  "recommendation": "A short pose for her as he passes (the shield from the last step would do); mirror her after a retry.",
+  "acceptance_criteria": [
+   "No crossing of the two figures in a filmed race.",
+   "Lantern on the bell's side after a retry."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Not mentioned in rows 20 to 25; check against branch."
+ },
+ {
+  "id": "TDB-067",
+  "title": "About 50 seconds of nothing after the fado's last words",
+  "category": "gameplay",
+  "severity": "P3",
+  "classification": "design concern",
+  "basis": "observed",
+  "location": {
+   "chapter": "I",
+   "place": "Taberna da Saudade",
+   "subject": "End of the song"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720; blind run on Visual effects Light, Discreet; local copy of the same commit on Full",
+  "preconditions": "None",
+  "steps": [
+   "Let Amália sing to the end."
+  ],
+  "expected": "Applause, a look, or control soon after the last line.",
+  "actual": "The guitars play on for about 50 s without a caption, a movement of the camera or a cursor that says wait; I tried the exits.",
+  "frequency": "1 of 1 (blind)",
+  "reproduced": false,
+  "impact": "Best moment of the chapter, and then doubt whether the game hangs.",
+  "evidence": [],
+  "suspected_cause": "The recorded song has a long instrumental end.",
+  "recommendation": "Show the sheet or the audience during the end, or hand back control with the music running.",
+  "acceptance_criteria": [
+   "Not more than 10 s without picture change, caption or control."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Not mentioned in rows 20 to 25; check against branch."
+ },
+ {
+  "id": "TDB-068",
+  "title": "Two lines speak of things that have not happened",
+  "category": "narrative",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "I, II",
+   "place": "Cloister, Judiciária",
+   "subject": "Vasco, Rui"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720; blind run on Visual effects Light, Discreet; local copy of the same commit on Full",
+  "preconditions": "None",
+  "steps": [
+   "Play the cloister and Rui's talk about the drawer in the usual order."
+  ],
+  "expected": "What is mentioned has been seen or is named.",
+  "actual": "\"He still remembers that door\": there has been no door. Rui: \"I'll try to find a way to get you the key\": no key was spoken of; only the map explains later that it is the clockmaker's shop.",
+  "frequency": "1 of 1 each",
+  "reproduced": true,
+  "impact": "The second hides the next goal.",
+  "evidence": [],
+  "suspected_cause": "",
+  "recommendation": "\"the key to Ferreira's shop\"; cut or explain the door.",
+  "acceptance_criteria": [
+   "A reader of the script alone knows which key and which door."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Not mentioned in rows 20 to 25; check against branch."
+ },
+ {
+  "id": "TDB-069",
+  "title": "Help says the same thing twice and tips come at the wrong time",
+  "category": "ux",
+  "severity": "P3",
+  "classification": "design concern",
+  "basis": "observed",
+  "location": {
+   "chapter": "I, III, V",
+   "place": "Shop, cistern",
+   "subject": "Hints, tips"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720; blind run on Visual effects Light, Discreet; local copy of the same commit on Full",
+  "preconditions": "None",
+  "steps": [
+   "Ask Inês \"What now?\" twice.",
+   "Follow the tips of a new game."
+  ],
+  "expected": "A second question brings more help; tips come when needed.",
+  "actual": "The second hint repeats the first word for word. The first tip of the game is about saving, before the one on walking; \"Not sure what you can click?\" appeared in the middle of the finale.",
+  "frequency": "2 of 2; 1 of 1",
+  "reproduced": true,
+  "impact": "A stuck player gains nothing from asking again.",
+  "evidence": [],
+  "suspected_cause": "",
+  "recommendation": "Two or three levels per hint; order the tips walk, look, bag, save; none in the rite.",
+  "acceptance_criteria": [
+   "The second and third answer say more than the first.",
+   "No tip while the clock over the rite runs."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Not mentioned in rows 20 to 25; check against branch."
+ },
+ {
+  "id": "TDB-070",
+  "title": "The title of a chapter shines through the scene just left",
+  "category": "graphics",
+  "severity": "P4",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "V",
+   "place": "From the quay to the shop",
+   "subject": "Chapter card"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720; blind run on Visual effects Light, Discreet; local copy of the same commit on Full",
+  "preconditions": "None",
+  "steps": [
+   "Finish Chapter IV."
+  ],
+  "expected": "Card, then black or the new room.",
+  "actual": "\"V\" fades out over the old picture of the quay, then the shop loads.",
+  "frequency": "1 of 1 (blind)",
+  "reproduced": false,
+  "impact": "Undoes the feeling of a new act.",
+  "evidence": [
+   "evidence/TDB-070/cardghost.jpg"
+  ],
+  "suspected_cause": "",
+  "recommendation": "Keep black under the card until the new room is ready.",
+  "acceptance_criteria": [
+   "Five changes of chapter: no old room behind a card."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Not mentioned in rows 20 to 25; check against branch."
+ },
+ {
+  "id": "TDB-071",
+  "title": "A pale line runs round the figures, and shadows are weak",
+  "category": "graphics",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "all",
+   "place": "Dark rooms, open air",
+   "subject": "All figures"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720; blind run on Visual effects Light, Discreet; local copy of the same commit on Full",
+  "preconditions": "None",
+  "steps": [
+   "Look at Alan and Inês in the street at night and in the cistern."
+  ],
+  "expected": "Figures sit in the picture.",
+  "actual": "A light edge of one to two pixels round hair and shoulders; contact shadows hardly show, so feet seem to float a little on bright stone.",
+  "frequency": "every time",
+  "reproduced": true,
+  "impact": "The figures look laid on, against very fine backgrounds.",
+  "evidence": [
+   "evidence/TDB-071/overlap.jpg"
+  ],
+  "suspected_cause": "",
+  "recommendation": "Clean the edges; a small dark contact shadow under each foot.",
+  "acceptance_criteria": [
+   "No pale edge at 200% zoom in five dark rooms."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Row 22 on the branch cleans every figure: check against branch, then judge the shadows."
+ },
+ {
+  "id": "TDB-072",
+  "title": "One black \"Loading...\" of 25 seconds",
+  "category": "technical",
+  "severity": "P3",
+  "classification": "unverified hypothesis",
+  "basis": "observed",
+  "location": {
+   "chapter": "II, epilogue",
+   "place": "Way to Rui's office; between two endings",
+   "subject": "Loading"
+  },
+  "build": "live, /offline.json c1a05d1beb (= commit 58d2c68b)",
+  "environment": "Linux, 4 cores, Chromium 159 headless, 1280x720; blind run on Visual effects Light, Discreet; local copy of the same commit on Full",
+  "preconditions": "Machine without a graphics card, load 1.3 to 14",
+  "steps": [
+   "Go to the Judiciária for the second time."
+  ],
+  "expected": "A room seen before opens within 2 s.",
+  "actual": "25 s of black with \"Loading...\" once, about 9 s once between two epilogue pictures. Not seen again in films and tests.",
+  "frequency": "1 of 1 and 1 of 1; 0 in 7 films",
+  "reproduced": false,
+  "impact": "Would feel like a crash; on this machine it proves nothing.",
+  "evidence": [],
+  "suspected_cause": "Loading of paintings under memory pressure, or the software drawing (guess).",
+  "recommendation": "Log loads over 5 s with the file that was waited for.",
+  "acceptance_criteria": [
+   "Offline and online on a real phone: no black over 3 s."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Not mentioned in rows 20 to 25; check against branch."
+ }
+]

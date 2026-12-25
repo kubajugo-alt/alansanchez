@@ -2477,7 +2477,7 @@ At the user's word ("start with the clothes on the floor, then follow to other p
 - Asked for: near Zé, Alan says nothing of Vasco or of having someone; he is tempted and not convinced. A joke about being sore while he dresses ("Yes, Captain." stays). Zé only offers to show him again what a real man of the sea can do. Off the boat Alan thinks of Vasco and is sorry.
 - Eight new lines, words approved before recording: `alan_rom_tempted`, `ze_rom_ladder`, `narr_rom_ladder`, `alan_rom_sore`, `ze_rom_bench` (these two not in Discreet), `ze_river_sea`, `alan_quay_vasco`, `alan_quay_sanches`. Nine old ones removed with their recordings and cues.
 - `S.quayGuilt` and `S.quayBack` (`js/story/ch4.js`): once, on the quay after the boat, before Celeste teases him. He lands facing the river (`entries.boat` is a getter), and turns when Celeste speaks. Preview `?scene=quayafter`.
-- Checked: both scenes filmed at normal speed with sound, no errors; from the cabin to the quay in Full and Discreet, he faces the river, then turns; smoke romance pass; validator 0 errors. A full playthrough with logs 151 and 152 is still to be run.
+- Checked: both scenes filmed at normal speed with sound, no errors; from the cabin to the quay in Full and Discreet, he faces the river, then turns; smoke romance pass; validator 0 errors. A full playthrough with logs 151 and 152 was won (196 steps, 1233 s).
 - Open: Celeste's and Rosa's quay lines still count "five" (new words with the user).
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)

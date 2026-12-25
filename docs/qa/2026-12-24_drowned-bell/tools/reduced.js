@@ -1,0 +1,5 @@
+// Usage: node reduced.js <base> <state.json> <out> : system setting "reduce motion": what the menu says and how much a room moves in 5 s against the normal setting
+const {chromium}=require('playwright');const [,,base,st,out]=process.argv;(async()=>{const b=await chromium.launch({args:['--mute-audio']});for(const m of ['reduce','no-preference']){const c=await b.newContext({viewport:{width:1280,height:720},storageState:st,reducedMotion:m});const p=await c.newPage();await p.goto(base);await p.waitForSelector('#title.ready',{timeout:90000});await p.mouse.click(659,481);await p.waitForTimeout(6000);
+await p.evaluate(()=>{const f=Engine.state.flags;f.ch=4;f.cais_entered=true;f.met_celeste=true;Engine.goRoom('cais','map',{noSave:true,noEnter:true})});await p.waitForTimeout(5000);
+for(let i=0;i<6;i++){await p.screenshot({path:`${out}_${m}_${i}.png`});await p.waitForTimeout(900)}
+console.log(m,await p.evaluate(()=>[...document.querySelectorAll('button')].map(e=>e.textContent).filter(t=>/^Motion/.test(t)).join()));await c.close()}await b.close()})()
