@@ -398,7 +398,7 @@
     if (!E.want || window.FAST) return;
     artT = performance.now();
     const runs = [].concat(...Object.keys(R).filter(k => ROMANCE.test(k)).map(k => R[k]), ...Object.keys(Q).filter(k => k.split('>').every(x => ROMANCE.test(x))).map(k => Q[k]));
-    const keys = Object.keys(window.SPRITES).filter(k => ROMANCE.test(k)).concat(runs).map(k => 'spr:' + k).concat(...['still_ze_kiss', 'still_ze_clothes', 'still_ze_bunk', 'cais'].map(E.stillKeys));
+    const keys = Object.keys(window.SPRITES).filter(k => ROMANCE.test(k)).concat(runs).map(k => 'spr:' + k).concat(...['still_ze_kiss', 'still_ze_clothes', 'still_ze_cut_lantern', 'still_ze_cut_table', 'still_ze_cut_rings', 'still_ze_cut_women', 'still_ze_cut_gulls', 'still_ze_bunk', 'cais'].map(E.stillKeys));
     for (const k of keys.reverse()) if (E.IMG[k]) E.touchImg(k); else E.want(k, true);
   };
 
@@ -712,16 +712,18 @@
       // their clothes on the cabin floor, and what we hear meanwhile: Zé's thanks for saving his life. Hard slaps, each its own sound
       await G.showStill('still_ze_clothes', async () => {
         const off = async (...ids) => { for (const id of ids) await G.say(id, { offscreen: true }); };
+        // each slap cuts to another painting, on the slap itself: what it did to everything else
+        const slap = (snd, cut, pan, after, ms, vol) => { G.stillTo('still_ze_cut_' + cut, { cross: true, rate: 1000, dur: 16, zoom: [1.12, 1.03], pan: [pan, [0.5, 0.5]] }); sfx(snd, 1, 1); T(ms).then(() => sfx(after, vol, 1)); return T(110); }; // (then the sound of what we see)
         await T(900);
         await off('ze_slap_1', 'alan_slap_1', 'ze_slap_2', 'alan_slap_2', 'ze_slap_3'); await T(350);
         await off('alan_slap_3', 'ze_slap_4', 'ze_slap_daddy'); await T(400);
-        sfx('cabin_smack_a', 1, 1); await T(110); await off('alan_slap_4', 'ze_slap_5'); await T(150);
-        sfx('cabin_smack_b', 1, 1); await T(110); await off('alan_slap_5', 'ze_slap_6'); await T(200);
-        sfx('cabin_smack_c', 1, 1); await T(110); sfx('v_alan_ow', 0.8, 1); await T(720);
-        sfx('cabin_smack_d', 1, 1); await T(110); sfx('v_alan_ouch', 0.8, 1); await T(1250);
+        await slap('cabin_smack_a', 'lantern', [0.56, 0.48], 'cabin_cut_lantern', 180, 0.6); await off('alan_slap_4', 'ze_slap_5'); await T(150);
+        await slap('cabin_smack_b', 'table', [0.45, 0.45], 'cabin_cut_tins', 380, 0.6); await off('alan_slap_5', 'ze_slap_6'); await T(200);
+        await slap('cabin_smack_c', 'rings', [0.62, 0.45], 'cabin_cut_boat', 160, 0.8); sfx('v_alan_ow', 0.8, 1); await T(1300);
+        await slap('cabin_smack_d', 'women', [0.42, 0.42], 'cabin_cut_women', 900, 0.9); sfx('v_alan_ouch', 0.8, 1); await T(4300);
         await off('alan_slap_6', 'ze_slap_7'); await T(700);
         await off('alan_slap_7'); await T(650);
-        sfx('cabin_smack_e', 1, 1); await T(110); sfx('v_alan_howl', 0.85, 1); await T(1500);
+        await slap('cabin_smack_e', 'gulls', [0.4, 0.42], 'cabin_cut_gulls', 140, 0.75); sfx('v_alan_howl', 0.85, 1); await T(3000);
         await off('alan_slap_sir'); await T(600);
       }, { cross: true, dur: 52, zoom: [1.0, 1.16], pan: [[0.5, 0.5], [0.5, 0.58]], keep: true });
       // afterwards, in the bunk: Alan finished, Zé with a cigarette and very pleased with himself

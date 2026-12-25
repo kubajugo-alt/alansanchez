@@ -182,7 +182,7 @@ The button shows the gist; Alan still says the whole line.
 
 ## New: the clothes on the floor (Zé's cabin): approved, recorded and in the game
 
-It comes between the kiss and the painting of the two of them in the bunk. We see only the clothes on the boards; everything else is heard. Not shown in Discreet mode.
+It comes between the kiss and the painting of the two of them in the bunk. It opens on the clothes on the boards; then every slap cuts to another painting (the lantern flung on its hook, the mug and tins in the air, the rings round the boat, Celeste and Rosa looking round, the gulls going up). The rest is heard. Not shown in Discreet mode.
 
 | | |
 |---|---|
@@ -208,3 +208,20 @@ It comes between the kiss and the painting of the two of them in the bunk. We se
 | Alan | [pained, very polite] Ouch... Thank you, sir. *(the user's line)* |
 
 Then the bunk painting, as now: "The bunk complained, and the boat rocked, and nobody was counting."
+
+## New: the quay heard everything (after Zé's cabin): waiting for a yes, not recorded
+
+Said when Alan comes back up to the quay. Discreet mode keeps today's lines, because it never shows the scene they are about.
+
+| Who | Now | New |
+|---|---|---|
+| Celeste | Menino. You were on that boat a long while. The Maria Fé was rocking harder than the river, and the river is flat as a plate. | [knowing] Menino. The river is flat as a plate, and that boat was jumping. I counted five. And it wasn't applause. |
+| Alan | [flustered] Below decks. Heavy weather. Very... localised. | *(stays)* |
+| Celeste | [laughs] Localised. I'll tell the coastguard. | [laughs] Localised. Yes, menino. I could hear exactly where. |
+| Celeste, about Zé | He's whistling. On a boat, menino, the very day he found his mother. Whatever you did down there, you did it properly. | He's whistling. On a boat, menino, the very day he found his mother. Whatever he owed you, it sounded paid in full. |
+| Rosa | Browsing again, menino? You browsed that boat for half an hour! The whole quay heard the hull knocking! | [loud, delighted] Browsing again, menino? The whole quay heard you browse! Five times! And then "thank you, sir"! Such manners! |
+| Rosa, if they haven't talked before | You, menino! You were on that boat half an hour! The whole quay heard the hull knocking! | [loud, delighted] You, menino! The whole quay heard you! Five times! And then "thank you, sir"! Such manners! |
+| Alan | [flustered] It's an old boat. It creaks. | *(stays)* |
+| Rosa | *(new)* | [loud] Boats don't say ouch! |
+| Old mender | Forty years on this quay. Never seen a boat rock like that on a flat tide. | [weathered, slow] Forty years on this quay. Never before seen gulls leave out of embarrassment. |
+| Gruff mender | In my light, bookseller. But sit down. You've earned it. | [gruff, amused] In my light, bookseller. I'd offer you a seat. But I expect you'd rather stand. |

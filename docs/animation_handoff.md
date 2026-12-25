@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-146; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-147; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2422,6 +2422,19 @@ saving his life with a spanking. `S.romance` (`ch4.js`), between the kiss and th
 - Hard slaps, no laughing (the user's note): five different sounds `cabin_smack_a` to `_e` (a recorded crack with a palm and a
   light thud laid under it, `rate` fixed) and Alan's cries `v_alan_ow`, `v_alan_ouch`, `v_alan_howl`.
 - Checked: the words by speech recognition, validator 0 errors, unit 72/72, the scene recorded in real time with its sound.
+
+### 147. The clothes scene: a painting for every slap, and slaps that sound like slaps (2026-12-25, not deployed)
+
+At the user's word ("start with the clothes on the floor, then follow to other paintings"; "change exactly at each slap").
+- Five cutaways, painted in Canva from the cabin, boat and quay paintings and the two women's sprites:
+  `still_ze_cut_lantern`, `_table`, `_rings`, `_women`, `_gulls` (seagulls at the user's word, all in the air: the mender says they
+  won't land). `slap()` in `S.romance` cuts to the next one in the same frame as its sound (`stillTo`, `rate: 1000`: no dissolve).
+- The slaps "sound more like punches": half their energy was a thud under 200 Hz. Rebuilt without it: high-passed at 330 Hz,
+  the crack at 1-3 kHz, edge of the hand, palm and fingers a few milliseconds apart. Same files `cabin_smack_a` to `_e`.
+- After each slap, the sound of what we see (user's word): `cabin_cut_lantern`, `_tins`, `_boat`, `_gulls` (sound effects) and
+  `_women` (Rosa's gasp and Celeste's chuckle, in their own voices).
+- New lines for the quay, which now heard everything, are drafted in `docs/amendments_lines_2026-12-24.md`; not recorded, not in.
+- Checked: validator 0 errors, unit 72/72, the scene recorded in real time and every cut measured against its sound.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
