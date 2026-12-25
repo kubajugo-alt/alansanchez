@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-159; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-161; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2564,7 +2564,30 @@ Everything marked "not deployed" in entries 145 to 153 is live with it.
   dissolve, so there are no two of either man. Only the kiss uses it; every other pair plays as before. The lean and the
   kiss are fetched while they talk. No shared engine file changed.
 - **The pit is not in this.** Its preview (the old log 158) was turned down; it and the new pictures for the fall are kept on
-  the branch `vasco-pit`. The pit plays as it did.
+  the branch `vasco-pit`. The new pit is entry 161.
+
+### 161. The pit as one movement: slip, fall, catch, turn, shirt, collar (2026-12-25; for the user's review; not deployed)
+
+- **The user:** "the scene in the pit might need some more work - especially alan falling and being caught by vasco - they
+  suddenly change position/direction, Alan's jacket is different colour"; then "Poses are right" and "Yes, the fall is right"
+  (the fall, the catch and the turn, on a clip). The slip, the shirt, the collar, the climb's start and the scene as a whole
+  are still to be seen by the user, and so is the key being off its cord while Alan has it.
+- **Pictures.** Six Canva films (H3 Max) between approved paintings, cut out picture by picture and baked as the two stand in
+  the pit, the rim's edge already in them: `alan_lu_vasco_{fall,land,turn,shirt,collar}_fNN` and, with the key off its cord,
+  `..._{shirt,collar}_nk_fNN`. The holds `pair_vasco_{catch,shirt,collar}` and their mouths were moved, sized and coloured to
+  match the film's last picture. In the slip film Alan's size jumped at one picture: evened out by code.
+- **Code** (`se.js`, `core.js`, `vasco.js`; no shared engine file). `RUNS`, `runPair`, `runLoad`: the films are fetched before
+  they are needed and stand in the frames table only while they play. `pitStage` draws them as they are. `pairRun` keeps time
+  by the clock (30 pictures a second in the fall, 18 at the shirt and collar). `S.keyOff`: Vasco's `_nk` paintings while the
+  key is in Alan's pocket. He kneels and gets up in one painted run. `S.climbOut` starts with the climber turning to face us
+  and bending his knees behind the rim. `alan_collar_2` is now said with his hands on the collar, not before.
+  `pitPair`: Alan stands 76 px from Vasco before and after the shirt and the collar, where the films have him.
+- **Unchanged:** every word and recording, the choices and their order, the room painting.
+- **Checked:** the whole scene played in the game (`?scene=sepit`) at a fixed clock with voices, 9000 pictures, 45 lines, no
+  page errors. Every fall, landing and turn picture looked at enlarged. Where a film meets a standing or held painting,
+  heads and bodies are within 1.7 px (measure on the figures, not on a box with background in it: that read 0 for a
+  12 px step). Validator 0 errors, unit tests 72 of 72. Not checked: a phone, and the scene at real speed on a slow machine.
+- **Sources:** the six films in `art/review/pit_fall/` (not in the export). At deploy: `node scripts/build-manifest.mjs`.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

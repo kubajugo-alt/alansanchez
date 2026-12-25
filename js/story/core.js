@@ -115,13 +115,18 @@
   // a cut: the picture before it is forgotten, so not even one frame of it is drawn at the new place
   const cutFrom = p => { p.cur = null; p.prev = null; p.fadeT = 0; p.xfNext = 0; };
   async function pairRun(seq, fps, x, cut) {
-    const p = G.player, x0 = p.x, dt = 1000 / (fps || 20);
+    const p = G.player, x0 = p.x, dt = 1000 / (fps || 20), t0 = performance.now();
     for (let i = 0; i < seq.length; i++) {
+      const late = performance.now() - t0 - i * dt;
+      if (cut && fps >= 18 && late > dt && i < seq.length - 1 && !window.FAST) continue; // (a slow machine: pictures left out, the movement keeps its time)
       if (cut) cutFrom(p); else p.crossFade(0.5 / (fps || 20)); p.pose = seq[i];
       if (x != null) p.x = x0 + (x - x0) * (i + 1) / (seq.length + 1);
-      await G.wait(window.FAST ? 0 : dt);
+      await G.wait(window.FAST ? 0 : cut && fps >= 18 ? Math.max(1, dt - Math.max(0, late)) : dt);
     }
   }
+  // a painted run of Alan alone, played by the scene picture by picture with straight cuts: true once done, false when a
+  // picture is missing (the engine's own runs dissolve instead when one hasn't come in yet, and then two of him show)
+  S.cutRun = async function (seq, fps) { if (!seq.length || !await runReady(seq)) return false; await pairRun(seq, fps, null, true); return true; };
   const runOf = (from, k) => { const R = S.CHARS.alan.frames.pairRun || {}, f = R[from + '>' + k], r = R[k + '>' + from]; return f ? f : r ? r.slice().reverse() : null; };
   const runFps = key => (S.CHARS.alan.frames.pairRunFps || {})[key];
   S.pairStep = async function (k, x) {
@@ -171,16 +176,20 @@
   S.pairOut = async function (npc, opts) {
     opts = opts || {};
     const p = G.player, k = (p.cur && window.SPRITES[p.cur] && window.SPRITES[p.cur].rigid) ? p.cur : p.pairKey || p.pose, m = window.SPRITES[k];
-    npc = npc || p.pairNpc; if (npc && window.Engine) window.Engine.lastPartner = npc; p.pairWho = null; p.pairNpc = null; p.pairKey = null;
+    npc = npc || p.pairNpc; if (npc && window.Engine) window.Engine.lastPartner = npc; p.pairWho = null; p.pairNpc = null;
+    const away = (S.CHARS.alan.frames.pairRunIn || {})[k], byRun = !!(m && m.rigid && away && away.length); if (!byRun) p.pairKey = null; // (a run out: a pair until its last picture, or the pit would settle him, and the partner with him, in the middle of it)
     if (!m || !m.rigid) { if (npc) npc.visible = true; p.pose = opts.pose || null; if (opts.dir) p.dir = opts.dir; return; }
     const outOf = (S.CHARS.alan.frames.pairRunIn || {})[k]; // the way in, played backwards
     if (outOf && outOf.length && await runReady(outOf)) {
-      await pairRun(outOf.slice().reverse(), runFps('in:' + k));
+      const cut = (S.CHARS.alan.frames.pairCut || {})[k];
+      await pairRun(outOf.slice().reverse(), runFps('in:' + k), null, cut);
+      p.pairKey = null;
       if (npc) { const at = S.pairPartnerAt(outOf[0]); npc.x = at.x; npc.y = at.y; npc.alpha = 1; npc.visible = true; }
-      p.crossFade(0.05); p.pose = opts.pose || null;
+      if (cut) cutFrom(p); else p.crossFade(0.05); p.pose = opts.pose || null;
       if (opts.dir) p.dir = opts.dir; else if (npc && Math.abs(npc.x - p.x) > 20) p.dir = npc.x > p.x ? 'e' : 'w';
       return;
     }
+    p.pairKey = null;
     const ib = S.pairMode() === 'gemini' && (S.CHARS.alan.frames.pairIb || {})[k];
     const seq = (ib && ib.out) || [];
     if (seq.length) await pairSteps(seq);
