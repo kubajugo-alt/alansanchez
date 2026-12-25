@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs `f061a04e` (Netlify `6b2e88c57706365e0c64d6c9`, entry 165; before that entry 154;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-171; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-172; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2670,6 +2670,16 @@ times in 9 s, a steady noise under the narrator. Now `"scoop":17` (the hands bre
      (the take says it twice). Checked: transcripts, validator 0 errors, units 72/72, the whole scene filmed in real time with sound
      (285 s, 47 lines, 0 browser errors) and the new part looked through.
      The bunk painting after it (`still_ze_bunk`) is new too: blanket at the waists, Zé hairier and stronger, no clothes on the bed.
+
+172. **"Way too big": six shots under the conversation** (2026-12-25; on the branch, not live). The user: Alan's face alone was not enough
+     for so long a conversation, zoom out on both, more chest hair for Zé, then "a couple more shots, to fully illustrate it". Six paintings
+     (Higgsfield, same cabin, heads the same size): `still_ze_big` (Alan looks up), `still_ze_proud` (Zé looks down, proud), `still_ze_mean`
+     (Alan's palm up), `still_ze_look` (Alan's back to Zé, looking over his shoulder), `still_ze_yes` (the same from the side; repainted once,
+     the first head turned unnaturally), `still_ze_hold` (a hand on the rope). `shot(name, ...)` and `said(line)` in `S.romance` cut hard to
+     whoever speaks; the last line begins on Zé and cuts to the hand at "Now hold on". Zé wears no oilskins or trousers in any of them.
+     Checked: validator 0 errors, units 72/72, the whole scene filmed with sound (295 s, 47 lines, no errors) and looked through.
+     Tools for the repaint of all the paintings: a sheet of each character's head made from the game's own sprites, one reference per
+     person in the picture, then the original's light laid back over the result (local mean and contrast in Lab).
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

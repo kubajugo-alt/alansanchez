@@ -63,3 +63,5 @@ Then go through the 51 findings of the last register (`2026-12-23b_drowned-bell/
 | 38 | 166 | Continue after closing the page during the end of Chapter III (Duarte, the Chapter IV card) goes on to the quay | Reload at every point of that ending, both answers; an old stuck save |
 | 39 | 167 | The museum door stays shut to Alan while he is down in the casting pit | Click the door from the pit; his size in the museum, the street and the shop after the pit |
 | 40 | 169 | The washhouse bath: one scoop of water a wash, not a steady noise | The bath at real speed; the narrator clear over it |
+| 41 | 170 | The second list's new words (police station, Lacerda's advertisement, Bastos's last reel, times of death, quay and Zé rotations); Zé's scene starts with the wet jumper and ends with Alan's sore lines | Every new line heard once and in the right order; Lacerda's shop opens only after the advertisement; the reel used from the inventory |
+| 42 | 171, 172 | Six lines after the slaps, the picture cutting between Alan and Zé; new bunk painting | Cuts fall on the right speaker; nothing of it in Discreet |

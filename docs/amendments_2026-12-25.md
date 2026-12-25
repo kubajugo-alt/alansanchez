@@ -46,7 +46,7 @@ Their numbers. State: open / words drafted / waiting for approval / in the game 
 
 | No. | Point | State |
 |---|---|---|
-| 3.0 | A line at the end of the slaps: Alan alarmed, Zé proud | words drafted, waiting for approval |
+| 3.0 | A line at the end of the slaps: Alan alarmed, Zé proud | in the game (logs 171, 172): six lines, the picture cuts between Alan and Zé |
 | 3.1 | Father Tomás explains 1955: old Lacerda's death, Vicente watching, his motive | words drafted, waiting for approval |
 | 3.2 | The cistern bell repainted: plain and without a tongue, then with the families' letters when Inês brings the lamp | to paint |
 | 3.3 | The water over the front floor: one even surface with the path; Lacerda's slide leaves a trail in it | to do |

@@ -436,7 +436,7 @@
     if (!E.want || window.FAST) return;
     artT = performance.now();
     const runs = [].concat(...Object.keys(R).filter(k => ROMANCE.test(k)).map(k => R[k]), ...Object.keys(Q).filter(k => k.split('>').every(x => ROMANCE.test(x))).map(k => Q[k]));
-    const keys = Object.keys(window.SPRITES).filter(k => ROMANCE.test(k)).concat(runs).map(k => 'spr:' + k).concat(...['still_ze_kiss', 'still_ze_clothes', 'still_ze_cut_lantern', 'still_ze_cut_table', 'still_ze_cut_rings', 'still_ze_cut_women', 'still_ze_cut_gulls', 'still_ze_big', 'still_ze_bunk', 'cais'].map(E.stillKeys));
+    const keys = Object.keys(window.SPRITES).filter(k => ROMANCE.test(k)).concat(runs).map(k => 'spr:' + k).concat(...['still_ze_kiss', 'still_ze_clothes', 'still_ze_cut_lantern', 'still_ze_cut_table', 'still_ze_cut_rings', 'still_ze_cut_women', 'still_ze_cut_gulls', 'still_ze_big', 'still_ze_proud', 'still_ze_mean', 'still_ze_look', 'still_ze_yes', 'still_ze_hold', 'still_ze_bunk', 'cais'].map(E.stillKeys));
     for (const k of keys.reverse()) if (E.IMG[k]) E.touchImg(k); else E.want(k, true);
   };
 
@@ -767,9 +767,17 @@
         await off('alan_slap_7'); await T(650);
         await slap('cabin_smack_e', 'gulls', [0.4, 0.42], 'cabin_cut_gulls', 140, 0.75); sfx('v_alan_howl', 0.85, 1); await T(3000);
         await off('alan_slap_sir'); await T(900);
-        // and then Alan turns round and looks. His face only: Zé is heard
-        G.stillTo('still_ze_big', { cross: true, rate: 1000, dur: 34, zoom: [1.0, 1.14], pan: [[0.5, 0.5], [0.52, 0.44]] }); await T(450);
-        await off('alan_big_1'); await T(250); await off('ze_big_1', 'alan_big_2'); await T(250); await off('ze_big_2'); await T(450); await off('alan_big_3', 'ze_big_3'); await T(500);
+        // and then Alan turns round and looks: a picture for every line, all from the same side of the cabin (Alan left, Zé right)
+        const shot = (name, z0, z1, a, b, dur = 9) => G.stillTo('still_ze_' + name, { cross: true, rate: 1000, dur, zoom: [z0, z1], pan: [a, b] });
+        const said = async (id, wait) => { await T(250); await off(id); await T(wait); };
+        shot('big', 1, 1.07, [0.48, 0.45], [0.48, 0.4]); await said('alan_big_1', 150);
+        shot('proud', 1, 1.05, [0.5, 0.45], [0.5, 0.4]); await said('ze_big_1', 250);
+        shot('mean', 1, 1.04, [0.45, 0.5], [0.42, 0.48]); await said('alan_big_2', 150);
+        shot('look', 1, 1.06, [0.5, 0.45], [0.45, 0.45], 12); await said('ze_big_2', 250);
+        shot('yes', 1, 1.05, [0.4, 0.4], [0.35, 0.35]); await said('alan_big_3', 250);
+        // "Good man" on his face, and the hand finds the rope on "hold on"
+        shot('proud', 1.06, 1.1, [0.5, 0.4], [0.5, 0.38]); await T(200);
+        { const line = off('ze_big_3'); await Promise.race([T(1650), line]); shot('hold', 1.02, 1.12, [0.45, 0.5], [0.42, 0.5]); await line; } await T(1100);
       }, { cross: true, dur: 52, zoom: [1.0, 1.16], pan: [[0.5, 0.5], [0.5, 0.58]], keep: true });
       // afterwards, in the bunk: Alan finished, Zé with a cigarette and very pleased with himself
       await G.fade(true); await T(600);
