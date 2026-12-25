@@ -1,4 +1,4 @@
-# Lacerda tells Lisbon's history (draft, waits for the user's yes)
+# Lacerda tells Lisbon's history (approved and recorded, log 157)
 
 The user's idea (2026-12-25): when Alan looks at something in the shop that the story does not need, Lacerda tells a true fact it could be connected with. Only while he is in the room; behind the curtain, the
 narrator speaks as now. Each fact is told once. The bell keeps the narrator's line, the clocks, the case, the photograph and the music box keep theirs.

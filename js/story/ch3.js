@@ -381,7 +381,16 @@
         items: { ledger: () => say('lacerda_charming'), tongue: () => say('lacerda_putback'), twin: () => say('lacerda_hands'), any: 'alan_fail_lacerda_item' } },
     ],
     hotspots: [
-      { name: 'Pictures', rect: [130, 0, 350, 138], look: 'narr_look_antiques' },
+      // what the story doesn't need: Lacerda tells a true piece of Lisbon's history about it (S.lacerdaTells)
+      { name: 'Tiles', rect: [0, 0, 130, 250], at: [545, 605], look: () => S.lacerdaTells('tiles') },
+      { name: 'Painting of a palace', rect: [188, 119, 98, 74], at: [545, 605], look: () => S.lacerdaTells('wood') },
+      { name: 'Painting of a river', rect: [186, 6, 128, 104], at: [545, 605], look: () => S.lacerdaTells('river') },
+      { name: 'Sea chart', rect: [330, 22, 106, 104], at: [545, 605], look: () => S.lacerdaTells('map') },
+      { name: 'Old books', rect: [896, 44, 104, 54], at: [990, 600], look: () => S.lacerdaTells('bertrand') },
+      { name: 'Porcelain', rect: [896, 162, 78, 52], at: [990, 600], look: () => S.lacerdaTells('china') },
+      { name: 'Bronze horse', rect: [1058, 162, 36, 52], at: [990, 600], look: () => S.lacerdaTells('rhino') },
+      { name: 'Ship in a bottle', rect: [900, 308, 66, 40], at: [990, 600], look: () => S.lacerdaTells('cage') },
+      { name: 'Saints', rect: [970, 288, 46, 58], at: [990, 600], look: () => S.lacerdaTells('vincent') },
       { name: 'Tagged clocks', rect: [330, 138, 158, 88], at: [545, 605], face: 'w', look: async () => {
         await say('narr_look_tagged');
         await S.showClocks();
@@ -394,7 +403,7 @@
       } },
       { name: 'Grandfather clock', rect: [520, 138, 104, 390], look: 'narr_look_clocks' },
       { name: "Ship's bell", rect: [724, 96, 84, 122], look: 'narr_look_antiques' },
-      { name: 'Curios', rect: [884, 34, 224, 246], look: 'narr_look_antiques' },
+      { name: 'Curios', rect: [884, 34, 224, 312], look: 'narr_look_antiques' },
       { name: 'Music box', rect: [964, 380, 64, 64], at: [990, 600], face: 'n',
         look: async () => { await say('narr_look_musicbox'); F().saw_box = true; } }, // the recognition plays when Alan asks Lacerda about it
       { name: 'Display case', rect: [655, 285, 215, 240], at: [655, 605], face: 'e', // beside it: his hand comes down on the tongue
@@ -446,6 +455,27 @@
       // the first sight of him: the cream suit Celeste described
       if (!F().lac_suit_seen && S.lacerdaHere()) { F().lac_suit_seen = true; await say('alan_suit_recognise', 'lacerda_weather'); }
     },
+  };
+  // Each fact is told once, and only while he is in the room; after that (or without him) the narrator speaks for the shop.
+  const TELLS = {
+    tiles: ['lacerda_hist_tiles'],
+    river: ['lacerda_hist_river', 'alan_hist_river', 'lacerda_hist_river_2'],
+    map: ['lacerda_hist_map', 'alan_hist_map'],
+    wood: ['lacerda_hist_wood', 'alan_hist_wood'],
+    china: ['lacerda_hist_china'],
+    vincent: ['lacerda_hist_vincent', 'alan_hist_vincent'],
+    bertrand: ['lacerda_hist_bertrand', 'alan_hist_bertrand'],
+    rhino: ['lacerda_hist_rhino', 'alan_hist_rhino'],
+    cage: ['lacerda_hist_cage'],
+  };
+  S.lacerdaTells = async function (k) {
+    const told = F().lac_tells || (F().lac_tells = []);
+    if (!S.lacerdaHere() || told.includes(k)) return say('narr_look_antiques');
+    told.push(k);
+    await G.wait(window.FAST ? 20 : 500); // a moment's look at the thing, then he turns to the voice
+    const p = G.player, l = G.npc('lacerda');
+    p.dir = l.x > p.x ? 'e' : 'w'; l.dir = p.x > l.x ? 'e' : 'w';
+    await say(...TELLS[k]);
   };
   S.lacerdaHere = () => { const l = G.npc('lacerda'); return l && l.visible; };
   // Alan can't touch it, so he draws it: the notebook page Abílio will read

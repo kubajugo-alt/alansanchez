@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-156; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-157; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2533,6 +2533,16 @@ Everything marked "not deployed" in entries 145 to 153 is live with it.
 - The user's request. `js/story/outside.js`, ROOMS.lavadouro_out: "Back to the map" is now the flight of steps on the left (it was a strip in the lower left corner, now plain floor). The separate "The steps"
   hotspot is gone; looking at the steps (right click) still says `alan_look_lavsteps`. Arriving from the map, Alan stands at the foot of the steps; the floor he can walk on reaches their first tread.
 - Checked in the running game by mouse, by day: the corner has no hotspot, the look, the walk and the exit. The scene by day and at dusk through `smoke.mjs`; validator and unit tests.
+
+### 157. Lacerda tells Lisbon's history (2026-12-25)
+
+- Approved by the user ("Record all nine"). Sixteen lines (`lacerda_hist_*`, `alan_hist_*`) recorded, levelled, lip-synced; text and sources in `docs/proposals/lacerda_history.md`.
+- `js/story/ch3.js`: `S.lacerdaTells(k)` with nine hotspots in ROOMS.antiques. Each fact once (`F().lac_tells`), only while he is in the room; otherwise and afterwards `narr_look_antiques`.
+- Checked: all nine clicked in the running game, right lines in order, both facing each other, no missing file; validator 0 errors, unit 72/72. Not run: the full playthrough.
+- **Waiting for the user's yes: the repainted objects** ("we need to match the artifacts to their story"), in `art/review/lacerda_objects/` (`antiques.jpg`, `antiques2x.jpg`; `fit.py` sets the Canva repaints `cab`, `left`
+  into the painting): tiles = Lisbon from the river, the big painting = wrecks in the mud, the second = the wooden palace, the chart = the 1502 world, a jug with its arms upside down, a bronze rhinoceros, St Vincent with ship and
+  ravens, a timber cage model (in place of the inlaid casket). To install: copy to `art/bg/antiques.jpg` and `art/bg2x/antiques.jpg`; hotspots: Porcelain [901,159,28,54], Bronze rhinoceros [1053,176,40,38], Timber model [901,223,66,50],
+  Statue of a saint [969,279,47,67], View of Lisbon in tiles; drop Ship in a bottle; look again at the layers that lie on the painting (`antiques_case`, `antiques_pendulum`: untouched parts).
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

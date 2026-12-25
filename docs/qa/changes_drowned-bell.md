@@ -38,6 +38,7 @@ in `docs/animation_handoff.md`. After phase A visit EVERY row on purpose (state 
 | 29 | 153 | Choices in two or three columns; the pit's four exchanges in Alan's full words; the shirt and the collar repainted (two pictures in place of the lanyard one) | Choice box on desktop, phone upright and sideways, text size Large, arrow keys; Vasco's and Alan's lips and the change between figures and picture in the pit |
 | 30 | 155 | Lacerda's shop repainted, inside and in its window; two narrator lines; the room's sound is one clock | Every hotspot; the swap; characters against furniture; the pendulum; the four tagged clocks (only Ferreira's at 03:12) |
 | 31 | 156 | Outside the washhouse, the way back to the map is the flight of steps | Leave and arrive by day and at dusk; look at the steps |
+| 32 | 157 | Lacerda tells nine true facts about Lisbon when Alan looks at things in his shop | Each once; none while he is behind the curtain; captions and lips |
 
 Then go through the 51 findings of the last register (`2026-12-23b_drowned-bell/defects.json`), keep their IDs and set each to `open`, `fixed` or `regressed` in the new one, with the evidence.
 

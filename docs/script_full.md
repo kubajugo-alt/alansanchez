@@ -342,6 +342,22 @@ Lines marked † are not referenced by name in the story code: some are built fr
 
 - **Narrator** (narr_look_antiques): Antiguidades Lacerda. Saints without churches, charts without ships, a bell without a deck. Everything in here used to belong to somebody.
 - **Narrator** (narr_look_clocks): One tall clock, walnut, still going. Four small ones on a shelf, and no two of the five agree.
+- **Lacerda** (lacerda_hist_tiles): In the old convent of Madre de Deus there is a view of Lisbon in tiles, twenty-three metres long. Every church, every palace, as they stood before the earthquake. It is the best portrait we have of the deceased.
+- **Lacerda** (lacerda_hist_river): When the ground stopped shaking, people ran to the river. The water had drawn back. They stood and looked at old wrecks lying in the mud.
+- **Alan** (alan_hist_river): Why didn't they run?
+- **Lacerda** (lacerda_hist_river_2): They were curious, Senhor Sanches. Like you.
+- **Lacerda** (lacerda_hist_map): In fifteen hundred and two, a gentleman working for the Duke of Ferrara carried a map of the new world out of Lisbon. Twelve gold ducats. It was supposed to be a secret.
+- **Alan** (alan_hist_map): Twelve ducats. I've paid more for parking.
+- **Lacerda** (lacerda_hist_wood): After the earthquake the king refused to sleep under stone. They built him a palace of wood, at Ajuda. In seventeen ninety-four it burned down.
+- **Alan** (alan_hist_wood): You can't win with houses.
+- **Lacerda** (lacerda_hist_china): Portugal was among the first in Europe to order its own porcelain from China. On one early jug the royal arms are upside down. Nobody had told the painter which way was up.
+- **Lacerda** (lacerda_hist_vincent): Saint Vincent, my namesake. His body came to Lisbon by ship in eleven seventy-three. Two ravens, they say, guarded it all the way. They are still on the city's coat of arms.
+- **Alan** (alan_hist_vincent): I've had worse company on a boat.
+- **Lacerda** (lacerda_hist_bertrand): The Bertrand bookshop, round the corner, was founded in seventeen thirty-two. And how is yours, Senhor Sanches?
+- **Alan** (alan_hist_bertrand): Open. Most days.
+- **Lacerda** (lacerda_hist_rhino): In fifteen fifteen, a rhinoceros came to Lisbon from India. The king sent it on to the pope, as a present. The ship sank on the way.
+- **Alan** (alan_hist_rhino): Did anybody ask the rhinoceros?
+- **Lacerda** (lacerda_hist_cage): The houses downtown were rebuilt with a cage of timber inside the walls, to sway and not fall. They say soldiers marched round the first one, to see if it would stand.
 - **Narrator** (narr_look_lacerda): Vicente Lacerda: silver hair, cream linen, and the patient smile of a man who has never once been told no.
 - **Alan** (alan_lac_clocks): That's quite a collection of clocks.
 - **Lacerda** (lacerda_clocks): I collect time. Other people's.
