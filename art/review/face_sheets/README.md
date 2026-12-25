@@ -10,7 +10,7 @@ passers-by). The Higgsfield id can be used directly as an image reference; if it
 
 | File | Who | To keep | Higgsfield id |
 |---|---|---|---|
-| alan.jpg | Alan, 37 | lean hard cheeks, square jaw, straight heavy brows, long straight nose, messy wavy black hair, short dark stubble; never a moustache, no grey | b1087e65-920a-448f-b53f-71e163555d31 |
+| alan.jpg | Alan, 37 | lean hard cheeks, square jaw, straight heavy brows, long straight nose, messy wavy black hair, short dark stubble; never a moustache, no grey; body lean and slim, lightly defined, never bulky (the user) | b1087e65-920a-448f-b53f-71e163555d31 |
 | vasco.jpg | Vasco, 38 | chosen by the user ("Vasco A") because the first sheet looked like Alan: long narrow face, short curly chestnut hair cropped above the ears, trimmed full beard, laughter lines, tweed; slim and wiry, leaner than Alan, narrow shoulders, a bit more chest hair than Alan (the user); never Alan's square jaw or long black waves | b743308e-5d27-469d-9da5-27f7cabf3f2f |
 | teixeira.jpg | Teixeira | clean-shaven; small round badge on the cap | cdf4a771-2e8f-49ca-9869-542f341a4317 |
 | duarte.jpg | Duarte | moustache in every view | 48faf74d-ac15-405d-a382-c48f9b2e44d5 |
