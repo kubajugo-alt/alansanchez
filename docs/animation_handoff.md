@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs `f061a04e` (Netlify `6b2e88c57706365e0c64d6c9`, entry 165; before that entry 154;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-175; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-176; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2702,6 +2702,11 @@ times in 9 s, a steady noise under the narrator. Now `"scoop":17` (the hands bre
    holding his weight, nothing below the chest), between `bed` and `bliss` in `copHard()`; a thirteenth, `still_cop_effort`, after `bliss` on "I've only just begun." Also `scripts/tests/play.mjs`: Bastos's
    last reel was handed to the display case as a verb, so the full play stopped at step 102 after log 170; the game itself was right
    (checked with real mouse clicks), the test now passes the item.
+
+176. **Teixeira: the ending shortened, twelve paintings** (2026-12-25). The user cut the scene to twelve and ended it on "Shall I stop?" / "Don't
+   you dare!" (`phone_hard_9`, new words, one take). `still_cop_push` repainted with Alan's locked face, `still_cop_dare` new (Teixeira
+   surprised, his locked face); `still_cop_bliss`, `still_cop_effort` and `alan_hard_12` are gone from the game. The painted faces had
+   drifted (Teixeira towards animation, Alan away from his own): each head was repainted against its face sheet.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

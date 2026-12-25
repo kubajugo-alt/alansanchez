@@ -1169,8 +1169,7 @@ window.LINES = {
   alan_hard_10: ['alan', "[low, commanding] Keep your hat on, Officer. You're ready for a deep inspection."],
   phone_hard_8: ['phone', "[breathless, flustered, excited] But, Alan... Senhor... sir... I've never... it's so... [a comic little yelp] PLEASE, be gentle!"],
   alan_hard_11: ['alan', "[softly, amused] Shall I stop?"],
-  phone_hard_9: ['phone', "[blissful] Don't you dare stop. Sir. [whispers] Yes, oh, yes, just like that."],
-  alan_hard_12: ['alan', "[low, smiling] I've only just begun."],
+  phone_hard_9: ['phone', "[breathless, urgent, thrilled] Don't you dare!"],
   ines_cuff: ['ines', "[calling up the stairs] Alan! There's a police radio squawking down here. The station wants to know where their officer is."],
   alan_cuff_5: ['alan', "[calling down, strangled] Tell them he's... helping with enquiries!"],
 
