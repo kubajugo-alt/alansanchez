@@ -14,8 +14,8 @@ passers-by). The Higgsfield id can be used directly as an image reference; if it
 | vasco.jpg | Vasco | brown hair, short beard, tweed | cc81f726-ebe1-469e-b380-e9866cead5d9 |
 | teixeira.jpg | Teixeira | clean-shaven; small round badge on the cap | cdf4a771-2e8f-49ca-9869-542f341a4317 |
 | duarte.jpg | Duarte | moustache in every view | 48faf74d-ac15-405d-a382-c48f9b2e44d5 |
-| ze.jpg | Ze | broad face, dark hair greying at the temples, thick dark moustache, thick chest hair (made last, from the approved cabin painting) | 9bf67fb3-b67c-40f1-b543-f11445b5575a |
-| ines.jpg | Ines | | 8f6e084f-58c9-4204-a525-d3095f667695 |
+| ze.jpg | Ze | broad face, almost entirely black hair with only a few white hairs at the temples (the user), thick black moustache, thick chest hair (made last, from the approved cabin painting) | fb844cfa-2b7e-4257-9e87-c27950a59501 |
+| ines.jpg | Ines | an Afro-Brazilian woman, plainly mixed-race at a glance (the user): deeper warm brown skin, fuller lips, softer nose, thick tightly curled black hair, red sunglasses in it | 3fe2120f-3491-44c6-b6b0-6100e4ce53e5 |
 | amalia.jpg | Amalia | | 9d68273a-6b19-4de2-b765-a45fe96c4dcf |
 | tomas.jpg | Father Tomas | | 93f02ada-7798-40f1-8131-3738582b7a22 |
 | rui.jpg | Rui | | 68cb45dd-7e8f-498b-a1f0-6a31fba56f96 |
@@ -24,6 +24,16 @@ passers-by). The Higgsfield id can be used directly as an image reference; if it
 | lacerda.jpg | Lacerda | | 0212f369-b3cc-44e9-b0fe-1d59c890366f |
 | maria.jpg | Maria | | 2717ac44-3042-4af1-909e-b90b20034cc6 |
 | joaquim.jpg | Joaquim | | 2a873d91-fa28-4028-8a57-ebde35f54b0b |
+
+**The method that works (after the user saw "a big difference in style"):** paint the scene new instead of changing a
+head in the old picture. Give the style picture first (`art/stills/still_ze_look.jpg`), then the sheet(s), and an older
+painting only for the place; ask for medium close framing, people waist up and large, cool blue ambient light against
+one warm lamp, open shadows. Do not warm or darken the result afterwards.
+
+**Things that must be the game's own, in shape and size:** the bell's tongue (`art/sprites/vasco_clapper_hold.webp`: a
+long shaft with a wide drum-shaped head and a ring, from a man's chin to his hip, no round ball); the drowned bell (green,
+wave ornament, thick chain, taller than a man, empty inside in 1955); the tile (`art/layers/cabin_belltile.webp`: white,
+double blue border, a bell under an arch above waves); Maria's iron hurricane lantern.
 
 Style of every full-screen painting (user: "the same, semi-realistic, oil painting style"): soft classical oil
 brushwork, real human proportions, warm directional light, no outlines, no grain, not a cartoon, not 3D.
