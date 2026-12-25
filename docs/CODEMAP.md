@@ -148,4 +148,4 @@ Serve the repository root (`npx -y http-server -p 8098 -c-1 -s .`), then:
 - **Full playthrough:** `node scripts/tests/play.mjs http://localhost:8098/` plays a new game to the ending as a player would (about 20 minutes) and prints `{"won":true}`; Bastos's two close-ups are clicked through their own buttons. (`probe.mjs`, poses per scene, was lost with an earlier session.)
 - **Filming a scene:** `scripts/tests/film.mjs` films a preview scene in real time and logs positions, facing and frames per line; `scripts/tests/film_sheet.py` makes contact sheets of the film (usage at the top of each). At most 3 films at once.
 
-**QA:** the `game-qa` agent (`.claude/agents/game-qa.md`) plays and reviews a build and writes its report and defect register to `docs/qa/` (see its README). It never changes the game.
+**QA:** three specialists with full coverage (`qa-picture`, `qa-voice`, `qa-play`, same folder) and the `game-qa` agent (`.claude/agents/game-qa.md`), which plays and reviews a build and writes its report and defect register to `docs/qa/` (see its README). It never changes the game.

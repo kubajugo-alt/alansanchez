@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-159; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-161; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2550,6 +2550,8 @@ Everything marked "not deployed" in entries 145 to 153 is live with it.
 - The user: after Zé, Alan feels bad, but not responsible for telling Vasco; he wants him, but they barely know each other. Three of the four lines of `S.quayGuilt` (`js/story/ch4.js`) reworded, approved, recorded, lips redone: `alan_quay_vasco`, `alan_quay_sanches`, `alan_rom_guilt`. `alan_rom_tell` unchanged. Nothing later in the game brings Zé up with Vasco.
 - The take of `alan_rom_guilt` said "Thursday" twice; the repeat was cut out in a silence. The transcript that comes with a take repeats the prompt, so it doesn't show such a fault: check new takes with a separate recogniser (pocketsphinx, offline).
 - Checked: validator 0 errors, unit 72/72, smoke `quayafter`, and the scene played at normal speed (four lines in order, no errors); the three takes and the sixteen of log 157 compared with their texts by that recogniser (weak on Portuguese names: "Madre de Deus" and "Ajuda" still want a human ear).
+
+161. **Three specialist QA agents prepared** (2026-12-25; the user: "3 qa agents ... each one of them to have a different set of aspects", "laser precision"; no game file changed). `.claude/agents/qa-picture.md` (what is seen), `qa-voice.md` (what is heard and read), `qa-play.md` (what is done): each lists every unit first, gives each a verdict, measures and then looks, tries to disprove its own findings, and writes to its own folder in `docs/qa/`. Shared rules stay in `game-qa.md`. Not run yet. (158 and 160 belong to the pit and the kiss, on their own branches until merged.)
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
