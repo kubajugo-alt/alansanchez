@@ -2551,6 +2551,21 @@ Everything marked "not deployed" in entries 145 to 153 is live with it.
 - The take of `alan_rom_guilt` said "Thursday" twice; the repeat was cut out in a silence. The transcript that comes with a take repeats the prompt, so it doesn't show such a fault: check new takes with a separate recogniser (pocketsphinx, offline).
 - Checked: validator 0 errors, unit 72/72, smoke `quayafter`, and the scene played at normal speed (four lines in order, no errors); the three takes and the sixteen of log 157 compared with their texts by that recogniser (weak on Portuguese names: "Madre de Deus" and "Ajuda" still want a human ear).
 
+### 160. The kiss in the reserve as one movement (2026-12-25; for the user's review; not deployed)
+
+- **What changed.** Before, they dissolved straight into the kiss and spoke the two tie lines while kissing. Now
+  (`S.vascoLove`, se.js): Vasco's hand rises to Alan's cheek and rests there, he steps in, foreheads together
+  (`pair_vasco_brow`, with mouths for both: they say `alan_love_tie` and `vasco_love_tie` in it), then the lean and the kiss.
+  Words and recordings are the same. The discreet version takes the same way, then the dark.
+- **Pictures.** Two Canva sheets, cut out and matched in colour to `pair_vasco_kiss`; the rising arm is two stiff parts of
+  the painted one, its forearm at natural length. 21 sprites, 20 mouths. Alan's leather is fitted in each of them to his
+  standing sprite (`alan_side`), and in `pair_vasco_after` (sitting on the floor), which was redder.
+- **Code.** `pairCut` (core.js): a pair named there comes to a stand first and changes picture by straight cuts, never a
+  dissolve, so there are no two of either man. Only the kiss uses it; every other pair plays as before. The lean and the
+  kiss are fetched while they talk. No shared engine file changed.
+- **The pit is not in this.** Its preview (the old log 158) was turned down; it and the new pictures for the fall are kept on
+  the branch `vasco-pit`. The pit plays as it did.
+
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
 Much of this is out of date (Alan's and Inês's walks, the phases, the deploy steps' test scripts). Kept for the

@@ -112,10 +112,12 @@
   // a pair painting itself: fetched now if it isn't in (it's no frame of Alan's, so nothing streams it ahead), else the
   // partner would fade out with nothing drawn in their place
   const pairReady = async k => { const E = window.Engine; if (E.ensure && !(E.IMG && E.IMG['spr:' + k])) await E.ensure(['spr:' + k]); };
-  async function pairRun(seq, fps, x) {
+  // a cut: the picture before it is forgotten, so not even one frame of it is drawn at the new place
+  const cutFrom = p => { p.cur = null; p.prev = null; p.fadeT = 0; p.xfNext = 0; };
+  async function pairRun(seq, fps, x, cut) {
     const p = G.player, x0 = p.x, dt = 1000 / (fps || 20);
     for (let i = 0; i < seq.length; i++) {
-      p.crossFade(0.5 / (fps || 20)); p.pose = seq[i];
+      if (cut) cutFrom(p); else p.crossFade(0.5 / (fps || 20)); p.pose = seq[i];
       if (x != null) p.x = x0 + (x - x0) * (i + 1) / (seq.length + 1);
       await G.wait(window.FAST ? 0 : dt);
     }
@@ -127,7 +129,10 @@
     const p = G.player, cur = p.pose && window.SPRITES[p.pose] && window.SPRITES[p.pose].rigid ? p.pose : p.pairKey, from = cur || p.pose, run = runOf(from, k);
     await pairReady(k);
     if (p.pairKey) p.pairKey = k;
-    if (run && run.length && await runReady(run)) { await pairRun(run, runFps(from + '>' + k) || runFps(k + '>' + from), x); p.crossFade(0.05); p.pose = k; if (x != null) p.x = x; return; }
+    if (run && run.length && await runReady(run)) {
+      const cut = (S.CHARS.alan.frames.pairCut || {})[from + '>' + k];
+      await pairRun(run, runFps(from + '>' + k) || runFps(k + '>' + from), x, cut); if (cut) cutFrom(p); else p.crossFade(0.05); p.pose = k; if (x != null) p.x = x; return;
+    }
     const IB = S.pairMode() === 'gemini' && (S.CHARS.alan.frames.pairIb || {});
     const ib = IB && (IB[from + '>' + k] || IB[k + '>' + from]), seq = (ib && ib.step) || [];
     if (seq.length) { if (x != null) p.x = (p.x + x) / 2; await pairSteps(seq); p.crossFade(0.1); }
@@ -140,13 +145,17 @@
     if (!npc || !m) return false;
     const ready = pairReady(k); // (fetched while he walks over)
     const at = S.pairSpot(k, npc.x, npc.y);
-    if (opts.walk !== false && Math.hypot(p.x - at.x, p.y - at.y) > 3) await p.walkTo(at.x, at.y);
+    if (opts.walk !== false && Math.hypot(p.x - at.x, p.y - at.y) > 3) {
+      await p.walkTo(at.x, at.y);
+      if (((S.CHARS.alan.frames.pairCut || {})[k]) && !window.FAST) { const turn = p.dir !== 'e'; p.dir = 'e'; if (!turn) cutFrom(p); await G.wait(turn ? 420 : 220); } // (he comes to a stand first: the run takes over in one frame)
+    }
     await ready;
     p.x = at.x; p.y = at.y; p.pairWho = npc.id; p.pairNpc = npc; p.pairKey = k;
     const into = (S.CHARS.alan.frames.pairRunIn || {})[k];
     if (into && into.length && await runReady(into)) { // the two of them stepping together, drawn as one: the partner goes as the first frame comes up
-      p.dir = 'e'; p.crossFade(0.05); npc.fade(0, 0.05);
-      await pairRun(into, runFps('in:' + k)); p.crossFade(0.05); p.pose = k;
+      p.dir = 'e'; const cut = ((S.CHARS.alan.frames.pairCut || {})[k]); // (pairCut: its first frame is the two of them as they stand, so it takes over in one frame)
+      if (cut) npc.visible = false; else { p.crossFade(0.05); npc.fade(0, 0.05); }
+      await pairRun(into, runFps('in:' + k), null, cut); if (cut) cutFrom(p); else p.crossFade(0.05); p.pose = k;
       npc.visible = false; npc.alpha = 1;
       return true;
     }

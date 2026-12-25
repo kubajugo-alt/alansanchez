@@ -122,6 +122,16 @@
     if (!window.SPRITES[key] || !v || !v.visible || !await S.pairIn(v, key, opts)) return fn();
     try { await fn(); } finally { await S.pairOut(v); v.pose = keep.vp; } // (out facing him, where the painting left him)
   };
+  const VRUN = (name, n, from = 1) => Array.from({ length: n - from + 1 }, (_, i) => 'alan_lu_vasco_' + name + '_a' + String(from + i).padStart(2, '0')).filter(k => window.SPRITES[k]);
+  const AF = S.CHARS.alan.frames; AF.pairRunIn = AF.pairRunIn || {}; AF.pairRunFps = AF.pairRunFps || {}; AF.pairCut = AF.pairCut || {};
+  // The kiss in the reserve (handoff 160): his hand comes up to Alan's cheek and rests there, he steps in, foreheads
+  // together (pair_vasco_brow: they talk in it); then the lean into the kiss
+  const BROW = VRUN('brow_in', 14), LEAN = VRUN('lean', 6);
+  if (BROW.length === 14 && LEAN.length) {
+    AF.pairRunIn.pair_vasco_brow = BROW.slice(0, 7).concat(Array(9).fill(BROW[7]), BROW.slice(8), [BROW[13]]);
+    AF.pairRunFps['in:pair_vasco_brow'] = 12; AF.pairCut.pair_vasco_brow = 1;
+    (AF.pairRun = AF.pairRun || {})['pair_vasco_brow>pair_vasco_kiss'] = LEAN; AF.pairRunFps['pair_vasco_brow>pair_vasco_kiss'] = 10; AF.pairCut['pair_vasco_brow>pair_vasco_kiss'] = 1;
+  }
   // the two of them sitting on the ladder / kneeling in the pit sway from the seat, not the feet
   if (!S.CHARS.alan.seatedFrames) S.CHARS.alan.seatedFrames = /^pair_vasco_(ladder|kneel|after)$/; // (after: on the store floor)
   S.CHARS.alan.frames.poses.pair_vasco_shirtless = 'pair_vasco_shirtless'; // the two of them, shirts off (not yet placed in a scene)
@@ -964,19 +974,26 @@
     await p.walkTo(STORE_SHELF[0] - 60, STORE_SHELF[1]); p.dir = 'e';
     await say('vasco_love_1', 'alan_love_1', 'vasco_love_2');
     // against the shelving, the tie pulled loose (the painted pair, as in the pit)
-    sfx('v_alan_mmm', 0.5);
-    const kissLines = async () => { await T(1600); await say('alan_love_tie', 'vasco_love_tie'); };
+    const v0 = G.npc('vasco'), brow = !!(v0 && AF.pairRunIn.pair_vasco_brow);
+    // into the kiss: the hand on his cheek, the step in, the two lines with their foreheads together, then the kiss
+    const kiss = async () => {
+      if (!brow) { sfx('v_alan_mmm', 0.5); const k = v0 && window.SPRITES.pair_vasco_kiss && await S.pairIn(v0, 'pair_vasco_kiss'); await T(1600); await say('alan_love_tie', 'vasco_love_tie'); return k; }
+      if (window.Engine.ensure && !window.FAST) window.Engine.ensure(LEAN.concat('pair_vasco_kiss').map(f => 'spr:' + f));
+      await S.pairIn(v0, 'pair_vasco_brow'); await T(700);
+      await say('alan_love_tie', 'vasco_love_tie'); await T(350);
+      sfx('v_alan_mmm', 0.5); await S.pairStep('pair_vasco_kiss'); await T(1900);
+      return true;
+    };
     if (S.discreet()) { // Discreet: from the kiss straight to the afterwards, in the dark
-      await S.withPair('kiss', async () => { await kissLines(); await G.fade(true); }); // (dark while they are still in each other's arms)
+      const k = await kiss(); await G.fade(true); if (k) await S.pairOut(v0); // (dark while they are still in each other's arms)
       await G.say('narr_store', { offscreen: true });
       await say('vasco_after_2', 'alan_after_every');
     } else {
       // the kiss (they stay in each other's arms under the painting), the painting, black; then the two of them on the floor.
       // The change of picture is made while the screen is black, never showing them standing or apart in between
-      const E = window.Engine, v1 = G.npc('vasco');
+      const E = window.Engine, v1 = v0;
       const got = E.ensure && !window.FAST && window.SPRITES.pair_vasco_after ? E.ensure(['spr:pair_vasco_after']) : null;
-      const inKiss = v1 && window.SPRITES.pair_vasco_kiss && await S.pairIn(v1, 'pair_vasco_kiss');
-      await kissLines();
+      const inKiss = await kiss();
       if (G.hasArt('still:still_store_kiss')) {
         sfx('v_alan_sigh', 0.45);
         await G.showStill('still_store_kiss', () => G.say('narr_store', { offscreen: true }), { zoom: [1.02, 1.14], pan: [[0.5, 0.45], [0.48, 0.4]], keep: true });
