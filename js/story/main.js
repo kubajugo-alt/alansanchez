@@ -21,9 +21,12 @@
   const shopEnter = ROOMS.shop.enter;
   // a chapter end due in the shop (checked afresh, not read from ch2_ready: some last clues, like the case file used on
   // Celeste, never set it); null when there is none
+  // (a save made during the end of Chapter III, before Inês has read the pages out, goes on with that ending)
+  const ch3Left = () => F().ch3_done && !F().genealogy_read && !F().cais_entered && (F().ch === 3 || F().ch === 4);
   const shopChapterEnd = () => {
     if (F().ch === 2 && !F().ch2_done) { const end = S.checkCh2(); if (end) return end; }
     if (F().ch === 3 && F().has_tongue && F().founder_order && !F().ch3_done) return S.ch3End();
+    if (ch3Left()) return S.ch3Resume();
     return null;
   };
   ROOMS.shop.enter = async function (entry) {
@@ -32,6 +35,7 @@
   };
   // Continue into the shop skips its way-in (the scene is already set), but a chapter end due there still plays
   ROOMS.shop.resume = () => shopChapterEnd();
+  ROOMS.antiques.resume = () => ch3Left() && F().ch === 4 ? S.ch3Resume() : null;
 
   // ---------------------------------------------------------------- art the engine preloads
   // the room paintings with a 2x upscale (art/bg2x/: engine.js uses them on screens drawn above 1280 px)

@@ -60,3 +60,4 @@ Then go through the 51 findings of the last register (`2026-12-23b_drowned-bell/
 | 34 | 160 | The kiss in the reserve: one painted movement, straight cuts, Alan's own jacket | `?scene=vascolove`; every join; jacket colour |
 | 36 | 161 | The pit: Inês teases, Alan slips and fights for balance, falls, is caught, turned; shirt and collar; key off its cord while Alan has it; the climb out | `?scene=sepit` and in play; both climbs (Ch. III too); nobody inside anybody; the three walking off |
 | 37 | 163 | Mouth timing of every line (1,387 redone, the rest with 161 and 162) | Open on stressed syllables, shut in pauses and on m, b, p, no chatter; every speaker |
+| 38 | 166 | Continue after closing the page during the end of Chapter III (Duarte, the Chapter IV card) goes on to the quay | Reload at every point of that ending, both answers; an old stuck save |

@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs `f061a04e` (Netlify `6b2e88c57706365e0c64d6c9`, entry 165; before that entry 154;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-165; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-166; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2624,6 +2624,15 @@ export, 196 steps, won, 1167 s; validator 0 errors, unit 72/72, smoke `sepit vas
 speakers move the mouth; Vasco's climb filmed in Ch. III and on Thursday (`?scene=sech3`, `thursday`), both right. Live: 327 files compared, all the same
 but `offline.json` (the committed one listed `js/lipsync.js` three times, built in the middle of a merge: build the manifest after the
 merge is staged; Netlify's own build made it right); `/.env` 404; smoke `sepit visitcop2 vascolove`. 718 MB in all, 35 more than before. Game II not deployed.
+
+### 166. A save from the end of Chapter III goes on (2026-12-25; found by qa-play, PLA-001, P0; not deployed)
+
+`S.ch3End` set `ch3_done` at its start, and Duarte's visit saves the game inside it: Continue from such a save (page closed or reloaded before Inês has read
+the pages out) left Alan in Chapter III with no ledger, nothing due in the shop and no quay on the map. Now `S.ch3Resume` (`ch3.js`) picks the ending up:
+from the shop's enter and resume (`shopChapterEnd`, `main.js`: `ch3_done` without `genealogy_read`), and from the antique shop, where the Chapter IV card's own
+save stands. The ending's second half is `S.ch3Close`. It rescues saves already stuck. Checked: every save made on the way, both answers to Duarte (6 of 6
+reach Chapter IV with the quay open), the new `scripts/tests/ch3_reload.mjs <url>` 4 of 4, smoke `visitguitar duarteines`, validator, unit; at real speed
+as far as the song sheet, which waits for the player.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

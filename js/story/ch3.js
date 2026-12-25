@@ -569,6 +569,23 @@
     await G.wait(window.FAST ? 20 : 3000);
     if (F().flirted_guitar && !F().visit_guitar && G.hasArt('bg:bedroom')) await S.visitGuitar();
     else F().amalia_box = true;
+    await S.ch3Close();
+  };
+  // (the visit saves the game as it goes: Continue after the page was closed there, or while the card was up, picks the ending
+  // up from that save. main.js calls it from the shop's and the antique shop's resume)
+  S.ch3Resume = async function () {
+    const f = F();
+    if (f.ch === 4) return S.ch3Close(true);
+    if (G.has('ledger')) G.takeItem('ledger'); f.ledger_with_ines = f.steaming = f.pages_steaming = f.amalia_box = true;
+    const ines = G.npc('ines'); if (ines) ines.pose = 'steam';
+    await G.wait(window.FAST ? 20 : 900);
+    if (f.flirted_guitar && !f.visit_guitar && G.hasArt('bg:bedroom')) await S.visitGuitar();
+    else if (f.lyrics_on_stool && !f.lyrics_taken) await S.takeLyrics();
+    else await S.sinoTalk();
+    await S.ch3Close();
+  };
+  S.ch3Close = async function (carded) {
+    if (!carded) {
     // a quarter past five, in the Chiado…
     await G.fade(true);
     await G.goRoom('antiques', null, { instant: true, noEnter: true, noSave: true });
@@ -580,6 +597,7 @@
     await G.fade(true);
     F().steaming = false;
     await S.chapter(4, 'narr_ch4_card');
+    } else { await G.fade(true); F().steaming = false; }
     await G.goRoom('shop', null, { instant: true, noEnter: true, pos: [440, 606, 'e'] });
     G.player.visible = true;
     // back from the café: if Duarte stayed upstairs, he's downstairs now, charming Inês
