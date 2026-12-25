@@ -382,15 +382,15 @@
     ],
     hotspots: [
       // what the story doesn't need: Lacerda tells a true piece of Lisbon's history about it (S.lacerdaTells)
-      { name: 'Tiles', rect: [0, 0, 130, 250], at: [545, 605], look: () => S.lacerdaTells('tiles') },
+      { name: 'View of Lisbon in tiles', rect: [0, 0, 130, 250], at: [545, 605], look: () => S.lacerdaTells('tiles') },
       { name: 'Painting of a palace', rect: [188, 119, 98, 74], at: [545, 605], look: () => S.lacerdaTells('wood') },
       { name: 'Painting of a river', rect: [186, 6, 128, 104], at: [545, 605], look: () => S.lacerdaTells('river') },
       { name: 'Sea chart', rect: [330, 22, 106, 104], at: [545, 605], look: () => S.lacerdaTells('map') },
       { name: 'Old books', rect: [896, 44, 104, 54], at: [990, 600], look: () => S.lacerdaTells('bertrand') },
-      { name: 'Porcelain', rect: [896, 162, 78, 52], at: [990, 600], look: () => S.lacerdaTells('china') },
-      { name: 'Bronze horse', rect: [1058, 162, 36, 52], at: [990, 600], look: () => S.lacerdaTells('rhino') },
-      { name: 'Ship in a bottle', rect: [900, 308, 66, 40], at: [990, 600], look: () => S.lacerdaTells('cage') },
-      { name: 'Saints', rect: [970, 288, 46, 58], at: [990, 600], look: () => S.lacerdaTells('vincent') },
+      { name: 'Porcelain jug', rect: [899, 158, 32, 56], at: [990, 600], look: () => S.lacerdaTells('china') },
+      { name: 'Bronze rhinoceros', rect: [1052, 172, 42, 42], at: [990, 600], look: () => S.lacerdaTells('rhino') },
+      { name: 'Model of a house frame', rect: [900, 222, 68, 52], at: [990, 600], look: () => S.lacerdaTells('cage') },
+      { name: 'Statue of a saint', rect: [968, 278, 49, 68], at: [990, 600], look: () => S.lacerdaTells('vincent') },
       { name: 'Tagged clocks', rect: [330, 138, 158, 88], at: [545, 605], face: 'w', look: async () => {
         await say('narr_look_tagged');
         await S.showClocks();

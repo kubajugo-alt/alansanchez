@@ -2539,10 +2539,9 @@ Everything marked "not deployed" in entries 145 to 153 is live with it.
 - Approved by the user ("Record all nine"). Sixteen lines (`lacerda_hist_*`, `alan_hist_*`) recorded, levelled, lip-synced; text and sources in `docs/proposals/lacerda_history.md`.
 - `js/story/ch3.js`: `S.lacerdaTells(k)` with nine hotspots in ROOMS.antiques. Each fact once (`F().lac_tells`), only while he is in the room; otherwise and afterwards `narr_look_antiques`.
 - Checked: all nine clicked in the running game, right lines in order, both facing each other, no missing file; validator 0 errors, unit 72/72. Not run: the full playthrough.
-- **Waiting for the user's yes: the repainted objects** ("we need to match the artifacts to their story"), in `art/review/lacerda_objects/` (`antiques.jpg`, `antiques2x.jpg`; `fit.py` sets the Canva repaints `cab`, `left`
-  into the painting): tiles = Lisbon from the river, the big painting = wrecks in the mud, the second = the wooden palace, the chart = the 1502 world, a jug with its arms upside down, a bronze rhinoceros, St Vincent with ship and
-  ravens, a timber cage model (in place of the inlaid casket). To install: copy to `art/bg/antiques.jpg` and `art/bg2x/antiques.jpg`; hotspots: Porcelain [901,159,28,54], Bronze rhinoceros [1053,176,40,38], Timber model [901,223,66,50],
-  Statue of a saint [969,279,47,67], View of Lisbon in tiles; drop Ship in a bottle; look again at the layers that lie on the painting (`antiques_case`, `antiques_pendulum`: untouched parts).
+- **The objects repainted to match** ("we need to match the artifacts to their story"; installed on the user's yes): `art/bg/antiques.jpg`, `art/bg2x/antiques.jpg`. Tiles = Lisbon from the river, the big painting =
+  wrecks in the mud, the second = the wooden palace (that story moved there from the lantern), the chart = the 1502 world, a jug with its arms upside down, a bronze rhinoceros, St Vincent with ship and ravens, a timber cage
+  model (in place of the inlaid casket; the ship in a bottle stays, silent). Canva repaints and the script that fits them: `art/review/lacerda_objects/`. Checked again after installing: all nine clicked, the swap scene.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
