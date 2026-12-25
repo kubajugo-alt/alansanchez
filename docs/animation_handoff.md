@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-155; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-156; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2527,6 +2527,12 @@ Everything marked "not deployed" in entries 145 to 153 is live with it.
 - Checked in the running game: every hotspot says its line; the whole swap (asking for the box, his walk, key, twin, winding, out to the street), `lacthreat` and `outlacerda`; no missing file, no page error;
   validator 0 errors, unit 72/72 in both games. Known: the clock's hands stand at 16:40 also in the short scene at a quarter past five. Not run: the full playthrough (before the next deploy).
 - Proposed, waiting for the user: Lacerda tells true Lisbon history about the things on show (`docs/proposals/lacerda_history.md`).
+
+### 156. The washhouse from outside: the way back to the map is the steps (2026-12-25)
+
+- The user's request. `js/story/outside.js`, ROOMS.lavadouro_out: "Back to the map" is now the flight of steps on the left (it was a strip in the lower left corner, now plain floor). The separate "The steps"
+  hotspot is gone; looking at the steps (right click) still says `alan_look_lavsteps`. Arriving from the map, Alan stands at the foot of the steps; the floor he can walk on reaches their first tread.
+- Checked in the running game by mouse, by day: the corner has no hotspot, the look, the walk and the exit. The scene by day and at dusk through `smoke.mjs`; validator and unit tests.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

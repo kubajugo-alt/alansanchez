@@ -108,7 +108,7 @@
     name: 'Lavadouro do Alfama — outside', bg: 'lavadouro_out', bgs: ['lavadouro_out_dusk'], bgFn: () => dusk() ? 'lavadouro_out_dusk' : 'lavadouro_out',
     music: 'alfama_day', ambience: 'street', acoustic: 'street', floor: 'cobble',
     fog: () => dusk() ? 0.26 : 0.32, get fogRGB() { return dusk() ? '150,128,132' : '214,218,216'; },
-    walk: [[0, 560], [272, 560], [375, 556], [1140, 556], [1140, 620], [1190, 640], [1280, 645], [1280, 712], [0, 712]],
+    walk: [[0, 560], [52, 532], [262, 532], [276, 558], [375, 556], [1140, 556], [1140, 620], [1190, 640], [1280, 645], [1280, 712], [0, 712]],
     scale: [546, 187, 705, 350],
     light: () => dusk() ? { ambient: 'rgb(166,140,140)', base: 0.68 } : { ambient: 'rgb(210,212,208)', base: 0.9 },
     lights: () => dusk() ? [
@@ -120,7 +120,7 @@
       { x: 880, y: 300, rgb: '232,236,236', power: 0.22, reach: 900, rim: 0.3, shadow: 0.3, floor: [880, 500], height: 900 },
       { x: 200, y: 120, rgb: '225,228,232', power: 0.2, reach: 1200, rim: 0.3, shadow: 0.3, floor: [200, 440], height: 1200 },
     ],
-    entries: arrive('lavadouro', [150, 650, 'e'], [370, 600, 'e'], [458, 562, 's']),
+    entries: arrive('lavadouro', [166, 540, 'e'], [230, 566, 'e'], [458, 562, 's']),
     layers: [
       { img: 'out_lavsign', x: 539, y: 332, k: 0.5, when: () => !dusk() }, { img: 'out_lavsign_dusk', x: 539, y: 332, k: 0.5, when: dusk },
       { img: 'door_lav_in', x: 0, y: 0, k: 0.5, when: () => false },
@@ -143,8 +143,8 @@
       { name: 'The washhouse door', rect: [402, 300, 112, 210], at: [458, 560], exit: 'lavadouro', entry: 'map' },
       { name: 'Steam', rect: [606, 190, 520, 236], at: [760, 600], face: 'n', look: () => say(dusk() ? 'narr_look_steam_dusk' : 'narr_look_steam') },
       { name: 'Tin sign', rect: [537, 328, 48, 40], at: [575, 575], face: 'n', look: () => say(dusk() ? 'narr_look_lavsign_dusk' : 'narr_look_lavsign') },
-      { name: 'The steps', rect: [0, 230, 272, 280], at: [190, 575], face: 'n', look: () => joke('alan_look_lavsteps') },
-      toMap([0, 560, 60, 160], [36, 660]),
+      // the way out is up the steps he came down by (looked at, they still get their joke)
+      toMap([20, 230, 252, 300], [166, 538], { face: 'n', look: () => joke('alan_look_lavsteps') }),
     ],
     enter() { seen('lavadouro'); },
   };

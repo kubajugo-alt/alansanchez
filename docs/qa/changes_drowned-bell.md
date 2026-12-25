@@ -37,6 +37,7 @@ in `docs/animation_handoff.md`. After phase A visit EVERY row on purpose (state 
 | 28 | 153 | Ten fixes: close-ups wait for their picture and stay until closed; no two Alans in a turn; phones (title, bag, tip, menu); drawn arrows and a carved cipher wheel; Inês without her book in the cistern; clicks beside people; names on the bell; pigeons under the tram | Slow connection; phone upright and on its side; dragging the wheel; Bastos's landing; the epilogue |
 | 29 | 153 | Choices in two or three columns; the pit's four exchanges in Alan's full words; the shirt and the collar repainted (two pictures in place of the lanyard one) | Choice box on desktop, phone upright and sideways, text size Large, arrow keys; Vasco's and Alan's lips and the change between figures and picture in the pit |
 | 30 | 155 | Lacerda's shop repainted, inside and in its window; two narrator lines; the room's sound is one clock | Every hotspot; the swap; characters against furniture; the pendulum; the four tagged clocks (only Ferreira's at 03:12) |
+| 31 | 156 | Outside the washhouse, the way back to the map is the flight of steps | Leave and arrive by day and at dusk; look at the steps |
 
 Then go through the 51 findings of the last register (`2026-12-23b_drowned-bell/defects.json`), keep their IDs and set each to `open`, `fixed` or `regressed` in the new one, with the evidence.
 
