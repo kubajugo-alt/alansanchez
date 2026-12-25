@@ -2699,7 +2699,7 @@ times in 9 s, a steady noise under the narrator. Now `"scoop":17` (the hands bre
    move for longer (`train` 15 s, `bed` 19 s, `bliss` 14 s). Validator 0 errors, units 72/72; the second half filmed again with sound (170 s): every line over its own picture, no caption over a face.
 
 175. **Teixeira: Alan's close-up on "Shall I stop?"** (2026-12-25). A twelfth painting, `still_cop_push` (the user's choice: face B from the front, arms
-   holding his weight, nothing below the chest), between `bed` and `bliss` in `copHard()`. Also `scripts/tests/play.mjs`: Bastos's
+   holding his weight, nothing below the chest), between `bed` and `bliss` in `copHard()`; a thirteenth, `still_cop_effort`, after `bliss` on "I've only just begun." Also `scripts/tests/play.mjs`: Bastos's
    last reel was handed to the display case as a verb, so the full play stopped at step 102 after log 170; the game itself was right
    (checked with real mouse clicks), the test now passes the item.
 
