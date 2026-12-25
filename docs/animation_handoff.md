@@ -2492,6 +2492,9 @@ At the user's word ("start with the clothes on the floor, then follow to other p
   moves (`headGap`, `actor.js`); on phones the tip, the bag (48 px, in rows), the title and its help text; drawn gold arrows, the cipher wheel in carved stone
   (`scripts/cipher_wheel.py`), it turns by dragging too; Inês without her book in the cistern once untied (`freed`); a click on the empty corner of a person's box goes to
   what is behind (`input.js`); Inês never in Alan's way at Bastos's door, and she moves on when hidden behind him; names on the bell drawn behind people; pigeons under the tram.
+- **Choices in columns** (the user): short choices stand in two or three columns, by the longest of them (`--ch`, `speech.js`; `#dialog` in `style.css`), long ones
+  one under another; on touch at least 40 px high (they were 11 to 20), never fewer than two columns when short. Arrow keys move by row and column. Vasco's four exchanges in the pit show Alan's full
+  words again, since the wrong tone costs a turn there (the user); three vague labels made plainer (`S.LABELS`).
 - **`pair_vasco_lanyard` is gone** (17). My warp of it pinched Alan's forearm (the user: redraw it). Two new paintings (Canva, from the height-corrected
   figures): `pair_vasco_shirt`, his hands on the fourth button (`S.fixShirt`), and `pair_vasco_collar`, his near hand at the collar (after the key comes back). Equal heights,
   the key on its cord. Vasco's shirt and the mud on his trousers brought to his other paintings. Mouths: Vasco's and Alan's carried (`mouth_carry.py`), the beard's tone

@@ -147,13 +147,19 @@ body.calm #title { animation: none; }
 #menu button.off { opacity: .6; }
 #menu button:hover, .modal button:hover { background: #4a3218; color: #fff0c8; }
 #dialog {
-  position: absolute; left: 10%; right: 10%; bottom: 3%; display: none; flex-direction: column; gap: .3em; padding: .7em;
+  position: absolute; left: 10%; right: 10%; bottom: 3%; display: none; gap: .1em .3em; padding: .5em .7em;
+  --fs: calc(1.3em * var(--cap, 1));
+  /* as many columns as the longest choice allows, three at most */
+  grid-template-columns: repeat(auto-fit, minmax(max(32%, min(100%, calc((var(--ch, 60) * .42 + 2.4) * var(--fs)))), 1fr));
   background: var(--panel); border: 1px solid rgba(224,184,102,.5); box-shadow: 0 8px 30px rgba(0,0,0,.7);
 }
-#dialog.open { display: flex; }
-#dialog button { text-align: left; font-family: 'Alegreya Sans', sans-serif; font-weight: 500; font-size: calc(1.3em * var(--cap, 1)); color: #f4e6c4; background: transparent; border: none; padding: .2em .5em; }
+#dialog.open { display: grid; }
+#dialog button { text-align: left; font-family: 'Alegreya Sans', sans-serif; font-weight: 500; font-size: var(--fs); color: #f4e6c4; background: transparent; border: none; padding: .2em .5em; }
 #dialog button:hover { background: rgba(224,184,102,.15); color: #fff; }
 #dialog .n { display: inline-block; width: 1.6em; color: var(--gold-dim); font-family: 'Cinzel', serif; }
+@media (pointer: coarse) { #dialog { --fs: max(15px, calc(1.3em * var(--cap, 1))); } #dialog button { min-height: 40px; line-height: 1.1; }
+  #dialog.short { grid-template-columns: repeat(auto-fit, minmax(max(32%, min(48%, calc((var(--ch, 60) * .42 + 2.4) * var(--fs)))), 1fr)); } }
+@media (pointer: coarse) and (orientation: portrait) { #dialog { left: 2%; right: 2%; --fs: 14px; } }
 /* ---------- toast, fade, chapter card ---------- */
 #toast { position: absolute; top: 3%; left: 50%; transform: translateX(-50%); padding: .3em 1em; background: var(--panel); border: 1px solid var(--gold-dim); opacity: 0; transition: opacity .3s; pointer-events: none; font-family: 'Cinzel', serif; }
 #toast.on { opacity: 1; }

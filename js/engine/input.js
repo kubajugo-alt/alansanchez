@@ -247,10 +247,11 @@
       if (dy && pg.scrollHeight > pg.clientHeight + 2) { pg.scrollTop += dy * pg.clientHeight * 0.3; e.preventDefault(); return; } // (a page longer than the paper)
       if (b) { const el = cu.querySelector(b); if (el && el.offsetParent !== null) el.click(); e.preventDefault(); return; }
     }
-    // dialogue choices: up and down move between them (Enter picks; 1-9 as before)
-    if (E.dialogResolve && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
-      const bs = [...dialogEl.querySelectorAll('button')], i = bs.indexOf(document.activeElement);
-      const n = bs[(i < 0 ? (e.key === 'ArrowDown' ? 0 : bs.length - 1) : i + (e.key === 'ArrowDown' ? 1 : -1) + bs.length) % bs.length];
+    // dialogue choices: the arrows move between them, by row and by column (Enter picks; 1-9 as before)
+    if (E.dialogResolve && /^Arrow/.test(e.key)) {
+      const bs = [...dialogEl.querySelectorAll('button')], i = bs.indexOf(document.activeElement), cols = getComputedStyle(dialogEl).gridTemplateColumns.split(' ').length;
+      const step = { ArrowDown: cols, ArrowUp: -cols, ArrowRight: 1, ArrowLeft: -1 }[e.key], to = i + step;
+      const n = i < 0 ? bs[step > 0 ? 0 : bs.length - 1] : cols > 1 ? bs[to] || (step === cols && Math.floor(i / cols) < Math.floor((bs.length - 1) / cols) ? bs[bs.length - 1] : bs[i]) : bs[(to + bs.length) % bs.length];
       if (n) { n.focus(); e.preventDefault(); } return;
     }
     const inGame = E.room && !E.busy && !E.dialogResolve && !E.cutscene && $('#title').classList.contains('hidden') && !document.querySelector('.modal:not(.hidden)') && !$('#menu').classList.contains('open');

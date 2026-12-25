@@ -223,6 +223,8 @@
           b.onclick = e => { e.stopPropagation(); Sound.sfx('click'); res(t); };
           dialogEl.appendChild(b);
         });
+        // short choices stand in two or three columns, long ones one under another (style.css: the width of the longest)
+        const ch = Math.max(...[...dialogEl.children].map(b => b.textContent.length)); dialogEl.style.setProperty('--ch', ch); dialogEl.classList.toggle('short', ch <= 40);
         dialogEl.classList.add('open');
       });
       E.dialogResolve = null;

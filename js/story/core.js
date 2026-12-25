@@ -49,19 +49,17 @@
     alan_ask_tomas_bells: 'Bells.', alan_ask_tomas_godparent: 'The godparent.', alan_ask_carmo: 'The missing roof.', alan_ask_founders: 'The family trade.', alan_ask_stone: 'The stone in the wall.', alan_ninth: 'The ninth day.', alan_ask_tomas_1955: 'Grandfather and the boy.',
     // the bells, and what he writes for Abílio
     alan_bell_ferreira: 'Ferreira, 1611', alan_bell_bastos: 'Bastos, 1648', alan_bell_coutinho: 'Coutinho, 1702', alan_bell_sanches: 'Sanches, 1739',
-    alan_w_blood: "Write about the founders' blood.", alan_w_sketch: 'Show him the sketch.', alan_w_joaquim: 'Write a name.', alan_w_1955: 'Write a date.', alan_w_backward: 'Write about ringing backward.', alan_w_order: 'Ask for the order.',
+    alan_w_blood: "Write about the founders' blood.", alan_w_sketch: 'Show him the sketch.', alan_w_joaquim: "Write Grandfather's name.", alan_w_1955: 'Write “November 1955”.', alan_w_backward: 'Write about ringing backward.', alan_w_order: 'Ask for the order.',
     // Lacerda
     alan_lac_clocks: 'The clocks.', alan_lac_case: 'The glass case.', alan_lac_joaquim: 'Grandfather.', alan_lac_fog: 'The weather.', alan_lac_family: 'His family.', alan_lac_box: 'The music box.',
     // Zé
     alan_danger: 'Warn him.', alan_show_card: 'Show him the tide table.', alan_ask_ze_tile: 'Anything blue?',
     // Dona Ofélia
     alan_ask_of_name: 'Her name.', alan_ask_of_saturday: 'Saturday.', alan_ask_of_night: 'That night.', alan_ask_of_shoes: 'What she saw.',
-    // Vasco: at the pit, and keeping him talking (a tone each, not the line)
-    alan_ask_vasco_twin: 'Ask him. Honestly.', alan_ask_pit: 'The pit.', alan_ask_marks: 'The marks.', alan_ask_frags: 'The clay.', alan_vasco_flirt: 'Try a line.', alan_flirt_2: 'Try a line.', alan_flirt_3: 'Try another line.', alan_flirt_4: 'One more line.', alan_shirt_ask: 'His shirt.', alan_ask_inscription: 'The mark by his boot.',
-    alan_layers: 'Blame the cat.', alan_layers_much: 'Offer yourself for dating.', alan_layers_little: 'Nod along.',
-    alan_coins_2: 'Take his side.', alan_coins_much: 'Make it about you.', alan_coins_little: 'Ask the price.',
-    alan_why_dig: 'Think about it.', alan_why_much: 'Be a rogue.', alan_why_little: 'Think about coffee.',
-    alan_quiet_2: 'Listen.', alan_quiet_much: 'Break it.', alan_quiet_little: 'Suggest the stairs.',
+    // Vasco: at the pit
+    alan_ask_vasco_twin: 'Ask him. Honestly.', alan_ask_pit: 'The pit.', alan_ask_marks: 'The marks.', alan_ask_frags: 'The clay.', alan_vasco_flirt: 'Try a line.', alan_flirt_2: 'Try a line.', alan_flirt_3: 'Try another line.', alan_flirt_4: 'One more line.', alan_shirt_ask: 'His shirt, buttoned wrong.', alan_ask_inscription: 'The mark by his boot.',
+    // (the four exchanges that keep him looking at Alan have no label on purpose: there the wrong tone costs a turn, so the
+    // player reads what Alan is about to say)
   };
   { const plain = G.dialog; G.dialog = topics => { for (const t of topics) if (t.line && !t.label && S.LABELS[t.line]) t.label = S.LABELS[t.line]; return plain(topics); }; }
   G.sayChoice = id => say(id); // dialogue choices get the same staging as scripted lines
