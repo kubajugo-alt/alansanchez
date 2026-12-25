@@ -4,6 +4,10 @@ Made by the `game-qa` agent (`.claude/agents/game-qa.md`): an independent tester
 
 Three specialists beside it check every unit of one lane each, not a sample (`.claude/agents/`): `qa-picture` (all that is seen: paintings, poses, joints, mouths, depth, light; IDs PIC), `qa-voice` (all that is heard and read: lines, story facts, recordings, captions, effects, music; IDs VOI), `qa-play` (all that is done: puzzles, every item on every hotspot, choices, saves, devices, speed; IDs PLA). Their folders end in `_picture`, `_voice`, `_play`. They read the spoilers first; the blind phase stays with `game-qa`.
 
+Two more look at what those can't:
+- `qa-newcomer`: a first-time player. One blind playthrough from the title to the credits, from the screen alone (through `docs/qa/tools/blind.mjs`), then what it understood set against what was meant: clarity, leads, puzzles, pace, choices. IDs NEW, folder `_newcomer`. Run it last, on a build whose known faults are fixed, and never tell it anything about the game.
+- `qa-device`: phones, tablets, slow connections: loading, memory, smoothness, touch, reading, and a 20-minute check for a person with a real phone. IDs DEV, folder `_device`, port 8114. Run its performance part alone, on a quiet machine.
+
 One folder per run, `<YYYY-MM-DD>_<target>/`: `report_<date>.md`, `defects.json`, `log.md`, `checkpoint.md`, `evidence/`, `tools/`. None of it goes out with the game (`.gitattributes`).
 
 ## Targets

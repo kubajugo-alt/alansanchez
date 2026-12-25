@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs `f061a04e` (Netlify `6b2e88c57706365e0c64d6c9`, entry 165; before that entry 154;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-167; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-168; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2640,6 +2640,14 @@ With Alan down in the pit the Museum door still worked: he walked out through th
 the door has no `exit` while `in_pit` (he answers `alan_fail_04`, as for the ladder), `se_cloister.leave()` clears the height whenever it is the pit's, and a
 save made after leaving that way puts him back beside Vasco in the pit (`enter()`). `js/story/se.js`. Checked in the browser: door in the pit, the old
 save, the door again after the pit; smoke `sepit sepitgame`; validator; unit.
+
+### 168. Two more QA agents: a first-time player, and phones (2026-12-25; the user: "Add both")
+
+`.claude/agents/qa-newcomer.md` plays once, blind, from the screen alone, keeps a diary, writes down the story as it understood it, and only then compares it
+with `docs/STORY.md`. It plays through `docs/qa/tools/blind.mjs`: one held browser, commands (click, drag, key, wait), a picture after each, small pictures of
+what happened in between, and the words that stood on the screen; it shows no code and no state. Tried on the title, the content choice and the opening.
+`.claude/agents/qa-device.md`: loading, memory, smoothness, touch, reading on small screens; it says what this machine can't know (there is no Safari engine and
+no real phone here) and writes a 20-minute check for a person. Neither has run yet: both wait for the next deploy, the newcomer last.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
