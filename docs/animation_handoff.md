@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-153; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-154; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2501,6 +2501,19 @@ At the user's word ("start with the clothes on the floor, then follow to other p
   matched; for Alan's bowed head in `shirt` a sheet of its own. `js/breath.js`: only these two entries added.
 - Checked: validator 0 errors, unit 72/72 in both games, `map_rule.mjs`, `input_ui.mjs`, `tips.mjs`, `touch_press.mjs`; the bench, the wheel, the bag and the title photographed on desktop
   and phone, both new pit pictures in the room; the full playthrough on the release is in entry 154.
+
+### 154. Deployed: Game I with entries 142 to 153 (2026-12-25, the user's ask)
+
+Live since 2026-12-25: Netlify deploy `6b2e3356f9228cc4176deb28` (before it `6b2d998077941a62dbf76239`), from a clean export of `ec085713`, offline version `d1dafe19e3`.
+Everything marked "not deployed" in entries 145 to 153 is live with it.
+- **Before**: the full playthrough on the export, 196 steps to the ending; smoke police, outferreira, sepitgame; validator 0 errors, unit 72/72 (both games).
+- **Two tests were out of date, not the game**: `input_ui.mjs` still opened the newspaper; `qol.mjs`'s chapter two save lacked the visit to Bastos (`bastos_done`), which the end of the
+  chapter needs. Both corrected. `qol`'s "double-click goes straight through an exit" still fails its time limit (5.1 s against 6.8 s): the walk is hurried, the door's opening is not. Open.
+  `input_ui`'s "documents: Large is 1.25 times Medium" failed once under load; measured by itself all 27 pages pass.
+- **Live**: 326 files compared (all code, a sample of art and sound, every new picture), none different; `/.env` 404; live smoke intro, police and sepitgame pass.
+- Game II: engine synced in the repository, not deployed.
+- **Under way in worktrees, not in the game** (each needs the user's yes): Vasco's and Teixeira's scenes made continuous, Lacerda's shop repainted (the user: fill the space round the music
+  box, bring back the grandfather clock with its pendulum, smaller).
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

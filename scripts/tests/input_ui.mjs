@@ -55,7 +55,7 @@ async function documents(cap, vw, vh) {
     Game.sandbox(); Object.assign(Game.flags, { ch: 5, decoded: true, genealogy_read: true, knows_twin: true, founder_order: true, sketched_tile: true, tongue_sketched: true, vasco_thursday: true, ze_believes: true, lore: ['irmandade', 'file1955', 'suit', 'turnings', 'celeste', 'reverse', 'blood', 'order', 'case', 'twin', 'father'] });
     await document.fonts.load("18px 'Homemade Apple'"); await document.fonts.load("18px 'IM Fell English'"); await document.fonts.load("18px 'Special Elite'");
     const res = [], el = document.getElementById('closeup'), page = el.querySelector('.page'), wait = ms => new Promise(r => setTimeout(r, ms));
-    const S = window.S, docs = S.readLedger ? [['ledger', () => S.readLedger(true)], ['file', () => S.readFile55(true)], ['tide', () => S.readTideCard(true)], ['list', S.readList], ['repair', S.readRepair], ['notebook', S.readNotebook], ['sino', S.readSino], ['rima', S.readLyrics], ['paper', S.readPaper], ['deduction', S.deductionPage]] : [];
+    const S = window.S, docs = S.readLedger ? [['ledger', () => S.readLedger(true)], ['file', () => S.readFile55(true)], ['tide', () => S.readTideCard(true)], ['list', S.readList], ['repair', S.readRepair], ['notebook', S.readNotebook], ['sino', S.readSino], ['rima', S.readLyrics], ['deduction', S.deductionPage]] : [];
     window.__docs = docs;
     for (const [n, f] of docs) {
       f(); await wait(60);
@@ -70,7 +70,7 @@ async function documents(cap, vw, vh) {
     }
     return res;
   });
-  if (dir) for (const n of ['notebook', 'sino', 'rima', 'tide', 'paper', 'ledger']) {
+  if (dir) for (const n of ['notebook', 'sino', 'rima', 'tide', 'ledger']) {
     await p.evaluate(n => { const d = window.__docs.find(d => d[0] === n); d[1](); }, n); await p.waitForTimeout(200); await shot(p, `doc_${n}_${cap}_${vw}`); await p.evaluate(() => document.querySelector('#closeup .x').click()); await p.waitForTimeout(60);
   }
   await p.close(); return out;

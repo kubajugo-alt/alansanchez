@@ -16,7 +16,7 @@ const open = async (init, fast = true) => {
 };
 // 1. Continue into the shop with the Ch. II end due (saved before the fix: ready but not ended) -> it plays
 {
-  const save = { v: 1, room: 'shop', inv: ['notebook', 'tidecard'], flags: { ch: 2, heard_machine: true, met_celeste: true, tide_known: true, knows_1955_boy: true, turnings_deduced: true, tidecardTaken: true }, px: 700, py: 640, dir: 'e', savedAt: Date.now() };
+  const save = { v: 1, room: 'shop', inv: ['notebook', 'tidecard'], flags: { ch: 2, heard_machine: true, met_celeste: true, tide_known: true, knows_1955_boy: true, turnings_deduced: true, tidecardTaken: true, bastos_done: true }, px: 700, py: 640, dir: 'e', savedAt: Date.now() };
   const page = await open(s => localStorage.setItem('drowned-bell-save-v3', s), true);
   await page.evaluate(s => localStorage.setItem('drowned-bell-save-v3', s), JSON.stringify(save));
   const r = await page.evaluate(async () => { await Game.begin(false); for (let i = 0; i < 100 && !Game.flags.ch2_done; i++) await new Promise(r => setTimeout(r, 100)); return { done: !!Game.flags.ch2_done, ch: Game.flags.ch }; });
