@@ -1080,6 +1080,8 @@ Lines marked † are not referenced by name in the story code: some are built fr
 - **Alan** (alan_romantic): Be romantic about it. Somebody should be.
 - **Dr. Teles** (vasco_bottom): [eager] You have to see the bottom. That's where it gets interesting.
 - **Alan** (alan_bottom): Story of my life.
+- **Inês** (ines_pit_ladder): [calling over, teasing] Eyes on the ladder, Alan. Not on the archaeologist.
+- **Alan** (alan_pit_slip): [startled] I wasn't looking at... [losing his balance] whoa!
 - **Dr. Teles** (vasco_close): [catching him, close] Careful. It's eighteenth-century.
 - **Alan** (alan_close): So's my technique.
 - **Alan** (alan_lanyard_far): He'd notice. I need to be a lot closer, and he needs to be a lot more distracted.

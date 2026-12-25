@@ -119,8 +119,9 @@ Engine state lives on `E` so the engine files can share it: `E.state` (what a sa
 | `js/similar.js` | `python3 scripts/similar.py [THRESHOLD]` |
 | `audio/voice/manifest.json`, `audio/sfx/manifest.json`, the `?v=` hashes in `index.html`, `offline.json` (the offline pack: every exported file the game loads, with size and hash) | `node scripts/build-manifest.mjs` (also the Netlify build command; without git there it leaves `offline.json` as committed) |
 | `audio/sfx/step_*`, the sound pass's details and loops (`docs/SOUND.md`) | `python3 scripts/sound_new_prep.py <generations dir>` |
-| `js/lipsync.js`, `lipsync/<speaker>/<id>.json` | `RHUBARB=<binary> python3 scripts/lipsync.py --speaker <id>` (redoes only lines whose mp3 changed; Rhubarb 1.13.0) |
-| the same, Teixeira upstairs (20 lines) | after it `python3 scripts/lip_align.py <ids>`: cues from the phones in `scripts/lip_align.json`, sized by loudness with `scripts/lip_level.py` (handoff 162) |
+| `js/lipsync.js`, `lipsync/<speaker>/<id>.json` | `RHUBARB=<binary> python3 scripts/lipsync.py --speaker <id>` (redoes only lines whose mp3 changed; Rhubarb 1.13.0), then always `python3 scripts/lip_open.py` (opens the mouth on every stressed syllable, shuts it in pauses; once per recording, handoff 163) |
+| the same, Teixeira upstairs (20 lines) | `python3 scripts/lip_align.py <ids>` in place of `lip_open.py`: cues from the phones in `scripts/lip_align.json`, sized by loudness with `scripts/lip_level.py` (handoff 162) |
+| the same, the pit (`scripts/lip_open.json`) | `python3 scripts/lip_level.py <ids>` in place of `lip_open.py` (once per recording) |
 | `js/faces.js`, `art/faces/` | `scripts/face_kit.py` (per character, `FACE_CHAR=<alan|vasco|ines|cop>`); the rest of the cast: `scripts/mouth_grid.py` (chart), `mouth_carry.py <char>` (laid on every painting), `mouth_own.py` (open mouths closed), `mouth_sheet.py` (to look) |
 | `art/review/candidates.json`, `art/review/candidates/*.webp` | `python3 scripts/review_candidates.py` |
 | `art/layers/door_*.webp` (what is seen through an open door) | `python3 scripts/door_views.py` (cut from `art/bg2x`: run again when a room it looks into changes) |

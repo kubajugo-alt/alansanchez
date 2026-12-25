@@ -28760,6 +28760,50 @@ window.FACES = {
   ],
   "ok": true
  },
+ "pair_vasco_brow": {
+  "box": [
+   144,
+   78,
+   32,
+   48
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "C_40",
+   "C_70",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "pair_vasco_brow__vasco": {
+  "box": [
+   173,
+   78,
+   40,
+   48
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "C_40",
+   "C_70",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
  "pair_vasco_shirt": {
   "box": [
    104,

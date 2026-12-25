@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-162; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-164; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2551,7 +2551,48 @@ Everything marked "not deployed" in entries 145 to 153 is live with it.
 - The take of `alan_rom_guilt` said "Thursday" twice; the repeat was cut out in a silence. The transcript that comes with a take repeats the prompt, so it doesn't show such a fault: check new takes with a separate recogniser (pocketsphinx, offline).
 - Checked: validator 0 errors, unit 72/72, smoke `quayafter`, and the scene played at normal speed (four lines in order, no errors); the three takes and the sixteen of log 157 compared with their texts by that recogniser (weak on Portuguese names: "Madre de Deus" and "Ajuda" still want a human ear).
 
-161. **Three specialist QA agents prepared** (2026-12-25; the user: "3 qa agents ... each one of them to have a different set of aspects", "laser precision"; no game file changed). `.claude/agents/qa-picture.md` (what is seen), `qa-voice.md` (what is heard and read), `qa-play.md` (what is done): each lists every unit first, gives each a verdict, measures and then looks, tries to disprove its own findings, and writes to its own folder in `docs/qa/`. Shared rules stay in `game-qa.md`. Not run yet. (158 and 160 belong to the pit and the kiss, on their own branches until merged.)
+### 160. The kiss in the reserve as one movement (2026-12-25; goes in with "deploy all the changes done so far", for the user to review live)
+
+- **What changed.** Before, they dissolved straight into the kiss and spoke the two tie lines while kissing. Now
+  (`S.vascoLove`, se.js): Vasco's hand rises to Alan's cheek and rests there, he steps in, foreheads together
+  (`pair_vasco_brow`, with mouths for both: they say `alan_love_tie` and `vasco_love_tie` in it), then the lean and the kiss.
+  Words and recordings are the same. The discreet version takes the same way, then the dark.
+- **Pictures.** Two Canva sheets, cut out and matched in colour to `pair_vasco_kiss`; the rising arm is two stiff parts of
+  the painted one, its forearm at natural length. 21 sprites, 20 mouths. Alan's leather is fitted in each of them to his
+  standing sprite (`alan_side`), and in `pair_vasco_after` (sitting on the floor), which was redder.
+- **Code.** `pairCut` (core.js): a pair named there comes to a stand first and changes picture by straight cuts, never a
+  dissolve, so there are no two of either man. Only the kiss uses it; every other pair plays as before. The lean and the
+  kiss are fetched while they talk. No shared engine file changed.
+- **The pit is not in this.** Its preview (the old log 158) was turned down; it and the new pictures for the fall are kept on
+  the branch `vasco-pit`. The new pit is entry 161.
+
+### 161. The pit as one movement: slip, fall, catch, turn, shirt, collar (2026-12-25; approved by the user; not deployed yet)
+
+- **The user:** "the scene in the pit might need some more work - especially alan falling and being caught by vasco - they
+  suddenly change position/direction, Alan's jacket is different colour"; then "Poses are right" and "Yes, the fall is right"
+  (the fall, the catch and the turn), and "Pit is fine" to the whole scene with the new slip and the key off its cord.
+- **Pictures.** Seven Canva films (H3 Max) between approved paintings, cut out picture by picture and baked as the two stand in
+  the pit, the rim's edge already in them: `alan_lu_vasco_{fall,land,turn,shirt,collar}_fNN` and, with the key off its cord,
+  `..._{shirt,collar}_nk_fNN`. The holds `pair_vasco_{catch,shirt,collar}` and their mouths were moved, sized and coloured to
+  match the film's last picture. In the slip film Alan's size jumped at one picture: evened out by code.
+- **Code** (`se.js`, `core.js`, `vasco.js`; no shared engine file). `RUNS`, `runPair`, `runLoad`: the films are fetched before
+  they are needed and stand in the frames table only while they play. `pitStage` draws them as they are. `pairRun` keeps time
+  by the clock (30 pictures a second in the fall, 18 at the shirt and collar). `S.keyOff`: Vasco's `_nk` paintings while the
+  key is in Alan's pocket. He kneels and gets up in one painted run. `S.climbOut` starts with the climber turning to face us
+  and bending his knees behind the rim. `alan_collar_2` is now said with his hands on the collar, not before.
+  `pitPair`: Alan stands 76 px from Vasco before and after the shirt and the collar, where the films have him.
+- **Slip and lips** (`0264d8ba`): the user: "Alan should slip and react to losing balance, maybe because of distraction after Ines's comment". Two
+  new lines, `ines_pit_ladder` and `alan_pit_slip`; 1.7 s of fighting for balance on the rim, from its own film, before the approved fall.
+  The mouths of the pit's lines follow the voice's loudness (`scripts/lip_level.py`; ids in `scripts/lip_open.json`). The way out: nobody stands
+  inside anybody, no climb hangs in the air.
+- **Unchanged:** every other word and recording, the choices and their order, the room painting.
+- **Checked:** the whole scene played in the game (`?scene=sepit`) at a fixed clock with voices, 9360 pictures, 46 lines, no page
+  errors; the walk-off at the end recorded again after its last change. Every fall, landing and turn picture looked at
+  enlarged, the slip's at three times the game's size in samples. Where a film meets a standing or held painting, heads and
+  bodies are within 2.3 px (measured on the figures, not on a box with background in it: that read 0 for a 12 px step).
+  Validator 0 errors, unit tests 72 of 72, playthrough with 163. Not checked: a phone, the scene at real speed on a slow machine,
+  the slip's sounds by ear, and Ch. III's climb (`S.cloisterCh3`), which uses the same `S.vascoOut`.
+- **Sources:** the seven films in `art/review/pit_fall/` (not in the export). At deploy: `node scripts/build-manifest.mjs`.
 
 ### 162. Teixeira upstairs, moving (2026-12-25; branch `teixeira-smooth`, the user: "Yes, Teixeira's scene can go into the game"; not deployed yet)
 
@@ -2562,6 +2603,19 @@ Everything marked "not deployed" in entries 145 to 153 is live with it.
 - Preview: `?scene=visitcop` (all), `?scene=visitcop2` (second half alone).
 - Open: the walking pictures have no mouths, so Alan's first bedroom line is said for about 1.3 s with still lips. The clothes seen on the floor afterwards are painted in `art/bg/bedroom_after_cop.jpg`.
 - Checked: validator 0 errors, unit 72/72, smoke `visitcop`, `visitcop2`, `copbed`; the whole visit recorded at 30 pictures a second (3 min, 0 errors) and looked through in sheets; hands of the films at every second or third picture; the 29 paintings with new or changed faces against the old face code (0 differ); a line of 10 Mbit/s, full (longest wait 2.0 s, at his arrival; no picture missing on screen) and Discreet (skips the visit upstairs as before; longest wait 2.3 s, in the dressing, which is not new); calm motion and Effects: Light; a save from the build before it, continued into the visit, saved after it and reloaded. About 22.5 MB of new or changed art. Not run: the full playthrough, a real phone, Play offline.
+
+### 163. Every mouth opens on the syllable (2026-12-25; the user: "Yup" to doing the whole game before the deploy)
+
+- Rhubarb's cues don't hear loudness: over 1,482 lines the mouth was nearly shut on 26% of 19,099 stressed syllables and open in 9% of the
+  pauses. `scripts/lip_open.py` (new; all 1,387 lines not already fitted by 161 and 162) opens it on every stressed syllable, shuts it in
+  pauses, keeps m, b, p shut, nothing wide on a quiet sound, at most 8 changes a second. Now 1% and none; lips-together kept in 92.5%.
+- **Order after a new recording:** `lipsync.py <id>`, then `lip_open.py` (marks a line `"o":1`, so never twice). No engine or painting change:
+  1,236 painted sets measured, the 40 that open least looked at; two of Vasco's hide the mouth behind the clapper.
+- Checked: one line of 12 characters each side by side, old and new, in the browser.
+
+### 164. Three specialist QA agents prepared (2026-12-25; the user: "3 qa agents ... each one of them to have a different set of aspects", "laser precision"; no game file changed)
+
+`.claude/agents/qa-picture.md` (what is seen), `qa-voice.md` (what is heard and read), `qa-play.md` (what is done): each lists every unit first, gives each a verdict, measures and then looks, tries to disprove its own findings, and writes to its own folder in `docs/qa/`. Shared rules stay in `game-qa.md`. Not run yet: they start on the live build. (158 was the first pit, not taken.)
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

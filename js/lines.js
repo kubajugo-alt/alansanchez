@@ -1150,6 +1150,8 @@ window.LINES = {
   alan_romantic: ['alan', "Be romantic about it. Somebody should be."],
   vasco_bottom: ['vasco', "[keen] You have to see the bottom. That's where it gets interesting."],
   alan_bottom: ['alan', "Story of my life."],
+  ines_pit_ladder: ['ines', "[calling over, teasing] Eyes on the ladder, Alan. Not on the archaeologist."],
+  alan_pit_slip: ['alan', "[startled] I wasn't looking at... [losing his balance] whoa!"],
   vasco_close: ['vasco', "Careful. It's eighteenth-century."],
   alan_close: ['alan', "So's my technique."],
   alan_lanyard_far: ['alan', "He'd notice. I need to be a lot closer, and he needs to be a lot more distracted."],
