@@ -277,7 +277,7 @@
       await shot('cap', 1, 1.06, [0.45, 0.42], [0.42, 0.36], 14); sfx('cloth_shirt', 0.3); await T(200); await off('alan_hard_7', 'phone_hard_6', 'alan_hard_8'); await T(150);
       await shot('wrist', 1, 1.07, [0.5, 0.5], [0.45, 0.45]); sfx('handcuff_click', 0.8); await T(700); await off('phone_hard_7', 'alan_hard_9'); await T(350);
       await shot('bed', 1, 1.12, [0.55, 0.5], [0.42, 0.42], 17); sfx('bed_creak', 0.35); await T(700); await off('alan_hard_10', 'phone_hard_8'); await T(250);
-      await shot('push', 1, 1.06, [0.45, 0.42], [0.43, 0.38]); await T(450); await off('alan_hard_11'); await T(500);
+      await shot('push', 1, 1.06, [0.5, 0.4], [0.5, 0.3]); await T(450); await off('alan_hard_11'); await T(500);
       await shot('bliss', 1, 1.07, [0.55, 0.45], [0.6, 0.4], 14); await off('phone_hard_9', 'alan_hard_12'); sfx('v_alan_chuckle', 0.4); await T(1500);
     }, { zoom: [1, 1.05], pan: [[0.5, 0.45], [0.45, 0.42]], dur: 11, keep: true });
   };
