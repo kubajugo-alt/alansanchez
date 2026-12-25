@@ -444,20 +444,23 @@
   };
 
   // ---------------------------------------------------------------- map
-  // Pins light up as places are learned; finished places stay visitable.
-  const carmoOpen = () => F().ch >= 5 ? !!(F().ledger_found && (F().rui_called || !F().ines_plan) && F().amalia_night) : !!(F().ch2_done && F().ch <= 3);
+  // The rule (the user's): a place Alan has unlocked stays open all day, finished or not, until he comes to the quay (Chapter IV).
+  // From there it is evening, and one way only: the quay, the boat, then the shop and the tavern, and the Carmo.
+  S.dayOpen = () => (F().ch || 1) <= 4 && !F().cais_entered;
+  const day = S.dayOpen;
+  const carmoOpen = () => F().ch >= 5 ? !!(F().ledger_found && (F().rui_called || !F().ines_plan) && F().amalia_night) : day() && !!F().ch2_done;
   S.PINS = [
-    { id: 'street', x: 1060, y: 330, text: 'Alfama · Livraria Sanches', open: () => !(F().ch >= 5 && carmoOpen()) }, // Chapter V: once the Carmo is open, nowhere else is
-    { id: 'police', x: 560, y: 205, text: 'Polícia Judiciária', open: () => F().heard_machine && (F().ch || 1) <= 2 },
-    { id: 'lavadouro', x: 1150, y: 415, text: 'Lavadouro do Alfama', open: () => F().drawer_open && (F().ch || 1) <= 4 },
-    { id: 'ferreira', x: 600, y: 390, text: 'Relojoaria Ferreira · Baixa', open: () => F().drawer_open && (G.has('fkey') || F().ferreira_open) && (F().ch || 1) <= 3 && !S.ferreiraDone(),
+    { id: 'street', x: 1060, y: 330, text: 'Alfama · Livraria Sanches', open: () => F().ch >= 5 ? !carmoOpen() : day() }, // Chapter V: once the Carmo is open, nowhere else is
+    { id: 'police', x: 560, y: 205, text: 'Polícia Judiciária', open: () => day() && !!F().heard_machine },
+    { id: 'lavadouro', x: 1150, y: 415, text: 'Lavadouro do Alfama', open: () => day() && !!F().drawer_open },
+    { id: 'ferreira', x: 600, y: 390, text: 'Relojoaria Ferreira · Baixa', open: () => day() && !!F().drawer_open && !!(G.has('fkey') || F().ferreira_open),
       // shown but locked until Teixeira brings the key round
-      waiting: () => F().drawer_open && !G.has('fkey') && !F().ferreira_open && (F().ch || 1) <= 3, waitText: 'Waiting for the key' },
+      waiting: () => day() && F().drawer_open && !G.has('fkey') && !F().ferreira_open, waitText: 'Waiting for the key' },
     { id: 'convent', x: 262, y: 318, text: () => F().ch >= 5 ? 'Convento do Carmo · midnight' : 'Convento do Carmo', open: () => carmoOpen() },
     // one place on the map: the museum, through it the cloister and the casting pit, and from there the stair up the tower
-    { id: 'se_museum', x: 828, y: 352, text: 'Sé de Lisboa', open: () => F().ch !== 5 && (!!F().ines_plan || (F().ch === 3 && !!F().knows_twin) || (!!F().decoded && F().ch <= 4)) }, // (not on the last night)
-    { id: 'antiques', x: 410, y: 440, text: 'Antiguidades Lacerda · Chiado', open: () => F().decoded && !F().has_tongue && (F().chose_chiado || !F().decoded_v6) },
-    { id: 'bastos', x: 1010, y: 190, text: 'Graça · Prof. Bastos', open: () => !!F().bastos_known && (F().ch || 1) <= 3, go: () => S.bastosGo() }, // the street, the landing, the flat (js/story/graca.js)
+    { id: 'se_museum', x: 828, y: 352, text: 'Sé de Lisboa', open: () => day() && !!(F().ines_plan || F().knows_twin || F().decoded) },
+    { id: 'antiques', x: 410, y: 440, text: 'Antiguidades Lacerda · Chiado', open: () => day() && !!F().decoded && !!(F().chose_chiado || !F().decoded_v6) },
+    { id: 'bastos', x: 1010, y: 190, text: 'Graça · Prof. Bastos', open: () => day() && !!F().bastos_known, go: () => S.bastosGo() }, // the street, the landing, the flat (js/story/graca.js)
     { id: 'cais', x: 250, y: 585, text: 'Cais do Sodré', open: () => (F().genealogy_read || F().ch3_done) && F().ch === 4 },
   ];
 
@@ -472,10 +475,6 @@
     }
     return null;
   };
-
-  // the workshop is finished once the tide clock is wound with the key, the repair register read, the
-  // tide card in Alan's pocket and the spare key off the board: then it leaves the map for good
-  S.ferreiraDone = () => { const f = F(); return !!(f.tide_wound && f.read_repair && f.tide_known && (f.tidecardTaken || G.has('tidecard')) && f.vkeyTaken && (f.bkeyTaken || !S.bastosKeyHere || !S.bastosKeyHere())); };
 
   // something already done, tried again: three replies in turn (Chapter V, the short one)
   let doneN = 0;

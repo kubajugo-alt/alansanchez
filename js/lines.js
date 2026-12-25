@@ -553,7 +553,7 @@ window.LINES = {
   narr_ch5_card: ['narr', "Night came early, as it does in fog, and found the door of the Livraria Sanches standing open, which it had not done in a hundred years."],
   alan_ines_gone: ['alan', "[quietly] Inês? [pause]"],
   narr_look_salt_line: ['narr', "A line of salt runs across the floorboards from the door to the counter, like the mark a tide leaves when it goes out."],
-  narr_look_kettle_dry: ['narr', "The kettle lies on its side on the cold ring. It has boiled dry, and the room smells of hot metal and fog."],
+  narr_look_kettle_dry: ['narr', "The kettle lies on its side, off its base. It has boiled dry, and the room smells of hot metal and fog."],
   alan_kettle_rang: ['alan', "[quietly] She was frightened, and I was below decks."],
   alan_kettle_rang_b: ['alan', "[quietly] She rang twice. [pause] I was on the quay, congratulating myself."],
   alan_look_pessoa_machine: ['alan', "He's asleep on the answering machine. It's warm, and it's the one thing in the room I need. Naturally."],

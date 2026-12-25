@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-148; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-150; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2442,6 +2442,25 @@ At the user's word ("start with the clothes on the floor, then follow to other p
   A save made after the old scene has no such flag and keeps the old lines. Preview `?scene=quayfish` has it set.
 - Checked: validator 0 errors, unit 72/72, every talk on the quay played in both modes in the right order, the cabin scene played in both
   (flag set only in the full one), smoke romance and quayfish, the mouths move on all eight, takes transcribed.
+
+### 149. Clean edges, right views through the doors, electric kettle, painted props, stairs to scale (2026-12-25; user's yes; not deployed)
+- Edges (amendments 1, 2, 3, 10): 1277 sprites, 5930 face patches, 26 inventory pictures and `layers/ines_lamp` cleaned of left-over white;
+  Inês keeps her teeth when she speaks laughing. The pale line round the hair was the light: `lightSprite` (`js/engine/lights.js`, shared,
+  synced to Game II) now makes the soft edge solid while the light goes on.
+- Doors (6): 19 views through the doors repainted or re-cut to what is really behind; by night too for shop and tavern; the tavern's open door by day.
+  Kept: Dona Ofélia's, and Carmo at midnight, whose green light is the bell's (STORY.md). The museum's arch shows the fog in Chapters I to IV.
+- Kettle (12): one electric kettle with base and lead (`shop_kettle`, `_base`, `_dry`), in Inês's hands too; `narr_look_kettle_dry` re-recorded.
+- Matches, glass, the two song sheets painted (27). The Graça hall is the new painting `bastos_stair_b` (`bastos_stair.jpg` untouched), with walk area,
+  climb, rail and hotspots moved to it; people on the landing grow properly (39).
+- Left: about 17 laughing or shouting poses with a dim row of teeth; still drawn by code: the wrung sheet, the loose mooring rope.
+- `scripts/door_views.py` and `outside_layers.py` would overwrite the new views: don't run them again without changing them.
+- Checked: full playthrough on the edges, doors and props `{"won":true}` (196 steps); validator 0 errors, unit 72/72 in both games; smoke finale, police, visitguitar, and Game II prologue and dinner, all pass; nine rooms photographed.
+
+### 150. The map: every place stays open until the quay (2026-12-25; the user's rule; not deployed)
+- The rule: a place Alan has unlocked stays on the map, finished or not, until he comes to the quay in Chapter IV (`cais_entered`). From then it is evening and there is one way: quay, boat, shop and tavern, Carmo. `S.dayOpen` in `js/story/core.js`, used by every pin; `S.ferreiraDone` is gone. Before, the Judiciária closed after Chapter II, the workshop when finished, the Carmo, Lacerda's and Bastos's after Chapter III.
+- Late visits, no new lines: in Chapter IV Rui is not at his desk (Inês is ringing him, `ines_kettle`), Inês is not in Bastos's building (she is in the shop), the stairs in Graça keep their later light; Lacerda's door is shut once Alan has the tongue (`alan_lacdoor_shut`, already there).
+- `docs/STORY.md`: the map rule. New test `scripts/tests/map_rule.mjs <url>` (about 20 seconds): the pins at each step, every place opened in Chapter IV.
+- Checked: `map_rule.mjs` all pass; Bastos's building walked alone in Chapter IV, in and out, no errors; validator 0 errors, unit 72/72, smoke finale and police pass; full playthrough with the rule: running when this was written; the result is added here.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

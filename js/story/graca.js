@@ -11,7 +11,7 @@
   // the flat's door is his to open: she gave him the key, or he has been in already (older saves)
   const opened = () => !!(F().ofelia_won || F().bastos_entered || F().bastos_done);
   const met = () => !!(F().ofelia_met || opened());
-  const late = () => F().ch === 3; // an older save, already in Chapter III: the afternoon is further on
+  const late = () => F().ch >= 3; // he comes back in Chapter III or IV: the afternoon is further on
 
   // ---------------------------------------------------------------- where the map's pin leads
   // always the street: up the stairs from there, and down them again to leave
@@ -43,7 +43,7 @@
   }
   const nearHim = sd => a => { const p = G.player, [x, y] = E.clampToPoly(p.x + sd * E.scaleAt(p.y) * 0.52, p.y - 8, roomWalk()); a.x = x; a.y = y; a.dir = p.dir === 'w' ? 'w' : 'e'; };
   const look = (a, b) => { if (a && b && a.visible && b.visible && Math.abs(a.x - b.x) > 12) a.dir = b.x > a.x ? 'e' : 'w'; };
-  const ines = hint => ({ id: 'ines', x: 640, y: 640, dir: 'e', name: 'Inês', look: 'narr_look_ines', talk: () => say(hint()), items: { any: 'alan_fail_ines_item' } });
+  const ines = hint => ({ id: 'ines', x: 640, y: 640, dir: 'e', name: 'Inês', look: 'narr_look_ines', when: () => F().ch !== 4, /* (she's in the shop then, ringing Rui) */ talk: () => say(hint()), items: { any: 'alan_fail_ines_item' } });
 
   // both of them through a door: him first, then her, and it stays open behind them as the picture fades
   async function bothThrough(to, cut, wait) {
@@ -118,11 +118,11 @@
 
   // ================================================================ THE STAIRCASE
   const DOWN_FROM = 480; let arriving = null; // (their walk in from a flight of stairs)
-  const FLIGHT = [[1075, 588], [1080, 520], [1078, 440], [1068, 350], [1060, 238]];
-  const flightSize = y => y > 235 ? lerp(130, 305, clamp((y - 235) / 375)) : 130;
+  const FLIGHT = [[1074, 588], [1073, 555], [1068, 480], [1062, 400], [1054, 278]];
+  const flightSize = y => y > 556 ? lerp(238, 292, clamp((y - 556) / 50)) : lerp(160, 238, clamp((y - 278) / 278)); // (1.80 m on each step)
   ROOMS.bastos_stair = {
-    name: "Graça · the stairs", bg: 'bastos_stair', music: 'se_exhibition', ambience: null, floor: 'stone', acoustic: 'convent',
-    walk: [[300, 538], [815, 534], [808, 590], [880, 580], [1245, 606], [1262, 708], [20, 708], [20, 622], [150, 582]],
+    name: "Graça · the stairs", bg: 'bastos_stair_b', music: 'se_exhibition', ambience: null, floor: 'stone', acoustic: 'convent',
+    walk: [[300, 538], [840, 534], [866, 572], [1200, 572], [1262, 650], [1262, 708], [20, 708], [20, 622], [150, 582]],
     scale: [532, 215, 700, 400],
     light: { ambient: 'rgb(196,196,190)', base: 0.8, rim: 'rgba(225,235,245,0.2)', rimSide: 1 },
     lights: [
@@ -131,14 +131,14 @@
     ],
     entries: { default: [262, 612, 'e'], bastos_out: [262, 612, 'e'], get bastos_landing() { return fast() ? [1070, 612, 'w'] : [1078, DOWN_FROM, 's']; } },
     layers: [ // Prof. Bastos's drawings on the letter boxes, and the umbrella stand in the corner by the door
-      { img: 'graca_boxes', x: 391, y: 310, k: 0.5 }, { img: 'graca_umbrella', x: 320, y: 431, k: 0.5 },
+      { img: 'graca_boxes_b', x: 440, y: 334, k: 0.5 }, { img: 'graca_umbrella', x: 320, y: 431, k: 0.5, when: () => !((S.DOORS && S.DOORS.bastos_stair[0].k || 0) > 0.7) } /* (behind the open leaf) */,
     ],
     occluders: [ // the newel and the rail in front of the flight
-      { y: 590, poly: [[826, 585], [830, 500], [834, 330], [832, 285], [846, 268], [862, 285], [862, 315], [980, 145], [992, 150], [990, 200], [986, 300], [955, 390], [905, 470], [874, 500], [874, 570]] },
+      { y: 566, poly: [[884, 562], [884, 538], [893, 536], [894, 432], [892, 412], [900, 404], [909, 412], [910, 428], [936, 200], [940, 176], [948, 176], [949, 200], [946, 300], [936, 400], [928, 480], [920, 540], [920, 562]] },
     ],
     anim(g, t) {
       tagAlong(); onSteps();
-      beam(g, [[985, 0], [1100, 0], [1190, 420], [880, 420]], '226,234,244', 0.07); FX.motes(g, t, 860, 40, 320, 420, 16, '236,238,240');
+      beam(g, [[990, 0], [1085, 0], [1170, 440], [900, 440]], '226,234,244', 0.07); FX.motes(g, t, 860, 40, 320, 420, 16, '236,238,240');
       FX.motes(g, t + 9, 90, 150, 260, 380, 10, '236,236,230');
     },
     npcs: [Object.assign(ines(() => S.graceHint()), { init: i => {
@@ -153,9 +153,9 @@
       })();
     } })],
     hotspots: [
-      { name: 'Letter boxes', rect: [388, 278, 326, 86], at: [560, 580], face: 'n', look: () => S.letterBoxes(), reach: false },
+      { name: 'Letter boxes', rect: [434, 314, 236, 60], at: [552, 580], face: 'n', look: () => S.letterBoxes(), reach: false },
       { name: 'Umbrella stand', rect: [326, 430, 56, 116], at: [400, 566], face: 'w', look: 'narr_look_bumbrella' },
-      { name: 'Stairs up', rect: [850, 0, 430, 580], at: [1070, 612], face: 'n', exit: 'bastos_landing', look: 'alan_look_bstairs' },
+      { name: 'Stairs up', rect: [886, 0, 394, 566], at: [1070, 612], face: 'n', exit: 'bastos_landing', look: 'alan_look_bstairs' },
       { name: 'Street door', rect: [36, 60, 260, 530], at: [246, 606], face: 'w', exit: 'bastos_out' },
     ],
     wayOut: to => to === 'bastos_out' ? cut => bothThrough(to, cut, [330, 590]) : to === 'bastos_landing' ? async cut => {
@@ -184,7 +184,7 @@
 
   // ================================================================ THE TOP LANDING
   const CLIMB_UP = [[215, 610], [300, 556], [352, 506], [404, 482]];
-  const landSize = y => lerp(228, 272, clamp((610 - y) / 128));
+  const landSize = y => lerp(236, 288, clamp((610 - y) / 128));
   // the first visits: up the last steps behind the banister; once the flat is theirs to open they are simply there
   const UP = () => fast() || opened() ? [540, 560, 'e'] : [262, 582, 'e'];
   let stairs = false, cue = 0, show = 0; // on the last steps; her door ajar, then the open painting coming up over it
@@ -216,8 +216,8 @@
   ROOMS.bastos_landing = {
     name: 'Graça · the top landing', bg: 'bastos_landing', bgs: ['bastos_landing_open'], bgFn: () => open() ? 'bastos_landing_open' : 'bastos_landing',
     music: 'se_exhibition', ambience: 'shop', floor: 'wood',
-    walk: [[400, 474], [530, 458], [850, 462], [1012, 482], [1060, 486], [1165, 486], [1262, 552], [1262, 708], [20, 708], [20, 582], [240, 580], [372, 512]],
-    scale: [455, 250, 640, 400],
+    walk: [[400, 474], [530, 458], [850, 462], [1012, 482], [1060, 486], [1165, 486], [1262, 552], [1262, 640], [20, 640], [20, 582], [240, 580], [372, 512]],
+    scale: [455, 250, 640, 478],
     light: { ambient: 'rgb(206,202,190)', base: 0.84, rim: 'rgba(235,240,245,0.22)', rimSide: -1 },
     lights: [
       { x: 125, y: 45, rgb: '230,236,244', power: 0.34, reach: 1250, rim: 0.4, shadow: 0.45, floor: [300, 430], height: 620 },

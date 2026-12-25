@@ -160,6 +160,8 @@
   function lightSprite(comp, w, h, U, figH, lights) {
     fit(litBuf, lg, w, h);
     lg.drawImage(comp, 0, 0, w, h, 0, 0, w, h);
+    // (the soft edge made solid in its own colour while the light goes on, or the bare light shows through it as a pale line round the hair; its softness comes back below)
+    for (let i = 0; i < 4; i++) lg.drawImage(litBuf, 0, 0, w, h, 0, 0, w, h);
     const L = roomLight();
     const level = Math.max(0.3, Math.min(1, (L.base != null ? L.base : 1) + lights.reduce((s, o) => s + o.I * (o.l.fill != null ? o.l.fill : 0.35), 0)));
     if (L.ambient || level < 1) {

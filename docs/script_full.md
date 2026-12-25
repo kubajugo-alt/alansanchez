@@ -502,7 +502,7 @@ Lines marked † are not referenced by name in the story code: some are built fr
 - **Narrator** (narr_ch5_card): Night came early, as it does in fog, and found the door of the Livraria Sanches standing open, which it had not done in a hundred years.
 - **Alan** (alan_ines_gone): [quietly] Inês? [pause]
 - **Narrator** (narr_look_salt_line): A line of salt runs across the floorboards from the door to the counter, like the mark a tide leaves when it goes out.
-- **Narrator** (narr_look_kettle_dry): The kettle lies on its side on the cold ring. It has boiled dry, and the room smells of hot metal and fog.
+- **Narrator** (narr_look_kettle_dry): The kettle lies on its side, off its base. It has boiled dry, and the room smells of hot metal and fog.
 - **Alan** (alan_look_pessoa_machine): He's asleep on the answering machine. It's warm, and it's the one thing in the room I need. Naturally.
 - **Alan** (alan_take_pessoa_machine): He's dug in. Nine kilos of no, now with added loyalty.
 - **Alan** (alan_lamp_machine): He's learned. The machine is warm by itself. One of us has learned something today.

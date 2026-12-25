@@ -649,9 +649,10 @@
   };
   const sheets = g => { // lying flat on the round seat, his on top, hers showing under it
     if (!sheetHere()) return;
-    for (const [dx, dy, r, c] of [[9, -2, 0.35, '#d6dbdc'], [-5, 1, -0.2, '#e6dcc2']]) {
+    for (const [dx, dy, r, c, id] of [[9, -2, 0.35, '#d6dbdc', 'sino_sheet'], [-5, 1, -0.2, '#e6dcc2', 'lyrics_sheet']]) {
       g.save(); g.translate(STOOL_SEAT[0] + dx, STOOL_SEAT[1] + dy); g.transform(1, 0, -0.35, 0.3, 0, 0); g.rotate(r);
       g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(-18, -20, 42, 52);
+      const ic = window.FX.icon(id); if (ic) { g.filter = 'brightness(0.86)'; g.drawImage(ic, -30, -31, 62, 62); g.filter = 'none'; g.restore(); continue; } // the painted sheets, as in the bag
       g.fillStyle = c; g.fillRect(-20, -26, 42, 54);
       g.strokeStyle = 'rgba(50,50,100,0.5)'; g.lineWidth = 1.6;
       for (let i = 0; i < 6; i++) { const y = -19 + i * 8; g.beginPath(); g.moveTo(-15, y); g.lineTo(i % 3 === 2 ? 4 : 15, y); g.stroke(); }

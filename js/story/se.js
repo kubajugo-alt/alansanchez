@@ -200,7 +200,8 @@
     ],
     entries: { default: [90, 680, 'e'], map: [90, 680, 'e'], se_cloister: [1180, 650, 'w'] },
     anim(g, t) { FX.motes(g, t, 300, 140, 700, 400, 26, '240,234,222'); FX.shaft(g, [[574, 70], [630, 70], [700, 640], [520, 640]], '240,236,226', 0.04, 0.3); }, // and light from the lancet window
-    animBack(g, t) { FX.dapple(g, t, [1172, 440, 108, 150], 8, 0.1); FX.sway(g, G.bgImage(), [1185, 383, 95, 47], t, 0.6, 0, true); }, // the cloister garden through the arch: leaf shadows, the bushes stirring
+    animBack(g, t) { if (F().ch >= 5) { FX.dapple(g, t, [1172, 440, 108, 150], 8, 0.1); FX.sway(g, G.bgImage(), [1185, 383, 95, 47], t, 0.6, 0, true); } }, // the cloister garden through the arch: leaf shadows, the bushes stirring
+    layers: [{ img: 'museum_arch_fog', x: 1160, y: 85, k: 0.5, when: () => F().ch < 5 }], // the cloister in the fog, as it is when he walks into it
     npcs: [
       { id: 'ines', x: 520, y: 640, dir: 'e', name: 'Inês', when: () => inesAtSe() && !F().se_plan_on, look: 'narr_look_ines', talk: () => S.talkInesSe(),
         items: { any: 'alan_fail_ines_item' } },

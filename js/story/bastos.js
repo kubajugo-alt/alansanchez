@@ -316,7 +316,7 @@
     },
     anim(g, t) { FX.motes(g, t, 380, 60, 700, 420, 22, '240,238,232'); },
     npcs: [
-      { id: 'ines', x: 840, y: 600, dir: 'w', name: 'Inês', look: 'narr_look_ines', talk: () => say(S.bastosHint()),
+      { id: 'ines', x: 840, y: 600, dir: 'w', name: 'Inês', look: 'narr_look_ines', when: () => F().ch !== 4, talk: () => say(S.bastosHint()),
         items: { any: 'alan_fail_ines_item' } },
     ],
     hotspots: [

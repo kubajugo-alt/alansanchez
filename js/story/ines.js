@@ -73,15 +73,16 @@
   const PUT = has('ines_act_kettle_put');
   if (PUT) P.act_kettle_put = 'ines_act_kettle_put';
   const img = n => { const i = new Image(); i.src = 'art/layers/' + n + '.webp'; return i; };
-  const KETTLE = img('shop_kettle'), BOOK = img('shop_book');
+  const KETTLE = img('shop_kettle'), KBASE = img('shop_kettle_base'), KDRY = img('shop_kettle_dry'), BOOK = img('shop_book');
   S.kettleHeld = () => { const a = G.npc('ines'); return !!(a && a.visible && G.room === S.ROOMS.shop && /^(act_kettle_[ab]|steam)$/.test(a.pose || '')); };
   // where the kettle and her book stand on the sideboard (left edge, bottom), and their size
   const SB = S.SIDEBOARD = { kettle: [486, 410], book: [668, 410], scale: 1 };
   S.shopSideboard = function (g) {
-    if (F().ch >= 5) return;
+    const pic = (im, x, y) => { if (im.complete && im.naturalWidth) g.drawImage(im, x, y, im.naturalWidth / 2, im.naturalHeight / 2); };
+    if (F().ch >= 5) return pic(KDRY, 479, 357); // knocked over beside its base, boiled dry
     const held = S.kettleHeld();
     const [kx, ky] = SB.kettle, [bx, by] = SB.book, k = SB.scale / 2;
-    if (!held && KETTLE.complete && KETTLE.naturalWidth) g.drawImage(KETTLE, kx, ky - KETTLE.naturalHeight * k, KETTLE.naturalWidth * k, KETTLE.naturalHeight * k);
+    if (held) pic(KBASE, kx + 4, ky - 15); else pic(KETTLE, kx, ky - 43); // (its electric base and lead stay behind when she lifts it)
     if (bookDown && performance.now() >= putUntil && BOOK.complete && BOOK.naturalWidth) g.drawImage(BOOK, bx, by - BOOK.naturalHeight * k, BOOK.naturalWidth * k, BOOK.naturalHeight * k);
   };
   setInterval(() => {

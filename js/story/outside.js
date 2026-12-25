@@ -350,7 +350,7 @@
     },
     hotspots: [
       { name: "Lacerda's door", rect: [627, 208, 110, 292], at: [684, 540], exit: 'antiques', entry: 'map', look: 'alan_look_lacdoor',
-        locked: () => !!F().has_tongue, lockedLine: () => { G.player.dir = 'n'; return 'alan_lacdoor_shut'; } }, // (the clapper is in Alan's pocket: he doesn't go back in, and the pin is gone from the map),
+        locked: () => !!F().has_tongue, lockedLine: () => { G.player.dir = 'n'; return 'alan_lacdoor_shut'; } }, // (the clapper is in Alan's pocket: he doesn't go back in),
       { name: 'Barometer', rect: [416, 230, 40, 40], at: [440, 552], face: 'n', look: 'alan_look_barometer' },
       { name: 'Shop window', rect: [112, 208, 480, 250], at: [440, 552], face: 'n', look: 'alan_look_barometer' },
       { name: 'Shop sign', rect: [100, 130, 700, 72], at: [560, 580], face: 'n', look: 'narr_look_lacsign' },

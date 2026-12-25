@@ -569,7 +569,7 @@
       FX.moth(g, t, 720, 42, 80, 16, 4, 'rgba(20,20,18,0.8)'); // a fly round the fluorescent tube
     },
     npcs: [
-      { id: 'rui', x: S.RUI_DESK[0], y: S.RUI_DESK[1], h: 365, dir: 'e', at: [690, 645], face: 'w', name: 'Inspector Mendonça', look: 'narr_look_rui', talk: () => S.talkRui(), when: () => !F().rui_out,
+      { id: 'rui', x: S.RUI_DESK[0], y: S.RUI_DESK[1], h: 365, dir: 'e', at: [690, 645], face: 'w', name: 'Inspector Mendonça', look: 'narr_look_rui', talk: () => S.talkRui(), when: () => !F().rui_out && F().ch !== 4, // (Chapter IV: Inês is ringing him, and he isn't at his desk)
         items: { coffee: () => say('rui_coffee'), file55: () => F().rui_times_said ? S.done() : say('rui_times'), any: 'alan_fail_rui_item' } },
     ],
     ambient: [
@@ -702,12 +702,14 @@
       ]),
       // closing time: the card table with its two chairs upside down on it, and Duarte's stool, empty as soon as he is gone
       // for good (scripts/tavern_night_furniture.py; the floor starts at 614, so everyone passes in front)
+      { img: 'tavern_door_day', x: 22, y: 120, k: 0.5, when: () => !S.streetNight() }, // the street past the open door by day (the painting has the night there)
       { img: 'tav_table_night', x: 227.5, y: 365, k: 0.5, when: () => F().ch >= 5 },
+      { img: 'prop_matches', x: 0, y: 0, k: 0.5, when: () => false }, { img: 'prop_glass', x: 0, y: 0, k: 0.5, when: () => false }, // (loaded here, drawn by S.drawMatches and S.drawGlass)
       { img: 'tav_stool_night', x: 626.5, y: 446, k: 0.5, when: () => F().ch >= 5 },
       { img: 'tav_stool', x: 626.5, y: 446, k: 0.5, when: () => F().ch < 5 && F().duarte_scene },
     ],
     animBack(g, t) {
-      S.windowFog(g, t, [28, 135, 50, 395], '120,130,170', 0.16); FX.glow(g, 50, 268, 16, '255,200,130', 0.22 * FX.flicker(t, 4)); // the street through the open door
+      if (S.streetNight()) { S.windowFog(g, t, [28, 135, 50, 395], '120,130,170', 0.16); FX.glow(g, 50, 268, 16, '255,200,130', 0.22 * FX.flicker(t, 4)); } else S.windowFog(g, t, [28, 135, 50, 395], '226,230,232', 0.12); // the street through the open door
     },
     anim(g, t) {
       if (F().ch < 5) FX.moth(g, t, 453, 180, 40, 22, 1); // round the left lantern
@@ -726,9 +728,11 @@
       { id: 'npc_couple', name: 'A couple', frames: ['npc_couple', 'npc_couple_b'], x: 770, y: 610, h: 285, look: 'alan_npc_couple', when: () => false }, // retired: Alan and Duarte need the room
     ],
     occluders: [{ y: 600, polys: [[[880, 365], [1280, 365], [1280, 590], [880, 590]]], draw: g => {
-      if (!F().matchesTaken) S.drawMatches(g, 912, 380);
-      if (S.glassOnBar()) S.drawGlass(g, 1086, 392);
-    } }], // the bar, in front of Lino (Amália's glass sits on it)
+      if (!F().matchesTaken) S.drawMatches(g, 912, 370); // (on the bar's top: they stood on its front edge)
+      if (S.glassOnBar()) S.drawGlass(g, 1086, 371);
+    } }, // the bar, in front of Lino (Amália's glass sits on it); and what of the two stands above its edge
+    { y: 600.1, when: () => !F().matchesTaken, poly: [[898, 366], [898, 363], [904, 361], [925, 362], [925, 366]], draw: g => S.drawMatches(g, 912, 370) },
+    { y: 600.1, when: () => S.glassOnBar(), poly: [[1079.5, 366], [1078, 350], [1093.5, 350], [1091.5, 366]], draw: g => S.drawGlass(g, 1086, 371) }],
     hotspots: [
       { name: 'Door', rect: [20, 100, 215, 450], at: [140, 640], exit: 'street', entry: 'tavern' },
       { name: 'Fado poster', rect: [265, 130, 135, 210], look: 'narr_look_tavern' },
@@ -739,7 +743,7 @@
         F().saw_photo = true;
       } },
       { name: 'Guitarra portuguesa', rect: [722, 135, 80, 210], look: 'narr_look_guitar' },
-      { name: 'Box of matches', rect: [892, 362, 44, 30], at: [905, 650], face: 'n', when: () => F().ch < 5 && !F().matchesTaken, look: 'narr_look_candle',
+      { name: 'Box of matches', rect: [890, 350, 46, 28], at: [905, 650], face: 'n', when: () => F().ch < 5 && !F().matchesTaken, look: 'narr_look_candle',
         take: async () => {
           if (F().matchesTaken) return say('alan_fail_take');
           F().matchesTaken = true;
@@ -750,7 +754,7 @@
       { name: 'Bottles of ginjinha', rect: [960, 100, 320, 260], at: [1150, 660], face: 'n', look: 'narr_look_bottles',
         take: () => say(F().ch < 5 ? 'alan_take_bottle' : 'alan_fail_take'), items: { coins: () => S.buyGinja() } },
       { name: 'Bar', rect: [880, 362, 400, 220], at: [1150, 660], face: 'n', look: 'narr_look_bottles', items: { coins: () => S.buyGinja(), any: 'alan_fail_03' } },
-      { name: 'Empty glass', rect: [1066, 362, 42, 36], at: [1080, 660], face: 'n', when: () => S.glassOnBar(), look: 'alan_look_glass',
+      { name: 'Empty glass', rect: [1066, 342, 42, 36], at: [1080, 660], face: 'n', when: () => S.glassOnBar(), look: 'alan_look_glass',
         take: async () => { give('glass'); await say('alan_take_glass'); } },
     ],
     async enter() {
@@ -1061,6 +1065,7 @@
   };
   // a matchbox with a sailing ship on the lid, at the near end of the bar
   S.drawMatches = function (g, x, y) {
+    const im = window.Engine.IMG['lay:prop_matches']; if (im) return g.drawImage(im, x - 17, y + 1 - im.height / 2, im.width / 2, im.height / 2); // the painted one; below, what stands in if it's missing
     g.save(); g.translate(x, y);
     g.fillStyle = 'rgba(0,0,0,0.4)'; g.beginPath(); g.ellipse(1, 2.5, 15, 3.2, 0, 0, 7); g.fill();
     // side with the striking strip, then the blue lid with its little sailing ship
@@ -1089,6 +1094,7 @@
   S.GLASS_FLOOR = [940, 642]; // on the boards just in front of Amália (she stands at 1000, 618)
   // a small ginjinha glass left on the bar, with a red dreg and a highlight
   S.drawGlass = function (g, x, y) {
+    const im = window.Engine.IMG['lay:prop_glass']; if (im) return g.drawImage(im, x - 10, y + 1 - im.height / 2, im.width / 2, im.height / 2);
     g.save(); g.translate(x, y);
     g.fillStyle = 'rgba(0,0,0,0.35)'; g.beginPath(); g.ellipse(0, 1, 9, 2.5, 0, 0, 7); g.fill();
     g.fillStyle = 'rgba(220,230,235,0.28)'; g.strokeStyle = 'rgba(255,245,230,0.75)'; g.lineWidth = 1.1;

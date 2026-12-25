@@ -2371,3 +2371,6 @@ the Sea, one glimpse only, no line gives it a voice; the Sea is never funny.
 173. **Deployed: the engine syncs of entries 171 and 172** (2026-12-24, the user: "Sure", to deploying it). A clean export of the branch at `58d2c68b`;
    `play.mjs` on it: won, 132 steps, no errors; smoke prologue, lobby, tue, dinner, bar, vasco. New for the player: only chest and head breathe, clicks during a line
    are kept, larger text in documents, phone buttons. Netlify `6b2d9f1234302d9d6b084fe4`. Live: all code byte-equal, `/.env` 404, live smoke on three scenes (the prologue failed once, on the first load after the upload, then passed twice). Story, rooms and art unchanged.
+
+174. **Engine sync from Game I: no pale line round the hair** (2026-12-25; Game I's log 149; not deployed). `lightSprite` in `js/engine/lights.js` makes a figure's
+   soft edge solid while the room's light goes on, then gives its softness back. Checked: validator 0 errors, unit 72/72, smoke prologue and dinner.

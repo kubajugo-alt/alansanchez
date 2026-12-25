@@ -28,6 +28,8 @@ in `docs/animation_handoff.md`. After phase A visit EVERY row on purpose (state 
 | 19 | 142, 143 | Moving water (quay, boat, washhouse, map), fog by depth, gulls, pigeons that walk and fly up, with sounds | Birds BEHIND clock, lamps, masts, ropes, trees, roofs, laundry, columns, window bars; pigeons against Alan and people; dark slots or halos in the fog; water smeared over boats or stone; frame rate on the quay and the boat; `?life=0` for comparison |
 | 20 | 146, 147 | Zé's cabin: the clothes on the floor with the conversation, then a painting and its own sound on each of five slaps (not live yet) | Every cut exactly on its slap; sounds clear of the voices; skipped whole in Discreet |
 | 21 | 148 | The quay heard everything: new lines for Celeste, Rosa and both menders (not live yet) | New lines after the scene, old ones in Discreet; Rosa's two openings; mouths moving |
+| 22 | 149 | Clean edges on every figure; views through all doors; electric kettle; painted matches, glass, sheets; Graça stairs to scale; fog in the museum arch (not live yet) | Pale lines round hair with Effects Full and Light, lantern scenes; doors standing open, day and night; Alan on the stairs, rail in front of him; matches and glass clickable |
+| 23 | 150 | The map: every unlocked place stays open until the quay (Chapter IV), then one way only: quay, boat, shop and tavern, Carmo (not live yet) | Late visits to finished places in Chapters III and IV: lines that no longer fit, people who should not be there; no way off the path after the quay |
 
 Then go through the 51 findings of the last register (`2026-12-23b_drowned-bell/defects.json`), keep their IDs and set each to `open`, `fixed` or `regressed` in the new one, with the evidence.
 

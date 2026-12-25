@@ -29,12 +29,12 @@
       jamb: 91, at: [[225, 560], [134, 536]], inside: [-60, 528] }],
     street: [
       { id: 'shop', to: ['shop'], hinge: [266, 332, 549], free: [206, 330, 553], swing: 1, open: 1.3, vp: [640, 330],
-        clip: [[206, 330], [266, 332], [266, 549], [206, 553]], view: () => 'door_shop', at: [[238, 586]], inside: [237, 556] },
+        clip: [[206, 330], [266, 332], [266, 549], [206, 553]], view: () => S.streetNight() ? 'door_shop_night' : 'door_shop', at: [[238, 586]], inside: [237, 556] },
       { id: 'tavern', to: ['tavern'], hinge: [1120, 323, 548], free: [1033, 331, 543], swing: 1, open: 1.3, vp: [640, 330],
-        clip: [[1033, 331], [1120, 323], [1120, 548], [1033, 543]], view: () => 'door_tavern', at: [[1078, 600]], inside: [1077, 549] },
+        clip: [[1033, 331], [1120, 323], [1120, 548], [1033, 543]], view: () => S.streetNight() ? 'door_tavern_night' : 'door_tavern', at: [[1078, 600]], inside: [1077, 549] },
     ],
     ferreira: [{ id: 'baixa', to: ['map'], hinge: [1216, 175, 573], free: [1070, 175, 573], swing: 1, open: 1.3, vp: [640, 320],
-      clip: [[1070, 175], [1216, 175], [1216, 573], [1070, 573]], view: () => 'door_street_night', at: [[1140, 622]], inside: [1143, 580] }],
+      clip: [[1070, 175], [1216, 175], [1216, 573], [1070, 573]], view: () => 'door_baixa', at: [[1140, 622]], inside: [1143, 580] }],
     se_museum: [{ id: 'reserve', to: ['se_store'], hinge: [1037, 229, 470], free: [953, 242, 474], swing: 1, open: 1.3, vp: [600, 380],
       clip: [[953, 242], [1037, 229], [1037, 452], [1016, 452], [1016, 440], [953, 437]], view: () => 'door_reserve' }],
     se_store: [{ id: 'museum', to: ['se_museum'], hinge: [63, 145, 452], free: [131, 145, 445], swing: 1, open: 1.3, vp: [640, 330],
@@ -56,7 +56,7 @@
       { id: 'ofelia', to: [], hinge: [1000, 160, 449], free: [861, 161, 449], swing: 1, open: 1.3, vp: [640, 380],
         clip: [[861, 161], [1000, 160], [999, 449], [861, 449]], view: () => 'door_ofelia', inside: [912, 441] }],
   };
-  const VIEWS = { shop: ['door_street', 'door_street_night'], police: ['door_corridor'], street: ['door_shop', 'door_tavern'], ferreira: ['door_street_night'], se_museum: ['door_reserve'], se_store: ['door_museum'], boat: ['door_below'],
+  const VIEWS = { shop: ['door_street', 'door_street_night'], police: ['door_corridor'], street: ['door_shop', 'door_tavern', 'door_shop_night', 'door_tavern_night'], ferreira: ['door_baixa'], se_museum: ['door_reserve'], se_store: ['door_museum'], boat: ['door_below'],
     bastos_out: ['door_bstair'], bastos_stair: ['door_graca'], bastos_landing: ['door_bastos', 'door_ofelia'] };
   // listed as layers that never show, so the pictures load with their room
   for (const r in VIEWS) { const R = ROOMS[r]; if (R) { R.layers = (R.layers || []).slice(); for (const img of VIEWS[r]) R.layers.push({ img, x: 0, y: 0, k: 0.5, when: () => false }); } }

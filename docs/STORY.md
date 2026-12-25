@@ -241,7 +241,9 @@ Fourteen rooms in the v2 plan, nine of them existing; the build has nineteen (th
 
 **The outsides** come between the map and the room the first time a place is visited in each light (`S.OUT`); after that the pin goes straight in, and leaving always goes to the map. Nothing in them is needed to finish the game.
 
-**Map unlocks:** police after the answering machine (until Ch. II ends); the Sé after Inês's plan; the tavern door on the street after the register is read; lavadouro after the drawer is opened; ferreira once Teixeira has brought the key (shown as "Waiting for the key" until then); convent after Ch. II; the Sé again after decoding, and antiques after the choice to go to the Chiado; cais after the genealogy page; the Carmo at midnight after the ledger is found, Rui called and Amália seen; the Alfama closes then, so that only the Carmo is left before the finale. Rooms whose story is finished stay visitable with closing lines. The Sé is one pin (the museum): the cloister and the casting pit are through it, and the stair up the tower is in the cloister; coming down from the tower ends in the cloister, by the pit.
+**Map rule:** a place Alan has unlocked stays open, finished or not, until he comes to the quay in Chapter IV. From there it is evening and there is one way only: the quay, the boat, then the shop and the tavern, and the Carmo. (Once Alan has the tongue, Lacerda's shop has its door shut; in Chapter IV Rui is not at his desk and Inês stays in the shop.)
+
+**Map unlocks:** police after the answering machine; the Sé after Inês's plan; the tavern door on the street after the register is read; lavadouro after the drawer is opened; ferreira once Teixeira has brought the key (shown as "Waiting for the key" until then); convent after Ch. II; the Sé again after decoding, and antiques after the choice to go to the Chiado; cais after the genealogy page; the Carmo at midnight after the ledger is found, Rui called and Amália seen; the Alfama closes then, so that only the Carmo is left before the finale. Rooms whose story is finished stay visitable with closing lines. The Sé is one pin (the museum): the cloister and the casting pit are through it, and the stair up the tower is in the cloister; coming down from the tower ends in the cloister, by the pit.
 
 ## Structure
 
@@ -531,7 +533,7 @@ Police tape, shutters down. Teixeira's key is used on arrival: **alan_ferreira_s
 
 **Free pickup:** the key board by the door has a hook tagged "Antig. L., vitrine (dup.)". Take the vitrine key. **alan_spare**: "Ferreira kept spares of everyone's locks. A clockmaker's revenge."
 
-The workshop leaves the map once the clock has run, the book has been read, and the card and the spare key are taken.
+The workshop stays on the map afterwards, as every place does (see the map rule).
 
 ### II.3a Rui's Diário
 
