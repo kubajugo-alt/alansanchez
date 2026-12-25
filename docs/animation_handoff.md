@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs `f061a04e` (Netlify `6b2e88c57706365e0c64d6c9`, entry 165; before that entry 154;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-176; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-177; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2707,6 +2707,11 @@ times in 9 s, a steady noise under the narrator. Now `"scoop":17` (the hands bre
    you dare!" (`phone_hard_9`, new words, one take). `still_cop_push` repainted with Alan's locked face, `still_cop_dare` new (Teixeira
    surprised, his locked face); `still_cop_bliss`, `still_cop_effort` and `alan_hard_12` are gone from the game. The painted faces had
    drifted (Teixeira towards animation, Alan away from his own): each head was repainted against its face sheet.
+
+177. **Deployed: Netlify `6b2f0294893a1d92171b89d3`** (2026-12-25), from commit `cb70c3ac`, a clean export: logs 165-176 (Zé's and Teixeira's
+   scenes over paintings, the repairs PLA-001, 002, 005 and VOI-001). The first two uploads failed at Netlify (500, 503), the third went
+   through. Before: full playthrough 201/201 on the version just before log 175's last pictures, smokes on the export. After: 323 live
+   files compared, 0 different; `/.env` 404; live smokes `visitcop2`, `romance`, `start` pass.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
