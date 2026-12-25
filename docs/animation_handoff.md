@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-145; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-146; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2412,6 +2412,16 @@ tide clock proposal (37/38): `docs/amendments_lines_2026-12-24.md` (nothing reco
 
 Checked: films of each scene, validator 0 errors, unit 72/72 in both games, smoke street, celeste, sepit, guitar.
 A full playthrough was still running when this was written.
+
+### 146. The clothes on the cabin floor (2026-12-25, not deployed)
+
+The user's new comic beat in Zé's cabin: one painting of the two men's clothes on the boards while we hear Zé thank Alan for
+saving his life with a spanking. `S.romance` (`ch4.js`), between the kiss and the bunk; Discreet skips it with the rest.
+- New painting `art/stills/still_ze_clothes.jpg` (Canva, from the bunk painting and the sprites' clothes; jacket and T-shirt
+  hang off the bunk, as in the next painting). 16 lines `ze_slap_*`, `alan_slap_*`, two of them the user's own words.
+- Hard slaps, no laughing (the user's note): five different sounds `cabin_smack_a` to `_e` (a recorded crack with a palm and a
+  light thud laid under it, `rate` fixed) and Alan's cries `v_alan_ow`, `v_alan_ouch`, `v_alan_howl`.
+- Checked: the words by speech recognition, validator 0 errors, unit 72/72, the scene recorded in real time with its sound.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

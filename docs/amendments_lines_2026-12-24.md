@@ -179,3 +179,32 @@ The button shows the gist; Alan still says the whole line.
 | Listen. | It suits you. Upstairs you're the curator. Down here you're just a man who's in love with a hole in the ground. I mean that kindly. |
 | Break it. | Let's make some noise, then. Archaeologically. |
 | Suggest the stairs. | Quiet's nice. Shall we go back up? |
+
+## New: the clothes on the floor (Zé's cabin): approved, recorded and in the game
+
+It comes between the kiss and the painting of the two of them in the bunk. We see only the clothes on the boards; everything else is heard. Not shown in Discreet mode.
+
+| | |
+|---|---|
+| Zé | [low, amused] You saved my life, bookseller. A man should get something for that. |
+| Alan | [nervous] A card would be fine. Or a fish. People give fish. |
+| Zé | Over here. |
+| Alan | [scandalised, whispering] Over your— Zé, I'm thirty-seven. I'm an antiquarian. |
+| Zé | [gruff] And you never do as you're told. [beat] Want your jacket? |
+| Alan | [a pause, very small] ...I didn't say that. |
+| Zé | [satisfied] No. You didn't. |
+| Zé | [low, commanding, amused] Daddy Zé will teach you some discipline. *(the user's line)* |
+| *sound* | *one hard slap* |
+| Alan | [cries out] Ow! What was that for? |
+| Zé | The tile. |
+| *sound* | *a hard slap* |
+| Alan | [through gritted teeth] Ah! And that one? |
+| Zé | My boat. You moved my boat. |
+| *sound* | *two hard slaps, a cry after each* |
+| Alan | [trying for dignity] I did say I bruise easily. |
+| Zé | [amused] I heard you. |
+| Alan | [a beat, casually] ...I also broke your bench. A little. |
+| *sound* | *the hardest slap, and a howl* |
+| Alan | [pained, very polite] Ouch... Thank you, sir. *(the user's line)* |
+
+Then the bunk painting, as now: "The bunk complained, and the boat rocked, and nobody was counting."
