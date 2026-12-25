@@ -268,16 +268,16 @@
     await G.showStill(HARD[0], async () => {
       await G.fade(false); await T(300);
       await off('phone_hard_1', 'alan_hard_1'); await T(250);
-      await shot('floor', 1, 1.06, [0.55, 0.5], [0.56, 0.42]); sfx('floor_creak', 0.35); sfx('v_cop_gasp', 0.3); await T(500); await off('phone_hard_2'); await T(350);
+      await shot('floor', 1, 1.06, [0.45, 0.5], [0.44, 0.42]); sfx('floor_creak', 0.35); sfx('v_cop_gasp', 0.3); await T(500); await off('phone_hard_2'); await T(350);
       await shot('serve', 1, 1.06, [0.5, 0.45], [0.46, 0.4]); sfx('key_jingle', 0.3); await T(300); await off('alan_hard_2'); await T(300);
       await shot('salute', 1, 1.06, [0.5, 0.5], [0.52, 0.42]); await off('phone_hard_3', 'alan_hard_3'); await T(400);
-      await shot('train', 1, 1.05, [0.5, 0.45], [0.5, 0.4]); sfx('v_alan_mmm', 0.35); await T(700); await off('alan_hard_4', 'phone_hard_4'); await T(300);
+      await shot('train', 1, 1.05, [0.5, 0.45], [0.5, 0.4], 15); sfx('v_alan_mmm', 0.35); await T(700); await off('alan_hard_4', 'phone_hard_4'); await T(300);
       await shot('cuffs', 1, 1.07, [0.5, 0.45], [0.55, 0.42]); sfx('keys_ring', 0.35); await T(350); await off('alan_hard_5'); await T(350);
       await shot('key', 1, 1.05, [0.48, 0.5], [0.45, 0.5], 13); sfx('key_jingle', 0.3); await T(250); await off('alan_hard_6', 'phone_hard_5'); await T(250);
       await shot('cap', 1, 1.06, [0.45, 0.42], [0.42, 0.36], 14); sfx('cloth_shirt', 0.3); await T(200); await off('alan_hard_7', 'phone_hard_6', 'alan_hard_8'); await T(150);
       await shot('wrist', 1, 1.07, [0.5, 0.5], [0.45, 0.45]); sfx('handcuff_click', 0.8); await T(700); await off('phone_hard_7', 'alan_hard_9'); await T(350);
-      await shot('bed', 1, 1.12, [0.55, 0.5], [0.42, 0.42], 16); sfx('bed_creak', 0.35); await T(700); await off('alan_hard_10', 'phone_hard_8', 'alan_hard_11'); await T(450);
-      await shot('bliss', 1, 1.07, [0.55, 0.45], [0.6, 0.4], 12); await off('phone_hard_9', 'alan_hard_12'); sfx('v_alan_chuckle', 0.4); await T(1500);
+      await shot('bed', 1, 1.12, [0.55, 0.5], [0.42, 0.42], 19); sfx('bed_creak', 0.35); await T(700); await off('alan_hard_10', 'phone_hard_8', 'alan_hard_11'); await T(450);
+      await shot('bliss', 1, 1.07, [0.55, 0.45], [0.6, 0.4], 14); await off('phone_hard_9', 'alan_hard_12'); sfx('v_alan_chuckle', 0.4); await T(1500);
     }, { zoom: [1, 1.05], pan: [[0.5, 0.45], [0.45, 0.42]], dur: 11, keep: true });
   };
   // only the second half, for ?scene=visitcop2

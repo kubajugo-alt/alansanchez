@@ -1,0 +1,20 @@
+# Units outside the item table: python3 extra_rows.py <snaps3 dir> <out extra.csv> : places on the map by phase (from detours.mjs), puzzles, menu, keys, saves, scenes, devices. Verdicts are set by hand from the checks named in "basis".
+import csv, glob, json, os, sys
+R = []; r = lambda u, p, h, c, b, v, f='': R.append([u, p, h, c, b, v, f])
+for f in sorted(glob.glob(sys.argv[1] + '/*.json')):
+    s = json.load(open(f)); n, _, way = s['step'].partition(' ')
+    r(f"way: {way or 'where he stands'}", s['room'], f'detours.mjs from step {n}', f'step {n}', 'automated', 'ok')
+P = [
+ ('desk key in the sugar tin', 'I shop', 'ok', ''), ("Pessoa on the ledger (the lamp)", 'I shop', 'ok', ''), ('charm Teixeira, draw the tile', 'I police', 'ok', ''), ('six exhibits at the Sé', 'I se_museum', 'ok', ''),
+ ('three questions, the shirt, the lanyard', 'I se_cloister', 'defect PLA-005', 'PLA-005'), ('throwing the key (timed)', 'I se_cloister', 'ok', ''), ('Rui\'s salted drawer', 'II police', 'defect PLA-015', 'PLA-015'), ("Ferreira's matches", 'II ferreira', 'ok', ''),
+ ('clock lock 0312', 'II ferreira', 'defect PLA-016', 'PLA-016'), ('tide table on the notebook', 'II bag', 'defect PLA-014', 'PLA-014'), ("Ofélia's letter box and shell", 'II bastos_landing', 'ok', ''), ("Bastos's shelf, seven pairs", 'II bastos', 'ok', ''), ("Bastos's reel", 'II bastos', 'ok', ''),
+ ('holy water and the stone', 'III convent', 'ok', ''), ('cipher wheel, 7', 'III convent', 'ok', ''), ('the four bells and the founders\' order', 'III se_tower', 'ok', ''), ("Lacerda's case: sketch, Abílio, the twin, the swap", 'III antiques', 'defect PLA-003', 'PLA-003'), ('proof for Zé', 'IV cais', 'ok', ''),
+ ('tile in the cabin', 'IV cabin', 'ok', ''), ('Pessoa and the sardine', 'V shop', 'ok', ''), ('the calls, in order', 'V shop', 'ok', ''), ('the way down', 'V passages', 'ok', ''), ('ropes, lantern, blood', 'V cistern', 'ok', ''), ('the four strokes, last to first (timed)', 'V cistern', 'ok', '')]
+for u, p, v, f in P: r('puzzle: ' + u, p, 'walkthrough and wrong actions of the table', '', 'automated', v, f)
+for o in ['S-C-B (right)', 'S-C-F', 'S-B', 'S-F', 'C', 'B', 'F']: r('strokes in the order ' + o, 'cistern', 'rite.mjs from step 192', '', 'automated', 'ok')
+for u, v, f in [('Music', 'ok', ''), ('Voices', 'ok', ''), ('Save', 'ok', ''), ('Load', 'ok', ''), ('Save to file', 'ok', ''), ('Load from file', 'ok', ''), ('Text size', 'ok', ''), ('Motion', 'ok', ''), ('Visual effects', 'ok', ''), ('Content', 'ok', '')]: r('menu: ' + u, 'menu', 'saves.mjs, screens.mjs', '', 'automated', v, f)
+for u, v, f in [('Tab, Enter, L in a room', 'ok', ''), ('Tab to the menu', 'defect PLA-010', 'PLA-010'), ('I and arrows in the bag', 'ok', ''), ('N notebook', 'ok', ''), ('1 to 9 in a choice', 'ok', ''), ('Space or Escape skips a line', 'ok', ''), ('Escape closes a document', 'ok', ''), ('Escape lets go of an item', 'ok', ''), ('Escape closes the menu', 'defect TDB-039', 'TDB-039'), ('keys on the clock lock', 'defect PLA-016', 'PLA-016'), ('keys on the cipher wheel', 'ok', '')]: r('key: ' + u, 'all', 'keys_only.mjs, keys_lock_route.mjs', '', 'automated', v, f)
+for u, v, f in [('storage blocked', 'ok', ''), ('storage full', 'ok', ''), ('old version of the save', 'ok', ''), ('newer version of the save', 'ok', ''), ('damaged autosave', 'defect PLA-013', 'PLA-013'), ('damaged file', 'ok', ''), ('two tabs', 'ok', ''), ('New Game over a save', 'defect TDB-036', 'TDB-036'), ('preview link and the save', 'defect PLA-007', 'PLA-007'), ('click before the title is ready', 'defect PLA-006', 'PLA-006'), ('end of Chapter III, before the card', 'defect PLA-001', 'PLA-001'), ('end of Chapter III, under the card', 'defect PLA-002', 'PLA-002'), ('Lacerda away', 'defect PLA-004', 'PLA-004')]: r('save: ' + u, 'saves', 'saves.mjs, resume_play.mjs, preview_save.mjs', '', 'automated', v, f)
+extra = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'late_rows.csv')
+if os.path.exists(extra): R += [x for x in csv.reader(open(extra)) if x]
+csv.writer(open(sys.argv[2], 'w', newline='')).writerows(R); print(len(R), 'rows')

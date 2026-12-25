@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs `f061a04e` (Netlify `6b2e88c57706365e0c64d6c9`, entry 165; before that entry 154;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-173; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-174; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2692,6 +2692,11 @@ times in 9 s, a steady noise under the narrator. Now `"scoop":17` (the hands bre
    reworded and recorded again (the key was in the hat all along). `narr_cuff` is no longer used. Checks: the whole visit filmed
    with sound (437 s, no page errors, every new line over its own picture, no caption over a face), validator 0 errors, units 72/72,
    smokes `visitcop` and `visitcop2`.
+
+174. **Teixeira: four lines changed and one painting flipped** (2026-12-25; on the branch, not live). The user's words: `alan_hard_4`,
+   `phone_hard_4` (out of breath), `phone_hard_8` ("PLEASE, be gentle!"), `phone_hard_9`. One take each; `phone_hard_4` came back saying the
+   line three times and was cut after the first. `still_cop_floor` mirrored, its slow pan too; the paintings under the longer lines
+   move for longer (`train` 15 s, `bed` 19 s, `bliss` 14 s). Validator 0 errors, units 72/72; the second half is being filmed again to check it by eye and ear.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

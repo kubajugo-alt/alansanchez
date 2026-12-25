@@ -1,0 +1,22 @@
+{
+ "PLA-009": [
+  "^convent(_night)?\\|Ruined arches \u00b7 look"
+ ],
+ "PLA-021": [
+  "^shop\\|Bookshelves \u00b7 look$"
+ ],
+ "PLA-015": [
+  "^police\\|Coffee machine \u00b7 item \u00b7 coins$"
+ ],
+ "PLA-003": [
+  "^antiques\\|Display case \u00b7 item \u00b7 twin$"
+ ],
+ "PLA-012": [
+  "\\|(ines|vasco) \u00b7 item \u00b7 brotherhood_charter$",
+  "\\|(ines|vasco|abilio) \u00b7 item \u00b7 sanches_fragment$",
+  "\\|(tomas|celeste) \u00b7 item \u00b7 tongue$",
+  "\\|ines \u00b7 item \u00b7 (tidecard|file55)$",
+  "\\|amalia \u00b7 item \u00b7 (sino_sheet|ledger)$",
+  "\\|npc_guitar \u00b7 item \u00b7 lyrics_sheet$"
+ ]
+}

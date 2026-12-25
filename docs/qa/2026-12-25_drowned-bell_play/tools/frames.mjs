@@ -1,0 +1,10 @@
+// Frame times and room changes: node frames.mjs <snaps dir> [effects full|light] : in every room, 5 s standing and one walk across, the time between frames (median, 95th, worst), JS heap; and how long each door takes. No GPU here: compare rooms, not devices.
+import fs from 'fs'; import { launch, open, settle, act, load, targets } from './lib.mjs';
+const [dir, fx = 'full'] = process.argv.slice(2), b = await launch(), done = new Set();
+const files = fs.readdirSync(dir).filter(f => /^\d+\.json$/.test(f)).sort();
+for (const f of files) { const s = JSON.parse(fs.readFileSync(dir + '/' + f)); const key = s.room + (JSON.parse(s.state).flags.ch >= 5 ? '_night' : ''); if (s.room === 'map' || done.has(key)) continue; done.add(key);
+  const p = await open(b, { save: s.state, fast: false, init: `localStorage.setItem('drowned-bell-effects','${fx}')` }); await settle(p, { other: 'stop', timeout: 30000 }); await p.waitForTimeout(1500);
+  const q = await p.evaluate(async () => { const run = ms => new Promise(r => { const d = []; let l = performance.now(), t0 = l; const st = t => { const n = performance.now(); d.push(n - l); l = n; n - t0 < ms ? requestAnimationFrame(st) : r(d); }; requestAnimationFrame(st); }); const A = (await run(4000)).sort((a, z) => a - z); const pl = Game.player, x = pl.x > 640 ? pl.x - 300 : pl.x + 300; pl.walkTo(x, pl.y); const B = (await run(2500)).sort((a, z) => a - z); const m = (d, k) => Math.round(d[Math.min(d.length - 1, Math.floor(d.length * k))]); return { stand: [m(A, 0.5), m(A, 0.95), m(A, 1)], walk: [m(B, 0.5), m(B, 0.95), m(B, 1)], heap: Math.round(performance.memory.usedJSHeapSize / 1e6), fx: document.body.className }; });
+  let door = ''; const e = (await targets(p)).hot.find(h => h.exit); if (e) { const t0 = Date.now(); await act(p, e.n, 'exit', null, { other: 'last', timeout: 40000, skip: true }); door = `${e.n} -> ${await p.evaluate(() => Game.room.id)} ${Date.now() - t0} ms (with the walk)`; }
+  console.log(key.padEnd(22), 'standing', q.stand.join('/'), 'walking', q.walk.join('/'), 'ms; heap', q.heap, 'MB;', door, '; load', load(), p.errs.length ? p.errs : ''); await p.context().close(); }
+await b.close();

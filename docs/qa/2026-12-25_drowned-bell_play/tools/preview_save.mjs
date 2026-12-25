@@ -1,0 +1,6 @@
+// Does a preview link touch the player's save? BASE=<url> node preview_save.mjs <scene> : run from the folder that holds snaps/
+import { launch, open, settle, snap, st } from './lib.mjs';
+const b = await launch(), p = await open(b, { save: snap('snaps', 155).state, manual: snap('snaps', 60).state, cont: false, fast: true, query: '?scene=' + process.argv[2] }); await p.waitForSelector('#title.ready');
+const has = () => p.evaluate(() => ['drowned-bell-save-v3', 'drowned-bell-save-v3-manual'].map(k => (localStorage.getItem(k) || 'NONE').slice(0, 24)));
+console.log('before', await has()); if (!(await st(p)).room) await p.click('#btn-new', { timeout: 3000 }).catch(() => {});
+for (let i = 0; i < 26; i++) { const s = await settle(p, { timeout: 10000, other: 'last', skip: true }); const h = await has(); console.log(i, s.room, s.busy, s.modal.join(), h[0], await p.evaluate(() => Object.keys(Game.flags).filter(k => /struck|won|dawn/.test(k)).join())); if (s.modal.includes('ending')) { await p.waitForTimeout(4000); console.log('4 s later', await has()); break; } if (s.modal.includes('ending') || h[0] === 'NONE') break; if (s.modal.includes('death')) await p.click('#btn-retry'); } await b.close();

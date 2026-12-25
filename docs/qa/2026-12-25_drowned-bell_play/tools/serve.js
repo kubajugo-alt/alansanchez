@@ -1,0 +1,6 @@
+// Usage: node serve.js <folder> <port> : static server with byte ranges, 127.0.0.1 only (phases B and C, local copy)
+const http=require('http'),fs=require('fs'),path=require('path');const [,,root,port]=process.argv;
+const T={'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.m4a':'audio/mp4','.mp3':'audio/mpeg','.mp4':'video/mp4','.webm':'video/webm','.woff2':'font/woff2','.webmanifest':'application/manifest+json'};
+http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';const f=path.join(root,path.normalize(p));if(!f.startsWith(path.resolve(root))){r.writeHead(403);return r.end()}
+ fs.stat(f,(e,s)=>{if(e||!s.isFile()){r.writeHead(404);return r.end('no')}const h={'Content-Type':T[path.extname(f)]||'application/octet-stream','Accept-Ranges':'bytes','Cache-Control':'no-cache'};const m=/bytes=(\d*)-(\d*)/.exec(q.headers.range||'');
+ if(m){const a=m[1]?+m[1]:s.size-m[2],b=m[1]&&m[2]?+m[2]:s.size-1;h['Content-Range']=`bytes ${a}-${b}/${s.size}`;h['Content-Length']=b-a+1;r.writeHead(206,h);fs.createReadStream(f,{start:a,end:b}).pipe(r)}else{h['Content-Length']=s.size;r.writeHead(200,h);q.method==='HEAD'?r.end():fs.createReadStream(f).pipe(r)}})}).listen(+port,'127.0.0.1');
