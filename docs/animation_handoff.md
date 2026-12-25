@@ -2502,6 +2502,14 @@ At the user's word ("start with the clothes on the floor, then follow to other p
 - Checked: validator 0 errors, unit 72/72 in both games, `map_rule.mjs`, `input_ui.mjs`, `tips.mjs`, `touch_press.mjs`; the bench, the wheel, the bag and the title photographed on desktop
   and phone, both new pit pictures in the room; the full playthrough on the release is in entry 154.
 
+### 154. Lacerda's shop repainted (25 December 2026; branch `lacerda-repaint`, waiting for the user's yes, not live)
+
+- The user: too much about clocks (that is Ferreira), goods far too big. Same layout, same furniture; saints, ship pictures, a chart, a votive lantern, tiles, porcelain, silver, instruments, books. Then: "too much empty space around the music box" (a shelf added, small antiques round it) and the grandfather clock back, "a bit too big" (now about 2.2 m; it was about 2.9 m).
+- Scale: 175 px per metre at the back wall, from the room's own scale (Alan 1.80 m).
+- `antiques.jpg`, `antiques_out.jpg` (1x and 2x), `antiques_depth.png`, layers `antiques_case` (empty case), `antiques_pendulum`, `door_antiques_in`, `out_barometer` (now hung on a wood mount). No longer drawn: `antiques_clock`, `antiques_weights`, `antiques_case_tongue`, `antiques_photo`.
+- `ch3.js`: the wall clocks' moving hands are gone; the four tagged clocks are painted at the times on their tags (F 03:12, B 13:28, C 06:01, J.C. 18:23). The grandfather clock goes: painted at 16:40, pendulum layer and second hand in code. Hotspots: Pictures, Tagged clocks, Grandfather clock, Ship's bell, Curios, Photograph.
+- Checked by posed pictures in the browser (Alan at every spot, Lacerda at the counter, by the case and winding the box, case full and empty, hotspot outlines, outside) and a 30 fps recording of the pendulum. The scenes were not played through. `narr_look_antiques` and `narr_look_clocks` still speak of a hundred clocks and dozens of clocks: new wording is for the user.
+
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
 Much of this is out of date (Alan's and Inês's walks, the phases, the deploy steps' test scripts). Kept for the
