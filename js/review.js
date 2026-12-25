@@ -28,7 +28,7 @@
   ];
   // full-screen paintings of Alan with someone (they fade in and out over the scene; no feet to line up)
   const COMBINED_STILLS = [
-    { scene: 'visitcop', label: 'Bedroom visit: Teixeira', stills: ['still_cop_shelf', 'still_cop_bed', 'still_cop_cuffed', 'still_cop_smoke'] },
+    { scene: 'visitcop', label: 'Bedroom visit: Teixeira', stills: ['still_cop_shelf', 'still_cop_wall', 'still_cop_floor', 'still_cop_serve', 'still_cop_salute', 'still_cop_train', 'still_cop_cuffs', 'still_cop_key', 'still_cop_cap', 'still_cop_wrist', 'still_cop_bed', 'still_cop_bliss', 'still_cop_cuffed', 'still_cop_smoke'] },
     { scene: 'visitguitar', label: 'Bedroom visit: Duarte', stills: ['still_guitar_bed'] },
     { scene: 'romance', label: 'Ch. IV cabin: Zé', stills: ['still_ze_kiss', 'still_ze_clothes', 'still_ze_cut_lantern', 'still_ze_cut_table', 'still_ze_cut_rings', 'still_ze_cut_women', 'still_ze_cut_gulls', 'still_ze_big', 'still_ze_proud', 'still_ze_mean', 'still_ze_look', 'still_ze_yes', 'still_ze_hold', 'still_ze_bunk'] },
     { scene: 'sepitgame', label: 'Sé pit: Vasco', stills: ['still_se_pit', 'still_se_kiss'] },

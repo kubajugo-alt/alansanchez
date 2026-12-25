@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs `f061a04e` (Netlify `6b2e88c57706365e0c64d6c9`, entry 165; before that entry 154;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-172; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-173; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2683,6 +2683,15 @@ times in 9 s, a steady noise under the narrator. Now `"scoop":17` (the hands bre
      Checked: validator 0 errors, units 72/72, the whole scene filmed with sound (295 s, 47 lines, no errors) and looked through.
      Tools for the repaint of all the paintings: a sheet of each character's head made from the game's own sprites, one reference per
      person in the picture, then the original's light laid back over the result (local mean and contrast in Lab).
+
+173. **Teixeira, "the hard way": eleven paintings with 21 new lines** (2026-12-25; on the branch, not live). The user chose and
+   ordered the paintings and wrote the lines on a review page; the wording was tidied and approved ("Record Teixeira"). After
+   `alan_cuff_2` ("the hard way. Wrists.") the scene goes straight into the paintings, no click: `copHard()` and `HARD` in
+   `js/story/visits.js`, called by `S.visitCop` and `S.copSecondOnly`. Stills `still_cop_wall/floor/serve/salute/train/cuffs/key/
+   cap/wrist/bed/bliss` (`still_cop_bed` replaced). Lines `phone_hard_1..9`, `alan_hard_1..12`; `phone_key_1` and `alan_key_1`
+   reworded and recorded again (the key was in the hat all along). `narr_cuff` is no longer used. Checks: the whole visit filmed
+   with sound (437 s, no page errors, every new line over its own picture, no caption over a face), validator 0 errors, units 72/72,
+   smokes `visitcop` and `visitcop2`.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

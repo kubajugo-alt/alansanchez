@@ -252,15 +252,39 @@
       S.copMark('spin'); { const r = S.copRun('up'); closeUp(335, 244); await r; }
       await cues([[0, 'keys_ring', 0.3], [900, 'key_jingle', 0.22], [1750, 'key_jingle', 0.14], [2650, 'handcuff_click', 0.35], [3050, () => {}]]);
       await say('phone_cuff_1');
-      wide(); await say('alan_cuff_2'); // dangling them in front of his face
-      sfx('handcuff_click', 0.8);
+      hardArt(); wide(); await say('alan_cuff_2'); // dangling them in front of his face
     } catch (e) { S.copLife(false); throw e; }
+  };
+  // the hard way, in paintings: from "Wrists." to the officer cuffed to the headboard with the key in the band of his cap (Alan
+  // finds it there: alan_key_1). The user's own choice, order and words; the handcuffs close on the picture where they go on
+  const HARD = ['wall', 'floor', 'serve', 'salute', 'train', 'cuffs', 'key', 'cap', 'wrist', 'bed', 'bliss'].map(n => 'still_cop_' + n);
+  const hardArt = () => { const E = window.Engine; if (E.want && !window.FAST) HARD.flatMap(E.stillKeys).reverse().forEach(k => E.want(k, true)); };
+  const copHard = async () => {
+    const E = window.Engine; hardArt();
+    await G.fade(true);
+    if (E.ensure && !window.FAST) await E.ensure(E.stillKeys(HARD[0]));
+    const off = async (...ids) => { for (const id of ids) { await G.say(id, { offscreen: true }); await T(180); } };
+    const shot = async (name, z0, z1, a, b, dur = 11) => { G.stillTo('still_cop_' + name, { cross: true, rate: 1000, dur, zoom: [z0, z1], pan: [a, b] }); await T(350); };
+    await G.showStill(HARD[0], async () => {
+      await G.fade(false); await T(300);
+      await off('phone_hard_1', 'alan_hard_1'); await T(250);
+      await shot('floor', 1, 1.06, [0.55, 0.5], [0.56, 0.42]); sfx('floor_creak', 0.35); sfx('v_cop_gasp', 0.3); await T(500); await off('phone_hard_2'); await T(350);
+      await shot('serve', 1, 1.06, [0.5, 0.45], [0.46, 0.4]); sfx('key_jingle', 0.3); await T(300); await off('alan_hard_2'); await T(300);
+      await shot('salute', 1, 1.06, [0.5, 0.5], [0.52, 0.42]); await off('phone_hard_3', 'alan_hard_3'); await T(400);
+      await shot('train', 1, 1.05, [0.5, 0.45], [0.5, 0.4]); sfx('v_alan_mmm', 0.35); await T(700); await off('alan_hard_4', 'phone_hard_4'); await T(300);
+      await shot('cuffs', 1, 1.07, [0.5, 0.45], [0.55, 0.42]); sfx('keys_ring', 0.35); await T(350); await off('alan_hard_5'); await T(350);
+      await shot('key', 1, 1.05, [0.48, 0.5], [0.45, 0.5], 13); sfx('key_jingle', 0.3); await T(250); await off('alan_hard_6', 'phone_hard_5'); await T(250);
+      await shot('cap', 1, 1.06, [0.45, 0.42], [0.42, 0.36], 14); sfx('cloth_shirt', 0.3); await T(200); await off('alan_hard_7', 'phone_hard_6', 'alan_hard_8'); await T(150);
+      await shot('wrist', 1, 1.07, [0.5, 0.5], [0.45, 0.45]); sfx('handcuff_click', 0.8); await T(700); await off('phone_hard_7', 'alan_hard_9'); await T(350);
+      await shot('bed', 1, 1.12, [0.55, 0.5], [0.42, 0.42], 16); sfx('bed_creak', 0.35); await T(700); await off('alan_hard_10', 'phone_hard_8', 'alan_hard_11'); await T(450);
+      await shot('bliss', 1, 1.07, [0.55, 0.45], [0.6, 0.4], 12); await off('phone_hard_9', 'alan_hard_12'); sfx('v_alan_chuckle', 0.4); await T(1500);
+    }, { zoom: [1, 1.05], pan: [[0.5, 0.45], [0.45, 0.42]], dur: 11, keep: true });
   };
   // only the second half, for ?scene=visitcop2
   S.copSecondOnly = () => G.busy(async () => {
     await G.fade(true); visitor = 'cop'; G.refreshNpcs(); const v = G.npc('npc_phone'); if (v) v.visible = false;
-    await copSecond();
-    await G.fade(true); S.copFloor = null; S.copLife(false); visitor = null; G.player.pose = null; G.player.pairKey = null; G.refreshNpcs(); await G.fade(false);
+    await copSecond(); await copHard();
+    await G.fade(true); G.endStill(); S.copFloor = null; S.copLife(false); visitor = null; G.player.pose = null; G.player.pairKey = null; G.refreshNpcs(); await G.fade(false);
   });
   // the Discreet path: straight up the stairs in the dark, so the afterwards picks up from there
   async function upstairsDark(who) {
@@ -405,17 +429,7 @@
       await G.fade(true); G.endStill();
       copWant(...COP_LATE);
       await copSecond();
-      // later: the officer cuffed to the headboard, feeling about in the pillows for a key that is in the band of the cap on his own
-      // head (Alan finds it there: alan_key_1); Alan stands at the foot of the bed, his back to us, and says nothing
-      if (G.hasArt('still:still_cop_bed')) {
-        await G.fade(true);
-        await G.showStill('still_cop_bed', async () => {
-          await G.fade(false);
-          sfx('v_cop_whimper', 0.5); await T(900);
-          await G.say('narr_cuff', { offscreen: true }); // over the painting, only the narrator
-          sfx('v_alan_chuckle', 0.45); await T(1200);
-        }, { zoom: [1.0, 1.12], pan: [[0.55, 0.5], [0.42, 0.42]], keep: true });
-      }
+      await copHard();
       }
       await G.fade(true); G.endStill(); S.copFloor = null; S.copLife(false);
       await copAfter();
