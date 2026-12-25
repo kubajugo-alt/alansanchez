@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs `f061a04e` (Netlify `6b2e88c57706365e0c64d6c9`, entry 165; before that entry 154;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-166; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-167; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2633,6 +2633,13 @@ from the shop's enter and resume (`shopChapterEnd`, `main.js`: `ch3_done` withou
 save stands. The ending's second half is `S.ch3Close`. It rescues saves already stuck. Checked: every save made on the way, both answers to Duarte (6 of 6
 reach Chapter IV with the quay open), the new `scripts/tests/ch3_reload.mjs <url>` 4 of 4, smoke `visitguitar duarteines`, validator, unit; at real speed
 as far as the song sheet, which waits for the player.
+
+### 167. No way out of the casting pit by the museum door (2026-12-25; found by qa-play, PLA-005, P1; not deployed)
+
+With Alan down in the pit the Museum door still worked: he walked out through the pit's wall, and kept the pit's height (262 px) in every room after it. Now
+the door has no `exit` while `in_pit` (he answers `alan_fail_04`, as for the ladder), `se_cloister.leave()` clears the height whenever it is the pit's, and a
+save made after leaving that way puts him back beside Vasco in the pit (`enter()`). `js/story/se.js`. Checked in the browser: door in the pit, the old
+save, the door again after the pit; smoke `sepit sepitgame`; validator; unit.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

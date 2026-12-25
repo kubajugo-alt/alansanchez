@@ -375,8 +375,9 @@
       if (gl > 0 && gl < 4) FX.glow(g, 905, 400, 26, '255,248,225', 0.55 * Math.sin(Math.PI * gl / 4));
       S.inesWander();
     },
-    leave() { for (const a of [G.player, G.npc('vasco')]) if (a && a._pit) { a._pit = false; a.sink = 0; a.h = null; a.clipY = null; } },
+    leave() { for (const a of [G.player, G.npc('vasco')]) if (a && (a._pit || a.h === PIT_H)) { a._pit = false; a.sink = 0; a.h = null; a.clipY = null; } },
     async enter() {
+      if (F().in_pit && !inPit(G.player)) { G.player.x = 782; G.player.y = PIT_RIM; G.player.dir = 'e'; } // (a save made after walking out of the pit by the door, when that was possible)
       if (F().ch === 3 && F().vasco_thursday && !F().vasco_cameo) await S.cloisterCh3();
       if (inesAtSe() && F().se_plan_on && !F().key_tossed) S.inesArrive(); // (not awaited: Alan is free to move)
     },
@@ -410,7 +411,9 @@
           if (F().vasco_thursday && !F().stair_beat) { F().stair_beat = true; G.player.dir = 'w'; await say('alan_stair'); }
           await G.goRoom('se_tower', 'se_cloister');
         } },
-      { name: 'Museum', rect: [1130, 200, 130, 330], at: [1096, 634], exit: 'se_museum', entry: 'se_cloister' },
+      // (not from the bottom of the pit: he climbs out first, with Vasco)
+      { name: 'Museum', rect: [1130, 200, 130, 330], entry: 'se_cloister', get at() { return F().in_pit ? null : [1096, 634]; }, get exit() { return F().in_pit ? null : 'se_museum'; },
+        get use() { return F().in_pit ? () => say('alan_fail_04') : null; } },
     ],
   };
 
