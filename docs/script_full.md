@@ -471,14 +471,13 @@ Lines marked † are not referenced by name in the story code: some are built fr
 
 - **Zé** (ze_rom_1): [low, rough] That thing took my mother. And a bookseller breaks it with a bell's tongue. Come here.
 
-*(Alan hesitates (he's already falling for Vasco); Zé gives him the door; Alan chooses)*
+*(Alan is tempted, not convinced; Zé leaves him the ladder; Alan chooses)*
 
-- **Alan** (alan_rom_hesitate): [pause, quietly] Zé... there's someone. Sort of. A man with a trowel, who's still waiting for the truth from me.
+- **Alan** (alan_rom_tempted): [quietly, tempted] This is a bad idea. [pause] I'm trying to remember why.
 - **Zé** (ze_rom_admire): [low, hungry, looking him up and down] Look at you. I don't get men like you down here, bookseller. The river sends me sardines.
-- **Zé** (ze_rom_hold_2): [low, a half step back, not taking his eyes off him] Then go home to him. [beat] You're still standing here.
+- **Zé** (ze_rom_ladder): [low, rough, amused] Then go. Ladder's there. [beat] You're still standing here.
 - **Zé** (ze_rom_take): [rough, taking hold of him] Good. Now you do as you're told, Sanches.
-- **Narrator** (narr_rom_choice): He should have. He thought about the trowel, and the lie, and the river that had nearly had them both. Then Alan Sanches, who had never once in his life made the first move, made it.
-- **Alan** (alan_rom_guilt): [quietly, to himself] Thursday. I'll tell him Thursday.
+- **Narrator** (narr_rom_ladder): He looked at the ladder. He had eleven good reasons to climb it, and he got as far as the second. Then Alan Sanches did what he always did with a good reason, and left it for later.
 - **Alan** (alan_rom_1): [nervous, talking fast] I should mention I bruise easily, and I talk when I'm nervous, and right now I am extremely—
 - **Zé** (ze_rom_2): [quiet, commanding] Stop talking, Sanches.
 - **Narrator** (narr_rom_1): For thirty-seven years, Alan Sanches had talked his way out of everything. Zé Coutinho did not leave him the room. For once in his life, Alan did not want it.
@@ -486,6 +485,8 @@ Lines marked † are not referenced by name in the story code: some are built fr
 - **Alan** (alan_rom_2): [sleepy, smiling] So. That happened.
 - **Zé** (ze_rom_3): [gruff, matter-of-fact] It did. Button your shirt, bookseller. You've still got a bell to ring.
 - **Alan** (alan_rom_3): [softly, happy] Yes, Captain.
+- **Alan** (alan_rom_sore): [wincing] Ow. My arse. [beat] I'll be saving Lisbon standing up.
+- **Zé** (ze_rom_bench): [gruff, amused] You'll live. My bench won't.
 - **Alan** (alan_ringout): [pause] She always answers. She answers when it's for me and I'm standing right next to it.
 - **Narrator** (narr_ch4_end): The note from the tongue crossed the river and climbed the Chiado and found the man it was meant for. He put down his coffee. He went to fetch his coat. In a bookshop in the Alfama, a kettle boiled dry.
 
@@ -876,8 +877,12 @@ Lines marked † are not referenced by name in the story code: some are built fr
 
 # playtest round: quay after the boat, washhouse after the bath, greetings
 
-- **Zé** (ze_river_2): [low, a half smile] And if you need me on you again... you know where I moor.
+- **Zé** (ze_river_sea): [low, half a smile] And if you ever want showing again what a real man of the sea can do... I'm always here.
 - **Alan** (alan_river_2): [flustered] Noted. Strictly for... maritime emergencies.
+- **Alan** (alan_rom_tell): [quietly, half smiling] It's always fun. [beat] And then I put my jacket on and go home, and there's nobody to tell.
+- **Alan** (alan_quay_vasco): [quietly, ashamed] No. There is. [pause] Vasco, with his trowel and his nice open face, waiting for me to be honest.
+- **Alan** (alan_quay_sanches): [quietly, disappointed in himself] And I've just made the truth longer. [beat] Well done, Sanches.
+- **Alan** (alan_rom_guilt): [quietly, to himself] Thursday. I'll tell him Thursday.
 - **Celeste** (celeste_after_hello): [knowing] Menino. You were on that boat a long while. The Maria Fé was rocking harder than the river, and the river is flat as a plate.
 - **Alan** (alan_after_celeste): [flustered] Below decks. Heavy weather. Very... localised.
 - **Celeste** (celeste_after_laugh): [laughs] Localised. I'll tell the coastguard.

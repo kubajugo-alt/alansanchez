@@ -501,11 +501,12 @@ window.LINES = {
   // romance: Zé and Alan, after the curse breaks
   ze_rom_1: ['ze', "[low, rough] That thing took my mother. And a bookseller breaks it with a bell's tongue. Come here."],
   // Alan hesitates (he's already falling for Vasco); Zé gives him the door; Alan chooses
-  alan_rom_hesitate: ['alan', "[pause, quietly] Zé... there's someone. Sort of. A man with a trowel, who's still waiting for the truth from me."],
+  // (since 25 December 2026: tempted, not convinced, and no word of anybody else on the boat)
+  alan_rom_tempted: ['alan', "[quietly, tempted] This is a bad idea. [pause] I'm trying to remember why."],
   ze_rom_admire: ['ze', "[low, hungry, looking him up and down] Look at you. I don't get men like you down here, bookseller. The river sends me sardines."],
-  ze_rom_hold_2: ['ze', "[low, a half step back, not taking his eyes off him] Then go home to him. [beat] You're still standing here."],
+  ze_rom_ladder: ['ze', "[low, rough, amused] Then go. Ladder's there. [beat] You're still standing here."],
   ze_rom_take: ['ze', "[rough, taking hold of him] Good. Now you do as you're told, Sanches."],
-  narr_rom_choice: ['narr', "He should have. He thought about the trowel, and the lie, and the river that had nearly had them both. Then Alan Sanches did what he had always done with a feeling he couldn't joke about, and took it to somebody else."],
+  narr_rom_ladder: ['narr', "He looked at the ladder. He had eleven good reasons to climb it, and he got as far as the second. Then Alan Sanches did what he always did with a good reason, and left it for later."],
   alan_rom_guilt: ['alan', "[quietly, to himself] Thursday. I'll tell him Thursday."],
   alan_rom_1: ['alan', "[nervous, talking fast] I should mention I bruise easily, and I talk when I'm nervous, and right now I am extremely—"],
   ze_rom_2: ['ze', "[quiet, commanding] Stop talking, Sanches."],
@@ -531,13 +532,13 @@ window.LINES = {
   alan_rom_2: ['alan', "[sleepy, smiling] So. That happened."],
   ze_rom_3: ['ze', "[gruff, matter-of-fact] It did. Get your jacket on, bookseller. You've still got a bell to ring."],
   alan_rom_3: ['alan', "[softly, happy] Yes, Captain."],
-  // what Zé is for: Alan finds out, saying it, that it isn't fun he wants any more ("the other thing": narr_fun_4)
+  alan_rom_sore: ['alan', "[wincing] Ow. My arse. [beat] I'll be saving Lisbon standing up."],
+  ze_rom_bench: ['ze', "[gruff, amused] You'll live. My bench won't."],
+  // what Zé is for: Alan finds out, saying it, that it isn't fun he wants any more ("the other thing": narr_fun_4), alone on the quay
   alan_rom_tell: ['alan', "[quietly, half smiling] It's always fun. [beat] And then I put my jacket on and go home, and there's nobody to tell."],
-  ze_rom_tell: ['ze', "[gruff, low] Tell what?"],
-  alan_rom_today: ['alan', "[softly, finding it out as he says it] Today. All of it. The tiles, the tide, you shouting at a river. [beat] I keep saving it up for him."],
-  ze_rom_trowel: ['ze', "[low, kindly] The one with the trowel."],
-  alan_rom_vasco: ['alan', "[softly, surprised at himself] Vasco. [beat] His name's Vasco."],
-  ze_rom_other: ['ze', "[gruff, warm] That's not fun, bookseller. That's the other thing. [beat] Go and get it."],
+  // the same thing, found out alone on the quay (S.quayGuilt, js/story/ch4.js)
+  alan_quay_vasco: ['alan', "[quietly, ashamed] No. There is. [pause] Vasco, with his trowel and his nice open face, waiting for me to be honest."],
+  alan_quay_sanches: ['alan', "[quietly, disappointed in himself] And I've just made the truth longer. [beat] Well done, Sanches."],
   ze_photo: ['ze', "[to the photograph, low] Mãe. [beat] I kept my boots on."],
   alan_ringout: ['alan', "[pause] She always answers. She answers when it's for me and I'm standing right next to it."],
   narr_ch4_end: ['narr', "The note from the tongue rolled up off the river and climbed to the Chiado and found the man it was meant for. He put down his coffee. He went to fetch his coat. In a bookshop in the Alfama, a kettle boiled dry."],
@@ -913,7 +914,7 @@ window.LINES = {
   ines_hint_ferreira: ['ines', "Celeste has told you her part. Now Ferreira's workshop. You've got his key."],
 
   // ============================================ playtest round: quay after the boat, washhouse after the bath, greetings
-  ze_river_2: ['ze', "[low, a half smile] And if you need me on you again... you know where I moor."],
+  ze_river_sea: ['ze', "[low, half a smile] And if you ever want showing again what a real man of the sea can do... I'm always here."],
   alan_river_2: ['alan', "[flustered] Noted. Strictly for... maritime emergencies."],
   celeste_after_hello: ['celeste', "[knowing] Menino. You were on that boat a long while. The Maria Fé was rocking harder than the river, and the river is flat as a plate."],
   alan_after_celeste: ['alan', "[flustered] Below decks. Heavy weather. Very... localised."],

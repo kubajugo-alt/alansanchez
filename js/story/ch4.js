@@ -42,7 +42,8 @@
       { x: 474, y: 299, rgb: '255,190,110', kind: 'gas', seed: 7, glow: 60, ga: 0.3, power: 0.3, reach: 500, floor: [474, 470], height: 260 },
       { x: 273, y: 122, rgb: '255,235,190', glow: 50, ga: 0.18, power: 0.12, reach: 500, shadow: false },
     ],
-    entries: { default: [140, 640, 'e'], map: [140, 640, 'e'], boat: [1000, 702, 'w'] },
+    entries: { default: [140, 640, 'e'], map: [140, 640, 'e'],
+      get boat() { return [1000, 702, F().ze_romance && !F().celeste_after ? 'e' : 'w']; } }, // after Zé's boat he comes up facing the river (S.quayGuilt)
     anim(g, t) {
       if (!S.seaOn('cais')) FX.water(g, t, 700, 560, 580, 160, '200,210,220'); // (the river's shimmer: only while there's no water loop, js/story/sea.js)
       for (let i = 0; i < 4; i++) FX.wisps(g, t + i * 2.2, 760 + i * 130, 600, { n: 3, rise: 40, spread: 70, rgb: '215,220,228', a: 0.05, size: 60, speed: 0.05 });
@@ -93,8 +94,28 @@
     async enter(entry) {
       if (F().ch >= 4) await S.ensureTideCard();
       if (!F().cais_entered) { F().cais_entered = true; clock('17:40'); await joke('alan_enter_cais'); await say('celeste_quay_hello'); }
-      else if (F().ze_saved && !F().celeste_after) { F().celeste_after = true; await say(F().quay_heard ? 'celeste_heard_hello' : 'celeste_after_hello', 'alan_after_celeste', F().quay_heard ? 'celeste_heard_laugh' : 'celeste_after_laugh', 'celeste_hint_phone'); }
+      else if (F().ze_saved && !F().celeste_after) await S.quayBack();
     },
+  };
+  // off the boat, alone on the quay for a moment, before Celeste has seen him: it isn't fun he wants any more, it's somebody to
+  // tell, and who, and what he has just done to it (it used to be said to Zé; the user moved it here, 25 December 2026)
+  S.quayGuilt = async function () {
+    const T = ms => G.wait(window.FAST ? 20 : ms);
+    G.player.dir = 'e'; // to the river, his back to the quay; Celeste turns him round
+    await T(500); await say('alan_rom_tell'); await T(700);
+    await say('alan_quay_vasco'); await T(500);
+    await say('alan_quay_sanches'); await T(400);
+    await say('alan_rom_guilt'); await T(600);
+  };
+  // the quay after Zé's boat, once
+  S.quayBack = async function () {
+    if (F().celeste_after) return;
+    const T = ms => G.wait(window.FAST ? 20 : ms);
+    F().celeste_after = true; const heard = F().quay_heard;
+    if (F().ze_romance) await S.quayGuilt();
+    // (her voice first, then he turns)
+    if (F().ze_romance) T(700).then(() => { G.player.dir = 'w'; });
+    await say(heard ? 'celeste_heard_hello' : 'celeste_after_hello', 'alan_after_celeste', heard ? 'celeste_heard_laugh' : 'celeste_after_laugh', 'celeste_hint_phone');
   };
   // Rosa sells loud and gossips louder; the old mender is the one who stops her.
   // Her dig about Alan's Thursdays only comes once the whole quay has heard Zé's boat (ze_romance, set in the cabin)
@@ -659,7 +680,7 @@
     await say('alan_pessoa_mention');
     await say('ze_sardine'); ze.pose = 'toss'; await T(620); give('sardine'); await T(420); ze.pose = null;
     strike = null;
-    await say('alan_sardine', 'ze_river', 'ze_river_2', 'alan_river_2');
+    await say('alan_sardine', 'ze_river', 'ze_river_sea', 'alan_river_2');
   };
   // Zé and Alan: one quick, fierce moment in the lantern light, then back to the night's business
   // Zé out of his sweater ('un') or back into it ('dr'), one movement each (js/story/zeruns.js), its sounds on its frames;
@@ -690,14 +711,14 @@
         await S.zeRun(ze, 'un'); // the braces first, or it can't come off
         ze.pose = 'ze_bare';
       }
-      // he's already half in love with someone else: he says so, Zé leaves him the door, and Alan chooses
+      // Alan is tempted and not convinced (he says nothing of anybody else down here), Zé leaves him the ladder, and Alan chooses
       await G.wait(window.FAST ? 20 : 700);
       await say('ze_rom_admire');
-      await say('alan_rom_hesitate');
+      await say('alan_rom_tempted');
       if (ze) { const zx = ze.x; for (let i = 0; i < 5 && !window.FAST; i++) { ze.x -= 6; await T(60); } ze.x = window.FAST ? zx - 30 : ze.x; }
-      await say('ze_rom_hold_2');
+      await say('ze_rom_ladder');
       await T(1400);
-      await G.say('narr_rom_choice', { offscreen: true });
+      await G.say('narr_rom_ladder', { offscreen: true });
       if (ze && E.ensure && !window.FAST && !S.discreet()) E.ensure(S.ZE_RUNS.em.map(k => 'spr:' + k)); // (the embrace, fetched while they talk)
       if (ze) { await p.walkTo(ze.x + S.ZE_RUNS.dist * ze.height() / 720, ze.y); p.dir = 'w'; } // Alan closes the gap himself
       await say('ze_rom_take'); // and from there Zé is in charge
@@ -745,15 +766,13 @@
       await T(500); await G.fade(false);
       await say('alan_rom_2');
       await Promise.all([D.jeans(true), T(1700).then(() => say('ze_rom_3'))]);
+      await say('alan_rom_3');
+      if (!S.discreet()) { await T(350); await say('alan_rom_sore', 'ze_rom_bench'); } // (the slaps, felt)
       // his sweater while Alan does the T-shirt and the jacket: over the head, down, braces up
       const his = ze ? T(450).then(() => S.zeRun(ze, 'dr')) : null;
       await D.teeOn(); await D.jacket(); await his; D.done();
       if (ze) ze.pose = null;
-      await say('alan_rom_3', 'gag_ze', 'gag_alan_ze');
-      // what the night was for: saying it, he hears that it isn't fun he wants any more, it's somebody to tell, and who
-      await T(700); await say('alan_rom_tell', 'ze_rom_tell'); await T(300); await say('alan_rom_today', 'ze_rom_trowel', 'alan_rom_vasco');
-      await T(500); await say('ze_rom_other');
-      await T(700); await say('alan_rom_guilt'); // the trowel man deserves the truth
+      await say('gag_ze', 'gag_alan_ze');
     });
   };
   S.ch4End = async function () {

@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-151; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-152; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2460,7 +2460,7 @@ At the user's word ("start with the clothes on the floor, then follow to other p
 - The rule: a place Alan has unlocked stays on the map, finished or not, until he comes to the quay in Chapter IV (`cais_entered`). From then it is evening and there is one way: quay, boat, shop and tavern, Carmo. `S.dayOpen` in `js/story/core.js`, used by every pin; `S.ferreiraDone` is gone. Before, the Judiciária closed after Chapter II, the workshop when finished, the Carmo, Lacerda's and Bastos's after Chapter III.
 - Late visits, no new lines: in Chapter IV Rui is not at his desk (Inês is ringing him, `ines_kettle`), Inês is not in Bastos's building (she is in the shop), the stairs in Graça keep their later light; Lacerda's door is shut once Alan has the tongue (`alan_lacdoor_shut`, already there).
 - `docs/STORY.md`: the map rule. New test `scripts/tests/map_rule.mjs <url>` (about 20 seconds): the pins at each step, every place opened in Chapter IV.
-- Checked: `map_rule.mjs` all pass; Bastos's building walked alone in Chapter IV, in and out, no errors; validator 0 errors, unit 72/72, smoke finale and police pass; full playthrough with the rule: running when this was written; the result is added here.
+- Checked: `map_rule.mjs` all pass; Bastos's building walked alone in Chapter IV, in and out, no errors; validator 0 errors, unit 72/72, smoke finale and police pass; full playthrough with the rule: won, 196 steps, 1429 s.
 
 ### 151. Teixeira's walk, Inês's dusting, Alan's hands (2026-12-25; amendments 36, 4 and 8; user's yes; not deployed)
 - **Teixeira's walk:** 20 paintings (`cop_walk8_00..19`) made from his own standing figure: shoulders 174 px against 103 in the old walk (192 standing, at 720 high).
@@ -2471,6 +2471,14 @@ At the user's word ("start with the clothes on the floor, then follow to other p
 - A pose drawn as a run starts only when all its paintings are in (`reach` in `input.js`; `E.reachWarm` fetches them at the first click; the dusting likewise, `S.dustReady`). Before that the first reach showed him standing for a moment, half way through.
 - `js/breath.js`: the 288 new paintings added; the entries of the older ones kept as approved (a full rebuild moves about 1,200 of them slightly, some more).
 - Checked: validator 0 errors, unit 72/72 in both games; smoke prologue and visitcop, Game II prologue and dinner, `map_rule.mjs`: all pass; 40 things in 19 rooms photographed with his hand at them; real clicks in the shop with Effects on Light, every painting of the reach in order, none missing. Not measured on a phone.
+
+### 152. Zé's scene: tempted on the boat, sorry on the quay (25 December 2026, not live)
+
+- Asked for: near Zé, Alan says nothing of Vasco or of having someone; he is tempted and not convinced. A joke about being sore while he dresses ("Yes, Captain." stays). Zé only offers to show him again what a real man of the sea can do. Off the boat Alan thinks of Vasco and is sorry.
+- Eight new lines, words approved before recording: `alan_rom_tempted`, `ze_rom_ladder`, `narr_rom_ladder`, `alan_rom_sore`, `ze_rom_bench` (these two not in Discreet), `ze_river_sea`, `alan_quay_vasco`, `alan_quay_sanches`. Nine old ones removed with their recordings and cues.
+- `S.quayGuilt` and `S.quayBack` (`js/story/ch4.js`): once, on the quay after the boat, before Celeste teases him. He lands facing the river (`entries.boat` is a getter), and turns when Celeste speaks. Preview `?scene=quayafter`.
+- Checked: both scenes filmed at normal speed with sound, no errors; from the cabin to the quay in Full and Discreet, he faces the river, then turns; smoke romance pass; validator 0 errors. A full playthrough with logs 151 and 152 is still to be run.
+- Open: Celeste's and Rosa's quay lines still count "five" (new words with the user).
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
