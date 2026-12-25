@@ -63,7 +63,7 @@
       { name: 'Wash basins', rect: [160, 372, 908, 112], look: 'narr_look_basins' },
       { name: 'Wet sheets', rect: [0, 0, 520, 300], look: 'narr_look_sheets' },
       { name: 'Arches', rect: [416, 128, 588, 240], look: 'narr_look_lav_arches' },
-      { name: "Celeste's sheet", rect: [843, 448, 437, 230], mark: [917, 480], at: [780, 640], face: 'e', look: 'narr_look_sheets', use: () => S.wringSheet(), take: () => S.wringSheet() },
+      { name: "Celeste's sheet", rect: [843, 448, 437, 230], mark: [917, 480], at: [780, 640], face: 'e', look: 'narr_look_sheets', use: () => F().met_celeste ? S.done() : say('celeste_twist') }, // (her end is in her hands: the way to help is to go to her)
       // easter egg: once Celeste knows him, the rinsing tank is fair game
       { name: 'Rinsing tank', rect: [880, 438, 400, 52], at: [770, 650], face: 'e', when: () => F().met_celeste && F().ch < 4, look: 'narr_look_basins', use: () => S.bathEgg() },
       { name: 'Way out', rect: [0, 560, 60, 156], at: [30, 660], exit: 'lavadouro_out', entry: 'lavadouro' },
@@ -279,7 +279,7 @@
         p.x = x0 + (x1 - x0) * k; p.y = y0 + (y1 - y0) * k - Math.sin(k * Math.PI) * 170;
         await G.wait(16);
       }
-      sfx('splash'); p.visible = false; splash = { x: x1, y: y1, t0: performance.now() };
+      sfx('bath_plunge', 0.8); p.visible = false; splash = { x: x1, y: y1, t0: performance.now() };
       await T(700);
       // standing in the tank, the water at his waist: washing, not swimming
       const washing = ['wash1', 'wash4', 'wash2', 'wash3', 'wash6'].filter(has); // (wash5 and the swim frames: taken out by the user, 2026-10-21)
@@ -436,7 +436,7 @@
         await G.wait(16);
       }
       const dunk = async (to, ms) => { const a = p.sink, t0 = now(), d = window.FAST ? 20 : ms; for (let u = 0; u < 1;) { u = Math.min(1, (now() - t0) / d); p.sink = Math.max(0.0001, a + (to - a) * (to > a ? u * u : 1 - (1 - u) * (1 - u))); await G.wait(16); } };
-      sfx('splash'); S.bathSplashAt(TANK.x, TANK.y, 1); swimmer = { y: TANK.y }; onTank = false;
+      sfx('bath_plunge', 0.8); S.bathSplashAt(TANK.x, TANK.y, 1); swimmer = { y: TANK.y }; onTank = false;
       await dunk(0.62, 230); p.visible = false;
       await T(700);
       // up again, blowing the water out, his hair slicked back, then washing for as long as the telling lasts
@@ -603,7 +603,8 @@
   };
   S.talkCeleste = async function (first) {
     if (G.room.id === 'cais') return S.talkCelesteQuay();
-    if (!F().met_celeste) return say('celeste_twist');
+    // the first time she asks for a pair of hands; spoken to again, he takes the other end
+    if (!F().met_celeste) { if (F().twist_asked) return S.wringSheet(); F().twist_asked = true; return say('celeste_twist'); }
     if (!first) await S.gossip('celeste'); // she knows him now: the greeting was the first time only
     await G.dialog([
       // "Rui says..." only if Rui told him about the fog; otherwise an unvoiced question

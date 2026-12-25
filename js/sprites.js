@@ -3488,7 +3488,7 @@ window.SPRITES = {
  "vasco_coffee": {
   "w": 264,
   "hh": 802,
-  "h": 758.1,
+  "h": 801.7,
   "ax": 131.3,
   "fy": 792.4,
   "top": 3,
@@ -3505,7 +3505,7 @@ window.SPRITES = {
  "vasco_delight": {
   "w": 286,
   "hh": 695,
-  "h": 720,
+  "h": 699.1,
   "ax": 115.5,
   "fy": 691.8,
   "top": 3.0
@@ -3521,7 +3521,7 @@ window.SPRITES = {
  "vasco_fluster": {
   "w": 242,
   "hh": 715,
-  "h": 771.12,
+  "h": 719.6,
   "ax": 125.5,
   "fy": 711.9,
   "top": 3.0
@@ -3883,7 +3883,7 @@ window.SPRITES = {
  "vasco_coffee_sip": {
   "w": 269,
   "hh": 795,
-  "h": 750.5,
+  "h": 793.4,
   "ax": 139.3,
   "fy": 784.3,
   "top": 3,
@@ -3964,7 +3964,7 @@ window.SPRITES = {
  "vasco_amused": {
   "w": 289.0,
   "hh": 728.0,
-  "h": 681.84,
+  "h": 725.3,
   "ax": 183.6,
   "fy": 719.5,
   "top": 3.0
@@ -4029,7 +4029,7 @@ window.SPRITES = {
  "vasco_coffee_talk": {
   "w": 360.0,
   "hh": 724.0,
-  "h": 675.36,
+  "h": 711.3,
   "ax": 179.5,
   "fy": 704.7,
   "top": 3.0
@@ -4039,7 +4039,7 @@ window.SPRITES = {
   "fy": 736.5,
   "w": 356.0,
   "hh": 752.0,
-  "h": 720.0,
+  "h": 739.6,
   "top": 10.0
  },
  "vasco_act_trowel_b": {
@@ -6574,7 +6574,7 @@ window.SPRITES = {
  "vasco_lu_vasco_coffee_sip_run_a01": {
   "w": 267,
   "hh": 809,
-  "h": 760.0,
+  "h": 804.6,
   "ax": 132.0,
   "fy": 796.2,
   "top": 3.1,
@@ -6583,7 +6583,7 @@ window.SPRITES = {
  "vasco_lu_vasco_coffee_sip_run_a02": {
   "w": 264,
   "hh": 809,
-  "h": 760.0,
+  "h": 805.6,
   "ax": 131.2,
   "fy": 796.2,
   "top": 3.1,
@@ -6592,7 +6592,7 @@ window.SPRITES = {
  "vasco_lu_vasco_coffee_sip_run_a03": {
   "w": 264,
   "hh": 808,
-  "h": 760.0,
+  "h": 805.5,
   "ax": 131.2,
   "fy": 796.1,
   "top": 3.1,
@@ -6601,7 +6601,7 @@ window.SPRITES = {
  "vasco_lu_vasco_coffee_sip_run_a04": {
   "w": 267,
   "hh": 807,
-  "h": 760.0,
+  "h": 805.7,
   "ax": 131.9,
   "fy": 795.3,
   "top": 3.1,
@@ -6610,7 +6610,7 @@ window.SPRITES = {
  "vasco_lu_vasco_coffee_sip_run_a05": {
   "w": 268,
   "hh": 807,
-  "h": 760.0,
+  "h": 804.7,
   "ax": 131.9,
   "fy": 795.3,
   "top": 3.1,
@@ -6619,7 +6619,7 @@ window.SPRITES = {
  "vasco_lu_vasco_coffee_sip_run_a06": {
   "w": 270,
   "hh": 807,
-  "h": 760.0,
+  "h": 805.2,
   "ax": 132.7,
   "fy": 795.3,
   "top": 3.1,
@@ -6628,7 +6628,7 @@ window.SPRITES = {
  "vasco_lu_vasco_coffee_sip_run_a07": {
   "w": 270,
   "hh": 807,
-  "h": 760.0,
+  "h": 805.2,
   "ax": 134.3,
   "fy": 795.3,
   "top": 3.1,
@@ -6830,7 +6830,7 @@ window.SPRITES = {
  "vasco_lu_vasco_coffee_sip_run_a08": {
   "w": 273,
   "hh": 806,
-  "h": 760.0,
+  "h": 805.2,
   "ax": 136.6,
   "fy": 794.5,
   "top": 3.1,
@@ -6839,7 +6839,7 @@ window.SPRITES = {
  "vasco_lu_vasco_coffee_sip_run_a09": {
   "w": 273,
   "hh": 806,
-  "h": 760.0,
+  "h": 805.2,
   "ax": 138.2,
   "fy": 794.5,
   "top": 3.1,

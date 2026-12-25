@@ -28710,5 +28710,25 @@ window.FACES = {
    "closed"
   ],
   "ok": true
- }
+ },
+ "pair_guitar_lesson__guitar": {
+ "box": [
+  148,
+  188,
+  48,
+  48
+ ],
+ "mouths": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "D_40",
+  "D_70",
+  "E",
+  "F"
+ ],
+ "eyes": [],
+ "ok": true
+}
 };

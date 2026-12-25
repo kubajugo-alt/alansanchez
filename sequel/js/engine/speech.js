@@ -120,9 +120,11 @@
   // One voice at a time: if two scripts ever try to speak at once, the second
   // waits its turn, so the caption on screen is always the line being heard.
   let speechChain = Promise.resolve();
+  // (a painting already on its way out doesn't count: the first line after it was said from off the picture, lips still)
+  const stillUp = () => !!(E.still && E.still.target > 0);
   function say(id, opts) {
     if (Sound.preloadVoice) Sound.preloadVoice(id); // decoding starts now, so the line is ready when its turn comes
-    const La = LINES[id], spk = La && !(opts && opts.offscreen) && !E.still && E.wantFaces && actorFor(La[0]);
+    const La = LINES[id], spk = La && !(opts && opts.offscreen) && !stillUp() && E.wantFaces && actorFor(La[0]);
     if (spk) E.wantFaces(spk, La[0]); // ...and the mouths of the paintings he talks in, so the first word already moves them
     const run = speechChain.then(() => sayNow(id, opts));
     speechChain = run.catch(() => {});
@@ -139,7 +141,7 @@
     let held = true;
     try {
       clearSpeech();
-      const actor = (opts.offscreen || E.still) ? null : actorFor(who);
+      const actor = (opts.offscreen || stillUp()) ? null : actorFor(who);
       E.speaking = { id, actor };
       if (actor) {
         actor.talking = true; actor.talkPose = true; actor.talkT = 0.6; actor.talkWho = who;

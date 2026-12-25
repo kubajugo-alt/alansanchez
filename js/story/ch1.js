@@ -356,7 +356,8 @@
     bgFn: () => S.streetNight() ? 'street_night' : 'street',
     music: () => S.streetNight() ? 'alfama_night' : 'alfama_day', ambience: () => S.streetNight() ? 'street_night' : 'street', floor: 'cobble',
     fog: () => S.streetNight() ? 0.22 : 0.32, get fogRGB() { return S.streetNight() ? '70,80,105' : '214,218,216'; },
-    walk: [[0, 578], [800, 593], [810, 612], [940, 612], [950, 595], [1280, 600], [1280, 716], [0, 716]], // in front of the bench, not among its legs
+    // in front of the bench, not among its legs; while a tram goes by, only the side it leaves free
+    get walk() { return tramX != null ? [[0, 578], [800, 593], [810, 612], [940, 612], [950, 595], [1280, 600], [1280, 640], [960, 628], [640, 621], [0, 618]] : [[0, 578], [800, 593], [810, 612], [940, 612], [950, 595], [1280, 600], [1280, 716], [0, 716]]; },
     scale: [578, 196, 716, 250],
     light: () => S.streetNight() ? { ambient: 'rgb(105,115,150)', base: 0.55 } : { ambient: 'rgb(214,214,214)', base: 0.9 },
     lights: () => S.streetNight() ? [
@@ -370,7 +371,7 @@
       { x: 240, y: 430, rgb: '255,210,140', glow: 70, ga: 0.12, power: 0.15, reach: 400, shadow: false },
       { x: 720, y: 60, rgb: '225,228,232', power: 0.2, reach: 1400, rim: 0.3, shadow: 0.3, floor: [720, 420], height: 1200 },
     ],
-    entries: { default: [545, 640, 's'], shop: [250, 604, 's'], tavern: [1075, 628, 's'], map: [545, 640, 's'] },
+    entries: { default: [545, 612, 's'], shop: [250, 604, 's'], tavern: [1075, 628, 's'], map: [545, 612, 's'] }, // behind the rails
     // the shop sign and the bracket lantern stir on their hooks (scripts/swing_cut.py)
     layers: [
       ...['', '_night'].map(n => ({ when: () => S.streetNight() === !!n, n })).flatMap(({ when, n }) => [
@@ -412,6 +413,11 @@
         look: 'narr_look_tram' },
     ],
   };
+  // the two rails as painted, y at x; the car's near wheels stand on the front one
+  const RAIL = [[0, 660], [320, 662], [640, 668], [960, 683], [1280, 703]], RAIL_BACK = [[0, 631], [320, 632], [640, 636], [960, 645], [1280, 658]];
+  const on = (R, x) => { let i = 1; while (i < R.length - 1 && x > R[i][0]) i++; const [x0, y0] = R[i - 1], [x1, y1] = R[i]; return y0 + (y1 - y0) * (x - x0) / (x1 - x0); };
+  // no car sets off while Alan is on the rails, in front of them, or on his way across
+  const railsClear = () => { const p = G.player; return !!p && p.visible && !p.walking && p.y < on(RAIL_BACK, p.x) - 5; };
   // the tram passes along the foreground rails now and then, bell ringing
   let tramNext = 20, tramX = null, tramW = 0, tramT = 0, tramNight = null;
   // where the car is (its click area goes with it; the ground beside it stays free to walk on)
@@ -449,17 +455,21 @@
   S.drawTram = function (g, t) {
     const im = G.image('spr:prop_tram') || G.image('lay:prop_tram');
     // full size: a Remodelado car is about 1.8 people tall at the body, and runs on the front rails
-    const h = 670, w = im ? im.width * h / im.height : 0, gy = 714, k = im ? h / im.height : 1;
+    const h = 636, w = im ? im.width * h / im.height : 0, k = im ? h / im.height : 1;
     // (no car until its painting is here: it is fetched as soon as Alan is in the street)
     if (!im) { tramX = null; if (window.Engine.want) window.Engine.want('spr:prop_tram', true); }
     tramW = w;
-    if (im && !window.FAST && tramX == null && t > tramNext && !G.isBusy) { tramX = 1500; tramT = t; Sound.sfx('tram', 0.85, 0.95 + Math.random() * 0.1); }
+    if (im && !window.FAST && tramX == null && t > tramNext && !G.isBusy && railsClear()) { tramX = 1500; tramT = t; Sound.sfx('tram', 0.85, 0.95 + Math.random() * 0.1); }
     if (window.FAST || tramX == null || !im) { S.drawWire(g, null); return; }
     tramX -= 520 * Math.max(0, Math.min(0.1, t - tramT)); tramT = t; // by the clock, not by the picture
-    g.save(); g.fillStyle = 'rgba(0,0,0,0.4)'; g.beginPath(); g.ellipse(tramX + w / 2, gy - 4, w * 0.48, 16, 0, 0, 7); g.fill(); g.restore();
-    g.drawImage(S.streetNight && S.streetNight() ? nightTram(im) : im, tramX, gy - h, w, h);
+    // on its wheels: the front and back ones on the near rail, wherever that is there (the line falls a little to the right)
+    const xa = tramX + w * 0.3, xb = tramX + w * 0.7, ya = on(RAIL, xa), yb = on(RAIL, xb), a = Math.atan2(yb - ya, xb - xa), cx = tramX + w / 2, cy = (ya + yb) / 2 + 3;
+    g.save(); g.translate(cx, cy); g.rotate(a);
+    g.fillStyle = 'rgba(0,0,0,0.4)'; g.beginPath(); g.ellipse(0, -6, w * 0.48, 14, 0, 0, 7); g.fill();
+    g.drawImage(S.streetNight && S.streetNight() ? nightTram(im) : im, -w / 2, -h, w, h); g.restore();
     // the wire goes over the pole's wheel, which runs pressed up against it
-    S.drawWire(g, [tramX + POLE_TIP[0] * k, gy - h + POLE_TIP[1] * k]);
+    const tx = POLE_TIP[0] * k - w / 2, ty = POLE_TIP[1] * k - h;
+    S.drawWire(g, [cx + tx * Math.cos(a) - ty * Math.sin(a), cy + tx * Math.sin(a) + ty * Math.cos(a)]);
     if (tramX < -w) { tramX = null; tramNext = t + 45 + Math.random() * 25; }
   };
 
@@ -510,6 +520,7 @@
   S.RUI_DESK = [540, 562];
   S.RUI_EXIT = [[285, 562], [225, 560]]; // (he crosses the desk's front line already clear of its end)
   S.COP_AT = [950, 672];
+  const COP_WALK = [[60, 620], [776, 620], [812, 694], [1040, 694], [1052, 620], [1220, 620], [1280, 716], [0, 716]];
   // Teixeira at the desk phone. The set (approved) all faces the door: the phone at his ear (Canva) and, by Gemini from
   // it, twirling the cord, a look at his watch, his weight on the other hip, talking. ?copdoor=old brings back the old
   // set, which mixed front views with frames writing in a notepad held in the air.
@@ -524,7 +535,8 @@
   ROOMS.police = {
     door: 'door_police', // the sound between rooms (engine/rooms.js passSound)
     name: 'Polícia Judiciária', bg: 'police', music: 'police_station', ambience: 'office', floor: 'tile',
-    walk: [[60, 620], [1220, 620], [1280, 716], [0, 716]],
+    // round the front of Teixeira while he is on the desk phone: behind him is the telephone's cord
+    get walk() { return S.copOnDuty() ? COP_WALK : [[60, 620], [1220, 620], [1280, 716], [0, 716]]; },
     scale: [606, 440, 716, 490],
     light: { ambient: 'rgb(206,220,196)', base: 0.8, flickerShade: 0.22 },
     lights: [
@@ -1002,7 +1014,7 @@
   };
   // Alan goes round the front of the officer to his right-hand side, never behind his back (A22)
   S.toCop = async function (p, cop) {
-    if (p.x < cop.x + 60) await p.walkTo(Math.max(cop.x - 40, Math.min(p.x, cop.x + 40)), Math.min(712, cop.y + 36));
+    if (p.x < cop.x + 60) await p.walkTo(Math.max(cop.x - 40, Math.min(p.x, cop.x + 40)), Math.min(712, cop.y + 36)); // (along his front)
     await p.walkTo(cop.x + 105, cop.y);
   };
   // his gestures follow what he says: scarlet on the flustered lines, squared up on the refusal's second go

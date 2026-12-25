@@ -295,7 +295,7 @@
     scare(d) { if (this.act !== 'off' && !this.scared) { this.scared = true; this.wait = d; } }
     tick(t) {
       const dt = this.clock < 0 ? 0 : clamp(t - this.clock, 0, 0.1); this.clock = t; this.t += dt; this.mix = Math.max(0, this.mix - dt * 8);
-      if (this.scared && this.act !== 'off' && (this.wait -= dt) <= 0) { this.act = 'off'; this.t = 0; hear('pigeon_wings', this.x, 0.45, 0.1); this.vx = 0; this.vy = 0; this.fx = 0; this.fy = 0; }
+      if (this.scared && this.act !== 'off' && (this.wait -= dt) <= 0) { this.act = 'off'; this.t = 0; way(this); hear('pigeon_wings', this.x, 0.45, 0.1); this.vx = 0; this.vy = 0; this.fx = 0; this.fy = 0; }
       if (this.act === 'off') return this.fly(dt);
       if (!this.act) { if (this.t > this.next) this.choose(); return; }
       const f = this.t * 12 * this.pace;
@@ -308,10 +308,10 @@
     fly(dt) { // up in a clatter: the filmed spring, then the same wing-beat over and over, faster and higher, out of the picture
       const f = this.t * 46; let i = Math.floor(f), n = 0; if (i > 40) { n = Math.floor((i - 33) / 8); i = 33 + (i - 33) % 8; }
       this.set = UP; this.i = i; this.mix = 0; this.cyc = n;
-      if (f > 14) { this.vx = Math.min(1, this.vx + dt * 1.1); this.fx += dt * this.vx * 190; this.fy -= dt * this.vx * 210; }
+      if (f > 14) { this.vx = Math.min(1, this.vx + dt * 1.1); this.fx += dt * this.vx * 190 * (this.lean == null ? 1 : this.lean); this.fy -= dt * this.vx * 210; }
       const y = this.y + this.fy + (-19 * n - 40) * this.k, x = this.at(); if (y < -90 || x < -120 || x > W + 120 || this.t > 9) this.gone = true;
     }
-    at() { return this.act === 'off' ? this.x + (this.flip ? 1 : -1) * (this.fx + 26 * (this.cyc || 0) * this.k) : this.x; }
+    at() { return this.act === 'off' ? this.x + (this.flip ? 1 : -1) * (this.fx + 26 * (this.lean == null ? 1 : this.lean) * (this.cyc || 0) * this.k) : this.x; }
     draw(g, im, wet) {
       if (this.gone) return; const up = this.act === 'off', k = this.k, r = this.set[this.i]; if (!r) return;
       const x = this.at(), y = up ? this.y + (this.fy || 0) - 19 * (this.cyc || 0) * k : this.y;
@@ -368,6 +368,16 @@
       else rise(g, b, im, c.wet);
     }
     if (flock.every(b => b.gone)) { flock = []; delete lit.pigeon; }
+  }
+  // the way out: behind a post or a corner on the way up is fine, but the last of the flight has to be in the open, so a bird is
+  // seen leaving by the edge of the picture and never melts into a wall. It keeps its heading if it can, going up steeper;
+  // else it turns
+  function way(b) {
+    b.lean = 1; const m = nearer(b); if (!m) return; const D = m.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, 640, 360).data;
+    const seen = (x, y) => D[(clamp(Math.round(y / 2), 0, 359) * 640 + clamp(Math.round(x / 2), 0, 639)) * 4 + 3] / 255;
+    const cost = (flip, lean) => { let hid = 0, n = 0, end = 1; for (let u = 0.12; u <= 1; u += 0.04) { const y = b.y * (1 - u) - 30 * b.k, x = b.x + (flip ? 1 : -1) * b.y * u * 0.95 * lean; if (x < 0 || x > W) break; const s = Math.min(seen(x, y), seen(x - 30 * b.k, y), seen(x + 30 * b.k, y)); hid += 1 - s; n++; end = Math.min(u > 0.5 ? end : 1, s); } return (n ? hid / n : 1) + (1 - end) * 3; };
+    let best = 9; for (const [f, l, p] of [[b.flip, 1, 0], [b.flip, 0.6, 0.05], [b.flip, 0.3, 0.1], [!b.flip, 1, 0.2], [!b.flip, 0.6, 0.25], [!b.flip, 0.3, 0.3], [b.flip, 0.08, 0.3]]) { const c = cost(f, l) + p; if (c < best - 0.01) { best = c; b.lean = l; b.to2 = f; } }
+    b.flip = b.to2;
   }
   function rise(g, b, im, wet) {
     const m = b.act === 'off' && b.fy < -4 && nearer(b); if (!m) return b.draw(g, im, wet);

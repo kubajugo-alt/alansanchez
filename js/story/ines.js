@@ -51,7 +51,7 @@
     { k: 'dust', at: [445, 632], dir: 'w' },  // the grandfather desk, and only the desk
     { k: 'kettle', at: [545, 552], dir: 'e' },
     { k: 'ledger', at: [760, 565], dir: 'e' },
-    { k: 'read', at: [950, 650], dir: 'e' },  // the newspaper on the counter: a finger down the columns
+    { k: 'read', at: [1026, 655], dir: 'e' },  // the newspaper on the counter: a finger down the columns (close enough that it lands on the print, not the wood)
   ].filter(j => has('ines_act_' + j.k + '_a'));
   for (const j of JOBS) { P['act_' + j.k + '_a'] = 'ines_act_' + j.k + '_a'; P['act_' + j.k + '_b'] = has('ines_act_' + j.k + '_b') ? 'ines_act_' + j.k + '_b' : 'ines_act_' + j.k + '_a'; }
   for (const k of ['amused', 'deadpan', 'fond', 'annoyed', 'scandalised', 'impressed', 'sympathetic', 'teasing']) if (has('ines_' + k)) P[k] = 'ines_' + k;

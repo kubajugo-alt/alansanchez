@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-144; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-145; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2389,6 +2389,29 @@ Game I from a clean export (commit of entry 143). Netlify `6b2d998077941a62dbf76
 live smoke on three scenes. Game II not deployed.
 `docs/qa/changes_drowned-bell.md` (new): nineteen rows for entries 120-143, regression risks, the user's decisions; the agent reads it only after its blind phase and gives each row a verdict (`.claude/agents/game-qa.md`,
 `docs/qa/README.md`). **Whoever changes the game adds a row; it is emptied after a full run.** Full run started on this build, report only.
+
+### 145. The user's first batch of 39 amendments: the code part (2026-12-24/25; NOT deployed, waits for the user)
+
+The list with a status for each point: `docs/amendments_2026-12-24.md`. New and changed words, the short buttons and the
+tide clock proposal (37/38): `docs/amendments_lines_2026-12-24.md` (nothing recorded yet). By point:
+
+- **5** `ch1.js` COP_WALK: Alan passes in front of Teixeira. **7** `life.js` `way()`: each pigeon picks a heading that takes
+  it out by the frame's edge. **11** `ines.js`: she reads the paper from [1026, 655], her finger on the print.
+- **13** `fx.js` motes: soft specks that drift and fade in and out (shared engine, synced). **14** six exhibits before Vasco.
+- **16** the pit: Look first. **17** `se.js` pitStage eases; `h` of 16 Vasco frames in `js/sprites.js` set to his standing
+  height. Left: `pair_vasco_lanyard` draws Alan ~48 px low. **18** `core.js` lineTo: Alan's pit lines go to Vasco.
+- **19** Ines catches at 40% of the flight. **21** everyone uses the cloister arch, smaller with distance (`far` in `doors.js`).
+  **22** she walks in on `narr_key_back`. **23/25** `S.readRegisterPages()`: the register read in the shop, set in Fell type.
+- **20** `S.LABELS` in `core.js`: 88 short buttons; the line is still said whole. `play.mjs` finds a button by its line.
+- **24** the tram keeps to the front rail and only passes when Alan is behind the rails. **28** Amalia first, then the paintings.
+- **26** Duarte's own mouths for `pair_guitar_lesson` (`__guitar`, made from the painted face, no redrawing).
+- **30/31** the second click on Celeste wrings the sheet; she is one size alone and in the pair (0.93).
+- **33** new sound `bath_plunge` (-18 LUFS, a short deep plunge) for the washhouse jump in place of the two-second hiss.
+- **34/35** Teixeira's visit and the key talk: level with each other; `speech.js` `stillUp()`: the first line after a painting
+  is spoken by the figure, with lips (shared engine, synced). **32** `docs/CHARACTERS.md`: his mother is Lorraine (Novel IV).
+
+Checked: films of each scene, validator 0 errors, unit 72/72 in both games, smoke street, celeste, sepit, guitar.
+A full playthrough was still running when this was written.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

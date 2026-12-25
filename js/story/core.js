@@ -26,7 +26,44 @@
   // who Alan is talking to on a line, when it isn't the last to speak to him and he doesn't call them by name
   // (speech.js addressee): an npc id, or false to keep the way he's facing (he can't look at her)
   S.LINE_TO = { alan_key_deny_3: false, alan_bench_2: false, alan_mender1_thanks: 'npc_mender1', alan_visit_guitar: 'ines' };
-  G.lineTo = id => S.LINE_TO[id];
+  // down in the pit every word of Alan's is for Vasco, but for the one he throws to Inês (without this he turned to whoever
+  // spoke last before a painting of the two of them, which was Inês, and had his back to Vasco)
+  G.lineTo = id => S.LINE_TO[id] !== undefined ? S.LINE_TO[id]
+    : F().in_pit && G.room === S.ROOMS.se_cloister && /^(gag_)?alan_/.test(id) && !/^alan_(toss|key_back)/.test(id) ? 'vasco' : undefined;
+  // What the choices say: the gist of it, short, so what Alan makes of it is still to come when he opens his mouth (a choice
+  // with a label of its own keeps it; without either, the button shows the line in full)
+  S.LABELS = {
+    // Inês, in the shop and at the Sé
+    alan_ask_ines_now: 'What now?', alan_ask_ines_drowned: 'The drownings.', alan_ask_ines_fog: 'The fog.', alan_ask_ines_shop: 'Business.', alan_ask_ines_work: 'Her book.',
+    alan_ask_ines_grandpa: 'Grandfather and bells.', alan_ask_ines_fate: 'The Brotherhood, after 1755.', alan_ask_ines_se_now: 'What now?', alan_ask_ines_plan: 'The plan, again.', alan_ask_ines_vasco: 'The curator.',
+    // Rui
+    alan_ask_murders: 'The drownings.', alan_ask_victims: 'The victims.', alan_ask_list: 'Anything else found?', alan_ask_strange: 'Seen this before?', alan_ask_1955: 'The year 1955.', alan_ask_fog: 'The fog.',
+    alan_what_now: 'His mother.', alan_ask_theft: 'The Sé break-in.', alan_tell_ferreira: "Ferreira's clocks.",
+    // Amália, Teixeira, Duarte
+    alan_ask_amalia_who: 'Grandfather.', alan_ask_amalia_fog: 'The fog.', alan_ask_amalia_photo: 'The photograph.', alan_ask_amalia_song: 'The fado.', alan_ask_amalia_box: "Lacerda's music box.",
+    alan_flirt_cop_1: 'Admire the uniform.', alan_flirt_cop_2: 'Test the fabric.', alan_flirt_cop_3: 'Go for the arm.', alan_flirt_guitar_1: 'Admire the instrument.', alan_flirt_guitar_2: 'Ask about lessons.',
+    // Celeste
+    alan_ask_celeste_lacerda: 'The Lacerdas.', alan_show_tile: 'Show her the tile.', alan_show_file: 'The report nobody signed.', alan_ask_maria: 'Maria Coutinho.', alan_ask_celeste_mother: 'Mother.', alan_ask_rui: 'Her son.',
+    alan_ask_ze_ok: 'Zé.', alan_ask_ze: 'Zé Coutinho.', alan_ask_boat: 'His boat.', alan_ask_wake: 'How to wake him.',
+    // Father Tomás
+    alan_ask_tomas_bells: 'Bells.', alan_ask_tomas_godparent: 'The godparent.', alan_ask_carmo: 'The missing roof.', alan_ask_founders: 'The family trade.', alan_ask_stone: 'The stone in the wall.', alan_ninth: 'The ninth day.', alan_ask_tomas_1955: 'Grandfather and the boy.',
+    // the bells, and what he writes for Abílio
+    alan_bell_ferreira: 'Ferreira, 1611', alan_bell_bastos: 'Bastos, 1648', alan_bell_coutinho: 'Coutinho, 1702', alan_bell_sanches: 'Sanches, 1739',
+    alan_w_blood: "Write about the founders' blood.", alan_w_sketch: 'Show him the sketch.', alan_w_joaquim: 'Write a name.', alan_w_1955: 'Write a date.', alan_w_backward: 'Write about ringing backward.', alan_w_order: 'Ask for the order.',
+    // Lacerda
+    alan_lac_clocks: 'The clocks.', alan_lac_case: 'The glass case.', alan_lac_joaquim: 'Grandfather.', alan_lac_fog: 'The weather.', alan_lac_family: 'His family.', alan_lac_box: 'The music box.',
+    // Zé
+    alan_danger: 'Warn him.', alan_show_card: 'Show him the tide table.', alan_ask_ze_tile: 'Anything blue?',
+    // Dona Ofélia
+    alan_ask_of_name: 'Her name.', alan_ask_of_saturday: 'Saturday.', alan_ask_of_night: 'That night.', alan_ask_of_shoes: 'What she saw.',
+    // Vasco: at the pit, and keeping him talking (a tone each, not the line)
+    alan_ask_vasco_twin: 'Ask him. Honestly.', alan_ask_pit: 'The pit.', alan_ask_marks: 'The marks.', alan_ask_frags: 'The clay.', alan_vasco_flirt: 'Try a line.', alan_shirt_ask: 'His shirt.', alan_ask_inscription: 'The mark by his boot.',
+    alan_layers: 'Blame the cat.', alan_layers_much: 'Offer yourself for dating.', alan_layers_little: 'Nod along.',
+    alan_coins_2: 'Take his side.', alan_coins_much: 'Make it about you.', alan_coins_little: 'Ask the price.',
+    alan_why_dig: 'Think about it.', alan_why_much: 'Be a rogue.', alan_why_little: 'Think about coffee.',
+    alan_quiet_2: 'Listen.', alan_quiet_much: 'Break it.', alan_quiet_little: 'Suggest the stairs.',
+  };
+  { const plain = G.dialog; G.dialog = topics => { for (const t of topics) if (t.line && !t.label && S.LABELS[t.line]) t.label = S.LABELS[t.line]; return plain(topics); }; }
   G.sayChoice = id => say(id); // dialogue choices get the same staging as scripted lines
   // everyone present can react to a line: S.onLine (Inês's) plus any hooks pushed onto S.listeners
   S.listeners = [];
@@ -127,7 +164,7 @@
   S.pairOut = async function (npc, opts) {
     opts = opts || {};
     const p = G.player, k = (p.cur && window.SPRITES[p.cur] && window.SPRITES[p.cur].rigid) ? p.cur : p.pairKey || p.pose, m = window.SPRITES[k];
-    npc = npc || p.pairNpc; p.pairWho = null; p.pairNpc = null; p.pairKey = null;
+    npc = npc || p.pairNpc; if (npc && window.Engine) window.Engine.lastPartner = npc; p.pairWho = null; p.pairNpc = null; p.pairKey = null;
     if (!m || !m.rigid) { if (npc) npc.visible = true; p.pose = opts.pose || null; if (opts.dir) p.dir = opts.dir; return; }
     const outOf = (S.CHARS.alan.frames.pairRunIn || {})[k]; // the way in, played backwards
     if (outOf && outOf.length && await runReady(outOf)) {
@@ -256,7 +293,7 @@
       idle: ['robe_idle', 'robe_idle2'], talk: ['robe_talk', 'robe_talk2', 'lacerda_robe', 'robe_talk3'], walk: ['robe_walk1', 'robe_pass1'],
       poses: { lunge: 'robe_lunge', terror: 'robe_terror', read: 'robe_read', kneel: 'robe_kneel', realise: 'robe_realise', command: 'robe_command', grab: 'robe_grab', surge: 'robe_surge' },
       sets: { read: { idle: 'robe_kneel', talk: ['robe_kneel'] }, race: { idle: 'robe_command', talk: ['robe_command'] } } } }, // race: the cistern, after the first note
-    celeste: { scale: 0.86, frames: {
+    celeste: { scale: 0.93, frames: {
       idle: ['celeste', 'celeste_idle2'], talk: ['celeste_talk', 'celeste_talk2'], walk: ['celeste_walkA', 'celeste', 'celeste_walkB', 'celeste'],
       poses: { shout: 'celeste_shout' },
       sets: { wring: { idle: 'celeste_wring_full', talk: ['celeste_wring_full'] },
@@ -471,7 +508,7 @@
     if (f.ines_plan && !f.reserve_raided) {
       if (f.heist_done) return 'ines_hint_register';
       if (!f.se_visited) return 'ines_hint_se';
-      if (!(f.se_exhibits >= 2) || !f.se_plan_on) return 'ines_hint_exhibits';
+      if (!f.se_plan_on) return 'ines_hint_exhibits';
       if (!(f.dig_questions >= 3)) return 'ines_hint_dig';
       if (!f.lanyard_taken) return f.in_pit ? 'ines_hint_shirt' : 'ines_hint_lanyard';
       if (!f.key_tossed) return 'ines_hint_toss_2';

@@ -3,7 +3,7 @@
 > **Author's decisions (Oct 2026), these override the rest of this document:**
 > - **Inês** stays as in the game: a Black Brazilian woman from Salvador, black blazer over a band tee, high-waisted jeans, heels, gold hoops. The profile below has been updated to match.
 > - **Celeste is Rui's mother.**
-> - **Alan's mother, Eleanor, lives in St. Augustine, Florida**; this is explored in the sequel.
+> - **Alan's mother, Lorraine, lives in St. Augustine, Florida**; this is explored in the sequel.
 > - **Rui's line:** the game version stays. "Stop feeling up my constable" is retired; when Rui walks back in, Alan and Teixeira spring apart and Rui comments, mildly surprised.
 
 # The Drowned Bell — Character Backstories & Psychological Profiles
@@ -29,7 +29,7 @@ current build disagree, the build wins.
 **The timeline that holds it together.** Joaquim born 1912, Amália two
 years later. Joaquim marries 1935. Pedro born 1937. Celeste born 1925. Vicente born
 1943, Tomás 1944: both boys are in the cistern in 1955. Alan born 1958.
-Pedro, a fisherman, is lost off Cascais in 1962; Eleanor goes home to St. Augustine. Inês born 1961. Vasco born 1957. Joaquim dies ten days
+Pedro, a fisherman, is lost off Cascais in 1962; Lorraine goes home to St. Augustine. Inês born 1961. Vasco born 1957. Joaquim dies ten days
 before the game.
 
 ## Alan Sanches
@@ -38,17 +38,18 @@ before the game.
 |--------|----------------------------------------------------------------------------------------------------------------|
 | Born   | 1958, Lisbon; 37 in 1995                                                                                       |
 | Work   | Owner of Livraria Sanches, Alfama, since Joaquim stepped back; the last Sineiro                                |
-| Family | Father Pedro, fisherman (lost 1962); mother Eleanor Solana, American, from St. Augustine; raised by his grandfather Joaquim |
+| Family | Father Pedro, fisherman (lost 1962); mother Lorraine Delaney, American, from St. Augustine; raised by his grandfather Joaquim |
 | Look   | Leather jacket, a cream suit for occasions, a cigarette when idle                                              |
 | Voice  | Laid-back, quick, warm; ElevenLabs Roger                                                                       |
 
 **Backstory.** Alan's first name is his mother's doing: "Alan" is
-Eleanor's American choice, and it marked him as foreign in every Alfama
+Lorraine's American choice, and it marked him as foreign in every Alfama
 classroom. His father Pedro was a fisherman, who went out off Cascais one
 morning in 1962, when Alan was four, and never came back; Alan can't remember
-his face. Eleanor went home, and left him with Joaquim, above the shop. He
-spent the summers of his boyhood with her in Florida, and then he didn't. He has her number
-and hasn't called in two years.
+his face. Lorraine went home, and left him with Joaquim, above the shop. He
+spent the summers of his boyhood with her in Florida until August 1970, when he
+was twelve, and hasn't seen her since. She writes, and rings at Christmas and on
+his birthday (Novel IV); he has her number and hasn't rung it himself in two years.
 
 Joaquim raised him kindly and from a distance. He taught Alan books,
 coffee and silence, and never once mentioned bells. Alan grew up in a
@@ -331,7 +332,7 @@ and never spoke of that night again. A year later he deposited the
 Brotherhood's papers with the Sé, and told a museum what he never told
 his family.
 
-When Pedro died and Eleanor left, he raised Alan without a word about
+When Pedro died and Lorraine left, he raised Alan without a word about
 bells, hoping silence would protect him. In his last weeks he could see
 it starting again. He wrote warnings, a list of founders and a cipher,
 and was drowned before he could finish.
@@ -635,18 +636,21 @@ stopped, and the reason the finale works.
 ### Pedro Sanches (1937–1962)
 
 Alan's father, Joaquim's only son. Warm, restless, the one Sanches who
-wanted to leave Lisbon; he met Eleanor when she came to Lisbon as a
+wanted to leave Lisbon; he met Lorraine when she came to Lisbon as a
 young woman. He became a fisherman, went out off Cascais one morning in
 1962, when Alan was four, and never came back. No body came home. The
 sea took the Sineiro's son without any bell at all, and Joaquim read it
 as a judgement **(new)**. His silence about it is part of what Alan
 inherited.
 
-### Eleanor Solana
+### Lorraine Delaney
 
 Alan's mother, an American from St. Augustine, Florida. She met Pedro in
 Lisbon in 1957, and when he was lost she went home and left Alan with
-Joaquim; he spent his boyhood summers with her. She knew nothing of the
+Joaquim. He last saw her in August 1970, when he was twelve; since then
+there have been letters, postcards and calls at Christmas and birthdays
+(Novel IV, which names her: Lorraine Delaney Sanches Whitfield, born 1937,
+remarried to Earl Whitfield, with a daughter, Shelby, born 1972). She knew nothing of the
 bells except one thing Joaquim told her: if the bell in the Castillo's
 watchtower ever rang, she was to call whichever Sanches was left. She
 thought he was a crazy old man (Novel III). *The older idea, that her
@@ -655,7 +659,7 @@ protection, is ruled out by Novel III.*
 
 She lives in St. Augustine in 1995. (Her marriage to Ambrose Pell is an old
 proposal; no novel has it.) Alan has her number and hasn't
-called in two years. The dawn phone call is the start of a
+rung it himself in two years. The dawn phone call is the start of a
 reconciliation. **Fix in the
 bible:** the cast table gave her number in the wrong city; it should be
 St. Augustine.
@@ -716,7 +720,7 @@ piece Alan uncovers moves him from avoidance to commitment.
 | Zé        | To be left alone, and not to be              | That he's had men before                    | His knife, a sardine                                      |
 
 **Settled:** Pedro was a fisherman, lost off Cascais in 1962 (the novels; this
-replaces the colonial wars); Eleanor lives in St. Augustine in 1995; Alan is
+replaces the colonial wars); Lorraine lives in St. Augustine in 1995; Alan is
 his legal name, chosen by his mother. **Still open:** which **(new)**
 details above you want to keep.
 

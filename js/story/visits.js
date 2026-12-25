@@ -228,7 +228,7 @@
   const goOut = async (v, ...via) => { for (const q of via) await v.walkTo(...q); return S.leaveBy(v, 'street', { sound: 'door' }); }; // out by the door behind the counter
   const along2 = (a, pts) => { const w = a.walkTo(...pts[0]); a.path.push(...pts.slice(1)); return w; }; // one walk through all the points, no stop between
   async function arrive(who) {
-    await G.player.walkTo(716, 618); // in from the street, out of the doorway
+    await G.player.walkTo(716, who === 'cop' ? 646 : 618); // in from the street, out of the doorway (level with the officer, so they stand face to face)
     if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(Object.keys(window.SPRITES).filter(k => (who === 'cop' ? /^cop_(walk6_|visit)/ : /^guitar_(walk6_|visit)/).test(k)).map(k => 'spr:' + k));
     visitor = who; G.refreshNpcs();
     { const i = G.npc('ines'); if (i && !window.FAST && Math.hypot(i.x - 610, i.y - 590) > 12) { i.pose = null; await i.walkTo(610, 590); i.dir = 'e'; } } // from her work to her own place, clear of Alan
@@ -496,6 +496,10 @@
       await G.fade(true); G.endStill();
     } else await G.say('narr_key_later', { offscreen: true });
     p.x = 760; p.y = 612; p.dir = 'w'; p.pose = null;
+    // (she may have been off at one of her jobs: then her first line came from off the picture, her lips still, and she
+    // stood behind him for the rest) in her own place, a yard from him, looking at him, her faces in before she needs them
+    if (ines) { ines.stop && ines.stop(); ines.pose = null; ines.set = null; ines.x = 596; ines.y = 606; ines.dir = 'e'; }
+    if (window.Engine.ensure && !window.FAST) await Promise.race([window.Engine.ensure(['deadpan', 'eyeroll', 'sympathetic', 'worried', 'write'].map(k => 'ines_' + k).filter(k => window.SPRITES[k]).map(k => 'spr:' + k)), T(2500)]);
     await G.fade(false);
     const face = (k, f) => async () => {
       const P = ines && ines.c.frames.poses;
@@ -504,7 +508,7 @@
     };
     const fluster = async k => { p.pose = 'fluster'; await say(k); p.pose = null; };
     await G.busy(async () => {
-      if (ines) ines.dir = 'e';
+      if (ines) { ines.stop && ines.walking && ines.stop(); ines.x = 596; ines.y = 606; ines.dir = 'e'; }
       await face('deadpan', () => say('ines_key_1'))();
       await fluster('alan_key_deny_1');
       await face('eyeroll', () => say('ines_key_2'))();
@@ -512,7 +516,7 @@
       await face('sympathetic', () => say('ines_key_3'))();
       await face('worried', () => say('ines_key_4'))();
       await T(700);
-      p.dir = 'e'; await say('alan_key_deny_3'); // he can't look at her
+      p.dir = 'w'; await say('alan_key_deny_3'); // (facing her: not meeting her eye is in the voice)
       await face('write', () => say('ines_key_5'))();
       sfx('stairs', 0.5); await T(600);
     });

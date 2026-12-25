@@ -71,7 +71,11 @@ const STEPS = [
   // Puzzle I-D: the Sé
   ...mapOut('Sé de Lisboa', 'se_out', "The cathedral's door", 'se_museum'),
   look('museum: the panorama', 'Panorama of Lisbon, 1700'),
-  look('museum: the alminhas panel', 'Alminhas panel', { expect: 'f.se_exhibits >= 2 && f.se_plan_on' }),
+  look('museum: the gold', 'Gold of the fleets'),
+  look('museum: the ex-votos', "Sailors' ex-votos"),
+  look('museum: the shipwreck book', 'História Trágico-Marítima'),
+  look('museum: the engraving', 'Engraving: 1 November 1755', { expect: '!f.se_plan_on' }),
+  look('museum: the alminhas panel, the last of the six', 'Alminhas panel', { expect: 'f.se_exhibits >= 6 && f.se_plan_on' }),
   go('museum: into the cloister', 'Cloister', 'se_cloister'),
   look('cloister: the casting pit', 'Casting pit', { expect: 'f.saw_pit' }),
   look('cloister: the founder marks', 'Founder marks', { expect: 'f.saw_marks' }),
@@ -106,8 +110,8 @@ const STEPS = [
   ...outBy('police: out', 'Door', 'police_out'),
   // II.2 the lavadouro
   ...mapOut('Lavadouro do Alfama', 'lavadouro_out', 'The washhouse door', 'lavadouro'),
-  use("lavadouro: help Celeste wring the sheet; the river, the tile, 1955", "Celeste's sheet", null,
-    { answers: ['river', 'this tile', 'refused to sign', 'Goodbye'], expect: 'f.met_celeste && f.lore_turnings && f.lore_bronze && f.knows_1955_boy' }),
+  talk('lavadouro: Celeste asks for a hand', 'celeste', [], { expect: 'f.twist_asked && !f.met_celeste' }),
+  talk('lavadouro: help Celeste wring the sheet; the river, the tile, 1955', 'celeste', ['river', 'this tile', 'refused to sign', 'Goodbye'], { expect: 'f.met_celeste && f.lore_turnings && f.lore_bronze && f.knows_1955_boy' }),
   ...outBy('lavadouro: out', 'Way out', 'lavadouro_out'),
   // II.1a Teixeira's visit brings the Ferreira key (declined: the short way)
   ...MAP_TO_SHOP.slice(0, 1),
@@ -381,7 +385,10 @@ async function runStep(step, i) {
       quiet = 0;
       const want = answers.shift();
       if (!want) return report(step, i, 'a dialog menu opened that the step has no answer for: [' + s.dialog.join(' | ') + ']');
-      const k = s.dialog.findIndex(t => t.toLowerCase().includes(want.toLowerCase()));
+      // (the buttons show the gist, S.LABELS; the steps name the line itself, so its label is looked up)
+      const said = await page.evaluate(w => { const L = window.LINES, B = window.S.LABELS || {}; return Object.keys(B).filter(id => L[id] && L[id][1].toLowerCase().includes(w.toLowerCase())).map(id => B[id]); }, want);
+      let k = s.dialog.findIndex(t => t.toLowerCase().includes(want.toLowerCase()));
+      if (k < 0) k = s.dialog.findIndex(t => said.includes(t));
       if (k < 0) return report(step, i, `no dialog option containing "${want}": [${s.dialog.join(' | ')}]`);
       await page.evaluate(k => document.querySelectorAll('#dialog.open button')[k].click(), k);
       continue;

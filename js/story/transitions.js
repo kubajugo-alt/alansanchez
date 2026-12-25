@@ -25,8 +25,9 @@
   // O Sino Afogado: [seconds into the recording, painting] (S.SINO_LYRICS in ch1.js has the sung lines);
   // null brings back the live room for the final refrain
   S.FADO_SLIDES = [
-    [14.0, 'still_fado_harbour', L2R],     // intro, into "Nine days the fog lies over the river, over the quay"
-    [27.2, 'still_fado_widow', R2L],       // "nine nights the bronze sleeps where no one hears it any more"
+    // she sings the whole first line in front of him (from 19.5) before the first painting comes up
+    [26.6, 'still_fado_harbour', L2R],     // "nine nights the bronze sleeps..."
+    [31.4, 'still_fado_widow', R2L],       // "...where no one hears it any more"
     [35.8, 'still_fado_cistern', UP],      // "The founders, out of fear, cut out its tongue one day"
     [42.8, 'still_fado_pour', DOWN],       // "and bound it with the blood that ran in their veins"
     [50.0, 'still_fado_lowering', DOWN],   // first chorus: "Oh, my bell-founder love, don't speak to me of your bell"

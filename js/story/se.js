@@ -143,14 +143,14 @@
   S.loreOrder = () => { if (F().founder_order && F().heard_bells) S.lore('order'); };
 
   // ---------------------------------------------------------------- the exhibits
-  // two the plan needs (the panorama and the alminhas), four for the curious
+  // all six are part of the plan: Inês sends him out to the cloister once they have looked at every one
   const EXHIBITS = {
     panorama: { need: true, lines: ['ines_panorama', 'alan_panorama'] },
-    gold: { lines: ['ines_gold', 'alan_gold'] },     // optional since the exposition cap
-    exvoto: { lines: ['ines_exvoto', 'alan_exvoto'] },
+    gold: { need: true, lines: ['ines_gold', 'alan_gold'] },
+    exvoto: { need: true, lines: ['ines_exvoto', 'alan_exvoto'] },
     alminhas: { need: true, lines: ['ines_nograve', 'ines_saudade', 'alan_saudade'] },
-    htm: { lines: ['ines_htm', 'alan_htm'] },
-    engraving: { lines: ['ines_1755', 'alan_1755'] },
+    htm: { need: true, lines: ['ines_htm', 'alan_htm'] },
+    engraving: { need: true, lines: ['ines_1755', 'alan_1755'] },
   };
   S.exhibit = async function (id) {
     const ex = EXHIBITS[id], seen = F().se_seen || (F().se_seen = {});
@@ -165,7 +165,7 @@
     if (ines && ines.visible) { ines.dir = ines.x < G.player.x ? 'e' : 'w'; if (window.SPRITES.ines_plaque) ines.pose = 'plaque'; }
     try { await say(...lines); } finally { if (ines) ines.pose = null; }
     if (ex.need && !seen[id]) { seen[id] = true; F().se_exhibits = Object.keys(EXHIBITS).filter(k => EXHIBITS[k].need && seen[k]).length; }
-    // the last of the two she asked for: she sends him out to the cloister
+    // the last of them: she sends him out to the cloister
     if (F().se_exhibits >= NEED_EX && !F().se_plan_on && ines && ines.visible) await S.inesGo();
   };
   const NEED_EX = Object.values(EXHIBITS).filter(e => e.need).length;
@@ -238,10 +238,12 @@
   const pitStage = a => {
     if (!a || a._climb) return; // (S.climbOut stages him itself as he comes over the rim)
     // kneeling or sitting, they'd vanish behind the rim: the camera cheats them up a little so heads and shoulders show
-    if (inPit(a)) { a._pit = true; a.sink = /kneel|ladder|crouch|act_(trowel|brush)/.test(String(a.pose || '') + ' ' + String(a.set || '')) ? PIT_SINK - 0.12 : PIT_SINK; a.h = PIT_H; a.clipY = PIT_RIM;
+    if (inPit(a)) { a._pit = true; const now = performance.now(), dt = Math.min(0.1, (now - (a._pitT || now)) / 1000), first = !a._pitT || now - a._pitT > 400; a._pitT = now;
+      const to = /kneel|ladder|crouch|act_(trowel|brush)/.test(String(a.pose || '') + ' ' + String(a.set || '')) ? PIT_SINK - 0.12 : PIT_SINK; // (down and up with the knees, not in one frame)
+      a.sink = first || window.FAST ? to : a.sink + (to - a.sink) * Math.min(1, dt * 9); a.h = PIT_H; a.clipY = PIT_RIM;
       // a pair painting stands him a little higher (Vasco's feet set it): the rim still cuts them where it is, and once
       // they're apart he settles back to it
-      const m = window.SPRITES[a.cur]; if (!a.walking && !(m && m.rigid) && !a.pairKey && a.y < PIT_RIM) a.y = Math.min(PIT_RIM, a.y + 0.6);
+      const m = window.SPRITES[a.cur]; if (!a.walking && !(m && m.rigid) && !a.pairKey && a.y < PIT_RIM) a.y = PIT_RIM - a.y < 0.4 ? PIT_RIM : a.y + (PIT_RIM - a.y) * Math.min(1, dt * 14);
     } else if (a._pit) { a._pit = false; a.sink = 0; a.h = null; a.clipY = null; }
   };
   S.PIT_RIM = PIT_RIM;
@@ -284,7 +286,7 @@
     lights: [
       { x: 660, y: 250, rgb: '238,240,244', power: 0.34, reach: 1400, rim: 0.5, shadow: 0.5, floor: [660, 520], height: 700 }, // daylight from the garth
     ],
-    entries: { default: [1190, 650, 'w'], se_museum: [1190, 650, 'w'], se_tower: [140, 640, 'e'] },
+    entries: { default: [1096, 634, 'w'], se_museum: [1096, 634, 'w'], se_tower: [140, 640, 'e'] },
     anim(g, t) {
       pitStage(G.player); pitStage(G.npc('vasco')); FX.leaves(g, t, 600, 690, 11);
       const vd = G.npc('vasco'); if (vd && vd._pit) FX.motes(g, t, 610, 515, 380, 90, 12, '235,215,180'); // dust in the pit while he digs
@@ -319,8 +321,8 @@
     hotspots: [
       { name: 'Casting pit', rect: [550, 505, 512, 108], at: PIT, face: 'n',
         look: () => { F().saw_pit = true; return say('narr_look_pit'); },
-        // a plain click looks first (the questions for Vasco need it), then it's the ladder
-        use: () => F().in_pit ? say('alan_fail_04') : !F().saw_pit ? (F().saw_pit = true, say('narr_look_pit')) : say('alan_pit_ladder') },
+        // a plain click looks first (the questions for Vasco need it), then it's the ladder: no 'use' until he has looked
+        get use() { return F().in_pit ? () => say('alan_fail_04') : F().saw_pit ? () => say('alan_pit_ladder') : null; } },
       { name: 'Founder marks', rect: [612, 516, 150, 70], at: [690, 628], face: 'n', look: () => { F().saw_marks = true; return say('narr_look_pitmarks'); } },
       { name: 'Mould fragments', rect: [812, 384, 140, 72], at: [880, 626], face: 'n', look: () => { F().saw_frags = true; return say('narr_look_frags'); } },
       { name: () => F().ch >= 3 && F().decoded ? 'Stair to the bell tower' : 'Chained stair', rect: [25, 150, 190, 420], at: [130, 610], face: 'n',
@@ -329,7 +331,7 @@
           if (F().vasco_thursday && !F().stair_beat) { F().stair_beat = true; G.player.dir = 'w'; await say('alan_stair'); }
           await G.goRoom('se_tower', 'se_cloister');
         } },
-      { name: 'Museum', rect: [1130, 200, 130, 330], at: [1200, 630], exit: 'se_museum', entry: 'se_cloister' },
+      { name: 'Museum', rect: [1130, 200, 130, 330], at: [1096, 634], exit: 'se_museum', entry: 'se_cloister' },
     ],
   };
 
@@ -490,16 +492,16 @@
     faceInes(); await S.throwKey(p, ines);
     G.takeItem('reserve_key'); F().key_tossed = true;
     await G.say('narr_catch', { offscreen: true });
-    // she slips off to the left along the arcade, and Vasco catches her in the glass of the find tray by him.
+    // she slips off along the arcade to the museum, and Vasco catches her in the glass of the find tray by him.
     // He watches her go, and says nothing (he lets it happen; that's Thursday's secret, not today's)
     p.dir = 'e';
     let gone = null;
-    if (ines && ines.visible) { ines.pose = null; ines.dir = 'w'; gone = ines.walkTo(-90, 612); }
+    if (ines && ines.visible) { ines.pose = null; gone = window.FAST ? null : ines.walkTo(1060, 668).then(() => S.leaveBy(ines, 'se_museum', { keep: true })); } // round the front of the pit and in at the museum door
     S.glassGlint = performance.now();
     if (v) { if (window.SPRITES.vasco_kneel_look) v.pose = 'kneel_look'; else { v.pose = null; v.dir = 'n'; } } // still on his knees, eyes on the tray
     await T(900);
     await G.say('narr_glimpse', { offscreen: true });
-    if (gone) await Promise.race([gone, T(2500)]);
+    if (gone) await Promise.race([gone, T(6000)]);
     if (v) { v.dir = 'e'; v.pose = kneel; }
     G.refreshNpcs(); // Inês is in the reserve
     if (v && S.CHARS.vasco.frames.sets.kneel) { v.pose = null; v.set = 'kneel'; } // talking on his knees
@@ -555,18 +557,22 @@
     try {
       // meanwhile, in the reserve
       await S.still('still_se_reserve', 'se_museum', async () => {
-        await G.say('narr_reserve', { offscreen: true });
-        await S.readJoaquimCard();
+        await G.say('narr_reserve', { offscreen: true }); // (the card itself is read once, when she hands it over)
       }, { zoom: [1.04, 1.1] });
     } finally { G.cutscene = false; }
     F().pit_exchanges = EX.length;
     const p = G.player, v = G.npc('vasco');
     // she's back at the rim while he shows Alan the Roman floor, on his knees, eyes down
     F().ines_back = true; G.refreshNpcs();
+    const back = G.npc('ines'); if (back && !window.FAST) back.visible = false;
     if (v) { v.pose = window.SPRITES.vasco_act_brush_a ? 'act_brush_a' : S.kneelDown(); v.dir = 'e'; } // kneeling, brushing at the floor
     await say('vasco_roman');
-    sfx('key_jingle', 0.2);
-    await G.say('narr_key_back', { offscreen: true });
+    // ...and as the narrator says it, she comes out of the museum and along the pit's near edge to Alan's side of it
+    const comes = back && !window.FAST ? S.comeInBy(back, 'se_museum', [[1070, 668], [668, 646]]).then(() => { back.dir = 'e'; p.dir = 'w'; }) : null;
+    await G.say('narr_key_back', { offscreen: true }); await comes;
+    if (back && !window.FAST) { p.dir = 'w'; if (S.CHARS.ines.frames.poses.point) back.pose = 'point'; p.pose = 'reach'; await T(380); }
+    sfx('key_jingle', 0.2); await T(back ? 420 : 0);
+    if (back) back.pose = null; p.pose = null; p.dir = 'e';
     if (v) { v.pose = null; v.dir = 'w'; }
     // and back where it came from, with the same hands
     await say('alan_collar_2');
@@ -599,7 +605,10 @@
     // Inês and Alan walk into the museum together, and only there does she open the bag
     await say('ines_walk_museum');
     const ines = G.npc('ines');
-    if (!window.FAST) { if (ines) ines.walkTo(1180, 640); await p.walkTo(1200, 650); }
+    if (!window.FAST && ines) { // she goes in at the door and he after her
+      p.walkTo(1010, 660).then(() => { p.dir = 'e'; });
+      await S.leaveBy(ines, 'se_museum', { keep: true });
+    }
     F().ines_museum = true;
     await G.goRoom('se_museum', 'se_cloister');
     const i2 = G.npc('ines'), p2 = G.player;
@@ -629,9 +638,11 @@
     const i = G.npc('ines'); if (!i) return;
     if (window.FAST) { S.inesWanderOn = false; return; } // (the scripted test wants her where she is)
     S.inesWanderOn = false;
-    i.x = -80; i.y = 612; i.dir = 'e';
-    await T(2600);
-    if (G.npc('ines') !== i || !i.visible || F().key_tossed) return;
+    i.visible = false;
+    await T(2600); // (she comes out of the museum after him)
+    if (G.npc('ines') !== i || F().key_tossed) return;
+    await S.comeInBy(i, 'se_museum', [[1060, 662], [560, 650]]);
+    if (G.npc('ines') !== i || F().key_tossed) return;
     await i.walkTo(380, 606); i.dir = 'n';
     i._wNext = performance.now() + 2500; S.inesWanderOn = true;
   };
@@ -661,9 +672,9 @@
       const to = [ines.x - s * 26, ines.y - ih * 0.86];
       const dur = window.FAST ? 30 : 650;
       flight = { t0: performance.now(), dur, from, to };
-      await T(dur * 0.8);
+      await T(dur * 0.4); // her hand is up while the key is still coming down to it
       if (window.SPRITES.ines_catch) ines.pose = 'catch';
-      await T(dur * 0.2 + 60);
+      await T(dur * 0.6);
       flight = null; sfx('key_pickup', 0.35);
       await T(window.FAST ? 20 : 500);
     } else await T(400);
@@ -682,6 +693,20 @@
   // ---------------------------------------------------------------- documents
   const PAPER = 'close:paper_aged';
   S.readJoaquimCard = () => G.closeup([{ img: PAPER, cls: 'doc-hand', html: `<p style="margin-top:3em">Deposited 1956 by J. Sanches.</p><p>Sealed.</p><p>Not to be exhibited.</p>` }]);
+  // the Brotherhood's register, open on the shop counter: the drowned, the Masses, then the one line that isn't a Mass,
+  // and on its last page a note in Joaquim's hand (Inês reads it out: ines_register_fado)
+  const REG = [['14 Fev.', 'Manuel Dias, caulker. Lost off Cabo da Roca.', '1 Mass'], ['3 Mar.', 'The three sons of Widow Roque. No bodies.', '3 Masses'], ['19 Mai.', 'João Baptista, ship’s boy, aged eleven.', '1 Mass'],
+    ['2 Ago.', '<i>Santa Rita</i>, all hands. Forty-one names overleaf.', '41 Masses'], ['8 Nov.', 'António, husband of Luzia. She asks every week.', '1 Mass']];
+  S.readRegisterPages = () => G.closeup([
+    { img: PAPER, cls: 'doc-typed', html: `<p style="font-family:'IM Fell English',serif;text-align:center">BROTHERHOOD OF THE DROWNED BELL<br>Register of the drowned, 1753</p>
+      <table class="doc-table" style="font-size:.86em;text-align:left">${REG.map(r => `<tr><th style="white-space:nowrap">${r[0]}</th><td style="text-align:left">${r[1]}</td><td style="white-space:nowrap">${r[2]}</td></tr>`).join('')}</table>
+      <p style="font-family:'IM Fell English',serif;margin-top:1em">Paid by the widows, in copper.</p>` },
+    { img: PAPER, cls: 'doc-typed', html: `<p style="font-family:'IM Fell English',serif;text-align:center">1754</p>
+      <p style="font-family:'IM Fell English',serif">Received of a gentleman who will not have his name written here: gold, for one bell.</p>
+      <p style="font-family:'IM Fell English',serif">The widows ask what a bell is for, when there are Masses.</p>
+      <p style="font-family:'IM Fell English',serif">They are told: Masses are for the dead. The bell is to bring them home.</p>
+      <p style="font-family:'IM Fell English',serif;margin-top:1.6em">No Masses are entered after this day.</p>` },
+    { img: PAPER, cls: 'doc-hand', html: `<p style="margin-top:3em">O Sino Afogado.</p><p>Sung at the Taberna da Saudade.</p>` }]);
   S.readCharter = async function (quiet) {
     await G.closeup([{ img: PAPER, cls: 'doc-typed', html: `<p style="font-family:'IM Fell English',serif;text-align:center">RULE OF THE BROTHERHOOD OF THE DROWNED BELL<br>Lisbon, 1754</p>
       <p>I. The Sea has taken our husbands, our sons and our ships, and what is taken must be returned.</p>
@@ -816,7 +841,7 @@
     await G.busy(async () => {
       if (ines) { ines.engaged++; }
       await say('ines_liked_2', 'alan_key');
-      sfx('page');
+      await S.readRegisterPages();
       await say('ines_irmandade'); S.lore('irmandade');
       await say('ines_register_fado', 'ines_sketch_3');
       F().reserve_raided = true;
