@@ -1,0 +1,24 @@
+order in the traced game:
+alan_suit_recognise
+lacerda_weather
+narr_look_case
+alan_sketch_tongue
+narr_look_tagged
+alan_jc
+narr_look_afonso
+alan_look_afonso
+narr_look_musicbox
+alan_out_se_3
+vasco_fragment
+vasco_sleep
+alan_fine
+vasco_thursday_then
+alan_cameo
+
+lacerda_weather [lacerda] [smiling] I never get wet, Senhor Sanches. It's a family gift.
+lacerda_hello_2 [lacerda] [smooth, appraising] Senhor Sanches, I believe. We've never met, but I know the name. Joaquim Sanches's grandson. The last Sineiro, they say. What brings you to the Chiado?
+
+state 127 ch.3 antiques | lacerda | look -> narr_look_lacerda
+state 127 ch.3 antiques | lacerda | talk -> lacerda_hello_2 alan_lac_clocks lacerda_clocks alan_collect
+state 131 ch.3 antiques | lacerda | look -> narr_look_lacerda
+state 131 ch.3 antiques | lacerda | talk -> lacerda_hello_2 alan_lac_clocks lacerda_clocks alan_collect

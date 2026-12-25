@@ -1,0 +1,24 @@
+narr_look_lamp_off [narr] Grandfather's banker's lamp, dark for the first time since the funeral. The cat has lodged a complaint.
+narr_look_lamp_banker [narr] Grandfather's green banker's lamp. It has burned over his desk since the funeral. Nobody had the heart to switch it off, and the cat has made the most of it.
+narr_shirt [narr] Somewhere between the third button and the fourth, the reserve key slipped off its clip and into Alan's pocket. Vasco was looking at Alan's face. Nobody ever watches the hands.
+narr_look_vasco [narr] Dr. Vasco Teles: tweed in November, clay to the elbows, and a brass key on a lanyard, bouncing against a very good chest.
+narr_look_lamp [narr] A street lamp, burning at noon. Nobody has bothered to switch them off since the fog came.
+narr_look_lamp_night [narr] A street lamp, burning, for once, at the proper hour.
+
+state 067 ch.2 shop | Banker's lamp | look -> narr_look_lamp_off
+state 067 ch.2 shop | Banker's lamp | use -> alan_lamp_again
+state 154 ch.4 shop | Banker's lamp | look -> narr_look_lamp_off
+state 154 ch.4 shop | Banker's lamp | use -> alan_lamp_again
+state 169 ch.5 shop | Banker's lamp | look -> narr_look_lamp_banker
+state 169 ch.5 shop | Banker's lamp | use -> alan_lamp_machine
+state 066 ch.2 street | Street lamp | look -> narr_look_lamp
+state 068 ch.2 street | Street lamp | look -> narr_look_lamp
+state 079 ch.2 street | Street lamp | look -> narr_look_lamp
+state 081 ch.2 street | Street lamp | look -> narr_look_lamp
+state 113 ch.2 street | Street lamp | look -> narr_look_lamp
+state 115 ch.3 street | Street lamp | look -> narr_look_lamp
+state 153 ch.3 street | Street lamp | look -> narr_look_lamp
+state 155 ch.4 street | Street lamp | look -> narr_look_lamp
+state 174 ch.5 street | Street lamp | look -> narr_look_lamp_night
+state 176 ch.5 street | Street lamp | look -> narr_look_lamp_night
+{"snap":37,"ch":1,"room":"se_cloister","target":"vasco","verb":"look","said":["narr_look_vasco"],"sfx":[]}

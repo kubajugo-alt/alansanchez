@@ -1,0 +1,93 @@
+water_scoop calls during the narrator, by tools/bath_rt.mjs (player route: click on the rinsing tank)
+{"fix":false,"scoop":"undefined","calls":89,"over_s":9,"before":-22.4,"during":-20.5,"limit":-0.5,"errs":[],"lines":["celeste_twist","alan_bath_1","celeste_bath_1","alan_bath_2","narr_bath","celeste_bath_2"]}
+{"fix":true,"scoop":"14","calls":2,"over_s":3,"before":-22.5,"during":-20.1,"limit":-0.1,"errs":[],"lines":["celeste_twist","alan_bath_1","celeste_bath_1","alan_bath_2","narr_bath","celeste_bath_2"]}
+{"fix":false,"scoop":"undefined","calls":367,"over_s":9.2,"before":-22.3,"during":-19.2,"limit":-0.5,"errs":[],"lines":["celeste_twist","alan_bath_1","celeste_bath_1","alan_bath_2","narr_bath","celeste_bath_2"]}
+
+level at the output (dB, 370 ms windows) over the narrator: lowest tenth / middle / highest tenth
+  as shipped, this computer -23.5 / -20.5 / -18.1
+  as shipped, drawing free (a fast computer) -22.2 / -18.9 / -17.0
+  with BATH_RUNS.scoop = 14   -27.7 / -21.1 / -17.2
+
+?scene=bath, real speed:
+   39.30 s  sound bath_plunge 0.8
+   40.51 s  sound water_scoop 0.3
+   40.64 s  sound water_scoop 0.3
+   40.70 s  sound water_scoop 0.3
+   40.70 s  line narr_bath
+   40.89 s  sound water_scoop 0.3
+   40.97 s  sound water_scoop 0.3
+   41.06 s  sound water_scoop 0.3
+   41.17 s  sound water_scoop 0.3
+   41.35 s  sound water_scoop 0.3
+   41.45 s  sound water_scoop 0.3
+   41.54 s  sound water_scoop 0.3
+   41.64 s  sound water_scoop 0.3
+   41.75 s  sound water_scoop 0.3
+   41.91 s  sound water_scoop 0.3
+   42.09 s  sound water_scoop 0.3
+   42.09 s  sound water_scoop 0.3
+   42.20 s  sound water_scoop 0.3
+   42.29 s  sound water_scoop 0.3
+   42.44 s  sound water_scoop 0.3
+   42.59 s  sound water_scoop 0.3
+   42.73 s  sound water_scoop 0.3
+   42.79 s  sound water_scoop 0.3
+   42.91 s  sound water_scoop 0.3
+   43.03 s  sound water_scoop 0.3
+   43.15 s  sound water_scoop 0.3
+   43.26 s  sound water_scoop 0.3
+   43.32 s  sound water_scoop 0.3
+   43.37 s  sound water_scoop 0.3
+   43.44 s  sound water_scoop 0.3
+   43.62 s  sound water_scoop 0.3
+   43.77 s  sound water_scoop 0.3
+   43.85 s  sound water_scoop 0.3
+   43.93 s  sound water_scoop 0.3
+   44.01 s  sound water_scoop 0.3
+   44.13 s  sound water_scoop 0.3
+   44.19 s  sound water_scoop 0.3
+   44.25 s  sound water_scoop 0.3
+   44.39 s  sound water_scoop 0.3
+   44.45 s  sound water_scoop 0.3
+   44.59 s  sound water_scoop 0.3
+   44.75 s  sound water_scoop 0.3
+   44.90 s  sound water_scoop 0.3
+   45.06 s  sound water_scoop 0.3
+   45.13 s  sound water_scoop 0.3
+   45.25 s  sound water_scoop 0.3
+   45.42 s  sound water_scoop 0.3
+   45.57 s  sound water_scoop 0.3
+   45.65 s  sound water_scoop 0.3
+   45.73 s  sound water_scoop 0.3
+   45.82 s  sound water_scoop 0.3
+   45.98 s  sound water_scoop 0.3
+   46.14 s  sound water_scoop 0.3
+   46.22 s  sound water_scoop 0.3
+   46.31 s  sound water_scoop 0.3
+   46.47 s  sound water_scoop 0.3
+   46.62 s  sound water_scoop 0.3
+   46.75 s  sound water_scoop 0.3
+   46.87 s  sound water_scoop 0.3
+   47.00 s  sound water_scoop 0.3
+   47.13 s  sound water_scoop 0.3
+   47.21 s  sound water_scoop 0.3
+   47.35 s  sound water_scoop 0.3
+   47.41 s  sound water_scoop 0.3
+   47.55 s  sound water_scoop 0.3
+   47.68 s  sound water_scoop 0.3
+   47.83 s  sound water_scoop 0.3
+   47.95 s  sound water_scoop 0.3
+   48.02 s  sound water_scoop 0.3
+   48.09 s  sound water_scoop 0.3
+   48.23 s  sound water_scoop 0.3
+   48.40 s  sound water_scoop 0.3
+   48.54 s  sound water_scoop 0.3
+   48.62 s  sound water_scoop 0.3
+   48.72 s  sound water_scoop 0.3
+   48.82 s  sound water_scoop 0.3
+   48.91 s  sound water_scoop 0.3
+   48.98 s  sound water_scoop 0.3
+   49.13 s  sound water_scoop 0.3
+   49.30 s  sound water_scoop 0.3
+   49.46 s  sound water_scoop 0.3
+   49.55 s  sound splash 0.25

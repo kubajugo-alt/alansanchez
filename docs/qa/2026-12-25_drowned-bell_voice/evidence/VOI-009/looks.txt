@@ -1,0 +1,42 @@
+narr_look_tavern [narr] Lamplight, cigarette smoke, and the ghost of a thousand grilled sardines.
+narr_look_shelves [narr] Livraria Sanches. Four thousand second-hand books, sorted by a system known only to the late Joaquim Sanches, and to no one since.
+narr_look_arches [narr] Stone arches, black with a century of steam. The fog comes in under them as if it needs a wash.
+narr_look_antiques [narr] Antiguidades Lacerda. Saints without churches, charts without ships, a bell without a deck. Everything in here used to belong to somebody.
+alan_look_barometer [alan] A brass barometer in the window, needle on 'Bom tempo'. Fine weather. It's either broken, or it's boasting.
+narr_look_board [narr] A corkboard of photographs. Three bedrooms, three bodies, and three small shards of blue tile laid neatly on three pillows.
+
+state 175 ch.5 tavern | Fado poster | look -> narr_look_tavern
+state 066 ch.2 street | Bookshop window | look -> narr_look_shelves
+state 068 ch.2 street | Bookshop window | look -> narr_look_shelves
+state 079 ch.2 street | Bookshop window | look -> narr_look_shelves
+state 081 ch.2 street | Bookshop window | look -> narr_look_shelves
+state 113 ch.2 street | Bookshop window | look -> narr_look_shelves
+state 115 ch.3 street | Bookshop window | look -> narr_look_shelves
+state 153 ch.3 street | Bookshop window | look -> narr_look_shelves
+state 155 ch.4 street | Bookshop window | look -> narr_look_shelves
+state 174 ch.5 street | Bookshop window | look -> narr_look_shelves
+state 176 ch.5 street | Bookshop window | look -> narr_look_shelves
+state 118 ch.3 convent | Ruined arches | look -> narr_look_arches
+state 123 ch.3 convent | Ruined arches | look -> narr_look_arches
+state 180 ch.5 convent_night | Ruined arches | look -> narr_look_arches
+state 181 ch.5 convent_night | Ruined arches | look -> narr_look_arches
+state 127 ch.3 antiques | Ship's bell | look -> narr_look_antiques
+state 131 ch.3 antiques | Ship's bell | look -> narr_look_antiques
+state 148 ch.3 antiques | Ship's bell | look -> narr_look_antiques
+state 150 ch.3 antiques | Ship's bell | look -> narr_look_antiques
+state 158 ch.4 boat | Ship's bell | look -> narr_look_shipbell
+state 158 ch.4 boat | Ship's bell | use -> alan_ring_shipbell
+state 161 ch.4 boat | Ship's bell | look -> narr_look_shipbell
+state 161 ch.4 boat | Ship's bell | use -> alan_ring_shipbell
+state 167 ch.4 boat | Ship's bell | look -> narr_look_shipbell
+state 167 ch.4 boat | Ship's bell | use -> alan_ring_shipbell
+state 127 ch.3 antiques | Curios | look -> narr_look_antiques
+state 131 ch.3 antiques | Curios | look -> narr_look_antiques
+state 148 ch.3 antiques | Curios | look -> narr_look_antiques
+state 150 ch.3 antiques | Curios | look -> narr_look_antiques
+state 126 ch.3 antiques_out | Shop window | look -> alan_look_barometer
+state 132 ch.3 antiques_out | Shop window | look -> alan_look_barometer
+state 147 ch.3 antiques_out | Shop window | look -> alan_look_barometer
+state 151 ch.3 antiques_out | Shop window | look -> alan_look_barometer
+state 108 ch.2 police | Corkboard | look -> narr_look_board
+state 110 ch.2 police | Corkboard | look -> narr_look_board

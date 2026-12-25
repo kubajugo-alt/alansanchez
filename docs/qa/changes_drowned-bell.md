@@ -62,3 +62,4 @@ Then go through the 51 findings of the last register (`2026-12-23b_drowned-bell/
 | 37 | 163 | Mouth timing of every line (1,387 redone, the rest with 161 and 162) | Open on stressed syllables, shut in pauses and on m, b, p, no chatter; every speaker |
 | 38 | 166 | Continue after closing the page during the end of Chapter III (Duarte, the Chapter IV card) goes on to the quay | Reload at every point of that ending, both answers; an old stuck save |
 | 39 | 167 | The museum door stays shut to Alan while he is down in the casting pit | Click the door from the pit; his size in the museum, the street and the shop after the pit |
+| 40 | 169 | The washhouse bath: one scoop of water a wash, not a steady noise | The bath at real speed; the narrator clear over it |

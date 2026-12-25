@@ -1,0 +1,26 @@
+alan_rui_hello [alan] You look like a man who hasn't slept, Inspector. We should swap. I've got plenty.
+vasco_sleep [vasco] [concerned] You look like a man who hasn't slept. Is everything all right?
+ines_steam [ines] Archivist's trick. I'll steam them apart. Go and wash your face; you look like a man who's seen a murderer's shop.
+ze_knife [ze] If somebody's going to ring a bell for my mother, take this. You look like a man who'll have to cut something tonight.
+alan_shirt_2 [alan] [close, quietly, working the buttons] Nearly done. There. Now you look like a man who dug up the eighteenth century on purpose.
+celeste_1955_2 [celeste] At dawn on the tenth day I saw Joaquim Sanches come up out of the Carmo grate, carrying something heavy in sailcloth, and a small boy waiting for him at the top. He looked like a man who had left the oven on.
+amalia_sung [amalia] 'Seven times', it says, menino. You heard me. Don't make an old woman sing twice.
+celeste_file_again [celeste] I've said what I'll say about fifty-five. Don't make an old woman say it twice.
+alan_npc_cards [alan] Sueca. Two-handed since the Revolution. Neither of them has noticed it's over.
+cards_talk_1 [cards] [gruff, not looking up] Sueca is a game for four, rapaz. We've been playing it two-handed since the Revolution. Don't sit down.
+mender1_talk_1 [mender1] [weathered, slow] Forty years I've mended nets on this quay. Never seen the river sulk like this. The gulls won't land, and the tide comes in wrong.
+mender1_after [mender1] [weathered, slow] Forty years on this quay. Never seen a boat rock like that on a flat tide.
+mender1_heard [mender1] [weathered, slow] Forty years on this quay. Never before seen gulls leave out of embarrassment.
+alan_room_cop_1 [alan] [softly] Then let me do the talking. For once in my life, I'll keep it short.
+alan_phone_cais_early [alan] No time for calls. For once in my life I have an excuse.
+alan_lacdoor_shut [alan] I've got what I came for. [beat] For once in my life, I'm going to leave while I'm ahead.
+alan_npc_busy [alan] They're busy. Somebody in this city has to be.
+alan_use_sketch [alan] I should show it around. Somebody in this city knows that bell, and isn't saying so.
+alan_deduce_why [alan] Why would the tide matter? Somebody in this city must know.
+alan_myth_jewels [alan] Whoever holds the right thing, the water does what he says. [beat] Somebody in this city would like that.
+ines_hello [ines] If you're going to stand there, at least stand there helpfully.
+vasco_idle_3 [vasco] If you're going to stand there, Senhor Sanches, hold a bucket.
+alan_amalia_thanks [alan] That's the nicest thing anyone's said to me all week. Which tells you about my week.
+vasco_warm_4 [vasco] [laughs] That's the nicest thing anyone's ever said about my hole. [pause] That came out wrong.
+bastos_tape_1 [bastos] [lecturing, warm, precise] Bells were baptised, ladies and gentlemen, like children. Holy water, a name, godparents. And then they were rung against the storm. A bell says no to the sea, on our behalf.
+tomas_baptism [tomas] Bells are baptised, Alan. Holy water, a name, godparents. Then they're rung to drive storms away.

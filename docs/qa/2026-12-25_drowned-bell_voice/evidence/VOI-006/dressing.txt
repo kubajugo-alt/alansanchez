@@ -1,0 +1,22 @@
+  172.68 s  line alan_rom_2
+  176.81 s  sound cloth_sweater 0.35
+  177.32 s  line ze_rom_3
+  177.45 s  sound cloth_sweater 0.25
+  179.40 s  sound step_stone 0.3
+  180.12 s  sound step_stone 0.35
+  180.40 s  sound belt_buckle 0.4
+  182.79 s  line alan_rom_3
+  185.17 s  line alan_rom_sore
+
+(for comparison ?scene=bath, stone floor)
+   65.33 s  sound cloth_sweater 0.2
+   66.72 s  sound cloth_sweater 0.3
+   69.16 s  sound sheet_slap 0.25
+   69.64 s  sound cloth_sweater 0.35
+   70.31 s  sound cloth_sweater 0.25
+   72.18 s  sound step_stone 0.35
+   72.95 s  sound step_stone 0.4
+   73.18 s  sound belt_buckle 0.4
+   74.94 s  sound cloth_shirt 0.45
+   76.05 s  sound cloth_jacket 0.3
+   76.90 s  sound cloth_jacket 0.45

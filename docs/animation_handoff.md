@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs `f061a04e` (Netlify `6b2e88c57706365e0c64d6c9`, entry 165; before that entry 154;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-168; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-169; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2648,6 +2648,13 @@ with `docs/STORY.md`. It plays through `docs/qa/tools/blind.mjs`: one held brows
 what happened in between, and the words that stood on the screen; it shows no code and no state. Tried on the title, the content choice and the opening.
 `.claude/agents/qa-device.md`: loading, memory, smoothness, touch, reading on small screens; it says what this machine can't know (there is no Safari engine and
 no real phone here) and writes a 20-minute check for a person. Neither has run yet: both wait for the next deploy, the newcomer last.
+
+### 169. The bath's scoop of water sounds once a wash (2026-12-25; VOI-001, and the user's own point 11 of the second list)
+
+`S.BATH_RUNS.scoop` (the picture of `bathe` where the hands leave the water) was never written into `js/story/bathruns.js`, so the
+wait between two scoops in `S.bathNew` (ch2.js) came out as nothing and `water_scoop` started on every turn of the loop: 89 to 367
+times in 9 s, a steady noise under the narrator. Now `"scoop":17` (the hands break the surface at picture 18). Checked with
+`docs/qa/2026-12-25_drowned-bell_voice/tools/bath_rt.mjs` at real speed: 3 scoops, 3.1 s apart. Whoever generates the file again must write the number.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

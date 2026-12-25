@@ -1,0 +1,16 @@
+step_wet         spread 10.9  step_wet -28.8, step_wet_2 -33.2, step_wet_3 -22.3, step_wet_4 -30.0
+cabin_drip       spread 10.5  cabin_drip -20.4, cabin_drip_2 -25.5, cabin_drip_3 -30.9, cabin_drip_4 -29.9
+step_tile        spread  9.3  step_tile -23.2, step_tile_2 -32.5, step_tile_3 -24.9, step_tile_4 -24.1
+step_stone       spread  8.6  step_stone -22.1, step_stone_2 -21.5, step_stone_3 -30.1, step_stone_4 -22.2
+pigeons          spread  8.3  pigeons -18.1, pigeons_2 -24.8, pigeons_3 -20.4, pigeons_4 -26.4
+step_cobble      spread  8.2  step_cobble -29.9, step_cobble_2 -24.0, step_cobble_3 -27.2, step_cobble_4 -32.2
+trowel_scrape    spread  8.1  trowel_scrape -29.5, trowel_scrape_2 -21.4
+quay_slap        spread  7.8  quay_slap -20.5, quay_slap_2 -24.8, quay_slap_3 -28.3, quay_slap_4 -28.2
+drip_echo        spread  7.5  drip_echo -34.4, drip_echo_2 -26.9, drip_echo_3 -32.0, drip_echo_4 -29.3
+step_deck        spread  7.0  step_deck -28.1, step_deck_2 -27.7, step_deck_3 -23.9, step_deck_4 -30.9
+dial_click       spread  6.8  dial_click -25.2, dial_click_2 -25.8, dial_click_3 -24.7, dial_click_4 -21.1, dial_click_5 -24.9, dial_click_6 -24.1, dial_click_7 -19.0
+step_wood        spread  6.6  step_wood -27.1, step_wood_2 -29.0, step_wood_3 -31.7, step_wood_4 -25.1
+water_rise       spread  6.4  water_rise -14.1, water_rise_2 -20.3, water_rise_3 -20.5, water_rise_4 -20.4
+pour             spread  6.2  pour -31.4, pour_2 -30.3, pour_3 -36.5
+ladder_creak     spread  6.1  ladder_creak -24.5, ladder_creak_2 -29.4, ladder_creak_3 -30.6, ladder_creak_4 -29.8
+door             spread  6.0  door -27.0, door_2 -22.8, door_3 -21.0, door_4 -22.2

@@ -1,0 +1,95 @@
+Every carried item on every target in three saved states of Chapter V (tools/ctx.mjs, ITEMS=1): 312 tries
+
+state 173 shop | notebook on Bookshelves -> alan_fail_01: I could, but then I'd have to explain it to Inês.
+state 173 shop | file55 on Bookshelves -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 173 shop | sanches_fragment on Bookshelves -> alan_fail_01: I could, but then I'd have to explain it to Inês.
+state 173 shop | lyrics_sheet on Bookshelves -> alan_fail_01: I could, but then I'd have to explain it to Inês.
+state 173 shop | sino_sheet on Bookshelves -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 173 shop | ledger on Bookshelves -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 173 shop | sketch on Banker's lamp -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 173 shop | file55 on Banker's lamp -> alan_fail_01: I could, but then I'd have to explain it to Inês.
+state 173 shop | tongue on Banker's lamp -> alan_fail_10: Even Pessoa would look at me funny for that, and he sleeps in a bookshop.
+state 173 shop | knife on Banker's lamp -> alan_fail_10: Even Pessoa would look at me funny for that, and he sleeps in a bookshop.
+state 173 shop | sketch on Window -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 173 shop | vasco_card on Window -> alan_fail_10: Even Pessoa would look at me funny for that, and he sleeps in a bookshop.
+state 173 shop | file55 on Window -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 173 shop | tongue on Window -> alan_fail_10: Even Pessoa would look at me funny for that, and he sleeps in a bookshop.
+state 173 shop | sino_sheet on Window -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 173 shop | notebook on Kettle -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 173 shop | magnifier on Kettle -> alan_fail_01: I could, but then I'd have to explain it to Inês.
+state 173 shop | brotherhood_charter on Kettle -> alan_fail_10: Even Pessoa would look at me funny for that, and he sleeps in a bookshop.
+state 173 shop | tidecard on Kettle -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 173 shop | lyrics_sheet on Kettle -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 173 shop | sino_sheet on Kettle -> alan_fail_10: Even Pessoa would look at me funny for that, and he sleeps in a bookshop.
+state 173 shop | vasco_card on Sugar tin -> alan_fail_10: Even Pessoa would look at me funny for that, and he sleeps in a bookshop.
+state 173 shop | vkey on Sugar tin -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 173 shop | sino_sheet on Sugar tin -> alan_fail_01: I could, but then I'd have to explain it to Inês.
+state 173 shop | notebook on Radiator -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 173 shop | magnifier on Radiator -> alan_fail_10: Even Pessoa would look at me funny for that, and he sleeps in a bookshop.
+state 173 shop | brotherhood_charter on Radiator -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 173 shop | vkey on Radiator -> alan_fail_10: Even Pessoa would look at me funny for that, and he sleeps in a bookshop.
+state 173 shop | knife on Radiator -> alan_fail_10: Even Pessoa would look at me funny for that, and he sleeps in a bookshop.
+state 173 shop | ledger on Radiator -> alan_fail_01: I could, but then I'd have to explain it to Inês.
+state 173 shop | magnifier on Cash register -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 173 shop | vasco_card on Cash register -> alan_fail_10: Even Pessoa would look at me funny for that, and he sleeps in a bookshop.
+state 173 shop | brotherhood_charter on Cash register -> alan_fail_01: I could, but then I'd have to explain it to Inês.
+state 173 shop | tidecard on Cash register -> alan_fail_01: I could, but then I'd have to explain it to Inês.
+state 173 shop | tongue on Cash register -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 173 shop | sino_sheet on Cash register -> alan_fail_10: Even Pessoa would look at me funny for that, and he sleeps in a bookshop.
+state 173 shop | notebook on Answering machine -> alan_fail_10: Even Pessoa would look at me funny for that, and he sleeps in a bookshop.
+state 173 shop | sketch on Answering machine -> alan_fail_10: Even Pessoa would look at me funny for that, and he sleeps in a bookshop.
+state 173 shop | tidecard on Answering machine -> alan_fail_10: Even Pessoa would look at me funny for that, and he sleeps in a bookshop.
+state 173 shop | ledger on Answering machine -> alan_fail_10: Even Pessoa would look at me funny for that, and he sleeps in a bookshop.
+state 173 shop | vkey on Telephone -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 173 shop | sanches_fragment on Telephone -> alan_fail_01: I could, but then I'd have to explain it to Inês.
+state 173 shop | vasco_card on Newspaper -> alan_fail_01: I could, but then I'd have to explain it to Inês.
+state 173 shop | tidecard on Newspaper -> alan_fail_01: I could, but then I'd have to explain it to Inês.
+state 173 shop | tongue on Newspaper -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 173 shop | brotherhood_charter on Salt on the floor -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 173 shop | vkey on Salt on the floor -> alan_fail_10: Even Pessoa would look at me funny for that, and he sleeps in a bookshop.
+state 173 shop | tongue on Salt on the floor -> alan_fail_01: I could, but then I'd have to explain it to Inês.
+state 173 shop | lyrics_sheet on Salt on the floor -> alan_fail_10: Even Pessoa would look at me funny for that, and he sleeps in a bookshop.
+state 173 shop | knife on Salt on the floor -> alan_fail_10: Even Pessoa would look at me funny for that, and he sleeps in a bookshop.
+state 184 pass_gallery | notebook on The bell in the rock -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 184 pass_gallery | sketch on The bell in the rock -> alan_fail_10: Even Pessoa would look at me funny for that, and he sleeps in a bookshop.
+state 184 pass_gallery | sanches_fragment on The bell in the rock -> alan_fail_01: I could, but then I'd have to explain it to Inês.
+state 184 pass_gallery | lyrics_sheet on The bell in the rock -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 184 pass_gallery | lantern on The bell in the rock -> alan_fail_01: I could, but then I'd have to explain it to Inês.
+state 184 pass_gallery | tidecard on Worn stone -> alan_fail_10: Even Pessoa would look at me funny for that, and he sleeps in a bookshop.
+state 184 pass_gallery | sanches_fragment on Worn stone -> alan_fail_10: Even Pessoa would look at me funny for that, and he sleeps in a bookshop.
+state 184 pass_gallery | lyrics_sheet on Worn stone -> alan_fail_01: I could, but then I'd have to explain it to Inês.
+state 184 pass_gallery | ledger on Worn stone -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 184 pass_gallery | vasco_card on Footprints -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 184 pass_gallery | sanches_fragment on Footprints -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 184 pass_gallery | lyrics_sheet on Footprints -> alan_fail_01: I could, but then I'd have to explain it to Inês.
+state 184 pass_gallery | lantern on Footprints -> alan_fail_01: I could, but then I'd have to explain it to Inês.
+state 184 pass_gallery | sketch on The tank -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 184 pass_gallery | sanches_fragment on The tank -> alan_fail_01: I could, but then I'd have to explain it to Inês.
+state 184 pass_gallery | tongue on The tank -> alan_fail_10: Even Pessoa would look at me funny for that, and he sleeps in a bookshop.
+state 184 pass_gallery | lyrics_sheet on The tank -> alan_fail_01: I could, but then I'd have to explain it to Inês.
+state 184 pass_gallery | ledger on The tank -> alan_fail_01: I could, but then I'd have to explain it to Inês.
+state 189 cistern | vasco_card on Waterline marks -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 189 cistern | tongue on Waterline marks -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 189 cistern | lyrics_sheet on Waterline marks -> alan_fail_10: Even Pessoa would look at me funny for that, and he sleeps in a bookshop.
+state 189 cistern | sino_sheet on Waterline marks -> alan_fail_01: I could, but then I'd have to explain it to Inês.
+state 189 cistern | lantern on Waterline marks -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 189 cistern | magnifier on Walkway -> alan_fail_01: I could, but then I'd have to explain it to Inês.
+state 189 cistern | brotherhood_charter on Walkway -> alan_fail_10: Even Pessoa would look at me funny for that, and he sleeps in a bookshop.
+state 189 cistern | tidecard on Walkway -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 189 cistern | sino_sheet on Walkway -> alan_fail_10: Even Pessoa would look at me funny for that, and he sleeps in a bookshop.
+state 189 cistern | lantern on Walkway -> alan_fail_01: I could, but then I'd have to explain it to Inês.
+state 189 cistern | file55 on Black water -> alan_fail_10: Even Pessoa would look at me funny for that, and he sleeps in a bookshop.
+state 189 cistern | sanches_fragment on Black water -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 189 cistern | lyrics_sheet on Black water -> alan_fail_08: Those two things have nothing to say to each other. Like me at a wedding.
+state 189 cistern | notebook on ines -> alan_fail_ines_item: She'd only correct my history and give it back.
+state 189 cistern | magnifier on ines -> alan_fail_ines_item: She'd only correct my history and give it back.
+state 189 cistern | sketch on ines -> alan_fail_ines_item: She'd only correct my history and give it back.
+state 189 cistern | vasco_card on ines -> alan_fail_ines_item: She'd only correct my history and give it back.
+state 189 cistern | brotherhood_charter on ines -> alan_fail_ines_item: She'd only correct my history and give it back.
+state 189 cistern | file55 on ines -> alan_fail_ines_item: She'd only correct my history and give it back.
+state 189 cistern | tidecard on ines -> alan_fail_ines_item: She'd only correct my history and give it back.
+state 189 cistern | vkey on ines -> alan_fail_ines_item: She'd only correct my history and give it back.
+state 189 cistern | sanches_fragment on ines -> alan_fail_ines_item: She'd only correct my history and give it back.
+state 189 cistern | tongue on ines -> alan_fail_ines_item: She'd only correct my history and give it back.
+state 189 cistern | lyrics_sheet on ines -> alan_fail_ines_item: She'd only correct my history and give it back.
+state 189 cistern | sino_sheet on ines -> alan_fail_ines_item: She'd only correct my history and give it back.
