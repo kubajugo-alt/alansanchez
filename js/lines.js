@@ -1157,7 +1157,7 @@ window.LINES = {
   phone_hard_3: ['phone', "[flustered, trying to be formal] Yes, Senhor. Alan. Sir."],
   alan_hard_3: ['alan', "[low, commanding] Do your duty, Officer."],
   alan_hard_4: ['alan', "[delighted, building up] Oh, yes. Oh yes, yes, yes! [satisfied, amused] They did train you well."],
-  phone_hard_4: ['phone', "[completely out of breath, panting hard, like after an extremely intense workout] Top... [gasps for air] of my class... [gasps] sir."],
+  phone_hard_4: ['phone', "[completely out of breath, panting hard, like after an extremely intense workout] Top of my class, sir."],
   alan_hard_5: ['alan', "[wicked, low] And now, the hard way. [short pause] Very hard. [short pause] Bad luck, Officer."],
   alan_hard_6: ['alan', "[whispering] You will remain in custody until I decide to let you go."],
   phone_hard_5: ['phone', "[nervous, whispering] But, Alan... sir... I'm on patrol."],

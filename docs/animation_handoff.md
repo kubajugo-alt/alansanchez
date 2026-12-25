@@ -2696,7 +2696,7 @@ times in 9 s, a steady noise under the narrator. Now `"scoop":17` (the hands bre
 174. **Teixeira: four lines changed and one painting flipped** (2026-12-25; on the branch, not live). The user's words: `alan_hard_4`,
    `phone_hard_4` (out of breath), `phone_hard_8` ("PLEASE, be gentle!"), `phone_hard_9`. One take each; `phone_hard_4` came back saying the
    line three times and was cut after the first. `still_cop_floor` mirrored, its slow pan too; the paintings under the longer lines
-   move for longer (`train` 15 s, `bed` 19 s, `bliss` 14 s). Validator 0 errors, units 72/72; the second half is being filmed again to check it by eye and ear.
+   move for longer (`train` 15 s, `bed` 19 s, `bliss` 14 s). Validator 0 errors, units 72/72; the second half filmed again with sound (170 s): every line over its own picture, no caption over a face.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
