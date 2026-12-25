@@ -109,7 +109,7 @@
   S.bastosLookPlaced = async function (k) {
     if (k === 'iemanja' && F().bastos_box_seen && !F().bastos_reel_found) {
       F().bastos_reel_found = true; sfx('paper_take', 0.6);
-      await say('alan_tape_found');
+      await say('alan_tape_found'); S.give('reel');
       return;
     }
     const o = OBJECTS.find(x => x.k === k);
@@ -151,11 +151,12 @@
     '</div><p class="state"></p><div class="controls"><button class="cancel">Step back</button></div>';
   $('#closeup').before(rec);
   // what the player has done this time at the machine (not saved: stepping back takes the reel off again)
-  S.openRecorder = function () {
+  // use: the last reel put on from the bag (only then is it on the machine)
+  S.openRecorder = function (use) {
     S.seaLoad('reels');
     return new Promise(resolve => {
       let hand = null, onLeft = null, head = false, right = false, wrong = 0;
-      const lastReel = () => F().bastos_lessons && F().bastos_reel_found && !F().bastos_done; // (found early, it waits in his pocket: lesson one is heard first)
+      const lastReel = () => F().bastos_lessons && use && !F().bastos_done; // (found early, it waits in his bag: lesson one is heard first)
       const show = msg => {
         for (const [q, on] of [['.r1', onLeft], ['.t1', head], ['.t2', right], ['.r3', right]]) rec.querySelector(q).classList.toggle('on', !!on);
         rec.querySelector('.state').textContent = msg || (hand ? (hand === 'last' ? 'The last reel, in your hand.' : 'A reel in your hand: “Lição um”.') :
@@ -191,15 +192,17 @@
         if (s === 'right') { if (!onLeft) return nope(1); if (!head) return nope(2); right = true; return show(); }
         if (s === 'play') { if (!onLeft) return nope(F().bastos_threaded ? 1 : 3); if (!head) return nope(2); if (!right) return show('Not yet. The tape hangs loose on the right.'); return finish({ play: onLeft }); }
       };
-      show(); G.showModal('brec', true);
+      if (lastReel()) hand = 'last';
+      show(use && !F().bastos_lessons ? 'The lessons first. The last reel can wait in the bag.' : null); G.showModal('brec', true);
     });
   };
-  S.bastosRecorder = async function () {
+  S.bastosRecorder = async function (use) {
+    if (F().bastos_reel_found && !F().bastos_done && !G.has('reel')) S.give('reel'); // (a save from before it was a thing in the bag)
     if (!F().bastos_case_open && G.has('ckey')) return S.bastosCaseOpens();
     if (!F().bastos_case_open) return say(F().bastos_case_seen ? 'ines_bastos_case_locked' : (F().bastos_case_seen = true, 'narr_look_bastos_case'));
     if (!F().bastos_rec_seen) { F().bastos_rec_seen = true; await say('narr_look_recorder'); }
     if (F().bastos_done) return S.done();
-    const r = await S.openRecorder();
+    const r = await S.openRecorder(use === 'reel');
     if (!r) return;
     if (r.box) {
       F().bastos_box_seen = true;
@@ -245,7 +248,7 @@
     await onTape('bastos_last_1', 'bastos_last_2', 'bastos_last_3', 'bastos_last_4');
     await G.say('narr_tape_end', { offscreen: true });
     await say('alan_after_tape', 'ines_after_tape');
-    F().bastos_done = true; S.sea('collector');
+    F().bastos_done = true; if (G.has('reel')) G.takeItem('reel'); S.sea('collector');
     await say('ines_bastos_leave', 'alan_bastos_leave');
   };
 
@@ -328,7 +331,7 @@
       { name: 'Display case', rect: [630, 262, 170, 150], at: [640, 448], face: 'n',
         look: () => F().bastos_case_open ? S.bastosRecorder() : say('narr_look_bastos_case'),
         use: () => S.bastosRecorder(), take: () => S.bastosRecorder(),
-        items: { ckey: () => S.bastosCaseOpens(), any: 'alan_fail_05' } },
+        items: { ckey: () => S.bastosCaseOpens(), reel: () => S.bastosRecorder('reel'), any: 'alan_fail_05' } },
       // the way out on the left edge (a strip along the bottom sat under the inventory bar)
       { name: 'Leave the flat', rect: [0, 470, 70, 250], at: [60, 682], face: 'w', exit: 'bastos_landing', entry: 'bastos' },
     ],

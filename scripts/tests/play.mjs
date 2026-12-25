@@ -148,8 +148,8 @@ const STEPS = [
   { name: 'bastos: Play with nothing threaded (refused, and the machine stays open)', kind: 'brec', target: 'Display case', seq: ['play'], stays: true, expect: '!f.bastos_lessons' },
   { name: 'bastos: thread lesson one and play it', kind: 'brec', target: 'Display case', seq: ['rack', 'left', 'head', 'right', 'play'], expect: 'f.bastos_lessons && (f.sea || []).length === 5' },
   { name: 'bastos: the empty box (a rose on the label)', kind: 'brec', target: 'Display case', seq: ['box'], expect: 'f.bastos_box_seen' },
-  { name: "bastos: the last reel, in Iemanjá's boat", kind: 'bshelf', target: 'Bookshelves', look: 'iemanja', expect: 'f.bastos_reel_found' },
-  { name: 'bastos: thread the last reel and play it', kind: 'brec', target: 'Display case', seq: ['left', 'head', 'right', 'play'], expect: "f.bastos_done && (f.sea || []).includes('collector')" },
+  { name: "bastos: the last reel, in Iemanjá's boat", kind: 'bshelf', target: 'Bookshelves', look: 'iemanja', expect: "f.bastos_reel_found && has('reel')" },
+  { name: 'bastos: the last reel from the bag, threaded and played', kind: 'brec', target: 'Display case', item: 'reel', seq: ['left', 'head', 'right', 'play'], expect: "f.bastos_done && !has('reel') && (f.sea || []).includes('collector')" },
   go('bastos: out to the landing (Dona Ofélia heard him)', 'Leave the flat', 'bastos_landing', { expect: "room === 'bastos_landing' && f.ofelia_after" }),
   go('graça: down again, done', 'Stairs down', 'bastos_stair', { expect: "room === 'bastos_stair' && !has('bkey2')" }),
   go('graça: out to the street', 'Street door', 'bastos_out'),
@@ -172,6 +172,10 @@ const STEPS = [
   use('convent: magnifier on the stone', 'Weeping stone', 'magnifier', { expect: 'f.stone_read' }),
   { name: 'convent: ledger on the stone, the cipher wheel turned 7', kind: 'cipher', target: 'Weeping stone', item: 'ledger', turns: 7, expect: 'f.decoded && f.chose_chiado' },
   ...outBy('convent: out', 'Way out', 'carmo_out'),
+  // where the shop is: its advertisement in the newspaper on the counter
+  ...MAP_TO_SHOP,
+  look('shop: the newspaper, page six (Lacerda’s advertisement; the map opens the Chiado)', 'Newspaper', { expect: 'f.read_ad' }),
+  ...SHOP_TO_MAP,
   // III.3 the antiques shop: see the case, the clocks, the box
   ...mapOut('Antiguidades Lacerda · Chiado', 'antiques_out', "Lacerda's door", 'antiques'),
   look('antiques: the display case (Alan sketches the tongue)', 'Display case', { expect: 'f.tongue_sketched' }),
@@ -334,7 +338,7 @@ async function start(step) {
       if (step.kind === 'cipher') { // the wheel is a modal: the test clicks its buttons from outside (below)
         return Game.act(step.target, undefined, step.item);
       }
-      if (step.kind === 'bshelf' || step.kind === 'brec') return Game.act(step.target, 'use'); // Bastos's close-ups: clicked below
+      if (step.kind === 'bshelf' || step.kind === 'brec') return Game.act(step.target, step.item || 'use'); // Bastos's close-ups: clicked below
     };
     run().then(() => { s.done = true; }, e => { s.done = true; s.err = String(e && e.message || e); });
   }, step);

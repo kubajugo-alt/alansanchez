@@ -334,7 +334,7 @@
   // what the shared engine asks the story (it reads these when it needs them): the items with a painted icon in
   // art/icons (fx.js), and who refuses an item with a line of their own (engine/input.js)
   window.PAINTED_ICONS = ['notebook', 'sketch', 'bunktile', 'coins', 'key', 'ledger', 'magnifier', 'ginja', 'matches', 'glass', 'holywater', 'coffee', 'file55',
-    'fkey', 'bkey', 'bkey2', 'ckey', 'tidecard', 'vkey', 'tongue', 'tongue_wet', 'knife', 'sardine', 'lantern', 'brotherhood_charter', 'reserve_key', 'vasco_card', 'sanches_fragment', 'lyrics_sheet', 'sino_sheet'];
+    'fkey', 'bkey', 'bkey2', 'ckey', 'tidecard', 'vkey', 'tongue', 'tongue_wet', 'knife', 'sardine', 'lantern', 'brotherhood_charter', 'reserve_key', 'vasco_card', 'sanches_fragment', 'lyrics_sheet', 'sino_sheet', 'reel'];
   window.FAIL_BY_CHAR = { lacerda: 'alan_fail_lacerda_item', ze: 'alan_fail_ze_item', abilio: 'alan_fail_abilio_item', ines: 'alan_fail_ines_item', rui: 'alan_fail_rui_item', ofelia: 'ofelia_prop' };
   S.ITEMS = {
     notebook: { name: 'Notebook', read: async () => { await S.readNotebook(); const h = S.ch5Hint(); if (h) await say(h); },
@@ -357,6 +357,7 @@
     vkey: { name: 'Vitrine key', look: 'alan_look_vkey' },
     bkey: { name: "Spare key: Prof. F. Bastos, Graça", look: 'alan_spare_bastos' },
     bkey2: { name: "Dona Ofélia's key: Prof. Bastos's door", look: 'alan_look_bkey2' },
+    reel: { name: "The professor's last reel", look: 'alan_look_reel' },
     tongue: { name: () => F().blood ? 'Bell tongue (blooded)' : 'Bell tongue', icon: () => F().blood ? 'tongue_wet' : 'tongue',
       look: () => say(F().blood ? 'alan_look_tongue_wet' : 'alan_look_tongue') },
     knife: { name: "Zé's knife", look: 'alan_look_knife', with: { tongue: () => G.room && G.room.id === 'cistern' ? S.cutPalm() : say('alan_blood_later') } },
@@ -371,7 +372,7 @@
     key: () => F().got_ledger ? 'alan_use_key2' : 'alan_use_key', magnifier: 'alan_use_magnifier', ginja: () => F().ginja === 2 ? 'alan_use_ginja' : 'alan_look_ginja_one',
     ledger: () => F().genealogy_read ? 'alan_use_ledger3' : F().decoded ? 'alan_use_ledger2' : F().stone_read ? 'alan_use_ledger' : 'alan_use_ledger0', matches: () => F().visited_ferreira ? 'alan_use_matches' : 'alan_use_matches0',
     glass: () => F().glassHoly ? 'alan_use_holywater' : F().ch >= 3 ? 'alan_use_glass' : 'alan_use_glass0', coffee: 'alan_use_coffee', file55: 'alan_use_file55', fkey: 'alan_use_fkey',
-    tidecard: () => F().genealogy_read ? 'alan_use_tidecard' : 'alan_use_tidecard0', vkey: 'alan_use_vkey', bkey: 'alan_use_bkey', bkey2: 'alan_use_bkey2', ckey: 'alan_use_ckey', tongue: () => F().blood ? 'alan_use_tongue_wet' : 'alan_use_tongue',
+    tidecard: () => F().genealogy_read ? 'alan_use_tidecard' : 'alan_use_tidecard0', vkey: 'alan_use_vkey', bkey: 'alan_use_bkey', bkey2: 'alan_use_bkey2', ckey: 'alan_use_ckey', reel: 'alan_use_reel', tongue: () => F().blood ? 'alan_use_tongue_wet' : 'alan_use_tongue',
     knife: () => F().finaleIntro ? 'alan_use_knife' : 'alan_use_knife0', sardine: 'alan_use_sardine', lantern: 'alan_use_lantern', brotherhood_charter: 'alan_use_charter',
     reserve_key: 'alan_toss_wait', vasco_card: 'alan_use_vasco_card', sanches_fragment: () => F().genealogy_read ? 'alan_use_fragment' : 'alan_use_fragment0', twin: 'alan_use_twin', lyrics_sheet: 'alan_use_lyrics', sino_sheet: 'alan_use_sino',
   };
@@ -476,18 +477,20 @@
     { id: 'convent', x: 262, y: 318, text: () => F().ch >= 5 ? 'Convento do Carmo · midnight' : 'Convento do Carmo', open: () => carmoOpen() },
     // one place on the map: the museum, through it the cloister and the casting pit, and from there the stair up the tower
     { id: 'se_museum', x: 828, y: 352, text: 'Sé de Lisboa', open: () => day() && !!(F().ines_plan || F().knows_twin || F().decoded) },
-    { id: 'antiques', x: 410, y: 440, text: 'Antiguidades Lacerda · Chiado', open: () => day() && !!F().decoded && !!(F().chose_chiado || !F().decoded_v6) },
+    { id: 'antiques', x: 410, y: 440, text: 'Antiguidades Lacerda · Chiado', open: () => day() && !!F().decoded && !!(F().chose_chiado || !F().decoded_v6) && S.knowsChiado() },
     { id: 'bastos', x: 1010, y: 190, text: 'Graça · Prof. Bastos', open: () => day() && !!F().bastos_known, go: () => S.bastosGo() }, // the street, the landing, the flat (js/story/graca.js)
     { id: 'cais', x: 250, y: 585, text: 'Cais do Sodré', open: () => (F().genealogy_read || F().ch3_done) && F().ch === 4 },
   ];
 
   // the map's "new" marker in Chapter III follows Inês's hints: Lacerda's case first, then Abílio at the Sé
+  // where Lacerda's shop is, Alan has from its advertisement in the newspaper (or has been there: older saves)
+  S.knowsChiado = () => { const f = F(); return !!(f.read_ad || f.lac_suit_seen || f.lac_greeted || f.tongue_sketched || f.has_tongue || f.ch > 3); };
   S.pinNext = () => {
     const f = F();
     if ((f.ch === 2 || f.ch === 3) && f.bastos_known && !f.bastos_done && !(f.ch === 3 && f.chose_chiado && !f.has_tongue)) return 'bastos'; // Prof. Bastos's flat
     if (f.ch !== 3) return null;
     if (f.chose_chiado && !f.has_tongue) {
-      if (!f.tongue_sketched) return 'antiques';
+      if (!f.tongue_sketched) return S.knowsChiado() ? 'antiques' : null;
       if (!f.knows_twin) return 'se_museum'; // (up the tower, through the museum and the cloister)
     }
     return null;
@@ -550,6 +553,7 @@
     // (once Alan has chosen the Chiado, the map marks Lacerda's first: the hint follows the same thread)
     if (!f.founder_order && !(f.chose_chiado && !f.has_tongue)) return 'ines_hint_order';
     if (!f.has_tongue) { // Lacerda's case -> Abílio reads the sketch -> Vasco lends the twin -> the swap
+      if (!S.knowsChiado()) return 'ines_hint_ad';
       if (!f.tongue_sketched) return f.case_known ? 'ines_hint_see_case' : 'ines_hint_lacerda_shop'; // she can't know there's a case before anyone has seen the shop
       if (!f.knows_twin) return 'ines_hint_sketch_abilio';
       if (!has('twin')) return 'ines_hint_ask_vasco';

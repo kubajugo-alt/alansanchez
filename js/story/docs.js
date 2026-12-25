@@ -102,6 +102,7 @@
     ['irmandade', 'The Brotherhood: widows and shipowners. Wanted their drowned back.'],
     ['joaquim_card', 'Grandfather donated their things to a museum and told nobody. Family tradition.'],
     ['file1955', "It's happened before. 1955. Grandfather was there."],
+    ['times', "Rui's times. Ferreira: Wednesday the 8th, 03:12. Bastos: Saturday the 11th, 13:28. Maria Coutinho: this morning, 06:01."],
     ['suit', "A man in a cream linen suit. Patient. Asking about Maria's son."],
     ['turnings', "They don't die at night. They die when the river turns. (Rui's times against the tide table.)"],
     ['celeste', 'Celeste: the river breathes. The tiles are bits of the sea. Bronze breaks them.'],

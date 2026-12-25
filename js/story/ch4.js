@@ -79,8 +79,8 @@
         items: { tidecard: () => say('celeste_hint_ze'), any: 'alan_fail_06' } },
     ],
     ambient: [
-      { id: 'npc_mender1', at: [566, 712], face: 'e', poses: { turned: 'npc_mender1_turned' }, name: 'Fisherman mending nets', frames: ['npc_mender1', 'npc_mender1_b'], talkFrames: ['npc_mender1_talk', 'npc_mender1'], talk: () => F().ze_saved ? say(F().quay_heard ? 'mender1_heard' : 'mender1_after') : S.chat('chat_mender1', ['mender1_talk_1'], ['mender1_talk_2'])(), x: 650, y: 712, h: 290, look: 'alan_npc_menders', variantHold: [2.4, 3.6] },
-      { id: 'npc_mender2', dir: 'w', at: [744, 722], name: 'Fisherman mending nets', frames: ['npc_mender2', 'npc_mender2_b'], idleHold: [5, 11], variantHold: [2, 4], talkFrames: ['npc_mender2_talk', 'npc_mender2'], talk: () => F().ze_saved ? say(F().quay_heard ? 'mender2_heard' : 'mender2_after') : S.chat('chat_mender2', ['mender2_talk_1', 'alan_mender2_1'], ['mender2_talk_2'])(), x: 835, y: 714, h: 292, look: 'alan_npc_menders' },
+      { id: 'npc_mender1', at: [566, 712], face: 'e', poses: { turned: 'npc_mender1_turned' }, name: 'Fisherman mending nets', frames: ['npc_mender1', 'npc_mender1_b'], talkFrames: ['npc_mender1_talk', 'npc_mender1'], talk: () => F().ze_saved ? S.menderAfter(1) : S.chat('chat_mender1', ['mender1_talk_1'], ['mender1_talk_2'])(), x: 650, y: 712, h: 290, look: 'alan_npc_menders', variantHold: [2.4, 3.6] },
+      { id: 'npc_mender2', dir: 'w', at: [744, 722], name: 'Fisherman mending nets', frames: ['npc_mender2', 'npc_mender2_b'], idleHold: [5, 11], variantHold: [2, 4], talkFrames: ['npc_mender2_talk', 'npc_mender2'], talk: () => F().ze_saved ? S.menderAfter(2) : S.chat('chat_mender2', ['mender2_talk_1', 'alan_mender2_1'], ['mender2_talk_2'])(), x: 835, y: 714, h: 292, look: 'alan_npc_menders' },
       { id: 'npc_fish', name: 'Fishwife', frames: ['npc_fish', 'npc_fish_b'], talkFrames: ['npc_fish_b', 'npc_fish'], talk: () => S.fishTalk(), x: 485, y: 592, h: 282, at: [598, 624], face: 'w', look: 'alan_npc_fish' }, // past the right end of her stall, across the crate from her
     ],
     hotspots: [
@@ -119,13 +119,28 @@
   };
   // Rosa sells loud and gossips louder; the old mender is the one who stops her.
   // Her dig about Alan's Thursdays only comes once the whole quay has heard Zé's boat (ze_romance, set in the cabin)
+  // the quay after Zé's boat: something else for every further try, then round again (what they heard, only if there was
+  // anything to hear: not in Discreet)
+  S.quayMore = (who, list) => { const k = 'more_' + who, n = F()[k] || 0; F()[k] = n + 1; return say(...list[n % list.length]); };
+  S.menderAfter = n => {
+    const heard = F().quay_heard, k = 'mender' + n + '_after_said';
+    if (!F()[k]) { F()[k] = true; return say(n === 1 ? (heard ? 'mender1_heard' : 'mender1_after') : heard ? 'mender2_heard' : 'mender2_after'); }
+    return n === 1 ? S.quayMore('m1', heard ? [['mender1_more_1'], ['mender1_more_2']] : [['mender1_more_1']])
+      : S.quayMore('m2', heard ? [['mender2_more_1', 'alan_mender2_more'], ['mender2_more_2']] : [['mender2_more_2']]);
+  };
+  // Zé in his cabin afterwards (the first is for the bench: once)
+  S.zeAfter = () => {
+    if (S.discreet()) return S.quayMore('ze_d', [['ze_post_2', 'alan_post_2'], ['ze_post_5']]);
+    const L = [['ze_post_1', 'alan_post_1'], ['ze_post_2', 'alan_post_2'], ['ze_post_3', 'alan_post_3'], ['ze_post_4', 'alan_post_4', 'ze_post_4b'], ['ze_post_5'], ['ze_post_6']];
+    const n = F().more_ze || 0; F().more_ze = n + 1; return say(...(n < L.length ? L[n] : L[1 + (n - L.length) % (L.length - 1)]));
+  };
   S.fishTalk = async function () {
     if (!F().ze_romance) {
       if (F().chat_fish) return say('fish_talk_3');
       F().chat_fish = true;
       return say('fish_talk_1', 'alan_fish_1', 'fish_talk_2');
     }
-    if (F().fish_remark) return S.done();
+    if (F().fish_remark) return S.quayMore('fish', F().quay_heard ? [['fish_more_1', 'alan_fish_more_1', 'fish_more_1b'], ['fish_more_2'], ['fish_more_3']] : [['fish_more_3']]);
     // "browsing again" only if he told her he was browsing
     if (F().quay_heard) await say(F().chat_fish ? 'fish_heard' : 'fish_heard_first', 'alan_after_fish', 'fish_heard_ouch');
     else await say(F().chat_fish ? 'fish_after' : 'fish_after_first', 'alan_after_fish');
@@ -369,7 +384,7 @@
       }
     },
     npcs: [
-      { id: 'ze', x: 740, y: 640, dir: 'w', set: 'calm', name: 'Zé Coutinho', look: 'narr_look_ze', talk: () => F().ze_saved ? S.done() : say(F().tile_held ? 'ze_talk_flood' : 'ze_talk_bunk'), // ze_justdo answers alan_ask_tongue
+      { id: 'ze', x: 740, y: 640, dir: 'w', set: 'calm', name: 'Zé Coutinho', look: 'narr_look_ze', talk: () => F().ze_saved ? S.zeAfter() : say(F().tile_held ? 'ze_talk_flood' : 'ze_talk_bunk'), // ze_justdo answers alan_ask_tongue
         items: { sanches_fragment: () => S.fragmentToZe(), any: () => say(F().ze_saved ? 'alan_fail_09' : 'ze_talk_flood') } }, // after the romance he doesn't want Alan off his boat
     ],
     hotspots: [
@@ -476,18 +491,20 @@
   S.dryOff = () => { wetTo = { alan: 0, ze: 0 }; };
   function wetTint(actor, key, im) {
     if (!E0.room || E0.room.id !== 'cabin' || !im || !im.width) return im;
-    const who = actor === E0.player ? 'alan' : actor.id, k = Math.round((wetK[who] || 0) * 12) / 12; if (!(k > 0) || BARE.test(key)) return im;
+    const who = actor === E0.player ? 'alan' : actor.id, k = Math.round((wetK[who] || 0) * 12) / 12; un = /^ze_(?:un(\d\d)|bare)/.exec(key); if (!(k > 0) || (BARE.test(key) && !un)) return im;
+    const top = !un ? 1 : un[1] ? Math.max(0, Math.min(1, (36 - un[1]) / 9)) : 0; // Zé pulling his jumper off: his chest is dry, his oilskins stay wet
     const m = window.SPRITES[key]; if (!m) return im;
     const sig = (im._sig || '') + '|' + (im._v || 0) + '|' + k; let c = wetCv.get(im);
     if (c && c._wet === sig) return c;
     if (!c) { c = document.createElement('canvas'); wetCv.set(im, c); }
     if (c.width !== im.width || c.height !== im.height) { c.width = im.width; c.height = im.height; }
     const x = c.getContext('2d'); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0);
-    const line = m.fy - m.h * 0.66, f = x.createLinearGradient(0, line - 20, 0, line + 70); // (up to the chest: it splashed)
+    const waist = m.fy - m.h * 0.57, line = m.fy - m.h * (top > 0 ? 0.66 : 0.57), f = x.createLinearGradient(0, line - 20, 0, line + 70); // (up to the chest: it splashed)
     f.addColorStop(0, 'rgba(7,13,24,0)'); f.addColorStop(1, `rgba(7,13,24,${(0.46 * k).toFixed(3)})`);
-    x.globalCompositeOperation = 'source-atop'; x.fillStyle = f; x.fillRect(0, line - 20, c.width, c.height);
+    x.globalCompositeOperation = 'source-atop'; x.fillStyle = f;
+    if (top > 0 && top < 1) { x.globalAlpha = top; x.fillRect(0, line - 20, c.width, waist - line + 20); x.globalAlpha = 1; x.fillRect(0, waist, c.width, c.height); } else x.fillRect(0, line - 20, c.width, c.height);
     // the cloth shining where it clings: thin runs of lantern light
-    for (let i = 0; i < 26; i++) { const u = (i * 0.618) % 1, y = line + 40 + ((i * 97) % 100) / 100 * m.h * 0.52, X = u * c.width; x.strokeStyle = `rgba(255,214,160,${(0.26 * k).toFixed(3)})`; x.lineWidth = 1.4 + i % 3; x.beginPath(); x.moveTo(X, y); x.quadraticCurveTo(X + 3 - i % 7, y + 12, X + 1, y + 24 + i % 4 * 7); x.stroke(); }
+    for (let i = 0; i < 26; i++) { const u = (i * 0.618) % 1, y = (un ? waist : line) + 40 + ((i * 97) % 100) / 100 * m.h * (un ? 0.44 : 0.52), X = u * c.width; x.strokeStyle = `rgba(255,214,160,${(0.26 * k).toFixed(3)})`; x.lineWidth = 1.4 + i % 3; x.beginPath(); x.moveTo(X, y); x.quadraticCurveTo(X + 3 - i % 7, y + 12, X + 1, y + 24 + i % 4 * 7); x.stroke(); }
     c._wet = sig; c._v = (wetVer += 1);
     return c;
   }
@@ -701,23 +718,24 @@
     const ze = G.npc('ze'), p = G.player, E = window.Engine;
     const T = ms => G.wait(window.FAST ? 20 : ms);
     const zeArt = E.ensure && !window.FAST ? E.ensure(S.ZE_RUNS.un.concat('ze_bare').map(k => 'spr:' + k)) : null;
-    S.romanceArt(); S.dryOff(); // (the wet goes out of their clothes before any of the paintings that follow)
+    S.romanceArt();
     await G.busy(async () => {
       if (ze) { ze.pose = null; await p.walkTo(ze.x + 120, ze.y); p.dir = 'w'; ze.dir = 'e'; }
-      await say('ze_rom_1');
-      // the sweater comes off over his head
+      // wet to the bone, both of them: the jumper comes off over his head because of that, and Alan can't look anywhere else
       if (ze) {
         await zeArt;
         await S.zeRun(ze, 'un'); // the braces first, or it can't come off
         ze.pose = 'ze_bare';
       }
+      await say('ze_wet_1'); await T(700);
+      await say('alan_wet_1', 'ze_wet_2', 'alan_wet_2'); await T(300);
+      await say('ze_wet_3', 'alan_wet_3');
       // Alan is tempted and not convinced (he says nothing of anybody else down here), Zé leaves him the ladder, and Alan chooses
-      await G.wait(window.FAST ? 20 : 700);
-      await say('ze_rom_admire');
+      await say('ze_rom_admire', 'ze_wet_4');
       await say('alan_rom_tempted');
       if (ze) { const zx = ze.x; for (let i = 0; i < 5 && !window.FAST; i++) { ze.x -= 6; await T(60); } ze.x = window.FAST ? zx - 30 : ze.x; }
       await say('ze_rom_ladder');
-      await T(1400);
+      await T(1400); S.dryOff(); // (the wet goes out of their clothes while the narrator talks, before the paintings that follow)
       await G.say('narr_rom_ladder', { offscreen: true });
       if (ze && E.ensure && !window.FAST && !S.discreet()) E.ensure(S.ZE_RUNS.em.map(k => 'spr:' + k)); // (the embrace, fetched while they talk)
       if (ze) { await p.walkTo(ze.x + S.ZE_RUNS.dist * ze.height() / 720, ze.y); p.dir = 'w'; } // Alan closes the gap himself
@@ -761,13 +779,17 @@
       if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(S.ZE_RUNS.dr.map(k => 'spr:' + k));
       // apart again, putting themselves back together: Alan as after the bath (js/story/dressing.js), Zé a little behind him
       const D = S.dressing('w');
-      p.visible = true; p.x = home + 60; p.dir = 'w'; p.pairWho = p.pairNpc = p.pairKey = null; await D.stand();
+      p.visible = true; p.x = home + 60; p.dir = 'w'; p.pairWho = p.pairNpc = p.pairKey = null; if (!S.discreet()) await D.soreLoad(); await D.stand();
       if (ze) { ze.visible = true; ze.pose = 'ze_dr00'; ze.x = home - 230; S.zeHeap = null; }  // (across the clothes on the floor from him, his sweater in his hand again)
       await T(500); await G.fade(false);
+      if (!S.discreet()) { // the slaps, felt: the first thing. His hand goes to it, and stays
+        if (ze) ze.dir = 'e'; sfx('cloth_shirt', 0.2); await D.sore(); await say('alan_rom_sore', 'alan_sore_rough');
+        const reb = T(500).then(() => D.soreRub()); await say('ze_sore_red'); await reb; await T(200); await D.soreOff();
+      }
       await say('alan_rom_2');
       await Promise.all([D.jeans(true), T(1700).then(() => say('ze_rom_3'))]);
       await say('alan_rom_3');
-      if (!S.discreet()) { await T(350); await say('alan_rom_sore', 'ze_rom_bench'); } // (the slaps, felt)
+      if (!S.discreet()) { await T(350); await say('ze_rom_bench'); }
       // his sweater while Alan does the T-shirt and the jacket: over the head, down, braces up
       const his = ze ? T(450).then(() => S.zeRun(ze, 'dr')) : null;
       await D.teeOn(); await D.jacket(); await his; D.done();

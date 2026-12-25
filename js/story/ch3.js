@@ -217,10 +217,10 @@
       await say('alan_page3_read');
       await G.say('narr_page3', { offscreen: true });
     });
-    await say('alan_page3', 'alan_surname');
+    await say('alan_page3', ...(S.knowsChiado() ? ['alan_surname'] : [])); // (that one of them sells antiques he only knows from the advertisement)
     // the midpoint: Tomás offers him the way out his grandfather took
     if (tm) tm.engaged++;
-    await say('tomas_go_home', 'alan_choice');
+    await say('tomas_go_home', S.knowsChiado() ? 'alan_choice' : 'alan_choice_find'); // (he can only name the Chiado if he has read the advertisement)
     if (tm) tm.engaged--;
     F().chose_chiado = true;
     Sound.cue(null);
@@ -315,8 +315,10 @@
       // 'YOURS HAS FOUR FAMILIES' needs him to know Alan is a Sanches: the Joaquim note comes first
       { line: 'alan_w_blood', once: true, when: () => !F().heard_blood && F().abilio_joaquim, run: async () => {
         await read(700);
-        await say('abilio_blood', 'abilio_drowned'); S.lore && S.lore('blood');
-        await say('abilio_order'); // abilio_tongue is an optional follow-up now
+        // every answer has its question on the page (abilio_tongue is an optional follow-up)
+        await say('abilio_blood'); p.pose = 'write'; await say('alan_w_drowned'); await read(600);
+        await say('abilio_drowned'); S.lore && S.lore('blood'); p.pose = 'write'; await say('alan_w_four'); await read(600);
+        await say('abilio_order');
         F().heard_blood = true;
         if (BELLS.every(x => F()['bell_' + x.id])) await S.orderKnown();
       } },
@@ -325,7 +327,7 @@
       { line: 'alan_w_sketch', once: true, when: () => F().tongue_sketched && !F().knows_twin && !!F().abilio_joaquim, run: () => S.abilioSketch(read) }, // he names Joaquim: not to a stranger
       { line: 'alan_w_joaquim', once: true, run: async () => { await read(700); await say('abilio_joaquim', 'gag_abilio_1', 'gag_alan_abilio', 'gag_abilio_2'); F().abilio_joaquim = true; } },
       { line: 'alan_w_1955', once: true, when: () => !!F().abilio_joaquim, run: async () => { await read(700); await say('abilio_1955'); } },
-      { line: 'alan_w_backward', once: true, run: async () => { await read(700); await say('abilio_backward_2'); } },
+      { line: 'alan_w_backward', once: true, when: () => F().decoded || (F().sea || []).includes('renounce'), run: async () => { await read(700); await say('abilio_backward_2'); } },
       { line: 'alan_w_order', when: () => !BELLS.every(x => F()['bell_' + x.id]), run: async () => { await read(600); ab.pose = 'point'; await say('abilio_eyes'); ab.pose = null; } },
       { label: 'Goodbye.', bye: true, run: async () => { p.pose = null; await say('abilio_bye'); } },
     ]); } finally { p.pose = null; }
@@ -497,17 +499,12 @@
       { line: 'alan_lac_clocks', once: true, run: async () => {
         await say('lacerda_clocks');
         await joke('alan_collect');
-        await say('lacerda_charming');
-        if (!F().saw_jc_clock) { // already read the tags? then the reveal isn't repeated
-          await S.showClocks();
-          F().saw_jc_clock = true;
-          await say('alan_jc');
-        }
+        await say('lacerda_charming'); // (the tagged clocks he has to look at himself)
       } },
       { line: 'alan_lac_case', once: true, run: async () => { await say('lacerda_case', 'lacerda_velvet'); F().case_known = true; } },
       { line: 'alan_lac_joaquim', once: true, run: () => say('lacerda_joaquim_day') },
       { line: 'alan_lac_fog', once: true, run: () => say('lacerda_fog') },
-      { line: 'alan_lac_family', once: true, run: () => say('lacerda_godfather', 'lacerda_waiting') },
+      { line: 'alan_lac_family', once: true, run: () => say('lacerda_family') },
       { line: 'alan_lac_box', when: () => F().saw_box && !F().has_tongue, bye: true, run: () => S.lacerdaLeaves() },
       { label: 'Goodbye.', bye: true, run: () => say('lacerda_bye') },
     ]);
@@ -557,7 +554,7 @@
     F().ch3_done = true;
     if (F().twin_swapped) await say('ines_vandal2', 'gag_alan_vandal2', 'ines_promise', 'gag_alan_promise');
     else { await say('ines_vandal'); await joke('alan_vandal'); }
-    await say('ines_salt_pages');
+    await say('ines_salt_pages', 'alan_pull');
     G.takeItem('ledger'); F().ledger_with_ines = true;
     const ines = G.npc('ines');
     if (ines && !window.FAST && Math.hypot(ines.x - 610, ines.y - 590) > 40) await ines.walkTo(610, 590); // (at the newspaper she'd stand in Duarte's way)

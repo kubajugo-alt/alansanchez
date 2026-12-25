@@ -144,7 +144,7 @@
         } },
       { name: 'Answering machine', rect: [980, 374, 80, 36], at: [830, 570], face: 'e', look: () => say(F().ch >= 5 && !F().heard_msg3 ? 'narr_look_machine' : F().heard_machine ? 'narr_look_machine_heard' : 'narr_look_machine'), use: () => S.playMachine() }, // blinking again in Chapter V, until message 3
       { name: 'Telephone', rect: [1062, 340, 66, 58], at: [830, 570], face: 'e', look: 'narr_look_phone', use: () => S.usePhone(), items: { vasco_card: () => S.callVasco() } },
-      { name: 'Newspaper', rect: [1078, 408, 142, 46], at: [880, 610], face: 'e', look: () => say('narr_look_news', 'alan_news') },
+      { name: 'Newspaper', rect: [1078, 408, 142, 46], at: [880, 610], face: 'e', look: () => S.readPaper() },
       { name: 'Salt on the floor', rect: [500, 578, 520, 18], when: () => F().ch >= 5, look: 'narr_look_salt_line' },
       { name: 'Door to the street', rect: [1025, 10, 205, 390], at: [900, 590], exit: 'street', entry: 'shop', locked: () => !F().heard_machine || (F().ch >= 5 && !F().heard_msg3) || (F().ch >= 5 && F().ines_plan && !F().rui_called) || S.vascoCallDue(), lockedLine: () => F().ch >= 5 ? (!F().ledger_found ? 'alan_ch5_hint_cat' : !F().heard_msg3 ? 'alan_ch5_hint_machine' : F().rui_called ? 'alan_call_vasco_first' : 'alan_call_rui_first') : 'alan_door_first' }, // Chapter V: the machine (it names the Carmo), then Rui
     ],
@@ -619,6 +619,13 @@
       { name: 'Door', rect: [70, 40, 120, 510], at: [235, 622], exit: 'police_out', entry: 'police' },
     ],
   };
+  // the newspaper on the shop's counter: the front page, and on page six the advertisement that says where Lacerda's shop is
+  // (nothing else does: the map opens it once this is read)
+  S.readPaper = async function () {
+    if (F().ch >= 4 || F().read_ad || (F().ch < 2 && !F().read_news)) { F().read_news = true; return say('narr_look_news', 'alan_news'); }
+    sfx('page', 0.5); await say('narr_ad'); F().read_ad = true;
+    await say(F().chose_chiado ? 'alan_ad_found' : F().rui_times_said ? 'alan_ad_known' : 'alan_ad_unknown');
+  };
   S.takeFile = async function () {
     if (G.has('file55')) return say('alan_look_file');
     give('file55');
@@ -628,8 +635,11 @@
     // the key to Ferreira's comes round later with Teixeira (rui_key no longer plays);
     // saves from before the flirt became a puzzle get it straight away, as before
     F().rui_times_said = true;
-    if (F().flirted_cop) await say('rui_times', 'rui_avo', 'rui_key_2'); // he'll find a way (it turns out to be Teixeira, unannounced)
-    else { await say('rui_times', 'rui_avo', 'rui_key'); give('fkey'); await say('alan_accident'); }
+    // the same case, forty years on: so the times of his three, his mother, and the key that comes round with Teixeira (unannounced)
+    await say('alan_rui_same', 'rui_same', 'rui_times'); S.lore && S.lore('times');
+    await say('alan_ask_washer', 'rui_mae');
+    if (F().flirted_cop) await say('rui_key_shop');
+    else { await say('rui_key'); give('fkey'); await say('alan_accident'); }
     F().deaths_known = true; S.lore && S.lore('file1955');
   };
   S.talkRui = async function () {
@@ -909,9 +919,12 @@
     F().teixeira_flirt = true; F().flirted_cop = true; S.copFace();
   };
   S.flirtCop = async () => { S.copTalk = true; try { await flirtCop(); } finally { S.copTalk = false; S.copFace(); } };
+  // back at the station (Chapter II), his mother still on the line: something else each time, then round again
+  const COP_AGAIN = [['teixeira_again_1', 'alan_teixeira_again_1'], ['teixeira_again_2'], ['teixeira_again_3', 'alan_teixeira_again_3'], ['teixeira_again_4'], ['teixeira_again_5']];
   const flirtCop = async function () {
     const cop = G.npc('npc_phone'), p = G.player, T = ms => G.wait(window.FAST ? 20 : ms);
     const copPose = k => { if (cop) cop.pose = k; };
+    if (F().ch >= 2 && F().teixeira_flirt) { const n = F().cop_again || 0; F().cop_again = n + 1; copPose(S.copReact('blush')); await say(...COP_AGAIN[n % COP_AGAIN.length]); copPose(null); return; }
     // before the Inspector leaves, and after the sketch: just a blush
     if (!F().rui_out || F().teixeira_wall) { copPose(S.copReact('blush')); if (F().cop_flirt_said) await G.wait(window.FAST ? 20 : 1600); else { F().cop_flirt_said = true; await say('phone_flirt_1'); } copPose(null); return; }
     // the pair frames: Alan steps to the spot where the painting leaves Teixeira exactly where he stands

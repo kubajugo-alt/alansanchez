@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs `f061a04e` (Netlify `6b2e88c57706365e0c64d6c9`, entry 165; before that entry 154;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-169; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-170; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2655,6 +2655,14 @@ no real phone here) and writes a 20-minute check for a person. Neither has run y
 wait between two scoops in `S.bathNew` (ch2.js) came out as nothing and `water_scoop` started on every turn of the loop: 89 to 367
 times in 9 s, a steady noise under the narrator. Now `"scoop":17` (the hands break the surface at picture 18). Checked with
 `docs/qa/2026-12-25_drowned-bell_voice/tools/bath_rt.mjs` at real speed: 3 scoops, 3.1 s apart. Whoever generates the file again must write the number.
+
+170. **The second list's new words, and the new start and end of Zé's scene** (2026-12-25; on the branch, not live). The 63 lines the user
+     approved are recorded, lip-synced and wired (ch1, ch3, ch4, bastos, core, docs, lines.js): Lacerda's shop is known from the newspaper's
+     advertisement, Bastos's last reel is an item used on the machine, the police station rotation, the times of death in the notebook, the quay
+     and Zé rotations. `S.romance`: Zé's wet jumper comes off first; after the bunk Alan stands in his boxers with a hand to his back
+     (`alan_sore00-50`, js/story/dressing.js `sore`/`soreRub`/`soreOff`, from one Canva film, blush softened), says the sore lines, then dresses.
+     Checked: validator 0 errors, units 72/72, a real-time film of the whole scene with sound looked through (0 browser errors), the
+     conversation order test. Not yet: a full playthrough; the smokes of the other touched rooms.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
