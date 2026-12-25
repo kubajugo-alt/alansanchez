@@ -86,6 +86,9 @@ D. The bench man's `npc_bench_wistful` paints him bareheaded (his cap in his han
    rig trial, the 70 frames without face sets): still open as far as I know; ask the user before picking them up.
 
 ### Rules added this session (the full list is "Standing rules" in the archive below; these come on top)
+- **The faces are locked (25 Dec 2026).** `art/review/face_sheets/` holds one approved sheet per character, Alan's
+  first (the user: "lock it", "lock the other faces too, keep it for the future use"). Every picture with one of them
+  is made from their sheet; its README says how. All full-screen paintings share one semi-realistic oil style.
 - **The room paintings (`art/bg/*.jpg`) must not change.** Moving details are drawn over them; moving parts are cut
   with `scripts/swing_cut.py`, which leaves the painting intact (at rest the layers equal it).
 - **Story facts beat ambience:** Ferreira's clocks all stopped at 03:12 (only the tide clock runs), so no second
