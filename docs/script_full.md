@@ -340,8 +340,8 @@ Lines marked † are not referenced by name in the story code: some are built fr
 
 ## Antiguidades Lacerda
 
-- **Narrator** (narr_look_antiques): Antiguidades Lacerda. A hundred clocks tick in no particular agreement, as if each one keeps the time of a different century.
-- **Narrator** (narr_look_clocks): Clocks, dozens of them. Not one agrees on the hour, which is perhaps the most honest thing in the shop.
+- **Narrator** (narr_look_antiques): Antiguidades Lacerda. Saints without churches, charts without ships, a bell without a deck. Everything in here used to belong to somebody.
+- **Narrator** (narr_look_clocks): One tall clock, walnut, still going. Four small ones on a shelf, and no two of the five agree.
 - **Narrator** (narr_look_lacerda): Vicente Lacerda: silver hair, cream linen, and the patient smile of a man who has never once been told no.
 - **Alan** (alan_lac_clocks): That's quite a collection of clocks.
 - **Lacerda** (lacerda_clocks): I collect time. Other people's.

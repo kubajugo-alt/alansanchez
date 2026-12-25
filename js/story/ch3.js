@@ -343,9 +343,9 @@
   };
 
   // ================================================================ ANTIGUIDADES LACERDA
-  // the wall clocks and the grandfather clock (the last), dial centres and radii; not the four tagged clocks on the shelf
-  // (F, B and C stopped at their owners' deaths, J.C. waiting), which are left as painted
-  const ANTIQUE_CLOCKS = [[75, 72, 38], [389, 82, 18], [207, 134, 20], [141, 177, 19], [316, 209, 22], [571, 136, 28]];
+  // Saints, charts and salvage. Two sorts of clock: the grandfather clock, going (twenty to five; its pendulum is a layer),
+  // and the four tagged ones on the wall shelf (F, B and C stopped at their owners' deaths, J.C. waiting): painted at the
+  // times on their tags, and nothing moves on them.
   let lifted = false; // the velvet bare for a moment, while Alan swaps the tongues
   ROOMS.antiques = {
     door: 'shop_bell_small', // the sound between rooms (engine/rooms.js passSound)
@@ -360,43 +360,41 @@
     ],
     occluders: [{ y: 640, base: [[0, 632], [437, 548]], polys: [ // the counter is painted at an angle: its foot runs from (0,632) to (437,548)
       [[0, 362], [70, 356], [436, 356], [447, 366], [443, 382], [437, 384], [437, 545], [428, 551], [0, 636]],
-      [[150, 334], [250, 334], [252, 368], [148, 368]],
+      [[138, 341], [172, 334], [234, 333], [234, 360], [172, 368], [138, 362]], // the box, and the photograph
+      [[380, 327], [411, 329], [408, 373], [374, 370]],
     ] }],
     layers: [
-      { img: 'antiques_clock', x: 539, y: 218 },
-      { img: 'antiques_weights', x: 543, y: 228, k: 0.5 },
-      { img: 'antiques_pendulum', x: 544, y: 224, k: 0.5, pivot: [571, 228], swing: t => 2.4 * Math.sin(t * Math.PI) },
-      { img: 'antiques_case_tongue', x: 668, y: 276, k: 0.5, when: () => !F().grabbed && !lifted }, // the tongue on the velvet (after the swap, its identical twin)
-      { img: 'antiques_case', x: 686, y: 291, when: () => F().grabbed || lifted }, // lifted without a swap: bare velvet, until he notices
-      { img: 'antiques_photo', x: 372, y: 322 }, // Afonso and the boy, in a frame on the counter (every state)
+      { img: 'antiques_pendulum', x: 545, y: 285, k: 0.5, pivot: [571.2, 294], swing: t => 2.2 * Math.sin(t * Math.PI) },
+      // (the tongue on the velvet is in the painting; after the swap, its identical twin)
+      { img: 'antiques_case', x: 670, y: 300, k: 0.5, when: () => F().grabbed || lifted }, // lifted without a swap: bare velvet, until he notices
     ],
     entries: { default: [640, 690, 'n'], map: [640, 690, 'n'] },
     anim(g, t) { FX.motes(g, t, 560, 80, 380, 420, 24, '255,220,170'); },
     animBack(g, t) {
       const im = G.bgImage();
-      S.clockSeconds(g, t, ANTIQUE_CLOCKS); // second hands on the wall clocks and the grandfather clock
+      S.clockSeconds(g, t, [[572, 233, 22]]); // the grandfather clock's second hand
       FX.sway(g, im, [1138, 345, 64, 175], t * 0.6, 0.8, 0); // the red curtain below its tie-back
-      FX.sway(g, im, [722, 194, 24, 80], t * 0.7, 0.7, 1.2); // the bell-pull cord
+      FX.sway(g, im, [743, 174, 18, 40], t * 0.7, 0.5, 1.2); // the bell's rope
     },
     npcs: [
       { id: 'lacerda', x: 250, y: 545, h: 348, dir: 'e', at: [540, 615], name: 'Senhor Lacerda', look: 'narr_look_lacerda', talk: () => S.talkLacerda(),
         items: { ledger: () => say('lacerda_charming'), tongue: () => say('lacerda_putback'), twin: () => say('lacerda_hands'), any: 'alan_fail_lacerda_item' } },
     ],
     hotspots: [
-      { name: 'Clocks', rect: [0, 0, 480, 230], look: 'narr_look_clocks' },
-      { name: 'Tagged clocks', rect: [150, 230, 330, 110], at: [520, 600], face: 'w', look: async () => {
+      { name: 'Pictures', rect: [130, 0, 350, 138], look: 'narr_look_antiques' },
+      { name: 'Tagged clocks', rect: [330, 138, 158, 88], at: [545, 605], face: 'w', look: async () => {
         await say('narr_look_tagged');
         await S.showClocks();
         F().saw_jc_clock = true;
         await say('alan_jc');
       } },
-      { name: 'Photograph', rect: [366, 316, 46, 54], at: [520, 600], face: 'w', look: async () => {
+      { name: 'Photograph', rect: [368, 322, 50, 54], at: [520, 600], face: 'w', look: async () => {
         await say('narr_look_afonso', 'alan_look_afonso');
         F().saw_afonso = true;
       } },
-      { name: 'Grandfather clock', rect: [500, 10, 140, 510], look: 'narr_look_clocks' },
-      { name: "Ship's bell", rect: [680, 70, 140, 200], look: 'narr_look_antiques' },
-      { name: 'Curios', rect: [880, 20, 240, 280], look: 'narr_look_antiques' },
+      { name: 'Grandfather clock', rect: [520, 138, 104, 390], look: 'narr_look_clocks' },
+      { name: "Ship's bell", rect: [724, 96, 84, 122], look: 'narr_look_antiques' },
+      { name: 'Curios', rect: [884, 34, 224, 246], look: 'narr_look_antiques' },
       { name: 'Music box', rect: [964, 380, 64, 64], at: [990, 600], face: 'n',
         look: async () => { await say('narr_look_musicbox'); F().saw_box = true; } }, // the recognition plays when Alan asks Lacerda about it
       { name: 'Display case', rect: [655, 285, 215, 240], at: [655, 605], face: 'e', // beside it: his hand comes down on the tongue

@@ -369,8 +369,8 @@ window.LINES = {
   alan_rope: ['alan', "Ring the Sé bells without permission? Abílio would have my ears. He could use them."],
 
   // ---------- Antiguidades Lacerda ----------
-  narr_look_antiques: ['narr', "Antiguidades Lacerda. A hundred clocks tick in no particular agreement, as if each one keeps the time of a different century."],
-  narr_look_clocks: ['narr', "Clocks, dozens of them. Not one agrees on the hour, which is perhaps the most honest thing in the shop."],
+  narr_look_antiques: ['narr', "Antiguidades Lacerda. Saints without churches, charts without ships, a bell without a deck. Everything in here used to belong to somebody."],
+  narr_look_clocks: ['narr', "One tall clock, walnut, still going. Four small ones on a shelf, and no two of the five agree."],
   narr_look_lacerda: ['narr', "Vicente Lacerda: silver hair, cream linen, and the patient smile of a man who has never once been told no."],
   narr_look_afonso: ['narr', "A photograph behind the counter: a man in a cream suit, the Chiado, nineteen fifty-something. He is holding a small boy by the shoulder, and the boy is not smiling."],
   alan_look_afonso: ['alan', "Same suit. Same smile. [beat] Less patient."],

@@ -334,7 +334,7 @@
     ],
     entries: arrive('antiques', [1040, 520, 's'], [780, 580, 'w'], [684, 542, 's']),
     layers: [
-      { img: 'out_drystones', x: 130, y: 496, k: 0.5 }, { img: 'out_barometer', x: 422, y: 237, k: 0.5 }, { img: 'out_goldletters', x: 0, y: 0, k: 0.5, when: () => false },
+      { img: 'out_drystones', x: 130, y: 496, k: 0.5 }, { img: 'out_barometer', x: 411, y: 226, k: 0.5 }, { img: 'out_goldletters', x: 0, y: 0, k: 0.5, when: () => false },
       { img: 'door_antiques_in', x: 0, y: 0, k: 0.5, when: () => false },
     ],
     animBack(g, t) {

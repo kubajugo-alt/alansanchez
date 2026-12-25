@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-154; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-155; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2514,6 +2514,19 @@ Everything marked "not deployed" in entries 145 to 153 is live with it.
 - Game II: engine synced in the repository, not deployed.
 - **Under way in worktrees, not in the game** (each needs the user's yes): Vasco's and Teixeira's scenes made continuous, Lacerda's shop repainted (the user: fill the space round the music
   box, bring back the grandfather clock with its pendulum, smaller).
+
+### 155. Lacerda's shop repainted (2026-12-25; the user's yes; not deployed)
+
+- The user: too much about clocks (that is Ferreira), goods far too big. Same layout, same furniture; saints, ship pictures, a chart, a votive lantern, tiles, porcelain, silver, instruments, books. Then: "too much empty space around the music box" (a shelf added, small antiques round it) and the grandfather clock back, "a bit too big" (now about 2.2 m; it was about 2.9 m).
+- Scale: 175 px per metre at the back wall, from the room's own scale (Alan 1.80 m).
+- `antiques.jpg`, `antiques_out.jpg` (1x and 2x), `antiques_depth.png`, layers `antiques_case` (empty case), `antiques_pendulum`, `door_antiques_in`, `out_barometer` (now hung on a wood mount). No longer drawn: `antiques_clock`, `antiques_weights`, `antiques_case_tongue`, `antiques_photo`.
+- `ch3.js`: the wall clocks' moving hands are gone; the four tagged clocks are painted at the times on their tags (F 03:12, B 13:28, C 06:01, J.C. 18:23). The grandfather clock goes: painted at 16:40, pendulum layer and second hand in code. Hotspots: Pictures, Tagged clocks, Grandfather clock, Ship's bell, Curios, Photograph.
+- Checked by posed pictures in the browser (Alan at every spot, Lacerda at the counter, by the case and winding the box, case full and empty, hotspot outlines, outside) and a 30 fps recording of the pendulum. 
+- Installed after the user's "Install and record": `narr_look_antiques` and `narr_look_clocks` reworded and recorded (narrator). The room's sound (`clocks` in the shared `audio.js`, used by
+  this room only) is now one tall clock: the chorus, cuckoo, chimes and synthetic ticks are out. Paintings at full size and the build scripts: `art/review/lacerda_repaint/`.
+- Checked in the running game: every hotspot says its line; the whole swap (asking for the box, his walk, key, twin, winding, out to the street), `lacthreat` and `outlacerda`; no missing file, no page error;
+  validator 0 errors, unit 72/72 in both games. Known: the clock's hands stand at 16:40 also in the short scene at a quarter past five. Not run: the full playthrough (before the next deploy).
+- Proposed, waiting for the user: Lacerda tells true Lisbon history about the things on show (`docs/proposals/lacerda_history.md`).
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

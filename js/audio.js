@@ -660,7 +660,7 @@
     night: { recordedOnly: true, setup() { bed('bandpass', 300, 0.6, 0.05, 0.08); }, tick(t) {
       if (Math.random() < 0.2) for (let i = 0; i < 3; i++) tone(4300 + Math.random() * 200, t + i * 0.05, 0.03, 0.004, 'sine', sfxBus);
     } },
-    clocks: { setup() {}, tick(t, s) {
+    clocks: { recordedOnly: true, setup() {}, tick(t, s) {
       if (s % 5 === 0) burst(t, 0.02, 'bandpass', 3200, 4, 0.03);
       if (s % 5 === 2) burst(t, 0.02, 'bandpass', 2600, 4, 0.025);
       if (s % 7 === 3) burst(t, 0.02, 'bandpass', 4100, 4, 0.015);
@@ -679,7 +679,7 @@
   };
   // recorded ambience loops (ElevenLabs), mixed under the procedural details
   // recorded ambience loops: volumes set so every room sits about 18-20 dB under the dialogue
-  const LOOPS = { shop: ['amb_city', 0.16], street: ['amb_city', 0.5], tavern: ['amb_tavern', 0.28], clocks: [['amb_clocks', 0.4], ['grandfather_tick', 0.18]],
+  const LOOPS = { shop: ['amb_city', 0.16], street: ['amb_city', 0.5], tavern: ['amb_tavern', 0.28], clocks: ['grandfather_tick', 0.3],
     office: [['amb_office', 0.4], ['fluorescent_buzz', 0.08]], cistern: [['amb_cistern', 0.4], ['torch_fire', 0.12]],
     washhouse: [['amb_washhouse', 0.2], ['tap_running', 0.12]], harbour: [['amb_harbour', 0.55], ['halyards', 0.25]], tower: ['amb_tower', 0.25],
     boat: [['boat_creak', 0.35], ['amb_harbour', 0.35], ['halyards', 0.2]], cabin: [['boat_creak', 0.3], ['hull_lap', 0.45]],
@@ -718,7 +718,7 @@
     tavern: [['glass_clink', [12, 30], [0.3, 0.5], [-0.8, 0.8]], ['glass_set', [20, 45], [0.2, 0.3], [0.4, 0.9]], ['card_slap', [10, 25], [0.25, 0.4], [-0.6, -0.3]], ['chair_scrape', [40, 90], [0.15, 0.25], [-0.8, 0.8]],
       ['tavern_laugh', [30, 70], [0.15, 0.25], [-0.6, 0.6]], ['coins_clink', [35, 80], [0.15, 0.22], [-0.5, 0.5]]],
     washhouse: [['sheet_slap', [6, 14], [0.2, 0.35], [-0.7, 0.3]], ['washing_scrub', [10, 25], [0.15, 0.25], [-0.6, 0.6]], ['wring', [15, 35], [0.2, 0.3], [-0.5, 0.5]], ['pail_set', [30, 70], [0.15, 0.25], [-0.6, 0.6]], ['pigeons', [40, 90], [0.15, 0.25], [-0.5, 0.5]]],
-    clocks: [['clock_chime', [50, 110], [0.15, 0.25], [-0.7, 0.7]], ['cuckoo_clock', [120, 240], [0.12, 0.2], [-0.8, 0.8]], ['floor_creak', [40, 90], [0.1, 0.16], [-0.6, 0.6]]],
+    clocks: [['floor_creak', [40, 90], [0.1, 0.16], [-0.6, 0.6]]],
     ferreira: [['spring_ping', [40, 90], [0.1, 0.16], [-0.6, 0.6]]],
     harbour: [['gulls', [12, 30], [0.25, 0.45], [-0.9, 0.9]], ['quay_slap', [6, 14], [0.2, 0.35], [-0.6, 0.6]], ['net_rope_creak', [15, 35], [0.15, 0.25], [-0.2, 0.5]], ['ferry_horn', [60, 120], [0.12, 0.2], [0.3, 0.8]], ['foghorn', [90, 180], [0.12, 0.2], [0.3, 0.8]], ['mooring', [30, 70], [0.2, 0.3], [-0.6, 0.6]]],
     boat: [['quay_slap', [5, 12], [0.25, 0.4], [-0.7, 0.7]], ['gulls', [20, 45], [0.2, 0.35], [-0.9, 0.9]], ['ferry_horn', [70, 140], [0.1, 0.18], [0.3, 0.8]]],
