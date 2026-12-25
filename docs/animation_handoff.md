@@ -2469,7 +2469,7 @@ At the user's word ("start with the clothes on the floor, then follow to other p
 - Standing places moved so that the hand lands on the thing: magnifying glass, sugar tin, evidence bag, newspaper, bottom drawer, key board, tide clock, bell-plate, Bastos's case, matches (he used to lean into Amália) and the empty glass.
 - Shared engine: `actor.js` (a pose drawn as a run plays its way out), `input.js`. Game II has no `reachPose`: as before, except that its Alan turns round for 0.28 s before reaching from facing away.
 - A pose drawn as a run starts only when all its paintings are in (`reach` in `input.js`; `E.reachWarm` fetches them at the first click; the dusting likewise, `S.dustReady`). Before that the first reach showed him standing for a moment, half way through.
-- `js/breath.js`: rebuild with the new paintings running when this was written (until then they breathe at half strength).
+- `js/breath.js`: the 288 new paintings added; the entries of the older ones kept as approved (a full rebuild moves about 1,200 of them slightly, some more).
 - Checked: validator 0 errors, unit 72/72 in both games; smoke prologue and visitcop, Game II prologue and dinner, `map_rule.mjs`: all pass; 40 things in 19 rooms photographed with his hand at them; real clicks in the shop with Effects on Light, every painting of the reach in order, none missing. Not measured on a phone.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
