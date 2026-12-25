@@ -257,7 +257,7 @@
   };
   // the hard way, in paintings: from "Wrists." to the officer cuffed to the headboard with the key in the band of his cap (Alan
   // finds it there: alan_key_1). The user's own choice, order and words; the handcuffs close on the picture where they go on
-  const HARD = ['wall', 'floor', 'serve', 'salute', 'train', 'cuffs', 'key', 'cap', 'wrist', 'bed', 'bliss'].map(n => 'still_cop_' + n);
+  const HARD = ['wall', 'floor', 'serve', 'salute', 'train', 'cuffs', 'key', 'cap', 'wrist', 'bed', 'push', 'bliss'].map(n => 'still_cop_' + n);
   const hardArt = () => { const E = window.Engine; if (E.want && !window.FAST) HARD.flatMap(E.stillKeys).reverse().forEach(k => E.want(k, true)); };
   const copHard = async () => {
     const E = window.Engine; hardArt();
@@ -276,7 +276,8 @@
       await shot('key', 1, 1.05, [0.48, 0.5], [0.45, 0.5], 13); sfx('key_jingle', 0.3); await T(250); await off('alan_hard_6', 'phone_hard_5'); await T(250);
       await shot('cap', 1, 1.06, [0.45, 0.42], [0.42, 0.36], 14); sfx('cloth_shirt', 0.3); await T(200); await off('alan_hard_7', 'phone_hard_6', 'alan_hard_8'); await T(150);
       await shot('wrist', 1, 1.07, [0.5, 0.5], [0.45, 0.45]); sfx('handcuff_click', 0.8); await T(700); await off('phone_hard_7', 'alan_hard_9'); await T(350);
-      await shot('bed', 1, 1.12, [0.55, 0.5], [0.42, 0.42], 19); sfx('bed_creak', 0.35); await T(700); await off('alan_hard_10', 'phone_hard_8', 'alan_hard_11'); await T(450);
+      await shot('bed', 1, 1.12, [0.55, 0.5], [0.42, 0.42], 17); sfx('bed_creak', 0.35); await T(700); await off('alan_hard_10', 'phone_hard_8'); await T(250);
+      await shot('push', 1, 1.06, [0.45, 0.42], [0.43, 0.38]); await T(450); await off('alan_hard_11'); await T(500);
       await shot('bliss', 1, 1.07, [0.55, 0.45], [0.6, 0.4], 14); await off('phone_hard_9', 'alan_hard_12'); sfx('v_alan_chuckle', 0.4); await T(1500);
     }, { zoom: [1, 1.05], pan: [[0.5, 0.45], [0.45, 0.42]], dur: 11, keep: true });
   };

@@ -338,7 +338,7 @@ async function start(step) {
       if (step.kind === 'cipher') { // the wheel is a modal: the test clicks its buttons from outside (below)
         return Game.act(step.target, undefined, step.item);
       }
-      if (step.kind === 'bshelf' || step.kind === 'brec') return Game.act(step.target, step.item || 'use'); // Bastos's close-ups: clicked below
+      if (step.kind === 'bshelf' || step.kind === 'brec') return Game.act(step.target, step.item ? undefined : 'use', step.item); // Bastos's close-ups: clicked below
     };
     run().then(() => { s.done = true; }, e => { s.done = true; s.err = String(e && e.message || e); });
   }, step);
