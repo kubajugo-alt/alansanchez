@@ -436,7 +436,7 @@
     if (!E.want || window.FAST) return;
     artT = performance.now();
     const runs = [].concat(...Object.keys(R).filter(k => ROMANCE.test(k)).map(k => R[k]), ...Object.keys(Q).filter(k => k.split('>').every(x => ROMANCE.test(x))).map(k => Q[k]));
-    const keys = Object.keys(window.SPRITES).filter(k => ROMANCE.test(k)).concat(runs).map(k => 'spr:' + k).concat(...['still_ze_kiss', 'still_ze_clothes', 'still_ze_cut_lantern', 'still_ze_cut_table', 'still_ze_cut_rings', 'still_ze_cut_women', 'still_ze_cut_gulls', 'still_ze_bunk', 'cais'].map(E.stillKeys));
+    const keys = Object.keys(window.SPRITES).filter(k => ROMANCE.test(k)).concat(runs).map(k => 'spr:' + k).concat(...['still_ze_kiss', 'still_ze_clothes', 'still_ze_cut_lantern', 'still_ze_cut_table', 'still_ze_cut_rings', 'still_ze_cut_women', 'still_ze_cut_gulls', 'still_ze_big', 'still_ze_bunk', 'cais'].map(E.stillKeys));
     for (const k of keys.reverse()) if (E.IMG[k]) E.touchImg(k); else E.want(k, true);
   };
 
@@ -766,7 +766,10 @@
         await off('alan_slap_6', 'ze_slap_7'); await T(700);
         await off('alan_slap_7'); await T(650);
         await slap('cabin_smack_e', 'gulls', [0.4, 0.42], 'cabin_cut_gulls', 140, 0.75); sfx('v_alan_howl', 0.85, 1); await T(3000);
-        await off('alan_slap_sir'); await T(600);
+        await off('alan_slap_sir'); await T(900);
+        // and then Alan turns round and looks. His face only: Zé is heard
+        G.stillTo('still_ze_big', { cross: true, rate: 1000, dur: 34, zoom: [1.0, 1.14], pan: [[0.5, 0.5], [0.52, 0.44]] }); await T(450);
+        await off('alan_big_1'); await T(250); await off('ze_big_1', 'alan_big_2'); await T(250); await off('ze_big_2'); await T(450); await off('alan_big_3', 'ze_big_3'); await T(500);
       }, { cross: true, dur: 52, zoom: [1.0, 1.16], pan: [[0.5, 0.5], [0.5, 0.58]], keep: true });
       // afterwards, in the bunk: Alan finished, Zé with a cigarette and very pleased with himself
       await G.fade(true); await T(600);

@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs `f061a04e` (Netlify `6b2e88c57706365e0c64d6c9`, entry 165; before that entry 154;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-170; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-171; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2663,6 +2663,12 @@ times in 9 s, a steady noise under the narrator. Now `"scoop":17` (the hands bre
      (`alan_sore00-50`, js/story/dressing.js `sore`/`soreRub`/`soreOff`, from one Canva film, blush softened), says the sore lines, then dresses.
      Checked: validator 0 errors, units 72/72, a real-time film of the whole scene with sound looked through (0 browser errors), the
      conversation order test. Not yet: a full playthrough; the smokes of the other touched rooms.
+
+171. **"Way too big": six lines at the end of the slaps** (2026-12-25; on the branch, not live). After `alan_slap_sir` in `S.romance`
+     (not in Discreet) the picture cuts to Alan's frightened face (`still_ze_big`, Higgsfield, the user's choice of version: first
+     composition, a little older, real oil) and Zé is only heard: `alan_big_1-3`, `ze_big_1-3`. `ze_big_1` was cut to one "I know"
+     (the take says it twice). Checked: transcripts, validator 0 errors, units 72/72, the whole scene filmed in real time with sound
+     (285 s, 47 lines, 0 browser errors) and the new part looked through.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
