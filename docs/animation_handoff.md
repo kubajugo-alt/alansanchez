@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-147; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-148; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2433,8 +2433,15 @@ At the user's word ("start with the clothes on the floor, then follow to other p
   the crack at 1-3 kHz, edge of the hand, palm and fingers a few milliseconds apart. Same files `cabin_smack_a` to `_e`.
 - After each slap, the sound of what we see (user's word): `cabin_cut_lantern`, `_tins`, `_boat`, `_gulls` (sound effects) and
   `_women` (Rosa's gasp and Celeste's chuckle, in their own voices).
-- New lines for the quay, which now heard everything, are drafted in `docs/amendments_lines_2026-12-24.md`; not recorded, not in.
 - Checked: validator 0 errors, unit 72/72, the scene recorded in real time and every cut measured against its sound.
+
+### 148. The quay heard everything (2026-12-25; user's words approved; not deployed)
+- Eight new lines (`celeste_heard_hello/_laugh/_ze`, `fish_heard`, `fish_heard_first`, `fish_heard_ouch`, `mender1_heard`, `mender2_heard`),
+  recorded in the speakers' own voices, with mouth cues. The old lines stay for Discreet, where the cabin scene is skipped.
+- `S.romance` sets the flag `quay_heard` when the clothes are on the floor; the quay's talks in `ch4.js` choose by it.
+  A save made after the old scene has no such flag and keeps the old lines. Preview `?scene=quayfish` has it set.
+- Checked: validator 0 errors, unit 72/72, every talk on the quay played in both modes in the right order, the cabin scene played in both
+  (flag set only in the full one), smoke romance and quayfish, the mouths move on all eight, takes transcribed.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

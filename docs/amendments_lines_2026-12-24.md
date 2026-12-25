@@ -209,7 +209,7 @@ It comes between the kiss and the painting of the two of them in the bunk. It op
 
 Then the bunk painting, as now: "The bunk complained, and the boat rocked, and nobody was counting."
 
-## New: the quay heard everything (after Zé's cabin): waiting for a yes, not recorded
+## New: the quay heard everything (after Zé's cabin): recorded and in the game (2026-12-25)
 
 Said when Alan comes back up to the quay. Discreet mode keeps today's lines, because it never shows the scene they are about.
 

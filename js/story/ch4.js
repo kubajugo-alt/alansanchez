@@ -78,8 +78,8 @@
         items: { tidecard: () => say('celeste_hint_ze'), any: 'alan_fail_06' } },
     ],
     ambient: [
-      { id: 'npc_mender1', at: [566, 712], face: 'e', poses: { turned: 'npc_mender1_turned' }, name: 'Fisherman mending nets', frames: ['npc_mender1', 'npc_mender1_b'], talkFrames: ['npc_mender1_talk', 'npc_mender1'], talk: () => F().ze_saved ? say('mender1_after') : S.chat('chat_mender1', ['mender1_talk_1'], ['mender1_talk_2'])(), x: 650, y: 712, h: 290, look: 'alan_npc_menders', variantHold: [2.4, 3.6] },
-      { id: 'npc_mender2', dir: 'w', at: [744, 722], name: 'Fisherman mending nets', frames: ['npc_mender2', 'npc_mender2_b'], idleHold: [5, 11], variantHold: [2, 4], talkFrames: ['npc_mender2_talk', 'npc_mender2'], talk: () => F().ze_saved ? say('mender2_after') : S.chat('chat_mender2', ['mender2_talk_1', 'alan_mender2_1'], ['mender2_talk_2'])(), x: 835, y: 714, h: 292, look: 'alan_npc_menders' },
+      { id: 'npc_mender1', at: [566, 712], face: 'e', poses: { turned: 'npc_mender1_turned' }, name: 'Fisherman mending nets', frames: ['npc_mender1', 'npc_mender1_b'], talkFrames: ['npc_mender1_talk', 'npc_mender1'], talk: () => F().ze_saved ? say(F().quay_heard ? 'mender1_heard' : 'mender1_after') : S.chat('chat_mender1', ['mender1_talk_1'], ['mender1_talk_2'])(), x: 650, y: 712, h: 290, look: 'alan_npc_menders', variantHold: [2.4, 3.6] },
+      { id: 'npc_mender2', dir: 'w', at: [744, 722], name: 'Fisherman mending nets', frames: ['npc_mender2', 'npc_mender2_b'], idleHold: [5, 11], variantHold: [2, 4], talkFrames: ['npc_mender2_talk', 'npc_mender2'], talk: () => F().ze_saved ? say(F().quay_heard ? 'mender2_heard' : 'mender2_after') : S.chat('chat_mender2', ['mender2_talk_1', 'alan_mender2_1'], ['mender2_talk_2'])(), x: 835, y: 714, h: 292, look: 'alan_npc_menders' },
       { id: 'npc_fish', name: 'Fishwife', frames: ['npc_fish', 'npc_fish_b'], talkFrames: ['npc_fish_b', 'npc_fish'], talk: () => S.fishTalk(), x: 485, y: 592, h: 282, at: [598, 624], face: 'w', look: 'alan_npc_fish' }, // past the right end of her stall, across the crate from her
     ],
     hotspots: [
@@ -93,7 +93,7 @@
     async enter(entry) {
       if (F().ch >= 4) await S.ensureTideCard();
       if (!F().cais_entered) { F().cais_entered = true; clock('17:40'); await joke('alan_enter_cais'); await say('celeste_quay_hello'); }
-      else if (F().ze_saved && !F().celeste_after) { F().celeste_after = true; await say('celeste_after_hello', 'alan_after_celeste', 'celeste_after_laugh', 'celeste_hint_phone'); }
+      else if (F().ze_saved && !F().celeste_after) { F().celeste_after = true; await say(F().quay_heard ? 'celeste_heard_hello' : 'celeste_after_hello', 'alan_after_celeste', F().quay_heard ? 'celeste_heard_laugh' : 'celeste_after_laugh', 'celeste_hint_phone'); }
     },
   };
   // Rosa sells loud and gossips louder; the old mender is the one who stops her.
@@ -105,7 +105,9 @@
       return say('fish_talk_1', 'alan_fish_1', 'fish_talk_2');
     }
     if (F().fish_remark) return S.done();
-    await say(F().chat_fish ? 'fish_after' : 'fish_after_first', 'alan_after_fish'); // "browsing again" only if he told her he was browsing
+    // "browsing again" only if he told her he was browsing
+    if (F().quay_heard) await say(F().chat_fish ? 'fish_heard' : 'fish_heard_first', 'alan_after_fish', 'fish_heard_ouch');
+    else await say(F().chat_fish ? 'fish_after' : 'fish_after_first', 'alan_after_fish');
     F().fish_remark = true;
     const p = G.player;
     await say('fish_remark');
@@ -123,9 +125,9 @@
   S.talkCelesteQuay = async function () {
     // after the Maria Fé: the whole quay saw that boat rock, and Celeste is enjoying it
     if (F().ze_saved) {
-      if (!F().celeste_after) { F().celeste_after = true; await say('celeste_after_hello', 'alan_after_celeste', 'celeste_after_laugh'); }
+      if (!F().celeste_after) { F().celeste_after = true; await say(F().quay_heard ? 'celeste_heard_hello' : 'celeste_after_hello', 'alan_after_celeste', F().quay_heard ? 'celeste_heard_laugh' : 'celeste_after_laugh'); }
       return G.dialog([
-        { line: 'alan_ask_ze_ok', once: true, run: () => say('celeste_after_ze', 'alan_after_ze') },
+        { line: 'alan_ask_ze_ok', once: true, run: () => say(F().quay_heard ? 'celeste_heard_ze' : 'celeste_after_ze', 'alan_after_ze') },
         { label: 'What now?', run: () => say(S.quayHint()) },
         { label: 'Goodbye.', bye: true, run: () => say('celeste_quay_bye') },
       ]);
@@ -709,6 +711,7 @@
         ze.pose = S.ZE_RUNS.em[S.ZE_RUNS.em.length - 1]; await T(1500);
       }
       await G.showStill('still_ze_kiss', () => G.say('narr_rom_1', { offscreen: true }), { zoom: [1.02, 1.16], pan: [[0.5, 0.5], [0.46, 0.38]], keep: true });
+      F().quay_heard = true; // (and so does everybody on the quay: their lines afterwards)
       // their clothes on the cabin floor, and what we hear meanwhile: Zé's thanks for saving his life. Hard slaps, each its own sound
       await G.showStill('still_ze_clothes', async () => {
         const off = async (...ids) => { for (const id of ids) await G.say(id, { offscreen: true }); };
