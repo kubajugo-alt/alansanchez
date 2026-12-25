@@ -531,7 +531,7 @@ window.LINES = {
   ze_rom_ladder: ['ze', "[low, rough, amused] Then go. Ladder's there. [beat] You're still standing here."],
   ze_rom_take: ['ze', "[rough, taking hold of him] Good. Now you do as you're told, Sanches."],
   narr_rom_ladder: ['narr', "He looked at the ladder. He had eleven good reasons to climb it, and he got as far as the second. Then Alan Sanches did what he always did with a good reason, and left it for later."],
-  alan_rom_guilt: ['alan', "[quietly, to himself] Thursday. I'll tell him Thursday."],
+  alan_rom_guilt: ['alan', "[quietly, to himself] Thursday, then. [pause] And I'd like to turn up as somebody better than this."],
   alan_rom_1: ['alan', "[nervous, talking fast] I should mention I bruise easily, and I talk when I'm nervous, and right now I am extremely—"],
   ze_rom_2: ['ze', "[quiet, commanding] Stop talking, Sanches."],
   narr_rom_1: ['narr', "For thirty-seven years, Alan Sanches had talked his way out of everything. Zé Coutinho did not leave him the room. Alan did not want it."],
@@ -561,8 +561,8 @@ window.LINES = {
   // what Zé is for: Alan finds out, saying it, that it isn't fun he wants any more ("the other thing": narr_fun_4), alone on the quay
   alan_rom_tell: ['alan', "[quietly, half smiling] It's always fun. [beat] And then I put my jacket on and go home, and there's nobody to tell."],
   // the same thing, found out alone on the quay (S.quayGuilt, js/story/ch4.js)
-  alan_quay_vasco: ['alan', "[quietly, ashamed] No. There is. [pause] Vasco, with his trowel and his nice open face, waiting for me to be honest."],
-  alan_quay_sanches: ['alan', "[quietly, disappointed in himself] And I've just made the truth longer. [beat] Well done, Sanches."],
+  alan_quay_vasco: ['alan', "[quietly] And I know who I'd like to come home to. [beat] One Roman pit, one borrowed clapper, and I can't get him out of my head."],
+  alan_quay_sanches: ['alan', "[uneasy] I don't owe him a confession. We've barely had a conversation. [beat] So why do I feel as if I've trodden on something?"],
   ze_photo: ['ze', "[to the photograph, low] Mãe. [beat] I kept my boots on."],
   alan_ringout: ['alan', "[pause] She always answers. She answers when it's for me and I'm standing right next to it."],
   narr_ch4_end: ['narr', "The note from the tongue rolled up off the river and climbed to the Chiado and found the man it was meant for. He put down his coffee. He went to fetch his coat. In a bookshop in the Alfama, a kettle boiled dry."],

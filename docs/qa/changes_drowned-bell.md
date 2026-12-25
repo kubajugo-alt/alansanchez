@@ -55,3 +55,4 @@ Then go through the 51 findings of the last register (`2026-12-23b_drowned-bell/
 - Alan has no facial expressions of his own: poses, blinking and talking only. The light effects on the figures stay.
 - Still open by the user's choice, known: daylight against the hour (TDB-008), the last puzzle's answer (012), notebook goals (019), who is told what Alan learns (024), one autosave and one slot (036).
 - The gulls never land (a mender says so). The sleeping man on the bench, kissing faces and figures on Light effects are held nearly still on purpose.
+| 33 | 159 | Alan's three lines alone on the quay after Zé: sorry, wants Vasco, owes him no confession | One "Thursday" only; lips; right order before Celeste |

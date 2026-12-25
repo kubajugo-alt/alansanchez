@@ -2382,3 +2382,5 @@ the Sea, one glimpse only, no line gives it a voice; the Sea is never funny.
    double head in a crossfade; `input.js`: a click on the empty corner of a person's box goes to what is behind; `style.css` and `index.html`: title, bag and help text on phones. `speech.js`, `input.js`, `style.css`: short choices in
    two or three columns, finger-sized on touch; this game's long ones stay one under another.
    Checked: unit 72/72, smoke prologue.
+
+177. **Engine sync from Game I: the sound of clocks** (2026-12-25; Game I's log 155; not deployed). `audio.js`: the room sound of clocks in Lacerda's shop is now one clock. No room here uses it.

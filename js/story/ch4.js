@@ -98,7 +98,7 @@
     },
   };
   // off the boat, alone on the quay for a moment, before Celeste has seen him: it isn't fun he wants any more, it's somebody to
-  // tell, and who, and what he has just done to it (it used to be said to Zé; the user moved it here, 25 December 2026)
+  // come home to, and who. He feels bad about it, but he owes Vasco no confession yet: they barely know each other (the user, 25 December 2026)
   S.quayGuilt = async function () {
     const T = ms => G.wait(window.FAST ? 20 : ms);
     G.player.dir = 'e'; // to the river, his back to the quay; Celeste turns him round

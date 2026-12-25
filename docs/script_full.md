@@ -896,9 +896,9 @@ Lines marked † are not referenced by name in the story code: some are built fr
 - **Zé** (ze_river_sea): [low, half a smile] And if you ever want showing again what a real man of the sea can do... I'm always here.
 - **Alan** (alan_river_2): [flustered] Noted. Strictly for... maritime emergencies.
 - **Alan** (alan_rom_tell): [quietly, half smiling] It's always fun. [beat] And then I put my jacket on and go home, and there's nobody to tell.
-- **Alan** (alan_quay_vasco): [quietly, ashamed] No. There is. [pause] Vasco, with his trowel and his nice open face, waiting for me to be honest.
-- **Alan** (alan_quay_sanches): [quietly, disappointed in himself] And I've just made the truth longer. [beat] Well done, Sanches.
-- **Alan** (alan_rom_guilt): [quietly, to himself] Thursday. I'll tell him Thursday.
+- **Alan** (alan_quay_vasco): [quietly] And I know who I'd like to come home to. [beat] One Roman pit, one borrowed clapper, and I can't get him out of my head.
+- **Alan** (alan_quay_sanches): [uneasy] I don't owe him a confession. We've barely had a conversation. [beat] So why do I feel as if I've trodden on something?
+- **Alan** (alan_rom_guilt): [quietly, to himself] Thursday, then. [pause] And I'd like to turn up as somebody better than this.
 - **Celeste** (celeste_after_hello): [knowing] Menino. You were on that boat a long while. The Maria Fé was rocking harder than the river, and the river is flat as a plate.
 - **Alan** (alan_after_celeste): [flustered] Below decks. Heavy weather. Very... localised.
 - **Celeste** (celeste_after_laugh): [laughs] Localised. I'll tell the coastguard.
