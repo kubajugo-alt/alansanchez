@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-161; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-162; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2552,6 +2552,16 @@ Everything marked "not deployed" in entries 145 to 153 is live with it.
 - Checked: validator 0 errors, unit 72/72, smoke `quayafter`, and the scene played at normal speed (four lines in order, no errors); the three takes and the sixteen of log 157 compared with their texts by that recogniser (weak on Portuguese names: "Madre de Deus" and "Ajuda" still want a human ear).
 
 161. **Three specialist QA agents prepared** (2026-12-25; the user: "3 qa agents ... each one of them to have a different set of aspects", "laser precision"; no game file changed). `.claude/agents/qa-picture.md` (what is seen), `qa-voice.md` (what is heard and read), `qa-play.md` (what is done): each lists every unit first, gives each a verdict, measures and then looks, tries to disprove its own findings, and writes to its own folder in `docs/qa/`. Shared rules stay in `game-qa.md`. Not run yet. (158 and 160 belong to the pit and the kiss, on their own branches until merged.)
+
+### 162. Teixeira upstairs, moving (2026-12-25; branch `teixeira-smooth`, the user: "Yes, Teixeira's scene can go into the game"; not deployed yet)
+
+- The visit is played as painted movements, both men in every picture, like Duarte's (139): `js/story/copruns.js` (`S.COP_RUNS`, generated: frames, speed, place, clothes on the floor), `S.copRun`, `copSecond` and `closeUp` in `js/story/visits.js`, pictures `art/sprites/pair_ck_*`, `cop_heap_*`. Order: cap, arms up on "Arrest me", jacket, T-shirt, shirt buttons, kiss painting; then shirt off, belt in a close-up (waist-up, only heard), trousers, Alan's jeans, handcuffs, bed painting. Words, still paintings and `art/bg` unchanged. No engine file changed.
+- Second half made livelier by code (`js/story/copmoves.js`, "Teixeira second part need more fluidity"): pulls at the belt, he covers himself (his own arms as layers), one hop, the handcuffs turn round Alan's finger and drop (drawn as an overlay; `cop_cuff`, `cop_finger`), small shifts in every held picture. `S.copLife(true|false)`, `S.copMark(name)`. Off with Effects: Light or calm motion.
+- One metal for his badge (silver) in every picture, `pair_cop_neck`, `pair_cop_shelf`, `pair_cop_buttons` included.
+- Lips: the painted mouths of both in these pictures were nearly one size, so 12 sets were opened further with the jaw (`art/faces/pair_c*`). Timing from the sounds themselves: `scripts/lip_align.py` with the phones in `lip_align.json`. **After `scripts/lipsync.py --force` run `python3 scripts/lip_align.py <ids>` for these twenty, and no other levelling:** `phone_room_1`, `alan_room_cop_1`, `phone_room_2`, `alan_room_cop_2`, `alan_room_cop_5`, `phone_room_5`, `phone_room_6`, `alan_room_cop_6`, `teixeira_yes`, `alan_room_cop_4`, `phone_room_4`, `alan_room_cop_7`, `phone_room_7`, `alan_room_cop_8`, `phone_room_8`, `phone_room_9`, `alan_room_cop_9`, `alan_cuff_1`, `phone_cuff_1`, `alan_cuff_2`. Two stressed syllables of 137 stay nearly shut (the hummed m in "man", `phone_room_1`); at most 9 changes in any second.
+- Preview: `?scene=visitcop` (all), `?scene=visitcop2` (second half alone).
+- Open: the walking pictures have no mouths, so Alan's first bedroom line is said for about 1.3 s with still lips. The clothes seen on the floor afterwards are painted in `art/bg/bedroom_after_cop.jpg`.
+- Checked: validator 0 errors, unit 72/72, smoke `visitcop`, `visitcop2`, `copbed`; the whole visit recorded at 30 pictures a second (3 min, 0 errors) and looked through in sheets; hands of the films at every second or third picture; the 29 paintings with new or changed faces against the old face code (0 differ); a line of 10 Mbit/s, full (longest wait 2.0 s, at his arrival; no picture missing on screen) and Discreet (skips the visit upstairs as before; longest wait 2.3 s, in the dressing, which is not new); calm motion and Effects: Light; a save from the build before it, continued into the visit, saved after it and reloaded. About 22.5 MB of new or changed art. Not run: the full playthrough, a real phone, Play offline.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

@@ -118,6 +118,7 @@
     // Duarte's, while Inês steams the ledger at the end of Chapter III (S.ch3End)
     copbed: { flags: { ch: 2, heard_machine: true, flirted_cop: true, drawer_open: true, visit_cop: true, teixeira_scene: true }, room: 'bedroom', pos: [640, 650, 'e'], run: () => S.copAfter() },
     visitcop: { flags: { ch: 2, heard_machine: true, flirted_cop: true, drawer_open: true }, room: 'street', pos: [640, 660, 'e'], run: () => G.goRoom('shop', 'street') },
+    visitcop2: { flags: { ch: 2, heard_machine: true, flirted_cop: true, drawer_open: true, visit_cop: true, teixeira_scene: true }, room: 'bedroom', pos: [640, 650, 'w'], run: () => S.copSecondOnly() }, // his second half alone
     visitguitar: { flags: { ch: 3, heard_machine: true, heard_song: true, decoded: true, founder_order: true, heard_bells: true, flirted_guitar: true, visit_cop: true, ch3_done: true, steaming: true, pages_steaming: true }, room: 'shop', pos: [716, 618, 'w'], run: () => S.visitGuitar() },
     // the Sé: the museum with Inês, and the cloister with the dig questions done (Vasco about to show Alan the pit)
     semuseum: { flags: { ch: 1, heard_machine: true, knows_brotherhood: true, ines_plan: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('se_museum', 'map') },

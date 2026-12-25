@@ -1889,8 +1889,8 @@ window.FACES = {
   "box": [
    225,
    58,
-   52,
-   72
+   54,
+   76
   ],
   "mouths": [
    "A",
@@ -18117,8 +18117,8 @@ window.FACES = {
   "box": [
    127,
    53,
-   61,
-   78
+   73,
+   86
   ],
   "mouths": [
    "A",
@@ -18205,8 +18205,8 @@ window.FACES = {
   "box": [
    85,
    48,
-   59,
-   67
+   65,
+   77
   ],
   "mouths": [
    "A",
@@ -18227,8 +18227,8 @@ window.FACES = {
   "box": [
    89,
    99,
-   52,
-   73
+   59,
+   81
   ],
   "mouths": [
    "A",
@@ -28776,6 +28776,734 @@ window.FACES = {
    "F"
   ],
   "eyes": [],
+  "ok": true
+ },
+ "pair_cop_neck": {
+  "box": [
+   139,
+   53,
+   45,
+   54
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "C_40",
+   "C_70",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "E_40",
+   "E_70",
+   "F",
+   "F_40",
+   "F_70",
+   "G",
+   "H",
+   "H_40",
+   "H_70"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "pair_ck_jeans_000__phone": {
+  "box": [
+   56,
+   88,
+   64,
+   47
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "pair_ck_jeans_001__phone": {
+  "box": [
+   57,
+   88,
+   63,
+   47
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "pair_ck_jac_070__phone": {
+  "box": [
+   95,
+   141,
+   54,
+   50
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "pair_ck_tee_027": {
+  "box": [
+   336,
+   58,
+   39,
+   68
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "closed"
+  ],
+  "ok": true
+ },
+ "pair_ck_tee2_068__phone": {
+  "box": [
+   102,
+   144,
+   62,
+   48
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "pair_ck_tee2_068": {
+  "box": [
+   321,
+   97,
+   38,
+   69
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "closed"
+  ],
+  "ok": true
+ },
+ "pair_ck_open_000__phone": {
+  "box": [
+   103,
+   100,
+   54,
+   44
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "pair_ck_open_000": {
+  "box": [
+   314,
+   55,
+   55,
+   63
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "closed"
+  ],
+  "ok": true
+ },
+ "pair_ck_bare_000__phone": {
+  "box": [
+   99,
+   101,
+   55,
+   44
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "pair_ck_bare_000": {
+  "box": [
+   303,
+   55,
+   55,
+   63
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "closed"
+  ],
+  "ok": true
+ },
+ "pair_ck_tug_001__phone": {
+  "box": [
+   110,
+   88,
+   54,
+   49
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "pair_ck_tug_000__phone": {
+  "box": [
+   110,
+   88,
+   54,
+   49
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "pair_ck_tug_001": {
+  "box": [
+   294,
+   63,
+   54,
+   63
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "closed"
+  ],
+  "ok": true
+ },
+ "pair_ck_tug_000": {
+  "box": [
+   294,
+   63,
+   54,
+   63
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "closed"
+  ],
+  "ok": true
+ },
+ "pair_ck_form_001__phone": {
+  "box": [
+   111,
+   88,
+   55,
+   49
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "pair_ck_form_000__phone": {
+  "box": [
+   111,
+   88,
+   55,
+   49
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "pair_ck_form_001": {
+  "box": [
+   323,
+   66,
+   58,
+   65
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "closed"
+  ],
+  "ok": true
+ },
+ "pair_ck_form_000": {
+  "box": [
+   323,
+   66,
+   58,
+   65
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "closed"
+  ],
+  "ok": true
+ },
+ "pair_ck_jeans_000": {
+  "box": [
+   312,
+   72,
+   51,
+   79
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "closed"
+  ],
+  "ok": true
+ },
+ "pair_ck_jeans_001": {
+  "box": [
+   312,
+   72,
+   51,
+   79
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "closed"
+  ],
+  "ok": true
+ },
+ "pair_ck_jeans_002__phone": {
+  "box": [
+   57,
+   88,
+   63,
+   47
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "pair_ck_jeans_002": {
+  "box": [
+   312,
+   71,
+   51,
+   78
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "closed"
+  ],
+  "ok": true
+ },
+ "pair_ck_jeans_003__phone": {
+  "box": [
+   56,
+   88,
+   64,
+   48
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "pair_ck_jeans_003": {
+  "box": [
+   312,
+   72,
+   51,
+   78
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "closed"
+  ],
+  "ok": true
+ },
+ "pair_ck_jeans_004__phone": {
+  "box": [
+   56,
+   88,
+   64,
+   47
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "pair_ck_jeans_004": {
+  "box": [
+   312,
+   72,
+   50,
+   78
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "closed"
+  ],
+  "ok": true
+ },
+ "pair_ck_jeans_006__phone": {
+  "box": [
+   56,
+   88,
+   64,
+   47
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "pair_ck_jeans_005__phone": {
+  "box": [
+   56,
+   88,
+   64,
+   47
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "pair_ck_jeans_006": {
+  "box": [
+   312,
+   72,
+   51,
+   78
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "closed"
+  ],
+  "ok": true
+ },
+ "pair_ck_jeans_005": {
+  "box": [
+   312,
+   72,
+   51,
+   78
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "closed"
+  ],
+  "ok": true
+ },
+ "pair_ck_trunks_000__phone": {
+  "box": [
+   50,
+   88,
+   61,
+   39
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "pair_ck_trunks_000": {
+  "box": [
+   293,
+   70,
+   52,
+   66
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "closed"
+  ],
+  "ok": true
+ },
+ "pair_ck_up_000__phone": {
+  "box": [
+   97,
+   88,
+   65,
+   54
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "D_40",
+   "D_70",
+   "E",
+   "F"
+  ],
+  "eyes": [],
+  "ok": true
+ },
+ "pair_ck_up_000": {
+  "box": [
+   357,
+   55,
+   52,
+   66
+  ],
+  "mouths": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "eyes": [
+   "closed"
+  ],
   "ok": true
  }
 };
