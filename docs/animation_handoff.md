@@ -5,10 +5,10 @@
 Work on `master` (it carries everything; no PRs). Two sessions ran side by side on 22 October: the cut-out audit,
 bath, Duarte, sound and NPC work on branch `claude/zen-dijkstra-o7cgsv` (entries 23-48) and the code review, loading,
 line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53); both are merged into master. The
-live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
+live site, https://alan-sanchez-drowned-bell.netlify.app, runs `f061a04e` (Netlify `6b2e88c57706365e0c64d6c9`, entry 165; before that entry 154;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-164; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-165; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2616,6 +2616,14 @@ Everything marked "not deployed" in entries 145 to 153 is live with it.
 ### 164. Three specialist QA agents prepared (2026-12-25; the user: "3 qa agents ... each one of them to have a different set of aspects", "laser precision"; no game file changed)
 
 `.claude/agents/qa-picture.md` (what is seen), `qa-voice.md` (what is heard and read), `qa-play.md` (what is done): each lists every unit first, gives each a verdict, measures and then looks, tries to disprove its own findings, and writes to its own folder in `docs/qa/`. Shared rules stay in `game-qa.md`. Not run yet: they start on the live build. (158 was the first pit, not taken.)
+
+### 165. Deployed: Game I with entries 155 to 164 (2026-12-25, the user's ask)
+
+Netlify `6b2e88c57706365e0c64d6c9`, from a clean export of `f061a04e` (branch `claude/awesome-knuth-u7vrhe`; it holds all of master). Before: full playthrough of that
+export, 196 steps, won, 1167 s; validator 0 errors, unit 72/72, smoke `sepit vascolove visitcop visitcop2 copbed sech3`, map rule, 41 lines of 14
+speakers move the mouth; Vasco's climb filmed in Ch. III and on Thursday (`?scene=sech3`, `thursday`), both right. Live: 327 files compared, all the same
+but `offline.json` (the committed one listed `js/lipsync.js` three times, built in the middle of a merge: build the manifest after the
+merge is staged; Netlify's own build made it right); `/.env` 404; smoke `sepit visitcop2 vascolove`. 718 MB in all, 35 more than before. Game II not deployed.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

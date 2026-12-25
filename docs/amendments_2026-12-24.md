@@ -43,3 +43,5 @@ Status: open / drafted (waits for the user) / built (shown or to show) / in the 
 | 37 | Why the tide clock, if the table came out of the desk? Perhaps the clock opens the hidden drawer | in the game (log 153): the clock uncovers the lock; the code lock stays |
 | 38 | Why the paper, if we have the tide table? | in the game (log 153): the newspaper is only to look at |
 | 39 | Bastos's stairs are far out of scale | in the game (log 149) |
+
+Live since 25 December (log 165): everything above up to log 163, with the pit, the kiss, Teixeira upstairs and the mouth timing.
