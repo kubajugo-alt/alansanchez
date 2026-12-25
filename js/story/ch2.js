@@ -725,7 +725,7 @@
         F().read_repair = true;
         await say('alan_repair_hint');
       } },
-      { name: 'Tide clock', rect: [757, 330, 118, 118], at: [810, 640], face: 'n', when: lit,
+      { name: 'Tide clock', rect: [757, 330, 118, 118], at: [690, 640], face: 'n', when: lit,
         look: async () => {
           if (!F().tide_wound) return say('narr_look_tideclock');
           await S.showTideClock(true);
@@ -753,7 +753,7 @@
           await S.readTideCard(); // the close-up introduces it (alan_look_tidecard)
           await S.tideToday();
         } },
-      { name: 'Key board', rect: [917, 160, 118, 256], at: [970, 640], face: 'n', when: lit, look: () => say(...(S.bastosKeyHere() && !F().bkeyTaken ? ['narr_look_keyboard', 'narr_look_keyboard_bastos'] : ['narr_look_keyboard'])),
+      { name: 'Key board', rect: [917, 160, 118, 256], at: [885, 640], face: 'n', when: lit, look: () => say(...(S.bastosKeyHere() && !F().bkeyTaken ? ['narr_look_keyboard', 'narr_look_keyboard_bastos'] : ['narr_look_keyboard'])),
         take: async () => {
           if (F().vkeyTaken && (F().bkeyTaken || !S.bastosKeyHere())) return say('alan_fail_take');
           if (!F().vkeyTaken) { F().vkeyTaken = true; give('vkey'); await say('alan_spare'); }

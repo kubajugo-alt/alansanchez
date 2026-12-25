@@ -21,7 +21,7 @@
   // the ledger comes out of grandfather's open drawer only when Alan takes it; then the drawer shuts
   async function takeLedger() {
     if (F().got_ledger) return say('alan_drawer_empty');
-    const p = G.player; p.pose = 'reach'; await G.wait(window.FAST ? 20 : 700);
+    const p = G.player; p.pose = window.Engine.reachPose ? 'stoop' : 'reach'; await G.wait(window.FAST ? 20 : 700);
     F().got_ledger = true; give('ledger'); p.pose = null;
     await G.wait(window.FAST ? 20 : 300);
     sfx('drawer_scrape', 0.5); await joke('alan_take_ledger');
@@ -116,11 +116,11 @@
           await joke('alan_lamp_off');
         } },
       { name: 'Window', rect: [412, 22, 445, 288], look: 'narr_look_window' },
-      { name: 'Magnifying glass', rect: MAG_RECT, at: [380, 600], face: 'w', when: () => !F().magTaken && F().ch < 5, look: 'narr_look_magnifier_desk',
+      { name: 'Magnifying glass', rect: MAG_RECT, at: [404, 640], face: 'w', when: () => !F().magTaken && F().ch < 5, look: 'narr_look_magnifier_desk',
         take: async () => {
           const p = G.player;
-          p.pose = 'reach';
-          await G.wait(window.FAST ? 20 : 500);
+          p.pose = window.Engine.reachPose ? 'table' : 'reach'; // (still bent over the desk from reaching for it)
+          await G.wait(window.FAST ? 20 : 150);
           F().magTaken = true;
           give('magnifier');
           p.pose = null;
@@ -132,7 +132,7 @@
         // the first time: Inês rang the quay twice while he was busy (no joke)
         if (!F().kettle_rang_seen) { F().kettle_rang_seen = true; await say(F().ze_romance ? 'alan_kettle_rang' : 'alan_kettle_rang_b'); }
       } },
-      { name: 'Sugar tin', rect: [638, 380, 36, 38], at: [655, 562], face: 'n', look: 'narr_look_tin',
+      { name: 'Sugar tin', rect: [638, 380, 36, 38], at: [735, 562], face: 'n', look: 'narr_look_tin',
         take: async () => { if (F().tinTaken) return say('alan_fail_take'); F().tinTaken = true; give('key'); await say('alan_sugar_tin'); } },
       { name: 'Radiator', rect: [736, 352, 58, 150], at: [760, 560], face: 'n', look: 'narr_look_radiator' },
       { name: 'Cash register', rect: [872, 256, 116, 126], at: [820, 566], face: 'e', look: () => say(F().coinsTaken ? 'alan_register_empty' : 'alan_look_register'),
@@ -578,7 +578,7 @@
     hotspots: [
       { name: 'Corkboard', rect: [275, 95, 355, 230], look: 'narr_look_board' },
       { name: 'Filing cabinet', rect: [1105, 180, 95, 285], look: () => say(F().drawer_open ? 'narr_look_cabinet_open' : 'narr_look_cabinet') },
-      { name: () => F().drawer_open ? 'Open drawer' : 'Bottom drawer', rect: [1108, 465, 90, 115], at: [1150, 650], face: 'n',
+      { name: () => F().drawer_open ? 'Open drawer' : 'Bottom drawer', rect: [1108, 465, 90, 115], at: [1065, 650], face: 'n',
         look: () => F().ch >= 2 ? joke('alan_look_drawer') : say('narr_look_cabinet'),
         use: () => F().drawer_open ? S.takeFile() : say(F().ch < 2 ? 'alan_drawer_ch1' : F().salt_seen ? 'alan_drawer_pull' : 'alan_drawer_stuck'),
         items: {
@@ -599,7 +599,7 @@
           if (G.has('coffee') || F().drawer_open) return S.done();
           spendCoin(1); sfx('coffee_machine'); await G.wait(window.FAST ? 20 : 1800); give('coffee'); await say('alan_coin_machine');
         }, any: 'alan_fail_02' } },
-      { name: 'Evidence bag', rect: [610, 340, 76, 64], at: [650, 640], face: 'n', look: 'narr_look_evidence',
+      { name: 'Evidence bag', rect: [610, 340, 76, 64], at: [532, 640], face: 'n', look: 'narr_look_evidence',
         take: () => say(!F().ruiMurders ? 'rui_hands_off' : F().sketched_tile ? 'alan_have_sketch' : F().ch === 1 && !F().rui_out && !F().teixeira_flirt ? 'rui_hands_off_after' : F().nodraw_heard && !F().teixeira_wall ? 'teixeira_nodraw_2' : 'alan_bag_draw'), // the loophole joke only while nobody has said no
         items: { notebook: async () => {
           if (!F().ruiMurders) return say('rui_hands_off');
@@ -615,7 +615,7 @@
         }, any: 'alan_fail_rui_item' } },
       { name: "Rui's coffee", rect: [724, 356, 56, 50], look: 'narr_look_coffee' },
       // today's Diário de Notícias on the front desk: weather, football, and the tides
-      { name: 'Newspaper', rect: [491, 365, 90, 38], at: [540, 645], face: 'n', when: () => !F().paper_taken, look: () => { F().paper_seen = true; return say('alan_paper'); },
+      { name: 'Newspaper', rect: [491, 365, 90, 38], reach: false, at: [640, 645], face: 'n', when: () => !F().paper_taken, look: () => { F().paper_seen = true; return say('alan_paper'); },
         take: async () => { if (!F().ferreira_told) return say('alan_paper_wait'); await S.takePaper(); } }, // only once Rui has offered it (B9)
       { name: 'Door', rect: [70, 40, 120, 510], at: [235, 622], exit: 'police_out', entry: 'police' },
     ],
@@ -624,7 +624,7 @@
   S.takePaper = async function () {
     if (F().paper_taken || G.has('newspaper')) return;
     const p = G.player;
-    if (p.visible && !window.FAST) { await p.walkTo(600, 645); p.dir = 'w'; p.pose = 'reach'; await G.wait(500); p.pose = null; }
+    if (p.visible && !window.FAST) { await p.walkTo(640, 645); p.dir = 'w'; p.pose = window.Engine.reachPose ? 'table' : 'reach'; await G.wait(760); p.pose = null; }
     F().paper_taken = true; give('newspaper'); if (!F().paper_seen) { F().paper_seen = true; await say('alan_paper'); }
   };
   S.takeFile = async function () {
@@ -743,7 +743,7 @@
         F().saw_photo = true;
       } },
       { name: 'Guitarra portuguesa', rect: [722, 135, 80, 210], look: 'narr_look_guitar' },
-      { name: 'Box of matches', rect: [890, 350, 46, 28], at: [905, 650], face: 'n', when: () => F().ch < 5 && !F().matchesTaken, look: 'narr_look_candle',
+      { name: 'Box of matches', rect: [890, 350, 46, 28], at: [775, 650], face: 'n', when: () => F().ch < 5 && !F().matchesTaken, look: 'narr_look_candle',
         take: async () => {
           if (F().matchesTaken) return say('alan_fail_take');
           F().matchesTaken = true;
@@ -754,7 +754,7 @@
       { name: 'Bottles of ginjinha', rect: [960, 100, 320, 260], at: [1150, 660], face: 'n', look: 'narr_look_bottles',
         take: () => say(F().ch < 5 ? 'alan_take_bottle' : 'alan_fail_take'), items: { coins: () => S.buyGinja() } },
       { name: 'Bar', rect: [880, 362, 400, 220], at: [1150, 660], face: 'n', look: 'narr_look_bottles', items: { coins: () => S.buyGinja(), any: 'alan_fail_03' } },
-      { name: 'Empty glass', rect: [1066, 342, 42, 36], at: [1080, 660], face: 'n', when: () => S.glassOnBar(), look: 'alan_look_glass',
+      { name: 'Empty glass', rect: [1066, 342, 42, 36], at: [1225, 660], face: 'n', when: () => S.glassOnBar(), look: 'alan_look_glass',
         take: async () => { give('glass'); await say('alan_take_glass'); } },
     ],
     async enter() {

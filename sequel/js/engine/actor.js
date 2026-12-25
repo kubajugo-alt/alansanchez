@@ -427,7 +427,8 @@
       if (this.pose !== this.poseWas) {
         const was = this.poseWas && F.poses && F.poses[this.poseWas];
         this.poseWas = this.pose; this.poseT0 = E.time;
-        this.poseOut = !this.pose && was && was.frames ? { frames: was.out || was.frames.slice((was.hold != null ? was.hold : was.frames.length - 1) + 1), fps: was.fps, t0: E.time } : null;
+        this.poseOut = !this.pose && was && was.frames ? { frames: was.out || was.frames.slice((was.hold != null ? was.hold : was.frames.length - 1) + 1), fps: was.fps, t0: E.time, through: was.through } : null;
+        if (this.pose) this.poseDir = this.dir;
       }
       if (this.pose) {
         const P = (F.poses && F.poses[this.pose]) || this.pose;
@@ -440,7 +441,7 @@
       }
       if (this.poseOut) {
         const i = Math.floor((E.time - this.poseOut.t0) * this.poseOut.fps);
-        if (!this.walking && !this.talking && i < this.poseOut.frames.length) { this.runOn = true; this.runStep = 1 / this.poseOut.fps; return this.poseOut.frames[i]; }
+        if (!this.walking && (!this.talking || this.poseOut.through) && i < this.poseOut.frames.length) { this.runOn = true; this.runStep = 1 / this.poseOut.fps; return this.poseOut.frames[i]; }
         this.poseOut = null;
       }
       // the right/left turn (frames.turnLR) is played by drawBody, which knows the facing
@@ -590,11 +591,14 @@
       if (!this.visible || this.alpha <= 0.005) return;
       const x = this.x, y = this.y, now = performance.now(), [dx, dy] = this.drawAt(this.drawMs ? (now - this.drawMs) / 1000 : 0.016);
       this.drawMs = now; this.x = dx; this.y = dy;
+      // straightening up out of a pose that plays through (`through`): he turns to whoever he speaks to once he is up, not half way
+      const dir = this.dir, o = this.poseOut, w = !o && !this.pose && this.poseWas && this.F.poses && this.F.poses[this.poseWas];
+      if (!this.walking && ((o && o.through) || (w && w.through))) this.dir = this.poseDir || dir;
       try {
         if (this.alpha >= 1) return this.drawBody();
         g.save(); g.globalAlpha = this.alpha;
         try { this.drawBody(); } finally { g.restore(); }
-      } finally { this.x = x; this.y = y; }
+      } finally { this.x = x; this.y = y; this.dir = dir; }
     }
     drawBody() {
       this.drawnAt = this.posNow; this.posNow = [this.x, this.y, this.height()]; // (where the last drawing had him)

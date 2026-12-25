@@ -229,7 +229,7 @@
   const along2 = (a, pts) => { const w = a.walkTo(...pts[0]); a.path.push(...pts.slice(1)); return w; }; // one walk through all the points, no stop between
   async function arrive(who) {
     await G.player.walkTo(716, who === 'cop' ? 646 : 618); // in from the street, out of the doorway (level with the officer, so they stand face to face)
-    if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(Object.keys(window.SPRITES).filter(k => (who === 'cop' ? /^cop_(walk6_|visit)/ : /^guitar_(walk6_|visit)/).test(k)).map(k => 'spr:' + k));
+    if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(Object.keys(window.SPRITES).filter(k => (who === 'cop' ? /^cop_(walk[68]_|visit)/ : /^guitar_(walk6_|visit)/).test(k)).map(k => 'spr:' + k));
     visitor = who; G.refreshNpcs();
     { const i = G.npc('ines'); if (i && !window.FAST && Math.hypot(i.x - 610, i.y - 590) > 12) { i.pose = null; await i.walkTo(610, 590); i.dir = 'e'; } } // from her work to her own place, clear of Alan
     G.player.dir = 'e';

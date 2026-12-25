@@ -404,6 +404,7 @@
     // Alan's 24-painting walk from the user's sheet (core.js S.WALK24), on review; ?walk=old shows the cycle before it,
     // ?walk=ludo the approved Ludo side walk (walk_side) it takes the place of
     if (!['old', 'ludo'].includes(new URLSearchParams(location.search).get('walk')) && S.WALK24.every(k => window.SPRITES[k])) S.CHARS.alan.frames.walk = S.WALK24.slice();
+    if (S.COP_WALK && S.COP_WALK.every(k => window.SPRITES[k])) S.CHARS.cop_visit.frames.walk = S.COP_WALK.slice(); // his real build (js/story/moves.js)
     // ?walk=a: the walk plan's step A, for review (not the game's default): Alan back on his first 8-painting cycle,
     // moving at a steady speed (no foot lock), every painting held alike, cut between them, the bob once per step
     if (new URLSearchParams(location.search).get('walk') === 'a') { window.WALK = S.WALK_A; S.CHARS.alan.frames.walk = S.WALK_ORIGINAL.alan.slice(); }

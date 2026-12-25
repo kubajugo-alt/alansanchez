@@ -30,6 +30,7 @@ in `docs/animation_handoff.md`. After phase A visit EVERY row on purpose (state 
 | 21 | 148 | The quay heard everything: new lines for Celeste, Rosa and both menders (not live yet) | New lines after the scene, old ones in Discreet; Rosa's two openings; mouths moving |
 | 22 | 149 | Clean edges on every figure; views through all doors; electric kettle; painted matches, glass, sheets; Graça stairs to scale; fog in the museum arch (not live yet) | Pale lines round hair with Effects Full and Light, lantern scenes; doors standing open, day and night; Alan on the stairs, rail in front of him; matches and glass clickable |
 | 23 | 150 | The map: every unlocked place stays open until the quay (Chapter IV), then one way only: quay, boat, shop and tavern, Carmo (not live yet) | Late visits to finished places in Chapters III and IV: lines that no longer fit, people who should not be there; no way off the path after the quay |
+| 24 | 151 | Teixeira's walk, Inês's dusting, four new hand poses for Alan by the height of the thing (not live yet) | Hand on the thing in every room; no overlap with people; interrupting Inês's dusting; Teixeira's visit; quick clicks during a reach |
 
 Then go through the 51 findings of the last register (`2026-12-23b_drowned-bell/defects.json`), keep their IDs and set each to `open`, `fixed` or `regressed` in the new one, with the evidence.
 

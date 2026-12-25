@@ -7,11 +7,11 @@ Status: open / drafted (waits for the user) / built (shown or to show) / in the 
 | 1 | Tram still has traces of white background | done, not live (log 149) |
 | 2 | So does Alan's hair | done, not live (log 149) |
 | 3 | And some sprites of Ines: every sprite in very fine detail | done, not live (log 149) |
-| 4 | Ines's dusting is robotic | ready, waiting for the yes |
+| 4 | Ines's dusting is robotic | done, not live (log 151) |
 | 5 | At the station Alan walks in front of Teixeira, not behind him through the telephone cord | built, to show |
 | 6 | What is seen inside every opening door: a dedicated painting each | done, not live (log 149) |
 | 7 | Pigeons fly out of the frame, not fade | built, to show |
-| 8 | Alan's action pose is always the same: more of them, by the action (a low object...) | ready, waiting for the yes |
+| 8 | Alan's action pose is always the same: more of them, by the action (a low object...) | done, not live (log 151) |
 | 9 | The opening: why both think Alan is in danger before Ines wants to go to the Se; more on Grandfather and his death; Alan must not say he sees his mother all the time | words drafted (docs/amendments_lines_2026-12-24.md), waits for the user |
 | 10 | Ines's laughing sprite looks toothless when she speaks | done, not live (log 149) |
 | 11 | The newspaper: Ines reads the bare counter; move it to the edge | built, to show |
@@ -39,7 +39,7 @@ Status: open / drafted (waits for the user) / built (shown or to show) / in the 
 | 33 | A lot of noise when Alan jumps in the water at the washhouse | built, to show |
 | 34 | Teixeira in the shop: Alan nearer the camera, facing him | built, to show |
 | 35 | After Teixeira: Ines's lips still once; Alan turns his back at the end | built, to show |
-| 36 | Teixeira's walk looks very skinny | ready, waiting for the yes |
+| 36 | Teixeira's walk looks very skinny | done, not live (log 151) |
 | 37 | Why the tide clock, if the table came out of the desk? Perhaps the clock opens the hidden drawer | proposal in the lines document |
 | 38 | Why the paper, if we have the tide table? | proposal in the lines document |
 | 39 | Bastos's stairs are far out of scale | done, not live (log 149) |

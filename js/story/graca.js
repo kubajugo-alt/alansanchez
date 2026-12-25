@@ -97,7 +97,7 @@
       { name: 'The house', rect: [40, 0, 780, 270], at: [560, 620], face: 'n', look: 'narr_look_bhouse' },
       { name: 'Street door', rect: [222, 276, 165, 240], at: STREET_DOOR, face: 'n', exit: goIn, look: 'narr_look_bhouse',
         items: { bkey: () => G.goRoom(goIn(), 'bastos_out') } },
-      { name: 'Bell-plate', rect: [418, 328, 42, 70], at: [440, 588], face: 'n', look: 'narr_look_bbells', use: () => say('alan_ring_bbell') },
+      { name: 'Bell-plate', rect: [418, 328, 42, 70], at: [520, 588], face: 'n', look: 'narr_look_bbells', use: () => say('alan_ring_bbell') },
       { name: 'The view', rect: [830, 330, 450, 200], at: [1010, 590], face: 'n', look: () => joke('alan_look_bview') },
       { name: 'Back to the city', rect: [1200, 520, 80, 200], at: [1235, 650], face: 'e', exit: 'map' },
     ],

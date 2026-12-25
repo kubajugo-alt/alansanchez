@@ -325,7 +325,7 @@
         look: async () => { await say('narr_look_bastos_map'); await joke('alan_look_bastos_map'); } },
       { name: 'Window', rect: [395, 40, 172, 245], at: [480, 520], face: 'n', look: 'narr_look_bastos_window' },
       { name: 'Window', rect: [905, 40, 145, 245], at: [900, 450], face: 'n', look: 'narr_look_bastos_window' },
-      { name: 'Display case', rect: [630, 262, 170, 150], at: [715, 445], face: 'n',
+      { name: 'Display case', rect: [630, 262, 170, 150], at: [640, 448], face: 'n',
         look: () => F().bastos_case_open ? S.bastosRecorder() : say('narr_look_bastos_case'),
         use: () => S.bastosRecorder(), take: () => S.bastosRecorder(),
         items: { ckey: () => S.bastosCaseOpens(), any: 'alan_fail_05' } },

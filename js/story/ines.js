@@ -59,7 +59,8 @@
   const ines = () => { const a = G.npc('ines'); return a && a.visible && G.room === S.ROOMS.shop ? a : null; };
   const quiet = () => !G.isBusy && !G.cutscene && !document.querySelector('#dialog.open');
   let job = null, phase = 'rest', until = 0, lastJob = null, swapAt = 0, frame = 0, errand = null;
-  const end = a => {
+  const end = (a, done) => {
+    if (!done && S.dustDrop) S.dustDrop(a);
     if (a && a.pose && String(a.pose).startsWith('act_')) a.pose = null;
     job = null;
     phase = 'rest';
@@ -89,11 +90,16 @@
     if (window.FAST || !JOBS.length) return;
     const a = ines(); if (!a) { job = null; phase = 'rest'; return; }
     if (a.set || (a.pose && !String(a.pose).startsWith('act_'))) return;   // a scene has her
+    // he is coming to where she is working (the magnifying glass lies on the desk she dusts): she steps aside for him
+    if (!a.talking && !a.engaged && !G.cutscene && !document.querySelector('#dialog.open') && (!a.walking || a.resolve === errand) && JOBS.some(j => Math.hypot(j.at[0] - a.x, j.at[1] - a.y) < 60)) {
+      const p = G.player, to = p.walking && (p.path && p.path.length ? p.path[p.path.length - 1] : p.target && [p.target.x, p.target.y]);
+      if (to && Math.hypot(to[0] - a.x, (to[1] - a.y) * 1.5) < 80) { if (job) end(a); errand = null; a.walkTo(to[0] + (to[0] < 900 ? 165 : -165), Math.min(to[1], 632)); return; }
+    }
     if (!quiet() || a.talking || a.engaged) { if (a.walking && a.resolve === errand) a.stop(); if (job) end(a); return; }  // something's happening: drop it, look up (a walk the scene asked for goes on)
     const now = performance.now();
     if (phase === 'rest' && now > until) {
       const p = G.player, clear = j => Math.hypot(j.at[0] - p.x, (j.at[1] - p.y) * 1.5) > 150; // not where Alan stands: she'd work behind him
-      const pool = JOBS.filter(j => j !== lastJob && clear(j)); if (!pool.length) { until = now + 4000; return; }
+      const pool = JOBS.filter(j => j !== lastJob && clear(j) && !(j.k === 'dust' && S.dustReady && !S.dustReady())); if (!pool.length) { until = now + 4000; return; }
       job = pool[Math.floor(Math.random() * pool.length)]; lastJob = job;
       phase = 'walk'; a.pose = null; a.walkTo(job.at[0], job.at[1]).then(() => {
         if (job && phase === 'walk') { phase = 'work'; a.dir = job.dir; until = performance.now() + 7000 + Math.random() * 7000; swapAt = 0; }
@@ -114,7 +120,12 @@
           until = now + 1150;
           return;
         }  // and back into her hand
-        end(a); return;
+        if (job.k === 'dust') { a.idleIdx = 0; a.idleT = 6; } // (back into the standing painting her movement ends on)
+        end(a, true); return;
+      }
+      if (job.k === 'dust' && S.DUST_RUN) { // drawn as one movement (js/story/moves.js): started once, over when it is
+        if (!a.pose) { const two = Math.random() < 0.35; a.pose = two ? 'act_dust2' : 'act_dust'; until = now + (two ? S.DUST_RUN.two : S.DUST_RUN.one) * 1000 + 50; }
+        return;
       }
       if (now > swapAt) { frame ^= 1; a.pose = 'act_' + job.k + (frame ? '_b' : '_a'); swapAt = now + 1100 + Math.random() * 900; }
     }
@@ -135,6 +146,7 @@
     else if (Math.random() < 0.45) k = pickR(['amused', 'deadpan', 'teasing', 'amused', 'impressed']);
     if (!k || a.calmPose >= 0 || performance.now() - reactAt < 20000) return null;
     reactAt = performance.now();
+    if (S.dustDrop) S.dustDrop(a);
     const prev = a.pose; a.pose = k;
     if (a.dir !== (G.player && G.player.x > a.x ? 'e' : 'w') && G.player) a.dir = G.player.x > a.x ? 'e' : 'w';
     return () => { if (a.pose === k) a.pose = String(prev || '').startsWith('act_') ? null : prev; };

@@ -328,6 +328,7 @@
   }
   async function interact(t, verb) {
     const def = t.def, item = verb === 'item' ? E.selItem : null;
+    if (verb !== 'look' && E.reachWarm) E.reachWarm(); // (the reaching poses start loading while he walks there)
     E.busy++;
     hideHover(); canvas.className = '';
     try {
@@ -363,7 +364,7 @@
       }
       if (t.actor) t.actor.engaged++;
       await approach(def, t.actor);
-      if ((verb === 'take' || verb === 'use' || item) && E.player.visible && def.reach !== false) await reach(t);
+      if ((verb === 'take' || verb === 'use' || item) && E.player.visible && def.reach !== false) await reach(t, verb);
       if (item) {
         const h = def.items && (def.items[item] || def.items.any);
         E.selItem = null; E.renderInv(); invBar.classList.remove('show');
@@ -380,12 +381,23 @@
     }
   }
   // Alan reaches toward what he takes, uses or hands over.
-  async function reach(t) {
+  // Which pose is the story's to say (E.reachPose, js/story/moves.js in Game I); a pose drawn as a run is given its own time.
+  async function reach(t, verb) {
+    const side = E.player.dir === 'n' || E.player.dir === 's';
     const cx = t.actor ? t.actor.x : t.def.rect ? t.def.rect[0] + t.def.rect[2] / 2 : E.player.x;
     if (Math.abs(cx - E.player.x) > 8) E.player.dir = cx > E.player.x ? 'e' : 'w';
     else if (E.player.dir === 'n' || E.player.dir === 's') E.player.dir = E.player.lastFlip ? 'w' : 'e';
-    E.player.pose = 'reach';
-    await wait(window.FAST ? 30 : 520);
+    // (standing with his back or his face to us: round to it first)
+    if (side && !window.FAST) await wait(280);
+    const F = E.player.F; let pose = (E.reachPose && E.reachPose(t, verb)) || 'reach', run = F && F.poses && F.poses[pose];
+    // a pose drawn as a run starts once all its paintings are in (a missing one showed him standing for a moment); on a slow line, the plain reach
+    if (run && run.frames && !window.FAST) {
+      const keys = run.frames.map(f => 'spr:' + f), have = () => keys.every(k => E.IMG[k]);
+      if (!have()) await Promise.race([E.ensure(keys), wait(900)]);
+      if (!have()) { pose = 'reach'; run = null; }
+    }
+    E.player.pose = pose;
+    await wait(window.FAST ? 30 : run && run.frames ? run.frames.length / run.fps * 1000 + 80 : 520);
     E.player.pose = null;
   }
 

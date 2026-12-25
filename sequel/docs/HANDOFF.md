@@ -2374,3 +2374,6 @@ the Sea, one glimpse only, no line gives it a voice; the Sea is never funny.
 
 174. **Engine sync from Game I: no pale line round the hair** (2026-12-25; Game I's log 149; not deployed). `lightSprite` in `js/engine/lights.js` makes a figure's
    soft edge solid while the room's light goes on, then gives its softness back. Checked: validator 0 errors, unit 72/72, smoke prologue and dinner.
+
+175. **Engine sync from Game I: poses drawn as runs** (2026-12-25; Game I's log 151; not deployed). `actor.js`: such a pose plays its way out; `input.js`: the story can choose
+   the pose for a reach (`E.reachPose`, only Game I has it). Here one change is seen: facing away, Alan turns round for 0.28 s before he reaches. Checked: validator 0 errors, unit 72/72, smoke dinner.

@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `3cfe7536` (Netlify `6b2c3d92c39f53c4d1f9f27c`, entry 119; before that entry 97;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-150; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-151; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2461,6 +2461,16 @@ At the user's word ("start with the clothes on the floor, then follow to other p
 - Late visits, no new lines: in Chapter IV Rui is not at his desk (Inês is ringing him, `ines_kettle`), Inês is not in Bastos's building (she is in the shop), the stairs in Graça keep their later light; Lacerda's door is shut once Alan has the tongue (`alan_lacdoor_shut`, already there).
 - `docs/STORY.md`: the map rule. New test `scripts/tests/map_rule.mjs <url>` (about 20 seconds): the pins at each step, every place opened in Chapter IV.
 - Checked: `map_rule.mjs` all pass; Bastos's building walked alone in Chapter IV, in and out, no errors; validator 0 errors, unit 72/72, smoke finale and police pass; full playthrough with the rule: running when this was written; the result is added here.
+
+### 151. Teixeira's walk, Inês's dusting, Alan's hands (2026-12-25; amendments 36, 4 and 8; user's yes; not deployed)
+- **Teixeira's walk:** 20 paintings (`cop_walk8_00..19`) made from his own standing figure: shoulders 174 px against 103 in the old walk (192 standing, at 720 high).
+- **Inês's dusting:** 192 paintings (`ines_dust_*`, `ines_dustend_*`), one movement at 15 a second: duster out, uneven strokes, a look at it, away again. Called away, she stands at once. She steps aside when Alan comes to the desk she is working at (`js/story/ines.js`).
+- **Alan's hands:** four new poses, `stoop`, `table`, `push`, `up`, beside the old `reach` and `pickup`. Which one is chosen by the height of the thing against his own, with a short list by name: `js/story/moves.js` (new), asked by `E.reachPose` from `js/engine/input.js`. His mouth in the new poses was laid back to his usual slight smile (tracked from each run's first painting), so no new expression.
+- Standing places moved so that the hand lands on the thing: magnifying glass, sugar tin, evidence bag, newspaper, bottom drawer, key board, tide clock, bell-plate, Bastos's case, matches (he used to lean into Amália) and the empty glass.
+- Shared engine: `actor.js` (a pose drawn as a run plays its way out), `input.js`. Game II has no `reachPose`: as before, except that its Alan turns round for 0.28 s before reaching from facing away.
+- A pose drawn as a run starts only when all its paintings are in (`reach` in `input.js`; `E.reachWarm` fetches them at the first click; the dusting likewise, `S.dustReady`). Before that the first reach showed him standing for a moment, half way through.
+- `js/breath.js`: rebuild with the new paintings running when this was written (until then they breathe at half strength).
+- Checked: validator 0 errors, unit 72/72 in both games; smoke prologue and visitcop, Game II prologue and dinner, `map_rule.mjs`: all pass; 40 things in 19 rooms photographed with his hand at them; real clicks in the shop with Effects on Light, every painting of the reach in order, none missing. Not measured on a phone.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
