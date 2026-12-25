@@ -2669,6 +2669,7 @@ times in 9 s, a steady noise under the narrator. Now `"scoop":17` (the hands bre
      composition, a little older, real oil) and Zé is only heard: `alan_big_1-3`, `ze_big_1-3`. `ze_big_1` was cut to one "I know"
      (the take says it twice). Checked: transcripts, validator 0 errors, units 72/72, the whole scene filmed in real time with sound
      (285 s, 47 lines, 0 browser errors) and the new part looked through.
+     The bunk painting after it (`still_ze_bunk`) is new too: blanket at the waists, Zé hairier and stronger, no clothes on the bed.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
