@@ -11,7 +11,7 @@ passers-by). The Higgsfield id can be used directly as an image reference; if it
 | File | Who | To keep | Higgsfield id |
 |---|---|---|---|
 | alan.jpg | Alan, 37 | lean hard cheeks, square jaw, straight heavy brows, long straight nose, messy wavy black hair, short dark stubble; never a moustache, no grey | b1087e65-920a-448f-b53f-71e163555d31 |
-| vasco.jpg | Vasco | brown hair, short beard, tweed | cc81f726-ebe1-469e-b380-e9866cead5d9 |
+| vasco.jpg | Vasco, 38 | chosen by the user ("Vasco A") because the first sheet looked like Alan: long narrow face, short curly chestnut hair cropped above the ears, trimmed full beard, laughter lines, tweed; never Alan's square jaw or long black waves | b743308e-5d27-469d-9da5-27f7cabf3f2f |
 | teixeira.jpg | Teixeira | clean-shaven; small round badge on the cap | cdf4a771-2e8f-49ca-9869-542f341a4317 |
 | duarte.jpg | Duarte | moustache in every view | 48faf74d-ac15-405d-a382-c48f9b2e44d5 |
 | ze.jpg | Ze | broad face, almost entirely black hair with only a few white hairs at the temples (the user), thick black moustache, thick chest hair (made last, from the approved cabin painting) | fb844cfa-2b7e-4257-9e87-c27950a59501 |
@@ -28,7 +28,8 @@ passers-by). The Higgsfield id can be used directly as an image reference; if it
 **The method that works (after the user saw "a big difference in style"):** paint the scene new instead of changing a
 head in the old picture. Give the style picture first (`art/stills/still_ze_look.jpg`), then the sheet(s), and an older
 painting only for the place; ask for medium close framing, people waist up and large, cool blue ambient light against
-one warm lamp, open shadows. Do not warm or darken the result afterwards.
+one warm lamp, open shadows. Do not warm or darken the result afterwards. Never write "comic" or "cartoon scene" in the request: it brings
+outlines. For another idea of a scene paint a new picture, do not alter the last one (the user).
 
 **Things that must be the game's own, in shape and size:** the bell's tongue (`art/sprites/vasco_clapper_hold.webp`: a
 long shaft with a wide drum-shaped head and a ring, from a man's chin to his hip, no round ball); the drowned bell (green,
