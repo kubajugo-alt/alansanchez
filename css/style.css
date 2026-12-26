@@ -14,6 +14,8 @@ html, body { margin: 0; height: 100%; background: #000; color: var(--ink); font-
   position: relative; width: min(100vw, calc(100dvh * 16 / 9)); aspect-ratio: 16 / 9; background: #000; overflow: hidden;
   font-size: calc(min(100vw, calc(100dvh * 16 / 9)) / 1280 * 16);
   user-select: none; -webkit-user-select: none;
+  --u: calc(min(100vw, calc(100dvh * 16 / 9)) / 1280 * 16); /* 1em of the stage, whatever the font size of what uses it */
+  --btn: calc(var(--u) * 2.6); --btn-step: calc(var(--u) * 3.2); /* the corner buttons, and from one to the next */
 }
 /* ---------- scene and cursors ---------- */
 #scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M16 4v24M4 16h24' stroke='%23000' stroke-width='5'/%3E%3Cpath d='M16 5v22M5 16h22' stroke='%23f0d890' stroke-width='2'/%3E%3C/svg%3E") 16 16, crosshair; }
@@ -21,6 +23,9 @@ html, body { margin: 0; height: 100%; background: #000; color: var(--ink); font-
 #scene.c-use { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath d='M12 30V12a2.5 2.5 0 015 0v8-12a2.5 2.5 0 015 0v12-9a2.5 2.5 0 015 0v10-6a2.5 2.5 0 014 0v9c0 5-4 8-9 8h-3c-4 0-6-2-8-5l-4-6a2.4 2.4 0 014-3z' fill='%23f0d890' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 14 4, pointer; }
 #scene.c-talk { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='34'%3E%3Cpath d='M4 4h30v18H16l-8 8v-8H4z' fill='%23f0d890' stroke='%23000' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='13' cy='13' r='2' fill='%23000'/%3E%3Ccircle cx='19' cy='13' r='2' fill='%23000'/%3E%3Ccircle cx='25' cy='13' r='2' fill='%23000'/%3E%3C/svg%3E") 4 4, pointer; }
 #scene.c-exit { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath d='M4 13h16V5l13 13-13 13v-8H4z' fill='%23f0d890' stroke='%23000' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 30 18, pointer; }
+/* the player can't act for the moment; a line is up (a click moves it on) */
+#scene.c-busy { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M9 4h14M9 28h14M10 4c0 8 12 8 12 24M22 4c0 8-12 8-12 24' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M9 4h14M9 28h14M10 4c0 8 12 8 12 24M22 4c0 8-12 8-12 24' fill='none' stroke='%23f0d890' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 16 16, wait !important; }
+#scene.c-skip { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M7 7l9 9-9 9M17 7l9 9-9 9' fill='none' stroke='%23000' stroke-width='6' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M7 7l9 9-9 9M17 7l9 9-9 9' fill='none' stroke='%23f0d890' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") 16 16, pointer !important; }
 
 /* ---------- speech, narration, hover names, room labels ---------- */
 .outlined { text-shadow: 0 0 3px #000, 2px 2px 0 #000, -2px 2px 0 #000, 2px -2px 0 #000, -2px -2px 0 #000, 0 3px 6px rgba(0,0,0,.8); }
@@ -39,7 +44,7 @@ html, body { margin: 0; height: 100%; background: #000; color: var(--ink); font-
 #narration .who:empty { display: none; }
 #narration.top { bottom: auto; top: 5%; }
 #bag, #menu-btn, #nb-btn, #hot-btn { transition: opacity .5s; }
-#game.cine #bag, #game.cine #menu-btn, #game.cine #nb-btn, #game.cine #hot-btn, #game.cine #invbar { opacity: 0; pointer-events: none; }
+#game.cine #bag, #game.cine #menu-btn, #game.cine #nb-btn, #game.cine #hot-btn, #game.cine #invbar, #game.cine #clock { opacity: 0; pointer-events: none; }
 #narration .txt { font-size: calc(1.4em * var(--cap, 1)); line-height: 1.25; }
 #hover {
   position: absolute; transform: translate(-50%, -100%); white-space: nowrap; pointer-events: none; display: none;
@@ -61,6 +66,9 @@ html, body { margin: 0; height: 100%; background: #000; color: var(--ink); font-
 }
 #invbar #inventory { pointer-events: auto; }
 #invbar.show, #game.holding #invbar { transform: none; }
+/* (a line, a scene or a choice is up: shut, unless something is being given: js/engine/input.js) */
+#game.staged #invbar:not(.giving) { transform: translateY(100%); }
+#game.staged #invbar #inventory { pointer-events: none; }
 #invbar.flash #inventory { box-shadow: 0 0 22px rgba(224,184,102,.8); }
 #inventory {
   display: flex; gap: .5em; padding: .4em .8em; background: rgba(30,20,12,.9); border: 1px solid rgba(224,184,102,.5); border-radius: .4em;
@@ -71,20 +79,33 @@ html, body { margin: 0; height: 100%; background: #000; color: var(--ink); font-
 #inventory .slot.selected { border-color: #ffe9b0; box-shadow: 0 0 12px rgba(255,220,140,.7) inset; }
 #inventory .slot canvas { width: 100%; height: 100%; pointer-events: none; }
 #bag, #menu-btn, #nb-btn, #hot-btn {
-  position: absolute; top: 1.5%; width: 2.6em; height: 2.6em; border-radius: 50%; border: 1px solid rgba(224,184,102,.6);
+  position: absolute; top: 1.5%; width: var(--btn); height: var(--btn); padding: 0; border-radius: 50%; border: 1px solid rgba(224,184,102,.6);
   background: rgba(20,13,8,.65); color: var(--gold); font-size: 1em; cursor: pointer;
 }
 #menu-btn { right: 1.2%; }
-#bag { right: 5.2%; }
-#nb-btn { right: 9.2%; font-size: 1.15em; }
+#bag { right: calc(1.2% + var(--btn-step)); }
+#nb-btn { right: calc(1.2% + var(--btn-step) * 2); font-size: 1.15em; }
 #nb-btn.hidden { display: none; }
-/* touch: the corner buttons at least 44 px */
-@media (pointer: coarse) { #bag, #menu-btn, #nb-btn, #hot-btn { min-width: 44px; min-height: 44px; } }
+/* touch: the corner buttons at least 44 px, side by side whatever the size of the picture; the menu down the right of the
+   screen with 44 px rows, scrolling when there are more than fit; the Read tabs as wide as their item */
+@media (pointer: coarse) {
+  #game { --btn: max(calc(var(--u) * 2.6), 44px); --btn-step: calc(var(--btn) + max(calc(var(--u) * .6), 8px)); }
+  #bag, #menu-btn, #nb-btn, #hot-btn { font-size: max(1em, 18px); }
+  #menu.open { position: fixed; z-index: 40; top: 0; right: 0; bottom: 0; width: min(300px, 80vw); padding: 64px 10px 14px; gap: 8px; overflow-y: auto; background: rgba(12, 8, 5, .94); border-left: 1px solid rgba(224,184,102,.4); }
+  #menu.open button, #menu.open label { flex: none; min-height: 44px; font-size: 16px; }
+  #game:has(#menu.open) #menu-btn { position: fixed; z-index: 41; top: 10px; right: 10px; }
+  #inventory .slot .read { width: 100%; bottom: 0; padding: .4em 0; font-size: max(.62em, 11px); }
+}
+/* a phone held upright: the picture is a strip across the middle; say so under it */
+@media (pointer: coarse) and (orientation: portrait) {
+  #frame { flex-direction: column; }
+  #frame::after { content: "Turn the screen on its side for a bigger picture"; margin-top: 18px; padding: 0 24px; text-align: center; font: 700 17px/1.35 'Cinzel', serif; color: var(--gold); }
+}
 /* calm motion (the menu, or the device's reduced-motion setting): no drifting title */
 body.calm #title { animation: none; }
 @media (prefers-reduced-motion: reduce) { #title { animation: none; } #marks .mk i { animation: none; } }
 /* keyboard focus: a clear ring on whatever has it */
-#menu button:focus-visible, .modal button:focus-visible, #dialog button:focus-visible, #closeup button:focus-visible { outline: 2px solid #ffe2a0; outline-offset: 2px; }
+#menu button:focus-visible, .modal button:focus-visible, #dialog button:focus-visible, #closeup button:focus-visible, #inventory .slot:focus-visible { outline: 2px solid #ffe2a0; outline-offset: 2px; }
 #hot-btn { left: 1.2%; font-size: 1.1em; }
 /* first-time tips (js/engine/tips.js): one line in the corner under the ◎ button */
 #tip { position: absolute; left: 1.2%; top: 11%; max-width: min(30em, 60%); z-index: 8; display: flex; align-items: flex-start; gap: .6em;
@@ -105,6 +126,17 @@ body.calm #title { animation: none; }
 #inventory .slot { position: relative; }
 #inventory .slot .read { position: absolute; left: 50%; bottom: -.2em; transform: translateX(-50%); font: 700 .62em 'Cinzel', serif; color: var(--gold); background: rgba(20,13,8,.92); border: 1px solid rgba(224,184,102,.6); border-radius: .3em; padding: .05em .45em; cursor: pointer; }
 #inventory .slot .read:hover { color: #ffe9b0; border-color: #ffe9b0; }
+/* touch, after the plain rules it changes: the tip under the ◎ button; the bag's items a finger wide, in as many rows as they
+   need; with one in hand and the bag folded, only that one shows, so the picture is free to use it on */
+@media (pointer: coarse) {
+  #tip { top: calc(1.5% + var(--btn) + 6px); font-size: calc(max(.95em, 13px) * var(--cap, 1)); max-width: 80%; }
+  #hot-btn { font-size: max(1.1em, 20px); }
+  #tip button { min-width: 32px; min-height: 32px; margin: -6px -6px -6px 0; }
+  #invbar { height: auto; max-height: 82%; padding-top: 10px; }
+  #inventory { flex-wrap: wrap; gap: 6px; padding: 6px; max-width: 98%; max-height: 100%; overflow-y: auto; min-height: 60px; }
+  #inventory .slot { width: max(5em, 48px); height: max(5em, 48px); }
+  #game.holding #invbar:not(.show) .slot:not(.selected) { display: none; }
+}
 /* ---------- menu and dialogue choices ---------- */
 #menu { position: absolute; top: 9%; right: 1.2%; display: none; flex-direction: column; gap: .3em; }
 #menu.open { display: flex; }
@@ -115,13 +147,19 @@ body.calm #title { animation: none; }
 #menu button.off { opacity: .6; }
 #menu button:hover, .modal button:hover { background: #4a3218; color: #fff0c8; }
 #dialog {
-  position: absolute; left: 10%; right: 10%; bottom: 3%; display: none; flex-direction: column; gap: .3em; padding: .7em;
+  position: absolute; left: 10%; right: 10%; bottom: 3%; display: none; gap: .1em .3em; padding: .5em .7em;
+  --fs: calc(1.3em * var(--cap, 1));
+  /* as many columns as the longest choice allows, three at most */
+  grid-template-columns: repeat(auto-fit, minmax(max(32%, min(100%, calc((var(--ch, 60) * .42 + 2.4) * var(--fs)))), 1fr));
   background: var(--panel); border: 1px solid rgba(224,184,102,.5); box-shadow: 0 8px 30px rgba(0,0,0,.7);
 }
-#dialog.open { display: flex; }
-#dialog button { text-align: left; font-family: 'Alegreya Sans', sans-serif; font-weight: 500; font-size: calc(1.3em * var(--cap, 1)); color: #f4e6c4; background: transparent; border: none; padding: .2em .5em; }
+#dialog.open { display: grid; }
+#dialog button { text-align: left; font-family: 'Alegreya Sans', sans-serif; font-weight: 500; font-size: var(--fs); color: #f4e6c4; background: transparent; border: none; padding: .2em .5em; }
 #dialog button:hover { background: rgba(224,184,102,.15); color: #fff; }
 #dialog .n { display: inline-block; width: 1.6em; color: var(--gold-dim); font-family: 'Cinzel', serif; }
+@media (pointer: coarse) { #dialog { --fs: max(15px, calc(1.3em * var(--cap, 1))); } #dialog button { min-height: 40px; line-height: 1.1; }
+  #dialog.short { grid-template-columns: repeat(auto-fit, minmax(max(32%, min(48%, calc((var(--ch, 60) * .42 + 2.4) * var(--fs)))), 1fr)); } }
+@media (pointer: coarse) and (orientation: portrait) { #dialog { left: 2%; right: 2%; --fs: 14px; } }
 /* ---------- toast, fade, chapter card ---------- */
 #toast { position: absolute; top: 3%; left: 50%; transform: translateX(-50%); padding: .3em 1em; background: var(--panel); border: 1px solid var(--gold-dim); opacity: 0; transition: opacity .3s; pointer-events: none; font-family: 'Cinzel', serif; }
 #toast.on { opacity: 1; }
@@ -129,6 +167,9 @@ body.calm #title { animation: none; }
 /* a room or painting still on its way (slow connection): a quiet note over the black */
 #loadnote { position: absolute; right: 2.5%; bottom: 4%; z-index: 60; color: var(--gold-dim); font-family: 'Cinzel', serif; letter-spacing: .1em; opacity: 0; transition: opacity .4s; pointer-events: none; }
 #loadnote.on { opacity: .85; animation: loadPulse 1.6s ease-in-out infinite; }
+#loadnote.on.long { opacity: 1; animation: none; right: 50%; bottom: 12%; transform: translateX(50%); padding: .55em 1.1em .5em 2.7em; font-size: max(calc(var(--u) * 1.7), 14px); color: #f3dfae; background: rgba(10,9,8,.82); border: 1px solid rgba(214,178,106,.5); border-radius: 3px; }
+#loadnote.long::before { content: ''; position: absolute; left: 1em; top: 50%; width: 1em; height: 1em; margin-top: -.5em; box-sizing: border-box; border: 2px solid rgba(214,178,106,.3); border-top-color: #f3dfae; border-radius: 50%; animation: loadTurn 1s linear infinite; }
+@keyframes loadTurn { to { transform: rotate(360deg); } }
 @keyframes loadPulse { 50% { opacity: .4; } }
 
 #fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity .45s; }
@@ -149,8 +190,8 @@ body.calm #title { animation: none; }
 #title { background: #000 url('../art/bg/title.jpg') center / cover no-repeat; justify-content: space-between; padding: 5% 4% 3%; animation: titleDrift 40s ease-in-out infinite alternate; }
 @keyframes titleDrift { from { background-size: 100% auto; background-position: 50% 50%; } to { background-size: 107% auto; background-position: 46% 42%; } }
 #title .title-text { margin-top: 1%; }
-#title .menu { display: flex; gap: 1em; opacity: 0; transition: opacity .6s; }
-#title.ready .menu { opacity: 1; }
+#title .menu { display: flex; gap: 1em; opacity: 0; visibility: hidden; transition: opacity .6s; } /* (not to be pressed before it is seen) */
+#title.ready .menu { opacity: 1; visibility: visible; }
 #title .loading { width: 30%; height: 4px; background: rgba(255,255,255,.15); }
 #title.ready .loading { visibility: hidden; }
 #loadbar { height: 100%; width: 0; background: var(--gold); transition: width .2s; }
@@ -165,6 +206,9 @@ body.calm #title { animation: none; }
 #cipher { background: rgba(10, 10, 14, .96); }
 #cipher .hint { font-style: italic; }
 #cipher .wheel { font-family: 'Cinzel', serif; font-size: 1.35em; letter-spacing: .4em; margin: .5em 0 1em; padding: .6em 1.2em; border: 1px solid #5a5a6a; background: #191920; border-radius: .3em; }
+#cipher .wheel canvas { display: block; width: calc(var(--u) * 21); height: calc(var(--u) * 21); touch-action: none; cursor: grab; }
+#cipher .wheel:has(canvas) { padding: 0; margin: 0 0 .1em; border: none; background: none; }
+#cipher .wheel canvas ~ .outer, #cipher .wheel canvas ~ .inner { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #cipher .outer { color: #e8e4dc; }
 #cipher .inner { color: var(--gold); }
 #cipher .ledger-line { font-size: 1.35em; margin: .2em 0; display: flex; gap: 1em; }
@@ -183,7 +227,11 @@ body.calm #title { animation: none; }
 /* ---------- close-up viewer ---------- */
 #closeup { position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; gap: 2%; background: rgba(5,4,3,0.82); }
 #closeup.hidden { display: none; }
-#closeup .page { position: relative; height: 92%; width: auto; max-width: 60%; aspect-ratio: 3/4; background: #e9dcc0 center/cover no-repeat; box-shadow: 0 18px 50px rgba(0,0,0,0.75); border-radius: 3px; overflow: hidden; color: #2b1c10; padding: 6% 7%; box-sizing: border-box; font-size: clamp(9px, 1.45vw, 18px); line-height: 1.5; }
+#closeup .page { position: relative; height: 92%; width: auto; max-width: 60%; aspect-ratio: calc(.75 * max(1, var(--cap, 1))); background: #e9dcc0 center/cover no-repeat; box-shadow: 0 18px 50px rgba(0,0,0,0.75); border-radius: 3px; overflow: hidden auto; scrollbar-width: thin; scrollbar-color: rgba(110,75,35,.75) transparent; overscroll-behavior: contain; color: #2b1c10; padding: 5.5% 5.5% 3%; box-sizing: border-box; font-size: calc(max(var(--u) * 1.125, 11px) * var(--cap, 1)); line-height: 1.5; }
+/* (the paper keeps still under the words when a page is longer than it; js/engine/stills.js marks one with more below) */
+#closeup .more { position: absolute; left: 50%; bottom: 5%; transform: translateX(-50%); color: #5a3a18; font: 700 calc(var(--u) * 1.3)/1 'Cinzel', serif; padding: .15em .7em .25em; border-radius: 1em; background: rgba(236,222,192,.92); border: 1px solid rgba(110,75,35,.6); cursor: pointer; }
+#closeup .more.off { display: none; }
+#closeup .page.wide, #closeup .page.square, #closeup .page.land, #closeup .page.photo { overflow: hidden; }
 #closeup .page.wide { width: 68%; height: auto; max-width: none; aspect-ratio: 4/3; padding: 0; }
 #closeup .page.square { width: 46%; height: auto; max-width: none; aspect-ratio: 1/1; padding: 0; border-radius: 50%; }
 #closeup .page.land { width: 78%; height: auto; max-width: none; aspect-ratio: 16/9; padding: 0; }
@@ -193,6 +241,11 @@ body.calm #title { animation: none; }
 #closeup .page canvas.draw { position: absolute; inset: 0; width: 100%; height: 100%; }
 #closeup button { font: 700 clamp(14px, 2vw, 26px) 'Cinzel', serif; color: #f1dca8; background: rgba(30,20,10,0.8); border: 1px solid #8c6a30; border-radius: 6px; padding: 0.2em 0.6em; cursor: pointer; }
 #closeup .x { position: absolute; top: 3%; right: 3%; }
+/* the arrows are drawn (the characters came out as orange emoji on some phones) */
+#closeup .prev, #closeup .next, #cipher .left, #cipher .right { font-size: 0; display: inline-flex; align-items: center; justify-content: center; width: calc(var(--u) * 2.6); min-width: 34px; height: calc(var(--u) * 2.6); min-height: 34px; padding: 0; }
+#closeup .prev::before, #closeup .next::before, #cipher .left::before, #cipher .right::before { content: ''; width: 34%; height: 46%; background: linear-gradient(#ffe6a8, #b8862f); clip-path: polygon(100% 0, 100% 100%, 0 50%); }
+#closeup .next::before, #cipher .right::before { clip-path: polygon(0 0, 100% 50%, 0 100%); }
+@media (pointer: coarse) { #closeup .prev, #closeup .next, #closeup .x, #cipher .left, #cipher .right { min-width: 44px; min-height: 44px; } }
 #closeup .page h3 { font: 700 1.2em 'IM Fell English', serif; margin: 0 0 0.6em; text-align: center; letter-spacing: 0.04em; }
 #closeup .page p { margin: 0 0 0.7em; }
 .doc-ledger { font-family: 'IM Fell English', serif; color: #3a2414; }
@@ -200,7 +253,7 @@ body.calm #title { animation: none; }
 .doc-hand { font-family: 'Homemade Apple', cursive; color: #2a2a4a; font-size: 0.9em; line-height: 1.9; }
 .doc-typed { font-family: 'Special Elite', monospace; color: #1d1d1d; font-size: 0.92em; }
 .doc-typed .stamp { position: absolute; right: 8%; top: 10%; transform: rotate(-14deg); border: 3px solid rgba(170,20,20,0.75); color: rgba(170,20,20,0.8); font: 700 1.5em 'Special Elite', monospace; padding: 0.1em 0.4em; letter-spacing: 0.1em; }
-.doc-table { width: 100%; border-collapse: collapse; font-family: 'Homemade Apple', cursive; font-size: 0.72em; color: #2a2a4a; }
+.doc-table { width: 100%; border-collapse: collapse; font-family: 'Homemade Apple', cursive; font-size: 0.84em; color: #2a2a4a; }
 .doc-table td, .doc-table th { border-bottom: 1px solid rgba(60,40,20,0.25); padding: 0.15em 0.3em; text-align: center; }
 .doc-table th { font-family: 'IM Fell English', serif; font-size: 1.1em; color: #3a2414; }
 .doc-table .circled { border: 2px solid rgba(160,30,30,0.7); border-radius: 50%; }
@@ -256,3 +309,15 @@ body.calm #title { animation: none; }
 #offline .prog { font-variant-numeric: tabular-nums; font-size: .95em; }
 #offline .btns button { font-size: 1.05em; padding: .3em 1.1em; }
 #title .menu button.quiet { font-size: .95em; opacity: .8; }
+/* the title on a phone or tablet: buttons a finger high, words that can be read, and what a finger does (last: it changes rules above) */
+#title .small.touch { display: none; }
+@media (pointer: coarse) {
+  #title { padding: 3% 3% 2%; }
+  #title .menu { flex-wrap: wrap; justify-content: center; gap: 8px; }
+  #title .menu button, #title .menu button.quiet { min-height: 44px; margin: 0; padding: 0 1.1em; font-size: max(1.35em, 15px); }
+  #title .small { font-size: max(1em, 12px); line-height: 1.3; margin: .3em 0; }
+  #title:has(.small.touch) .small.mouse { display: none; } #title .small.touch { display: block; }
+  .modal button { min-height: 44px; font-size: max(1.35em, 15px); }
+}
+@media (pointer: coarse) { #cipher { padding: 1%; } #cipher h2 { margin: 0; font-size: 1.6em; } #cipher .hint { margin: .1em 0; } #cipher .wheel canvas { width: calc(var(--u) * 18); height: calc(var(--u) * 18); } #cipher .controls { margin-top: .2em; } #cipher .controls button { margin: 0 .3em; } }
+@media (pointer: coarse) and (orientation: portrait) { #cipher h2 { display: none; } #cipher .wheel canvas { width: calc(var(--u) * 14); height: calc(var(--u) * 14); } #cipher .ledger-line { margin: 0; } }

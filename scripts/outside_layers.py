@@ -111,7 +111,17 @@ if want('out_barometer'):
     p = np.deg2rad(8); cv2.line(S, (int(c[0] - np.cos(p) * 5 * q), int(c[1] - np.sin(p) * 5 * q)), (int(c[0] + np.cos(p) * 13 * q), int(c[1] + np.sin(p) * 13 * q)), (20, 22, 30), int(1.7 * q), cv2.LINE_AA); cv2.circle(S, c, int(2 * q), (40, 110, 160), -1, cv2.LINE_AA)
     S = cv2.resize(S, (s, s), interpolation=cv2.INTER_AREA); a = cv2.resize(a, (s, s), interpolation=cv2.INTER_AREA)
     sh = cv2.GaussianBlur(a, (0, 0), 3) * .5; al = a + sh * (1 - a); S = S * .9 * a[..., None] / np.maximum(al, 1e-3)[..., None]
-    save('out_barometer', rgba(S, al), 422, 237)
+    # hung on the wall of the repainted window (2026-12-25): a dark turned-wood surround on a cord, with its shadow, the dial in the lamp's light
+    l = np.asarray(rgba(S, al)).astype(np.float32); l = l if l.shape[2] == 4 else None; N = 96; c = 48; q = 8; P = lambda x, y: (int(x * q), int(y * q))
+    def m(f):
+        g = np.zeros((N * q, N * q), np.uint8); f(g); return cv2.resize(g, (N, N), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+    body = m(lambda g: (cv2.circle(g, P(c, c), 27 * q, 255, -1, 16), cv2.fillPoly(g, [np.int32([P(c - 6, c - 24), P(c + 6, c - 24), P(c + 3, c - 34), P(c - 3, c - 34)])], 255)))
+    cord = m(lambda g: cv2.line(g, P(c, c - 33), P(c, 2), 255, int(1.3 * q))); yy, xx = np.mgrid[0:N, 0:N]; r = np.hypot(xx - c, yy - c)
+    wood = np.array([22, 36, 62.]) * np.clip(.75 - .022 * ((xx - c) + (yy - c)) / 1.4, .35, 1.25)[..., None] + np.random.default_rng(2).normal(0, 3, (N, N, 1)); wood *= 1 - .6 * np.exp(-((r - 23.5) / 1.1) ** 2)[..., None]
+    A = (cv2.GaussianBlur(np.roll(body, (5, 4), (0, 1)), (0, 0), 3.5) * .6)[..., None]; C = np.zeros((N, N, 3)); f = np.zeros((N, N, 4), np.float32); f[22:74, 22:74] = l
+    for cc, k in ((np.array([14, 20, 30.]), cord * .8), (wood, body), (f[..., :3] * np.array([.52, .60, .66]), f[..., 3] / 255)):
+        k = k[..., None]; o = k + A * (1 - k); C = np.where(o > 0, (cc * k + C * A * (1 - k)) / np.maximum(o, 1e-4), 0); A = o
+    save('out_barometer', rgba(C.astype(np.float32), A[..., 0].astype(np.float32)), 411, 226)
 if want('out_goldletters'):
     from PIL import Image, ImageDraw, ImageFont
     import glob
@@ -231,4 +241,5 @@ if want('door_nave_night_in'): # the ajar door: what is painted in its gap alrea
     im = crop(bg('carmo_out_night'), 925, 312, 982, 482); gl = cv2.imread('art/layers/out_carmogreen.webp', cv2.IMREAD_UNCHANGED).astype(np.float32)[24:364, 20:110]; al = gl[..., 3:] / 255
     im[:, :90] = im[:, :90] * (1 - al) + gl[..., :3] * al; im[:, 62:114] = im[:, 10:62][:, ::-1]; save('door_nave_night_in', im)
 view('door_se_in', 'se_museum', 560, 40, 730, 480, 133, 183, 1.8, .55)
+view('door_ferreira_in', 'ferreira', 330, 60, 480, 500, 120, 294, 1.8, .34, (1.15, 1, .92)) # no light in there but the door's
 view('door_antiques_in', 'antiques', 540, 60, 760, 480, 109, 236, 1.4, .85)

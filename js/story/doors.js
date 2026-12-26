@@ -29,18 +29,22 @@
       jamb: 91, at: [[225, 560], [134, 536]], inside: [-60, 528] }],
     street: [
       { id: 'shop', to: ['shop'], hinge: [266, 332, 549], free: [206, 330, 553], swing: 1, open: 1.3, vp: [640, 330],
-        clip: [[206, 330], [266, 332], [266, 549], [206, 553]], view: () => 'door_shop', at: [[238, 586]], inside: [237, 556] },
+        clip: [[206, 330], [266, 332], [266, 549], [206, 553]], view: () => S.streetNight() ? 'door_shop_night' : 'door_shop', at: [[238, 586]], inside: [237, 556] },
       { id: 'tavern', to: ['tavern'], hinge: [1120, 323, 548], free: [1033, 331, 543], swing: 1, open: 1.3, vp: [640, 330],
-        clip: [[1033, 331], [1120, 323], [1120, 548], [1033, 543]], view: () => 'door_tavern', at: [[1078, 600]], inside: [1077, 549] },
+        clip: [[1033, 331], [1120, 323], [1120, 548], [1033, 543]], view: () => S.streetNight() ? 'door_tavern_night' : 'door_tavern', at: [[1078, 600]], inside: [1077, 549] },
     ],
     ferreira: [{ id: 'baixa', to: ['map'], hinge: [1216, 175, 573], free: [1070, 175, 573], swing: 1, open: 1.3, vp: [640, 320],
-      clip: [[1070, 175], [1216, 175], [1216, 573], [1070, 573]], view: () => 'door_street_night', at: [[1140, 622]], inside: [1143, 580] }],
+      clip: [[1070, 175], [1216, 175], [1216, 573], [1070, 573]], view: () => 'door_baixa', at: [[1140, 622]], inside: [1143, 580] }],
     se_museum: [{ id: 'reserve', to: ['se_store'], hinge: [1037, 229, 470], free: [953, 242, 474], swing: 1, open: 1.3, vp: [600, 380],
       clip: [[953, 242], [1037, 229], [1037, 452], [1016, 452], [1016, 440], [953, 437]], view: () => 'door_reserve' }],
     se_store: [{ id: 'museum', to: ['se_museum'], hinge: [63, 145, 452], free: [131, 145, 445], swing: 1, open: 1.3, vp: [640, 330],
       top: [[63, 145], [70, 139], [82, 136], [97, 141], [110, 151], [121, 167], [128, 190], [131, 226]],
       clip: [[63, 145], [70, 139], [82, 136], [97, 141], [110, 151], [121, 167], [128, 190], [131, 226], [131, 445], [63, 452]],
       view: () => 'door_museum', at: [[212, 580], [160, 505], [112, 455]], inside: [97, 446] }],
+    // the cloister's way into the museum: an open arch, no leaf; the floor in front of it, between the slab and the tomb
+    se_cloister: [{ id: 'arch', to: ['se_museum'], arch: true, hinge: [1236, 212, 478], free: [1168, 212, 480], swing: 1, open: 1, vp: [640, 330],
+      clip: [[1168, 480], [1168, 300], [1172, 262], [1184, 230], [1200, 212], [1216, 228], [1230, 262], [1236, 300], [1236, 446], [1204, 446], [1180, 462], [1178, 486]],
+      at: [[1096, 634], [1112, 540], [1146, 492]], inside: [1200, 478], far: [634, 293, 478, 205] }],
     // Prof. Bastos's building (js/story/graca.js): the street door, one leaf of the two; the same from the hall; the two flats
     bastos_out: [{ id: 'bstreet', to: ['bastos_stair'], hinge: [226, 278, 514], free: [305, 279, 513], swing: 1, open: 1.3, vp: [640, 380],
       clip: [[226, 278], [305, 279], [305, 513], [226, 514]], view: () => 'door_bstair', at: [[268, 575], [267, 540]], inside: [266, 514] }],
@@ -52,7 +56,7 @@
       { id: 'ofelia', to: [], hinge: [1000, 160, 449], free: [861, 161, 449], swing: 1, open: 1.3, vp: [640, 380],
         clip: [[861, 161], [1000, 160], [999, 449], [861, 449]], view: () => 'door_ofelia', inside: [912, 441] }],
   };
-  const VIEWS = { shop: ['door_street', 'door_street_night'], police: ['door_corridor'], street: ['door_shop', 'door_tavern'], ferreira: ['door_street_night'], se_museum: ['door_reserve'], se_store: ['door_museum'], boat: ['door_below'],
+  const VIEWS = { shop: ['door_street', 'door_street_night'], police: ['door_corridor'], street: ['door_shop', 'door_tavern', 'door_shop_night', 'door_tavern_night'], ferreira: ['door_baixa'], se_museum: ['door_reserve'], se_store: ['door_museum'], boat: ['door_below'],
     bastos_out: ['door_bstair'], bastos_stair: ['door_graca'], bastos_landing: ['door_bastos', 'door_ofelia'] };
   // listed as layers that never show, so the pictures load with their room
   for (const r in VIEWS) { const R = ROOMS[r]; if (R) { R.layers = (R.layers || []).slice(); for (const img of VIEWS[r]) R.layers.push({ img, x: 0, y: 0, k: 0.5, when: () => false }); } }
@@ -107,8 +111,8 @@
     if (o > 0.05) { g.fillStyle = `rgba(28,18,11,${Math.min(1, o * 3).toFixed(2)})`; g.beginPath(); g.moveTo(f[0], f[1]); g.lineTo(f[0] + th, f[1] + 1); g.lineTo(f[0] + th, f[2] - 1); g.lineTo(f[0], f[2]); g.closePath(); g.fill(); }
   }
   function drawDoor(g, d) {
-    if (!d.k && !d.who) return;
-    const im = G.bgImage(), a = d.open * ease(d.k || 0);
+    if (d.arch || (!d.k && !d.who)) return;
+    const im = S.doorSkin && S.doorSkin(E.room.id) || G.bgImage(), a = d.open * ease(d.k || 0); // (doorSkin: a painting with what is written on its door, js/story/outside.js)
     if (!im) return;
     const xs = d.clip.map(p => p[0]), ys = d.clip.map(p => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0;
     const full = d.hinge[2] > Math.max(...ys) ? Math.max(d.hinge[2], d.free[2]) : Math.max(...ys);
@@ -131,7 +135,7 @@
   function drawInDoor(g, d) {
     if (!d.who) return;
     g.save(); atDepth(g, d.inside[0], d.inside[1]); trace(g, d.clip); g.clip(); drawWho(d.who);
-    const im = G.bgImage(); if (d.swing > 0 && im) leaves(g, im, d, d.open * ease(d.k || 0));
+    const im = !d.arch && G.bgImage(); if (d.swing > 0 && im) leaves(g, im, d, d.open * ease(d.k || 0));
     g.restore();
   }
   const hookOver = (r, fn) => { const R = ROOMS[r], was = R.anim; R.anim = function (g, t) { if (was) was.call(R, g, t); fn(g, t); }; };
@@ -157,6 +161,13 @@
   // a figure going out past the near side of a side-wall door is hidden by the wall
   const walled = (a, d) => { a.draw = function () { E.g.save(); E.g.beginPath(); E.g.rect(d.jamb, -50, 1400, 900); E.g.clip(); try { Object.getPrototypeOf(this).draw.call(this); } finally { E.g.restore(); } }; };
 
+  // (an arch further off than the room's own floor: whoever goes to it gets smaller on the way, far: [y, height there, y at the arch, height there])
+  const smaller = (a, d) => {
+    if (!d.far) return () => {};
+    const [y0, h0, y1, h1] = d.far, was = a.h; let on = true;
+    const step = () => { if (!on) return; const u = Math.max(0, Math.min(1, (y0 - a.y) / (y0 - y1))); a.h = u > 0 ? h0 + (h1 - h0) * u : was; requestAnimationFrame(step); };
+    step(); return () => { on = false; a.h = was; };
+  };
   // Somebody leaves by a door of the room they're in: up to it, through it, and it closes behind them. They end out of
   // sight (visible false). cut(): true once the player has asked to skip the rest of it. keep: the door stays open (somebody
   // is coming after them); sound: null, no sound (it is open already).
@@ -165,13 +176,13 @@
     const d = find(E.room.id, to), cut = opts.cut || (() => false); if (!d || !d.at || !a) return false;
     const go = async (x, y) => { if (cut()) return; const w = a.walkTo(x, y); if (opts.hurry) a.hurry = true; await w; };
     if (fast()) { a.visible = false; return true; }
-    let back = null;
+    let back = null; const full = smaller(a, d);
     try {
       const way = d.at.slice(), last = d.after ? null : way.pop();
       for (const [x, y] of way) await go(x, y);
       if (d.jump && !cut()) { [a.x, a.y] = d.jump; }
       const near = d.after ? d.after.slice() : [last];
-      if (!cut()) { if (opts.sound !== null) sfx(opts.sound || soundOf(d)); if (d.k !== 1) {
+      if (!cut()) { if (opts.sound !== null && !d.arch) sfx(opts.sound || soundOf(d)); if (d.k !== 1 && !d.arch) {
         swing(d, 1, 480); const hold = !d.jump && d.jamb == null && a.F && a.F.backWalk && !a.F.back && !a.pose ? a.F.backWalk[0] : null;
         if (hold) { a.dir = 'n'; a.pose = hold; } if (!d.jump) await T(260); if (hold && a.pose === hold) a.pose = null; // (his back to us as it opens, too)
       } }
@@ -181,7 +192,7 @@
       else if (!cut()) { if (a.F && a.F.backWalk) a.dir = a.faceWalk = 'n'; await go(...d.inside); if (!opts.keep && a.dir === 'n' && a.F && a.F.backWalk && !a.F.back) back = a.pose = a.F.backWalk[0]; a.visible = false; d.who = a; }
       if (opts.keep) { if (!cut() && d.jamb == null) await a.fade(0, 0.22); } // (the door open behind them: they go on into the dark)
       else if (!cut()) await swing(d, 0, 420);
-    } finally { a.visible = false; if (opts.keep) { a.alpha = 1; a.alphaTo = null; } d.who = null; a.faceWalk = null; delete a.draw; if (back && a.pose === back) a.pose = null; if (cut()) { if (d.stop) d.stop(); } }
+    } finally { full(); a.visible = false; if (opts.keep) { a.alpha = 1; a.alphaTo = null; } d.who = null; a.faceWalk = null; delete a.draw; if (back && a.pose === back) a.pose = null; if (cut()) { if (d.stop) d.stop(); } }
     return true;
   };
   // ...and somebody comes in by one, as far as the last point of `way`
@@ -189,10 +200,10 @@
     opts = opts || {};
     const d = find(E.room.id, to); if (!d || !d.at || !a) return false;
     if (fast()) { a.visible = true; if (way && way.length) [a.x, a.y] = way[way.length - 1]; return true; }
-    [a.x, a.y] = d.inside;
+    [a.x, a.y] = d.inside; const full = smaller(a, d);
     try {
       if (d.jamb != null) { walled(a, d); a.dir = 'e'; } else { d.who = a; a.visible = false; if (a.F && a.F.frontWalk) a.dir = 's'; }
-      sfx(opts.sound || soundOf(d)); await swing(d, 1, 460);
+      if (!d.arch) { sfx(opts.sound || soundOf(d)); await swing(d, 1, 460); } else if (d.jamb == null) { d.who = a; const [x, y] = d.at[d.at.length - 1]; if (a.F && a.F.frontWalk) a.faceWalk = 's'; await a.walkTo((d.inside[0] + x) / 2, (d.inside[1] + y) / 2); }
       d.who = null; a.visible = true;
       const near = d.after ? d.after.slice() : [d.at[d.at.length - 1]];
       if (d.jamb == null && !d.after && a.F && a.F.frontWalk) a.faceWalk = 's';
@@ -204,7 +215,7 @@
       if (d.jump) { await a.walkTo(...d.jump); [a.x, a.y] = d.at[d.at.length - 1]; for (const p of d.at.slice(0, -1).reverse()) await a.walkTo(...p); }
       for (const p of way || []) await a.walkTo(...p);
       await shut;
-    } finally { d.who = null; a.visible = true; a.faceWalk = null; delete a.draw; }
+    } finally { full(); d.who = null; a.visible = true; a.faceWalk = null; delete a.draw; }
     return true;
   };
 
@@ -282,12 +293,14 @@
     const staged = live && p.visible && !p.pairKey && from.wayOut ? from.wayOut(id) : null;
     const back = !opts.instant && !fast() && !opts.pos ? (from && from.id === 'cabin' && id === 'boat' ? H : from && find(id, from.id)) : null;
     if (staged || out && (out === H || out.at)) {
-      let skip = false; const was = E.exitWalk, canvas = g0.canvas, dbl = () => { skip = true; p.stop(); };
+      let skip = !!E.exitNow; const was = E.exitWalk, canvas = g0.canvas, dbl = () => { skip = true; p.stop(); };
       E.busy++; E.exitWalk = true; canvas.addEventListener('dblclick', dbl);
       try { if (staged) await staged(() => skip); else if (out === H) await S.downHatch(p, { cut: () => skip, leaveOpen: true }); else await S.leaveBy(p, id, { cut: () => skip, hurry: out.quick, sound: opts.sound }); }
       finally { canvas.removeEventListener('dblclick', dbl); E.exitWalk = was; E.busy--; }
       if (out) opts = Object.assign({}, opts, { sound: null });
     }
+    // out of a room whose way out isn't painted, into a street where its door closes behind him: that is heard
+    if (back && back !== H && !out && !staged && opts.sound === undefined && !from.door && !ROOMS[id].door) opts = Object.assign({}, opts, { sound: 'door' });
     if (back) {
       back.k = 1; if (back.stop) back.stop();
       const iv = setInterval(() => { if (E.room && E.room.id === id && !dark()) { clearInterval(iv); setTimeout(() => { if (back === H) S.hatch(0, 520); else swing(back, 0, 520); }, 320); } }, 40);

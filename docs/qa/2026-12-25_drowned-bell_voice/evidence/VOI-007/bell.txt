@@ -1,0 +1,8 @@
+narr_look_bbells [narr] Six brass bell-pushes. Beside the top one a schoolmaster's handwriting says 'Prof. F. Bastos'. It is still the neatest thing in the street.
+alan_ring_bbell [alan] [pause] No answer. I'm not sure what I'd have done with one.
+{"snap": 83, "ch": 2, "room": "bastos_out", "target": "Bell-plate", "verb": "look", "said": ["narr_look_bbells"], "sfx": []}
+{"snap": 83, "ch": 2, "room": "bastos_out", "target": "Bell-plate", "verb": "use", "said": ["alan_ring_bbell"], "sfx": []}
+{"snap": 84, "ch": 2, "room": "bastos_out", "target": "Bell-plate", "verb": "look", "said": ["narr_look_bbells"], "sfx": []}
+{"snap": 84, "ch": 2, "room": "bastos_out", "target": "Bell-plate", "verb": "use", "said": ["alan_ring_bbell"], "sfx": []}
+{"snap": 105, "ch": 2, "room": "bastos_out", "target": "Bell-plate", "verb": "look", "said": ["narr_look_bbells"], "sfx": []}
+{"snap": 105, "ch": 2, "room": "bastos_out", "target": "Bell-plate", "verb": "use", "said": ["alan_ring_bbell"], "sfx": []}

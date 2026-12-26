@@ -67,9 +67,9 @@
   const tideCells = (r, i, mark) => [0, 1, 2, 3].map(k => `<td class="${mark && DEATHS[i] && DEATHS[i][0] === r[k] ? 'circled' : ''}">${r[k] === undefined ? '' : hm(r[k])}</td>`).join('');
   const hm = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
   S.readTideCard = async function (quiet) {
-    const rows = S.tideRows().map((r, i) => `<tr><th>${i + 1}</th>${tideCells(r, i, F().ze_believes)}</tr>`).join('');
-    await G.closeup([{ img: PAPER, cls: '', html: `<h3 style="font-family:'IM Fell English',serif">Viragens da maré</h3><table class="doc-table"><tr><th>dia</th><th colspan="4">turnings</th></tr>${rows}</table>
-      <p class="doc-hand" style="margin-top:0.8em">The river keeps strange hours in fog. — F.</p>` }]);
+    const rows = S.tideRows().map((r, i) => `<tr><th>${i + FOG_DAY1}</th>${tideCells(r, i, F().ze_believes)}</tr>`).join('');
+    await G.closeup([{ img: PAPER, cls: '', html: `<h3 style="font-family:'IM Fell English',serif">Viragens da maré</h3><table class="doc-table"><tr><th>Nov.</th><th colspan="4">turnings</th></tr>${rows}</table>
+      <p class="doc-hand" style="margin-top:0.8em">The river keeps strange hours in fog. —&nbsp;F.</p>` }]);
     if (!quiet && !F().tidecard_looked) { F().tidecard_looked = true; await say('alan_look_tidecard'); }
   };
 
@@ -102,6 +102,7 @@
     ['irmandade', 'The Brotherhood: widows and shipowners. Wanted their drowned back.'],
     ['joaquim_card', 'Grandfather donated their things to a museum and told nobody. Family tradition.'],
     ['file1955', "It's happened before. 1955. Grandfather was there."],
+    ['times', "Rui's times. Ferreira: Wednesday the 8th, 03:12. Bastos: Saturday the 11th, 13:28. Maria Coutinho: this morning, 06:01."],
     ['suit', "A man in a cream linen suit. Patient. Asking about Maria's son."],
     ['turnings', "They don't die at night. They die when the river turns. (Rui's times against the tide table.)"],
     ['celeste', 'Celeste: the river breathes. The tiles are bits of the sea. Bronze breaks them.'],
@@ -114,22 +115,36 @@
     ['father', 'Lacerda wants his father back. <s>So do I. Mine never came home either.</s>'],
   ];
 
-  // Duarte's lyrics sheet: the fado written out in Portuguese, and in English for the foreigner
+  // Amália's fado as Duarte wrote it out: in Portuguese, and in English for the foreigner
   S.LYRICS_PT = `<h3 style="font-family:'Homemade Apple',cursive;font-size:1.05em;margin:0 0 .4em">O Sino Afogado</h3><p style="margin:0 0 .55em">Nove dias jaz a névoa<br>sobre o rio, sobre o cais;<br>nove noites dorme o bronze<br>onde não o ouvem mais.</p><p style="margin:0 0 .55em">Os fundidores, por medo,<br>cortaram-lhe a língua um dia,<br>e ataram-no com o sangue<br>que nas veias lhes corria.</p><p style="margin:0 0 .55em">Ai, meu amor de fundidor,<br>não me fales do teu sino;<br>que eu já sei que o mar é longo<br>e o teu sangue é teu destino.</p><p style="margin:0 0 .55em">Onde o Carmo reza sem tecto,<br>a pedra chora sal frio;<br>vira as letras sete vezes,<br>filho do bronze e do rio.</p><p style="margin:0 0 .55em">Se o medo te prender, amor,<br>como prendeu quem o fez,<br>o mar espera, o mar é longo:<br>toca-o ao contrário, de vez.</p><p style="margin:0 0 .55em">Ai, meu amor de fundidor,<br>não me fales do teu sino;<br>que eu já sei que o mar é longo<br>e o teu sangue é teu destino.</p>`;
   S.LYRICS_EN = `<h3 style="font-family:'Homemade Apple',cursive;font-size:1.05em;margin:0 0 .4em">The Drowned Bell</h3><p style="margin:0 0 .55em">Nine days the fog lies<br>over the river, over the quay;<br>nine nights the bronze sleeps<br>where no one hears it any more.</p><p style="margin:0 0 .55em">The founders, out of fear,<br>cut out its tongue one day,<br>and bound it with the blood<br>that ran in their veins.</p><p style="margin:0 0 .55em">Oh, my bell-founder love,<br>don't speak to me of your bell;<br>for I know the sea is long,<br>and your blood is your fate.</p><p style="margin:0 0 .55em">Where the Carmo prays without a roof,<br>the stone weeps cold salt;<br>turn the letters seven times,<br>son of the bronze and the river.</p><p style="margin:0 0 .55em">If fear holds you, love,<br>as it held those who made it,<br>the sea waits, the sea is long:<br>ring it backward, once and for all.</p><p style="margin:0 0 .55em">Oh, my bell-founder love,<br>don't speak to me of your bell;<br>for I know the sea is long,<br>and your blood is your fate.</p>`;
-  S.readLyrics = () => G.closeup([
-    { img: PAPER, cls: 'doc-hand', html: `<div style="font-size:0.62em;line-height:1.45">${S.LYRICS_PT}</div>` },
-    { img: PAPER, cls: 'doc-hand', html: `<div style="font-size:0.62em;line-height:1.45">${S.LYRICS_EN}<p style="text-align:right;margin-top:.6em">D.</p></div>` },
-  ]);
-  // the Diário de Notícias: weather, football, and a week of tides. The fog came on the night of Monday 6 November
-  // 1995 (Novel I), so day 1 is Tuesday 7 and today, the ninth day, is Wednesday 15 (the tenth dawn is Thursday 16)
-  const FOG_DAY1 = 7, WEEKDAY = ['Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom', 'Seg'];
-  S.readPaper = () => {
-    const rows = S.tideRows().slice(0, 9).map((r, i) => `<tr><th>${WEEKDAY[i % 7]} ${i + FOG_DAY1}</th>${tideCells(r, i)}</tr>`).join('');
-    return G.closeup([{ img: PAPER, cls: '', html: `<h3 style="font-family:'IM Fell English',serif;letter-spacing:.08em">DIÁRIO DE NOTÍCIAS</h3>
-      <p style="font-size:.75em;margin:.2em 0 .6em">NEVOEIRO CONTINUA SOBRE A CIDADE · Benfica empata em Setúbal · O tempo: frio, nevoeiro cerrado</p>
-      <h4 style="margin:.2em 0">Marés · preia-mar e baixa-mar, Cais do Sodré</h4><table class="doc-table">${rows}</table>` }]);
+  const song = html => ({ img: PAPER, cls: 'doc-hand', html: `<div style="font-size:.92em;line-height:1.55">${html}</div>` });
+  // a sheet's verses, n to a page and never one alone on the last (a whole song on one page was too small to read); end: signed at the foot of the last
+  const songPages = (title, ps, n, end = '') => ps.reduce((out, v, i) => { if (i % n === 0 && !(i && i === ps.length - 1)) out.push([]); out[out.length - 1].push(v); return out; }, [])
+    .map((l, i, all) => song((i ? '' : `<h3 style="font-family:'Homemade Apple',cursive;font-size:1.05em;margin:0 0 .4em">${title}</h3>`) + l.join('') + (i === all.length - 1 ? end : '')));
+  const split = html => songSplit(html).slice(1), titleOf = html => html.match(/<h3[^>]*>(.*?)<\/h3>/)[1], songSplit = html => html.split(/(?=<p )/);
+  const D = '<p style="text-align:right;margin-top:.6em">D.</p>';
+  S.readSino = () => G.closeup([S.LYRICS_PT, S.LYRICS_EN].flatMap((h, i) => songPages(titleOf(h), split(h), 4, i ? D : '')));
+  // and his own song, "Rima para Livreiro": the words he sings in Alan's room, the English from its captions (S.RIMA_LYRICS)
+  S.RIMA_PT = [
+    'Na loja onde a porta tem sino,|mora um rapaz que se esconde em papel.|Arruma os romances, mas foge ao destino|e guarda o coração num livro de cordel.',
+    'Ai, meu lindo livreiro, disseste que não há rima:|achei cheiro, achei inteiro, na escada lá de cima;|achei primeiro e verdadeiro, entre o pó e o café;|volto à terça e à sexta, e o resto é questão de fé.',
+    'Tem trinta e sete anos e pede andante,|faz de cada beijo uma graça a mais,|vai-se embora sempre um minuto antes,|com medo de ficar sozinho no cais.',
+    'Eu trago doze cordas, nunca precisei de todas,|até o livreiro me pôr a afinar;|lá em baixo a Inês põe o rádio nas alturas|e o sino da cama começa a tocar.',
+    'Dizem que há um sino afogado no rio|que toca p’ra quem não sabe ficar.|Não fujas, livreiro, que o Tejo é frio,|e eu tenho uma rima que é só p’ra te dar.',
+    'Ai, meu lindo livreiro, já não digas que não há:|a rima era inteiro, e inteiro fico cá.|Fecha a loja devagar, deixa o sino por tocar,|que eu não vim comprar um livro: vim ensinar-te a ficar.',
+    'Rima para livreiro? Há sempre.|É só continuar a procurar.',
+  ];
+  const verses = list => list.map(v => `<p style="margin:0 0 .55em">${v.split('|').map(x => `<span style="display:block;padding-left:1.2em;text-indent:-1.2em">${x}</span>`).join('')}</p>`);
+  S.readLyrics = () => {
+    if (G.flags.flauta_sung) return G.closeup([...songPages('A Flauta de Pé', verses(S.FLAUTA_PT), 2), ...songPages('The Standing Flute', verses(S.FLAUTA_EN), 2, D)]); // the song he sang him upstairs (duartesong.js)
+    const en = S.RIMA_LYRICS.map(l => l[1]).filter(Boolean), of = [4, 4, 4, 4, 4, 5, 2]; let n = 0;
+    const EN = of.map(k => en.slice(n, n += k).join('|'));
+    return G.closeup([...songPages('Rima para Livreiro', verses(S.RIMA_PT), 2), ...songPages('A Rhyme for a Bookseller', verses(EN), 2, D)]);
   };
+  // The fog came on the night of Monday 6 November 1995 (Novel I), so day 1 is Tuesday 7 and today, the ninth day,
+  // is Wednesday 15 (the tenth dawn is Thursday 16)
+  const FOG_DAY1 = 7;
   // the deduction, in Alan's notebook: the three deaths against the tide table
   S.deductionPage = () => {
     const rows = S.tideRows().slice(0, 9);
@@ -169,18 +184,37 @@
           g.fillStyle = gl; g.beginPath(); g.arc(KNOB[0], KNOB[1], 90, 0, 7); g.fill();
         }
       };
+      // the keys: left and right choose a wheel, up and down turn it (or the digit itself), Enter tries the knob
+      let at = -1;
+      const mark = () => { paint(); if (at >= 0 && !solved) { g.save(); g.strokeStyle = 'rgba(255,226,140,0.9)'; g.lineWidth = 4; g.strokeRect(W[at] - HW - 6, WY - HH - 6, HW * 2 + 12, HH * 2 + 12); g.restore(); } };
+      const turn = (i, d) => { code[i] = (code[i] + d + 10) % 10; window.Sound && Sound.sfx('dial_click', 0.5, 0.9 + Math.random() * 0.2); at >= 0 ? mark() : paint(); };
+      const onKey = e => {
+        if (!c.isConnected) return document.removeEventListener('keydown', onKey, true);
+        if (e.ctrlKey || e.metaKey || e.altKey || solved) return;
+        const k = e.key;
+        if (k === 'ArrowLeft' || k === 'ArrowRight') { at = at < 0 ? 0 : (at + (k === 'ArrowRight' ? 1 : 3)) % 4; mark(); }
+        else if (k === 'ArrowUp' || k === 'ArrowDown') { if (at < 0) at = 0; turn(at, k === 'ArrowUp' ? 1 : 9); }
+        else if (/^[0-9]$/.test(k)) { if (at < 0) at = 0; code[at] = +k; if (at < 3) at++; window.Sound && Sound.sfx('dial_click', 0.5); mark(); }
+        else if (k === 'Enter' && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('#closeup button'))) tryIt();
+        else return;
+        e.preventDefault(); e.stopImmediatePropagation();
+      };
+      document.addEventListener('keydown', onKey, true);
+      c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'A lock of four wheels. Left and right choose a wheel, up and down turn it, Enter tries the drawer.');
+      const tryIt = () => {
+        if (solved) return;
+        if (code.join('') === '0312') { solved = true; paint(); window.Sound && Sound.sfx('drawer_open', 0.6); F().drawer_unlocked = true;
+          setTimeout(() => { const xb = document.querySelector('#closeup .x'); if (xb) xb.click(); else document.querySelector('#closeup').click(); }, 700); }
+        else { window.Sound && Sound.sfx('drawer_rattle', 0.5); G.say('alan_wrong_code'); }
+      };
       paint();
       c.style.cursor = 'pointer';
       c.onclick = async ev => {
         ev.stopPropagation();
         const r = c.getBoundingClientRect(), x = (ev.clientX - r.left) * 1280 / r.width, y = (ev.clientY - r.top) * 720 / r.height;
         const i = W.findIndex(wx => Math.abs(x - wx) < HW + 14 && Math.abs(y - WY) < HH + 10);
-        if (i >= 0) { code[i] = (code[i] + (y < WY ? 9 : 1)) % 10; window.Sound && Sound.sfx('dial_click', 0.5, 0.9 + Math.random() * 0.2); paint(); return; }
-        if (Math.hypot(x - KNOB[0], y - KNOB[1]) < 80 && !solved) {
-          if (code.join('') === '0312') { solved = true; paint(); window.Sound && Sound.sfx('drawer_open', 0.6); F().drawer_unlocked = true;
-            setTimeout(() => { const xb = document.querySelector('#closeup .x'); if (xb) xb.click(); else document.querySelector('#closeup').click(); }, 700); }
-          else { window.Sound && Sound.sfx('drawer_rattle', 0.5); G.say('alan_wrong_code'); }
-        }
+        if (i >= 0) { at = -1; turn(i, y < WY ? 9 : 1); return; }
+        if (Math.hypot(x - KNOB[0], y - KNOB[1]) < 80) tryIt();
       };
     } } }]).then(() => solved || !!F().drawer_unlocked);
   };
@@ -212,10 +246,10 @@
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
-  } } }], { auto: ticking ? 4200 : 0 });
+  } } }]);
 
   S.showPhoto = () => G.closeup([{ img: 'close:close_photo1934', cls: 'wide' }]);
   S.showPorthole = () => G.closeup([{ img: 'close:close_porthole', cls: 'square' }]);
   S.showClocks = () => G.closeup([{ img: 'close:close_clocks', cls: 'land', html: `<div class="doc-tags"><span style="left:11%;top:79%">F. 03:12</span><span style="left:33.5%;top:79%">B. 13:28</span><span style="left:56%;top:79%">C. 06:01</span><span style="left:79%;top:79%">J.C. 18:23</span></div>` }]);
-  S.showBellMark = (text, id) => G.closeup([{ img: (window.CLOSEUPS || []).includes('close_bell_' + id) ? 'close:close_bell_' + id : 'close:close_bronze', cls: 'land', html: `<div class="doc-engrave">${text}</div>` }], { auto: 2600 });
+  S.showBellMark = (text, id) => G.closeup([{ img: (window.CLOSEUPS || []).includes('close_bell_' + id) ? 'close:close_bell_' + id : 'close:close_bronze', cls: 'land', html: `<div class="doc-engrave">${text}</div>` }]);
 })();

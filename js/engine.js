@@ -82,7 +82,8 @@
     else if (!j) total++;
     return want(key, true);
   }
-  // waits for these images (put at the front of the queue); past 0.4 s a small "Loading" note shows
+  // waits for these images (put at the front of the queue); past 0.4 s a small "Loading" note shows, past 2 s a
+  // larger one on a dark plate, with a turning ring: seen over a lit room too, where a scene stands still meanwhile
   const pinned = new Set();
   async function ensure(keys) {
     keys.forEach(k => pinned.add(k));
@@ -90,8 +91,8 @@
     if (!keys.length) return;
     urgent++; const t0 = performance.now();
     keys.slice().reverse().forEach(k => want(k, true));
-    const note = $('#loadnote'), t = setTimeout(() => note && note.classList.add('on'), 400);
-    try { await Promise.all(keys.map(k => pending.get(k).promise)); } finally { urgent--; waited += performance.now() - t0; clearTimeout(t); if (note) note.classList.remove('on'); pump(); }
+    const note = $('#loadnote'), t = setTimeout(() => note && note.classList.add('on'), 400), t2 = setTimeout(() => note && note.classList.add('long'), 2000);
+    try { await Promise.all(keys.map(k => pending.get(k).promise)); } finally { urgent--; waited += performance.now() - t0; clearTimeout(t); clearTimeout(t2); if (note && !urgent) note.classList.remove('on', 'long'); pump(); }
   }
   // the frames a character can show (every name in its frames table that is a painted sprite)
   const framesOf = id => {
@@ -123,9 +124,27 @@
     return { ids: [...ids], extra: [...extra] };
   };
   // what entering a room waits for: its art, everyone there now able to stand, walk and talk, and its extras
+  // (and the set, the loop or the pose somebody is found in: without them she was not there at all, on a slow line, and
+  // then flickered as each painting of it came in)
+  const foundIn = id => {
+    const out = [], r = ROOMS[id], cur = E.room, val = v => (typeof v === 'function' ? v() : v), add = v => { if (typeof v === 'string') { if (E.SPRITES[v]) out.push(v); } else if (Array.isArray(v)) v.forEach(add); };
+    try {
+      E.room = r;
+      for (const n of (r && r.npcs) || []) {
+        try {
+          if (n.when && !n.when()) continue;
+          const F = (CHARS[n.ch || n.id] || {}).frames || {}, set = val(n.set), loop = val(n.loop), pose = val(n.pose);
+          const S1 = set && F.sets && F.sets[set]; if (S1) { add(S1.idle); add(S1.talk); }
+          const L = loop && ((S1 && S1.loops) || F.loops || {})[loop]; if (L) add(L.frames);
+          const P = pose && F.poses && F.poses[pose]; if (P) add(P.frames || P);
+        } catch (e) { /* a when() that needs the room itself */ }
+      }
+    } finally { E.room = cur; }
+    return out;
+  };
   const roomAssets = id => {
     const p = roomPeople(id);
-    return roomArt(id).concat(p.ids.flatMap(coreOf).concat(p.extra).map(k => 'spr:' + k));
+    return roomArt(id).concat(p.ids.flatMap(coreOf).concat(p.extra, foundIn(id)).map(k => 'spr:' + k));
   };
   // what follows straight after, ahead of the stream: every frame of everyone who can appear there
   // (a room's own extras too: their in-between runs are in CHARS, not in the room's entry)
@@ -183,21 +202,22 @@
     Sound.loadManifest(); Sound.loadSfx();
     const bar = $('#loadbar');
     await preload(p => { bar.style.width = Math.round(p * 100) + '%'; });
-    $('#title').classList.add('ready');
+    $('#title').classList.add('ready'); up();
     requestAnimationFrame(E.frame);
   }
-  let started = false;
+  let started = false, up; const ready = new Promise(r => { up = r; }); // (everything registered: nothing can start before)
   // the animation review screen (?review): a room to stage characters in, with no story running
   function sandbox() { started = true; Sound.init(); E.showModal('title', false); E.state = freshState(); E.renderInv(); }
   async function begin(fresh) {
     if (started) return; // a double-click on New game would run the intro twice, voices over each other
     started = true;
-    Sound.init();
+    Sound.init(); // (in the click itself: a browser only lets sound start there)
+    await ready;
     E.showModal('title', false);
     let loaded = false;
     if (!fresh) {
       // a save this build can't open must never leave a black screen: say so and start a new game
-      try { loaded = await E.loadSave(); } catch (e) { console.error('save could not be loaded', e); E.busy = 0; E.cutscene = 0; E.room = null; E.fade(false); E.toast("Your save couldn't be opened: starting a new game", 3500); }
+      try { loaded = await E.loadSave(); if (!loaded && E.hasSave()) { E.keepBroken(); E.toast("Your save couldn't be opened: starting a new game", 3500); } } catch (e) { console.error('save could not be loaded', e); E.busy = 0; E.cutscene = 0; E.room = null; E.fade(false); E.toast("Your save couldn't be opened: starting a new game", 3500); }
     }
     if (!loaded) { E.state = freshState(); E.renderInv(); await window.Story.newGame(); }
   }

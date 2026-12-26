@@ -1,0 +1,2 @@
+narr_look_bell [narr] The Drowned Bell, tongueless, hanging mute over the black water. Its bronze is carved with four great waves.
+narr_bell_lit [narr] Inês lifts the lantern high. In the carved waves of the bronze, four foundry marks catch the light: four names, four families, two hundred and forty years of patience.

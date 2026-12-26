@@ -1,0 +1,364 @@
+    370  ROOM shop
+    370  APPEARS ines@610,590 dir=w frame=ines box=543,219,133,371
+    370  APPEARS pessoa@250,452 dir=w frame=pessoa_sleep box=213,406,74,46
+    530  frame ines ines -> ines_front dir w->e
+    697  frame ines ines_front -> ines_lu_ines_turn_front_a05~
+    845  frame ines ines_lu_ines_turn_front_a05~ -> ines_walk7_s3
+   1231  frame ALAN alan_side -> alan_lu_coffees_a01
+   1231  frame ines ines_walk7_s3 -> ines dir e->w
+   1231  APPEARS npc_guitar@745,622 dir=w frame=guitar_visit box=669,202,151,420
+   1231  LINE guitar_ines_1 <guitar> "[low, charming, leaning on the counter] A woman who reads Latin and colonial ledgers for fun? Menina, I'd write you a fado, but you'd correct my grammar." [SPEAKER FACES AWAY FROM ALAN]
+   1231       ALAN@970,712 dir=w frame=alan_lu_coffees_a02 pose=coffees box=884,233,173,479
+   1231       ines@610,590 dir=w frame=ines box=543,219,133,371
+   1231       pessoa@250,452 dir=w frame=pessoa_sleep box=213,406,74,46
+   1231       npc_guitar@745,622 dir=w frame=guitar_visit box=669,202,151,420
+   1231  frame ALAN alan_lu_coffees_a01 -> alan_lu_coffees_a02
+   1440  frame ALAN alan_lu_coffees_a02 -> alan_lu_coffees_a03
+   1440  frame ALAN alan_lu_coffees_a03 -> alan_lu_coffees_a04
+   1440  frame npc_guitar guitar_visit -> guitar_visit_talk
+   1630  frame ALAN alan_lu_coffees_a04 -> alan_lu_coffees_a05
+   1630  frame ALAN alan_lu_coffees_a05 -> alan_lu_coffees_a06
+   1790  frame ALAN alan_lu_coffees_a06 -> alan_lu_coffees_a07
+   1790  frame ALAN alan_lu_coffees_a07 -> alan_lu_coffees_a08
+   1970  frame ALAN alan_lu_coffees_a08 -> alan_lu_coffees_a09
+   1970  frame ALAN alan_lu_coffees_a09 -> alan_lu_coffees_a10
+   2117  frame ALAN alan_lu_coffees_a10 -> alan_coffees
+   2248  frame ines ines -> ines_front dir w->e
+   2248  frame npc_guitar guitar_visit_talk -> guitar_visit
+   2522  frame ines ines_front -> ines
+   3153  frame npc_guitar guitar_visit -> guitar_visit_talk
+   5395  frame npc_guitar guitar_visit_talk -> guitar_visit
+   6157  frame npc_guitar guitar_visit -> guitar_visit_talk
+   7280  frame npc_guitar guitar_visit_talk -> guitar_visit
+   8198  frame npc_guitar guitar_visit -> guitar_visit_talk
+   8470  frame ines ines -> ines_idle4
+   9836  frame npc_guitar guitar_visit_talk -> guitar_visit
+  10133  LINE ines_duarte_1 <ines> "[amused, sassy] Only the verbs. I'd keep the rhymes. They're terrible in a very endearing way."
+  10133       ALAN@970,712 dir=w frame=alan_coffees pose=coffees box=884,233,173,479
+  10133       ines@610,590 dir=e frame=ines_talk box=543,219,133,371
+  10133       pessoa@250,452 dir=w frame=pessoa_sleep box=213,406,74,46
+  10133       npc_guitar@745,622 dir=w frame=guitar_visit box=669,202,151,420
+  10133  frame ines ines_idle4 -> ines_talk
+  10133  (drawn at 14 fps)
+  10684  frame pessoa pessoa_sleep -> pessoa_sleep2
+  10956  frame ines ines_talk -> ines
+  11786  frame ines ines -> ines_talk2
+  13213  frame pessoa pessoa_sleep2 -> pessoa_sleep
+  13996  frame ines ines_talk2 -> ines_talk
+  15181  frame ines ines_talk -> ines_lu_ines_talk_b_a01
+  15335  frame ines ines_lu_ines_talk_b_a01 -> ines_lu_ines_talk_b_a02
+  15335  frame ines ines_lu_ines_talk_b_a02 -> ines_lu_ines_talk_b_a03
+  15488  frame ines ines_lu_ines_talk_b_a03 -> ines_lu_ines_talk_b_a04
+  15488  frame ines ines_lu_ines_talk_b_a04 -> ines_lu_ines_talk_b_a05
+  15637  frame ines ines_lu_ines_talk_b_a05 -> ines_lu_ines_talk_b_a06
+  15637  frame ines ines_lu_ines_talk_b_a06 -> ines_lu_ines_talk_b_a07
+  15767  frame ines ines_lu_ines_talk_b_a07 -> ines_talk2
+  16690  frame ines ines_talk2 -> ines_lu_ines_talk_b_b01
+  16829  frame ines ines_lu_ines_talk_b_b01 -> ines_lu_ines_talk_b_b02
+  16829  frame ines ines_lu_ines_talk_b_b02 -> ines_lu_ines_talk_b_b03
+  16988  LINE guitar_ines_2 <guitar> "[laughing] Terrible! Come to the Saudade on Friday and say that to my face. Front table. I'll sing it just for you." [SPEAKER FACES AWAY FROM ALAN]
+  16988       ALAN@970,712 dir=w frame=alan_coffees pose=coffees box=884,233,173,479
+  16988       ines@610,590 dir=e frame=ines_lu_ines_talk_b_b04 box=543,219,133,371
+  16988       pessoa@250,452 dir=w frame=pessoa_sleep box=213,406,74,46
+  16988       npc_guitar@745,622 dir=w frame=guitar_visit_talk box=669,202,151,420
+  16988  frame ines ines_lu_ines_talk_b_b03 -> ines_lu_ines_talk_b_b04
+  16988  frame npc_guitar guitar_visit -> guitar_visit_talk
+  16988  frame ines ines_lu_ines_talk_b_b04 -> ines_lu_ines_talk_b_b05
+  17150  frame ines ines_lu_ines_talk_b_b05 -> ines_lu_ines_talk_b_b06
+  17150  frame ines ines_lu_ines_talk_b_b06 -> ines_lu_ines_talk_b_b07
+  17292  frame ines ines_lu_ines_talk_b_b07 -> ines_lu_ines_talk_b_b08
+  17292  frame ines ines_lu_ines_talk_b_b08 -> ines
+  17547  frame npc_guitar guitar_visit_talk -> guitar_visit
+  17690  frame pessoa pessoa_sleep -> pessoa_sleep2
+  18043  frame npc_guitar guitar_visit -> guitar_visit_talk
+  19222  frame ines ines -> ines_lu_ines_idles_b01
+  19361  frame ines ines_lu_ines_idles_b01 -> ines_lu_ines_idles_b02
+  19361  frame ines ines_lu_ines_idles_b02 -> ines_lu_ines_idles_b03
+  19513  frame ines ines_lu_ines_idles_b03 -> ines_lu_ines_idles_b04
+  19654  frame ines ines_lu_ines_idles_b04 -> ines_lu_ines_idles_b05
+  19654  frame ines ines_lu_ines_idles_b05 -> ines_lu_ines_idles_b06
+  19807  frame ines ines_lu_ines_idles_b06 -> ines_lu_ines_idles_b07
+  19958  frame ines ines_lu_ines_idles_b07 -> ines_lu_ines_idles_b08
+  19958  frame ines ines_lu_ines_idles_b08 -> ines_idle4
+  20123  frame pessoa pessoa_sleep2 -> pessoa_sleep
+  20123  (drawn at 15 fps)
+  24011  frame pessoa pessoa_sleep -> pessoa_sleep2
+  24349  frame ines ines_idle4 -> ines_lu_ines_idles_b08
+  24465  frame ines ines_lu_ines_idles_b08 -> ines_lu_ines_idles_b07
+  24590  frame ines ines_lu_ines_idles_b07 -> ines_lu_ines_idles_b06
+  24590  frame ines ines_lu_ines_idles_b06 -> ines_lu_ines_idles_b05
+  24712  frame ines ines_lu_ines_idles_b05 -> ines_lu_ines_idles_b04
+  24820  frame ines ines_lu_ines_idles_b04 -> ines_lu_ines_idles_b03
+  24820  frame ines ines_lu_ines_idles_b03 -> ines_lu_ines_idles_b02
+  24961  frame ines ines_lu_ines_idles_b02 -> ines_lu_ines_idles_b01
+  25067  frame ines ines_lu_ines_idles_b01 -> ines
+  25902  frame npc_guitar guitar_visit_talk -> guitar_visit
+  26030  LINE ines_duarte_2 <ines> "[teasing] Front table? Careful, Duarte. In Salvador we eat musicians like you for breakfast."
+  26030       ALAN@970,712 dir=w frame=alan_coffees pose=coffees box=884,233,173,479
+  26030       ines@610,590 dir=e frame=ines_lu_ines_talk_b_b08 box=543,219,133,371
+  26030       pessoa@250,452 dir=w frame=pessoa_sleep2 box=213,406,74,46
+  26030       npc_guitar@745,622 dir=w frame=guitar_visit box=669,202,151,420
+  26030  frame ines ines -> ines_lu_ines_talk_b_b08
+  26175  frame ines ines_lu_ines_talk_b_b08 -> ines_lu_ines_talk_b_b07
+  26175  frame ines ines_lu_ines_talk_b_b07 -> ines_lu_ines_talk_b_b06
+  26289  frame ines ines_lu_ines_talk_b_b06 -> ines_lu_ines_talk_b_b05
+  26405  frame ines ines_lu_ines_talk_b_b05 -> ines_lu_ines_talk_b_b04
+  26405  frame ines ines_lu_ines_talk_b_b04 -> ines_lu_ines_talk_b_b03
+  26518  frame ines ines_lu_ines_talk_b_b03 -> ines_lu_ines_talk_b_a03
+  26518  frame ines ines_lu_ines_talk_b_a03 -> ines_lu_ines_talk_b_a02
+  26642  frame ines ines_lu_ines_talk_b_a02 -> ines_lu_ines_talk_b_a01
+  26642  frame ines ines_lu_ines_talk_b_a01 -> ines_talk
+  26765  frame ines ines_talk -> ines_lu_ines_talk_b_a01
+  26894  frame ines ines_lu_ines_talk_b_a01 -> ines_lu_ines_talk_b_a02
+  26894  frame ines ines_lu_ines_talk_b_a02 -> ines_lu_ines_talk_b_a03
+  27029  frame ines ines_lu_ines_talk_b_a03 -> ines_lu_ines_talk_b_b03
+  27029  frame ines ines_lu_ines_talk_b_b03 -> ines_lu_ines_talk_b_b04
+  27029  frame pessoa pessoa_sleep2 -> pessoa_sleep
+  27158  frame ines ines_lu_ines_talk_b_b04 -> ines_lu_ines_talk_b_b05
+  27158  frame ines ines_lu_ines_talk_b_b05 -> ines_lu_ines_talk_b_b06
+  27289  frame ines ines_lu_ines_talk_b_b06 -> ines_lu_ines_talk_b_b07
+  27289  frame ines ines_lu_ines_talk_b_b07 -> ines_lu_ines_talk_b_b08
+  27429  frame ines ines_lu_ines_talk_b_b08 -> ines
+  27669  frame ines ines -> ines_talk4
+  28621  frame ines ines_talk4 -> ines_talk3
+  29666  frame ines ines_talk3 -> ines_talk
+  30126  (drawn at 17 fps)
+  30367  frame pessoa pessoa_sleep -> pessoa_sleep2
+  31137  frame ines ines_talk -> ines_talk3
+  32214  frame ines ines_talk3 -> ines_talk2
+  32789  frame pessoa pessoa_sleep2 -> pessoa_sleep
+  33129  frame ines ines_talk2 -> ines_idle3
+  33261  frame ALAN alan_coffees -> alan_ib_weight_shift
+  33382  frame ALAN alan_ib_weight_shift -> alan_ib_walk_start
+  33624  frame ALAN alan_ib_walk_start -> alan_ib_coffee_walk2
+  33748  LINE alan_duarte_ines_1 <alan> "[a little too loudly] Coffee! Two coffees. For the two people. Who were upstairs."
+  33748       ALAN@930,684 dir=w frame=alan_coffees pose=coffees box=847,223,166,461
+  33748       ines@610,590 dir=e frame=ines_idle3 box=543,219,133,371
+  33748       pessoa@250,452 dir=w frame=pessoa_sleep box=213,406,74,46
+  33748       npc_guitar@745,622 dir=w frame=guitar_visit box=669,202,151,420
+  33748  frame ALAN alan_ib_coffee_walk2 -> alan_coffees
+  35099  frame ines ines_idle3 -> ines
+  36506  frame pessoa pessoa_sleep -> pessoa_sleep2
+  39147  LINE guitar_ines_3 <guitar> "[easy, unbothered, taking a cup] Ah, the bookseller. Obrigado. [to Inês] Friday, menina. [to Alan, at the door] And you... next Tuesday. Maybe. Life is long and the night is short."
+  39147       ALAN@930,684 dir=w frame=alan_coffees pose=coffees box=847,223,166,461
+  39147       ines@610,590 dir=e frame=ines box=543,219,133,371
+  39147       pessoa@250,452 dir=w frame=pessoa_sleep2 box=213,406,74,46
+  39147       npc_guitar@745,622 dir=e frame=guitar_visit_talk box=669,202,151,420
+  39147  frame npc_guitar guitar_visit -> guitar_visit_talk dir w->e
+  39147  frame pessoa pessoa_sleep2 -> pessoa_sleep
+  40168  (drawn at 17 fps)
+  43306  frame pessoa pessoa_sleep -> pessoa_sleep2
+  46349  frame pessoa pessoa_sleep2 -> pessoa_sleep
+  47241  frame ines ines -> ines_idle2
+  47241  frame npc_guitar guitar_visit_talk -> guitar_visit
+  47840  frame npc_guitar guitar_visit -> guitar_visit_talk
+  49223  frame npc_guitar guitar_visit_talk -> guitar_visit
+  49758  frame npc_guitar guitar_visit -> guitar_walk6_p1
+  49907  frame npc_guitar guitar_walk6_p1 -> guitar_walk6_p3
+  50200  frame pessoa pessoa_sleep -> pessoa_sleep2
+  50200  frame npc_guitar guitar_walk6_p3 -> guitar_walk6_p5
+  50200  (drawn at 16 fps)
+  50472  frame npc_guitar guitar_walk6_p5 -> guitar_walk6_p7
+  50732  frame npc_guitar guitar_walk6_p7 -> guitar_walk6_p9
+  51118  frame npc_guitar guitar_walk6_p9 -> guitar_visit
+  51118  frame npc_guitar guitar_visit -> guitar_walk6_p1
+  51359  frame npc_guitar guitar_walk6_p1 -> guitar_walk6_p3
+  51591  frame npc_guitar guitar_walk6_p3 -> guitar_walk6_p5
+  51842  frame npc_guitar guitar_walk6_p5 -> guitar_walk6_p7
+  51969  frame ines ines_idle2 -> ines_lu_ines_idles_a01
+  52090  frame ines ines_lu_ines_idles_a01 -> ines_lu_ines_idles_a02
+  52228  frame ines ines_lu_ines_idles_a02 -> ines_lu_ines_idles_a03
+  52228  frame npc_guitar guitar_walk6_p7 -> guitar_visit
+  52228  frame ines ines_lu_ines_idles_a03 -> ines_lu_ines_idles_a04
+  52228  frame npc_guitar guitar_visit -> guitar_walk6_p1
+  52356  frame ines ines_lu_ines_idles_a04 -> ines_lu_ines_idles_a05
+  52494  frame ines ines_lu_ines_idles_a05 -> ines_lu_ines_idles_a06
+  52494  frame npc_guitar guitar_walk6_p1 -> guitar_walk6_p3
+  52494  frame ines ines_lu_ines_idles_a06 -> ines_lu_ines_idles_a07
+  52636  frame ines ines_lu_ines_idles_a07 -> ines_lu_ines_idles_a08
+  52753  frame ines ines_lu_ines_idles_a08 -> ines
+  52895  frame npc_guitar guitar_walk6_p3 -> guitar_walk6_p5
+  53018  frame pessoa pessoa_sleep2 -> pessoa_sleep
+  53018  frame npc_guitar guitar_walk6_p5 -> guitar_visit
+  53143  frame npc_guitar guitar_visit -> guitar_walk6_p1
+  53265  frame npc_guitar guitar_walk6_p1 -> guitar_walk6_p3
+  53514  frame npc_guitar guitar_walk6_p3 -> guitar_walk6_p5
+  53756  frame npc_guitar guitar_walk6_p5 -> guitar_walk6_p7
+  53992  frame npc_guitar guitar_walk6_p7 -> guitar_walk6_p9
+  54375  frame npc_guitar guitar_walk6_p9 -> guitar_walk6_p11
+  54613  frame npc_guitar guitar_walk6_p11 -> guitar_walk6_p13
+  54886  frame npc_guitar guitar_walk6_p13 -> guitar_walk6_p15
+  55009  frame npc_guitar guitar_walk6_p15 -> guitar_walk6_p1
+  55229  frame npc_guitar guitar_walk6_p1 -> guitar_walk6_p3
+  55568  JUMP npc_guitar 1369,752 -> 1360,600 (guitar_walk6_p3 -> guitar_visit)
+  55568  frame npc_guitar guitar_walk6_p3 -> guitar_visit
+  55706  frame npc_guitar guitar_visit -> guitar_walk6_p1 dir e->w
+  55840  frame pessoa pessoa_sleep -> pessoa_sleep2
+  55840  frame npc_guitar guitar_walk6_p1 -> guitar_walk6_p3
+  56113  frame npc_guitar guitar_walk6_p3 -> guitar_walk6_p5
+  56382  frame npc_guitar guitar_walk6_p5 -> guitar_walk6_p7
+  56650  frame npc_guitar guitar_walk6_p7 -> guitar_walk6_p9
+  56916  frame npc_guitar guitar_walk6_p9 -> guitar_walk6_p11
+  57181  frame npc_guitar guitar_walk6_p11 -> guitar_walk6_p13
+  57424  frame npc_guitar guitar_walk6_p13 -> guitar_walk6_p15
+  57689  frame npc_guitar guitar_walk6_p15 -> guitar_walk6_p1
+  58109  frame npc_guitar guitar_walk6_p1 -> guitar_visit
+  58109  frame npc_guitar guitar_visit -> guitar_walk6_p1
+  58375  frame npc_guitar guitar_walk6_p1 -> guitar_walk6_p3
+  58497  frame pessoa pessoa_sleep2 -> pessoa_sleep
+  58642  GONE npc_guitar
+  60097  LINE ines_duarte_3 <ines> "[innocently, after a beat] What? He's charming."
+  60097       ALAN@930,684 dir=w frame=alan_coffees pose=coffees box=847,223,166,461
+  60097       ines@610,590 dir=e frame=ines_lu_ines_talk_b_b08 box=543,219,133,371
+  60097       pessoa@250,452 dir=w frame=pessoa_sleep box=213,406,74,46
+  60097  frame ines ines -> ines_lu_ines_talk_b_b08
+  60233  frame ines ines_lu_ines_talk_b_b08 -> ines_lu_ines_talk_b_b07
+  60233  frame ines ines_lu_ines_talk_b_b07 -> ines_lu_ines_talk_b_b06
+  60233  (drawn at 16 fps)
+  60372  frame ines ines_lu_ines_talk_b_b06 -> ines_lu_ines_talk_b_b05
+  60372  frame ines ines_lu_ines_talk_b_b05 -> ines_lu_ines_talk_b_b04
+  60500  frame ines ines_lu_ines_talk_b_b04 -> ines_lu_ines_talk_b_b03
+  60500  frame ines ines_lu_ines_talk_b_b03 -> ines_lu_ines_talk_b_a03
+  60629  frame ines ines_lu_ines_talk_b_a03 -> ines_lu_ines_talk_b_a02
+  60629  frame ines ines_lu_ines_talk_b_a02 -> ines_lu_ines_talk_b_a01
+  60756  frame ines ines_lu_ines_talk_b_a01 -> ines_talk
+  60897  frame ines ines_talk -> ines_lu_ines_talk_b_a01
+  61022  frame ines ines_lu_ines_talk_b_a01 -> ines_lu_ines_talk_b_a02
+  61022  frame ines ines_lu_ines_talk_b_a02 -> ines_lu_ines_talk_b_a03
+  61142  frame ines ines_lu_ines_talk_b_a03 -> ines_lu_ines_talk_b_b03
+  61142  frame ines ines_lu_ines_talk_b_b03 -> ines_lu_ines_talk_b_b04
+  61265  frame ines ines_lu_ines_talk_b_b04 -> ines_lu_ines_talk_b_b05
+  61265  frame ines ines_lu_ines_talk_b_b05 -> ines_lu_ines_talk_b_b06
+  61381  frame ines ines_lu_ines_talk_b_b06 -> ines_lu_ines_talk_b_b07
+  61381  frame ines ines_lu_ines_talk_b_b07 -> ines_lu_ines_talk_b_b08
+  61499  frame ines ines_lu_ines_talk_b_b08 -> ines
+  61769  frame ines ines -> ines_lu_ines_talk_b_b08
+  61914  frame ines ines_lu_ines_talk_b_b08 -> ines_lu_ines_talk_b_b07
+  61914  frame ines ines_lu_ines_talk_b_b07 -> ines_lu_ines_talk_b_b06
+  62054  frame ines ines_lu_ines_talk_b_b06 -> ines_lu_ines_talk_b_b05
+  62054  frame ines ines_lu_ines_talk_b_b05 -> ines_lu_ines_talk_b_b04
+  62185  frame ines ines_lu_ines_talk_b_b04 -> ines_lu_ines_talk_b_b03
+  62185  frame ines ines_lu_ines_talk_b_b03 -> ines_lu_ines_talk_b_a03
+  62364  frame ines ines_lu_ines_talk_b_a03 -> ines_lu_ines_talk_b_a02
+  62364  frame ines ines_lu_ines_talk_b_a02 -> ines_lu_ines_talk_b_a01
+  62512  frame ines ines_lu_ines_talk_b_a01 -> ines_talk
+  62512  frame pessoa pessoa_sleep -> pessoa_sleep2
+  63015  frame ines ines_talk -> ines_lu_ines_talk_b_a01
+  63015  frame ines ines_lu_ines_talk_b_a01 -> ines_lu_ines_talk_b_a02
+  63156  frame ines ines_lu_ines_talk_b_a02 -> ines_lu_ines_talk_b_a03
+  63156  LINE alan_duarte_ines_2 <alan> "[pause, quietly stung] He's charming to everyone. That's the trick of it."
+  63156       ALAN@930,684 dir=w frame=alan_lu_coffees_a10 box=847,223,166,461
+  63156       ines@610,590 dir=e frame=ines_lu_ines_talk_b_b03 box=543,219,133,371
+  63156       pessoa@250,452 dir=w frame=pessoa_sleep2 box=213,406,74,46
+  63156  frame ALAN alan_coffees -> alan_lu_coffees_a10
+  63156  frame ines ines_lu_ines_talk_b_a03 -> ines_lu_ines_talk_b_b03
+  63291  frame ALAN alan_lu_coffees_a10 -> alan_lu_coffees_a09
+  63291  frame ines ines_lu_ines_talk_b_b03 -> ines_lu_ines_talk_b_b04
+  63291  frame ALAN alan_lu_coffees_a09 -> alan_lu_coffees_a08
+  63291  frame ines ines_lu_ines_talk_b_b04 -> ines_lu_ines_talk_b_b05
+  63442  frame ALAN alan_lu_coffees_a08 -> alan_lu_coffees_a07
+  63442  frame ines ines_lu_ines_talk_b_b05 -> ines_lu_ines_talk_b_b06
+  63442  frame ALAN alan_lu_coffees_a07 -> alan_lu_coffees_a06
+  63442  frame ines ines_lu_ines_talk_b_b06 -> ines_lu_ines_talk_b_b07
+  63629  frame ALAN alan_lu_coffees_a06 -> alan_lu_coffees_a05
+  63629  frame ines ines_lu_ines_talk_b_b07 -> ines_lu_ines_talk_b_b08
+  63629  frame ALAN alan_lu_coffees_a05 -> alan_lu_coffees_a04
+  63629  frame ines ines_lu_ines_talk_b_b08 -> ines
+  63792  frame ALAN alan_lu_coffees_a04 -> alan_lu_coffees_a03
+  63792  frame ALAN alan_lu_coffees_a03 -> alan_lu_coffees_a02
+  63963  frame ALAN alan_lu_coffees_a02 -> alan_lu_coffees_a01
+  63963  frame ALAN alan_lu_coffees_a01 -> alan_side
+  64505  frame ines ines -> ines_lu_ines_idles_a08
+  64646  frame ALAN alan_side -> alan_talk2
+  64646  frame ines ines_lu_ines_idles_a08 -> ines_lu_ines_idles_a07
+  64786  frame ines ines_lu_ines_idles_a07 -> ines_lu_ines_idles_a06
+  64786  frame ines ines_lu_ines_idles_a06 -> ines_lu_ines_idles_a05
+  64930  frame ines ines_lu_ines_idles_a05 -> ines_lu_ines_idles_a04
+  65082  frame ines ines_lu_ines_idles_a04 -> ines_lu_ines_idles_a03
+  65082  frame ines ines_lu_ines_idles_a03 -> ines_lu_ines_idles_a02
+  65208  frame ines ines_lu_ines_idles_a02 -> ines_lu_ines_idles_a01
+  65346  frame ines ines_lu_ines_idles_a01 -> ines_idle2
+  65902  frame pessoa pessoa_sleep2 -> pessoa_sleep
+  67521  frame ALAN alan_talk2 -> alan_lu_talk_b_b01
+  67722  frame ALAN alan_lu_talk_b_b01 -> alan_lu_talk_b_b02
+  67722  frame ALAN alan_lu_talk_b_b02 -> alan_lu_talk_b_b03
+  67878  frame ALAN alan_lu_talk_b_b03 -> alan_idle2
+  67996  LINE ines_duarte_4 <ines> "[softening, fond] Hey. I know. I'm not going on Friday. [beat] Probably."
+  67996       ALAN@930,684 dir=w frame=alan_idle2 box=847,223,166,461
+  67996       ines@610,590 dir=e frame=ines_lu_ines_idles_a02 box=543,219,133,371
+  67996       pessoa@250,452 dir=w frame=pessoa_sleep box=213,406,74,46
+  67996  frame ines ines_idle2 -> ines_lu_ines_idles_a02
+  68128  frame ines ines_lu_ines_idles_a02 -> ines_lu_ines_idles_a04
+  68128  frame ines ines_lu_ines_idles_a04 -> ines_lu_ines_idles_a06
+  68261  frame ines ines_lu_ines_idles_a06 -> ines_lu_ines_idles_a08
+  68261  frame ines ines_lu_ines_idles_a08 -> ines_lu_ines_talk_b_b07
+  68387  frame ines ines_lu_ines_talk_b_b07 -> ines_lu_ines_talk_b_b05
+  68387  frame ines ines_lu_ines_talk_b_b05 -> ines_lu_ines_talk_b_b03
+  68504  frame ines ines_lu_ines_talk_b_b03 -> ines_lu_ines_talk_b_a02
+  68504  frame ines ines_lu_ines_talk_b_a02 -> ines_talk
+  68787  frame ines ines_talk -> ines_talk4
+  70292  (drawn at 15 fps)
+  70429  frame pessoa pessoa_sleep -> pessoa_sleep2
+  70718  frame ines ines_talk4 -> ines_talk2
+  70870  frame ALAN alan_idle2 -> alan_side
+  72324  frame ines ines_talk2 -> ines_talk3
+  73721  frame pessoa pessoa_sleep2 -> pessoa_sleep
+  73957  frame ines ines_talk3 -> ines
+  74089  LINE alan_duarte_ines_3 <alan> "[sigh, holding out the other cup] I bought him the good coffee."
+  74089       ALAN@930,684 dir=w frame=alan_side box=847,223,166,461
+  74089       ines@610,590 dir=e frame=ines box=543,219,133,371
+  74089       pessoa@250,452 dir=w frame=pessoa_sleep box=213,406,74,46
+  76133  frame ALAN alan_side -> alan_talk
+  77172  frame pessoa pessoa_sleep -> pessoa_sleep2
+  77600  frame ALAN alan_talk -> alan_lu_talk_a_a04
+  77809  frame ALAN alan_lu_talk_a_a04 -> alan_lu_talk_a_a03
+  77809  frame ALAN alan_lu_talk_a_a03 -> alan_lu_talk_a_a02
+  77947  LINE ines_duarte_5 <ines> "[taking it, smiling] Then give it here. I've earned it, minding your shop."
+  77947       ALAN@930,684 dir=w frame=alan_lu_talk_a_a01 box=847,223,166,461
+  77947       ines@610,590 dir=e frame=ines_lu_ines_talk_b_b08 box=543,219,133,371
+  77947       pessoa@250,452 dir=w frame=pessoa_sleep2 box=213,406,74,46
+  77947  frame ALAN alan_lu_talk_a_a02 -> alan_lu_talk_a_a01
+  77947  frame ines ines -> ines_lu_ines_talk_b_b08
+  77947  frame ALAN alan_lu_talk_a_a01 -> alan_side
+  77947  frame ines ines_lu_ines_talk_b_b08 -> ines_lu_ines_talk_b_b07
+  78078  frame ines ines_lu_ines_talk_b_b07 -> ines_lu_ines_talk_b_b06
+  78078  frame ines ines_lu_ines_talk_b_b06 -> ines_lu_ines_talk_b_b05
+  78226  frame ines ines_lu_ines_talk_b_b05 -> ines_lu_ines_talk_b_b04
+  78226  frame ines ines_lu_ines_talk_b_b04 -> ines_lu_ines_talk_b_b03
+  78361  frame ines ines_lu_ines_talk_b_b03 -> ines_lu_ines_talk_b_a03
+  78361  frame ines ines_lu_ines_talk_b_a03 -> ines_lu_ines_talk_b_a02
+  78482  frame ines ines_lu_ines_talk_b_a02 -> ines_lu_ines_talk_b_a01
+  78482  frame ines ines_lu_ines_talk_b_a01 -> ines_talk
+  78715  frame ines ines_talk -> ines_lu_ines_talk_b_a01
+  78715  frame ines ines_lu_ines_talk_b_a01 -> ines_lu_ines_talk_b_a02
+  78829  frame ines ines_lu_ines_talk_b_a02 -> ines_lu_ines_talk_b_a03
+  78829  frame ines ines_lu_ines_talk_b_a03 -> ines_lu_ines_talk_b_a04
+  78969  frame ines ines_lu_ines_talk_b_a04 -> ines_lu_ines_talk_b_a05
+  78969  frame ines ines_lu_ines_talk_b_a05 -> ines_lu_ines_talk_b_a06
+  79112  frame ines ines_lu_ines_talk_b_a06 -> ines_lu_ines_talk_b_a07
+  79112  frame ines ines_lu_ines_talk_b_a07 -> ines_talk2
+  79992  frame ines ines_talk2 -> ines_talk4
+  80173  frame ALAN alan_side -> alan_lu_talk_c_a01
+  80173  frame ALAN alan_lu_talk_c_a01 -> alan_lu_talk_c_a02
+  80382  frame ALAN alan_lu_talk_c_a02 -> alan_lu_talk_c_a03
+  80382  frame pessoa pessoa_sleep2 -> pessoa_sleep
+  80382  frame ALAN alan_lu_talk_c_a03 -> alan_lu_talk_c_a04
+  80382  (drawn at 15 fps)
+  80569  frame ALAN alan_lu_talk_c_a04 -> alan_lu_talk_c_a05
+  80569  frame ALAN alan_lu_talk_c_a05 -> alan_lu_talk_c_a06
+  80709  frame ALAN alan_lu_talk_c_a06 -> alan_lu_talk_c_a07
+  80709  frame ALAN alan_lu_talk_c_a07 -> alan_idle2
+  81957  frame ines ines_talk4 -> ines_lu_ines_talk_c_a07
+  81957  frame ines ines_lu_ines_talk_c_a07 -> ines_lu_ines_talk_c_a06
+  82102  frame ines ines_lu_ines_talk_c_a06 -> ines_lu_ines_talk_c_a05
+  82102  frame ines ines_lu_ines_talk_c_a05 -> ines_lu_ines_talk_c_a04
+  82242  frame ines ines_lu_ines_talk_c_a04 -> ines_lu_ines_talk_c_a03
+  82242  frame ines ines_lu_ines_talk_c_a03 -> ines_lu_ines_talk_c_a02
+  82372  frame ines ines_lu_ines_talk_c_a02 -> ines_lu_ines_talk_c_a01
+  82372  frame ines ines_lu_ines_talk_c_a01 -> ines_talk
+  82753  frame ines ines_talk -> ines_idle4
+  82994  frame ines ines_idle4 -> ines_front dir e->w
+  83246  frame ines ines_front -> ines_lu_ines_turn_front_a05~
+  83361  frame ines ines_lu_ines_turn_front_a05~ -> ines_walk7_s3
+  83497  frame ines ines_walk7_s3 -> ines_walk7_s4
+  84101  END

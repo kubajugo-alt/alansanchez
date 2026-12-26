@@ -1,0 +1,5 @@
+ 02:58:43 up 15:14,  0 user,  load average: 1.07, 1.49, 1.51
+175 steps, 1172 s
+{"won":true}
+EXIT 0
+ 03:18:16 up 15:34,  0 user,  load average: 1.34, 1.92, 2.08

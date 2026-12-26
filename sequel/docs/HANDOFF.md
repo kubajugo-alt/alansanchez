@@ -2358,3 +2358,36 @@ the Sea, one glimpse only, no line gives it a voice; the Sea is never funny.
    Later the same day, again from Game I (its entry 115): softer light on the figures (`warp.js`, `lights.js`, `actor.js`, `render.js`), no doubled figures without the
    mesh warp, no frame of the last room's painting on entering another (`parallax.js`, `render.js`), a small target that takes the item in hand wins over the player
    (`input.js`), "Visual effects", "Music" and "Voices" say On, Off, Full or Light in the menu (`saves.js`), a song says it can be ended with a click (`speech.js`).
+   Later the same day, again from Game I (its entry 120): whatever takes the item in hand wins over the player standing in front of it, however big it is (`input.js`). Not deployed here.
+   24 December, again from Game I (its entry 123): the last click during a line is kept, busy and skip cursors, the bag shut during scenes and worked by keys (`input.js`, `inventory.js`), "Text: Large" enlarges
+   documents and a page that scrolls says so (`stills.js`, `style.css`), corner buttons and menu on phones (`style.css`), calmer talk poses only where `TALK_CALM` is set (Game II sets it nowhere), a cut instead of a doubled
+   figure on Light (`actor.js`). Checked here: documents at both sizes, 30 smoke scenes and the new game, unit 72/72, validator 0 errors. Not deployed.
+   24 December, again from Game I (its entry 131): a loop's frames hand over inside their own time and wait until the actor has come into the loop
+   (no double figure, no jump back), and an actor's `noShade` (`actor.js`). Checked here: unit 72/72, validator 0 errors. Not deployed.
+   24 December, again from Game I (its entry 140): breath and heads: only the chest and the head move, hands and what they hold stay still, each person in a painting of two has their own breath
+   (`actor.js`, `warp.js`). This game's data is `js/breath.js` (generated: `scripts/breath/run.sh 2 <address>` after sprites are added; 2033 paintings). Checked here: every room, a pair and a run, no errors; smoke lobby,
+   dinner, bar, vasco; unit 72/72, validator 0 errors. Not deployed.
+
+173. **Deployed: the engine syncs of entries 171 and 172** (2026-12-24, the user: "Sure", to deploying it). A clean export of the branch at `58d2c68b`;
+   `play.mjs` on it: won, 132 steps, no errors; smoke prologue, lobby, tue, dinner, bar, vasco. New for the player: only chest and head breathe, clicks during a line
+   are kept, larger text in documents, phone buttons. Netlify `6b2d9f1234302d9d6b084fe4`. Live: all code byte-equal, `/.env` 404, live smoke on three scenes (the prologue failed once, on the first load after the upload, then passed twice). Story, rooms and art unchanged.
+
+174. **Engine sync from Game I: no pale line round the hair** (2026-12-25; Game I's log 149; not deployed). `lightSprite` in `js/engine/lights.js` makes a figure's
+   soft edge solid while the room's light goes on, then gives its softness back. Checked: validator 0 errors, unit 72/72, smoke prologue and dinner.
+
+175. **Engine sync from Game I: poses drawn as runs** (2026-12-25; Game I's log 151; not deployed). `actor.js`: such a pose plays its way out; `input.js`: the story can choose
+   the pose for a reach (`E.reachPose`, only Game I has it). Here one change is seen: facing away, Alan turns round for 0.28 s before he reaches. Checked: validator 0 errors, unit 72/72, smoke dinner.
+
+176. **Engine sync from Game I: close-ups, crossfades, phones** (2026-12-25; Game I's log 153; not deployed). `stills.js`: a close-up waits for its decoded picture; `actor.js`: no
+   double head in a crossfade; `input.js`: a click on the empty corner of a person's box goes to what is behind; `style.css` and `index.html`: title, bag and help text on phones. `speech.js`, `input.js`, `style.css`: short choices in
+   two or three columns, finger-sized on touch; this game's long ones stay one under another.
+   Checked: unit 72/72, smoke prologue.
+
+177. **Engine sync from Game I: the sound of clocks** (2026-12-25; Game I's log 155; not deployed). `audio.js`: the room sound of clocks in Lacerda's shop is now one clock. No room here uses it.
+
+178. **Engine sync from Game I: menu key, saves, touch, offline, local fonts** (2026-12-26; Game I's log 182; not deployed). The fonts are the game's own files (`css/fonts.css`), nothing is asked from Google; M opens the menu;
+   a damaged save falls back on the other one; looking and combining save; double-click on a door goes straight out; a finger's margin round small hotspots; captions move off faces.
+   Checked: unit 72/72, validator 0 errors, smoke of a new game.
+
+179. **Engine sync from Game I: the loading sign, things put down at a cut** (2026-12-26; Game I's log 184; not deployed). Past 2 s of waiting the word "Loading" becomes a larger sign with a turning ring, over a lit room too. A room may have
+   a `backKey()` naming what its `animBack` draws that must show in the same picture (no room here has one yet). Checked: unit 72/72, validator 0 errors, smoke of a new game.

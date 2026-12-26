@@ -1,0 +1,54 @@
+state 171 ze
+   1 ze_post_1 alan_post_1
+   2 ze_post_2 alan_post_2
+   3 ze_post_3 alan_post_3
+   4 ze_post_4 alan_post_4 ze_post_4b
+   5 ze_post_5
+   6 ze_post_6
+   7 ze_post_2 alan_post_2
+   8 ze_post_3 alan_post_3
+   9 ze_post_4 alan_post_4 ze_post_4b
+state 173 npc_fish
+   1 fish_heard_first alan_after_fish fish_heard_ouch fish_remark mender1_shush fish_huff alan_mender1_thanks mender1_nothing
+   2 fish_more_1 alan_fish_more_1 fish_more_1b
+   3 fish_more_2
+   4 fish_more_3
+   5 fish_more_1 alan_fish_more_1 fish_more_1b
+state 173 npc_mender1
+   1 mender1_heard
+   2 mender1_more_1
+   3 mender1_more_2
+   4 mender1_more_1
+state 173 npc_mender2
+   1 mender2_heard
+   2 mender2_more_1 alan_mender2_more
+   3 mender2_more_2
+   4 mender2_more_1 alan_mender2_more
+state 110 npc_phone
+   1 teixeira_again_1 alan_teixeira_again_1
+   2 teixeira_again_2
+   3 teixeira_again_3 alan_teixeira_again_3
+   4 teixeira_again_4
+   5 teixeira_again_5
+   6 teixeira_again_1 alan_teixeira_again_1
+   7 teixeira_again_2
+state 171 ze (Discreet)
+   1 ze_post_2 alan_post_2
+   2 ze_post_5
+   3 ze_post_2 alan_post_2
+   4 ze_post_5
+state 173 npc_fish (Discreet)
+   1 fish_after_first alan_after_fish fish_remark mender1_shush fish_huff alan_mender1_thanks mender1_nothing
+   2 fish_more_3
+   3 fish_more_3
+   4 fish_more_3
+state 173 npc_mender1 (Discreet)
+   1 mender1_after
+   2 mender1_more_1
+   3 mender1_more_1
+state 173 npc_mender2 (Discreet)
+   1 mender2_after
+   2 mender2_more_2
+   3 mender2_more_2
+state 173 celeste (Discreet)
+   1 alan_ask_ze_ok celeste_after_ze alan_after_ze celeste_hint_phone celeste_quay_bye

@@ -16,7 +16,7 @@
   for (const j of JOBS) { P['act_' + j.k + '_a'] = 'vasco_act_' + j.k + '_a'; P['act_' + j.k + '_b'] = has('vasco_act_' + j.k + '_b') ? 'vasco_act_' + j.k + '_b' : 'vasco_act_' + j.k + '_a'; }
 
   const vasco = () => { const a = G.npc('vasco'); return a && a.visible && G.room === S.ROOMS.se_cloister && a._pit ? a : null; };
-  const quiet = () => !G.isBusy && !G.cutscene && !document.querySelector('#dialog.open') && !F().in_pit; // (Alan down there: a scene)
+  const quiet = () => !G.isBusy && !G.cutscene && !document.querySelector('#dialog.open') && !F().in_pit && !S.vascoHeld; // (Alan down there, or climbing in or out: a scene)
   let job = null, phase = 'rest', until = 0, lastJob = null, swapAt = 0, frame = 0;
   const end = a => {
     if (a && a.pose && String(a.pose).startsWith('act_')) a.pose = null;
@@ -25,6 +25,7 @@
   setInterval(() => {
     if (window.FAST || !JOBS.length) return;
     const a = vasco(); if (!a) { job = null; return; }
+    if (S.vascoHeld) { if (job) end(a); return; } // (a scene has him: let go of him, and never stop a walk the scene gave him)
     if (a.set || (a.pose && !String(a.pose).startsWith('act_'))) return;   // a scene has him
     if (!quiet() || a.talking || a.engaged) { if (a.walking && job) a.stop(); if (job) end(a); return; }  // something's happening: he looks up
     const now = performance.now();

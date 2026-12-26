@@ -1,0 +1,86 @@
+== robustness  03:18:23 up 15:34,  0 user,  load average: 1.23, 1.89, 2.06
+  title ready in 0.8 s
+PASS save with unknown item loads  {"room":"shop","inv":["notebook"],"busy":0}
+  title ready in 1.8 s
+PASS throwing load falls back to a new game  {"started":true,"toast":"Your save couldn't be opened: starting a new game","fade":false}
+  title ready in 2.5 s
+  settling...
+PASS throwing leave hook still enters the room  {"goBusy":0,"goRoom":"street","fade":false,"badRoom":"no room nowhere","badBusy":0,"sayErr":"voice boom","sayBusy":0,"toastOn":true,"voiceKey":"1"}
+PASS bad room id leaves busy at rest  {"goBusy":0,"goRoom":"street","fade":false,"badRoom":"no room nowhere","badBusy":0,"sayErr":"voice boom","sayBusy":0,"toastOn":true,"voiceKey":"1"}
+PASS throwing line releases busy  {"goBusy":0,"goRoom":"street","fade":false,"badRoom":"no room nowhere","badBusy":0,"sayErr":"voice boom","sayBusy":0,"toastOn":true,"voiceKey":"1"}
+PASS second toast keeps its own time  {"goBusy":0,"goRoom":"street","fade":false,"badRoom":"no room nowhere","badBusy":0,"sayErr":"voice boom","sayBusy":0,"toastOn":true,"voiceKey":"1"}
+PASS voices off is saved  {"goBusy":0,"goRoom":"street","fade":false,"badRoom":"no room nowhere","badBusy":0,"sayErr":"voice boom","sayBusy":0,"toastOn":true,"voiceKey":"1"}
+  title ready in 2.4 s
+PASS voices off restored
+  title ready in 0.8 s
+  settling...
+PASS Ch II missing tide card -> clocks hint  {"h1":"ines_hint_clocks","h2":"ines_hint_convent","done":true}
+PASS Ch II ends on entering the shop without ch2_ready  {"h1":"ines_hint_clocks","h2":"ines_hint_convent","done":true}
+PASS Ch III hint follows the Chiado  ["ines_hint_lacerda_shop","ines_hint_see_case","ines_hint_order"]
+  title ready in 1.0 s
+PASS GL context loss: fresh contexts built, no errors  {"n0":2,"lost":2,"n1":4,"pactive":true,"wok":true}
+exit 0
+== loading  03:20:02 up 15:36,  0 user,  load average: 5.71, 3.26, 2.54
+(default) @20Mbit/s: title after 3.1 s, 4.4 MB; first room 19.0 s later
+?preload=all @20Mbit/s: title after 78.9 s, 182.1 MB; first room 14.7 s later
+(default): title after 1.1 s, 12.8 MB; first room 12.7 s later
+rooms: 32 entered, problems: none; errors: none; queue {"done":701,"total":2600,"queued":1899,"waited":7154,"held":1040,"budget":1200,"images":537}
+exit 0
+== touch_press  03:23:27 up 15:39,  0 user,  load average: 6.49, 5.32, 3.55
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8098/?scene=quayfish
+Call log:
+[2m  - navigating to "http://localhost:8098/?scene=quayfish", waiting until "load"[22m
+
+    at /tmp/claude-0/s/293010927745/scratchpad/play/export/scripts/tests/touch_press.mjs:10:12 {
+  log: [
+    '  - navigating to "http://localhost:8098/?scene=quayfish", waiting until "load"'
+  ],
+  name: 'Error'
+}
+
+Node.js v22.24.0
+exit 1
+== qol  03:23:28 up 15:39,  0 user,  load average: 6.49, 5.32, 3.55
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8098/
+Call log:
+[2m  - navigating to "http://localhost:8098/", waiting until "load"[22m
+
+    at open (/tmp/claude-0/s/293010927745/scratchpad/play/export/scripts/tests/qol.mjs:14:14)
+    at async file:///tmp/claude-0/s/293010927745/scratchpad/play/export/scripts/tests/qol.mjs:20:16 {
+  log: [
+    '  - navigating to "http://localhost:8098/", waiting until "load"'
+  ],
+  name: 'Error'
+}
+
+Node.js v22.24.0
+exit 1
+== a11y  03:23:28 up 15:39,  0 user,  load average: 6.49, 5.32, 3.55
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8098/
+Call log:
+[2m  - navigating to "http://localhost:8098/", waiting until "load"[22m
+
+    at /tmp/claude-0/s/293010927745/scratchpad/play/export/scripts/tests/a11y.mjs:10:12 {
+  log: [
+    '  - navigating to "http://localhost:8098/", waiting until "load"'
+  ],
+  name: 'Error'
+}
+
+Node.js v22.24.0
+exit 1
+== captions  03:23:29 up 15:39,  0 user,  load average: 6.49, 5.32, 3.55
+PASS captions: 189 places, furthest from the old place 0.06 px, 0 off by more than 1 px; errors: 0 
+exit 0

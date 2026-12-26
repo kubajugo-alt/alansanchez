@@ -1,0 +1,10 @@
+   58.74 s  line ines_pit_ladder
+   62.93 s  line alan_pit_slip
+   64.63 s  sound stone_notch 0.4
+   64.78 s  sound stone_clack 0.12
+   64.91 s  sound stone_clack 0.08
+   65.40 s  sound stone_notch 0.25
+   65.56 s  sound stone_clack 0.1
+   65.96 s  sound ladder_creak 0.5
+   68.24 s  line vasco_close
+   73.26 s  line alan_close

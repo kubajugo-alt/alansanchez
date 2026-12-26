@@ -1,0 +1,21 @@
+celeste_boat                 -25.5 LUFS, start -69.0 dB, end -65.4 dB
+celeste_after_ze             -26.3 LUFS, start -69.5 dB, end -61.5 dB
+narr_ch4_card                -24.9 LUFS, start -71.2 dB, end -71.7 dB
+narr_turned_away             -24.8 LUFS, start -73.7 dB, end -73.4 dB
+narr_look_keyboard_bastos    -25.0 LUFS, start -70.0 dB, end -70.3 dB
+ines_hint_bastos             -18.3 LUFS, start -76.1 dB, end -75.8 dB
+ze_card                      -18.4 LUFS, start -79.1 dB, end -74.9 dB
+ines_hint_free               -21.2 LUFS, start -9.9 dB, end -67.3 dB
+lacerda_velvet               -21.5 LUFS, start -70.6 dB, end -15.1 dB
+lacerda_spared_2             -21.9 LUFS, start -70.4 dB, end -15.3 dB
+
+celeste_boat [celeste] The Maria Fé. Outboard, past the São Pedro and the Andorinha. Mind the gaps; the river likes a joke.
+celeste_after_ze [celeste] He's whistling. On a boat, menino, the very day he found his mother. Whatever you did down there, you did it properly.
+narr_ch4_card [narr] Every family keeps a page it doesn't read. The Sanches family had kept theirs for forty years, stuck shut with salt.
+narr_turned_away [narr] And far, far below, something enormous, which had listened for two hundred and forty years at a door in a cellar, heard it close. It did not look at him. It turned away.
+narr_look_keyboard_bastos [narr] Another: 'Prof. F. Bastos, Graça'.
+ines_hint_bastos [ines] Fernando Bastos, in Graça. Let's go and read his books before somebody else does.
+ze_card [ze] [pause] Six oh one. Two minutes before the turn.
+ines_hint_free [ines] Get me out of these ropes. Tell him you need the light.
+lacerda_velvet [lacerda] I would notice a single hair moved on that velvet, Senhor Sanches.
+lacerda_spared_2 [lacerda] [mild] The last Sineiro, and you never once came asking about bells. So I left you alone. I was grateful.

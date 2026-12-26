@@ -5,10 +5,10 @@
 Work on `master` (it carries everything; no PRs). Two sessions ran side by side on 22 October: the cut-out audit,
 bath, Duarte, sound and NPC work on branch `claude/zen-dijkstra-o7cgsv` (entries 23-48) and the code review, loading,
 line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53); both are merged into master. The
-live site, https://alan-sanchez-drowned-bell.netlify.app, runs master at `afd3b72c` (Netlify `6af51495ae15791d2f9aa5ef`, entry 97;
+live site, https://alan-sanchez-drowned-bell.netlify.app, runs `846bd15d` (Netlify `6b3045c779ffd6522f4c3c09`, entry 189; before that entry 181;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-118; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-189; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -86,6 +86,9 @@ D. The bench man's `npc_bench_wistful` paints him bareheaded (his cap in his han
    rig trial, the 70 frames without face sets): still open as far as I know; ask the user before picking them up.
 
 ### Rules added this session (the full list is "Standing rules" in the archive below; these come on top)
+- **The faces are locked (25 Dec 2026).** `art/review/face_sheets/` holds one approved sheet per character, Alan's
+  first (the user: "lock it", "lock the other faces too, keep it for the future use"). Every picture with one of them
+  is made from their sheet; its README says how. All full-screen paintings share one semi-realistic oil style.
 - **The room paintings (`art/bg/*.jpg`) must not change.** Moving details are drawn over them; moving parts are cut
   with `scripts/swing_cut.py`, which leaves the painting intact (at rest the layers equal it).
 - **Story facts beat ambience:** Ferreira's clocks all stopped at 03:12 (only the tide clock runs), so no second
@@ -2162,6 +2165,648 @@ session lived in the session's scratchpad and are gone; everything that matters 
      a death); `validate.mjs`, `unit.mjs`; `play.mjs` follows the new route and won (162 steps, with the recorder step as corrected in 18f9fcdf).
    - **116 to 118 together:** each branch's own playthrough won (160 and 162 steps); on the merged game every outside door, Bastos's stairs, the gate into the cistern and the
      lines at the start of Chapters II and III were clicked through; smoke passed 43 scenes, `story_hints` clean. No full playthrough of the merged game, by the user's wish.
+119. **Deployed: entries up to 118** (2026-12-23, the user: "Merge, then deploy", "I just want one complete game"). PR kubajugo-alt/alansanchez#34 merged (`3cfe7536`); Game I only, from a clean export; Netlify `6b2c3d92c39f53c4d1f9f27c`.
+   - **Before:** smoke 57 scenes passed on the export of `b20c5288`; story hints clean; validator 0 errors, unit 69/69.
+   - **Live:** the page and the new scripts, voices and paintings match the export byte for byte; a sample of 300 files all answered 200; `/.env`, `/sequel/`, `/docs/qa/` and `/.claude/` 404; two outside doors walked through.
+   - The committed `offline.json` listed ten files more than once (built while git still held the merge's conflicts); rebuilt. The live one, built by Netlify, never had them.
+120. **The right item refused when Alan stood in front of the object** (2026-12-23, found by game-qa on the live build; the user: "make the tweak the game qa found"). Not deployed.
+   - `targetAt` in `js/engine/input.js` (shared; copied to Game II): whoever or whatever takes the item in hand wins over Alan, however big it is, unless he has a use for it himself. Entry 115 had done this for small targets only.
+   - **Checked:** `scripts/tests/items_on_alan.mjs` (new) stands him in front of every object that takes an item, whenever in the story: 20 were refused in the live version (coffee machine, the tide clock, drawer, Bastos's doors, the Se's reserve, the iron gate...), none now.
+
+121. **Full QA of the live version** (2026-12-24, `game-qa`, report only; no game file changed). Live deploy `6b2c3d92c39f53c4d1f9f27c` played from New Game to The End by mouse, about 3 h 50 of play, no blocker, one hint. 51 findings: P0 0, P1 1 (the refused item, fixed in 120), P2 18, P3 29, P4 3. Report, register and evidence: `docs/qa/2026-12-23b_drowned-bell/`. No finding is to be fixed without the user's go-ahead.
+
+122. **Nine points of the user's own play-through, and their 42 new lines** (2026-12-24; words and pictures approved by the user). Not deployed. Point 1 (Zé's cabin floods): entry 124.
+   - **Finale** (`ch5.js`, `core.js`, `se.js`): Lacerda falls on the right, Inês on the left and loses the lantern (`S.throwInes`, `lamp_lost`); out of the water she is wet and drips (`S.drawWet`, `S.drawPuddle`). A retry resets it. In Thursday's scene the standing shirtless moment is gone: after the kiss, the sitting scene.
+   - **Map** (`outside.js`): every pin lands outside its place; only the map leads out of the street side. New outside `ferreira_out` (its clocks at 03:12).
+   - **Duarte** leaves both songs (`lyrics_sheet`, `sino_sheet`; `SAVE_VERSION` 2); Alan and Inês talk over O Sino Afogado (`S.sinoTalk`). Rui at the Carmo's gate (`S.talkRuiGate`) and Tomás about the grate at night (`S.tomasGrate`) say more. The tavern at night: the same table with its chairs upside down, and Duarte's stool (`scripts/tavern_night_furniture.py`).
+   - **Calmer talk**: `window.TALK_CALM` (read by `engine/actor.js`, `faces.js`): a new position every 3 to 5 lines. Rui's walk is 14 frames, forwards.
+   - Inês steps out from behind Alan before they talk at the stool. Her idle life (`ines.js`) stopped any walk a scene asked for within 200 ms; now it only stops its own errands.
+   - **Checked:** each scene in the browser; the later checks under 123. Not checked: old real saves, Alan's turn at Lacerda's door.
+
+123. **Ten fixes from the QA of 23 December** (2026-12-24, asked for by the user). Not deployed. Engine files copied to Game II.
+   - **Clicks during a line** (TDB-002, `engine/input.js`): the last click is kept for up to a second and carried out; the cursor says busy (`c-busy`) or skippable (`c-skip`).
+   - **The bag** (003): shut while a line, scene or painting is up (`staged`), and opens again only when the pointer has been above it.
+   - **The four strokes** (015): once he has struck, the marks take the tongue without picking it from the bag.
+   - **The finale's clock** (014) runs 00:15 to 00:35 (`passages.js`, `RITE`, `S.riteClock`). Lacerda raises his hand 6 s before he gains a stage; Alan stands braced between blows. Inês's hint used to start Lacerda's 25 s again and so could hold him for ever: a line now only pauses it.
+   - **The tank** (011): when a forced dissolve on Light would leave the old painting beside the new one (he is set down more than 6 px away), `drawBody` cuts (`drawnAt`, `posNow`).
+   - **Dawn** (023): one long look at the river for both lines; `still_tr5_receiver` is unused.
+   - **Credits** (036) remove only the autosave. **Keyboard** (018): I, arrows, Enter, L, R, Escape work the bag, and the rite can be played by keys alone. **Text: Large** (017) enlarges documents (songs in more pages, a mark when a page scrolls). **Phones** (016): 44 px buttons apart, the menu in reach in portrait, a note to turn the phone.
+   - **Checked:** new `scripts/tests/input_ui.mjs` passes; bath recorded frame by frame on Light (one figure); rite at real speed (31.5 s to his next step with one hint in between); smoke all pass; story_hints, items_on_alan (0), a11y, robustness, tips, captions, touch_press; lip-sync: every character on stage, Alan's first 170 lines (his others not rerun; the 13 `_deep_` lines are spoken out of sight); unit 72/72 both; validators 0 errors. `qol.mjs` keeps its two old failures. Game II: documents at Medium and Large, smoke (30 scenes and the new game; not every scene was reached in the time). No full playthrough.
+
+124. **Zé's cabin fills (Chapter IV)** (2026-12-24; point 1 of the user's play-through; its pictures and 15 lines approved by the user). Not deployed.
+   - On the way down the hatch slams and black water rises in four steps (`F().cabin_water` 1 to 4, 42 s of free time each, and once for the hammer), held under the bench top: it never drowns them. The ladder is refused until the tile breaks. Hammer and tongue strike on the bench (`TILE_AT`, `BENCH_AT`), Zé at `ZE_AT`, clear of the swing. The break drains the cabin, opens the hatch, shows the quay in fog at 18:25, then both men wet (`S.soak`, `S.dryOff`).
+   - The water is `js/story/water.js`, ported from Game II, with a 2D fallback (`?water=2d`). `S.romanceArt` loads the next scene's pictures ahead (TDB-006); the skies of its two stills are graded live, files untouched. New: 6 sprites, 2 layers, preview `?scene=cabin`. `alan_tile_pocket` is no longer used.
+   - The 15 lines are recorded with mouth cues; `ze_shout` and `ze_brace` have mouths of their own (`scripts/mouth_own.py`).
+   - A loaded save skips a room's `enter`, so the hatch stood open and Zé calm after a reload in mid-flood: `S.cabinRestore`, on the first frame drawn.
+   - **The user's decision on TDB-005:** the love scene with Zé is not optional (it never was). He is also how Alan finds out that he no longer needs fun but love, and Vasco. Lines that say so are drafted, waiting for approval.
+   - **Checked:** played by mouse at normal speed on Full and Discreet from an older save, with a reload in mid-flood; lip-sync 34 of 34 of Zé's lines; smoke (cabin, romance, finale, bath, tr4, new game); unit 72/72; validator 0 errors. Not checked: a real phone; `play.mjs` (its new step not run).
+
+125. **Alan wears a T-shirt, not a shirt** (2026-12-24; user: he has no shirt to button; "focus on sprites at Zé's, especially double sprites"). Not deployed.
+   - Every painting of Alan was looked at. Wrong: `alan_button` (a white shirt with buttons) and Alan's open placket in `pair_kiss` and `pair_brow`. The pose `button` now shows `alan_dress_final` (jacket collar over the T-shirt); `alan_button` is no longer used. The two pairs have the round neck of `pair_unbutton`, painted by `scripts/ze_pair_tee.py` (it needs the originals, in git before this entry), which also removes the white specks at Alan's hair, the pale gap inside Zé's strap and the blue on the tee, and brings Zé's trousers in `pair_unbutton` to the yellow of the other two.
+   - While they dress Zé stands a step further off (`home - 165`).
+   - `still_cop_bed` (Teixeira's pale shirt on the chair) stays as it is: the user's decision.
+   - The words of `ze_rom_3` followed in entry 127.
+   - **Checked:** the scene played at normal speed on Full, every pose photographed; smoke romance and cabin; unit 72/72; validator 0 errors.
+
+126. **The T-shirt pose with the jeans too low is gone** (2026-12-24; user: replace it everywhere). `alan_dress3` is no longer shown; `S.dressKey(3)` (core.js) gives `alan_undress2a` instead (jeans belted, the jacket over the same shoulder as in `alan_dress4`), in all three places that dress him: after Teixeira and after Duarte (`afterwards`, visits.js), Zé's cabin (ch4.js), and the older bath (ch2.js). Not deployed.
+   - **Checked:** photographed after Teixeira and at Zé's; after Duarte it is the same function (`afterwards`), run by smoke; the older bath is no longer reachable. Unit 72/72; validator 0 errors.
+
+127. **What the scene with Zé is for** (2026-12-24; the user approved the eight lines). Not deployed.
+   - Six new lines between the tide-tables joke and "Thursday. I'll tell him Thursday" (`alan_rom_tell`, `ze_rom_tell`, `alan_rom_today`, `ze_rom_trowel`, `alan_rom_vasco`, `ze_rom_other`): Alan hears himself say that it isn't fun he wants, it's Vasco. In Full and in Discreet. "The other thing" is what the narrator takes up in `narr_fun_4`.
+   - Two recorded again: `ze_rom_3` ("Get your jacket on, bookseller": he has no shirt to button) and `narr_rom_choice` (Zé is no longer the first move he ever meant). STORY.md IV.6 follows.
+   - **Checked:** the words by transcription; mouth cues for all; the scene played at normal speed; lip-sync of these lines.
+
+128. **Every spoken line checked, 37 changed** (2026-12-24; user: "check every single line", then approved 37 of the 40 findings). The review is `docs/line_review_2026-12-24.md` (1,610 used lines read in their scenes; 53 unused ones left out). Not deployed.
+   - **Changed:** all of its findings except 10 ("Grandfather's flat"), 14 ("the last one I have") and 19 ("Mãe"), which stay by decision. Mostly wrong times, a missing name or year in a clue (Lacerda's confession, Bastos's rule, the Lacerda priest), and the two tellings of 1955 (Celeste and Tomás now agree). Vasco says on the phone that Thursday is tomorrow.
+   - **New line:** `narr_look_housedoor`, the house door in the street (it repeated the old tiles' line).
+   - **Two small departures from the review's text:** Bastos says "seventeen fifty-five" in words; Alan's last line in the cistern is "Come on. Up. Inês, I want to see it without the fog." (the first take ran "Up, Inês" into one word).
+   - **Sound:** 37 lines recorded with the cast's voices, levelled to -21.5 LUFS. Bastos's keeps the light tape sound. `bastos_tape_4` and `bastos_last_3` were 9 to 10 dB quieter than his other tapes: raised to match, same takes.
+   - **Checked:** every take transcribed against its text (the only differences are how the Portuguese names are spelled); the mouths move on every new line of the cast on stage (`lipsync_live.mjs`, which now takes `IDS=`); smoke street, tavern, cistern, ending, bastostapes, cais pass; unit 72/72; validator 0 errors. No full playthrough.
+
+### 129. The cigarette painting repainted (24 Dec)
+
+`still_cigarettes.jpg` (visits.js, over `narr_key_later`): Alan had a film star's face, a nearly black jacket and a lighter. Repainted on Higgsfield (model `auto`, edit, 2k, four tries, 6 credits) after the user saw a before/after and said yes: his face and hair as in `still_phone`, brown jacket, warm white T-shirt, a match; same street and tiles. The boxes' false lettering was painted out by code. What works for the others: the tool keeps an old face it can see, so blur the figure out of the scene first and give it `still_phone` (cropped to the man) and the sprite as references. Checked: looked at full size beside `still_phone` and the sprite; validator. Not played through.
+
+### 130. Twenty-nine cut-scene paintings redone (2026-12-24)
+
+The rest of `docs/stills_review_2026-12-24.md` after the cigarette picture (129), each looked at and corrected by the user, then put in the game under its old name: tr1_se_fog, tr2_ines, tr3_case, tr4_shop, 1955_a/b/c, amalia_box, tavern_full, city_morning, drawer, abilio_ring, newspaper, maria_tile/list/water/dawn, fado_harbour/cistern/lowering/wave/alfama, store_kiss, ze_kiss, ze_bunk, cop_shelf, cop_bed (`art/stills/`), duarte_bed_kiss, duarte_bed_laugh (`art/review/stills/`). `still_tr5_dawn` was tried and left as it was: the old one has the better light.
+
+- **What the user asked for**: one realistic oil style with the game's own faces (Alan stubble only, Duarte and Zé moustached, Teixeira clean-shaven; nobody cartoonish); deep shadow and lamplight kept; Alan's bed as it stands in his room; Zé's scene in the evening, so a dim blue-grey hatch; the second Zé picture is the two of them afterwards, Zé smoking; the second Duarte picture is him playing the guitar in bed; Teixeira's shirt whole and open at the bookcase; Teixeira cuffed to the headboard, helpless, hunting for the key that is in the band of his own cap (`alan_key_1`) while Alan, seen from behind down to the waist, watches.
+- **Code**: the fog drawn over the old hatches (`skyOver`, ch4.js) is gone, the new pictures have it painted in; camera moves re-aimed for ze_kiss, ze_bunk, cop_shelf, cop_bed, duarte_bed_laugh (visits.js, ch4.js) and maria_dawn (coldopen.js: the tile is on the pillow now, so its caption is back at the bottom).
+- **Checked**: every painting photographed in the running game at the start and the end of its camera move; validator, unit tests, smokes of the scenes that show them. Not deployed.
+
+### 131. The washhouse bath rebuilt as continuous movements; Celeste's flicker (2026-12-24)
+
+The user approved the new scene from a video, and calls it the benchmark for every scene that combines several sprites.
+
+- **How it works.** `S.bathNew` (`js/story/ch2.js`) plays runs of frames (`S.BATH_RUNS`, `js/story/bathruns.js`): jacket, tee, boots,
+  jeans, the walk in his trunks (`alan_bn_tw*`), rise, bathe (loops), haul, down, shorts (with the towel let down), dress, coat,
+  settle. Each run begins on the picture the last one ended on, at one scale (540), cut frame to frame (`cut`), never dissolved.
+  Sounds and props hang on frame numbers. His clothes are painted into the runs; while he is away they are props
+  (`S.drawBathThings`). Each run is loaded just ahead (`need`), and the poses are taken off him afterwards.
+- **The method, for the next scene.** Film one movement at a time between approved paintings; key out; line up on his feet;
+  then correct every frame against the approved paintings: build (shoulders and body drawn in 3 to 6%), skin (shading, colour
+  variation and brush grain measured from ten paintings), leather colour. Where a take didn't match (the throw), the approved
+  paintings are used, with the movement done in code. Then film the game itself and compare every frame with its neighbour.
+- **Engine** (`actor.js`, synced to Game II): a loop's frames hand over inside half a frame, and the loop waits on its first frame
+  until the actor has come into it. Before, every 0.11 s frame got a 0.2 s dissolve: Celeste's wringing always showed two of
+  her, and on her way back to it she jumped to folded arms again and again. New `noShade` on an actor: no shade from furniture
+  they are walking round (his legs looked see-through beside the tank).
+- The first throw's code (`S.throwBoxers`) is gone. The preview `?scene=bath` starts him where he undresses (770, 650).
+- **Checked:** the whole scene filmed frame by frame; Celeste's flicker measure from +0.60 to below 0; validator 0 errors; unit 72/72 in both
+  games; smoke `bath laundry celeste outlav`; in real time on a phone's memory budget (300 MB): no picture late, no errors,
+  the most held 430 MB.
+
+### 132. The morning-after dressing as continuous movements; Zé's undressing (2026-12-24)
+
+First of the 19 scenes measured against the bath (131). The user approved it from a video.
+
+- **Alan** dresses the same way everywhere now: `S.dressing(side)` (`js/story/dressing.js`) gives `stand, jeans, tee, teeOn, jacket, done`
+  from the bath's runs, with 27 frames of him coming up from the floor with each garment (`alan_bt_up_t/s/j*`). Used after Teixeira and
+  Duarte (`visits.js`) and in Zé's cabin (`ch4.js`).
+- **Zé**: `S.zeRun(ze, 'un' | 'dr')` (`ch4.js`) plays `S.ZE_RUNS` (`js/story/zeruns.js`, generated): 84 frames off (braces down, bib folded,
+  sweater over the head, let fall, arms crossed) and 78 on, at 17 a second, sounds on frame numbers. The straps hang and his torso is
+  bare (`ze_bare`), as the user asked. The sweater he drops (`ze_heap.webp`, painted for the cabin's lamplight) is drawn by the
+  cabin from `S.zeHeap` until the night is over. In the morning he talks as `ze_dr00`, the sweater in his hand; he dresses beside Alan.
+- **The method.** Approved key pictures as start, middle and end references to an image-to-video model (one 8 s take, 192 frames, plain green
+  ground); key; one affine fit on the first and last picture; colour graded to `ze` and `ze_bare`; every second frame; the first and last
+  six frames melt into the standing sprites. A close-up of the face as reference makes the take zoom in; a reference with a grin or
+  without the moustache passes that on. "Eyes to the right" kept him looking at Alan.
+- **Checked:** both parts filmed frame by frame in the game with their voices, no jump between frames and no page errors; the heap keeps its
+  colour from the fall on; validator 0 errors; unit 72/72 in both games; smoke `copbed visitcop visitguitar romance`. Not measured on a phone's memory
+  budget. Not deployed.
+
+### 133. Mouths of the five new dressing pictures (2026-12-24)
+
+Found on the way to the deploy, in the pictures entry 132 brought: `ze_bare` and `ze_dr00` had mouth patches cut from the old painting, so a
+blue collar and a yellow strap showed round his chin while he spoke bare-chested; `alan_bt_up_t8/j8/s8` lost the chin at D. New patches parted from
+each picture's own lips (`js/faces.js`, `art/faces/`); no G and H for the three of Alan (the engine falls back, as for the rest of the cast).
+Checked enlarged in every shape, before and after. The same repair for the rest of the cast is waiting for the user's look.
+
+### 134. **Deployed: entries up to 133** (2026-12-24, the user: "Deploy")
+
+Game I only, from branch `claude/awesome-knuth-u7vrhe` at `937fd1c5` (holds all of master; PR kubajugo-alt/alansanchez#35 not merged yet), from a
+clean export. Netlify `6b2d73031d290368da71f684` (the first upload got a 500 from Netlify; a fresh one went through). Before: all 61
+scenes of the smoke test passed on the export of `97bbd3dd`, and `romance visitcop visitguitar bath` again on the final one. Live: page 200,
+`/.env` 404, offline.json, index.html and 13 changed files byte-identical; live smoke `romance bath visitcop`. Not in it: the repaired talking faces for the
+rest of the cast, and the embrace in Zé's cabin (in work).
+
+### 135. The talking faces, every speaker (2026-12-24)
+
+The user: every mouth in every pose checked in fine detail, three independent reviewers, then the changes made. Shown before and after, approved ("Yeah").
+
+- **What was wrong.** Mouth patches cut from another drawing of the same person: wrong angle or size, a second lip line, chins stretched or
+  doubled, collars torn away, moustaches on people without one, a shout for a plain "ah".
+- **What is new.** 935 of 1,260 sets in `js/faces.js` with their patches in `art/faces/` (boxes changed too: the two go together). Each mouth is made
+  by parting the painting's own lips and moving its own jaw, so skin, light and angle are the painting's; teeth a dim upper strip, tongue
+  and dark the rest; round shapes softened. Alan's 211 approved in-between poses (`alan_lu_*`, put in by `S.loadApproved`) are among them.
+- **Four pictures painted in mid-shout** (`ze_shout`, `npc_fish_b`, `celeste_shout`, `ines_tied_shout`) now have a painted closed mouth to talk from.
+- 28 patches no set lists any more are deleted. The patches weigh 76 MB, before 165 MB.
+- **Known, small:** a soft shadow under the chin in `alan_lu_wobble_a04`-`a09`; the wide shape is a big step in Alan's washing and swimming
+  poses (nothing is said there); `vasco_lu_vasco_clapper_lift_run_a06`, `_a09` keep still behind the bell.
+- **Checked:** three reviewers' findings worked through; every set enlarged on sheets; `lipsync_live` 107 of 107 lines; validator 0 errors;
+  unit 72/72 in both games; the smoke walk of all 61 scenes passed. Not deployed.
+
+### 136. Inês's eye-roll has eyes (2026-12-24)
+
+- The user: the rolled eyes "look creepy", keep the sprite, add the pupils, just looking up. `art/sprites/ines_eyeroll.webp` and
+  its three talking heads `ines_lu_ines_eyeroll_a06/a07/a08` were painted with blank whites. Dark brown irises now sit tucked
+  under the upper lids, looking up and away, the whites shaded under the lid; the lids, brows and mouth are as they were.
+- The mouth and blink patches of the four (`art/faces/ines_eyeroll_*`, `ines_lu_ines_eyeroll_a06-08_*`) got the same eyes, so
+  they don't go blank while she speaks. Game II has no such sprite.
+- Checked: before and after side by side, enlarged; her lines spoken live (`lipsync_live`), the shop's smoke scenes, validator, unit. Not deployed.
+
+### 137. The embrace in Zé's cabin, one movement (2026-12-24, the user: "Yas" to the film)
+
+- No. 2 on the list of scenes to bring up to the bath scene. Was: three paintings (`pair_unbutton`, `pair_kiss`, `pair_brow`)
+  one after another, Zé 7% smaller in them than standing, a brace back on his shoulder.
+- Now 120 frames `art/sprites/ze_em000-119.webp`, about 8 s at 17 a second, both men in each: he uncrosses his arms, draws Alan in, the kiss,
+  his hand to Alan's neck, forehead to forehead. Cut from one take made from `ze_bare` and `alan_side`; its second half came as a
+  close-up and is set back, at its size, on the standing legs. Colours matched to the two sprites; the first six frames melt
+  from the standing sprites into the take.
+- `js/story/embrace.js` (generated: frame list, sounds by frame, `S.ZE_RUNS.dist`, sizes), played by `S.zeRun(ze, 'em')` in
+  `S.romance` (`js/story/ch4.js`) on Zé's place and scale; Alan's own figure goes once he is in the frames and is back after the bunk.
+  Fetched while they talk before it. Skipped in Discreet, as before. The three pair paintings stay in the folder, unused here.
+- Decoded size about 129 MB while it plays; not measured on a phone.
+- Checked: filmed in the game with voices and sounds and looked at frame by frame at the start; smoke, validator, unit. Not deployed.
+
+### 138. The sound effects, reviewed and improved (2026-12-24, the user: "install the sounds")
+
+All 296 files of `audio/sfx/` measured (onset, level, bandwidth, clipping, loop joins) and read against every `sfx()` call. 237 left alone; 39 repaired (same recording: trim, level, EQ, loop join);
+20 replaced by new recordings (ElevenLabs sound effects, about 560 credits); 39 further takes (`_2`, `_3`, `_4`) for sounds that repeat; 17 sounds that had no recording: 115 files, 7.6 MB. The worst before: `ui_click`,
+`relay_click`, `corridor_steps`, the `cloth_*` and `sardine_catch` all but silent; `tavern_laugh` a glass; `cuckoo_clock` without a cuckoo; the ticking loops stumbling at the join; locked doors, the shop bell, Alan
+landing on the bed with nothing. Code: 13 lines in `ch2.js`, `ch5.js`, `se.js`, `visits.js` (`sheet_slap` was doing duty for shirts and jackets; new names `water_scoop`, `water_lick`, `bed_land`).
+Story sounds: `drip_hangup` keeps its drips and their spacing, 1.55 s less silence before them; `clock_chime` is one stroke; Ferreira's clocks untouched. No shared engine file changed. Judged by measurement, not by ear
+(the user had the before/after page). The sequel has 59 of the old files as its own copies: not touched.
+Checked: validator, unit tests, smoke on the scenes that use them.
+
+### 139. Duarte's flat: one continuous movement, Alan lands on the room's own bed (2026-12-24, the user: "Please do")
+
+`S.visitGuitar`, third of the list after the bath (131). Eight runs of frames, both men in each (`pair_dr1`..`pair_dr8`, 17 a second, 666 frames, about 40 MB), take the place of the still pairs' fades: the book,
+the arm, the kiss, the jackets, the shirts, the push, the fall, the lean. The user's directions: Alan is pushed, falls and lies on the bed, which is the painting's, not the sprite's; no kneeling; Duarte leans
+towards him for the instrument line; a new painting after it.
+- `js/story/duarteruns.js` (`S.DUARTE_RUNS`, generated) and `S.duarteRun(k, to)` in `visits.js`. Where they stand is worked out backwards from where Alan lands (`BED`): the hips travel about 300 px, he meets the
+  mattress sitting and tips back, so nobody slides. `upstairs(who, at, vx, vy)` now takes the visitor's spot too: that is what sets the place.
+- The bedpost stands in front of him, `duarte_bed_shade` lies on the blanket under him, shed clothes stay on the floor (`duarte_heap_2/4/5`).
+- The lean is not from a film: a filmed deep bend pushed his head out like a turtle's (the user, twice). It is his own upright painting bent 17 degrees along the torso with 3 more in the head, neck and shoulders as painted.
+- `guitar_room_9` is lip-synced on `pair_dr8_end` (`FACES['pair_dr8_end__guitar']`). `still_duarte_bed_kiss` repainted: his hand on Alan's stomach, both laughing.
+- Not measured: memory on a phone.
+- Checked: the scene filmed from start to end and looked at, no errors; smoke, validator, unit. Not deployed.
+
+### 140. Breath and heads: only the chest and the head move (2026-12-24, the user: "Please do"; both games)
+
+After Matt Long's figures. `motion()` in `js/engine/actor.js` rewritten: per person a chest oval that swells and a head that turns on its own neck, hands and what they hold kept still; `js/warp.js` a finer mesh for small chests.
+`js/breath.js` (generated, one per game; 3967 paintings here) says where each head, neck, chest and held thing is; in paintings of two each has a breath of their own. Head travel, thousandths of the height: Alan standing 17.5 to 6.7,
+Duarte playing 65 to 13, his guitar 15.5 to 0; chest in a pair 0 to 11.
+- **After adding or redrawing sprites**: `scripts/breath/run.sh 1 <address>` (2 for Game II), about six minutes. A painting it does not know moves at half strength, a pair not at all.
+- Left: kissing faces are held still; a guitar still shifts a little between its painted frames; a bare-chested man on the floor moves almost only his head; with Light effects or on a slow device figures stand still.
+- Checked: every room of both games and a walk, a pair and a run in each, no errors; 24 lines of lip-sync; 11 smoke scenes with 139 in; validators, unit (both games). Not tried on a phone. Not deployed.
+
+### 141. Deployed: entries 135-140 (2026-12-24, the user: "Ok then I like the game to go live")
+
+Game I from a clean export of `66ed675c`, on the user's word. Netlify `6b2d939dd90242414e68b97d`. Before, on the export: six smoke scenes, lip-sync on 62 lines (0 bad). After: `offline.json`, all code and 100-odd
+pictures and sounds byte-identical, `.env` 404, live smoke on three scenes. Not in it: the moving details (`life.js`), not yet shown to the user. Game II not deployed. No full playthrough.
+
+### 142. Small life in the rooms: water, fog, gulls, pigeons, with their sounds (2026-12-24, the user: "Looks good, do these have sound effects?")
+
+`js/story/life.js` (new) and `art/life/`; the paintings and the engine are untouched. The painted water moves inside hand-traced masks (quay, boat, washhouse with its running tap, map), fog lies behind things by the depth
+maps in twelve rooms, painted gulls glide in place of the pen strokes, the two on the quay and two pigeons in the tower are alive, pigeons peck in five squares by day and go up when Alan comes near. `?life=0` turns it all off.
+Light effects keep the birds and drop the rest; calm motion stops what crosses the picture. No gull lands (`mender1_talk_1`). Cistern, tank, fountain, clocks and bells untouched.
+- Sounds: the rooms' ambience already had the tap, water, gulls and pigeons at random. New: `hear()` plays the same recordings from the bird one sees: `pigeon_wings` as each goes up, `pigeons` now and then as one looks
+  about (not within 22 s), `gulls` on about 70 % of passes. None but the wings while somebody talks. No new file.
+- Heaviest to draw: the quay and the boat (about 3 ms a frame here, in software); if a phone finds them slow take their two lines out of `FOG`. Not tried on a phone.
+- Checked: every room filmed before and after; the three sounds seen to fire at the bird's place; six smoke scenes, unit, validator. Not deployed.
+
+### 143. Birds behind what stands in front of them (2026-12-24, the user: "Work on occlusions, the birds should be flying behind some objects nearby")
+
+`life.js`. Each painting with birds has the outline of its open sky (`art/life/sky_<painting>.webp`, 13 of them, cut from the painting by colour and depth, church fronts, the pine, the other boat and the phone closed by hand);
+a bird shows through that only: it goes behind the quay's clock, lamps and masts, the boat's ropes, trees, roofs, laundry, columns, the shop's window bars. They are drawn inside the painting (`animBack`), so the parallax carries
+them with it; what a room draws in its `anim` (quay, boat, Carmo, shop) is kept a frame and laid there (`LATER`). The night's bats at the Carmo too. Pigeons going up pass behind whatever the depth map says is nearer than the
+spot they rose from. The bird that crossed the bell loft in front of the bells is gone. The quay's fog no longer half covers the middle boat, and drifts over the far masts (`art/life/f_cais.png`) instead of leaving a dark slot round each.
+A new painting with birds needs its own outline and a line in `SKY`; without them its birds are drawn over everything, as before.
+- Checked: twelve rooms photographed with the sky filled with birds, thin masts and ropes enlarged; smoke, unit, validator.
+
+### 144. Deployed: entries 142 and 143; the QA agent briefed on every change since its last run (2026-12-24, the user: "once done deploy everything and after that run the qa agent")
+
+Game I from a clean export (commit of entry 143). Netlify `6b2d998077941a62dbf76239`. Before, on the export: nine smoke scenes. After: 187 files byte-identical (all code, `art/life/`, a sample of sprites and sounds), `.env` 404,
+live smoke on three scenes. Game II not deployed.
+`docs/qa/changes_drowned-bell.md` (new): nineteen rows for entries 120-143, regression risks, the user's decisions; the agent reads it only after its blind phase and gives each row a verdict (`.claude/agents/game-qa.md`,
+`docs/qa/README.md`). **Whoever changes the game adds a row; it is emptied after a full run.** Full run started on this build, report only.
+
+### 145. The user's first batch of 39 amendments: the code part (2026-12-24/25; NOT deployed, waits for the user)
+
+The list with a status for each point: `docs/amendments_2026-12-24.md`. New and changed words, the short buttons and the
+tide clock proposal (37/38): `docs/amendments_lines_2026-12-24.md` (nothing recorded yet). By point:
+
+- **5** `ch1.js` COP_WALK: Alan passes in front of Teixeira. **7** `life.js` `way()`: each pigeon picks a heading that takes
+  it out by the frame's edge. **11** `ines.js`: she reads the paper from [1026, 655], her finger on the print.
+- **13** `fx.js` motes: soft specks that drift and fade in and out (shared engine, synced). **14** six exhibits before Vasco.
+- **16** the pit: Look first. **17** `se.js` pitStage eases; `h` of 16 Vasco frames in `js/sprites.js` set to his standing
+  height. Left: `pair_vasco_lanyard` draws Alan ~48 px low. **18** `core.js` lineTo: Alan's pit lines go to Vasco.
+- **19** Ines catches at 40% of the flight. **21** everyone uses the cloister arch, smaller with distance (`far` in `doors.js`).
+  **22** she walks in on `narr_key_back`. **23/25** `S.readRegisterPages()`: the register read in the shop, set in Fell type.
+- **20** `S.LABELS` in `core.js`: 88 short buttons; the line is still said whole. `play.mjs` finds a button by its line.
+- **24** the tram keeps to the front rail and only passes when Alan is behind the rails. **28** Amalia first, then the paintings.
+- **26** Duarte's own mouths for `pair_guitar_lesson` (`__guitar`, made from the painted face, no redrawing).
+- **30/31** the second click on Celeste wrings the sheet; she is one size alone and in the pair (0.93).
+- **33** new sound `bath_plunge` (-18 LUFS, a short deep plunge) for the washhouse jump in place of the two-second hiss.
+- **34/35** Teixeira's visit and the key talk: level with each other; `speech.js` `stillUp()`: the first line after a painting
+  is spoken by the figure, with lips (shared engine, synced). **32** `docs/CHARACTERS.md`: his mother is Lorraine (Novel IV).
+
+Checked: films of each scene, validator 0 errors, unit 72/72 in both games, smoke street, celeste, sepit, guitar.
+A full playthrough was still running when this was written.
+
+### 146. The clothes on the cabin floor (2026-12-25, not deployed)
+
+The user's new comic beat in Zé's cabin: one painting of the two men's clothes on the boards while we hear Zé thank Alan for
+saving his life with a spanking. `S.romance` (`ch4.js`), between the kiss and the bunk; Discreet skips it with the rest.
+- New painting `art/stills/still_ze_clothes.jpg` (Canva, from the bunk painting and the sprites' clothes; jacket and T-shirt
+  hang off the bunk, as in the next painting). 16 lines `ze_slap_*`, `alan_slap_*`, two of them the user's own words.
+- Hard slaps, no laughing (the user's note): five different sounds `cabin_smack_a` to `_e` (a recorded crack with a palm and a
+  light thud laid under it, `rate` fixed) and Alan's cries `v_alan_ow`, `v_alan_ouch`, `v_alan_howl`.
+- Checked: the words by speech recognition, validator 0 errors, unit 72/72, the scene recorded in real time with its sound.
+
+### 147. The clothes scene: a painting for every slap, and slaps that sound like slaps (2026-12-25, not deployed)
+
+At the user's word ("start with the clothes on the floor, then follow to other paintings"; "change exactly at each slap").
+- Five cutaways, painted in Canva from the cabin, boat and quay paintings and the two women's sprites:
+  `still_ze_cut_lantern`, `_table`, `_rings`, `_women`, `_gulls` (seagulls at the user's word, all in the air: the mender says they
+  won't land). `slap()` in `S.romance` cuts to the next one in the same frame as its sound (`stillTo`, `rate: 1000`: no dissolve).
+- The slaps "sound more like punches": half their energy was a thud under 200 Hz. Rebuilt without it: high-passed at 330 Hz,
+  the crack at 1-3 kHz, edge of the hand, palm and fingers a few milliseconds apart. Same files `cabin_smack_a` to `_e`.
+- After each slap, the sound of what we see (user's word): `cabin_cut_lantern`, `_tins`, `_boat`, `_gulls` (sound effects) and
+  `_women` (Rosa's gasp and Celeste's chuckle, in their own voices).
+- Checked: validator 0 errors, unit 72/72, the scene recorded in real time and every cut measured against its sound.
+
+### 148. The quay heard everything (2026-12-25; user's words approved; not deployed)
+- Eight new lines (`celeste_heard_hello/_laugh/_ze`, `fish_heard`, `fish_heard_first`, `fish_heard_ouch`, `mender1_heard`, `mender2_heard`),
+  recorded in the speakers' own voices, with mouth cues. The old lines stay for Discreet, where the cabin scene is skipped.
+- `S.romance` sets the flag `quay_heard` when the clothes are on the floor; the quay's talks in `ch4.js` choose by it.
+  A save made after the old scene has no such flag and keeps the old lines. Preview `?scene=quayfish` has it set.
+- Checked: validator 0 errors, unit 72/72, every talk on the quay played in both modes in the right order, the cabin scene played in both
+  (flag set only in the full one), smoke romance and quayfish, the mouths move on all eight, takes transcribed.
+
+### 149. Clean edges, right views through the doors, electric kettle, painted props, stairs to scale (2026-12-25; user's yes; not deployed)
+- Edges (amendments 1, 2, 3, 10): 1277 sprites, 5930 face patches, 26 inventory pictures and `layers/ines_lamp` cleaned of left-over white;
+  Inês keeps her teeth when she speaks laughing. The pale line round the hair was the light: `lightSprite` (`js/engine/lights.js`, shared,
+  synced to Game II) now makes the soft edge solid while the light goes on.
+- Doors (6): 19 views through the doors repainted or re-cut to what is really behind; by night too for shop and tavern; the tavern's open door by day.
+  Kept: Dona Ofélia's, and Carmo at midnight, whose green light is the bell's (STORY.md). The museum's arch shows the fog in Chapters I to IV.
+- Kettle (12): one electric kettle with base and lead (`shop_kettle`, `_base`, `_dry`), in Inês's hands too; `narr_look_kettle_dry` re-recorded.
+- Matches, glass, the two song sheets painted (27). The Graça hall is the new painting `bastos_stair_b` (`bastos_stair.jpg` untouched), with walk area,
+  climb, rail and hotspots moved to it; people on the landing grow properly (39).
+- Left: about 17 laughing or shouting poses with a dim row of teeth; still drawn by code: the wrung sheet, the loose mooring rope.
+- `scripts/door_views.py` and `outside_layers.py` would overwrite the new views: don't run them again without changing them.
+- Checked: full playthrough on the edges, doors and props `{"won":true}` (196 steps); validator 0 errors, unit 72/72 in both games; smoke finale, police, visitguitar, and Game II prologue and dinner, all pass; nine rooms photographed.
+
+### 150. The map: every place stays open until the quay (2026-12-25; the user's rule; not deployed)
+- The rule: a place Alan has unlocked stays on the map, finished or not, until he comes to the quay in Chapter IV (`cais_entered`). From then it is evening and there is one way: quay, boat, shop and tavern, Carmo. `S.dayOpen` in `js/story/core.js`, used by every pin; `S.ferreiraDone` is gone. Before, the Judiciária closed after Chapter II, the workshop when finished, the Carmo, Lacerda's and Bastos's after Chapter III.
+- Late visits, no new lines: in Chapter IV Rui is not at his desk (Inês is ringing him, `ines_kettle`), Inês is not in Bastos's building (she is in the shop), the stairs in Graça keep their later light; Lacerda's door is shut once Alan has the tongue (`alan_lacdoor_shut`, already there).
+- `docs/STORY.md`: the map rule. New test `scripts/tests/map_rule.mjs <url>` (about 20 seconds): the pins at each step, every place opened in Chapter IV.
+- Checked: `map_rule.mjs` all pass; Bastos's building walked alone in Chapter IV, in and out, no errors; validator 0 errors, unit 72/72, smoke finale and police pass; full playthrough with the rule: won, 196 steps, 1429 s.
+
+### 151. Teixeira's walk, Inês's dusting, Alan's hands (2026-12-25; amendments 36, 4 and 8; user's yes; not deployed)
+- **Teixeira's walk:** 20 paintings (`cop_walk8_00..19`) made from his own standing figure: shoulders 174 px against 103 in the old walk (192 standing, at 720 high).
+- **Inês's dusting:** 192 paintings (`ines_dust_*`, `ines_dustend_*`), one movement at 15 a second: duster out, uneven strokes, a look at it, away again. Called away, she stands at once. She steps aside when Alan comes to the desk she is working at (`js/story/ines.js`).
+- **Alan's hands:** four new poses, `stoop`, `table`, `push`, `up`, beside the old `reach` and `pickup`. Which one is chosen by the height of the thing against his own, with a short list by name: `js/story/moves.js` (new), asked by `E.reachPose` from `js/engine/input.js`. His mouth in the new poses was laid back to his usual slight smile (tracked from each run's first painting), so no new expression.
+- Standing places moved so that the hand lands on the thing: magnifying glass, sugar tin, evidence bag, newspaper, bottom drawer, key board, tide clock, bell-plate, Bastos's case, matches (he used to lean into Amália) and the empty glass.
+- Shared engine: `actor.js` (a pose drawn as a run plays its way out), `input.js`. Game II has no `reachPose`: as before, except that its Alan turns round for 0.28 s before reaching from facing away.
+- A pose drawn as a run starts only when all its paintings are in (`reach` in `input.js`; `E.reachWarm` fetches them at the first click; the dusting likewise, `S.dustReady`). Before that the first reach showed him standing for a moment, half way through.
+- `js/breath.js`: the 288 new paintings added; the entries of the older ones kept as approved (a full rebuild moves about 1,200 of them slightly, some more).
+- Checked: validator 0 errors, unit 72/72 in both games; smoke prologue and visitcop, Game II prologue and dinner, `map_rule.mjs`: all pass; 40 things in 19 rooms photographed with his hand at them; real clicks in the shop with Effects on Light, every painting of the reach in order, none missing. Not measured on a phone.
+
+### 152. Zé's scene: tempted on the boat, sorry on the quay (25 December 2026, not live)
+
+- Asked for: near Zé, Alan says nothing of Vasco or of having someone; he is tempted and not convinced. A joke about being sore while he dresses ("Yes, Captain." stays). Zé only offers to show him again what a real man of the sea can do. Off the boat Alan thinks of Vasco and is sorry.
+- Eight new lines, words approved before recording: `alan_rom_tempted`, `ze_rom_ladder`, `narr_rom_ladder`, `alan_rom_sore`, `ze_rom_bench` (these two not in Discreet), `ze_river_sea`, `alan_quay_vasco`, `alan_quay_sanches`. Nine old ones removed with their recordings and cues.
+- `S.quayGuilt` and `S.quayBack` (`js/story/ch4.js`): once, on the quay after the boat, before Celeste teases him. He lands facing the river (`entries.boat` is a getter), and turns when Celeste speaks. Preview `?scene=quayafter`.
+- Checked: both scenes filmed at normal speed with sound, no errors; from the cabin to the quay in Full and Discreet, he faces the river, then turns; smoke romance pass; validator 0 errors. A full playthrough with logs 151 and 152 was won (196 steps, 1233 s).
+- Open: Celeste's and Rosa's quay lines still count "five" (new words with the user).
+
+### 153. New words, the clock that opens the bench, ten fixes, the shirt and the collar (25 December 2026)
+
+- **Words** (amendments 9, 14, 15, 29, 32; approved, 33 takes recorded with mouth cues): the opening says more of Grandfather and of why both are afraid
+  for Alan; in the museum Inês says aloud that the fourth name is Sanches before she wants the Sé; four funnier answers from Vasco; the drawer that "won't
+  open"; his mother is Lorraine, as in Book IV; Celeste and the fish-seller no longer count. Vasco's flirts come one at a time (`se.js`), none twice.
+- **The tide clock opens Ferreira's bench** (37, 38; `js/story/ch2.js`): the front is carved wood (`ferreira_waves`); winding the tide clock slides a strip aside
+  (`ferreira_waves_open`, `ferreira_lock`) and shows the four-wheel lock, 0312, unchanged (the user: keep the code lock). The tide table from the drawer on
+  the notebook gives the turnings. Rui's newspaper is only to look at; the item is gone (old saves drop it).
+- **Ten fixes** (QA and the user's report): close-ups wait for their decoded picture and stay until closed (`stills.js`); no two Alans in a crossfade when the head
+  moves (`headGap`, `actor.js`); on phones the tip, the bag (48 px, in rows), the title and its help text; drawn gold arrows, the cipher wheel in carved stone
+  (`scripts/cipher_wheel.py`), it turns by dragging too; Inês without her book in the cistern once untied (`freed`); a click on the empty corner of a person's box goes to
+  what is behind (`input.js`); Inês never in Alan's way at Bastos's door, and she moves on when hidden behind him; names on the bell drawn behind people; pigeons under the tram.
+- **Choices in columns** (the user): short choices stand in two or three columns, by the longest of them (`--ch`, `speech.js`; `#dialog` in `style.css`), long ones
+  one under another; on touch at least 40 px high (they were 11 to 20), never fewer than two columns when short. Arrow keys move by row and column. Vasco's four exchanges in the pit show Alan's full
+  words again, since the wrong tone costs a turn there (the user); three vague labels made plainer (`S.LABELS`).
+- **`pair_vasco_lanyard` is gone** (17). My warp of it pinched Alan's forearm (the user: redraw it). Two new paintings (Canva, from the height-corrected
+  figures): `pair_vasco_shirt`, his hands on the fourth button (`S.fixShirt`), and `pair_vasco_collar`, his near hand at the collar (after the key comes back). Equal heights,
+  the key on its cord. Vasco's shirt and the mud on his trousers brought to his other paintings. Mouths: Vasco's and Alan's carried (`mouth_carry.py`), the beard's tone
+  matched; for Alan's bowed head in `shirt` a sheet of its own. `js/breath.js`: only these two entries added.
+- Checked: validator 0 errors, unit 72/72 in both games, `map_rule.mjs`, `input_ui.mjs`, `tips.mjs`, `touch_press.mjs`; the bench, the wheel, the bag and the title photographed on desktop
+  and phone, both new pit pictures in the room; the full playthrough on the release is in entry 154.
+
+### 154. Deployed: Game I with entries 142 to 153 (2026-12-25, the user's ask)
+
+Live since 2026-12-25: Netlify deploy `6b2e3356f9228cc4176deb28` (before it `6b2d998077941a62dbf76239`), from a clean export of `ec085713`, offline version `d1dafe19e3`.
+Everything marked "not deployed" in entries 145 to 153 is live with it.
+- **Before**: the full playthrough on the export, 196 steps to the ending; smoke police, outferreira, sepitgame; validator 0 errors, unit 72/72 (both games).
+- **Two tests were out of date, not the game**: `input_ui.mjs` still opened the newspaper; `qol.mjs`'s chapter two save lacked the visit to Bastos (`bastos_done`), which the end of the
+  chapter needs. Both corrected. `qol`'s "double-click goes straight through an exit" still fails its time limit (5.1 s against 6.8 s): the walk is hurried, the door's opening is not. Open.
+  `input_ui`'s "documents: Large is 1.25 times Medium" failed once under load; measured by itself all 27 pages pass.
+- **Live**: 326 files compared (all code, a sample of art and sound, every new picture), none different; `/.env` 404; live smoke intro, police and sepitgame pass.
+- Game II: engine synced in the repository, not deployed.
+- **Under way in worktrees, not in the game** (each needs the user's yes): Vasco's and Teixeira's scenes made continuous, Lacerda's shop repainted (the user: fill the space round the music
+  box, bring back the grandfather clock with its pendulum, smaller).
+
+### 155. Lacerda's shop repainted (2026-12-25; the user's yes; not deployed)
+
+- The user: too much about clocks (that is Ferreira), goods far too big. Same layout, same furniture; saints, ship pictures, a chart, a votive lantern, tiles, porcelain, silver, instruments, books. Then: "too much empty space around the music box" (a shelf added, small antiques round it) and the grandfather clock back, "a bit too big" (now about 2.2 m; it was about 2.9 m).
+- Scale: 175 px per metre at the back wall, from the room's own scale (Alan 1.80 m).
+- `antiques.jpg`, `antiques_out.jpg` (1x and 2x), `antiques_depth.png`, layers `antiques_case` (empty case), `antiques_pendulum`, `door_antiques_in`, `out_barometer` (now hung on a wood mount). No longer drawn: `antiques_clock`, `antiques_weights`, `antiques_case_tongue`, `antiques_photo`.
+- `ch3.js`: the wall clocks' moving hands are gone; the four tagged clocks are painted at the times on their tags (F 03:12, B 13:28, C 06:01, J.C. 18:23). The grandfather clock goes: painted at 16:40, pendulum layer and second hand in code. Hotspots: Pictures, Tagged clocks, Grandfather clock, Ship's bell, Curios, Photograph.
+- Checked by posed pictures in the browser (Alan at every spot, Lacerda at the counter, by the case and winding the box, case full and empty, hotspot outlines, outside) and a 30 fps recording of the pendulum. 
+- Installed after the user's "Install and record": `narr_look_antiques` and `narr_look_clocks` reworded and recorded (narrator). The room's sound (`clocks` in the shared `audio.js`, used by
+  this room only) is now one tall clock: the chorus, cuckoo, chimes and synthetic ticks are out. Paintings at full size and the build scripts: `art/review/lacerda_repaint/`.
+- Checked in the running game: every hotspot says its line; the whole swap (asking for the box, his walk, key, twin, winding, out to the street), `lacthreat` and `outlacerda`; no missing file, no page error;
+  validator 0 errors, unit 72/72 in both games. Known: the clock's hands stand at 16:40 also in the short scene at a quarter past five. Not run: the full playthrough (before the next deploy).
+- Proposed, waiting for the user: Lacerda tells true Lisbon history about the things on show (`docs/proposals/lacerda_history.md`).
+
+### 156. The washhouse from outside: the way back to the map is the steps (2026-12-25)
+
+- The user's request. `js/story/outside.js`, ROOMS.lavadouro_out: "Back to the map" is now the flight of steps on the left (it was a strip in the lower left corner, now plain floor). The separate "The steps"
+  hotspot is gone; looking at the steps (right click) still says `alan_look_lavsteps`. Arriving from the map, Alan stands at the foot of the steps; the floor he can walk on reaches their first tread.
+- Checked in the running game by mouse, by day: the corner has no hotspot, the look, the walk and the exit. The scene by day and at dusk through `smoke.mjs`; validator and unit tests.
+
+### 157. Lacerda tells Lisbon's history (2026-12-25)
+
+- Approved by the user ("Record all nine"). Sixteen lines (`lacerda_hist_*`, `alan_hist_*`) recorded, levelled, lip-synced; text and sources in `docs/proposals/lacerda_history.md`.
+- `js/story/ch3.js`: `S.lacerdaTells(k)` with nine hotspots in ROOMS.antiques. Each fact once (`F().lac_tells`), only while he is in the room; otherwise and afterwards `narr_look_antiques`.
+- Checked: all nine clicked in the running game, right lines in order, both facing each other, no missing file; validator 0 errors, unit 72/72. Not run: the full playthrough.
+- **The objects repainted to match** ("we need to match the artifacts to their story"; installed on the user's yes): `art/bg/antiques.jpg`, `art/bg2x/antiques.jpg`. Tiles = Lisbon from the river, the big painting =
+  wrecks in the mud, the second = the wooden palace (that story moved there from the lantern), the chart = the 1502 world, a jug with its arms upside down, a bronze rhinoceros, St Vincent with ship and ravens, a timber cage
+  model (in place of the inlaid casket; the ship in a bottle stays, silent). Canva repaints and the script that fits them: `art/review/lacerda_objects/`. Checked again after installing: all nine clicked, the swap scene.
+
+### 159. Alan on the quay: sorry, but he owes no confession (2026-12-25)
+
+(158 is kept for the pit's painted movements, on the branch `vasco-smooth`, waiting for the user's yes.)
+
+- The user: after Zé, Alan feels bad, but not responsible for telling Vasco; he wants him, but they barely know each other. Three of the four lines of `S.quayGuilt` (`js/story/ch4.js`) reworded, approved, recorded, lips redone: `alan_quay_vasco`, `alan_quay_sanches`, `alan_rom_guilt`. `alan_rom_tell` unchanged. Nothing later in the game brings Zé up with Vasco.
+- The take of `alan_rom_guilt` said "Thursday" twice; the repeat was cut out in a silence. The transcript that comes with a take repeats the prompt, so it doesn't show such a fault: check new takes with a separate recogniser (pocketsphinx, offline).
+- Checked: validator 0 errors, unit 72/72, smoke `quayafter`, and the scene played at normal speed (four lines in order, no errors); the three takes and the sixteen of log 157 compared with their texts by that recogniser (weak on Portuguese names: "Madre de Deus" and "Ajuda" still want a human ear).
+
+### 160. The kiss in the reserve as one movement (2026-12-25; goes in with "deploy all the changes done so far", for the user to review live)
+
+- **What changed.** Before, they dissolved straight into the kiss and spoke the two tie lines while kissing. Now
+  (`S.vascoLove`, se.js): Vasco's hand rises to Alan's cheek and rests there, he steps in, foreheads together
+  (`pair_vasco_brow`, with mouths for both: they say `alan_love_tie` and `vasco_love_tie` in it), then the lean and the kiss.
+  Words and recordings are the same. The discreet version takes the same way, then the dark.
+- **Pictures.** Two Canva sheets, cut out and matched in colour to `pair_vasco_kiss`; the rising arm is two stiff parts of
+  the painted one, its forearm at natural length. 21 sprites, 20 mouths. Alan's leather is fitted in each of them to his
+  standing sprite (`alan_side`), and in `pair_vasco_after` (sitting on the floor), which was redder.
+- **Code.** `pairCut` (core.js): a pair named there comes to a stand first and changes picture by straight cuts, never a
+  dissolve, so there are no two of either man. Only the kiss uses it; every other pair plays as before. The lean and the
+  kiss are fetched while they talk. No shared engine file changed.
+- **The pit is not in this.** Its preview (the old log 158) was turned down; it and the new pictures for the fall are kept on
+  the branch `vasco-pit`. The new pit is entry 161.
+
+### 161. The pit as one movement: slip, fall, catch, turn, shirt, collar (2026-12-25; approved by the user; not deployed yet)
+
+- **The user:** "the scene in the pit might need some more work - especially alan falling and being caught by vasco - they
+  suddenly change position/direction, Alan's jacket is different colour"; then "Poses are right" and "Yes, the fall is right"
+  (the fall, the catch and the turn), and "Pit is fine" to the whole scene with the new slip and the key off its cord.
+- **Pictures.** Seven Canva films (H3 Max) between approved paintings, cut out picture by picture and baked as the two stand in
+  the pit, the rim's edge already in them: `alan_lu_vasco_{fall,land,turn,shirt,collar}_fNN` and, with the key off its cord,
+  `..._{shirt,collar}_nk_fNN`. The holds `pair_vasco_{catch,shirt,collar}` and their mouths were moved, sized and coloured to
+  match the film's last picture. In the slip film Alan's size jumped at one picture: evened out by code.
+- **Code** (`se.js`, `core.js`, `vasco.js`; no shared engine file). `RUNS`, `runPair`, `runLoad`: the films are fetched before
+  they are needed and stand in the frames table only while they play. `pitStage` draws them as they are. `pairRun` keeps time
+  by the clock (30 pictures a second in the fall, 18 at the shirt and collar). `S.keyOff`: Vasco's `_nk` paintings while the
+  key is in Alan's pocket. He kneels and gets up in one painted run. `S.climbOut` starts with the climber turning to face us
+  and bending his knees behind the rim. `alan_collar_2` is now said with his hands on the collar, not before.
+  `pitPair`: Alan stands 76 px from Vasco before and after the shirt and the collar, where the films have him.
+- **Slip and lips** (`0264d8ba`): the user: "Alan should slip and react to losing balance, maybe because of distraction after Ines's comment". Two
+  new lines, `ines_pit_ladder` and `alan_pit_slip`; 1.7 s of fighting for balance on the rim, from its own film, before the approved fall.
+  The mouths of the pit's lines follow the voice's loudness (`scripts/lip_level.py`; ids in `scripts/lip_open.json`). The way out: nobody stands
+  inside anybody, no climb hangs in the air.
+- **Unchanged:** every other word and recording, the choices and their order, the room painting.
+- **Checked:** the whole scene played in the game (`?scene=sepit`) at a fixed clock with voices, 9360 pictures, 46 lines, no page
+  errors; the walk-off at the end recorded again after its last change. Every fall, landing and turn picture looked at
+  enlarged, the slip's at three times the game's size in samples. Where a film meets a standing or held painting, heads and
+  bodies are within 2.3 px (measured on the figures, not on a box with background in it: that read 0 for a 12 px step).
+  Validator 0 errors, unit tests 72 of 72, playthrough with 163. Not checked: a phone, the scene at real speed on a slow machine,
+  the slip's sounds by ear, and Ch. III's climb (`S.cloisterCh3`), which uses the same `S.vascoOut`.
+- **Sources:** the seven films in `art/review/pit_fall/` (not in the export). At deploy: `node scripts/build-manifest.mjs`.
+
+### 162. Teixeira upstairs, moving (2026-12-25; branch `teixeira-smooth`, the user: "Yes, Teixeira's scene can go into the game"; not deployed yet)
+
+- The visit is played as painted movements, both men in every picture, like Duarte's (139): `js/story/copruns.js` (`S.COP_RUNS`, generated: frames, speed, place, clothes on the floor), `S.copRun`, `copSecond` and `closeUp` in `js/story/visits.js`, pictures `art/sprites/pair_ck_*`, `cop_heap_*`. Order: cap, arms up on "Arrest me", jacket, T-shirt, shirt buttons, kiss painting; then shirt off, belt in a close-up (waist-up, only heard), trousers, Alan's jeans, handcuffs, bed painting. Words, still paintings and `art/bg` unchanged. No engine file changed.
+- Second half made livelier by code (`js/story/copmoves.js`, "Teixeira second part need more fluidity"): pulls at the belt, he covers himself (his own arms as layers), one hop, the handcuffs turn round Alan's finger and drop (drawn as an overlay; `cop_cuff`, `cop_finger`), small shifts in every held picture. `S.copLife(true|false)`, `S.copMark(name)`. Off with Effects: Light or calm motion.
+- One metal for his badge (silver) in every picture, `pair_cop_neck`, `pair_cop_shelf`, `pair_cop_buttons` included.
+- Lips: the painted mouths of both in these pictures were nearly one size, so 12 sets were opened further with the jaw (`art/faces/pair_c*`). Timing from the sounds themselves: `scripts/lip_align.py` with the phones in `lip_align.json`. **After `scripts/lipsync.py --force` run `python3 scripts/lip_align.py <ids>` for these twenty, and no other levelling:** `phone_room_1`, `alan_room_cop_1`, `phone_room_2`, `alan_room_cop_2`, `alan_room_cop_5`, `phone_room_5`, `phone_room_6`, `alan_room_cop_6`, `teixeira_yes`, `alan_room_cop_4`, `phone_room_4`, `alan_room_cop_7`, `phone_room_7`, `alan_room_cop_8`, `phone_room_8`, `phone_room_9`, `alan_room_cop_9`, `alan_cuff_1`, `phone_cuff_1`, `alan_cuff_2`. Two stressed syllables of 137 stay nearly shut (the hummed m in "man", `phone_room_1`); at most 9 changes in any second.
+- Preview: `?scene=visitcop` (all), `?scene=visitcop2` (second half alone).
+- Open: the walking pictures have no mouths, so Alan's first bedroom line is said for about 1.3 s with still lips. The clothes seen on the floor afterwards are painted in `art/bg/bedroom_after_cop.jpg`.
+- Checked: validator 0 errors, unit 72/72, smoke `visitcop`, `visitcop2`, `copbed`; the whole visit recorded at 30 pictures a second (3 min, 0 errors) and looked through in sheets; hands of the films at every second or third picture; the 29 paintings with new or changed faces against the old face code (0 differ); a line of 10 Mbit/s, full (longest wait 2.0 s, at his arrival; no picture missing on screen) and Discreet (skips the visit upstairs as before; longest wait 2.3 s, in the dressing, which is not new); calm motion and Effects: Light; a save from the build before it, continued into the visit, saved after it and reloaded. About 22.5 MB of new or changed art. Not run: the full playthrough, a real phone, Play offline.
+
+### 163. Every mouth opens on the syllable (2026-12-25; the user: "Yup" to doing the whole game before the deploy)
+
+- Rhubarb's cues don't hear loudness: over 1,482 lines the mouth was nearly shut on 26% of 19,099 stressed syllables and open in 9% of the
+  pauses. `scripts/lip_open.py` (new; all 1,387 lines not already fitted by 161 and 162) opens it on every stressed syllable, shuts it in
+  pauses, keeps m, b, p shut, nothing wide on a quiet sound, at most 8 changes a second. Now 1% and none; lips-together kept in 92.5%.
+- **Order after a new recording:** `lipsync.py <id>`, then `lip_open.py` (marks a line `"o":1`, so never twice). No engine or painting change:
+  1,236 painted sets measured, the 40 that open least looked at; two of Vasco's hide the mouth behind the clapper.
+- Checked: one line of 12 characters each side by side, old and new, in the browser.
+
+### 164. Three specialist QA agents prepared (2026-12-25; the user: "3 qa agents ... each one of them to have a different set of aspects", "laser precision"; no game file changed)
+
+`.claude/agents/qa-picture.md` (what is seen), `qa-voice.md` (what is heard and read), `qa-play.md` (what is done): each lists every unit first, gives each a verdict, measures and then looks, tries to disprove its own findings, and writes to its own folder in `docs/qa/`. Shared rules stay in `game-qa.md`. Not run yet: they start on the live build. (158 was the first pit, not taken.)
+
+### 165. Deployed: Game I with entries 155 to 164 (2026-12-25, the user's ask)
+
+Netlify `6b2e88c57706365e0c64d6c9`, from a clean export of `f061a04e` (branch `claude/awesome-knuth-u7vrhe`; it holds all of master). Before: full playthrough of that
+export, 196 steps, won, 1167 s; validator 0 errors, unit 72/72, smoke `sepit vascolove visitcop visitcop2 copbed sech3`, map rule, 41 lines of 14
+speakers move the mouth; Vasco's climb filmed in Ch. III and on Thursday (`?scene=sech3`, `thursday`), both right. Live: 327 files compared, all the same
+but `offline.json` (the committed one listed `js/lipsync.js` three times, built in the middle of a merge: build the manifest after the
+merge is staged; Netlify's own build made it right); `/.env` 404; smoke `sepit visitcop2 vascolove`. 718 MB in all, 35 more than before. Game II not deployed.
+
+### 166. A save from the end of Chapter III goes on (2026-12-25; found by qa-play, PLA-001, P0; not deployed)
+
+`S.ch3End` set `ch3_done` at its start, and Duarte's visit saves the game inside it: Continue from such a save (page closed or reloaded before Inês has read
+the pages out) left Alan in Chapter III with no ledger, nothing due in the shop and no quay on the map. Now `S.ch3Resume` (`ch3.js`) picks the ending up:
+from the shop's enter and resume (`shopChapterEnd`, `main.js`: `ch3_done` without `genealogy_read`), and from the antique shop, where the Chapter IV card's own
+save stands. The ending's second half is `S.ch3Close`. It rescues saves already stuck. Checked: every save made on the way, both answers to Duarte (6 of 6
+reach Chapter IV with the quay open), the new `scripts/tests/ch3_reload.mjs <url>` 4 of 4, smoke `visitguitar duarteines`, validator, unit; at real speed
+as far as the song sheet, which waits for the player.
+
+### 167. No way out of the casting pit by the museum door (2026-12-25; found by qa-play, PLA-005, P1; not deployed)
+
+With Alan down in the pit the Museum door still worked: he walked out through the pit's wall, and kept the pit's height (262 px) in every room after it. Now
+the door has no `exit` while `in_pit` (he answers `alan_fail_04`, as for the ladder), `se_cloister.leave()` clears the height whenever it is the pit's, and a
+save made after leaving that way puts him back beside Vasco in the pit (`enter()`). `js/story/se.js`. Checked in the browser: door in the pit, the old
+save, the door again after the pit; smoke `sepit sepitgame`; validator; unit.
+
+### 168. Two more QA agents: a first-time player, and phones (2026-12-25; the user: "Add both")
+
+`.claude/agents/qa-newcomer.md` plays once, blind, from the screen alone, keeps a diary, writes down the story as it understood it, and only then compares it
+with `docs/STORY.md`. It plays through `docs/qa/tools/blind.mjs`: one held browser, commands (click, drag, key, wait), a picture after each, small pictures of
+what happened in between, and the words that stood on the screen; it shows no code and no state. Tried on the title, the content choice and the opening.
+`.claude/agents/qa-device.md`: loading, memory, smoothness, touch, reading on small screens; it says what this machine can't know (there is no Safari engine and
+no real phone here) and writes a 20-minute check for a person. Neither has run yet: both wait for the next deploy, the newcomer last.
+
+### 169. The bath's scoop of water sounds once a wash (2026-12-25; VOI-001, and the user's own point 11 of the second list)
+
+`S.BATH_RUNS.scoop` (the picture of `bathe` where the hands leave the water) was never written into `js/story/bathruns.js`, so the
+wait between two scoops in `S.bathNew` (ch2.js) came out as nothing and `water_scoop` started on every turn of the loop: 89 to 367
+times in 9 s, a steady noise under the narrator. Now `"scoop":17` (the hands break the surface at picture 18). Checked with
+`docs/qa/2026-12-25_drowned-bell_voice/tools/bath_rt.mjs` at real speed: 3 scoops, 3.1 s apart. Whoever generates the file again must write the number.
+
+170. **The second list's new words, and the new start and end of Zé's scene** (2026-12-25; on the branch, not live). The 63 lines the user
+     approved are recorded, lip-synced and wired (ch1, ch3, ch4, bastos, core, docs, lines.js): Lacerda's shop is known from the newspaper's
+     advertisement, Bastos's last reel is an item used on the machine, the police station rotation, the times of death in the notebook, the quay
+     and Zé rotations. `S.romance`: Zé's wet jumper comes off first; after the bunk Alan stands in his boxers with a hand to his back
+     (`alan_sore00-50`, js/story/dressing.js `sore`/`soreRub`/`soreOff`, from one Canva film, blush softened), says the sore lines, then dresses.
+     Checked: validator 0 errors, units 72/72, a real-time film of the whole scene with sound looked through (0 browser errors), the
+     conversation order test. Not yet: a full playthrough; the smokes of the other touched rooms.
+
+171. **"Way too big": six lines at the end of the slaps** (2026-12-25; on the branch, not live). After `alan_slap_sir` in `S.romance`
+     (not in Discreet) the picture cuts to Alan's frightened face (`still_ze_big`, Higgsfield, the user's choice of version: first
+     composition, a little older, real oil) and Zé is only heard: `alan_big_1-3`, `ze_big_1-3`. `ze_big_1` was cut to one "I know"
+     (the take says it twice). Checked: transcripts, validator 0 errors, units 72/72, the whole scene filmed in real time with sound
+     (285 s, 47 lines, 0 browser errors) and the new part looked through.
+     The bunk painting after it (`still_ze_bunk`) is new too: blanket at the waists, Zé hairier and stronger, no clothes on the bed.
+
+172. **"Way too big": six shots under the conversation** (2026-12-25; on the branch, not live). The user: Alan's face alone was not enough
+     for so long a conversation, zoom out on both, more chest hair for Zé, then "a couple more shots, to fully illustrate it". Six paintings
+     (Higgsfield, same cabin, heads the same size): `still_ze_big` (Alan looks up), `still_ze_proud` (Zé looks down, proud), `still_ze_mean`
+     (Alan's palm up), `still_ze_look` (Alan's back to Zé, looking over his shoulder), `still_ze_yes` (the same from the side; repainted once,
+     the first head turned unnaturally), `still_ze_hold` (a hand on the rope). `shot(name, ...)` and `said(line)` in `S.romance` cut hard to
+     whoever speaks; the last line begins on Zé and cuts to the hand at "Now hold on". Zé wears no oilskins or trousers in any of them.
+     Checked: validator 0 errors, units 72/72, the whole scene filmed with sound (295 s, 47 lines, no errors) and looked through.
+     Tools for the repaint of all the paintings: a sheet of each character's head made from the game's own sprites, one reference per
+     person in the picture, then the original's light laid back over the result (local mean and contrast in Lab).
+
+173. **Teixeira, "the hard way": eleven paintings with 21 new lines** (2026-12-25; on the branch, not live). The user chose and
+   ordered the paintings and wrote the lines on a review page; the wording was tidied and approved ("Record Teixeira"). After
+   `alan_cuff_2` ("the hard way. Wrists.") the scene goes straight into the paintings, no click: `copHard()` and `HARD` in
+   `js/story/visits.js`, called by `S.visitCop` and `S.copSecondOnly`. Stills `still_cop_wall/floor/serve/salute/train/cuffs/key/
+   cap/wrist/bed/bliss` (`still_cop_bed` replaced). Lines `phone_hard_1..9`, `alan_hard_1..12`; `phone_key_1` and `alan_key_1`
+   reworded and recorded again (the key was in the hat all along). `narr_cuff` is no longer used. Checks: the whole visit filmed
+   with sound (437 s, no page errors, every new line over its own picture, no caption over a face), validator 0 errors, units 72/72,
+   smokes `visitcop` and `visitcop2`.
+
+174. **Teixeira: four lines changed and one painting flipped** (2026-12-25; on the branch, not live). The user's words: `alan_hard_4`,
+   `phone_hard_4` (out of breath), `phone_hard_8` ("PLEASE, be gentle!"), `phone_hard_9`. One take each; `phone_hard_4` came back saying the
+   line three times and was cut after the first. `still_cop_floor` mirrored, its slow pan too; the paintings under the longer lines
+   move for longer (`train` 15 s, `bed` 19 s, `bliss` 14 s). Validator 0 errors, units 72/72; the second half filmed again with sound (170 s): every line over its own picture, no caption over a face.
+
+175. **Teixeira: Alan's close-up on "Shall I stop?"** (2026-12-25). A twelfth painting, `still_cop_push` (the user's choice: face B from the front, arms
+   holding his weight, nothing below the chest), between `bed` and `bliss` in `copHard()`; a thirteenth, `still_cop_effort`, after `bliss` on "I've only just begun." Also `scripts/tests/play.mjs`: Bastos's
+   last reel was handed to the display case as a verb, so the full play stopped at step 102 after log 170; the game itself was right
+   (checked with real mouse clicks), the test now passes the item.
+
+176. **Teixeira: the ending shortened, twelve paintings** (2026-12-25). The user cut the scene to twelve and ended it on "Shall I stop?" / "Don't
+   you dare!" (`phone_hard_9`, new words, one take). `still_cop_push` repainted with Alan's locked face, `still_cop_dare` new (Teixeira
+   surprised, his locked face); `still_cop_bliss`, `still_cop_effort` and `alan_hard_12` are gone from the game. The painted faces had
+   drifted (Teixeira towards animation, Alan away from his own): each head was repainted against its face sheet.
+
+177. **Deployed: Netlify `6b2f0294893a1d92171b89d3`** (2026-12-25), from commit `cb70c3ac`, a clean export: logs 165-176 (Zé's and Teixeira's
+   scenes over paintings, the repairs PLA-001, 002, 005 and VOI-001). The first two uploads failed at Netlify (500, 503), the third went
+   through. Before: full playthrough 201/201 on the version just before log 175's last pictures, smokes on the export. After: 323 live
+   files compared, 0 different; `/.env` 404; live smokes `visitcop2`, `romance`, `start` pass.
+
+178. **Teixeira's scene: the user's chosen voice takes (2026-12-26).** The user chose a take for each of the 20 lines on a listening board. Ten lines got their second
+   take (`alan_hard_1, 3, 6, 7, 8`, `phone_hard_1, 2, 5, 6, 8`), eight kept the first, and two were recorded again to the user's notes and chosen as take 3:
+   `alan_hard_4` (slow, low, savouring; one extra "Oh yes" cut out at the pauses) and `phone_hard_9` (low, calm, relieved, a little tense).
+   - **Where:** `audio/voice/`, `lipsync/`, `js/lipsync.js`, and the directions in `js/lines.js`. The words are the same; the captions' punctuation follows the delivery in four lines.
+   - **Checked:** each new take transcribed (right words), validator 0 errors, units 72/72 for both games, smokes `visitcop` and `visitcop2` pass. In the tree, not deployed.
+
+179. **The repainted pictures, the plain bell with its letters, the pit pair, tied Inês (2026-12-26).** The user went through a before/after board of 80
+     pictures and accepted all but twelve; those twelve were painted again and wait for the user's choice (not in the tree). In: 47 full-screen paintings
+     (`art/stills`), 18 rooms added in December smoothed of their grain (`art/bg`, `art/bg2x`; the user asked for it) with the door and sign layers cut again from them.
+     The cistern bell is plain, without its tongue (`cistern_bell`), and the founders' marks are four glowing letters, F C S B (`mark_*`, `MARKS`, `LETTERS`,
+     `S.drawMarks` in `js/story/ch5.js`): they come up one after another in the lamp's light, turn blue-green when the lamp drowns and green when struck, and swing
+     with the bell; the family names under them are gone. Alan and Vasco sit in the pit as mates, a coffee each (`pair_vasco_ladder`), and Inês at the pillar is
+     angry and afraid (`ines_tied`); faces cut again, breath boxes set by hand (`js/breath.js`). Checked: validate, units 72/72, smokes thursday, bastos, finale,
+     finalerace, outcarmonight, the three passages; looked at in the game: the bell in all its states, the pit, Inês, twelve of the rooms. Full playthrough still to run.
+
+180. **Zé's scene, the user's own story (2026-12-26).** Between the embrace and getting dressed the scene is new: 34 paintings (`art/stills/still_ze_*.jpg`) in the order
+     the user set on the board, with 61 lines written from the user's notes and passed as a film ("Build it into the game"). Zé keeps to the left and Alan to the right
+     (six paintings mirrored for it). Alan scared and a little cheeky, few jokes; the slaps heard, never seen; the Sea Monster has no other name.
+   - **Where:** `js/story/zenight.js` (new: `S.zeNight`, a table of painting, camera, lines and sounds), called by `S.romance` in `js/story/ch4.js` inside the kiss's `showStill`.
+     Each painting is a clean cut; the slaps `cabin_smack_a` and `_b` fall on the cut itself. The boat (`still_ze_boat`) is bent on the GPU through the still's `over` hook: it turns
+     about its waterline, harder and harder, with rings on the water; no shared engine file changed. The next four paintings are fetched as it goes.
+   - **Gone:** the clothes painting, the five cutaways, the six pictures after them and the old bunk, `ze_slap_*`, `alan_slap_*`, `ze_big_*`, `alan_big_*`, `narr_rom_2`, and eight sounds only they used.
+   - **The quay afterwards:** the fishwife quotes him as he now says it, "Thank you, Captain" (`fish_heard`, `fish_heard_first`, recorded again).
+   - **Checked:** each take transcribed (right words); recorded from the running game: 85 lines in order, each over its own painting, no page errors; validator 0 errors, units 72/72 for both games. Deployed with logs 178 and 179 (entry 181).
+
+181. **Game I deployed (2026-12-26).** Live = Netlify `6b2f4a261327ca8cbfcec378`, from commit `6c44bb1d` (logs up to 180): Teixeira's chosen voices (178), the accepted repaints, smoothed rooms,
+     plain bell, pit pair and tied Inês (179), Zé's new scene (180). Before it: the full playthrough on a clean export, 201 steps, won (on `c7257ffd`; the fishwife's two lines came after it and were
+     smoke-tested: quayafter, quayfish, romance). After it: the live files compared with the export, the same scenes loaded from the live address. Not in it: the twelve repaints sent back, Duarte's and
+     Vasco's new scenes, the two unmerged repair branches (90a0fda0, d6f2d8ad).
+
+182. **Fixes from the picture, voice and play reports of 25 and 26 December** (2026-12-26; user: "fix everything that you can, based on these reports"; not deployed). The numbers are the reports'.
+   - **Shared engine:** fonts in the game's own files, nothing asked from Google (`css/fonts.css`, PLA-019); the offline copy no longer lists its whole cache at every start (PLA-020); menu hidden until it works (006); M opens
+     and closes the menu, top buttons unreachable under the title (010); a double-click on a door goes straight out (011); a damaged save falls back on the other one, is told to the player and kept as `…-damaged` (013);
+     looking, reading and combining save too (014); a finger's margin round small hotspots (017); long captions move off another person's face, `opts.low` puts one in the bottom box (VOI-021, 023); a corner in a walk
+     keeps its step (PIC-005, partly); first pictures of a room's people are fetched with the room (022); washhouse bed lower (VOI-012). Same files in Game II, which has the local fonts too.
+   - **Story code:** the lock can be worked from the keyboard (PLA-016); Chapter V has its own refusals (VOI-004); no save lost in a `?scene=` preview (PLA-007); Lacerda gone after a reload while he is away (004), twin swap state (003);
+     order of the first lines in his shop (VOI-002), his shop's name on the door by night (PIC-029), his size at the counter changes with the ground he covers (PIC-012, `counterH` in ch3.js); planted feet brought over each
+     other (`S.plantFeet`, layout.js, PIC-004); objects no longer handed back and forth at the Sé (PIC-001 to 003, 006, 015), so Vasco's sip of coffee at Thursday is gone; steps, shop bell, catch, cloth, water laps in time (VOI-005, 006, 007, 015, 022).
+   - **Art:** Vasco's brow patches opaque (PIC-001); dark lids on `alan_coffees` (003); the white fleck out of Zé's hair in ten stills and his face sheet (024); the tide card's icon shows the hours of the story (017);
+     light bits of paper out of the hair of 377 sprites (020).
+   - **Sound:** 59 effect takes levelled (`scripts/takes_level.py`, brought from 90a0fda0), peaks of effects and voices under -1 dBTP, seven lines brought to the level of the rest, five cut-off endings faded (VOI-013, 014, 016, 029). Lengths
+     did not change, so the lip-sync files were only stamped again (their `src`).
+   - **Left:** PIC-007, 014, 016, 018, 019, 021, 023, 025 to 028 (painting), PIC-008, 009, 010, PLA-018; everything that needs new words (VOI-003, 008 to 011, 017 to 020, 024 to 026, 028, PLA-008, 009, 012, 015, 021) waits for the user.
+   - **Checked:** units 72/72 for both games, validators 0 errors, smokes sepit, vascostore, thursday, visitguitar, visitcop2, vascolove, outlacerda, twinswap, sech3, quayafter, passgate, finale, Game II's start; browser checks of menu, M, fonts,
+     damaged save; Thursday and the pit filmed and looked through. full playthrough 201 steps, won, 1403 s, no failures.
+
+183. **Five small repairs in the paintings, and three in the movements** (2026-12-26; user saw the before-and-after sheet: "Yes please"; not deployed). All from the game's own art (Canva's credits are used up as well; the user: Canva
+     never for full-screen paintings, it adds grain; small sprites and objects are fine).
+   - `still_cop_cap`: the star badge of `still_cop_salute`; `still_cop_dare`: the steel key of `still_cop_key`, the brass one gone (PIC-025); `still_tr5_cistern`: no rod under the bell (PIC-027); `still_newspaper`: the tile of
+     `still_maria_tile` in grey (PIC-028, first half); two new heaps on the bedroom floor, `cop_heap_trousers` (from `pair_cop_trousers`) and `cop_heap_boots` (from `alan_bt_boots024`), with the others in `S.COP_RUNS.heaps` (PIC-010).
+   - `S.toPlatform` (ch5.js): with Lacerda on the walkway he shrinks to its far edge ('terror') and Alan goes by in front of him (PIC-008). The nun at the candles is no longer mirrored when spoken to: Alan comes round to where she looks (PIC-021, in part;
+     Tomás: see 184).
+   - `alan_bt_dress096` has a mouth set (`alan_rom_3`, `alan_rom_sore` were spoken with closed lips, PIC-014): `mouth_carry.py`, then the gap it left under the chin filled.
+   - **Checked:** the walkway filmed picture by picture; smokes visitcop, finale, sech3, romance; validator 0 errors, units 72/72.
+
+184. **Father Tomás's broom, the floor's flicker, the loading sign** (2026-12-26; user: "Do the still open with no painting needed"; not deployed).
+   - Tomás (PIC-021): his even sweep of 44 paintings and `scripts/tomas_sweep.py`, taken alone from the unmerged 90a0fda0 (the other nine repairs there still wait for a yes); he keeps facing the grate (`fixedDir`), Alan comes round to him, and
+     he doesn't turn at the grate any more.
+   - Things on the bedroom floor (PIC-009): with the parallax on, the painting goes to the GPU every second picture, so what was put down at a cut came one picture late. A room can now name what must show at once: `backKey()` (render.js; the
+     bedroom's names what lies on its floor).
+   - `#loadnote` (PLA-018): past 2 s a larger sign on a dark plate with a turning ring, over a lit room too; it stays while any other wait goes on. Shared engine: copied to Game II.
+   - **Checked:** the Carmo filmed, both talks and the grate; five changes of the floor, none late; the sign with pictures held back 5.5 s; smokes of both games, validators, units.
+
+185. **41 new or changed lines after the QA of December** (2026-12-26; user: "Record all the lines"; not deployed). The list as approved is in the lines file under this log number and in the ids below.
+   - Changed in place: narr_look_bell, narr_bell_lit, narr_look_arches, narr_tr5_1, ines_salt_pages, alan_sq_mother, rui_sq_mother_1/2, alan_stall_rule, fish_more_1b, vasco_sleep, celeste_file_again, alan_npc_cards, alan_coffee_ch1.
+   - New looks: narr_look_lamp_ch5 (if he switched the lamp off), narr_look_vasco_nokey (`S.keyOff`), narr_look_poster, narr_look_shopwindow, narr_look_ines_loose (cut free) and narr_look_ines_free (after the water: "soaked"), alan_shelf_dark,
+     alan_machine_once. Two more deaths, narr_death_order and narr_death_slow (`S.cisternDeath(step5, why)`). Hints of things already used: `alan_done_*` (core.js, USES).
+   - Things shown to people: `S.INES_ITEMS`, `S.VASCO_ITEMS` (core.js) and the items of Amália, Tomás, Celeste, Abílio; what is out of date falls back on the usual answer.
+   - Notebook page 'rules' and the credits (Higgsfield, "Rima para Livreiro", thanks to Lisbon). Retired: narr_look_tavern.
+   - Not put in: Duarte on his own song (recorded): he has left the tavern for good by the time Alan has the song.
+   - **Checked:** each take transcribed; levels; 55 checks in the running game that the right line plays in its state and the old one outside it; smokes finale, sech3, thursday; validators, units.
+
+186. **Two dead ends the newcomer met** (2026-12-26; user: "ok, fix those 3 problems"; not deployed). NEW-001: the bell's tongue used on the tile while it lies on the bunk (or on the bunk) is the solution:
+   Alan picks the tile up himself and goes straight on (`S.tileTaken(then)`, ch4.js). NEW-002, first half: whoever looked into the empty box before the lessons never heard about the rose; now ines_hint_reel follows the lessons (bastos.js).
+   - Four lines (user: "Record all four"). ines_tape_stay: leaving the flat with the lessons heard and no last tape, Inês stays with the shelves (`staying()`, graca.js: she is then in the flat only) and calls it through the door, once;
+     ofelia_rose: "The rose on the empty box." in Dona Ofélia's menu while it is missing (NEW-002). ines_kept_alive after alan_let_him_sleep (ch4.js) and tomas_fog_called after tomas_godparents (ch3.js): why Lacerda kills, who calls the fog (NEW-003).
+     Dona Ofélia's voice is now in `scripts/cast.json`.
+   - **Checked (lines):** transcripts; levels; in the running game each in its place, once, and Inês back at his side when the tape is found.
+   - **Checked:** a real mouse click with the tongue on the tile after the hatch has slammed (solved, lines in order), the bunk; the lessons with the box before and after (the hint once each); smoke cabin; validators, units.
+
+187. **Duarte's love scene is his song** (2026-12-26; user: "use this and implement it in the game as a song, with english subtitles over the paintings"; not deployed). Accept path of Duarte's visit, Content: Full: after "the river keeps a timetable" the room goes dark and "A Flauta de Pé" (the user's Suno take) plays over 22 paintings, one per sung line, the English line under each; then the afterwards as before, "Rima para Livreiro" included. It replaces the conversation upstairs and its sprite runs; `?duarte=talk` still plays those, and Discreet is unchanged.
+   - Paintings `art/stills/still_flauta_01..22.jpg`: the user's picks, order, crops and English words from the love scene board (https://claude.ai/artifact/1gcuJUS5bLrEzwV6UQwDo8, its Duarte tab), with the board's "Room light" colour baked in.
+   - Audio `audio/music/a_flauta_de_pe.*`: the user's file with 7.6 s cut off the intro and 9.4 s out of the middle guitar break (they had asked for very little instrumental), crossfaded, -23 LUFS; 145 s. The words as sung match the Portuguese (speech-to-text). Line times are in `js/story/duartesong.js`.
+   - `duartesong.js` loads after se.js on purpose: se.js assigns `window.EXTRA_STILLS` instead of adding to it (loaded earlier, the paintings were never registered and stayed black).
+   - Built on `claude/awesome-knuth-u7vrhe` (entries 186 and before; not yet in master), pushed to `claude/optimistic-mccarthy-ztcyu6`.
+   - **Checked:** validator; smoke visitguitar, visitcop, newgame; the scene in real time in Chromium with pictures at six points (painting and line in step). Not checked by ear.
+188. **Zé's and Teixeira's love scenes, the user's own cuts** (2026-12-26; user: "I want you to deploy the game with all 3 ready love scenes"; for Zé's opening: "should be about ze taking off his sweater because it is wet, alan admiring his masculinity, ze making a suggestion, Alan going for a kiss, and mid kiss we cut to the paintings"). The cuts were approved as videos made from the love scene board (Ze-scene-10, Teixeira-scene-4); here they are in the game, with Duarte's song (187) the third. Vasco's new scene is kept for later: his reserve scene stands as it was.
+   - **Zé** (`S.romance`, ch4.js): the wet sweater and Alan staring (recorded lines, as before), Zé's suggestion, Alan crosses and goes for the kiss (the embrace movement, cut at frame 82 of its list by the first painting), 56 paintings, then "Ow. My arse." / "Jacket on, shrimp." / "Same time Friday, Captain?" while they dress. It replaces the 34 paintings of 180 and their lines (deleted: `still_ze_<name>`, `*_night_N`, narr_rom_1, alan_rom_sore, alan_sore_rough, ze_sore_red, ze_rom_bench). Discreet keeps its words.
+   - **Teixeira** (`S.visitCop`, visits.js): up to "Senhor...", then 31 paintings instead of the movements and the twelve paintings (`?teixeira=old` plays those). Afterwards Alan dresses from the first word (jeans on "Alan? The key."), the user's note.
+   - **How:** `js/story/zenight.js` holds both tables and the player (each painting comes on as the last sound ends, its line starts with it). Paintings with the board's order, crops, flips and room light baked in, 1536x864. 120 new lines in js/lines.js (`*_boat_N`, `*_cuffs_N`), the takes of the approved videos under one gain, so whispers stay whispers (not levelled line by line); one effects file per painting (`audio/sfx/scene_*`). Mouth cues only for the three lines said in the room.
+   - `se.js` now adds to `window.EXTRA_STILLS` instead of overwriting it.
+   - **Duarte, after his song** (user: "after duarte we can cut directly to Alan going downstairs"; "would it not make more sense if he gave Alan the songs before leaving the shop?"): `S.visitGuitar` goes from the last painting to black, the stairs, "Bring coffee!", **narr_fun_2**, then Inês. The two sheets are handed over in the coffee scene (`S.duarteInes`), at the door as he leaves, with the same lines (**duarte_lyrics** to **duarte_sino_2**), and the talk about "O Sino Afogado" (`S.sinoTalk`) follows there. So in every version. "Rima para Livreiro" and the dressing upstairs now play only in Discreet mode and in `?duarte=talk|old`. His sheet now carries the song he sang (flag `flauta_sung`: "A Flauta de Pé" in Portuguese, then "The Standing Flute", the caption lines); where he never sang it (Discreet, declined, older saves) it is still "Rima para Livreiro".
+   - **Checked:** validator 0 errors. Played in real time: Zé 56 paintings in 190 s, Teixeira 31, no silent line, no missing file, every line within half a second of its painting (the first, after the kiss, 1.1 s); the cut from the embrace to the first painting; Duarte's stairs and the handover. Smoke: romance, visitcop, visitcop2, copbed, visitguitar, duarteines, newgame; Discreet for all three; `?teixeira=old`, `?duarte=talk`. See 189 for the playthrough. Not checked by ear.
+189. **Game I deployed (2026-12-26).** Live = Netlify `6b3045c779ffd6522f4c3c09`, from commit `846bd15d`: the three love scenes (187, 188). Before it: smoke on the clean export (romance, visitcop, newgame). After it: 16 changed files, live against export, identical; `/.env` and `/sequel/` 404. No full playthrough of this exact commit, at the user's word; one of `3dab3235` (the same but for Duarte's sheet) was still running when this was written. Not in it: Vasco's new scene (kept for later; its first kitchen paintings missed the style of the other three), the twelve repaints sent back, the two unmerged repair branches (see 181).
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

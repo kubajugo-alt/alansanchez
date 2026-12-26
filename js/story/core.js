@@ -26,7 +26,42 @@
   // who Alan is talking to on a line, when it isn't the last to speak to him and he doesn't call them by name
   // (speech.js addressee): an npc id, or false to keep the way he's facing (he can't look at her)
   S.LINE_TO = { alan_key_deny_3: false, alan_bench_2: false, alan_mender1_thanks: 'npc_mender1', alan_visit_guitar: 'ines' };
-  G.lineTo = id => S.LINE_TO[id];
+  // down in the pit every word of Alan's is for Vasco, but for the one he throws to Inês (without this he turned to whoever
+  // spoke last before a painting of the two of them, which was Inês, and had his back to Vasco)
+  G.lineTo = id => S.LINE_TO[id] !== undefined ? S.LINE_TO[id]
+    : F().in_pit && G.room === S.ROOMS.se_cloister && /^(gag_)?alan_/.test(id) && !/^alan_(toss|key_back)/.test(id) ? 'vasco' : undefined;
+  // What the choices say: the gist of it, short, so what Alan makes of it is still to come when he opens his mouth (a choice
+  // with a label of its own keeps it; without either, the button shows the line in full)
+  S.LABELS = {
+    // Inês, in the shop and at the Sé
+    alan_ask_ines_now: 'What now?', alan_ask_ines_drowned: 'The drownings.', alan_ask_ines_fog: 'The fog.', alan_ask_ines_shop: 'Business.', alan_ask_ines_work: 'Her book.',
+    alan_ask_ines_grandpa: 'Grandfather and bells.', alan_ask_ines_fate: 'The Brotherhood, after 1755.', alan_ask_ines_se_now: 'What now?', alan_ask_ines_plan: 'The plan, again.', alan_ask_ines_vasco: 'The curator.',
+    // Rui
+    alan_ask_murders: 'The drownings.', alan_ask_victims: 'The victims.', alan_ask_list: 'Anything else found?', alan_ask_strange: 'Seen this before?', alan_ask_1955: 'The year 1955.', alan_ask_fog: 'The fog.',
+    alan_what_now: 'His mother.', alan_ask_theft: 'The Sé break-in.',
+    // Amália, Teixeira, Duarte
+    alan_ask_amalia_who: 'Grandfather.', alan_ask_amalia_fog: 'The fog.', alan_ask_amalia_photo: 'The photograph.', alan_ask_amalia_song: 'The fado.', alan_ask_amalia_box: "Lacerda's music box.",
+    alan_flirt_cop_1: 'Admire the uniform.', alan_flirt_cop_2: 'Test the fabric.', alan_flirt_cop_3: 'Go for the arm.', alan_flirt_guitar_1: 'Admire the instrument.', alan_flirt_guitar_2: 'Ask about lessons.',
+    // Celeste
+    alan_ask_celeste_lacerda: 'The Lacerdas.', alan_show_tile: 'Show her the tile.', alan_show_file: 'The report nobody signed.', alan_ask_maria: 'Maria Coutinho.', alan_ask_celeste_mother: 'Mother.', alan_ask_rui: 'Her son.',
+    alan_ask_ze_ok: 'Zé.', alan_ask_ze: 'Zé Coutinho.', alan_ask_boat: 'His boat.', alan_ask_wake: 'How to wake him.',
+    // Father Tomás
+    alan_ask_tomas_bells: 'Bells.', alan_ask_tomas_godparent: 'The godparent.', alan_ask_carmo: 'The missing roof.', alan_ask_founders: 'The family trade.', alan_ask_stone: 'The stone in the wall.', alan_ninth: 'The ninth day.', alan_ask_tomas_1955: 'Grandfather and the boy.',
+    // the bells, and what he writes for Abílio
+    alan_bell_ferreira: 'Ferreira, 1611', alan_bell_bastos: 'Bastos, 1648', alan_bell_coutinho: 'Coutinho, 1702', alan_bell_sanches: 'Sanches, 1739',
+    alan_w_blood: "Write about the founders' blood.", alan_w_sketch: 'Show him the sketch.', alan_w_joaquim: "Write Grandfather's name.", alan_w_1955: 'Write “November 1955”.', alan_w_backward: 'Write about ringing backward.', alan_w_order: 'Ask for the order.',
+    // Lacerda
+    alan_lac_clocks: 'The clocks.', alan_lac_case: 'The glass case.', alan_lac_joaquim: 'Grandfather.', alan_lac_fog: 'The weather.', alan_lac_family: 'His family.', alan_lac_box: 'The music box.',
+    // Zé
+    alan_danger: 'Warn him.', alan_show_card: 'Show him the tide table.', alan_ask_ze_tile: 'Anything blue?',
+    // Dona Ofélia
+    alan_ask_of_name: 'Her name.', alan_ask_of_saturday: 'Saturday.', alan_ask_of_night: 'That night.', alan_ask_of_shoes: 'What she saw.',
+    // Vasco: at the pit
+    alan_ask_vasco_twin: 'Ask him. Honestly.', alan_ask_pit: 'The pit.', alan_ask_marks: 'The marks.', alan_ask_frags: 'The clay.', alan_vasco_flirt: 'Try a line.', alan_flirt_2: 'Try a line.', alan_flirt_3: 'Try another line.', alan_flirt_4: 'One more line.', alan_shirt_ask: 'His shirt, buttoned wrong.', alan_ask_inscription: 'The mark by his boot.',
+    // (the four exchanges that keep him looking at Alan have no label on purpose: there the wrong tone costs a turn, so the
+    // player reads what Alan is about to say)
+  };
+  { const plain = G.dialog; G.dialog = topics => { for (const t of topics) if (t.line && !t.label && S.LABELS[t.line]) t.label = S.LABELS[t.line]; return plain(topics); }; }
   G.sayChoice = id => say(id); // dialogue choices get the same staging as scripted lines
   // everyone present can react to a line: S.onLine (Inês's) plus any hooks pushed onto S.listeners
   S.listeners = [];
@@ -42,6 +77,8 @@
   const CONTENT_KEY = 'drowned-bell-content';
   S.content = () => { try { return localStorage.getItem(CONTENT_KEY); } catch (e) { return null; } };
   S.setContent = v => { try { localStorage.setItem(CONTENT_KEY, v); } catch (e) { /* private mode: lasts this session */ } S._content = v; };
+  // his clothes going back on, stage by stage; 3 is the tee coming down with the jeans belted (alan_dress3 wore them too low)
+  S.dressKey = k => { const key = k === 3 ? 'alan_undress2a' : 'alan_dress' + k; return window.SPRITES[key] ? key : null; };
   S.discreet = () => (S.content() || S._content) === 'discreet';
 
   // ---------------------------------------------------------------- combined sprites (Alan with someone)
@@ -75,14 +112,21 @@
   // a pair painting itself: fetched now if it isn't in (it's no frame of Alan's, so nothing streams it ahead), else the
   // partner would fade out with nothing drawn in their place
   const pairReady = async k => { const E = window.Engine; if (E.ensure && !(E.IMG && E.IMG['spr:' + k])) await E.ensure(['spr:' + k]); };
-  async function pairRun(seq, fps, x) {
-    const p = G.player, x0 = p.x, dt = 1000 / (fps || 20);
+  // a cut: the picture before it is forgotten, so not even one frame of it is drawn at the new place
+  const cutFrom = p => { p.cur = null; p.prev = null; p.fadeT = 0; p.xfNext = 0; };
+  async function pairRun(seq, fps, x, cut) {
+    const p = G.player, x0 = p.x, dt = 1000 / (fps || 20), t0 = performance.now();
     for (let i = 0; i < seq.length; i++) {
-      p.crossFade(0.5 / (fps || 20)); p.pose = seq[i];
+      const late = performance.now() - t0 - i * dt;
+      if (cut && fps >= 18 && late > dt && i < seq.length - 1 && !window.FAST) continue; // (a slow machine: pictures left out, the movement keeps its time)
+      if (cut) cutFrom(p); else p.crossFade(0.5 / (fps || 20)); p.pose = seq[i];
       if (x != null) p.x = x0 + (x - x0) * (i + 1) / (seq.length + 1);
-      await G.wait(window.FAST ? 0 : dt);
+      await G.wait(window.FAST ? 0 : cut && fps >= 18 ? Math.max(1, dt - Math.max(0, late)) : dt);
     }
   }
+  // a painted run of Alan alone, played by the scene picture by picture with straight cuts: true once done, false when a
+  // picture is missing (the engine's own runs dissolve instead when one hasn't come in yet, and then two of him show)
+  S.cutRun = async function (seq, fps) { if (!seq.length || !await runReady(seq)) return false; await pairRun(seq, fps, null, true); return true; };
   const runOf = (from, k) => { const R = S.CHARS.alan.frames.pairRun || {}, f = R[from + '>' + k], r = R[k + '>' + from]; return f ? f : r ? r.slice().reverse() : null; };
   const runFps = key => (S.CHARS.alan.frames.pairRunFps || {})[key];
   S.pairStep = async function (k, x) {
@@ -90,7 +134,10 @@
     const p = G.player, cur = p.pose && window.SPRITES[p.pose] && window.SPRITES[p.pose].rigid ? p.pose : p.pairKey, from = cur || p.pose, run = runOf(from, k);
     await pairReady(k);
     if (p.pairKey) p.pairKey = k;
-    if (run && run.length && await runReady(run)) { await pairRun(run, runFps(from + '>' + k) || runFps(k + '>' + from), x); p.crossFade(0.05); p.pose = k; if (x != null) p.x = x; return; }
+    if (run && run.length && await runReady(run)) {
+      const cut = (S.CHARS.alan.frames.pairCut || {})[from + '>' + k];
+      await pairRun(run, runFps(from + '>' + k) || runFps(k + '>' + from), x, cut); if (cut) cutFrom(p); else p.crossFade(0.05); p.pose = k; if (x != null) p.x = x; return;
+    }
     const IB = S.pairMode() === 'gemini' && (S.CHARS.alan.frames.pairIb || {});
     const ib = IB && (IB[from + '>' + k] || IB[k + '>' + from]), seq = (ib && ib.step) || [];
     if (seq.length) { if (x != null) p.x = (p.x + x) / 2; await pairSteps(seq); p.crossFade(0.1); }
@@ -103,13 +150,17 @@
     if (!npc || !m) return false;
     const ready = pairReady(k); // (fetched while he walks over)
     const at = S.pairSpot(k, npc.x, npc.y);
-    if (opts.walk !== false && Math.hypot(p.x - at.x, p.y - at.y) > 3) await p.walkTo(at.x, at.y);
+    if (opts.walk !== false && Math.hypot(p.x - at.x, p.y - at.y) > 3) {
+      await p.walkTo(at.x, at.y);
+      if (((S.CHARS.alan.frames.pairCut || {})[k]) && !window.FAST) { const turn = p.dir !== 'e'; p.dir = 'e'; if (!turn) cutFrom(p); await G.wait(turn ? 420 : 220); } // (he comes to a stand first: the run takes over in one frame)
+    }
     await ready;
     p.x = at.x; p.y = at.y; p.pairWho = npc.id; p.pairNpc = npc; p.pairKey = k;
     const into = (S.CHARS.alan.frames.pairRunIn || {})[k];
     if (into && into.length && await runReady(into)) { // the two of them stepping together, drawn as one: the partner goes as the first frame comes up
-      p.dir = 'e'; p.crossFade(0.05); npc.fade(0, 0.05);
-      await pairRun(into, runFps('in:' + k)); p.crossFade(0.05); p.pose = k;
+      p.dir = 'e'; const cut = ((S.CHARS.alan.frames.pairCut || {})[k]); // (pairCut: its first frame is the two of them as they stand, so it takes over in one frame)
+      if (cut) npc.visible = false; else { p.crossFade(0.05); npc.fade(0, 0.05); }
+      await pairRun(into, runFps('in:' + k), null, cut); if (cut) cutFrom(p); else p.crossFade(0.05); p.pose = k;
       npc.visible = false; npc.alpha = 1;
       return true;
     }
@@ -125,16 +176,20 @@
   S.pairOut = async function (npc, opts) {
     opts = opts || {};
     const p = G.player, k = (p.cur && window.SPRITES[p.cur] && window.SPRITES[p.cur].rigid) ? p.cur : p.pairKey || p.pose, m = window.SPRITES[k];
-    npc = npc || p.pairNpc; p.pairWho = null; p.pairNpc = null; p.pairKey = null;
+    npc = npc || p.pairNpc; if (npc && window.Engine) window.Engine.lastPartner = npc; p.pairWho = null; p.pairNpc = null;
+    const away = (S.CHARS.alan.frames.pairRunIn || {})[k], byRun = !!(m && m.rigid && away && away.length && !opts.kept); if (!byRun) p.pairKey = null; // (a run out: a pair until its last picture, or the pit would settle him, and the partner with him, in the middle of it)
     if (!m || !m.rigid) { if (npc) npc.visible = true; p.pose = opts.pose || null; if (opts.dir) p.dir = opts.dir; return; }
-    const outOf = (S.CHARS.alan.frames.pairRunIn || {})[k]; // the way in, played backwards
+    const outOf = opts.kept ? null : (S.CHARS.alan.frames.pairRunIn || {})[k]; // the way in, played backwards (kept: not after something was handed over, or it would be handed back)
     if (outOf && outOf.length && await runReady(outOf)) {
-      await pairRun(outOf.slice().reverse(), runFps('in:' + k));
+      const cut = (S.CHARS.alan.frames.pairCut || {})[k];
+      await pairRun(outOf.slice().reverse(), runFps('in:' + k), null, cut);
+      p.pairKey = null;
       if (npc) { const at = S.pairPartnerAt(outOf[0]); npc.x = at.x; npc.y = at.y; npc.alpha = 1; npc.visible = true; }
-      p.crossFade(0.05); p.pose = opts.pose || null;
+      if (cut) cutFrom(p); else p.crossFade(0.05); p.pose = opts.pose || null;
       if (opts.dir) p.dir = opts.dir; else if (npc && Math.abs(npc.x - p.x) > 20) p.dir = npc.x > p.x ? 'e' : 'w';
       return;
     }
+    p.pairKey = null;
     const ib = S.pairMode() === 'gemini' && (S.CHARS.alan.frames.pairIb || {})[k];
     const seq = (ib && ib.out) || [];
     if (seq.length) await pairSteps(seq);
@@ -217,19 +272,24 @@
       walk: ['alan_walkA', 'alan_walkDown', 'alan_pass', 'alan_walkUp', 'alan_walkB', 'alan_walkDown', 'alan_pass', 'alan_walkUp'],
       front: 'alan_front', frontWalk: ['alan_front_walk1', 'alan_front', 'alan_front_walk2', 'alan_front'],
       back: 'alan_back', backWalk: ['alan_back_walk1', 'alan_back', 'alan_back_walk2', 'alan_back'],
-      poses: { pair_unbutton: 'pair_unbutton', pair_kiss: 'pair_kiss', pair_brow: 'pair_brow', button: 'alan_button', undress1: 'alan_undress1', undress2: 'alan_undress2', undress3: 'alan_undress3', undress4: 'alan_undress4', jacket: 'alan_jacket', jump: 'alan_jump', undress1b: 'alan_undress1b', uboot: 'alan_undress_boot', ubelt: 'alan_undress_belt', fling: 'alan_fling', jwink: 'alan_jacket_wink', jgrin: 'alan_jacket_grin', hands: 'alan_hands', climb: 'alan_climb', undress2a: 'alan_undress2a', undress2b: 'alan_undress2b', unbutton: 'alan_undress_unbutton', ujeans: 'alan_undress_jeans', tdown: 'alan_trunks_down', tstep: 'alan_trunks_step', jcrouch: 'alan_jump_crouch', jrise: 'alan_jump_rise', jfall: 'alan_jump_fall', wsurface: 'alan_wash_surface', wash4: 'alan_wash4', wash5: 'alan_wash5', wash6: 'alan_wash6', tron: 'alan_trunks_on', drip: 'alan_drip', snap: 'alan_trunks_snap', dboot: 'alan_dress_boot', dfinal: 'alan_dress_final', swim: 'alan_swim', swim2: 'alan_swim2', swimwave: 'alan_swim_wave', wash1: 'alan_wash1', wash2: 'alan_wash2', wash3: 'alan_wash3', flirt: 'alan_flirt', wink: 'alan_wink', swoon: 'alan_swoon', fluster: 'alan_fluster', reach: 'alan_reach', read: 'alan_read', ring: 'alan_ring', pickup: 'alan_pickup', write: 'alan_write',
+      poses: { pair_unbutton: 'pair_unbutton', pair_kiss: 'pair_kiss', pair_brow: 'pair_brow', button: 'alan_dress_final', undress1: 'alan_undress1', undress2: 'alan_undress2', undress3: 'alan_undress3', undress4: 'alan_undress4', jacket: 'alan_jacket', jump: 'alan_jump', undress1b: 'alan_undress1b', uboot: 'alan_undress_boot', ubelt: 'alan_undress_belt', fling: 'alan_fling', jwink: 'alan_jacket_wink', jgrin: 'alan_jacket_grin', hands: 'alan_hands', climb: 'alan_climb', undress2a: 'alan_undress2a', undress2b: 'alan_undress2b', unbutton: 'alan_undress_unbutton', ujeans: 'alan_undress_jeans', tdown: 'alan_trunks_down', tstep: 'alan_trunks_step', jcrouch: 'alan_jump_crouch', jrise: 'alan_jump_rise', jfall: 'alan_jump_fall', wsurface: 'alan_wash_surface', wash4: 'alan_wash4', wash5: 'alan_wash5', wash6: 'alan_wash6', tron: 'alan_trunks_on', drip: 'alan_drip', snap: 'alan_trunks_snap', dboot: 'alan_dress_boot', dfinal: 'alan_dress_final', swim: 'alan_swim', swim2: 'alan_swim2', swimwave: 'alan_swim_wave', wash1: 'alan_wash1', wash2: 'alan_wash2', wash3: 'alan_wash3', flirt: 'alan_flirt', wink: 'alan_wink', swoon: 'alan_swoon', fluster: 'alan_fluster', reach: 'alan_reach', read: 'alan_read', ring: 'alan_ring', pickup: 'alan_pickup', write: 'alan_write',
         drink: 'alan_drink', wring: 'alan_wring', wobble: 'alan_wobble', untie: 'alan_pull', pull: 'alan_pull', phone: 'alan_phone', cut: 'alan_cutpalm',
-        ringReady: 'alan_ring_ready', strike: 'alan_strike', strikeLow: 'alan_strike_low' }, // (his blow with the clapper: S.swing, ch5.js)
+        ringReady: 'alan_ring_ready', strike: 'alan_strike', strikeLow: 'alan_strike_low', // (his blow with the clapper: S.swing, ch5.js)
+        strikeTable: 'alan_strike_table', malletUp: 'alan_mallet_up', malletDown: 'alan_mallet_down' }, // (on the bench in Zé's cabin, ch4.js)
       sets: { lantern: { idle: 'alan_lantern', talk: ['alan_lantern'], walk: ['alan_lwalk1', 'alan_lantern', 'alan_lwalk2', 'alan_lantern'],
         // the lantern is painted only in the side views: with it he keeps to them (no front, back, turn or first-step frames, where it vanished)
         front: null, back: null, frontWalk: null, backWalk: null, walkStart: null, walkStop: null, viewTurn: null, turnLR: null } } } },
     ines: { scale: 0.93, frames: {
       idle: ['ines', 'ines_idle2'], talk: ['ines_talk', 'ines_talk2'], walk: ['ines_walk1', 'ines_walk2'],
-      poses: { free: 'ines_free', steam: 'ines_steam', wrists: 'ines_wrists', block: 'ines_block', float: 'ines_float' },
+      poses: { free: 'ines_free', steam: 'ines_steam', wrists: 'ines_wrists', block: 'ines_block', thrown: 'ines_thrown' },
       sets: {
+        freed: { idle: ['ines_wrists'], talk: ['ines_wrists'] }, // (cut loose in the cistern: her book is up in the shop)
         tied: { idle: ['ines_tied', 'ines_tied_struggle'], talk: ['ines_tied_shout', 'ines_tied_struggle'] },
         lantern: { idle: 'ines_lantern', talk: ['ines_lantern_talk', 'ines_lantern'], walk: ['ines_lwalk1', 'ines_lwalk2'],
           front: null, back: null, frontWalk: null, backWalk: null, walkStart: null, walkStop: null, viewTurn: null, turnLR: null }, // (as Alan's: it's in her hand in the side views only)
+        // out of the cistern's water, soaked, till the chapter ends (ch5.js S.throwInes); she only stands and floats in it
+        wet: { idle: 'ines_wet', talk: ['ines_wet_talk', 'ines_wet'], poses: { float: 'ines_wet_float', climb: 'ines_wet_climb' },
+          front: null, back: null, frontWalk: null, backWalk: null, walkStart: null, walkStop: null, viewTurn: null, turnLR: null },
       } } },
     rui: { scale: 0.96, frames: { idle: ['rui', 'rui_idle2', 'rui_idle3'], talk: ['rui_talk', 'rui_talk2'], walk: S.RUI_WALK || ['rui'], // never his coffee and eye-rubbing frames as steps
       front: 'rui_front', // (no cup in the frames below: at the gate he has no coffee)
@@ -250,7 +310,7 @@
       idle: ['robe_idle', 'robe_idle2'], talk: ['robe_talk', 'robe_talk2', 'lacerda_robe', 'robe_talk3'], walk: ['robe_walk1', 'robe_pass1'],
       poses: { lunge: 'robe_lunge', terror: 'robe_terror', read: 'robe_read', kneel: 'robe_kneel', realise: 'robe_realise', command: 'robe_command', grab: 'robe_grab', surge: 'robe_surge' },
       sets: { read: { idle: 'robe_kneel', talk: ['robe_kneel'] }, race: { idle: 'robe_command', talk: ['robe_command'] } } } }, // race: the cistern, after the first note
-    celeste: { scale: 0.86, frames: {
+    celeste: { scale: 0.93, frames: {
       idle: ['celeste', 'celeste_idle2'], talk: ['celeste_talk', 'celeste_talk2'], walk: ['celeste_walkA', 'celeste', 'celeste_walkB', 'celeste'],
       poses: { shout: 'celeste_shout' },
       sets: { wring: { idle: 'celeste_wring_full', talk: ['celeste_wring_full'] },
@@ -258,8 +318,10 @@
     ze: { scale: 1.02, frames: {
       idle: 'ze', talk: ['ze_talk', 'ze_talk2'], walk: ['ze_walkA', 'ze', 'ze_walkB', 'ze'],
       poses: { burst: 'ze_burst', hammer: 'ze_hammer', toss: 'ze_toss', give: 'ze_give', // (the last four: listed so they load with the room)
-        ze_dress: 'ze_dress', ze_strip3: 'ze_strip3', ze_shirtless: 'ze_shirtless', ze_suspenders: 'ze_suspenders' },
+        shove: 'ze_shove', brace: 'ze_brace', shout: 'ze_shout', // the cabin filling
+        ze_suspenders: 'ze_suspenders', ze_bare: 'ze_bare' }, // (the braces come off before the sweater does)
       sets: { calm: { idle: 'ze', talk: ['ze_talk'] }, // once he believes Alan
+         panic: { idle: 'ze_brace', talk: ['ze_shout'] }, // shut in with the water rising
          sit: { idle: 'ze_sit', talk: ['ze_sit', 'ze_talk'] } } } },
     abilio: { scale: 0.9, frames: {
       idle: ['abilio_idle2', 'abilio'], talk: ['abilio_shout1', 'abilio_shout2'], poses: { read: 'abilio_read_pad', point: 'abilio_point' } } },
@@ -272,7 +334,13 @@
   // what the shared engine asks the story (it reads these when it needs them): the items with a painted icon in
   // art/icons (fx.js), and who refuses an item with a line of their own (engine/input.js)
   window.PAINTED_ICONS = ['notebook', 'sketch', 'bunktile', 'coins', 'key', 'ledger', 'magnifier', 'ginja', 'matches', 'glass', 'holywater', 'coffee', 'file55',
-    'fkey', 'bkey', 'bkey2', 'ckey', 'tidecard', 'vkey', 'tongue', 'tongue_wet', 'knife', 'sardine', 'lantern', 'newspaper', 'brotherhood_charter', 'reserve_key', 'vasco_card', 'sanches_fragment', 'lyrics_sheet'];
+    'fkey', 'bkey', 'bkey2', 'ckey', 'tidecard', 'vkey', 'tongue', 'tongue_wet', 'knife', 'sardine', 'lantern', 'brotherhood_charter', 'reserve_key', 'vasco_card', 'sanches_fragment', 'lyrics_sheet', 'sino_sheet', 'reel'];
+  // on the last night the usual jokes don't fit (Inês is tied to a pillar): only the plainer ones
+  let lastPlain = null;
+  window.FAIL_POOL = verb => {
+    if (F().ch < 5 || !['item', 'use'].includes(verb)) return null;
+    const left = ['alan_fail_02', 'alan_fail_04', 'alan_fail_05', 'alan_fail_07'].filter(k => k !== lastPlain); return (lastPlain = left[Math.floor(Math.random() * left.length)]);
+  };
   window.FAIL_BY_CHAR = { lacerda: 'alan_fail_lacerda_item', ze: 'alan_fail_ze_item', abilio: 'alan_fail_abilio_item', ines: 'alan_fail_ines_item', rui: 'alan_fail_rui_item', ofelia: 'ofelia_prop' };
   S.ITEMS = {
     notebook: { name: 'Notebook', read: async () => { await S.readNotebook(); const h = S.ch5Hint(); if (h) await say(h); },
@@ -295,6 +363,7 @@
     vkey: { name: 'Vitrine key', look: 'alan_look_vkey' },
     bkey: { name: "Spare key: Prof. F. Bastos, Graça", look: 'alan_spare_bastos' },
     bkey2: { name: "Dona Ofélia's key: Prof. Bastos's door", look: 'alan_look_bkey2' },
+    reel: { name: "The professor's last reel", look: 'alan_look_reel' },
     tongue: { name: () => F().blood ? 'Bell tongue (blooded)' : 'Bell tongue', icon: () => F().blood ? 'tongue_wet' : 'tongue',
       look: () => say(F().blood ? 'alan_look_tongue_wet' : 'alan_look_tongue') },
     knife: { name: "Zé's knife", look: 'alan_look_knife', with: { tongue: () => G.room && G.room.id === 'cistern' ? S.cutPalm() : say('alan_blood_later') } },
@@ -305,15 +374,19 @@
   // Everything carried can be looked at (the tab on its icon, or a right-click): what Alan thinks of it the first time,
   // and always a vague word about what it might be for, never anything he doesn't know yet. The papers open first.
   const USES = {
-    notebook: () => S.ch5Hint() ? null : 'alan_use_notebook', sketch: 'alan_use_sketch', bunktile: 'alan_use_bunktile', coins: 'alan_use_coins',
+    notebook: () => S.ch5Hint() ? null : 'alan_use_notebook', sketch: () => F().knows_brotherhood ? 'alan_done_sketch' : 'alan_use_sketch', bunktile: 'alan_use_bunktile', coins: 'alan_use_coins',
     key: () => F().got_ledger ? 'alan_use_key2' : 'alan_use_key', magnifier: 'alan_use_magnifier', ginja: () => F().ginja === 2 ? 'alan_use_ginja' : 'alan_look_ginja_one',
     ledger: () => F().genealogy_read ? 'alan_use_ledger3' : F().decoded ? 'alan_use_ledger2' : F().stone_read ? 'alan_use_ledger' : 'alan_use_ledger0', matches: () => F().visited_ferreira ? 'alan_use_matches' : 'alan_use_matches0',
-    glass: () => F().glassHoly ? 'alan_use_holywater' : F().ch >= 3 ? 'alan_use_glass' : 'alan_use_glass0', coffee: 'alan_use_coffee', file55: 'alan_use_file55', fkey: 'alan_use_fkey',
-    tidecard: () => F().genealogy_read ? 'alan_use_tidecard' : 'alan_use_tidecard0', vkey: 'alan_use_vkey', bkey: 'alan_use_bkey', bkey2: 'alan_use_bkey2', ckey: 'alan_use_ckey', tongue: () => F().blood ? 'alan_use_tongue_wet' : 'alan_use_tongue',
-    knife: () => F().finaleIntro ? 'alan_use_knife' : 'alan_use_knife0', sardine: 'alan_use_sardine', lantern: 'alan_use_lantern', newspaper: 'alan_use_newspaper', brotherhood_charter: 'alan_use_charter',
-    reserve_key: 'alan_toss_wait', vasco_card: 'alan_use_vasco_card', sanches_fragment: () => F().genealogy_read ? 'alan_use_fragment' : 'alan_use_fragment0', twin: 'alan_use_twin', lyrics_sheet: 'alan_use_lyrics',
+    glass: () => F().glassHoly ? 'alan_use_holywater' : F().ch >= 3 ? 'alan_use_glass' : 'alan_use_glass0', coffee: 'alan_use_coffee', file55: () => F().knows_1955_boy ? 'alan_done_file55' : 'alan_use_file55', fkey: 'alan_use_fkey',
+    tidecard: () => F().ze_believes ? 'alan_done_tidecard' : F().genealogy_read ? 'alan_use_tidecard' : 'alan_use_tidecard0', vkey: () => F().twin_swapped ? 'alan_done_vkey' : 'alan_use_vkey', bkey: 'alan_use_bkey', bkey2: 'alan_use_bkey2', ckey: 'alan_use_ckey', reel: 'alan_use_reel', tongue: () => F().blood ? 'alan_use_tongue_wet' : 'alan_use_tongue',
+    knife: () => F().finaleIntro ? 'alan_use_knife' : 'alan_use_knife0', sardine: 'alan_use_sardine', lantern: 'alan_use_lantern', brotherhood_charter: 'alan_use_charter',
+    reserve_key: 'alan_toss_wait', vasco_card: 'alan_use_vasco_card', sanches_fragment: () => F().ch >= 5 ? 'alan_done_fragment' : F().genealogy_read ? 'alan_use_fragment' : 'alan_use_fragment0', twin: 'alan_use_twin', lyrics_sheet: 'alan_use_lyrics', sino_sheet: 'alan_use_sino',
   };
-  const PAPERS = { ledger: () => S.readLedger(true), file55: () => S.readFile55(true), tidecard: () => S.readTideCard(true), newspaper: () => S.readPaper(), brotherhood_charter: () => S.readCharter(true), lyrics_sheet: () => S.readLyrics() };
+  const PAPERS = { ledger: () => S.readLedger(true), file55: () => S.readFile55(true), tidecard: () => S.readTideCard(true), brotherhood_charter: () => S.readCharter(true), lyrics_sheet: () => S.readLyrics(), sino_sheet: () => S.readSino() };
+  // what matters to the person it is shown to; once it is out of date, their usual answer
+  const shown = (when, id, fail) => () => say(when() ? id : fail);
+  S.INES_ITEMS = { brotherhood_charter: 'ines_item_charter', sanches_fragment: 'ines_item_fragment', tidecard: shown(() => !F().ze_believes, 'ines_item_tidecard', 'alan_fail_ines_item'), file55: shown(() => !F().knows_1955_boy, 'ines_item_file55', 'alan_fail_ines_item') };
+  S.VASCO_ITEMS = { brotherhood_charter: 'vasco_item_charter', sanches_fragment: 'vasco_item_fragment', notebook: shown(() => F().knows_twin && !G.has('twin') && !F().has_tongue, 'vasco_item_drawing', 'alan_fail_04') }; // (the drawing: the twin is in his reserve)
   S.inspectItems = function () { // (js/story/main.js, once every item is listed)
     for (const id in USES) {
       const it = S.ITEMS[id]; if (!it) continue;
@@ -399,38 +472,39 @@
   };
 
   // ---------------------------------------------------------------- map
-  // Pins light up as places are learned; finished places stay visitable.
-  const carmoOpen = () => F().ch >= 5 ? !!(F().ledger_found && (F().rui_called || !F().ines_plan) && F().amalia_night) : !!(F().ch2_done && F().ch <= 3);
+  // The rule (the user's): a place Alan has unlocked stays open all day, finished or not, until he comes to the quay (Chapter IV).
+  // From there it is evening, and one way only: the quay, the boat, then the shop and the tavern, and the Carmo.
+  S.dayOpen = () => (F().ch || 1) <= 4 && !F().cais_entered;
+  const day = S.dayOpen;
+  const carmoOpen = () => F().ch >= 5 ? !!(F().ledger_found && (F().rui_called || !F().ines_plan) && F().amalia_night) : day() && !!F().ch2_done;
   S.PINS = [
-    { id: 'street', x: 1060, y: 330, text: 'Alfama · Livraria Sanches', open: () => !(F().ch >= 5 && carmoOpen()) }, // Chapter V: once the Carmo is open, nowhere else is
-    { id: 'police', x: 560, y: 205, text: 'Polícia Judiciária', open: () => F().heard_machine && (F().ch || 1) <= 2 },
-    { id: 'lavadouro', x: 1150, y: 415, text: 'Lavadouro do Alfama', open: () => F().drawer_open && (F().ch || 1) <= 4 },
-    { id: 'ferreira', x: 600, y: 390, text: 'Relojoaria Ferreira · Baixa', open: () => F().drawer_open && (G.has('fkey') || F().ferreira_open) && (F().ch || 1) <= 3 && !S.ferreiraDone(),
+    { id: 'street', x: 1060, y: 330, text: 'Alfama · Livraria Sanches', open: () => F().ch >= 5 ? !carmoOpen() : day() }, // Chapter V: once the Carmo is open, nowhere else is
+    { id: 'police', x: 560, y: 205, text: 'Polícia Judiciária', open: () => day() && !!F().heard_machine },
+    { id: 'lavadouro', x: 1150, y: 415, text: 'Lavadouro do Alfama', open: () => day() && !!F().drawer_open },
+    { id: 'ferreira', x: 600, y: 390, text: 'Relojoaria Ferreira · Baixa', open: () => day() && !!F().drawer_open && !!(G.has('fkey') || F().ferreira_open),
       // shown but locked until Teixeira brings the key round
-      waiting: () => F().drawer_open && !G.has('fkey') && !F().ferreira_open && (F().ch || 1) <= 3, waitText: 'Waiting for the key' },
+      waiting: () => day() && F().drawer_open && !G.has('fkey') && !F().ferreira_open, waitText: 'Waiting for the key' },
     { id: 'convent', x: 262, y: 318, text: () => F().ch >= 5 ? 'Convento do Carmo · midnight' : 'Convento do Carmo', open: () => carmoOpen() },
     // one place on the map: the museum, through it the cloister and the casting pit, and from there the stair up the tower
-    { id: 'se_museum', x: 828, y: 352, text: 'Sé de Lisboa', open: () => F().ch !== 5 && (!!F().ines_plan || (F().ch === 3 && !!F().knows_twin) || (!!F().decoded && F().ch <= 4)) }, // (not on the last night)
-    { id: 'antiques', x: 410, y: 440, text: 'Antiguidades Lacerda · Chiado', open: () => F().decoded && !F().has_tongue && (F().chose_chiado || !F().decoded_v6) },
-    { id: 'bastos', x: 1010, y: 190, text: 'Graça · Prof. Bastos', open: () => !!F().bastos_known && (F().ch || 1) <= 3, go: () => S.bastosGo() }, // the street, the landing, the flat (js/story/graca.js)
+    { id: 'se_museum', x: 828, y: 352, text: 'Sé de Lisboa', open: () => day() && !!(F().ines_plan || F().knows_twin || F().decoded) },
+    { id: 'antiques', x: 410, y: 440, text: 'Antiguidades Lacerda · Chiado', open: () => day() && !!F().decoded && !!(F().chose_chiado || !F().decoded_v6) && S.knowsChiado() },
+    { id: 'bastos', x: 1010, y: 190, text: 'Graça · Prof. Bastos', open: () => day() && !!F().bastos_known, go: () => S.bastosGo() }, // the street, the landing, the flat (js/story/graca.js)
     { id: 'cais', x: 250, y: 585, text: 'Cais do Sodré', open: () => (F().genealogy_read || F().ch3_done) && F().ch === 4 },
   ];
 
   // the map's "new" marker in Chapter III follows Inês's hints: Lacerda's case first, then Abílio at the Sé
+  // where Lacerda's shop is, Alan has from its advertisement in the newspaper (or has been there: older saves)
+  S.knowsChiado = () => { const f = F(); return !!(f.read_ad || f.lac_suit_seen || f.lac_greeted || f.tongue_sketched || f.has_tongue || f.ch > 3); };
   S.pinNext = () => {
     const f = F();
     if ((f.ch === 2 || f.ch === 3) && f.bastos_known && !f.bastos_done && !(f.ch === 3 && f.chose_chiado && !f.has_tongue)) return 'bastos'; // Prof. Bastos's flat
     if (f.ch !== 3) return null;
     if (f.chose_chiado && !f.has_tongue) {
-      if (!f.tongue_sketched) return 'antiques';
+      if (!f.tongue_sketched) return S.knowsChiado() ? 'antiques' : null;
       if (!f.knows_twin) return 'se_museum'; // (up the tower, through the museum and the cloister)
     }
     return null;
   };
-
-  // the workshop is finished once the tide clock is wound with the key, the repair register read, the
-  // tide card in Alan's pocket and the spare key off the board: then it leaves the map for good
-  S.ferreiraDone = () => { const f = F(); return !!(f.tide_wound && f.read_repair && f.tide_known && (f.tidecardTaken || G.has('tidecard')) && f.vkeyTaken && (f.bkeyTaken || !S.bastosKeyHere || !S.bastosKeyHere())); };
 
   // something already done, tried again: three replies in turn (Chapter V, the short one)
   let doneN = 0;
@@ -463,7 +537,7 @@
     if (f.ines_plan && !f.reserve_raided) {
       if (f.heist_done) return 'ines_hint_register';
       if (!f.se_visited) return 'ines_hint_se';
-      if (!(f.se_exhibits >= 2) || !f.se_plan_on) return 'ines_hint_exhibits';
+      if (!f.se_plan_on) return 'ines_hint_exhibits';
       if (!(f.dig_questions >= 3)) return 'ines_hint_dig';
       if (!f.lanyard_taken) return f.in_pit ? 'ines_hint_shirt' : 'ines_hint_lanyard';
       if (!f.key_tossed) return 'ines_hint_toss_2';
@@ -480,13 +554,8 @@
     if (!f.knows_1955_boy) return 'ines_hint_file';
     // the clockmaker's lock: once tried, or once everything else in the chapter is done and the tide card it holds
     // is all that's missing (Ch. II can't end without it, and the convent stays shut till then)
-    if (f.ch === 2 && !f.drawer_unlocked && !has('tidecard') && !f.tidecardTaken && (f.lock_tried || f.turnings_deduced)) return 'ines_hint_clocks';
-    if (f.ch === 2 && !f.turnings_deduced) { // B9: Ferreira's -> Rui -> his Diário -> the notebook
-      if (!has('newspaper') && !f.ferreira_told) return 'ines_hint_paper_2';
-      if (!has('newspaper')) return 'ines_hint_paper_3';
-      if (!f.lore_turnings) return 'ines_hint_river';
-      return 'ines_hint_paper_4';
-    }
+    if (f.ch === 2 && !f.drawer_unlocked && !has('tidecard') && !f.tidecardTaken) return 'ines_hint_clocks';
+    if (f.ch === 2 && !f.turnings_deduced) return f.lore_turnings ? 'ines_hint_paper_4' : 'ines_hint_river'; // the tide table on the notebook
     if (f.ch === 2 && f.heist_done && !f.knows_withdrawn && f.turnings_deduced) return 'ines_hint_rui_theft'; // B7: Rui's news about the Sé
     if (f.ch === 2 && S.bastosKeyHere && S.bastosKeyHere() && !f.bastos_done) return S.ofeliaWaits() ? 'ines_hint_ofelia_shop' : f.bastos_known || has('bkey') ? 'ines_hint_bastos' : 'ines_hint_spares'; // Prof. Bastos's flat
     if (!f.decoded && f.ch2_done && S.needBells && S.needBells()) return f.charter_shown ? 'ines_hint_bells2' : 'ines_hint_bells';
@@ -494,6 +563,7 @@
     // (once Alan has chosen the Chiado, the map marks Lacerda's first: the hint follows the same thread)
     if (!f.founder_order && !(f.chose_chiado && !f.has_tongue)) return 'ines_hint_order';
     if (!f.has_tongue) { // Lacerda's case -> Abílio reads the sketch -> Vasco lends the twin -> the swap
+      if (!S.knowsChiado()) return 'ines_hint_ad';
       if (!f.tongue_sketched) return f.case_known ? 'ines_hint_see_case' : 'ines_hint_lacerda_shop'; // she can't know there's a case before anyone has seen the shop
       if (!f.knows_twin) return 'ines_hint_sketch_abilio';
       if (!has('twin')) return 'ines_hint_ask_vasco';

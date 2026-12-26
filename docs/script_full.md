@@ -340,8 +340,24 @@ Lines marked † are not referenced by name in the story code: some are built fr
 
 ## Antiguidades Lacerda
 
-- **Narrator** (narr_look_antiques): Antiguidades Lacerda. A hundred clocks tick in no particular agreement, as if each one keeps the time of a different century.
-- **Narrator** (narr_look_clocks): Clocks, dozens of them. Not one agrees on the hour, which is perhaps the most honest thing in the shop.
+- **Narrator** (narr_look_antiques): Antiguidades Lacerda. Saints without churches, charts without ships, a bell without a deck. Everything in here used to belong to somebody.
+- **Narrator** (narr_look_clocks): One tall clock, walnut, still going. Four small ones on a shelf, and no two of the five agree.
+- **Lacerda** (lacerda_hist_tiles): In the old convent of Madre de Deus there is a view of Lisbon in tiles, twenty-three metres long. Every church, every palace, as they stood before the earthquake. It is the best portrait we have of the deceased.
+- **Lacerda** (lacerda_hist_river): When the ground stopped shaking, people ran to the river. The water had drawn back. They stood and looked at old wrecks lying in the mud.
+- **Alan** (alan_hist_river): Why didn't they run?
+- **Lacerda** (lacerda_hist_river_2): They were curious, Senhor Sanches. Like you.
+- **Lacerda** (lacerda_hist_map): In fifteen hundred and two, a gentleman working for the Duke of Ferrara carried a map of the new world out of Lisbon. Twelve gold ducats. It was supposed to be a secret.
+- **Alan** (alan_hist_map): Twelve ducats. I've paid more for parking.
+- **Lacerda** (lacerda_hist_wood): After the earthquake the king refused to sleep under stone. They built him a palace of wood, at Ajuda. In seventeen ninety-four it burned down.
+- **Alan** (alan_hist_wood): You can't win with houses.
+- **Lacerda** (lacerda_hist_china): Portugal was among the first in Europe to order its own porcelain from China. On one early jug the royal arms are upside down. Nobody had told the painter which way was up.
+- **Lacerda** (lacerda_hist_vincent): Saint Vincent, my namesake. His body came to Lisbon by ship in eleven seventy-three. Two ravens, they say, guarded it all the way. They are still on the city's coat of arms.
+- **Alan** (alan_hist_vincent): I've had worse company on a boat.
+- **Lacerda** (lacerda_hist_bertrand): The Bertrand bookshop, round the corner, was founded in seventeen thirty-two. And how is yours, Senhor Sanches?
+- **Alan** (alan_hist_bertrand): Open. Most days.
+- **Lacerda** (lacerda_hist_rhino): In fifteen fifteen, a rhinoceros came to Lisbon from India. The king sent it on to the pope, as a present. The ship sank on the way.
+- **Alan** (alan_hist_rhino): Did anybody ask the rhinoceros?
+- **Lacerda** (lacerda_hist_cage): The houses downtown were rebuilt with a cage of timber inside the walls, to sway and not fall. They say soldiers marched round the first one, to see if it would stand.
 - **Narrator** (narr_look_lacerda): Vicente Lacerda: silver hair, cream linen, and the patient smile of a man who has never once been told no.
 - **Alan** (alan_lac_clocks): That's quite a collection of clocks.
 - **Lacerda** (lacerda_clocks): I collect time. Other people's.
@@ -471,21 +487,82 @@ Lines marked † are not referenced by name in the story code: some are built fr
 
 - **Zé** (ze_rom_1): [low, rough] That thing took my mother. And a bookseller breaks it with a bell's tongue. Come here.
 
-*(Alan hesitates (he's already falling for Vasco); Zé gives him the door; Alan chooses)*
+*(Alan is tempted, not convinced; Zé leaves him the ladder; Alan chooses)*
 
-- **Alan** (alan_rom_hesitate): [pause, quietly] Zé... there's someone. Sort of. A man with a trowel, who's still waiting for the truth from me.
+- **Alan** (alan_rom_tempted): [quietly, tempted] This is a bad idea. [pause] I'm trying to remember why.
 - **Zé** (ze_rom_admire): [low, hungry, looking him up and down] Look at you. I don't get men like you down here, bookseller. The river sends me sardines.
-- **Zé** (ze_rom_hold_2): [low, a half step back, not taking his eyes off him] Then go home to him. [beat] You're still standing here.
+- **Zé** (ze_rom_ladder): [low, rough, amused] Then go. Ladder's there. [beat] You're still standing here.
 - **Zé** (ze_rom_take): [rough, taking hold of him] Good. Now you do as you're told, Sanches.
-- **Narrator** (narr_rom_choice): He should have. He thought about the trowel, and the lie, and the river that had nearly had them both. Then Alan Sanches, who had never once in his life made the first move, made it.
-- **Alan** (alan_rom_guilt): [quietly, to himself] Thursday. I'll tell him Thursday.
+- **Narrator** (narr_rom_ladder): He looked at the ladder. He had eleven good reasons to climb it, and he got as far as the second. Then Alan Sanches did what he always did with a good reason, and left it for later.
 - **Alan** (alan_rom_1): [nervous, talking fast] I should mention I bruise easily, and I talk when I'm nervous, and right now I am extremely—
 - **Zé** (ze_rom_2): [quiet, commanding] Stop talking, Sanches.
 - **Narrator** (narr_rom_1): For thirty-seven years, Alan Sanches had talked his way out of everything. Zé Coutinho did not leave him the room. For once in his life, Alan did not want it.
-- **Narrator** (narr_rom_2): The bunk complained, and the boat rocked, and nobody was counting. It was over almost as fast as it began.
+- **Zé** (ze_night_1): [husky, slow, very close] You saved my life, bookseller. [beat] I'll be thanking you all night. [beat] But first, a boat needs discipline.
+- **Alan** (alan_night_1): [breathless, husky whisper, nervous] What sort of discipline, Captain?
+- **Zé** (ze_night_2): [low, husky, slow command] Hands on the wall. [beat] Arse out. [beat] And wait for your lashes.
+- **Alan** (alan_night_2): [frightened, breath catching] Lashes? [beat] [small voice] How many?
+- **Zé** (ze_night_3): [murmuring into his ear, husky] You've plenty of sins to pay for, bookseller.
+- **Alan** (alan_night_3): [breathless whisper, frightened and wanting it] Then make me pay, Captain.
+- **Zé** (ze_night_4): Hands up. Flat on the wall.
+- **Alan** (alan_night_4): [whispering] ...Yes, Captain.
+- **Zé** (ze_night_5): [quiet, dry] You're shaking.
+- **Alan** (alan_night_5): [through his teeth] It's the boat.
+- **Zé** (ze_night_6): [murmuring, amused, very close] The boat isn't moving.
+- **Zé** (ze_night_7): [husky, slow, enjoying it] One more thing. [beat] Those wet boxers. [beat] Off. [beat] Slowly.
+- **Alan** (alan_night_6): [shy, shaky whisper] I've nothing else on, Captain.
+- **Zé** (ze_night_8): [deep appreciative growl, slow] Much better. [beat] Now that is a fine arse. Daddy Zé is going to have fun tonight.
+- **Zé** (ze_night_9): [low, husky, slow] See this hand? In a minute you'll have it on your arse, in red. [beat] Both cheeks.
+- **Alan** (alan_night_7): [breathless whisper, trembling] Not too hard, Captain. [beat] [quieter, daring] Not too soft.
+- **Alan** (alan_night_8): [trying to sound brave, voice unsteady, a hint of cheek] Go on, then. [beat] Captain.
+- **Alan** (alan_night_9): [yelps] Ow!
+- **Zé** (ze_night_10): [deadpan] That's for waking me up.
+- **Narrator** (narr_night_1): Thirty years of hauling nets had gone into that hand. Even the hand felt it.
+- **Alan** (alan_night_10): [pleading, trembling, desperate] Mercy, Captain. Please. I'm begging you.
+- **Zé** (ze_night_11): [cheerful] Not on my boat. And this one's for breaking into it.
+- **Alan** (alan_night_11): [a long groan, then very polite] Thank you, Captain.
+- **Zé** (ze_night_12): And one for untying my mooring line.
+- **Alan** (alan_night_12): [yelps in pain, then pleading fast, out of breath] Ow! Please! I'll tie it back! I swear!
+- **Alan** (alan_night_13): [breath shaking, hopeful and frightened] Is that... all of them?
+- **Zé** (ze_night_13): [stern] You want more? My boat. I decide. [beat] And it's Captain to you.
+- **Alan** (alan_night_14): [meek, very obedient] Yes, Captain. Sorry, Captain. [beat] [quiet, cheeky] Please, Captain.
+- **Zé** (ze_night_14): [husky, tender and dangerous] Don't look so sad. [beat] I've only just started with you.
+- **Alan** (alan_night_15): [whispering, vulnerable, pleading] Be gentle with me, Captain. Please.
+- **Zé** (ze_night_15): [lifting him] Up you come. Anchors aweigh.
+- **Alan** (alan_night_16): [no air left] Where are we going?
+- **Zé** (ze_night_16): Over there. The bunk.
+- **Alan** (alan_night_17): [resigned] That's three steps. I can walk.
+- **Zé** (ze_night_17): Cargo doesn't walk.
+- **Zé** (ze_night_18): [low, close] Now. [beat] Time you met my sea monster.
+- **Alan** (alan_night_18): [alarmed whisper] Your what?
+- **Zé** (ze_night_19): [low, slow, calm, certain] You'll see.
+- **Zé** (ze_night_20): [murmuring, slow, hungry] Trust me. [beat] This is going to hurt more than my hand.
+- **Alan** (alan_night_19): [nervous whisper, begging] Then go slowly, Captain. Please.
+- **Zé** (ze_night_21): [very proud] Go on, then. Pull the captain's trousers down.
+- **Alan** (alan_night_20): [swallows, obedient] Aye aye, Captain. [beat] [shocked, breathless whisper] Oh, my God.
+- **Zé** (ze_night_22): [looking down his nose] Like what you see?
+- **Alan** (alan_night_21): [awed whisper] It's magnificent. [beat] [panic rising] It's terrifying.
+- **Zé** (ze_night_23): [enormously proud] That is the Sea Monster.
+- **Alan** (alan_night_22): [small frightened voice, awed] Captain, please. [beat] I'll need a wheelchair after this.
+- **Zé** (ze_night_24): [low, husky command] We'll see. Turn round. [beat] Hands and knees, bookseller.
+- **Alan** (alan_night_23): [nervous, giving in, breathless] All right. Yes. [beat] Just... spare me a little, Captain.
+- **Zé** (ze_night_25): [whispering into his ear, slow, hungry] The sea monster has no mercy.
+- **Alan** (alan_night_24): [breath catching, a frightened whisper with a hint of a smile] Good.
+- **Zé** (ze_night_26): [husky, breathing hard] Then hold on to something, bookseller. It's going to get rough.
+- **Alan** (alan_night_25): [husky, breathless, eager] Holding on, Captain.
+- **Zé** (ze_night_27): [low, warm, pleased with himself] Easy now, bookseller.
+- **Alan** (alan_night_26): [strained groan through his teeth, breathing hard] Slowly, Captain. [beat] Slowly.
+- **Zé** (ze_night_28): [deep, satisfied groan, enjoying himself] That's it. Hold the line.
+- **Alan** (alan_night_27): [shaky breath, a low groan that melts into a sigh] Oh, that's better.
+- **Zé** (ze_night_29): [low contented rumble, teasing] Still want mercy?
+- **Alan** (alan_night_28): [breathless, pleading, melting] No. [beat] Don't stop, Captain.
+- **Narrator** (narr_night_2): [dry] The Maria Fé rocked at her moorings. There was no wind. [beat] The whole quay pretended not to notice.
+- **Alan** (alan_night_29): [exhausted, blissful] I can't feel my legs.
+- **Zé** (ze_night_30): [gruff, very content] I've no wheelchair. [beat] I've got a fish cart.
 - **Alan** (alan_rom_2): [sleepy, smiling] So. That happened.
 - **Zé** (ze_rom_3): [gruff, matter-of-fact] It did. Button your shirt, bookseller. You've still got a bell to ring.
 - **Alan** (alan_rom_3): [softly, happy] Yes, Captain.
+- **Alan** (alan_rom_sore): [wincing] Ow. My arse. [beat] I'll be saving Lisbon standing up.
+- **Zé** (ze_rom_bench): [gruff, amused] You'll live. My bench won't.
 - **Alan** (alan_ringout): [pause] She always answers. She answers when it's for me and I'm standing right next to it.
 - **Narrator** (narr_ch4_end): The note from the tongue crossed the river and climbed the Chiado and found the man it was meant for. He put down his coffee. He went to fetch his coat. In a bookshop in the Alfama, a kettle boiled dry.
 
@@ -502,7 +579,7 @@ Lines marked † are not referenced by name in the story code: some are built fr
 - **Narrator** (narr_ch5_card): Night came early, as it does in fog, and found the door of the Livraria Sanches standing open, which it had not done in a hundred years.
 - **Alan** (alan_ines_gone): [quietly] Inês? [pause]
 - **Narrator** (narr_look_salt_line): A line of salt runs across the floorboards from the door to the counter, like the mark a tide leaves when it goes out.
-- **Narrator** (narr_look_kettle_dry): The kettle lies on its side on the cold ring. It has boiled dry, and the room smells of hot metal and fog.
+- **Narrator** (narr_look_kettle_dry): The kettle lies on its side, off its base. It has boiled dry, and the room smells of hot metal and fog.
 - **Alan** (alan_look_pessoa_machine): He's asleep on the answering machine. It's warm, and it's the one thing in the room I need. Naturally.
 - **Alan** (alan_take_pessoa_machine): He's dug in. Nine kilos of no, now with added loyalty.
 - **Alan** (alan_lamp_machine): He's learned. The machine is warm by itself. One of us has learned something today.
@@ -876,8 +953,12 @@ Lines marked † are not referenced by name in the story code: some are built fr
 
 # playtest round: quay after the boat, washhouse after the bath, greetings
 
-- **Zé** (ze_river_2): [low, a half smile] And if you need me on you again... you know where I moor.
+- **Zé** (ze_river_sea): [low, half a smile] And if you ever want showing again what a real man of the sea can do... I'm always here.
 - **Alan** (alan_river_2): [flustered] Noted. Strictly for... maritime emergencies.
+- **Alan** (alan_rom_tell): [quietly, half smiling] It's always fun. [beat] And then I put my jacket on and go home, and there's nobody to tell.
+- **Alan** (alan_quay_vasco): [quietly] And I know who I'd like to come home to. [beat] One Roman pit, one borrowed clapper, and I can't get him out of my head.
+- **Alan** (alan_quay_sanches): [uneasy] I don't owe him a confession. We've barely had a conversation. [beat] So why do I feel as if I've trodden on something?
+- **Alan** (alan_rom_guilt): [quietly, to himself] Thursday, then. [pause] And I'd like to turn up as somebody better than this.
 - **Celeste** (celeste_after_hello): [knowing] Menino. You were on that boat a long while. The Maria Fé was rocking harder than the river, and the river is flat as a plate.
 - **Alan** (alan_after_celeste): [flustered] Below decks. Heavy weather. Very... localised.
 - **Celeste** (celeste_after_laugh): [laughs] Localised. I'll tell the coastguard.
@@ -1059,6 +1140,8 @@ Lines marked † are not referenced by name in the story code: some are built fr
 - **Alan** (alan_romantic): Be romantic about it. Somebody should be.
 - **Dr. Teles** (vasco_bottom): [eager] You have to see the bottom. That's where it gets interesting.
 - **Alan** (alan_bottom): Story of my life.
+- **Inês** (ines_pit_ladder): [calling over, teasing] Eyes on the ladder, Alan. Not on the archaeologist.
+- **Alan** (alan_pit_slip): [startled] I wasn't looking at... [losing his balance] whoa!
 - **Dr. Teles** (vasco_close): [catching him, close] Careful. It's eighteenth-century.
 - **Alan** (alan_close): So's my technique.
 - **Alan** (alan_lanyard_far): He'd notice. I need to be a lot closer, and he needs to be a lot more distracted.

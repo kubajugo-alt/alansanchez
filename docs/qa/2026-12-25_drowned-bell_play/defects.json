@@ -1,0 +1,750 @@
+[
+ {
+  "id": "PLA-001",
+  "title": "Closing the page during the end of Chapter III leaves a save that can't go on",
+  "category": "gameplay",
+  "severity": "P0",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "III",
+   "place": "shop",
+   "subject": "S.ch3End, Duarte's visit"
+  },
+  "build": "live deploy 6b2e88c5 (commit f061a04e)",
+  "environment": "Chromium (Playwright), Linux, 1280x720, no GPU; local copy of the same commit on port 8113, confirmed on the live site where the basis is observed",
+  "preconditions": "Chapter III done: the tongue taken, the founders in order, Duarte charmed in Chapter I.",
+  "steps": [
+   "Walk into the bookshop.",
+   "At Duarte's visit answer \"Another time, Duarte.\" (or \"Show him the piano.\").",
+   "Close or reload the page while Alan and Inês talk about the song, before the Chapter IV card.",
+   "Continue."
+  ],
+  "expected": "The ending goes on, or plays again.",
+  "actual": "Alan stands in the shop in Chapter III without the ledger. Inês says \"Cais do Sodré\", the map has no Cais do Sodré, and walking in again does nothing. Only New Game or an older save of the player's own gets out.",
+  "frequency": "4 of 4 saves written there, by both answers; once on the live site with a real reload (autosave 82 s in, closed at 83 s)",
+  "reproduced": true,
+  "impact": "The game cannot be finished from that save, and it is the only autosave.",
+  "evidence": [
+   "evidence/PLA-001/choice.jpg",
+   "evidence/PLA-001/before_close.jpg",
+   "evidence/PLA-001/after_continue.jpg",
+   "evidence/PLA-001/map.jpg"
+  ],
+  "suspected_cause": "Fact: S.ch3End (js/story/ch3.js) sets ch3_done and takes the ledger at its start; S.visitGuitar, downstairs and S.sinoTalk (js/story/visits.js) autosave while ch is still 3; shopChapterEnd (js/story/main.js) needs !ch3_done, the Cais pin needs ch 4.",
+  "recommendation": "Pick the ending up again from the flags (done in the tree), and add a test that loads every autosave written while a scene runs.",
+  "acceptance_criteria": [
+   "Each autosave written between the shop door and the end of the pages, loaded again, reaches Chapter IV with the quay open, by both answers."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Repaired in the tree (log 166); verified there with six saves (three per answer). The live site still has it."
+ },
+ {
+  "id": "PLA-005",
+  "title": "Leaving the casting pit by the museum door shrinks Alan in every room after it",
+  "category": "gameplay",
+  "severity": "P1",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "I",
+   "place": "se_cloister and every later room",
+   "subject": "Alan's height"
+  },
+  "build": "live deploy 6b2e88c5 (commit f061a04e)",
+  "environment": "Chromium (Playwright), Linux, 1280x720, no GPU; local copy of the same commit on port 8113, confirmed on the live site where the basis is observed",
+  "preconditions": "Vasco has pulled Alan down into the pit.",
+  "steps": [
+   "In the pit, click the Museum doorway instead of going on with Vasco.",
+   "Go out to the map and to the shop.",
+   "Or: go back into the cloister and click Vasco."
+  ],
+  "expected": "He climbs out first, or says he is busy; his size stays right.",
+  "actual": "He walks through the pit's wall and the chain without climbing. After that he is 262 px high in the museum, before the Sé, in the street and in the shop (his head level with the counter). Back in the cloister he stands on the rim, then walks through the chain and over the open pit and drops in.",
+  "frequency": "every time (3 of 3, twice on the live site at normal speed)",
+  "reproduced": true,
+  "impact": "Very visible in a scene made to impress; it lasts until the pit is finished or the page is reloaded.",
+  "evidence": [
+   "evidence/PLA-005/leave_and_return_live.jpg",
+   "evidence/PLA-005/small_alan_in_other_rooms_live.jpg"
+  ],
+  "suspected_cause": "Fact: the Museum exit stays open while in_pit; the per-frame code clears _pit once he is outside the pit but not player.h, and the cloister's leave() resets only a figure that still has _pit.",
+  "recommendation": "No exit while in_pit; always clear height, sinking and clipping on leaving (done in the tree).",
+  "acceptance_criteria": [
+   "In the pit the doorway answers with a line.",
+   "After any way out of the cloister player.h is null.",
+   "A save made in the museum with in_pit puts him back in the pit."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Repaired in the tree (log 167); verified there: 4 clicks, a double click and 25 random clicks on that side leave him in the pit, and the old save is put right."
+ },
+ {
+  "id": "PLA-002",
+  "title": "Closing the page under the Chapter IV card skips Inês's pages",
+  "category": "narrative",
+  "severity": "P2",
+  "classification": "confirmed defect",
+  "basis": "automated",
+  "location": {
+   "chapter": "IV",
+   "place": "antiques / shop",
+   "subject": "S.ch3End after the card"
+  },
+  "build": "live deploy 6b2e88c5 (commit f061a04e)",
+  "environment": "Chromium (Playwright), Linux, 1280x720, no GPU; local copy of the same commit on port 8113, confirmed on the live site where the basis is observed",
+  "preconditions": "As PLA-001, the page closed while the card or its line is up.",
+  "steps": [
+   "Let the ending run to the Chapter IV card.",
+   "Close the page there.",
+   "Continue."
+  ],
+  "expected": "Inês reads the pages out.",
+  "actual": "Alan stands in Lacerda's shop in Chapter IV, the quay is open, genealogy_read is never set: the scene with the families, the ages and the clue for the rite is lost.",
+  "frequency": "2 of 2 saves",
+  "reproduced": true,
+  "impact": "The reason for the order of the strokes is never told.",
+  "evidence": [],
+  "suspected_cause": "Fact: S.chapter autosaves in the antiques room, before the scene in the shop.",
+  "recommendation": "As PLA-001 (done in the tree: antiques.resume).",
+  "acceptance_criteria": [
+   "The save written under the card plays the pages."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Repaired in the tree (log 166); verified there by both answers."
+ },
+ {
+  "id": "PLA-006",
+  "title": "The title takes clicks and keys before it shows its buttons, and then stays black",
+  "category": "technical",
+  "severity": "P2",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "title",
+   "place": "title screen",
+   "subject": "New Game, Continue"
+  },
+  "build": "live deploy 6b2e88c5 (commit f061a04e)",
+  "environment": "Chromium (Playwright), Linux, 1280x720, no GPU; local copy of the same commit on port 8113, confirmed on the live site where the basis is observed",
+  "preconditions": "A returning player (the content question is answered already) on 9 Mbit/s or slower.",
+  "steps": [
+   "Open the game.",
+   "Before the buttons have faded in, click where New Game or Continue will be, or press Tab and Enter.",
+   "Wait."
+  ],
+  "expected": "Nothing happens until the game is ready, or it starts once it is.",
+  "actual": "The title goes and the screen stays black for good (watched for 40 s). Console: \"Cannot read properties of undefined (reading 'name')\" at itemName, inventory.js:25. The save is not harmed; a reload helps.",
+  "frequency": "6 of 6 inside the window: about 0.4 s after the buttons get their handlers, at 9 and at 1.6 Mbit/s",
+  "reproduced": true,
+  "impact": "Impatient players and screen reader users (the buttons are in the tree while invisible) meet a dead game.",
+  "evidence": [
+   "evidence/PLA-006/black_screen_40s_after_click_live.jpg"
+  ],
+  "suspected_cause": "Fact: #title .menu is only opacity 0 until .ready (css/style.css:190); btn-new and btn-continue get their onclick in js/story/main.js:291 before E.init has registered the items and rooms.",
+  "recommendation": "visibility: hidden on #title:not(.ready) .menu, and G.begin waits for init.",
+  "acceptance_criteria": [
+   "A click or Enter at any moment of the loading starts the game or does nothing.",
+   "No page error."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "PLA-007",
+  "title": "A preview link that reaches the ending deletes the player's own saved game",
+  "category": "technical",
+  "severity": "P2",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "V",
+   "place": "?scene=finalerace, finale and any link that ends in the epilogue",
+   "subject": "S.epilogue"
+  },
+  "build": "live deploy 6b2e88c5 (commit f061a04e)",
+  "environment": "Chromium (Playwright), Linux, 1280x720, no GPU; local copy of the same commit on port 8113, confirmed on the live site where the basis is observed",
+  "preconditions": "A game saved in the same browser.",
+  "steps": [
+   "Have an autosave.",
+   "Open ?scene=finalerace and play it to the credits.",
+   "Go back to the game."
+  ],
+  "expected": "Preview links never touch a save.",
+  "actual": "drowned-bell-save-v3 is gone about 4 s after the credits open; Continue has nothing (or only the save made in the menu).",
+  "frequency": "2 of 2, once on the live site: the autosave gone, the save made in the menu kept",
+  "reproduced": true,
+  "impact": "Whoever reviews the finale by link loses the game in progress.",
+  "evidence": [],
+  "suspected_cause": "Fact: js/story/ch5.js:1073 removes the key without the ?scene= check that E.autosave has.",
+  "recommendation": "Skip the removal when the address has ?scene=.",
+  "acceptance_criteria": [
+   "The key is byte for byte the same after any preview link."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "PLA-010",
+  "title": "The menu cannot be opened with the keyboard, and Tab on the title goes to buttons that lie under it",
+  "category": "accessibility",
+  "severity": "P2",
+  "classification": "confirmed defect",
+  "basis": "automated",
+  "location": {
+   "chapter": "all",
+   "place": "every room; title",
+   "subject": "menu-btn"
+  },
+  "build": "live deploy 6b2e88c5 (commit f061a04e)",
+  "environment": "Chromium (Playwright), Linux, 1280x720, no GPU; local copy of the same commit on port 8113, confirmed on the live site where the basis is observed",
+  "preconditions": "Keyboard only.",
+  "steps": [
+   "In a room press Tab as often as you like.",
+   "On the title press Tab."
+  ],
+  "expected": "Every control can be reached; focus is only on what is shown.",
+  "actual": "Tab only steps through the things in the room (60 presses, never the menu) and no key opens it: no saving, volume, text size or motion setting without a mouse. On the title the first three stops are the bag, the menu and the hotspot button, which the title covers.",
+  "frequency": "1 of 1",
+  "reproduced": true,
+  "impact": "A keyboard player cannot save, make the text larger or calm the motion once the game has begun.",
+  "evidence": [],
+  "suspected_cause": "Fact: js/engine/input.js:258 takes every Tab in a room for the hotspots; no key is bound to #menu-btn.",
+  "recommendation": "Put ☰, ◎, ✦ and ✎ at the end of the Tab round, or bind M; make what the title covers inert.",
+  "acceptance_criteria": [
+   "With keys alone: open the menu, save, change the text size, close with Escape."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "PLA-016",
+  "title": "The clock lock cannot be opened with the keyboard, so a keyboard player is stuck in Chapter II",
+  "category": "accessibility",
+  "severity": "P2",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "II",
+   "place": "ferreira",
+   "subject": "Desk drawer, Ferreira's four-wheel lock"
+  },
+  "build": "live deploy 6b2e88c5 (commit f061a04e)",
+  "environment": "Chromium (Playwright), Linux, 1280x720, no GPU; local copy of the same commit on port 8113, confirmed on the live site where the basis is observed",
+  "preconditions": "Keyboard only; the desk key has been used on the tide clock (step 74 of the walkthrough).",
+  "steps": [
+   "Press Tab until \"Desk drawer\" is named, then Enter: the lock opens.",
+   "Try Tab, the arrow keys, the digits, Enter and Space."
+  ],
+  "expected": "The wheels can be turned and the knob tried.",
+  "actual": "No key turns a wheel (the code stays 0000 after 27 keys). The tide card is in that drawer and Chapter II cannot end without it.",
+  "frequency": "every time (local copy, and once on the live site from the room)",
+  "reproduced": true,
+  "impact": "The game cannot be finished with the keyboard alone. The cipher wheel and the rite do work by keyboard.",
+  "evidence": [
+   "evidence/PLA-016/after_27_keys_live.jpg"
+  ],
+  "suspected_cause": "Fact: S.drawerLock (js/story/docs.js:154) draws the wheels on a canvas that has only c.onclick. The project's keyboard test (input_ui.mjs) plays the rite, not this lock; TDB-018 was closed on that test.",
+  "recommendation": "Four buttons over the wheels, or: left/right choose a wheel, up/down turn it, Enter tries the knob. Say the digits in an aria-label.",
+  "acceptance_criteria": [
+   "With keys alone: 0312 opens the drawer from the room, and a wrong code gives alan_wrong_code.",
+   "input_ui.mjs includes the lock."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "PLA-019",
+  "title": "If Google's font server does not answer, the game never starts and an offline download never finishes",
+  "category": "technical",
+  "severity": "P2",
+  "classification": "confirmed defect",
+  "basis": "automated",
+  "location": {
+   "chapter": "all",
+   "place": "index.html; Play offline",
+   "subject": "web fonts"
+  },
+  "build": "live deploy 6b2e88c5 (commit f061a04e)",
+  "environment": "Chromium (Playwright), Linux, 1280x720, no GPU; local copy of the same commit on port 8113, confirmed on the live site where the basis is observed",
+  "preconditions": "The request to fonts.googleapis.com is swallowed instead of refused (a strict firewall, some countries, a filtering router). Simulated: the test browser left that one request unanswered.",
+  "steps": [
+   "Leave the font request unanswered and open the game.",
+   "Separately: let the page start, then leave it unanswered and press Play offline, Download."
+  ],
+  "expected": "The game starts with the fallback fonts; the copy is marked ready.",
+  "actual": "Start: no title and no script running after 90 s (refused instead: ready after 0.5 s). Download: with a small pack of 71 files the panel stays at \"Downloading\" for the 60 s watched; with a refused request it is ready after 1 s. (The whole game's download stops for another reason: PLA-020.)",
+  "frequency": "1 of 1 each, with the refused case beside it",
+  "reproduced": true,
+  "impact": "A blank page for some players, although nothing the game needs is missing.",
+  "evidence": [],
+  "suspected_cause": "Fact: the stylesheet link in index.html:10 blocks the scripts after it; fonts() in js/offline.js awaits fetch() with no time limit before the version is kept. The counter also redraws only now and then, so it never shows the last files.",
+  "recommendation": "Keep the five font families in the game itself (they also go into the offline copy, and no player's address is sent to a third party). At the least: load the sheet without blocking and give fonts() 5 s.",
+  "acceptance_criteria": [
+   "With the font request unanswered the title is ready within its usual time.",
+   "The download ends as \"Ready offline\"."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "PLA-020",
+  "title": "Play offline never finishes: the whole game is too many files for the browser to list",
+  "category": "technical",
+  "severity": "P2",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "all",
+   "place": "menu and title, Play offline",
+   "subject": "js/offline.js"
+  },
+  "build": "live deploy 6b2e88c5 (commit f061a04e)",
+  "environment": "Chromium (Playwright), Linux, 1280x720, no GPU; local copy of the same commit on port 8113, confirmed on the live site where the basis is observed",
+  "preconditions": "Chromium; nothing downloaded before.",
+  "steps": [
+   "Press Play offline, Download for offline, and wait until the last file is in.",
+   "Reload the page and open Play offline again."
+  ],
+  "expected": "\"Ready offline\", and a later visit fetches only what changed.",
+  "actual": "Page error \"Failed to execute 'keys' on 'Cache': Operation too large.\" when the last file is in (89 s on the local server). The panel stays at \"Downloading ... 21,020 of 21,063 files\" for good, with a Pause button that does nothing. After a reload it offers the whole download (639 MB) again, as if nothing were stored, and the same happens again. The stored files do play without a connection (title, bath, quay), but the game never says so, and an existing copy can no longer be updated properly.",
+  "frequency": "4 of 4 whole downloads (local copy of the current tree); the limit itself measured on the live site with the live list",
+  "reproduced": true,
+  "impact": "Nobody on Chrome or Edge can complete an offline copy, and each try costs 639 MB.",
+  "evidence": [
+   "evidence/PLA-020/copy_plays_offline.jpg"
+  ],
+  "suspected_cause": "Fact: Cache.keys() is refused somewhere between 18,000 and 19,000 files with the live site's addresses; the live build has 20,934 (19,710 before commit 765e7f52, which was over the limit too). js/offline.js calls keys() at the end of run() without a catch; haveMap() catches it and answers \"nothing stored\". Nobody saw it because offline.mjs waits 30 min for the end and is not part of the usual run, and run()'s exception is shown nowhere.",
+  "recommendation": "Don't list the cache: keep to the have-map (delete by the paths of the old pack, check single files with match), or split the copy over several caches of at most 5,000 files. Catch what run() throws and show the panel's error text.",
+  "acceptance_criteria": [
+   "The download of the whole game ends as \"Ready offline\" in Chromium.",
+   "After a reload the panel offers nothing to download; after a changed file it fetches only that file.",
+   "offline.mjs passes to its end on each build."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "PLA-003",
+  "title": "The velvet stays bare after the twin is laid on it, if Alan took the tongue first",
+  "category": "graphics",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "III",
+   "place": "antiques",
+   "subject": "display case"
+  },
+  "build": "live deploy 6b2e88c5 (commit f061a04e)",
+  "environment": "Chromium (Playwright), Linux, 1280x720, no GPU; local copy of the same commit on port 8113, confirmed on the live site where the basis is observed",
+  "preconditions": "Lacerda is in the back room, the case is open, the twin is in the bag.",
+  "steps": [
+   "Take the tongue from the case.",
+   "Use the twin on the case.",
+   "Look at the case while Alan speaks of \"the same dent in the velvet\"."
+  ],
+  "expected": "The twin lies on the velvet.",
+  "actual": "The velvet stays empty until he leaves; a moment later Lacerda looks at the case and suspects nothing.",
+  "frequency": "1 of 1 at normal speed",
+  "reproduced": true,
+  "impact": "The trick's result is not shown.",
+  "evidence": [
+   "evidence/PLA-003/lac_swapped.jpg",
+   "evidence/PLA-003/lac_taken.jpg"
+  ],
+  "suspected_cause": "Fact: S.grabTongue sets grabbed, the swap does not clear it, and the picture of the empty case is drawn while it is set.",
+  "recommendation": "Clear grabbed in the twin handler.",
+  "acceptance_criteria": [
+   "The case shows a tongue after the swap, whichever way it is done."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "PLA-004",
+  "title": "After Continue, Lacerda stands behind his counter while the game holds him to be in the back room",
+  "category": "gameplay",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "automated",
+  "location": {
+   "chapter": "III",
+   "place": "antiques",
+   "subject": "Lacerda"
+  },
+  "build": "live deploy 6b2e88c5 (commit f061a04e)",
+  "environment": "Chromium (Playwright), Linux, 1280x720, no GPU; local copy of the same commit on port 8113, confirmed on the live site where the basis is observed",
+  "preconditions": "He has gone to fetch the music box.",
+  "steps": [
+   "Reload the page.",
+   "Continue.",
+   "Act three times."
+  ],
+  "expected": "He is away, or the talk starts again.",
+  "actual": "He stands at the counter (x 250) and guards the case; lac_away is still set, so he jumps to the curtain (x 1190) and \"comes back\" after the third action that counts.",
+  "frequency": "1 of 1",
+  "reproduced": true,
+  "impact": "Odd, but nothing is lost: ask about the box again.",
+  "evidence": [
+   "evidence/PLA-004/away_after_continue.jpg"
+  ],
+  "suspected_cause": "Fact: lac_away is saved, his visible flag is not.",
+  "recommendation": "Give him visible: !lac_away on load, or clear lac_away in the room's resume.",
+  "acceptance_criteria": [
+   "After a reload he is where the flags say."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "PLA-008",
+  "title": "The bag's hints send Alan to things he has already done",
+  "category": "puzzle",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "automated",
+  "location": {
+   "chapter": "IV and V",
+   "place": "the bag",
+   "subject": "S.inspectItems"
+  },
+  "build": "live deploy 6b2e88c5 (commit f061a04e)",
+  "environment": "Chromium (Playwright), Linux, 1280x720, no GPU; local copy of the same commit on port 8113, confirmed on the live site where the basis is observed",
+  "preconditions": "Chapter V, the shop at night (step 171).",
+  "steps": [
+   "Look at each thing in the bag."
+  ],
+  "expected": "A hint for what is still to do, or a word that it has done its work.",
+  "actual": "Ferreira's tide card: \"Somebody who lives on the river ought to see them. He might even believe me.\" (alan_use_tidecard, after Zé believed it). The vitrine key: \"It fits somebody's glass case.\" (alan_use_vkey, after the swap). The sketch: \"I should show it around.\" (alan_use_sketch). The case file: \"Somebody's grandmother would remember a boy.\" (alan_use_file55, after Celeste told him). The fragment: \"One of the others might like to hold it.\" (alan_use_fragment), when nobody who would take it can be reached any more.",
+  "frequency": "every time",
+  "reproduced": true,
+  "impact": "On the last night five of the twelve things in the bag point the wrong way.",
+  "evidence": [],
+  "suspected_cause": "Fact: USES in js/story/core.js picks the line from one early flag and has no state for \"done\".",
+  "recommendation": "A 'done' line for each (ze_believes, twin_swapped, knows_brotherhood, knows_1955_boy, ch 5).",
+  "acceptance_criteria": [
+   "In Chapter V no hint names a step already taken."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "PLA-009",
+  "title": "The ruined arches of the Carmo answer with the washhouse's words",
+  "category": "narrative",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "automated",
+  "location": {
+   "chapter": "III to V",
+   "place": "convent, convent_night",
+   "subject": "Ruined arches"
+  },
+  "build": "live deploy 6b2e88c5 (commit f061a04e)",
+  "environment": "Chromium (Playwright), Linux, 1280x720, no GPU; local copy of the same commit on port 8113, confirmed on the live site where the basis is observed",
+  "preconditions": "",
+  "steps": [
+   "Look at the ruined arches, by day or at midnight."
+  ],
+  "expected": "The Carmo: Gothic arches open to the sky since 1755.",
+  "actual": "narr_look_arches: \"Stone arches, black with a century of steam. The fog comes in under them as if it needs a wash.\" It is a line for the washhouse, and is used only here. In the cistern, Inês set free is described again as the \"part-time assistant\" (narr_look_ines).",
+  "frequency": "every time",
+  "reproduced": true,
+  "impact": "The best known ruin in Lisbon is described as a laundry.",
+  "evidence": [],
+  "suspected_cause": "Fact: js/story/ch3.js:49 and js/story/ch5.js:41 name the line.",
+  "recommendation": "A new line for the Carmo; one for Inês on the platform.",
+  "acceptance_criteria": [
+   "The line fits the place at both hours."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "PLA-011",
+  "title": "Small things are hard to hit with a finger",
+  "category": "ux",
+  "severity": "P3",
+  "classification": "design concern",
+  "basis": "automated",
+  "location": {
+   "chapter": "all",
+   "place": "19 rooms",
+   "subject": "hotspots"
+  },
+  "build": "live deploy 6b2e88c5 (commit f061a04e)",
+  "environment": "Chromium (Playwright), Linux, 1280x720, no GPU; local copy of the same commit on port 8113, confirmed on the live site where the basis is observed",
+  "preconditions": "A phone held sideways (844x390).",
+  "steps": [
+   "Measure the area that answers, every 8 px."
+  ],
+  "expected": "At least 44 px a side.",
+  "actual": "Smallest side in px: 17: magnifying glass, sugar tin, answering machine (all needed in the first five minutes), police newspaper, repair book, bench front, porcelain jug, worn stone, rusted hinge (needed). 22: dig volunteer, tin sign, barometer, ship's bell, bronze rhinoceros. 26 to 30: kettle, newspaper, radiator, tram stop, way out of the museum, old man, Rui's coffee, oil lamp (needed), bell plate, umbrella stand, back to the map (Carmo, Lacerda), tile and hammer in the cabin (needed), saint, books, house frame, photograph, three map places, Inês on the platform (needed).",
+  "frequency": "every time",
+  "reproduced": true,
+  "impact": "Missed taps; the hotspot button shows the names but does not make the targets larger.",
+  "evidence": [],
+  "suspected_cause": "Fact: hotspots are the painted size; the hit test has no margin for touch.",
+  "recommendation": "With a coarse pointer let the nearest hotspot within about 24 px of the finger win when nothing is under it.",
+  "acceptance_criteria": [
+   "Taps 20 px off a small thing still reach it, and never take a click from a neighbour."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "PLA-012",
+  "title": "Things that matter get a stock joke when shown to the person they concern",
+  "category": "puzzle",
+  "severity": "P3",
+  "classification": "design concern",
+  "basis": "automated",
+  "location": {
+   "chapter": "I to V",
+   "place": "all rooms",
+   "subject": "items on people"
+  },
+  "build": "live deploy 6b2e88c5 (commit f061a04e)",
+  "environment": "Chromium (Playwright), Linux, 1280x720, no GPU; local copy of the same commit on port 8113, confirmed on the live site where the basis is observed",
+  "preconditions": "Full table: every item on every person.",
+  "steps": [
+   "Use the item on the person."
+  ],
+  "expected": "A line of its own where the story ties the two.",
+  "actual": "Stock answers for: the charter on Inês (whose plan it was) and on Vasco (whose reserve it comes from); Vasco's fragment on Vasco, Inês and Abílio; the tongue on Tomás and Celeste; the notebook's drawing of the tongue on Vasco; the tide card and the case file on Inês; Amália's song on Amália; Duarte's own song on Duarte (\"They're busy. Somebody in this city has to be.\"); the ledger on Amália.",
+  "frequency": "every time",
+  "reproduced": true,
+  "impact": "The player tried the right idea and is told it is silly.",
+  "evidence": [],
+  "suspected_cause": "Fact: these pairs have no entry in the person's items, so failLine or alan_npc_busy answers.",
+  "recommendation": "One line for each of about twelve pairs; for the rest as it is.",
+  "acceptance_criteria": [
+   "None of the pairs named here gives an alan_fail_ or alan_npc_busy line."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "",
+  "known_as": "TDB-020"
+ },
+ {
+  "id": "PLA-013",
+  "title": "Continue with a damaged save starts a new game without a word",
+  "category": "ux",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "automated",
+  "location": {
+   "chapter": "title",
+   "place": "title screen",
+   "subject": "Continue"
+  },
+  "build": "live deploy 6b2e88c5 (commit f061a04e)",
+  "environment": "Chromium (Playwright), Linux, 1280x720, no GPU; local copy of the same commit on port 8113, confirmed on the live site where the basis is observed",
+  "preconditions": "An autosave that is cut short, names a room that no longer exists, or has no flags.",
+  "steps": [
+   "Press Continue."
+  ],
+  "expected": "A message, and the old save kept.",
+  "actual": "The opening begins as if New Game had been pressed. Nothing is said (the message exists only for a save that throws), and the first autosave overwrites the old one.",
+  "frequency": "3 of 3 kinds",
+  "reproduced": true,
+  "impact": "The player thinks the hours are gone and does not know why; the menu's save is not offered either.",
+  "evidence": [],
+  "suspected_cause": "Fact: loadSave returns false (js/engine/saves.js:51) and begin (js/engine.js:200) shows the toast only in its catch.",
+  "recommendation": "Show the same toast when loadSave returns false, and try the other save first.",
+  "acceptance_criteria": [
+   "Each of the three kinds shows the message; if the menu's save is good, it opens."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "PLA-014",
+  "title": "What Alan works out inside the bag is not saved",
+  "category": "gameplay",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "automated",
+  "location": {
+   "chapter": "II",
+   "place": "the bag",
+   "subject": "tide card on the notebook"
+  },
+  "build": "live deploy 6b2e88c5 (commit f061a04e)",
+  "environment": "Chromium (Playwright), Linux, 1280x720, no GPU; local copy of the same commit on port 8113, confirmed on the live site where the basis is observed",
+  "preconditions": "",
+  "steps": [
+   "Use the tide card on the notebook (the turnings).",
+   "Close the page.",
+   "Continue."
+  ],
+  "expected": "The deduction is kept.",
+  "actual": "turnings_deduced is set in the game and missing in the save until the next action in a room.",
+  "frequency": "1 of 1",
+  "reproduced": true,
+  "impact": "One step to do again; it can be the one that ends Chapter II.",
+  "evidence": [],
+  "suspected_cause": "Fact: clickItem and readItem do not call the autosave that interact does.",
+  "recommendation": "Autosave after an item is used on another and after a paper is read for the first time.",
+  "acceptance_criteria": [
+   "The save holds the flag as soon as Alan stops speaking."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "PLA-017",
+  "title": "A double click on a door does not go straight through, as the tip promises",
+  "category": "ux",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "all",
+   "place": "shop, police_out and every painted door",
+   "subject": "double click"
+  },
+  "build": "live deploy 6b2e88c5 (commit f061a04e)",
+  "environment": "Chromium (Playwright), Linux, 1280x720, no GPU; local copy of the same commit on port 8113, confirmed on the live site where the basis is observed",
+  "preconditions": "Normal speed.",
+  "steps": [
+   "Stand across the room from a door.",
+   "Double click the door (the tip says \"On a door, to go straight through\")."
+  ],
+  "expected": "The next room at once, after the fade.",
+  "actual": "Alan stops for a moment and then walks the whole way at his normal pace. Shop to street: 6.0 s against 8.0 s for a single click. Police street to police: 6.7 s against 6.6 s, no gain.",
+  "frequency": "4 of 4 doubles, 4 singles beside them, machine load 2",
+  "reproduced": true,
+  "impact": "Every way back through the same doors costs six to eight seconds, and the promised shortcut seems broken.",
+  "evidence": [],
+  "suspected_cause": "Fact: input.js:225 stops the walk of the approach on the double click, but the way through the door (doors.js:296, S.leaveBy) starts afterwards with its own skip flag still false, and walks him to the door. The project's qol.mjs reports exactly this (\"double-click goes straight through an exit\" FAIL) and has done so since at least 24 December, but nobody treats a red line there as a stop.",
+  "recommendation": "Pass on that the approach was cut: set a flag in the dblclick handler that through() reads as skip.",
+  "acceptance_criteria": [
+   "After a double click on any door the next room is up within 2 s at normal speed.",
+   "qol.mjs all green."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": "TDB-046"
+ },
+ {
+  "id": "PLA-018",
+  "title": "On a slow line the new scenes stop several times in the black or with the figures standing still",
+  "category": "technical",
+  "severity": "P3",
+  "classification": "design concern",
+  "basis": "automated",
+  "location": {
+   "chapter": "I, II, V",
+   "place": "visitcop, visitcop2, sepit, vascolove",
+   "subject": "loading between rooms and before a clip"
+  },
+  "build": "live deploy 6b2e88c5 (commit f061a04e)",
+  "environment": "Chromium (Playwright), Linux, 1280x720, no GPU; local copy of the same commit on port 8113, confirmed on the live site where the basis is observed",
+  "preconditions": "Opened by preview link on 1.6 Mbit/s, 300 ms (nothing is preloaded, so this is the worst case; the real game loads ahead).",
+  "steps": [
+   "Open ?scene=visitcop on that line.",
+   "Watch."
+  ],
+  "expected": "One wait, with something to look at.",
+  "actual": "visitcop: about 40 s of black with a small \"Loading...\" in the corner before the first room, again about 24 s between the street and the shop, then about 45 s in which Alan and Inês stand in the shop without a word before Teixeira comes in, and four shorter black waits in the bedroom; still running after 480 s (231 s to 355 s on a fast line). sepit, vascolove and visitcop2 end after 236, 268 and 310 s. Nothing starts before it is loaded, no voice runs ahead, no error.",
+  "frequency": "every time; pictures every 8 s, machine load 6 to 13",
+  "reproduced": true,
+  "impact": "A player on a weak phone line takes the still shop for a hang.",
+  "evidence": [],
+  "suspected_cause": "Guess: each part awaits its own frames just before it plays (G.ensure), and the word \"Loading...\" shows only over black.",
+  "recommendation": "Show the loading mark over a standing picture as well when a scene waits longer than 2 s, and queue the visit's frames as soon as the phone rings.",
+  "acceptance_criteria": [
+   "On 1.6 Mbit/s no wait over 2 s without a sign that the game is loading."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "",
+  "known_as": "TDB-072"
+ },
+ {
+  "id": "PLA-021",
+  "title": "The bookshelves do not answer a click in Chapter V",
+  "category": "gameplay",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "V",
+   "place": "shop at night",
+   "subject": "Bookshelves"
+  },
+  "build": "live deploy 6b2e88c5 (commit f061a04e)",
+  "environment": "Chromium (Playwright), Linux, 1280x720, no GPU; local copy of the same commit on port 8113, confirmed on the live site where the basis is observed",
+  "preconditions": "Chapter V, back in the shop (steps 169 to 173).",
+  "steps": [
+   "Point at the bookshelves: the name appears.",
+   "Click them with the left, then the right button."
+  ],
+  "expected": "A line, as in every other chapter.",
+  "actual": "Nothing: no word, no step, no sound. It is the only thing in the game with a name and no answer.",
+  "frequency": "every time; live site with the mouse, and by script at two steps",
+  "reproduced": true,
+  "impact": "On the evening when the player searches the shop for a way on, a dead spot looks like a fault or like a secret.",
+  "evidence": [],
+  "suspected_cause": "Fact: S.shelfLook (js/story/ch1.js:300) begins with: if (F().ch >= 5) return;",
+  "recommendation": "One line for the dark shop there.",
+  "acceptance_criteria": [
+   "Look at the bookshelves gives a line in every chapter."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "PLA-015",
+  "title": "The coffee machine asks for a coin and then turns it down",
+  "category": "puzzle",
+  "severity": "P4",
+  "classification": "design concern",
+  "basis": "automated",
+  "location": {
+   "chapter": "II",
+   "place": "police",
+   "subject": "coffee machine"
+  },
+  "build": "live deploy 6b2e88c5 (commit f061a04e)",
+  "environment": "Chromium (Playwright), Linux, 1280x720, no GPU; local copy of the same commit on port 8113, confirmed on the live site where the basis is observed",
+  "preconditions": "Before Rui is asked about the drawer and before the magnifier shows the salt.",
+  "steps": [
+   "Use the machine: \"It wants a coin.\"",
+   "Give it the coin."
+  ],
+  "expected": "A reason that fits.",
+  "actual": "\"Rui's coffee? I've seen what it does to Rui.\" The same coin works later without a word about why.",
+  "frequency": "every time",
+  "reproduced": true,
+  "impact": "A small false trail: the player crosses the coin off.",
+  "evidence": [],
+  "suspected_cause": "Fact: js/story/ch1.js:598 waits for askedDrawer or salt_seen.",
+  "recommendation": "A line that keeps the door open (\"Not while I have no use for it.\").",
+  "acceptance_criteria": [
+   "The refusal hints that there will be a use."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ }
+]

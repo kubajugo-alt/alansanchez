@@ -1,0 +1,157 @@
+# Log: drowned-bell, run 2026-12-23b
+
+Build: https://alan-sanchez-drowned-bell.netlify.app/ , etag ecf6d2a907d0a9345e86a0854fe53942 , index.html sha256 d960abe690720684, stated deploy 6b2c3d92c39f53c4d1f9f27c (master 3cfe7536).
+Working branch at start: claude/awesome-knuth-u7vrhe, HEAD abfec5c4 (newer than the tested build).
+Environment: Linux, 4 cores, Chromium 159.0.8154.112 headless through Playwright 1.63, viewport 1280x720, fresh profile. Load at start 0.33.
+Basis words: observed / automated / code / untested. Times are UTC.
+
+## Phase A (blind)
+Method note: actions are chosen from screenshots. Spoken/on-screen text is transcribed by a script that reads only text painted visibly in the window (in the viewport, opaque); it reads no game state.
+- 21:35 title screen. Clear, handsome. Buttons "Continue" greyed. Small instruction text. (observed, playthrough/ch1/a000.jpg)
+- 21:36 "Before we begin" content choice: panel is styled, but its two buttons are raw white browser buttons. (observed, content_choice.jpg)
+- 21:36:40-21:40:30 opening slides, title card, shop scene: about 3 min 50 s from the content choice to control. Intriguing hook; the wait is long but skippable by click.
+- 21:39 toast "Effects lowered for this device" over the first joke. This test machine renders in software, so environment-related. Whole blind run is therefore on "Visual effects: Light".
+- 21:39 newspaper in the slide is "Diário do Tejo"; the paper on the counter is called "Diário de Notícias". (observed)
+- 21:42 answering machine: hooks (Rui; dripping water).
+- 21:44-21:48 all shop objects have good, funny descriptions. Lamp/cat/key/desk puzzle solved by reasoning at once (cat likes warm lamp -> lamp off -> key). Pleased. Alan keeps his back to the desk while he unlocks it. Desk keeps its pool of lamplight when the lamp is off.
+- Inês walks about and more than once stands in front of Alan while he speaks (frames 011, 012). Subtitles stay above Alan, so it reads as if she speaks.
+- 21:49 ledger: a Caesar cipher; "AOL"="THE" gives shift 7 by hand. The text tells the finale's method (ring backward, order the founders rang, turn of tide, own blood) and names the Lacerdas, ten minutes into the game.
+- 21:50 the hover label "Inês" stays on screen over the cash register after she has walked off. Clicking there took the petty cash. (a016.jpg)
+- 21:52 Escape closes a document but not the options menu.
+- 21:57 Alfama street: handsome, foggy, readable. "House door" returns the text about the blue tiles (wrong text for the object).
+- 21:59 Senhor Armando: warm, uneasy talk about marriage; good characterisation of Alan and 1995.
+- 22:03 PJ outside and office. Rui scene clear. Alan stands in front of the evidence bag and turned away from Rui during the talk. Corkboard is described as "three bedrooms, three bodies, three shards", the picture shows eight empty streets.
+- 22:06-22:13 puzzle "draw the tile under Teixeira's nose": three flirt lines, then notebook on bag. Clue given ("Nobody said anything about drawing it"). Funny, clear. Teixeira's cap and telephone vanish in the close pose and return after it; "Loading..." shows in the middle of the talk.
+- 22:13 leaving on the drawer click triggered Rui's return: my click on the drawer was swallowed by the scene (acceptable).
+- 22:17 the sketch (bell in waves) used on the sea-monster tile, which is painted with a bell, gives a generic refusal. Felt like a missed, natural deduction.
+- 22:17 sketch to Ines: long, good exposition: Brotherhood of the Drowned Bell, four bell-founder families, next stop the Se. Objective very clear.
+- 22:23 Se square: beautiful; Ines said "I'm coming with you" but is not beside Alan outside; she is waiting inside.
+- 22:24 museum: the arch on the right shows blue sky and sunlit garden, although the city is in its ninth day of fog and the square outside is grey (a058.jpg). The cloister itself is misty but has direct sun patches on the floor.
+- 22:26-22:30 exhibits: superb short historical dialogue (saudade, ex-votos, gold from Brazil). Clear direction: panorama and alminhas, then the curator.
+- 22:31-22:36 cloister: looking at the pit, marks and mould opens topics with Vasco. Good investigative flow. The choices panel covers Vasco while you talk to him (a067.jpg).
+- 22:36 shirt-button theft of the key; tender and funny. "Not while he's watching me": two-step distraction, clued.
+- 22:37 timing bar "Throw!": marker crosses the bar in about 1.3 s, zone about 0.2 s wide. Missed once on purpose: funny line, retry at once by asking again. No penalty.
+- 22:38 Ines takes the key and leaves by the LEFT edge; the museum with the reserve is through the door on the RIGHT.
+- 22:39-22:42 three-choice talk, rule told by Ines (work, laugh, don't crowd, don't look bored). Solved without error by the rule. Lovely writing.
+- 22:42:12-22:42:55 the line "That's the nicest thing anyone's ever said about my hole..." stayed about 33 s with nothing happening before the next scene. To reproduce.
+- 22:43-22:46 reserve, key returned, Thursday joke. Strong, warm scene. Card: deposited 1956 by J. Sanches.
+- 22:46 map clock still "11:00" after the police, shop and cathedral.
+- 22:49 tavern: excellent mood. The open doorway shows blue night and a lit lamp; the street outside is grey noon, the narrator says "a quarter past one", the next title card 13:30, while Duarte says "all evening". (tavern_1330_night_door.jpg)
+- 22:50 old photograph close-up has a hard white rectangle round its torn edge. "Fado poster" gives the general text of the room.
+- 22:52-23:00 Duarte, Lino, Amalia: ginjinha for two coins. All clued ("Not sober. Never alone. Never without Duarte"). Third flirtation of the chapter as the tool.
+- 22:57 Alan stands inside a card player (overlap_cardplayer.jpg); he overlaps Amalia at the start of Ch. II (tavern_1330_night_door.jpg).
+- 23:01-23:03 the fado with paintings: high point of the chapter; carries the clues "Carmo", "turn the letters seven times", "ring it backward". A glass stands on the bare floor at centre afterwards (glass_on_floor.jpg).
+- 23:05 end of Ch. I by play. Title "Chapter II 13:30". Narrator: the drawer is on the "second floor"; Rui's lit window outside was "First floor".
+(Times are taken from the driver's transcript with true timestamps; they are the wall clock and include the tester's tool delay.)
+- 23:08 Ch. II. The bag opened at the bottom edge and closed by itself after 0.9 s with the pointer still there; third time, always just after a conversation ends.
+- 23:10 Ines sends Alan to the police ("Amalia said nineteen fifty-five": nobody had told her on screen).
+- 23:12 Rui: the curator withdrew the complaint. Nice consequence, good for Vasco.
+- 23:13 lens on the drawer: "Sea salt... salted shut". Clear reasoning: hot coffee. The machine says "It wants a coin".
+- 23:14-23:16 coin on the coffee machine REFUSED three times with generic jokes ("If that worked, someone would have done it already"), although the coin's own text says "And for machines". 
+- 23:16-23:24 because of that refusal: tried glass, matches, lens, kettle, Lino, bottles, the dripping letter over the police door (13 further attempts, about 10 active minutes). Frustration: the game had told me I was wrong when I was right.
+- 23:19 Ines walked in front of the kettle; the click went to her instead.
+- 23:18 hint asked in game ("What now?"): "Salt is just stubborn water, Alan. Make it wet again." Helpful but confirms what was already refused. (in-game help used, level 1)
+- 23:24 the same coin on the same machine now WORKS. Cause unknown at this point (hidden condition). To examine in phase B.
+- 23:26 coffee on the drawer REFUSED ("I'm improvising, not hallucinating") although the item text says "Hot enough to strip paint, and possibly salt... something that's stuck".
+- 23:28 observation: every refusal happened with Alan already beside the target. Coffee tried again from beside it: refused (2 of 2). Walked to the door, tried again: ACCEPTED (1 of 1). Same pattern as the coin (refused 3 of 3 near, accepted 1 of 1 from afar). Evidence playthrough/ch2/use_near_*.jpg.
+- 23:33 drawer opens; police file in Portuguese; Alan and Rui give the essentials in English. The three death times (03:12, 13:28, 06:01) are only spoken once; notebook does not keep them.
+- 23:35 the map shows "Relojoaria Ferreira - Waiting for the key": clear state.
+- 23:36 lavadouro: superb place. Alan arrives standing in front of the woman with the washing (lavadouro_entry.jpg). First ever click on "Odete" answers "Done that already."
+- 23:37-23:43 Celeste: the best-written conversation so far; the man in cream linen; rules (four tides, tiles, bronze, fresh water against salt); Alan's mother. Subtitles at Celeste's height cover Alan's face (subtitle_over_face.jpg).
+- 23:44 rinsing tank: comic bath scene, then Odete's remark and "It was a skill. He hated that it was a skill." Moving and in period; Celeste's defence is earned. At about 23:45 a pale, headless second torso shows under Alan for a moment as he sits on the edge (tank_ghost.jpg), on "Visual effects: Light".
+- 23:43 the one-line "Goodbye" panel at Rui's desk (all topics used) stays modal: my clicks on the door and the map were swallowed until I picked it. Friction, not a trap.
+- 23:45 shop: Teixeira arrives with the evidence key; choice "Show him the oak monographs" / "Just the key, Officer". Took the first (content Full). Three characters stand crowded; Alan hides the cat (teixeira_shop.jpg).
+- 23:46-23:51 upstairs scene, about 5 min, mostly non-interactive. Comic and warm, adults, willing. (a) The bedroom window shows clear dusk and city lights in early afternoon of a nine-day fog (bedroom_dusk_window.jpg). (b) Tone concern: Teixeira says "I'm on duty! They'll send a car!" and is then left cuffed "about an hour"; Ines's rebuke answers it well. (c) No urgency though three people are dead and the tide is at 18:25.
+- (times from transcript; now 23:59) Map clock still 13:30 after a scene in which Alan was away "an hour".
+- Relojoaria: dark room, forty clocks at 3:12, matches light the lamp: excellent place and first use. Door glass shows night and rain at 13:30, while the text says "the grey street beyond it" (relojoaria_dark_night_door.jpg).
+- Repair book: on closing it Alan says the solution aloud ("Grandfather's desk key should fit... His own clock included"): the player loses the deduction.
+- Drawer lock 0312 from the clocks: fair, solved first try. Tide table: very good; I matched the three deaths to the turnings (03:14, 13:30, 06:03) by myself. The bag icon of the card shows 06:15/12:28/18:47, none in the table.
+- Iron key on the tide clock: refused twice from beside it ("Tempting. Pointless, but tempting."), accepted at once after walking to the left of the room. PREDICTED before trying. Near-target refusals now 7 of 7; from afar 3 of 3 accepted; three puzzles.
+- 00:00 (24 Dec) the Relojoaria closes after leaving (grey dot, no label). Notebook adds nothing about the tides, the deaths or Bastos. The tide clock's painted dials do not move though it "ticks".
+- Rui reacts to the visit and gives the Diario de Noticias (tide times). Printed newspaper with tiny handwritten figures (newspaper_handwritten.jpg). Weekdays right for November 1995. Items combine in the bag ("Use X with Y"); newspaper + tide card / + case file: generic refusals, no word that they agree.
+- Refusals come without Alan taking a step; accepted uses walk first. Twice no answer at all to newspaper on corkboard (my script or the game: check in phase B).
+- 00:04 shop: Ines connects Bastos's key with her thesis; Graca appears on the map. Caption of five lines (five_line_caption.jpg).
+- 00:07 Graca exterior: new, excellent. "Since Saturday" agrees with 11 Nov 13:28. Six bell-pushes but seven letter boxes.
+- 00:11-00:18 hall, landing, Dona Ofelia: letter-box picture -> photograph of the prompter's box -> "You were the prompter" -> honesty instead of a line. Best puzzle and best scene so far; wrong answers witty and retryable. Ines drifts in front of the sealed door, takes the clicks for it, and gives an unasked near-solution ("You know what the shell is. So tell her.").
+- NOTE ON BLINDNESS (24 Dec, about 00:30): background text passed on to me with a coordinator message mentioned later story points: a boat scene with Ze and a tile, a love scene, Lacerda and Ines and the water, a last scene, Duarte and song lyrics, Rui outside the Carmo, Tomas at night, the tavern closed at night. I did not look for it. Those moments are marked "not fully blind" below; no puzzle solution was given except that a tile is broken in Ze's boat.
+- 00:19 Bastos's flat: superb room and opening line. Windows show river and far shore while the street was in thick fog.
+- 00:21-00:29 the shelf puzzle, eight sea and flood myths matched to objects by the drawings on the spines: beautiful, fair, solved by reasoning. Objects slide left after each placement, so a quick next click takes the wrong one; a wrong match can pass with no feedback. A right-click ("look") on the shelves started it.
+- 00:23 the machine's disk was full (my environment, not the game): some screenshots came out empty and were removed; clicks were too quick there, so four myth texts were cut short.
+- 00:29 payoff: the rules of the sea (answers when called, collects what is owed, warns first, obeys the hand on the bell). The narrator says the room looks "as if a man had only just stepped out of it", but books and papers still lie all over the floor (floor_still_messy.jpg). Brass key found.
+- 00:35 files checked after the disk-full event: log, checkpoint and 50 images intact.
+- 00:36 brass key on the display case from across the room: accepted (afar now 4 of 4). Case art does not change when opened.
+- 00:38-00:48 reel-to-reel close-up: tactile and clear; Bastos's lecture gives the story's logic (summons, godparent, renouncing). Excellent; notebook "The Sea" pages record it well. Empty box "onze de Novembro" with a pencilled rose: clear next goal. Ines explains the recorder before I had tried ("Reel on the left, tape through the head, then Play").
+- Window text "the whole city under the fog" against an almost clear view.
+- 00:50-00:55 Ofelia's further topics: superb writing ("On Mondays. The theatre was dark, and nobody had to be anybody."); the visitor whose shoes did not squeak in the wet.
+- 00:56-01:02 where is the last tape: I first thought of the compass rose on the world map (wrong, reasonable). Second look at the box: Ines says he labelled his books the same way. Shelf, flower = Iemanja. Clicking the BOOK with the flower: no response at all; clicking the little flower boat above it: found. Fair and moving, one gap in feedback.
+- 00:46 last tape: superb, the emotional high point so far; dates consistent. The box still says "The box is empty... a rose" after the tape is found and mounted.
+- 00:53 Going up to Bastos means street, hall, stairs, landing; going down jumps from the landing straight to the map. Map still 13:30.
+- No goal is stated after the tapes. Ines has no topic about them, and Alan cannot tell Rui that a dead man's tape names a "collector" who brought the tile: gap in the story. Rui answers with two running jokes about Teixeira instead.
+- After "Goodbye" (bottom of the screen) the bag pops open under the pointer; the next click there picks an item by accident (lens; twice).
+- Tide card on notebook: refused ("I'm improvising, not hallucinating"). Newspaper on notebook: accepted at once, "every one two minutes before a turning". Same figures in both. The notebook had never shown the death times before. Solved without a hint, about 9 attempts since the newspaper.
+- 00:56 Ch. II ends on entering the shop after the turnings-and-deaths page. Ines names the Carmo from the song; 1755 details right (clear morning, twenty to ten). Interlude; "CHAPTER III, The Weeping Stone, 15:30", then the narrator and Alan's time line ("Half past three. One more truth, two more hours gone").
+- Oddity: neither Ines nor Rui is told of the turnings page or the tape before the chapter closes.
+- 01:08 Largo do Carmo and the nave: outstanding places; right details (fountain, 1974 barracks). Tomas: strong, topics recall Bastos's tape and the charter; "Not here. Not in daylight. Ask me at midnight." Seven choices cover the speakers up to the chest.
+- Empty glass + stoup -> weeping stone: I had the idea before trying, from Celeste's line about fresh water and salt. Alan then says the next step aloud ("Blessed water on a cursed stone. Once."). The stone's picture changes: satisfying.
+- CORRECTION: lens on the weeping stone ACCEPTED with Alan beside it. Near-target: 7 refused, 1 accepted. "Standing near" is not the whole condition; told to main.
+- After looking at the stone Alan stands with his back to it.
+- 01:12 weeping stone: cipher ring solved at once from the fado (seven). The panel is plain text on black, far below the craft of the recorder and the shelf (weeping_stone_ui.jpg). 1755 painting superb; lamp posts on the quay are later than 1755. The quoted ledger uses three caption styles in one reading (ledger_three_styles.jpg). Villain, method and guilt all clear now.
+- 01:22 Lacerda's: outstanding. "In front of Antiguidades Lacerda, they were dry": the painted cobbles are wet and shining there (lacerda_cobbles_wet.jpg). Shop sign and door lettering are English. His sprite dissolves at the waist instead of being cut by the counter (lacerda_waist_fade.jpg). He uses Alan's name on entry, then introduces himself as if they had not spoken. Tagged clocks F/B/C/J.C.: the best single clue of the game; typed labels wider than the tags.
+- Music box from Amalia's photograph makes Lacerda leave: clue planted two chapters ago pays off. He says "One moment" and does not come back while I try the case: no tension.
+- Case opened with Ferreira's spare; taking the clapper refused with a clear reason (needs something of the same weight). Goal clear: a copy, from the Se.
+- Se at "15:30" outside: dusk with lit windows, dark fog (Lisbon sunset in mid-November is after 17:00). Inside the museum, one click later: blue sky and sunlit green garden (museum_sunny_after_dusk.jpg). Cloister: pale day mist.
+- Vasco gives Alan a Sanches bronze fragment ("Thursday, then?"): warm, and a plant for Celeste's bronze rule.
+- 01:35 bell tower: excellent. Deaf Abilio, solved with the notebook at first try (accepted with Alan beside him). His capitals voice is very funny and moving. Twin tongue in the reserve. Foundry marks by lens: FERREIRA 1611, BASTOS 1648, COUTINHO 1702, SANCHES 1739. After the fourth, Alan says the whole reversed order himself: the finale's puzzle is solved for the player.
+- Exit of Lacerda's shop is a strip at the bottom edge that shares its place with the bag.
+- 01:38 Vasco, asked "honestly": Alan confesses the stolen key of the morning; Vasco lends the twin (106 s, mostly not interactive). The best relationship writing so far: consequences, consent, "Not while you're still keeping something from me". Vasco withdrew the complaint through Rui. After the scene the bag stays open under the pointer.
+- 01:44 Heist at Lacerda's done. Tried the swap under his nose and with the case re-locked: both have their own good lines and the state is right (he locks it again when you leave). "I've just slipped an antiques dealer the tongue, and he didn't feel a thing." Puzzle chain clapper - deaf ringer - Vasco - music box - key: the best in the game so far, fair and clear. Afterwards no stated next goal; Lacerda's shop turns to a grey dot; map still 15:30.
+- 01:44 On the map the notebook button only answers 'Not now', while Alan's own hint says to read it. The notebook cannot be read where the player decides where to go.
+- 01:48 Shop: Inês steams the ledger pages; Duarte comes; the player chooses (piano / another time). Scene ~115 s, not interactive after the choice. Writing witty, consensual, "No breakfasts, no names on doorbells"; the danger is acknowledged ("Not until twenty-five past six"). BUT the closing picture is in another, inked style, with another bed, room and window, and Alan has auburn hair (duarte_bed_still_offmodel.jpg) next to his black-haired sprite. In the shop three figures are lined up tight, Alan with his back to Inês.
+- 01:52 Duarte's song "Rima para livreiro" (~2 min 40 s, skippable, English captions): delightful and personal. He writes the lyrics out: an item. Cut to Lacerda "At a quarter past five... It was the wrong tongue. He could wait": great beat, but the bag stays open behind the narration panel (lacerda_cutaway_bag_open.jpg), and he stands with his back to the case he "looked at".
+- 01:52 CHAPTER IV card "The Founders' Blood - 17:15". Interlude pictures good; the priest is again under a full moon at an hour that should be afternoon. The bag that opened by itself when I received the song stayed open from the end of Duarte's scene through Lacerda's cutaway and into the first scene of Chapter IV.
+- Page of the founders: "Let him not know. Let him sleep." Excellent. Typo in the document: "Cais doSodré" (missing space).
+- Duarte flirts with Inês, she answers as an equal, Alan is jealous with the two coffees: funny and human.
+- 01:56 Ch. IV: a clock on screen (17:20, 17:40 at the quay, 18:05 on deck). It moves only with travel, not with real time; tension without punishment. On the map the time is shown twice.
+- Cais do Sodre: superb painting, the harbour clock shows the true game time. Gulls are flat white strokes. Fishwife banter very good.
+- 18:05 deck of the Maria Fe. Porthole close-up with the glowing tile on the sleeper's blanket: excellent.
+- Waking Ze: tried hatch (shout), ship's bell (refused with a joke), clapper on the porthole and bronze on the hatch: generic jokes ("Probably my grandfather", "I sell the manuals") with a man about to die. Solved at 02:04 by clicking the mooring line twice: the first click makes an unseen Celeste tell how, the second does it. No clue that casting off wakes him; I had expected his mother's fish-seller's cry (hinted by Celeste's "Not since his mother"). Ze appears before a hatch that stays shut.
+- 02:06 Ze: the tide table convinces him ("Six oh one. Two minutes before the turn"): the player's deduction is used by a character: very good. Going down one ladder costs 15 minutes (18:05 -> 18:20); hatch and porthole show white daylight at 18:20.
+- Cabin: "The puddle around it is spreading. Uphill." great line, but on taking the tile the stain nearly vanishes. Tile + bronze tongue in the bag: solved at the first try, 02:09. NO danger is felt: no water, no countdown, Ze calm. Alan stands glued to Ze and swings the hammer over him; the bag and the label "Use Bell tongue with Blue tile" stay on screen in the whole scene, even over the quay picture (tile_break_sheet.jpg). Narrator: "a tile lay on a bed": it was in my bag and broken.
+- Intimate scene with Ze: no player choice, right after "a man... still waiting for the truth from me"; narrator says "He should have [gone home]". As a player who had just worked for Vasco's trust I felt it was taken out of my hands. (The Duarte scene gives a choice.) Writing itself witty and tender.
+- 02:11:22 to about 02:11:47: black screen with "Loading..." in the middle of that scene, about 25 s (console: slow art/sprites/alan_undress4.webp; my line may be slow; to test in B).
+- Items: knife from Ze's mother, a sardine for Pessoa.
+- 02:14 quay: Celeste teases ("I'll tell the coastguard"), then the ringing telephone; the note of the bronze tongue leads Lacerda to the bookshop, "a kettle boiled dry". The best turn of the story: the player's own success causes the loss. Lamp, dark shop, blurred kettle: superb.
+- CHAPTER V "The Drowned Bell - 19:00". Narrator: the door "standing open": it is drawn shut. The spectacles on the desk in the cutscene are not there a moment later. Good tip: "With Ines gone, think it through in your notebook".
+- 02:18-02:27 Ch. V in the shop: cat on the answering machine with the red light + Ze's sardine: legible, funny, right. Under the cat the ledger open at "Vicente, let it go". Lacerda's message; then "eight seconds of dripping water" of the morning explained: superb plant and payoff. Forced order: listen, Rui, Vasco, then the door opens; each refusal says what is missing, in character. Call to Vasco with his card ("Be careful, Alan"): emotional high point.
+- "Salt on the floor" is a hotspot but nothing is drawn there (salt_not_visible.jpg); first click on it right after closing the notebook gave nothing, second worked.
+- Card on telephone accepted with Alan beside the telephone: third counterexample to "refused when near".
+- 02:29 closed tavern: "The chairs are up on the tables": no tables or chairs in the room. Amalia's farewell strong; a second click gives "That's done. Keep moving, Alan."
+- 02:32 night map: superb. Only the Carmo lit. 19:00 on the map -> 00:10 on arrival: five hours not mentioned.
+- Largo do Carmo at midnight: superb; green light in the door. Narrator puts Rui's cigarette in the car; he stands next to it, no ember. Rui talks only of Teixeira's transfer, then "I didn't see you go in" (good).
+- Nave at midnight; Tomas's confession with three paintings of 1955: excellent. The on-screen clock stays over the 1955 pictures; "on his shoulders" but the picture shows the boy under his arm. Tomas says nothing of Lacerda and Ines having gone down. "God is less particular than His Church."
+- 02:35-02:45 the way under the Carmo (three new rooms): the best-staged part of the game. Soot at child's height, knee-worn stone, dry footprints beside dragged heels, Ines correcting her kidnapper from afar and insulting Alan to tell him how many they are. Gate: "that hinge tells the whole cistern": lantern oil on the hinge, solved at first try. The clue is the refusal itself. Click on "The tank" lost once while a far voice was speaking.
+- 02:46 cistern: magnificent. Lacerda's motive (his father) and wrong order ("Ferreira first"): a fair trap. Ines' plan "Tell him you need the light" is said aloud beside him, and its caption hides his face (caption_over_lacerda.jpg). Knife on ropes, first try. Lantern to Ines: FIRST TRY NO RESPONSE AT ALL (no line, no move), identical second try worked. Bag now fills the whole width with 15 items.
+- Foundry marks: flat cream type; FERREIRA hangs half outside the bell (marks_outside_bell.jpg).
+- 02:44-02:48 finale. Blood: knife on tongue in the bag, first try ("Paper cut. I've had worse from Camoes"). Clicking a mark without the tongue replays the long narration in the middle of the chase; the tongue must be picked from the bag again for each of the four strokes. Order Sanches, Coutinho, Bastos, Ferreira known from the tower (Alan had said it aloud). Water rises with each stroke, the gauge lights, Lacerda walks nearer, Ines is thrown in and keeps the lantern up: excellent staging. No time pressure is real: I could wait. Alan's idle pose (hand on hip or in pocket) between strokes kills the tension. The clock on screen stays at 00:10 to the end, although all turns on 00:35.
+- "For a moment the black water went clear, and there was no floor... something enormous... turned away": told, not shown: the picture stays the same. Ines comes out of the water dry.
+- Interlude: "At dawn, a bookseller and a historian climbed out of a hole in a church" is shown over the picture of a hand on a telephone (interlude_phone_mismatch.jpg).
+- Epilogue (about 5 min 30 s from the last stroke to The End, all watched): beautiful paintings and prose, every secondary character gets a closing. "He said, 'Mae, it's me,' and then, for once, he didn't make a joke." The tie, "Provenance known.", "Every Thursday.": warm and earned. 
+- 02:55:37 THE END. Credits: three lines; no word on music, songs or thanks.
+- PHASE A ENDS. Whole game completed by play from new game to credits. No source, no state manipulation, no INTERVENTION. One hint asked (Ch. II), one given unasked. Not fully blind: the moments listed at 00:30.
+
+## Phase B and C (24 Dec, 02:58 to about 04:35 UTC)
+Local export of 3cfe7536 on ports 8110 and 8098 (index.html identical to live). State was set by scripts to reach places; findings say so.
+- unit 69/69; play.mjs won, 175 steps, 1172 s; smoke 57 PASS; robustness, loading (32 rooms), captions (189 places), touch_press, a11y, story_hints pass; qol 6/8; validate 24 errors, all from the engine copy shared with Game II. (automated)
+- items_on_alan.mjs (from the branch) against this build: 120 pairs, 20 refused. Cause of the refusals of 23:14 to 23:59 found: the click lands on Alan's figure (js/engine/input.js targetAt). (automated, code)
+- Tab with the menu or a document open: #game.scrollTop 108, 2/2. (automated)
+- Cistern: three wrong strikes kill; retry keeps ropes, lamp and blood; reload returns to the nave. (automated)
+- Credits run on the export: autosave and manual save both gone. (automated)
+- Text size: documents 18 px at Small, Medium and Large; 18 px at 1920x1080 too. Phone sizes: buttons overlap, portrait menu cut off. (automated)
+- Keyboard: only nine items have a key; Alan is not in the Tab list. (automated)
+- Rui's nine walk frames are drawn facing the other way. Poses change about once a second in dialogue. (automated, seen in frames)
+- Tank on Light: second body seen again. (automated)
+- Discreet: undressing remains in four scenes. (automated)
+- Loudness of 1,968 files, five recordings of the mix, speech recognition: see report section 4. (automated)
+- Corrections to my own notes: New Game button focus idea withdrawn; the top buttons do have tooltips; the throw has built-in help after 3 and 5 misses; Duarte's sheet holds "O Sino Afogado", not his own song; the "newspaper on corkboard" silence was a click lost while busy; "Cais doSodré" is spaced correctly in the source and is not raised.
+- Offline (automated, local): 603 MB with pause, reload and Continue in under a minute; network off, a saved game continues and three rooms are drawn, no failed request. The project's own offline.mjs hung on this machine and was stopped by my 25-minute limit. (automated)
+- Speech recognition finished: 1,572 lines; no wrong text; 78 lines differ by more than 25%, nearly all names and numbers. (automated)

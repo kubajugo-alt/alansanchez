@@ -109,7 +109,7 @@
   S.bastosLookPlaced = async function (k) {
     if (k === 'iemanja' && F().bastos_box_seen && !F().bastos_reel_found) {
       F().bastos_reel_found = true; sfx('paper_take', 0.6);
-      await say('alan_tape_found');
+      await say('alan_tape_found'); S.give('reel');
       return;
     }
     const o = OBJECTS.find(x => x.k === k);
@@ -151,11 +151,12 @@
     '</div><p class="state"></p><div class="controls"><button class="cancel">Step back</button></div>';
   $('#closeup').before(rec);
   // what the player has done this time at the machine (not saved: stepping back takes the reel off again)
-  S.openRecorder = function () {
+  // use: the last reel put on from the bag (only then is it on the machine)
+  S.openRecorder = function (use) {
     S.seaLoad('reels');
     return new Promise(resolve => {
       let hand = null, onLeft = null, head = false, right = false, wrong = 0;
-      const lastReel = () => F().bastos_lessons && F().bastos_reel_found && !F().bastos_done; // (found early, it waits in his pocket: lesson one is heard first)
+      const lastReel = () => F().bastos_lessons && use && !F().bastos_done; // (found early, it waits in his bag: lesson one is heard first)
       const show = msg => {
         for (const [q, on] of [['.r1', onLeft], ['.t1', head], ['.t2', right], ['.r3', right]]) rec.querySelector(q).classList.toggle('on', !!on);
         rec.querySelector('.state').textContent = msg || (hand ? (hand === 'last' ? 'The last reel, in your hand.' : 'A reel in your hand: “Lição um”.') :
@@ -191,15 +192,17 @@
         if (s === 'right') { if (!onLeft) return nope(1); if (!head) return nope(2); right = true; return show(); }
         if (s === 'play') { if (!onLeft) return nope(F().bastos_threaded ? 1 : 3); if (!head) return nope(2); if (!right) return show('Not yet. The tape hangs loose on the right.'); return finish({ play: onLeft }); }
       };
-      show(); G.showModal('brec', true);
+      if (lastReel()) hand = 'last';
+      show(use && !F().bastos_lessons ? 'The lessons first. The last reel can wait in the bag.' : null); G.showModal('brec', true);
     });
   };
-  S.bastosRecorder = async function () {
+  S.bastosRecorder = async function (use) {
+    if (F().bastos_reel_found && !F().bastos_done && !G.has('reel')) S.give('reel'); // (a save from before it was a thing in the bag)
     if (!F().bastos_case_open && G.has('ckey')) return S.bastosCaseOpens();
     if (!F().bastos_case_open) return say(F().bastos_case_seen ? 'ines_bastos_case_locked' : (F().bastos_case_seen = true, 'narr_look_bastos_case'));
     if (!F().bastos_rec_seen) { F().bastos_rec_seen = true; await say('narr_look_recorder'); }
     if (F().bastos_done) return S.done();
-    const r = await S.openRecorder();
+    const r = await S.openRecorder(use === 'reel');
     if (!r) return;
     if (r.box) {
       F().bastos_box_seen = true;
@@ -239,19 +242,20 @@
     S.sea('summons'); S.sea('renounce');
     F().bastos_lessons = true;
     await say('ines_tape_wave', 'alan_tapes_after', 'ines_tape_missing');
+    if (F().bastos_box_seen && !F().bastos_reel_found) await say('ines_hint_reel'); // (the box looked into before the lessons: the hint about the rose never came)
   };
   S.bastosLastTape = async function () {
     sfx('relay_click', 0.7);
     await onTape('bastos_last_1', 'bastos_last_2', 'bastos_last_3', 'bastos_last_4');
     await G.say('narr_tape_end', { offscreen: true });
     await say('alan_after_tape', 'ines_after_tape');
-    F().bastos_done = true; S.sea('collector');
+    F().bastos_done = true; if (G.has('reel')) G.takeItem('reel'); S.sea('collector');
     await say('ines_bastos_leave', 'alan_bastos_leave');
   };
 
   // ---------------------------------------------------------------- the notebook: "The Sea"
   const SEA = [
-    ['rules', 'Every people that lived by the sea knew it as someone, older than its gods, and knew its rules: it answers when called; it collects what is owed; it warns first; it obeys whoever holds the right thing.'],
+    ['rules', 'The same story on every coast: the sea is someone, older than its gods, and it has rules: it answers when called; it collects what is owed; it warns first; it obeys whoever holds the right thing.'],
     ['debt', 'Every people that lived by the sea kept a debt to it. Bells were how Europe paid the instalments. (Bastos)'],
     ['baptism', 'The Brotherhood baptised the bell in the sea to call back their drowned. The sea answered by coming itself: the three waves of 1 November 1755. Not the dead. It came to collect more.'],
     ['summons', 'A bell baptised in the sea is a summons, not a shield. The water obeys the godparent’s family, until the bell is rung. Then it answers the hand that rings it, and nobody else.'],
@@ -316,8 +320,8 @@
     },
     anim(g, t) { FX.motes(g, t, 380, 60, 700, 420, 22, '240,238,232'); },
     npcs: [
-      { id: 'ines', x: 840, y: 600, dir: 'w', name: 'Inês', look: 'narr_look_ines', talk: () => say(S.bastosHint()),
-        items: { any: 'alan_fail_ines_item' } },
+      { id: 'ines', x: 840, y: 600, dir: 'w', name: 'Inês', look: 'narr_look_ines', when: () => F().ch !== 4, talk: () => say(S.bastosHint()),
+        items: { ...S.INES_ITEMS, any: 'alan_fail_ines_item' } },
     ],
     hotspots: [
       { name: 'Bookshelves', rect: [0, 0, 322, 540], at: [260, 560], face: 'w', look: () => S.bastosShelves(), use: () => S.bastosShelves() },
@@ -325,10 +329,10 @@
         look: async () => { await say('narr_look_bastos_map'); await joke('alan_look_bastos_map'); } },
       { name: 'Window', rect: [395, 40, 172, 245], at: [480, 520], face: 'n', look: 'narr_look_bastos_window' },
       { name: 'Window', rect: [905, 40, 145, 245], at: [900, 450], face: 'n', look: 'narr_look_bastos_window' },
-      { name: 'Display case', rect: [630, 262, 170, 150], at: [715, 445], face: 'n',
+      { name: 'Display case', rect: [630, 262, 170, 150], at: [640, 448], face: 'n',
         look: () => F().bastos_case_open ? S.bastosRecorder() : say('narr_look_bastos_case'),
         use: () => S.bastosRecorder(), take: () => S.bastosRecorder(),
-        items: { ckey: () => S.bastosCaseOpens(), any: 'alan_fail_05' } },
+        items: { ckey: () => S.bastosCaseOpens(), reel: () => S.bastosRecorder('reel'), any: 'alan_fail_05' } },
       // the way out on the left edge (a strip along the bottom sat under the inventory bar)
       { name: 'Leave the flat', rect: [0, 470, 70, 250], at: [60, 682], face: 'w', exit: 'bastos_landing', entry: 'bastos' },
     ],

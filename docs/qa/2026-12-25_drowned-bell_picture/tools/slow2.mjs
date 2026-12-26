@@ -1,0 +1,13 @@
+// enters rooms by Game.goRoom on a throttled, uncached line and counts, once the picture is lit, figures whose painting has not arrived (not drawn or fallback).
+// usage: node slow2.mjs <base> <mbit/s> <room:flags-json>...
+import { createRequire } from 'module'; const { chromium } = createRequire('/opt/node22/lib/node_modules/')('playwright');
+const [,, base, mb, ...rooms] = process.argv; const b = await chromium.launch({ args: ['--mute-audio'] });
+for (const r of rooms) { const i = r.indexOf(':'), id = r.slice(0, i), fl = r.slice(i + 1);
+  const p = await b.newPage({ viewport: { width: 1280, height: 720 } }); await p.addInitScript(() => { localStorage.setItem('drowned-bell-effects', 'light'); localStorage.setItem('drowned-bell-tips', JSON.stringify({ seen: [], off: true })); });
+  const c = await p.context().newCDPSession(p); await c.send('Network.enable'); await p.goto(base + '/?rs=1&scene=shopjobs'); await p.waitForSelector('#title.ready', { timeout: 120000 }); p.evaluate(() => { Game.begin(true); }).catch(() => {}); await p.waitForTimeout(5000);
+  await c.send('Network.setCacheDisabled', { cacheDisabled: true }); await c.send('Network.emulateNetworkConditions', { offline: false, latency: 120, downloadThroughput: mb * 1e6 / 8, uploadThroughput: 1e6 / 8 });
+  const o = await p.evaluate(async ([id, fl]) => { Object.assign(Game.flags, JSON.parse(fl)); if (Game.flags.has_lantern) Game.giveItem('lantern', true); const E = window.Engine, out = {}, t0 = performance.now(); let lit = 0, on = true, tick = 0;
+    const f = () => { const n = performance.now(); if (!on) return; if (E.room.id === id && !document.querySelector('#fade').classList.contains('on')) { if (!lit) lit = n; tick++; for (const a of [E.player, ...E.npcs]) { if (!a || !a.visible) continue; let k; try { k = a.rawKey(); } catch (e) { continue; } const u = a === E.player ? 'ALAN' : a.id; for (const [q, w] of [[k, 'wanted'], [a.cur, 'DRAWN-NOTHING']]) if (q && E.SPRITES[q] && !E.IMG['spr:' + q]) { const z = out[u + ' ' + w + ' ' + q] = out[u + ' ' + w + ' ' + q] || [Math.round(n - lit), 0]; z[1] = Math.round(n - lit); } } } requestAnimationFrame(f); }; f();
+    await Promise.race([Game.goRoom(id, null, { noEnter: true }), new Promise(r => setTimeout(r, 45000))]); await new Promise(r => setTimeout(r, 12000)); on = false; return { waited: Math.round((lit || 0) - t0), out }; }, [id, fl]);
+  console.log(id, 'lit after', o.waited, 'ms;', Object.keys(o.out).length, 'missing'); for (const [k, v] of Object.entries(o.out).slice(0, 14)) console.log('   ', k, v[0] + '-' + v[1] + ' ms after the light'); await p.close(); }
+await b.close();

@@ -1,8 +1,8 @@
-// The Drowned Bell — the outsides: the Judiciária, the washhouse, the Carmo, the Sé and Lacerda's shop seen from the
+// The Drowned Bell — the outsides: the Judiciária, the washhouse, the Carmo, the Sé, Lacerda's shop and Ferreira's seen from the
 // street, each at its own hours (docs/proposals/new_rooms.md, section 2).
-// A pin on the map leads out here the first time, and once more when the hour has changed what there is to see
-// (F().out_<place>_<state>); every other time it goes straight in, as it always did. Leaving a room goes back to the map.
-// Nothing out here is ever needed. The paintings are art/bg/*_out*.jpg; what is laid over them, scripts/outside_layers.py.
+// A pin on the map always leads out here, and every way out of the rooms inside does too: only the outside has the way back
+// to the map. The first time in each light (F().out_<place>_<state>) he arrives at the far edge, and what is said on arriving
+// is said then; after that he is put down by the door. Nothing out here is ever needed. The paintings are art/bg/*_out*.jpg; what is laid over them, scripts/outside_layers.py.
 (function () {
   const S = window.S, { G, F, say, ROOMS, joke } = S, E = window.Engine;
   const T = ms => G.wait(window.FAST ? 20 : ms);
@@ -15,9 +15,16 @@
     convent: ['carmo_out', () => ch() >= 5 ? 'night' : 'day'],
     se_museum: ['se_out', () => F().thursday ? 'morning' : ch() >= 3 ? 'late' : 'noon'],
     antiques: ['antiques_out', () => 'day'],
+    ferreira: ['ferreira_out', () => 'day'],
   };
   const state = id => S.OUT[id][1](), flag = id => 'out_' + id + '_' + state(id);
-  S.outFor = id => S.OUT[id] && !F()[flag(id)] ? S.OUT[id][0] : null;
+  S.outFor = id => S.OUT[id] ? S.OUT[id][0] : null;
+  // where he stands when he comes: from the map, at the far edge the first time and near the door after that; from inside, at the door
+  const arrive = (id, far, near, door, rooms) => {
+    const e = { default: near, get map() { return F()[flag(id)] ? near : far; } };
+    for (const r of rooms || [id]) Object.defineProperty(e, r, { enumerable: true, get: typeof door === 'function' ? door : () => door });
+    return e;
+  };
   for (const m of S.PINS) {
     if (!S.OUT[m.id]) continue;
     const h = ROOMS.map.hotspots.find(o => o.name === m.text && o.exit); if (!h) continue;
@@ -25,7 +32,7 @@
     h.exit = () => S.outFor(m.id) || (typeof inner === 'function' ? inner() : inner);
     h.look = () => G.goRoom(h.exit(), 'map');
   }
-  // seen: from now on the pin goes straight in. True the first time in this light.
+  // seen: true the first time in this light
   const seen = id => { const k = flag(id), first = !F()[k]; F()[k] = true; return first; };
   const toMap = (rect, at, o) => Object.assign({ name: 'Back to the map', rect, at, exit: 'map' }, o);
 
@@ -42,6 +49,18 @@
   };
   // a layer that a door swings over (the room's own layers are drawn after animBack, over an open door)
   const under = (g, n, x, y) => { const im = E.IMG['lay:' + n]; if (im) g.drawImage(im, x, y, im.width / 2, im.height / 2); };
+  // Lacerda's gold letters are a layer over the painting: written into a copy of it for as long as his door moves, so they
+  // swing with the glass
+  let gilt = null;
+  S.doorSkin = id => {
+    if (id !== 'antiques_out') return null;
+    const bg = G.bgImage(), im = E.IMG['lay:out_goldletters']; if (!bg || !im) return null;
+    if (!gilt || gilt.bg !== bg) {
+      const c = document.createElement('canvas'), k = bg.width / 1280; c.width = bg.width; c.height = bg.height; const g = c.getContext('2d');
+      g.drawImage(bg, 0, 0); g.drawImage(im, 632 * k, 366 * k, im.width / 2 * k, im.height / 2 * k); gilt = { bg, c };
+    }
+    return gilt.c;
+  };
   // fog crossing the street in slow banks, thin at both ends of each
   const banks = (g, t, y, h, rgb, a, n, speed) => {
     for (let i = 0; i < n; i++) {
@@ -66,7 +85,7 @@
       { x: 837, y: 238, rgb: '255,226,176', kind: 'gas', seed: 4, glow: 74, ga: 0.34, power: 0.4, reach: 620, rim: 0.5, floor: [837, 545], height: 420 },
       { x: 640, y: 60, rgb: '224,228,232', power: 0.2, reach: 1400, rim: 0.3, shadow: 0.3, floor: [640, 440], height: 1200 },
     ],
-    entries: { default: [150, 650, 'e'], map: [150, 650, 'e'] },
+    entries: arrive('police', [150, 650, 'e'], [540, 606, 'e'], [630, 570, 's']),
     layers: [
       { img: 'out_ticket1', x: 1130, y: 420, k: 0.5 },
       { img: 'out_ticket2', x: 1130, y: 420, k: 0.5, when: () => state('police') === 2 },
@@ -101,7 +120,7 @@
     name: 'Lavadouro do Alfama — outside', bg: 'lavadouro_out', bgs: ['lavadouro_out_dusk'], bgFn: () => dusk() ? 'lavadouro_out_dusk' : 'lavadouro_out',
     music: 'alfama_day', ambience: 'street', acoustic: 'street', floor: 'cobble',
     fog: () => dusk() ? 0.26 : 0.32, get fogRGB() { return dusk() ? '150,128,132' : '214,218,216'; },
-    walk: [[0, 560], [272, 560], [375, 556], [1140, 556], [1140, 620], [1190, 640], [1280, 645], [1280, 712], [0, 712]],
+    walk: [[0, 560], [52, 532], [262, 532], [276, 558], [375, 556], [1140, 556], [1140, 620], [1190, 640], [1280, 645], [1280, 712], [0, 712]],
     scale: [546, 187, 705, 350],
     light: () => dusk() ? { ambient: 'rgb(166,140,140)', base: 0.68 } : { ambient: 'rgb(210,212,208)', base: 0.9 },
     lights: () => dusk() ? [
@@ -113,7 +132,7 @@
       { x: 880, y: 300, rgb: '232,236,236', power: 0.22, reach: 900, rim: 0.3, shadow: 0.3, floor: [880, 500], height: 900 },
       { x: 200, y: 120, rgb: '225,228,232', power: 0.2, reach: 1200, rim: 0.3, shadow: 0.3, floor: [200, 440], height: 1200 },
     ],
-    entries: { default: [150, 650, 'e'], map: [150, 650, 'e'] },
+    entries: arrive('lavadouro', [166, 540, 'e'], [230, 566, 'e'], [458, 562, 's']),
     layers: [
       { img: 'out_lavsign', x: 539, y: 332, k: 0.5, when: () => !dusk() }, { img: 'out_lavsign_dusk', x: 539, y: 332, k: 0.5, when: dusk },
       { img: 'door_lav_in', x: 0, y: 0, k: 0.5, when: () => false },
@@ -136,8 +155,8 @@
       { name: 'The washhouse door', rect: [402, 300, 112, 210], at: [458, 560], exit: 'lavadouro', entry: 'map' },
       { name: 'Steam', rect: [606, 190, 520, 236], at: [760, 600], face: 'n', look: () => say(dusk() ? 'narr_look_steam_dusk' : 'narr_look_steam') },
       { name: 'Tin sign', rect: [537, 328, 48, 40], at: [575, 575], face: 'n', look: () => say(dusk() ? 'narr_look_lavsign_dusk' : 'narr_look_lavsign') },
-      { name: 'The steps', rect: [0, 230, 272, 280], at: [190, 575], face: 'n', look: () => joke('alan_look_lavsteps') },
-      toMap([0, 560, 60, 160], [36, 660]),
+      // the way out is up the steps he came down by (looked at, they still get their joke)
+      toMap([20, 230, 252, 300], [166, 538], { face: 'n', look: () => joke('alan_look_lavsteps') }),
     ],
     enter() { seen('lavadouro'); },
   };
@@ -159,7 +178,7 @@
     ] : [
       { x: 230, y: 60, rgb: '232,214,220', power: 0.26, reach: 1500, rim: 0.35, shadow: 0.4, floor: [300, 460], height: 1000 },
     ],
-    entries: { default: [150, 668, 'e'], map: [150, 668, 'e'] },
+    entries: arrive('convent', [150, 668, 'e'], [800, 580, 'e'], () => night() ? [942, 496, 's'] : [922, 496, 's'], ['convent', 'convent_night']),
     layers: [
       { img: 'out_carmogreen', x: 0, y: 0, k: 0.5, when: () => false }, { img: 'out_basin', x: 70, y: 452, k: 0.5, when: night },
       { img: 'out_ruicar_night', x: 960, y: 410, k: 0.5, when: () => S.ruiInSquare() },
@@ -184,7 +203,8 @@
     },
     npcs: [
       { id: 'rui', x: 1085, y: 692, dir: 'w', set: 'gate', name: 'Rui', when: () => S.ruiInSquare(), look: 'narr_look_rui',
-        talk: () => F().gag_rui ? say('rui_nothing', 'alan_rui_gate') : (F().gag_rui = true, say(F().teixeira_scene ? 'gag_rui_b' : 'gag_rui', 'gag_alan_rui')) },
+        talk: () => S.talkRuiGate() },
+
     ],
     hotspots: [
       { name: 'The great door', get rect() { return night() ? [905, 205, 80, 280] : [862, 205, 122, 280]; }, get at() { return night() ? [942, 494] : [922, 494]; }, exit: () => night() ? 'convent_night' : 'convent', entry: 'map',
@@ -198,6 +218,26 @@
       if (night()) G.setClock('00:10');
       if (seen('convent') && night() && S.ruiInSquare()) await say('narr_out_carmo_night');
     },
+  };
+
+  // Rui by his car at midnight, busy not being there: what he has on Lacerda, why he stays outside, his mother, dawn.
+  // Each thing is asked once (F().rui_sq, kept in the save); Alan can walk away whenever he likes
+  S.talkRuiGate = async function () {
+    const f = F(), bye = async () => { if (f.rui_sq_bye) return; f.rui_sq_bye = true; await say('rui_nothing', 'alan_rui_gate'); };
+    if (!f.rui_sq_hello) { f.rui_sq_hello = true; await say('rui_sq_hello', 'alan_sq_hello'); }
+    const left = () => topics.some(t => t.when());
+    const asked = new Set(f.rui_sq || (f.rui_sq = []));
+    const T = (line, run, when) => ({ line, when: () => !asked.has(line) && (!when || when()), run: async () => { asked.add(line); f.rui_sq.push(line); await run(); }, get bye() { return !left(); } }); // (nothing left to ask: the talk ends by itself)
+    const topics = [
+      T('alan_sq_ze', () => say('rui_sq_ze')),
+      T('alan_sq_lacerda', () => say(f.amalia_box ? 'rui_sq_lacerda_box' : 'rui_sq_lacerda')),
+      T('alan_sq_come', () => say('rui_sq_come')),
+      T('alan_sq_mother', () => say('rui_sq_mother_1', 'rui_sq_mother_2'), () => f.knows_1955_boy),
+      T('alan_sq_dawn', async () => { await say('rui_sq_dawn'); if (!f.gag_rui) { f.gag_rui = true; await say(f.teixeira_scene ? 'gag_rui_b' : 'gag_rui', 'gag_alan_rui'); } }),
+    ];
+    if (!left()) return S.done();
+    await G.dialog([...topics, { label: 'Goodbye.', bye: true, run: bye }]);
+    if (!left()) await bye();
   };
 
   // ================================================================ THE SÉ
@@ -216,7 +256,7 @@
         { x: 134, y: 212, rgb: '255,196,110', kind: 'gas', seed: 2, glow: 92, ga: 0.44, power: 0.6, reach: 760, rim: 0.6, floor: [70, 584], height: 380 },
         { x: 640, y: 80, rgb: '255,206,150', power: 0.2, reach: 1400, rim: 0.3, shadow: 0.3, floor: [640, 420], height: 1100 }]
       : [{ x: 640, y: 60, rgb: '228,230,228', power: 0.24, reach: 1400, rim: 0.3, shadow: 0.35, floor: [640, 420], height: 1200 }],
-    entries: { default: [210, 668, 'e'], map: [210, 668, 'e'] },
+    entries: arrive('se_museum', [210, 668, 'e'], [560, 592, 'e'], [643, 504, 's']),
     layers: [{ img: 'door_se_in', x: 0, y: 0, k: 0.5, when: () => false }],
     occluders: [
       { y: 582, when: noTram, poly: [[50, 300], [68, 300], [70, 510], [76, 584], [38, 584], [46, 510]] },
@@ -304,9 +344,9 @@
       { x: 353, y: 300, rgb: '255,190,110', kind: 'steady', glow: 210, ga: 0.12, power: 0.5, reach: 620, rim: 0.5, shadow: 0.6, floor: [353, 500], height: 460 },
       { x: 681, y: 340, rgb: '255,190,110', kind: 'steady', glow: 70, ga: 0.14, power: 0.3, reach: 420, rim: 0.4, shadow: false },
     ],
-    entries: { default: [1040, 520, 's'], map: [1040, 520, 's'] },
+    entries: arrive('antiques', [1040, 520, 's'], [780, 580, 'w'], [684, 542, 's']),
     layers: [
-      { img: 'out_drystones', x: 130, y: 496, k: 0.5 }, { img: 'out_barometer', x: 422, y: 237, k: 0.5 }, { img: 'out_goldletters', x: 0, y: 0, k: 0.5, when: () => false },
+      { img: 'out_drystones', x: 130, y: 496, k: 0.5 }, { img: 'out_barometer', x: 411, y: 226, k: 0.5 }, { img: 'out_goldletters', x: 0, y: 0, k: 0.5, when: () => false },
       { img: 'door_antiques_in', x: 0, y: 0, k: 0.5, when: () => false },
     ],
     animBack(g, t) {
@@ -321,7 +361,8 @@
       FX.drips(g, t, [[1230, 600, 60, 4.7], [1130, 540, 40, 6.3]], '230,214,184'); // (nothing drips in front of the shop)
     },
     hotspots: [
-      { name: "Lacerda's door", rect: [627, 208, 110, 292], at: [684, 540], exit: 'antiques', entry: 'map', look: 'alan_look_lacdoor' },
+      { name: "Lacerda's door", rect: [627, 208, 110, 292], at: [684, 540], exit: 'antiques', entry: 'map', look: 'alan_look_lacdoor',
+        locked: () => !!F().has_tongue, lockedLine: () => { G.player.dir = 'n'; return 'alan_lacdoor_shut'; } }, // (the clapper is in Alan's pocket: he doesn't go back in),
       { name: 'Barometer', rect: [416, 230, 40, 40], at: [440, 552], face: 'n', look: 'alan_look_barometer' },
       { name: 'Shop window', rect: [112, 208, 480, 250], at: [440, 552], face: 'n', look: 'alan_look_barometer' },
       { name: 'Shop sign', rect: [100, 130, 700, 72], at: [560, 580], face: 'n', look: 'narr_look_lacsign' },
@@ -329,6 +370,46 @@
       toMap([1230, 540, 50, 180], [1256, 640]),
     ],
     async enter() { if (seen('antiques')) { await Promise.all([G.player.walkTo(800, 600), say('narr_out_lacerda')]); } },
+  };
+
+  // ================================================================ FERREIRA'S WORKSHOP
+  // Down in the Baixa, shut and sealed; the clocks in the window stopped with all the others, at 03:12 (scripts/ferreira_out_clocks.py).
+  ROOMS.ferreira_out = {
+    name: 'Relojoaria Ferreira — outside', bg: 'ferreira_out', music: 'map_lisbon', ambience: 'street', acoustic: 'street', floor: 'cobble',
+    fog: 0.28, fogRGB: '196,200,200',
+    walk: [[0, 534], [70, 508], [122, 484], [234, 484], [262, 532], [1280, 532], [1280, 716], [0, 716]],
+    scale: [430, 121, 716, 390],
+    light: { ambient: 'rgb(188,190,188)', base: 0.8 },
+    lights: [
+      { x: 131, y: 333, rgb: '255,200,120', kind: 'gas', seed: 3, glow: 80, ga: 0.36, power: 0.5, reach: 620, rim: 0.5, floor: [131, 500], height: 380 },
+      { x: 420, y: 40, rgb: '222,228,232', power: 0.22, reach: 1400, rim: 0.3, shadow: 0.35, floor: [420, 460], height: 1100 },
+    ],
+    entries: arrive('ferreira', [150, 610, 'e'], [630, 578, 'w'], [513, 540, 's']),
+    layers: [{ img: 'door_ferreira_in', x: 0, y: 0, k: 0.5, when: () => false }],
+    animBack(g, t) {
+      wet(g, t, 131, 590, 60, 110, '255,200,120', 0.1); wet(g, t + 4, 300, 640, 120, 60, '255,206,150', 0.05); wet(g, t + 7, 800, 620, 140, 80, '222,226,226', 0.04);
+      FX.twinkle(g, t, [[120, 610], [210, 660], [330, 690], [560, 640], [830, 680], [1080, 630]], '255,226,180');
+    },
+    anim(g, t) {
+      FX.passer(g, t, [90, 330, 150, 130], 19, 4); // somebody going by at the end of the street, as a shape
+      FX.wisps(g, t, 175, 470, { n: 5, rise: 40, spread: 70, rgb: '214,218,218', a: 0.06, size: 46, speed: 0.06 });
+      banks(g, t, 470, 150, '206,210,210', 0.12, 6, 11);
+      FX.drips(g, t, [[1040, 534, 390, 3.9], [392, 534, 390, 6.1]], '206,214,218');
+    },
+    hotspots: [
+      { name: "Ferreira's door", rect: [452, 205, 124, 312], at: [513, 540], exit: 'ferreira', entry: 'map', look: 'narr_look_fertape' },
+      { name: 'Clocks in the window', rect: [634, 214, 342, 218], at: [800, 562], face: 'n', look: 'narr_look_ferwindow' },
+      { name: 'Shop sign', rect: [440, 142, 540, 52], at: [710, 580], face: 'n', look: 'alan_look_fersign' },
+      toMap([80, 380, 180, 130], [170, 492], { name: 'Down the street' }),
+      toMap([0, 530, 60, 186], [36, 640]),
+    ],
+    // the first time, the seal: Teixeira's key and the police tape, there at the door
+    wayOut: to => to === 'ferreira' && !F().ferreira_open ? async cut => {
+      const p = G.player; if (!cut()) await p.walkTo(513, 540); p.dir = 'n';
+      S.ferreiraUnseal(); if (!cut()) await say('alan_ferreira_sealed');
+      await S.leaveBy(p, 'ferreira', { cut });
+    } : null,
+    enter() { seen('ferreira'); },
   };
 
   // ---------------------------------------------------------------- the doors (js/story/doors.js draws and opens them)
@@ -349,7 +430,9 @@
       clip: archL.concat(archR.slice(1), [[709, 484], [575, 484]]), view: () => 'door_se_in', at: [[643, 500]], inside: [643, 486] }],
     antiques_out: [{ id: 'in', to: ['antiques'], hinge: [736, 262, 498], free: [627, 262, 498], swing: 1, open: 1.25, vp: [640, 380],
       clip: box(627, 262, 736, 498), view: () => 'door_antiques_in', at: [[684, 538]], inside: [682, 502] }],
+    ferreira_out: [{ id: 'in', to: ['ferreira'], hinge: [574, 222, 516], free: [454, 222, 516], swing: 1, open: 1.25, vp: [640, 380],
+      clip: box(454, 222, 574, 516), view: () => 'door_ferreira_in', at: [[513, 538]], inside: [513, 519] }],
   });
-  // ...and the station's own door, seen from inside, shuts behind him when he comes in off the pavement
-  (S.DOOR_FROM = S.DOOR_FROM || []).push(['police', 'corridor', 'police_out']);
+  // ...and the doors of the station and the workshop, seen from inside, lead out here too
+  (S.DOOR_FROM = S.DOOR_FROM || []).push(['police', 'corridor', 'police_out'], ['ferreira', 'baixa', 'ferreira_out']);
 })();

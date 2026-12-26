@@ -1,0 +1,22 @@
+narr_store [narr] Upstairs, the Sé struck ten, and the museum opened to the public. Nobody came down to the reserve. Nobody ever does.
+alan_love_tie [alan] [pulling his tie loose] I've wanted to do that since the pit.
+
+    9.32 s  line vasco_love_1
+   14.10 s  line alan_love_1
+   16.62 s  line vasco_love_2
+   26.09 s  line alan_love_tie
+   30.09 s  line vasco_love_tie
+   34.17 s  sound v_alan_mmm 0.5
+   36.67 s  sound v_alan_sigh 0.45
+   37.40 s  line narr_store
+   48.87 s  sound v_vasco_laugh 0.45
+   49.78 s  line vasco_love_romans
+   52.35 s  line alan_love_romans
+   57.02 s  sound v_alan_chuckle 0.45
+   57.73 s  line vasco_after_1
+   61.01 s  line alan_after_v
+   62.99 s  line vasco_after_3
+   69.04 s  line alan_after_know
+   70.61 s  line vasco_after_2
+   72.09 s  line alan_after_every
+   74.91 s  line narr_fun_4

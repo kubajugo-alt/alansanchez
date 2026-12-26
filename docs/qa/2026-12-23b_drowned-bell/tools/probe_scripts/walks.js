@@ -1,0 +1,1 @@
+await idle(20000); log('W'+JSON.stringify(await page.evaluate(()=>Object.fromEntries(Object.entries(S.CHARS).filter(([k,c])=>c.frames&&c.frames.walk&&c.frames.walk.length).map(([k,c])=>[k,c.frames.walk.map(x=>[x,!!(SPRITES[x]||{}).facesLeft,(SPRITES[x]||{}).src])])))));

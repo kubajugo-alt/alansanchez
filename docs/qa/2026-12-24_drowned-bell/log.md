@@ -1,0 +1,134 @@
+# Log - drowned-bell, 2026-12-24
+Clock: UTC / session seconds (s). Basis: O observed, A automated, C code.
+- 22:18 build check: deploy header n/a on `/`; offline.json version c1a05d1beb (as expected). Chromium 159.0.8154.112 headless, 1280x720, Linux, load 1.4-2.2. Tools: Playwright, ffmpeg, Python numpy/PIL/scipy. (O)
+- 22:19 title screen: title reads "Alan Sanches" (register/README say "Sanchez"). Clear painting, bell under water, ship, castle. Buttons New Game / Continue (greyed) / Play offline; two lines of help. (O)
+- 18s content choice "Full / Discreet" clearly explained; its two buttons are unstyled browser buttons on a styled panel. Chose Discreet for phase A (public evidence); Full is for phase B. (O a01)
+- 62-197s prologue: six paintings with narration, black between shots, "Loading..." shown 3 times at the first run. Strong hook (drowned in a dry bed, tile on the pillow). Narration box readable. Maria's apron is "on the chair" in the text, but she wears it in the shot with the list. (O a02,a03)
+- 192s Chapter I card "The Fog - 11:00". Shop scene, funny banter Ines/Alan. Bedroom window shows a dark city with lit windows although it's 11:00 and the shop window shows daylight. (O a03) - check
+- 200s notice "Effects lowered for this device": software rendering here; so phase A shows the light version. (O)
+- 237-266s first onboarding tips appear after the scene, in a small box top left. First tip is about saving, the more needed one ("click the floor to walk") is second. (O a05)
+- 285-590s shop: caught answering machine, newspaper (Diario de Noticias here, but "Diario do Tejo" in the prologue painting), looked at all things. ◎ shows labelled hotspots. ☰ menu does not close with Escape or by clicking elsewhere, only with ☰ (O b8). Captions run under the open menu (O b5). Ines wanders about every 4 s, so a click aimed at her often misses. (O b16/b17)
+- 575s talked to Ines: 5 topics, "What now?" gives an in-character hint (sugar). Feeling: at home, amused. Got magnifying glass, sugar tin key, petty cash.
+- 735s Alfama street: tram passes in the foreground; excellent mood. Senhor Armando's remarks on marriage: Alan's situation shown by others' small talk, no preaching. (O c4,c7)
+- 851s map -> Policia Judiciaria. Rui conversation. List with the name Sanches: strong personal stake. Rui leaves for 10 minutes, officer Teixeira guards. (O d2-e5)
+- 1145-1245s PJ: flirting with Teixeira while his mother is on the phone; laughed. Sketch of the tile with the notebook. First try missed the slot by 40 px; the item bar gives no feedback when a click lands between slots. "Use X on Y" label is excellent. (O f2-f5)
+- 1387s corkboard text: "three bedrooms, three bodies, three shards on three pillows"; the painting shows streets and houses. Mismatch. (O f7,d6)
+- 1487s tavern closed "not without a reason": objective funnel clear.
+- 1561s Ines's second hint: "He only sleeps there because the lamp's warm." Lamp off -> cat walks to the radiator. Lovely puzzle, clue fair, solved at once. (O h2)
+- 1594s sketch -> Ines: Brotherhood of the Drowned Bell, four founder families, curator in the Se. Ledger found, ciphered (Caesar +7, solved by hand: "the key is cut in the weeping stone", "last to first at a turning of the tide with his own blood", "Afonso Lacerda drowned in his own water... I had the tongue in my hand"). 
+- petty cash is drawn as antique gold coins; 1995 till. (O inv)
+- 1858-1970s Se: plan told clearly by Ines (learn history, charm the curator, steal the key). Hover/◎ label "Back to the map" is cut off by the left edge here and at the PJ (O j4). Running gag: Ines gives marks for jokes ("Ten. Sorry, I was scoring the fog").
+- 1970s cathedral museum: arch to the cloister shows blue sky and sunlight on the ninth day of fog; cloister itself hazy but sunlit. (O j6,k2)
+- 1980-2160s exhibits: short, funny, all relevant. History is told with feeling (ex-votos, saudade).
+- 2160-2440s cloister: Vasco in the casting pit. Button scene: tender and funny; key stolen. Key on Ines: "Not while he's watching me" = good feedback.
+- 2500s throw-the-key timing bar: hit at first attempt by luck. The zone label "head down" is in a different, plain sans font. (O mg0)
+- 2567s "he still remembers that door": I had seen no door event; unclear reference. (check in B)
+- 2584-2690s keep-him-talking: 4 choices; joke / sincere options clearly the good ones thanks to the brief. Vasco characterised with warmth (gives the forgotten a date). Feeling: charmed.
+- 2700-2870s reserve painting, cards and Rule of the Brotherhood (1754) read well; the Rule's articles are in a typewriter face, odd for 1754. (O m4)
+- 3100s Taberna: night street through the open door although it's about noon ("Fado at noon"), as the bedroom window. (O n2)
+- 3158/3271s old photograph close-up: white rectangle shows round the torn paper edge. (O n6)
+- 3380-3460s offered Amalia the ginjinha: answer "Not sober, menino. Never alone. And never without Duarte" sounds like a refusal of the drink; then Duarte must be won first. Order clue ok after a moment.
+- 3472-3534s Duarte: guitar lesson as flirt; warm, funny; Amalia's line about Joaquim draws the parallel with the grandfather's choice. 
+- 3574-3690s fado "O Sino Afogado" with 10 paintings and translated words: the high point so far; carries the clue Carmo / weeping stone / tongue / blood. (O o6)
+- 3714-3765s after the last sung words the tavern stays without caption, hotspots off, for about 50 s; no sign what to do. (O p1,p2) check audio in B.
+- 3866s Chapter II, 13:30. 4115-4140s: 25 s black "Loading..." before Rui's office, a room already visited; one time only. (O q6) load 1.3
+- 3911s ledger: grandfather's pages are ciphertext in a joined-up capital script; single letters are hard to tell apart, which matters in a cipher. (O q2)
+- 4205-4391s drawer puzzle: magnifying glass -> salt crust -> needs something hot/wet; coffee machine wants my last escudo -> coffee on the seam. Excellent chain, clues fair, solved by reasoning (one wrong idea: ginjinha glass). "That was my coffee." laughed.
+- 4391s case file 55/114 only in Portuguese; Alan's next lines give the gist, not the dock worker or the acolyte/washerwoman. 
+- 4466s Rui: "I'll try to find a way to get you the key." Which key? Nothing before it speaks of one. Confusing.
+- 4555s map: "Relojoaria Ferreira - Waiting for the key" explains Rui's line afterwards. 
+- 4646-4910s lavadouro: superb room; washing banter; Celeste talks only while you twist the sheet (clue in her own words, solved at once). Clues to the rules: tides, salt/fresh water, "a tile is a door the size of your hand", bronze breaks it. Man in cream linen introduced: tension. Alan's mother Eleanor: personal thread.
+- 5020-5240s Teixeira brings the shop key and "a book on oak bookcases": lovely payoff of ch. I flirt. Choice monographs / just the key; took the monographs (Discreet: cut from the shop to the afterwards, no gap in sense; the narrator line "It was fun. It was always fun." and Ines's "someone who stays for breakfast" give it weight). (O t1-t6; no evidence pictures kept of the bedroom)
+- cigarette painting is night-blue with lit windows at about 14:00-15:00, then the shop window is daylight again. (O t4) time-of-day continuity.
+- ◎ pressed during a black cut shows a hotspot ring on black. (O t3)
+- 5439-5700s Ferreira's workshop: dark room, matches, wall of clocks stopped at 03:12: the best atmosphere so far. Alan solves the desk-key link aloud ("Grandfather's desk key should fit... His own clock included") before I could. (O u5)
+- tide clock close-up: hands turn round a point 20 px above the painted hub, both dials; and it is one round dial while the clock on the bench has two; text speaks of a second dial with the word "turning" that isn't there. (O u7h)
+- drawer code 0312: solved at once from "They stopped. Together. Twelve minutes past three." In the story nobody could have set a lock to the minute of his own death. (O v1)
+- rain and dark behind the workshop's door glass; street outside was grey day. (O u3h,u4h)
+- 5700s Bastos's key found; map has no Graca until you speak to Ines; no in-world pointer from the key itself except the tag, but the shop is the habit by now. 
+- 5920-6290s Graca: letter boxes with drawings -> photograph with the prompter's box -> Dona Ofelia wants the truth, not a line. Best conversation puzzle so far: all clues in the room, wrong answers funny, the right one moves Alan (first honest sentence). (O w1-w4)
+- "Back to the city" label cut at the right edge (O v6h). ◎ during a fade paints the old room's rings on black (2 of 2). (O t3,w2h)
+- 6314-6720s Bastos's flat: object-to-book shelf puzzle: clear, tactile, all 8 solved from drawings; one deliberate wrong try throws you out of the shelf to the room and you must open it again. The flood myths are short and each adds one rule. Then Ines sums the rules up. (O x3-x8)
+- 6720s narrator: "With the last book back in its place, the room looked as if a man had only just stepped out": the floor is still strewn with papers and books. (O x8h)
+- 6947-7110s tape recorder: thread the tape by hand (reel, head, roller, play). Lovely; Bastos's lesson gives the rules of the bell: summons, godparent's family, hand that rings it, renounce. (O y4,y5) Second reel missing, box with a rose drawing: open question.
+- 7560s (00:25 UTC) machine load 9-11: other sessions run play.mjs on :8141 and :8103; timings from here on are under load.
+- 7400-7630s Rui offers Diario (tide tables); newspaper + notebook -> "turnings vs. deaths". First used it on corkboard (rejected with a joke). The game marks the matches itself: small loss of agency, but the line "They die when the river turns" lands. (O q3,q4)
+- 7680-8150s lost for ~4 active min: Se (guard asleep, reserve locked, vitrine key refused twice "Tempting. Pointless"), tavern, lavadouro; nothing new. Recovery came from the map: the Graca pin glows brighter than the others = where something is left. Subtle, not explained anywhere so far. Ines there: "There's a rose drawn on the empty box. He labelled his books the same way" = exact nudge. (O r9m,t2)
+- 8200s Graca hall: with the street door open, the umbrella stand is painted as a pale-edged cut-out over the open door leaf. (O t3h)
+- 8290-8330s the rose is drawn on the BOOK's label, but clicking the book does nothing at all (highlight only); you must click the little boat above it. Silent refusal on the right idea. (O t6,t7)
+- 8380-8470s the recovered reel is nowhere: not in the inventory, no 'taken' toast, view still says 'Nothing threaded' / 'The box is empty'; clicking the box throws you back to the room. Only a direct click on the left spindle shows you have it. I thought it had failed for ~1.5 min. (O t8,u1,u3,u4)
+- 8560s after Ines says 'I'm taking his Iemanja book' the book (and Iemanja's boat) are still on the shelf. (O u8)
+- 8480-8530s Bastos's last tape: best emotional beat of the chapter; "his last words were for me". (O u5)
+- 8810-8900s back in the shop: story summary, two paintings, chapter card III "The Weeping Stone 15:30". The painting of Ines at the desk shows deep night-blue windows; story time is about 15:00. Caption of Ines is 4-5 lines long over the window. (O v3)
+- CHAPTER II: 3866 -> 8882 s session clock (84 min with tool delay; estimated active play about 45 min).
+- 9137s Carmo, hotspot 'Ruined arches': narrator says 'Stone arches, black with a century of steam. The fog comes in under them as if it needs a wash.' That's a washhouse description in a roofless church. (O a8)
+- 9185s MY TOOL's crash (bad helper call) killed the session server; restored the Chapter III state and pressed Continue on the title. Lost ~4 min of play (looks at the Carmo square). Session clock continues from 9200.
+- 9500-9560s glass->stoup->weeping stone: excellent chain, planted by Celeste ('fresh water reminds salt') and the ginjinha glass. Alan stands with his back to the weeping stone while he examines it / after pouring. (O c1h, b9)
+- 9599s the cipher wheel of the weeping stone is a plain web-like panel with two straight alphabets (no ring, no stone) although every other puzzle has its own painting; the text calls it 'the outer ring'. (O c3h)
+- 9858s Lacerda's street: narrator 'In front of Antiguidades Lacerda, they were dry' but the painted cobbles shine wet in front of the shop as everywhere else; plot-relevant clue contradicted by the picture. (O c8h)
+- 9980s four tagged clocks: F 03:12, B 13:28, C 06:01, J.C. 18:23: chilling, rewards tide table. The typed strips are pasted askew over and beyond the paper tags like labels of a web page. (O d2)
+- 10330s stuck after Lacerda: case watched ('single hair moved'); I use Ines's 'What now?' (in-game hint, level 1)
+- 10472s hint worked: notebook on display case = drawing. Second ask repeats the same words (no graded help). Without it I'd have stayed at 'steal it now' (vitrine key in hand invites that; Lacerda's refusal is clear). (O e3)
+- 10620-10680s Abilio is deaf: write to him in the notebook. Solved at once, funny, humane; great use of an existing verb. Bronze fragment from Vasco came as a line only ('Your family's'), I noticed it in the inventory later. (O e5,e8)
+- 10860-11014s bell marks: magnifying glass on each bell, dates Ferreira 1611, Bastos 1648, Coutinho 1702, Sanches 1739 -> last to first. Clear, fair. The mark close-ups close by themselves after about 2.5 s although they show a close button (2 of 2 timed: 10955.9->10958.7, 11039->11041.5). First view of the Sanches bell was a blank cream sheet (picture not yet loaded) for the time I saw it (O f7_16); fine the second time (O f8). 
+- 11084-11210s Alan confesses to Vasco and gets the twin clapper: very good scene, honest payoff for the theft; near-kiss refused by Vasco ('Not here. Not while you're still keeping something from me'). Question: the twin is painted green with patina, the one in Lacerda's case is shining brass: 'he would never feel the difference' but he'd see it. (O g2,g3)
+- 11300-11460s swap at Lacerda's: case refused with the same 'impulsive' line even with the twin in hand; the music-box topic (after looking at the box) sends him to the back; key, then twin. Good three-step heist, clue planted in Amalia's photograph. No urgency: he waits in the back as long as you like. The pun 'I've just slipped an antiques dealer the tongue' is spoken aloud, facing Lacerda, two metres away. (O g8,g9,h1)
+- the twin is green in Vasco's hands, brass in the inventory and in the case. (O keep_greenclapper)
+- 11550-11760s Duarte visits (Discreet): blush/hand-behind-neck pose of Alan lovely, dialogue very funny. Then the song 'Rima para Livreiro' with captions. Duarte sits on air between the bed edge and the guitar case, and grey-blue leftovers of the old background show under his arms and behind his neck; Alan stands almost motionless in front of him for ~2 minutes. (O h8_02)
+- 11820-12000s dressing animation smooth and in the right order (jeans, shirt, jacket; heap on the floor shrinks). O Sino Afogado sheet: ties song, stone and cipher together after the fact: clear recap for anyone who missed it. (O i2,i4)
+- 12015s Chapter IV intro painting: Lacerda polishes a case with a dark green BALL-shaped clapper; in the shop, the drawing and Alan's words it is a brass drum on a long shank. (O i5_03)
+- CHAPTER III: 8882 -> 12026 s (52 min with tool delay and 4 min lost by my crash; about 28 min active). One in-game hint used (Ines, level 1).
+- 12500-12775s Maria Fe: knock -> porthole -> mooring line -> untie = he feels her drift and comes out furious. Elegant physical logic, Celeste's shouted hint. Porthole view closes itself too. First click on the hatch at 18:20: 'Loading…', hatch opened, and Alan stood on the deck again; the second click took me below. To be retested (load 9-14). (O l2,l3)
+- 12890-12957s in the flood I lost three tries because the inventory tray opened with the button vanished before my pointer reached the item (load 9-14; to be retested); sliding in from the bottom edge works. Alan's line for the wrong bronze ('It was never rung. Bronze from the bell itself') is a perfect corrective. 'Use Bell tongue with Blue tile' label runs off the right edge. (O m1-m3)
+- 12990-13095s after the rescue: talk, then a love scene with Ze cut away in Discreet. No choice offered; Vasco waits for the truth, narrator judges Alan ('took it to somebody else'), hours after Ze's mother drowned. Honest writing, but tonally risky and the player has no say. (O m5,m6)
+- 13340s chapter card V fades out over the quay scene that has just been left (title text shines through the old scene), then the shop loads. (O n5h)
+- CHAPTER IV: 12026 -> 13341 s (22 min; about 16 active). No hint used. Tight, tense, best chapter so far: tide table convinces Ze, water in the cabin, wrong bronze/right bronze.
+- 13399s "A line of salt runs across the floorboards from the door to the counter": nothing is drawn on the floor (checked with the picture brightened). (O o1h)
+- 13420-13511s Sardine moves the cat, ledger found (lovely payoff of the nine-kilo joke), Lacerda's message with Ines held. Strong stakes, dark shop reads well. Answering machine caption repeats "second message" (the unreleased dripping message of the morning). (O o3,o4)
+- 13528-13545s Tip: "With Ines gone, think it through in your notebook". It opens at page 1 (shopping list) as always, no "think" function or current goal in it, 8 page turns to the newest facts. Ledger's new fact not in it. (O o5n,o6n)
+- 13548s Correction: on CLOSING the notebook Alan thinks aloud ("Ines would say ring Rui..."). Good diegetic hint; first level already names the answer.
+- 13581-13737s Calls to Rui and then Vasco (card used on phone after a spoken nudge). "Just talk to me for a minute. The Romans." The most touching writing so far; first-name turn works. (O o8,p2)
+- 13765s Alfama by night: atmospheric. The bookshop window glows brightly and full of light though the shop inside is dark but for the desk lamp. (O p3h)
+- 13935-14310s Carmo at midnight: best art of the game (green light, moon, reflections). Rui "being nobody", Tomas's confession of 1955 with a flashback painting; Joaquim's shame turned round. Emotional peak. Exit label cut again ("k to the map"). (O p8h,q5h,q6)
+- 14249s flashback: 'The water was at my chin' while the painting shows it at the men's thighs; caption box covers the tongue he holds. Otherwise superb. (O q6_08)
+- 14347-14610s Stair, tank, gate below the Carmo: eavesdropping on Ines ("counting heads for me") brilliantly gives her agency. "The bell in the rock" and "Worn stone" give the identical long narration, heard twice. (O q7,q8,r1)
+- 14659-14755s Cistern: magnificent set; Lacerda in a robe, Ines tied to a column with water marks I-VI (a readable fail gauge). The hinge puzzle solves itself after one look (Alan supplies the oil by himself). Villain's motive (father) lands. (O r3,r4)
+- 14820s While I was choosing an item, Ines's repeated reminder line shut the inventory tray under my hand (1 of 1). (O r7)
+- 14766-15205s Bell finale solved without hint: free Ines, lantern to her, knife+tongue for blood, marks Sanches-Coutinho-Bastos-Ferreira. Every clue pays off, water gauge I-III, Ines shields Alan. Excellent. Problems: (a) mark names are flat text drawn OVER Alan and Lacerda standing in front of them; with the hotspot overlay each name is written twice and four labels collide; (b) three narrator lines, ~35 s, describe the water going clear, endless steps and "something enormous" while the picture doesn't change at all; (c) "Give it to me" step repeats what was just agreed. (O t2h,u1)
+- 15204-15565s Epilogue: Lisbon wakes, each side character gets a line and a painting, call to Mae, Thursday at the Se with two coffees, truth told, kiss in the reserve, "Every Thursday". Ending rewards everything learnt. Problems: three pigeons stand in mid-air on the side of the passing tram (u5_08); Alan has two coffees in the square and none when he enters the cloister (u6_00), Vasco then holds one; bell painting shows lantern on the ledge although it just sank "to the bottom" and tongue in the bell though "tongueless again"; black "Loading..." up to ~9 s between ends; the end card has no music credit, frozen scene shines through behind the text.
+- CREDITS REACHED at 15565 s by play. CHAPTER V 13341 -> 15565 s (37 min; about 29 active). No hint, no intervention in the whole game except one in-game hint in Ch. III.
+- PHASE A TOTAL: 62 -> 15565 s = 4 h 18 min wall, about 2 h 31 min active play (33+45+28+16+29).
+
+# PHASE B (from 02:39 UTC, 25 Dec; local copy = git archive 58d2c68b = live offline.json c1a05d1beb, port 8110; state set by hand where marked M)
+- Change list read. Rows 20-25 belong to commits after the live build (HEAD f3b6e966, "not deployed").
+- Smoke 65 scenes all pass; unit 72/72; items_on_alan 123 tried 0 refused; input_ui all pass; story_hints, a11y, robustness, tips, touch_press, captions pass; qol 2 fails (Continue plays a due chapter end; double-click through an exit) both also failing in the last run.
+- (M) Rite failed on purpose: three strokes in the wrong order -> water II, IV, VI -> death; text "Perhaps try something a little less... direct" says nothing about the order. Retry resets water, lantern, clock. After the retry Ines holds the lantern away from the bell (mirrored).
+- (M) After a WRONG first stroke, clicking a mark no longer strikes: Ines says "Last to first" and the tongue has to be fetched from the bag again; after a right one it stays in hand.
+- (M) Rite left alone after the first right stroke: steps at +33, +60, +87 s, clock 00:31 32 34 35, then death. Lacerda walks past Ines on the narrow walkway, neither of them reacts. (Corrected later from the code: a warning also has a rush of water, a tremor and a tick of the clock; I had looked at pictures only.)
+- (M) Continue after a save made at midnight under the Carmo starts in the nave (00:10): stair, tank, gate, cistern are played again.
+- (M) Cabin: reload in mid-flood restores hatch, water step 2, Ze's fear, tile on the bunk. Works.
+- (M) Ze's scene filmed 1,800 frames on a virtual clock: undressing, embrace, dressing without a jump, same skin and build.
+- 02:58-03:22 UTC, load 7-12. Change review. basis: observed on films of the local copy (12 fps on a virtual clock; lines skipped after 8 frames), M.
+- Row 19: rooms filmed 9 s each with a gull sent over at once: gulls pass behind the harbour clock, the lamp and the masts; the fog lies by depth; pigeons walk on the Carmo square, peck, look. With ?life=0 pen-stroke birds cross in front of the clock face. DEFECT: Thursday's tram at the Se passes BEHIND the pigeons (3 of 3 with the blind run).
+- Row 17: Duarte upstairs complete: book, kiss, jackets, shirts, push, fall onto the bed (bedpost in front), Duarte walks up and leans. No jump. The brown jacket on the floor is gone when the T-shirt lands on it.
+- Row 9: T-shirt round neck, short sleeves, in Duarte's and Teixeira's scenes. No buttons seen in 2,000 frames.
+- Row 11: 88 of 104 new recordings transcribed: all say their caption (differences are names and numerals).
+- Row 15: 41 mouth sets enlarged: no seams, moustaches kept, Ines's pupils stay in the rolling eyes.
+- Row 16: 2,088 files measured: no clipping risk in new files; 10 old effects over 0 dBTP (tile_shatter +1.5, amb_washhouse +1.1).
+- Row 18: 7 s difference maps: head and chest move, desk, typewriter and books do not.
+- Escape does not close the menu (still); Tab no longer pushes the scene (14 tabs, scroll 0).
+- Screens 390x844, 844x390, 768x1024, 1920x1080, 2560x1080: play fine; on the phone the title's buttons are 57x15 px (portrait) and 99x25 (landscape), help text 4.9 / 8.7 px and tells of left and right clicks.
+- 03:22-03:45 UTC, load 2-10. All 104 new recordings transcribed: each says its caption.
+- Row 13: washhouse bath filmed on Full (610 frames) and Light (190): one movement, one figure in the tank, no jump.
+- Row 3: pins opened from the saves of Chapters II to IV: all land outside. In Chapter IV at 17:40 the quay is night, the street daylight (TDB-008).
+- Row 16: six scenes recorded with their sound: -16.9 to -20.7 LUFS, peaks -0.5 to -1.7 dBTP, no clipped sample, no gap over 2 s; recogniser gets 89-98% of the words out of the full mix.
+- Row 18: difference maps of tavern, Judiciaria, shop: cards, chairs, typewriter do not move.
+- TDB-030: Ze's rise filmed: lid first, then folded arms hanging over the hatch, angry pose two frames after landing.
+- A panel with only "Goodbye" came 12 times in the blind transcript.
+- play.mjs won: 191 steps, 1512 s. lipsync_live: 0 lines measured.
+- Frame intervals (software drawing), moving details on/off: quay 124/119 ms, boat 86/78, street 79/79.
+- prefers-reduced-motion sets "Motion: Calm" by itself.
+- Offline: copy of 592 MB downloaded, paused and continued, 2 min; the shop opens with server and network off. My first run used Game II's scene names and stopped there; second run with this game's.
+- 03:43:46 UTC build check: offline.json c1a05d1beb, index.html sha256 a84aee18... same as commit 58d2c68b. Build unchanged during the run.
+- 03:48 (M) "Another time, Duarte": he leaves his song and the Sino sheet on the stool, Ines comments; no dead end.
+- 03:52 Offline, second run with this game's scenes: prologue and quay run from the copy, 0 page errors, 0 voices not decoded.

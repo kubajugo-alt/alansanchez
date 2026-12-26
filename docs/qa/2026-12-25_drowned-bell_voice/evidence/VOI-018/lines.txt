@@ -1,0 +1,6 @@
+alan_stall_rule [alan] [to himself] Twenty minutes. Keep him on his work, make him laugh. Don't crowd him, and don't look bored: he still remembers that door.
+rui_times [rui] The coroner was very precise. Ferreira, twelve minutes past three in the morning. Bastos, thirteen twenty-eight, in his siesta. Maria Coutinho, one minute past six, this morning.
+rui_avo [rui] My mother saw something in fifty-five. She never told me what. She still washes at the lavadouro. [pause] Don't tell her I sent you.
+rui_key_2 [rui] I'll try to find a way to get you the key.
+rui_key [rui] And take this. Ferreira's shop is sealed. Forensics found nothing but clocks. If you find something, you found it by accident.
+teixeira_key_first [phone] [shy, holding out a key] The Inspector needed someone to bring you this. I... volunteered.

@@ -1,0 +1,48 @@
+== touch_press
+PASS long-press look line survives the lift {"name":"Harbour clock","x":272,"y":292.5} {"speaking":"narr_look_harbourclock","busy":2} 
+after a second click: {"text":"none","narr":null}
+== qol
+FAIL Continue in the shop plays a due chapter end  {"done":false,"ch":2}
+PASS saves carry a version  v=1
+PASS Save to file downloads the game  drowned-bell-2026-12-24-03-26.json room=shop ch=2
+PASS Load from file (from the title screen)  {"room":"shop","ch":2,"title":true}
+PASS double-click hurries a walk  plain 5615 ms, hurried 2275 ms
+FAIL double-click goes straight through an exit  {"room":"street","plain":6921,"ms":5127}
+PASS H shows the hotspots  {"on":true,"n":15,"names":["Bookshelves","Grandfather's desk","Banker's lamp","Window","Magnifying glass","Kettle"]}
+PASS an NPC walk is routed on the floor  [[1000,650]]
+errors: none
+== a11y
+PASS settings: text size, motion, three sliders, file buttons  {"ids":[true,true,true,true,true,true,true],"t0":"Text: Medium","t1":"Text: Large","cap":"1.25","m0":false,"m1":true,"vkey":"0.4","mkey":"calm"}
+PASS Tab steps through the room  ["Bookshelves","Banker's lamp","Grandfather's desk","Pessoa"]
+PASS L looks at the focused thing  ["alan_look_pessoa"]
+PASS Escape closes a close-up  {"open":true,"closed":true,"toast":"","inv":["notebook"],"busy":2,"cut":0,"dlg":false}
+errors: none
+== story_hints
+{
+ "done": [
+  "alan_done_1",
+  "alan_done_2",
+  "alan_done_3",
+  "alan_done_1",
+  "alan_done_ch5"
+ ],
+ "phone": [
+  "alan_done_ch5"
+ ],
+ "start": "alan_ch5_hint_cat",
+ "ledger_found": "alan_ch5_hint_machine",
+ "heard_msg3": "alan_ch5_hint_rui",
+ "rui_called": "alan_ch5_hint_vasco",
+ "vasco_called": "alan_call_amalia_first",
+ "night_entered": "alan_ch5_hint_tomas",
+ "confessed": "alan_ch5_hint_grate",
+ "finaleIntro": null,
+ "read5": [
+  "alan_ch5_hint_tomas"
+ ],
+ "read3": [
+  "alan_two_numbers",
+  "alan_use_notebook"
+ ]
+}
+errors: none

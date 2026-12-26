@@ -103,6 +103,7 @@
     ],
     leave: hush,
     async enter() {
+      G.setClock('00:15'); // (the square and the nave are ten past; the turning is 00:35)
       if (!F().pass_seen_1) { F().pass_seen_1 = true; await say('narr_pass_stair'); }
       overhear('pass_1', ', far off', ['ines_deep_1', 'lacerda_deep_1', () => say('alan_pass_1')]); // (not awaited: he can walk)
     },
@@ -164,6 +165,7 @@
     ],
     leave() { hush(); tank.x = null; tank.flow = 0; },
     async enter() {
+      G.setClock('00:20');
       if (!F().pass_seen_2) { // the narrator speaks while he walks the first few steps beside it, and it stops with him
         F().pass_seen_2 = true;
         await Promise.all([G.player.walkTo(330, 545), say('narr_pass_gallery')]);
@@ -254,6 +256,7 @@
     ],
     leave: hush,
     enter() {
+      G.setClock('00:25');
       gate.a = AJAR; gate.moving = false;
       overhear('pass_3', '', ['ines_deep_5', 'lacerda_deep_5', () => joke('alan_pass_3'), 'ines_deep_6', 'lacerda_deep_6', () => say('alan_pass_4')]);
     },

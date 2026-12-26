@@ -1,0 +1,19 @@
+lacerda_msg3 [lacerda] [cold, measured] Senhor Sanches. Your assistant is reading to me. She has a lovely voice for dates. The bell wants a founder's hand, and yours is the last one I have. Bring the tongue, and your blood. Come alone, under the Carmo. The river turns at twenty-five to one. Don't be late.
+alan_machine_again [alan] No new messages. Even my creditors have given up.
+
+state 001 ch.1 shop | Answering machine | look -> narr_look_machine
+state 001 ch.1 shop | Answering machine | use -> rui_msg_2 narr_msg_2 alan_hangup alan_after_msg
+state 002 ch.1 shop | Answering machine | look -> narr_look_machine_heard
+state 002 ch.1 shop | Answering machine | use -> alan_machine_again
+state 067 ch.2 shop | Answering machine | look -> narr_look_machine_heard
+state 067 ch.2 shop | Answering machine | use -> alan_machine_again
+state 080 ch.2 shop | Answering machine | look -> narr_look_machine_heard
+state 080 ch.2 shop | Answering machine | use -> alan_machine_again
+state 114 ch.3 shop | Answering machine | look -> narr_look_machine_heard
+state 114 ch.3 shop | Answering machine | use -> alan_machine_again
+state 154 ch.4 shop | Answering machine | look -> narr_look_machine_heard
+state 154 ch.4 shop | Answering machine | use -> alan_machine_again
+state 169 ch.5 shop | Answering machine | look -> narr_look_machine
+state 169 ch.5 shop | Answering machine | use -> alan_take_pessoa_machine
+state 173 ch.5 shop | Answering machine | look -> narr_look_machine_heard
+state 173 ch.5 shop | Answering machine | use -> alan_machine_again

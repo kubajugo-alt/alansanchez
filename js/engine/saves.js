@@ -39,14 +39,14 @@
     const t = j => { try { return JSON.parse(j).savedAt || 0; } catch (e) { return -1; } };
     return !m ? a : !a ? m : (t(m) >= t(a) ? m : a);
   }
+  // a save that can't be opened is put aside before the new game's first autosave writes over it
+  function keepBroken() { try { const d = readKey(SAVE_KEY); if (d) localStorage.setItem(SAVE_KEY + '-damaged', d); } catch (e) { /* full */ } }
   function clearSaves() { try { localStorage.removeItem(SAVE_KEY); localStorage.removeItem(SAVE_KEY_MANUAL); } catch (e) { /* ignore */ } }
   async function loadSave(json) {
-    let data = json;
-    if (!data) data = newestSave();
-    if (!data) return false;
-    let parsed;
-    try { parsed = JSON.parse(data); } catch (e) { parsed = null; }
-    if (!parsed || !parsed.flags || !ROOMS[parsed.room]) return false; // corrupt or from a retired build: start fresh
+    const read = d => { try { const p = JSON.parse(d); return p && p.flags && ROOMS[p.room] ? p : null; } catch (e) { return null; } };
+    // (Continue: the newer of the two saves, or the other when that one is damaged)
+    const parsed = json ? read(json) : [newestSave(), readKey(SAVE_KEY), readKey(SAVE_KEY_MANUAL)].filter(Boolean).map(read).find(Boolean);
+    if (!parsed) return false; // none, corrupt or from a retired build: start fresh
     E.state = Object.assign(freshState(), parsed);
     if (!Array.isArray(E.state.inv)) E.state.inv = [];
     for (let v = parsed.v || 0; v < SAVE_VERSION; v++) if (MIGRATE[v]) MIGRATE[v](E.state);
@@ -80,8 +80,12 @@
     c.style.animationDuration = dur + 'ms';
     c.classList.add('on'); await wait(dur); c.classList.remove('on');
   }
+  // what the title covers can't be reached with Tab either
+  function covered() { const t = $('#title'), on = !!t && !t.classList.contains('hidden'); for (const b of ['#bag', '#nb-btn', '#menu-btn', '#hot-btn']) if ($(b)) $(b).inert = on; }
+  covered();
   function showModal(id, on) {
     const m = $('#' + id); m.classList.toggle('hidden', !on);
+    if (id === 'title') covered();
     // a modal that opens takes the keyboard: its first button has the focus (Enter answers it)
     if (on) setTimeout(() => { const b = m.querySelector('button:not([disabled]), input, [tabindex]'); if (b && !m.classList.contains('hidden')) b.focus({ preventScroll: true }); }, 50);
   }
@@ -179,5 +183,5 @@
   let toastT = null;
   function toast(msg, ms) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 1500); }
 
-  Object.assign(E, { newestSave, autosave, hasSave, clearSaves, loadSave, checkpoint, card, showModal, syncOptions, toast });
+  Object.assign(E, { newestSave, keepBroken, autosave, hasSave, clearSaves, loadSave, checkpoint, card, showModal, syncOptions, toast });
 })();

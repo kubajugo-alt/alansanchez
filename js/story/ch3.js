@@ -5,6 +5,15 @@
   // ================================================================ CONVENT (day)
   const CONVENT_WALK = [[230, 560], [1050, 560], [1280, 640], [1280, 716], [0, 716], [0, 640]];
   S.CONVENT_WALK = CONVENT_WALK;
+  // Father Tomás's sweep: one even stroke out and back (scripts/tomas_sweep.py, from his own paintings). Out of it by the run
+  // nearest to where the broom is.
+  {
+    const SW = Array.from({ length: 44 }, (_, i) => 'tomas_sweep_' + String(i).padStart(2, '0')), ib = {}, fps = {};
+    for (const k of SW) window.SPRITES[k] = { w: 460, hh: 672, h: 720, ax: 140, fy: 650, top: 12 };
+    const run = (n, l) => Array.from({ length: l }, (_, i) => 'tomas_lu_to_sweep_stop_' + n + '0' + (i + 1));
+    SW.forEach((k, i) => { const q = k + '>tomas'; ib[q] = (i > 10 && i < 32 ? run('a', 4) : []).concat(run('b', 5)); fps[q] = 16; });
+    (S.CAST_RUNS = S.CAST_RUNS || []).push({ run: 'tomas_sweep_even', char: 'tomas', wire: { loops: { sweep: { frames: SW, fps: 20 } }, inbetween: ib, ibFps: fps } });
+  }
   ROOMS.convent = {
     quietTo: ['convent_night'], // the sound between rooms (engine/rooms.js passSound)
     name: 'Convento do Carmo', bg: 'convent', music: () => F().dawn ? 'main_theme' : 'carmo_day', ambience: 'convent', floor: 'stone', skyMask: 'convent_sky',
@@ -16,7 +25,7 @@
       { x: 1158, y: 440, rgb: '255,150,90', kind: 'candle', seed: 3, glow: 60, ga: 0.25, power: 0.18, reach: 360, shadow: false },
     ],
     entries: { default: [70, 670, 'e'], map: [70, 670, 'e'] },
-    layers: [{ img: 'convent_stone_salt', x: 14, y: 88, k: 0.5, when: () => !F().stone_washed }, { img: 'convent_stone', x: 14, y: 88, k: 0.5, when: () => F().stone_washed }],
+    layers: [{ img: 'cipher_wheel', x: 0, y: 0, when: () => false }, { img: 'cipher_ring', x: 0, y: 0, when: () => false }, /* the cipher's stone, openCipher */ { img: 'convent_stone_salt', x: 14, y: 88, k: 0.5, when: () => !F().stone_washed }, { img: 'convent_stone', x: 14, y: 88, k: 0.5, when: () => F().stone_washed }],
     animBack(g, t) {
       FX.masked(g, G.mask(), m => {
         if (F().dawn) { // a clear sky after nine days: blue above, gold towards the horizon, a few thin clouds
@@ -38,12 +47,12 @@
       } else FX.wisps(g, t, 778, 470, { n: 3, rise: 50, spread: 40, rgb: '235,232,242', a: 0.05, size: 38, speed: 0.04 }); // mist at the far west door
     },
     npcs: [
-      { id: 'tomas', x: 640, y: 590, dir: 'w', loop: 'sweep', name: 'Father Tomás', look: 'narr_look_tomas', talk: () => S.talkTomas(),
-        items: { file55: () => S.tomasOnce('1955', 'alan_ask_tomas_1955', 'tomas_notyet'), ledger: () => S.tomasOnce('stone', 'tomas_stone'), brotherhood_charter: () => S.tomasCharter(), any: 'alan_fail_07' } },
+      { id: 'tomas', x: 640, y: 590, dir: 'e', fixedDir: true, at: [800, 600], face: 'w', /* (he never turns, or his broom changes hands: Alan comes round to him) */ loop: 'sweep', name: 'Father Tomás', look: 'narr_look_tomas', talk: () => S.talkTomas(),
+        items: { file55: () => S.tomasOnce('1955', 'alan_ask_tomas_1955', 'tomas_notyet'), ledger: () => S.tomasOnce('stone', 'tomas_stone'), brotherhood_charter: () => S.tomasCharter(), tongue: 'tomas_item_tongue', any: 'alan_fail_07' } },
       { id: 'ines', x: 1000, y: 652, dir: 'w', name: 'Inês', look: 'narr_look_ines', when: () => !!F().dawn }, // the tenth morning: she came up with him
     ],
     ambient: [
-      { id: 'npc_nun', name: 'A nun', frames: ['npc_nun', 'npc_nun_b'], talkFrames: ['npc_nun_talk', 'npc_nun'], talk: async () => { const n = G.npc('npc_nun'); if (n) n.def.flip = true; try { await S.chat('chat_nun', ['nun_talk_1', 'alan_nun_1'], ['nun_talk_2'])(); } finally { if (n) n.def.flip = false; } }, /* she turns from the candles to Alan */ x: 1112, y: 548, h: 214, dir: 'w', look: 'alan_npc_nun', idleHold: [7, 14], variantHold: [4, 7] },
+      { id: 'npc_nun', name: 'A nun', frames: ['npc_nun', 'npc_nun_b'], talkFrames: ['npc_nun_talk', 'npc_nun'], at: [1200, 624], face: 'w', talk: () => S.chat('chat_nun', ['nun_talk_1', 'alan_nun_1'], ['nun_talk_2'])(), /* he comes round to where she looks: she never turns */  x: 1112, y: 548, h: 214, dir: 'w', look: 'alan_npc_nun', idleHold: [7, 14], variantHold: [4, 7] },
     ],
     hotspots: [
       { name: 'Ruined arches', rect: [320, 0, 330, 500], look: 'narr_look_arches' },
@@ -79,10 +88,9 @@
         } },
       { name: 'Iron grate', rect: [790, 588, 450, 108], at: [760, 650], face: 'e', look: 'narr_look_grate', use: async () => {
         await say('alan_grate');
-        const tm = G.npc('tomas'); // (he turns to Alan at the grate, and back to his sweeping)
-        if (tm) { tm.dir = G.player.x < tm.x ? 'w' : 'e'; await say('tomas_grate'); await G.wait(window.FAST ? 20 : 500); tm.dir = 'w'; }
+        if (G.npc('tomas')) await say('tomas_grate'); // (he faces the grate as he sweeps)
       } },
-      { name: 'Way out', rect: [0, 590, 60, 126], at: [30, 672], exit: 'map', entry: 'convent' },
+      { name: 'Way out', rect: [0, 590, 60, 126], at: [30, 672], exit: 'carmo_out', entry: 'convent' },
     ],
     async enter() {
       if (F().ch >= 5) return G.goRoom('convent_night', 'map', { instant: true });
@@ -99,13 +107,13 @@
   };
   S.tomasBells = async function () {
     await say('tomas_baptism', 'tomas_reverse'); S.lore && S.lore('reverse');
-    await say('tomas_godparents'); S.lore && S.lore('godparents');
+    await say('tomas_godparents'); S.lore && S.lore('godparents'); await say('tomas_fog_called');
     // tomas_novena is an optional follow-up now; tomas_renounce plays when the rite is decoded
     F().heard_bells = true; S.loreOrder && S.loreOrder();
   };
   S.tomasGodparent = async function () {
     S.lore && S.lore('reverse'); // (from Bastos's tapes)
-    await say('tomas_godparents'); S.lore && S.lore('godparents');
+    await say('tomas_godparents'); S.lore && S.lore('godparents'); await say('tomas_fog_called');
     F().heard_bells = true; S.loreOrder && S.loreOrder();
   };
   // asked by showing him something or in words: the same answer isn't given twice
@@ -132,6 +140,38 @@
 
   // ---------------------------------------------------------------- the cipher wheel
   // shift 7, from Amália's fado
+  // the stone's round relief with its two rings of letters: the outer one turns, a letter at a time, over the inner one
+  // (art: scripts/cipher_wheel.py). A drag turns it too. Returns { to(k) }
+  function stoneWheel(box, turn) {
+    const { ABC } = S.cipher, N = 760, C = N / 2, A = Math.PI * 2 / 26;
+    let c = box.querySelector('canvas'); if (!c) { c = document.createElement('canvas'); c.width = c.height = N; box.prepend(c); }
+    const g = c.getContext('2d'), E = window.Engine, pic = k => E.IMG['lay:' + k], names = ['cipher_wheel', 'cipher_ring'];
+    let at = 0, want = 0, raf = 0, drag = null;
+    const letter = (ch, a, r, size, gold) => { // cut into the stone: its shadowed edge above, its lit edge below, wherever the ring has turned it
+      const x = C + Math.sin(a) * r, y = C - Math.cos(a) * r, put = (dx, dy, f) => { g.save(); g.translate(x + dx, y + dy); g.rotate(a); g.fillStyle = f; g.fillText(ch, 0, 0); g.restore(); };
+      g.font = `700 ${size}px 'Cinzel', serif`; put(1.4, 1.8, 'rgba(255,238,200,0.42)'); put(-1, -1.4, 'rgba(10,6,2,0.75)'); put(0, 0, gold ? '#f0c878' : '#2c2114');
+    };
+    const draw = () => {
+      raf = 0; if (!c.isConnected) return;
+      at += (want - at) * 0.24; if (Math.abs(want - at) < 0.002 || window.FAST) at = want;
+      g.clearRect(0, 0, N, N); g.textAlign = 'center'; g.textBaseline = 'middle';
+      const [a, b] = names.map(pic); if (a) g.drawImage(a, 0, 0, N, N);
+      if (b) { g.save(); g.translate(C, C); g.rotate(at * A); g.drawImage(b, -C, -C, N, N); g.restore(); }
+      const l = g.createLinearGradient(N * 0.2, N * 0.1, N * 0.8, N * 0.95); l.addColorStop(0, 'rgba(255,240,205,0.20)'); l.addColorStop(0.5, 'rgba(0,0,0,0)'); l.addColorStop(1, 'rgba(0,0,0,0.42)');
+      g.save(); g.beginPath(); g.arc(C, C, C * 0.992, 0, 7); g.clip(); g.fillStyle = l; g.fillRect(0, 0, N, N); g.restore();
+      for (let i = 0; i < 26; i++) { letter(ABC[i], i * A, C * 0.662, 40, i === 0); letter(ABC[i], (i + at) * A, C * 0.882, 47, false); }
+      if (at !== want) raf = requestAnimationFrame(draw);
+    };
+    const go = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    Promise.resolve(E.ensure && E.ensure(names.map(n => 'lay:' + n))).then(go, go);
+    if (document.fonts && document.fonts.load) document.fonts.load("700 40px 'Cinzel'").then(go, () => {});
+    const ang = e => { const r = c.getBoundingClientRect(); return Math.atan2(e.clientX - r.left - r.width / 2, -(e.clientY - r.top - r.height / 2)); };
+    c.onpointerdown = e => { drag = ang(e); c.setPointerCapture(e.pointerId); };
+    c.onpointermove = e => { if (drag == null) return; let d = ang(e) - drag; d = Math.atan2(Math.sin(d), Math.cos(d)); if (Math.abs(d) > A * 0.75) { const s = Math.sign(d); drag += s * A; turn(s); } };
+    c.onpointerup = c.onpointercancel = () => { drag = null; };
+    go();
+    return { to(k) { want = k; go(); } };
+  }
   S.openCipher = function () {
     const { ABC, shift, PLAIN } = S.cipher;
     const CIPHER = shift(PLAIN, 7);
@@ -139,8 +179,11 @@
     if (F().decoded) return say('alan_look_ledger_decoded');
     return new Promise(resolve => {
       const m = document.getElementById('cipher');
-      let k = 0;
+      let k = 0, turned = 0;
+      const step = s => { k = (k + 26 + s) % 26; turned += s; sfx('stone_notch', 0.7, 0.9 + Math.random() * 0.2); upd(); };
+      const wheel = stoneWheel(m.querySelector('.wheel'), step);
       const upd = () => {
+        wheel.to(turned);
         m.querySelector('.outer').textContent = shift(ABC, (26 - k) % 26); // the outer ring turns, the inner stands still
         m.querySelector('.inner').textContent = ABC;
         m.querySelector('.ct').textContent = CIPHER;
@@ -148,8 +191,8 @@
         m.querySelector('.shift').textContent = '';
       };
       upd();
-      m.querySelector('.left').onclick = () => { k = (k + 25) % 26; sfx('stone_notch', 0.7, 0.9 + Math.random() * 0.2); upd(); };
-      m.querySelector('.right').onclick = () => { k = (k + 1) % 26; sfx('stone_notch', 0.7, 0.9 + Math.random() * 0.2); upd(); };
+      m.querySelector('.left').onclick = () => step(-1);
+      m.querySelector('.right').onclick = () => step(1);
       const close = async ok => {
         G.showModal('cipher', false);
         if (ok === null) return resolve();
@@ -182,10 +225,10 @@
       await say('alan_page3_read');
       await G.say('narr_page3', { offscreen: true });
     });
-    await say('alan_page3', 'alan_surname');
+    await say('alan_page3', ...(S.knowsChiado() ? ['alan_surname'] : [])); // (that one of them sells antiques he only knows from the advertisement)
     // the midpoint: Tomás offers him the way out his grandfather took
     if (tm) tm.engaged++;
-    await say('tomas_go_home', 'alan_choice');
+    await say('tomas_go_home', S.knowsChiado() ? 'alan_choice' : 'alan_choice_find'); // (he can only name the Chiado if he has read the advertisement)
     if (tm) tm.engaged--;
     F().chose_chiado = true;
     Sound.cue(null);
@@ -235,7 +278,7 @@
     },
     npcs: [
       { id: 'abilio', x: 1060, y: 640, dir: 'w', name: 'Senhor Abílio', look: 'narr_look_abilio', talk: () => S.talkAbilio(),
-        items: { notebook: () => S.writeAbilio(), any: 'alan_fail_abilio_item' } },
+        items: { notebook: () => S.writeAbilio(), sanches_fragment: 'abilio_item_fragment', any: 'alan_fail_abilio_item' } },
     ],
     hotspots: [
       { name: 'Bell ropes', rect: [380, 300, 330, 300], look: 'narr_look_ropes', use: 'alan_rope' },
@@ -280,8 +323,10 @@
       // 'YOURS HAS FOUR FAMILIES' needs him to know Alan is a Sanches: the Joaquim note comes first
       { line: 'alan_w_blood', once: true, when: () => !F().heard_blood && F().abilio_joaquim, run: async () => {
         await read(700);
-        await say('abilio_blood', 'abilio_drowned'); S.lore && S.lore('blood');
-        await say('abilio_order'); // abilio_tongue is an optional follow-up now
+        // every answer has its question on the page (abilio_tongue is an optional follow-up)
+        await say('abilio_blood'); p.pose = 'write'; await say('alan_w_drowned'); await read(600);
+        await say('abilio_drowned'); S.lore && S.lore('blood'); p.pose = 'write'; await say('alan_w_four'); await read(600);
+        await say('abilio_order');
         F().heard_blood = true;
         if (BELLS.every(x => F()['bell_' + x.id])) await S.orderKnown();
       } },
@@ -290,7 +335,7 @@
       { line: 'alan_w_sketch', once: true, when: () => F().tongue_sketched && !F().knows_twin && !!F().abilio_joaquim, run: () => S.abilioSketch(read) }, // he names Joaquim: not to a stranger
       { line: 'alan_w_joaquim', once: true, run: async () => { await read(700); await say('abilio_joaquim', 'gag_abilio_1', 'gag_alan_abilio', 'gag_abilio_2'); F().abilio_joaquim = true; } },
       { line: 'alan_w_1955', once: true, when: () => !!F().abilio_joaquim, run: async () => { await read(700); await say('abilio_1955'); } },
-      { line: 'alan_w_backward', once: true, run: async () => { await read(700); await say('abilio_backward_2'); } },
+      { line: 'alan_w_backward', once: true, when: () => F().decoded || (F().sea || []).includes('renounce'), run: async () => { await read(700); await say('abilio_backward_2'); } },
       { line: 'alan_w_order', when: () => !BELLS.every(x => F()['bell_' + x.id]), run: async () => { await read(600); ab.pose = 'point'; await say('abilio_eyes'); ab.pose = null; } },
       { label: 'Goodbye.', bye: true, run: async () => { p.pose = null; await say('abilio_bye'); } },
     ]); } finally { p.pose = null; }
@@ -308,9 +353,9 @@
   };
 
   // ================================================================ ANTIGUIDADES LACERDA
-  // the wall clocks and the grandfather clock (the last), dial centres and radii; not the four tagged clocks on the shelf
-  // (F, B and C stopped at their owners' deaths, J.C. waiting), which are left as painted
-  const ANTIQUE_CLOCKS = [[75, 72, 38], [389, 82, 18], [207, 134, 20], [141, 177, 19], [316, 209, 22], [571, 136, 28]];
+  // Saints, charts and salvage. Two sorts of clock: the grandfather clock, going (twenty to five; its pendulum is a layer),
+  // and the four tagged ones on the wall shelf (F, B and C stopped at their owners' deaths, J.C. waiting): painted at the
+  // times on their tags, and nothing moves on them.
   let lifted = false; // the velvet bare for a moment, while Alan swaps the tongues
   ROOMS.antiques = {
     door: 'shop_bell_small', // the sound between rooms (engine/rooms.js passSound)
@@ -325,43 +370,50 @@
     ],
     occluders: [{ y: 640, base: [[0, 632], [437, 548]], polys: [ // the counter is painted at an angle: its foot runs from (0,632) to (437,548)
       [[0, 362], [70, 356], [436, 356], [447, 366], [443, 382], [437, 384], [437, 545], [428, 551], [0, 636]],
-      [[150, 334], [250, 334], [252, 368], [148, 368]],
+      [[138, 341], [172, 334], [234, 333], [234, 360], [172, 368], [138, 362]], // the box, and the photograph
+      [[380, 327], [411, 329], [408, 373], [374, 370]],
     ] }],
     layers: [
-      { img: 'antiques_clock', x: 539, y: 218 },
-      { img: 'antiques_weights', x: 543, y: 228, k: 0.5 },
-      { img: 'antiques_pendulum', x: 544, y: 224, k: 0.5, pivot: [571, 228], swing: t => 2.4 * Math.sin(t * Math.PI) },
-      { img: 'antiques_case_tongue', x: 668, y: 276, k: 0.5, when: () => !F().grabbed && !lifted }, // the tongue on the velvet (after the swap, its identical twin)
-      { img: 'antiques_case', x: 686, y: 291, when: () => F().grabbed || lifted }, // lifted without a swap: bare velvet, until he notices
-      { img: 'antiques_photo', x: 372, y: 322 }, // Afonso and the boy, in a frame on the counter (every state)
+      { img: 'antiques_pendulum', x: 545, y: 285, k: 0.5, pivot: [571.2, 294], swing: t => 2.2 * Math.sin(t * Math.PI) },
+      // (the tongue on the velvet is in the painting; after the swap, its identical twin)
+      { img: 'antiques_case', x: 670, y: 300, k: 0.5, when: () => F().grabbed || lifted }, // lifted without a swap: bare velvet, until he notices
     ],
     entries: { default: [640, 690, 'n'], map: [640, 690, 'n'] },
     anim(g, t) { FX.motes(g, t, 560, 80, 380, 420, 24, '255,220,170'); },
     animBack(g, t) {
       const im = G.bgImage();
-      S.clockSeconds(g, t, ANTIQUE_CLOCKS); // second hands on the wall clocks and the grandfather clock
+      S.clockSeconds(g, t, [[572, 233, 22]]); // the grandfather clock's second hand
       FX.sway(g, im, [1138, 345, 64, 175], t * 0.6, 0.8, 0); // the red curtain below its tie-back
-      FX.sway(g, im, [722, 194, 24, 80], t * 0.7, 0.7, 1.2); // the bell-pull cord
+      FX.sway(g, im, [743, 174, 18, 40], t * 0.7, 0.5, 1.2); // the bell's rope
     },
     npcs: [
-      { id: 'lacerda', x: 250, y: 545, h: 348, dir: 'e', at: [540, 615], name: 'Senhor Lacerda', look: 'narr_look_lacerda', talk: () => S.talkLacerda(),
+      { id: 'lacerda', x: 250, y: 545, h: 348, dir: 'e', at: [540, 615], name: 'Senhor Lacerda', init: a => { if (F().lac_away) a.visible = false; }, /* (a save made while he is in the back) */ look: 'narr_look_lacerda', talk: () => S.talkLacerda(),
         items: { ledger: () => say('lacerda_charming'), tongue: () => say('lacerda_putback'), twin: () => say('lacerda_hands'), any: 'alan_fail_lacerda_item' } },
     ],
     hotspots: [
-      { name: 'Clocks', rect: [0, 0, 480, 230], look: 'narr_look_clocks' },
-      { name: 'Tagged clocks', rect: [150, 230, 330, 110], at: [520, 600], face: 'w', look: async () => {
+      // what the story doesn't need: Lacerda tells a true piece of Lisbon's history about it (S.lacerdaTells)
+      { name: 'View of Lisbon in tiles', rect: [0, 0, 130, 250], at: [545, 605], look: () => S.lacerdaTells('tiles') },
+      { name: 'Painting of a palace', rect: [188, 119, 98, 74], at: [545, 605], look: () => S.lacerdaTells('wood') },
+      { name: 'Painting of a river', rect: [186, 6, 128, 104], at: [545, 605], look: () => S.lacerdaTells('river') },
+      { name: 'Sea chart', rect: [330, 22, 106, 104], at: [545, 605], look: () => S.lacerdaTells('map') },
+      { name: 'Old books', rect: [896, 44, 104, 54], at: [990, 600], look: () => S.lacerdaTells('bertrand') },
+      { name: 'Porcelain jug', rect: [899, 158, 32, 56], at: [990, 600], look: () => S.lacerdaTells('china') },
+      { name: 'Bronze rhinoceros', rect: [1052, 172, 42, 42], at: [990, 600], look: () => S.lacerdaTells('rhino') },
+      { name: 'Model of a house frame', rect: [900, 222, 68, 52], at: [990, 600], look: () => S.lacerdaTells('cage') },
+      { name: 'Statue of a saint', rect: [968, 278, 49, 68], at: [990, 600], look: () => S.lacerdaTells('vincent') },
+      { name: 'Tagged clocks', rect: [330, 138, 158, 88], at: [545, 605], face: 'w', look: async () => {
         await say('narr_look_tagged');
         await S.showClocks();
         F().saw_jc_clock = true;
         await say('alan_jc');
       } },
-      { name: 'Photograph', rect: [366, 316, 46, 54], at: [520, 600], face: 'w', look: async () => {
+      { name: 'Photograph', rect: [368, 322, 50, 54], at: [520, 600], face: 'w', look: async () => {
         await say('narr_look_afonso', 'alan_look_afonso');
         F().saw_afonso = true;
       } },
-      { name: 'Grandfather clock', rect: [500, 10, 140, 510], look: 'narr_look_clocks' },
-      { name: "Ship's bell", rect: [680, 70, 140, 200], look: 'narr_look_antiques' },
-      { name: 'Curios', rect: [880, 20, 240, 280], look: 'narr_look_antiques' },
+      { name: 'Grandfather clock', rect: [520, 138, 104, 390], look: 'narr_look_clocks' },
+      { name: "Ship's bell", rect: [724, 96, 84, 122], look: 'narr_look_antiques' },
+      { name: 'Curios', rect: [884, 34, 224, 312], look: 'narr_look_antiques' },
       { name: 'Music box', rect: [964, 380, 64, 64], at: [990, 600], face: 'n',
         look: async () => { await say('narr_look_musicbox'); F().saw_box = true; } }, // the recognition plays when Alan asks Lacerda about it
       { name: 'Display case', rect: [655, 285, 215, 240], at: [655, 605], face: 'e', // beside it: his hand comes down on the tongue
@@ -382,7 +434,7 @@
           twin: async () => {
             if (S.lacerdaHere()) return say('lacerda_hands');
             if (!F().case_open) return say('alan_case_locked');
-            G.takeItem('twin'); give('tongue'); F().has_tongue = true; F().swapped = true; F().twin_swapped = true;
+            G.takeItem('twin'); give('tongue'); F().has_tongue = true; F().swapped = true; F().twin_swapped = true; F().grabbed = false;
             // the real one lifted off the velvet, the twin laid where it was
             const p = G.player; p.dir = 'e'; p.pose = 'reach'; lifted = true;
             await G.wait(window.FAST ? 20 : 650); lifted = false; await G.wait(window.FAST ? 20 : 250); p.pose = null;
@@ -390,10 +442,10 @@
           },
           any: 'alan_fail_lacerda_item',
         } },
-      { name: 'Leave the shop', rect: [0, 690, 1280, 30], at: [640, 712], exit: 'map', entry: 'antiques' },
+      { name: 'Leave the shop', rect: [0, 690, 1280, 30], at: [640, 712], exit: 'antiques_out', entry: 'antiques' },
       // (the middle of that strip sits under the inventory bar: the bottom corners are the way out too)
-      { name: 'Leave the shop', rect: [0, 650, 300, 70], at: [170, 700], exit: 'map', entry: 'antiques' },
-      { name: 'Leave the shop', rect: [980, 650, 300, 70], at: [1110, 705], exit: 'map', entry: 'antiques' },
+      { name: 'Leave the shop', rect: [0, 650, 300, 70], at: [170, 700], exit: 'antiques_out', entry: 'antiques' },
+      { name: 'Leave the shop', rect: [980, 650, 300, 70], at: [1110, 705], exit: 'antiques_out', entry: 'antiques' },
     ],
     // three actions while Lacerda is in the back room
     async onAction(t, verb) {
@@ -411,8 +463,32 @@
     },
     async enter() {
       // the first sight of him: the cream suit Celeste described
-      if (!F().lac_suit_seen && S.lacerdaHere()) { F().lac_suit_seen = true; await say('alan_suit_recognise', 'lacerda_weather'); }
+      if (!F().lac_suit_seen && S.lacerdaHere()) { // he greets him, and Alan looks at the suit
+        F().lac_suit_seen = true; if (!F().lac_greeted) { F().lac_greeted = true; await say('lacerda_hello_2'); } await say('alan_suit_recognise', 'lacerda_weather');
+      }
     },
+  };
+  // Each fact is told once, and only while he is in the room; after that (or without him) the narrator speaks for the shop.
+  const TELLS = {
+    tiles: ['lacerda_hist_tiles'],
+    river: ['lacerda_hist_river', 'alan_hist_river', 'lacerda_hist_river_2'],
+    map: ['lacerda_hist_map', 'alan_hist_map'],
+    wood: ['lacerda_hist_wood', 'alan_hist_wood'],
+    china: ['lacerda_hist_china'],
+    vincent: ['lacerda_hist_vincent', 'alan_hist_vincent'],
+    bertrand: ['lacerda_hist_bertrand', 'alan_hist_bertrand'],
+    rhino: ['lacerda_hist_rhino', 'alan_hist_rhino'],
+    cage: ['lacerda_hist_cage'],
+  };
+  S.lacerdaTells = async function (k) {
+    const told = F().lac_tells || (F().lac_tells = []);
+    if (!S.lacerdaHere() || told.includes(k)) return say('narr_look_antiques');
+    told.push(k);
+    await G.wait(window.FAST ? 20 : 500); // a moment's look at the thing, then he turns to the voice
+    const p = G.player, l = G.npc('lacerda');
+    p.dir = l.x > p.x ? 'e' : 'w'; l.dir = p.x > l.x ? 'e' : 'w';
+    // (these hang round his head: his words go to the box at the bottom)
+    if (['tiles', 'river', 'map', 'wood'].includes(k)) for (const id of TELLS[k]) await G.say(id, { low: id.startsWith('lacerda') }); else await say(...TELLS[k]);
   };
   S.lacerdaHere = () => { const l = G.npc('lacerda'); return l && l.visible; };
   // Alan can't touch it, so he draws it: the notebook page Abílio will read
@@ -428,33 +504,37 @@
     await say('alan_noswap');
   };
   S.talkLacerda = async function () {
-    // they have never met: he knows of Alan only as the last Sineiro (said once; later talks open without it)
+    // they have never met: he knows of Alan only as the last Sineiro (said once, as Alan comes in; a save from before that hears it at the first talk)
     if (!F().lac_greeted) { F().lac_greeted = true; await say('lacerda_hello_2'); }
     await G.dialog([
       { line: 'alan_lac_clocks', once: true, run: async () => {
         await say('lacerda_clocks');
         await joke('alan_collect');
-        await say('lacerda_charming');
-        if (!F().saw_jc_clock) { // already read the tags? then the reveal isn't repeated
-          await S.showClocks();
-          F().saw_jc_clock = true;
-          await say('alan_jc');
-        }
+        await say('lacerda_charming'); // (the tagged clocks he has to look at himself)
       } },
       { line: 'alan_lac_case', once: true, run: async () => { await say('lacerda_case', 'lacerda_velvet'); F().case_known = true; } },
       { line: 'alan_lac_joaquim', once: true, run: () => say('lacerda_joaquim_day') },
       { line: 'alan_lac_fog', once: true, run: () => say('lacerda_fog') },
-      { line: 'alan_lac_family', once: true, run: () => say('lacerda_godfather', 'lacerda_waiting') },
+      { line: 'alan_lac_family', once: true, run: () => say('lacerda_family') },
       { line: 'alan_lac_box', when: () => F().saw_box && !F().has_tongue, bye: true, run: () => S.lacerdaLeaves() },
       { label: 'Goodbye.', bye: true, run: () => say('lacerda_bye') },
     ]);
+  };
+  // behind the counter he stands a little taller than the floor there would have him (348 px): on his way out and back in
+  // he comes to the other size with the ground he covers, not in one step
+  const counterH = (a, into) => {
+    if (window.FAST) return; const E = window.Engine, K = 220;
+    const iv = setInterval(() => {
+      const u = Math.max(0, Math.min(1, (a.x - 250) / K)), own = E.scaleAt(a.y); a.h = 348 + (own - 348) * u;
+      if (!a.walking || !into && u >= 1) { clearInterval(iv); if (!into && u >= 1) a.h = null; }
+    }, 16);
   };
   S.lacerdaLeaves = async function () {
     // Alan knows the box: it's on the shelf behind his grandfather in Amália's photograph
     if (!F().box_recognised) { F().box_recognised = true; await say('alan_recognise'); await say('lacerda_trinket'); }
     await say('lacerda_box');
-    const lac = G.npc('lacerda'); lac.h = null;
-    await lac.walkTo(470, 565); await lac.walkTo(1190, 565);
+    const lac = G.npc('lacerda'); counterH(lac, false);
+    await lac.walkTo(470, 565); await lac.walkTo(1190, 565); lac.h = null;
     lac.visible = false; F().lac_away = true; F().lac_actions = 0;
   };
   S.lacerdaReturns = async function () {
@@ -466,7 +546,7 @@
     if (F().grabbed && !F().swapped) {
       await say('lacerda_putback');
       G.takeItem('tongue'); F().grabbed = false; F().has_tongue = false; F().case_open = false;
-      await lac.walkTo(470, 565); await lac.walkTo(250, 545); lac.h = 348; lac.dir = 'e'; // back behind the counter, the size he stands there at
+      await lac.walkTo(470, 565); counterH(lac, true); await lac.walkTo(250, 545); lac.h = 348; lac.dir = 'e'; // back behind the counter, the size he stands there at
       return;
     }
     await say('lacerda_back_box');
@@ -480,11 +560,11 @@
       await G.player.walkTo(640, 712);
       await joke('alan_slip');
       if (S.musicBox) { S.musicBox.stop(1.5); S.musicBox = null; }
-      await G.goRoom('map', 'antiques');
+      await G.goRoom('antiques_out', 'antiques'); // (out on the pavement, and the door shut behind him)
     } else {
       F().case_open = false;
       await say('lacerda_another');
-      await lac.walkTo(470, 565); await lac.walkTo(250, 545); lac.h = 348; lac.dir = 'e'; // back behind the counter, the size he stands there at
+      await lac.walkTo(470, 565); counterH(lac, true); await lac.walkTo(250, 545); lac.h = 348; lac.dir = 'e'; // back behind the counter, the size he stands there at
     }
   };
 
@@ -494,7 +574,7 @@
     F().ch3_done = true;
     if (F().twin_swapped) await say('ines_vandal2', 'gag_alan_vandal2', 'ines_promise', 'gag_alan_promise');
     else { await say('ines_vandal'); await joke('alan_vandal'); }
-    await say('ines_salt_pages');
+    await say('ines_salt_pages', 'alan_pull');
     G.takeItem('ledger'); F().ledger_with_ines = true;
     const ines = G.npc('ines');
     if (ines && !window.FAST && Math.hypot(ines.x - 610, ines.y - 590) > 40) await ines.walkTo(610, 590); // (at the newspaper she'd stand in Duarte's way)
@@ -506,6 +586,23 @@
     await G.wait(window.FAST ? 20 : 3000);
     if (F().flirted_guitar && !F().visit_guitar && G.hasArt('bg:bedroom')) await S.visitGuitar();
     else F().amalia_box = true;
+    await S.ch3Close();
+  };
+  // (the visit saves the game as it goes: Continue after the page was closed there, or while the card was up, picks the ending
+  // up from that save. main.js calls it from the shop's and the antique shop's resume)
+  S.ch3Resume = async function () {
+    const f = F();
+    if (f.ch === 4) return S.ch3Close(true);
+    if (G.has('ledger')) G.takeItem('ledger'); f.ledger_with_ines = f.steaming = f.pages_steaming = f.amalia_box = true;
+    const ines = G.npc('ines'); if (ines) ines.pose = 'steam';
+    await G.wait(window.FAST ? 20 : 900);
+    if (f.flirted_guitar && !f.visit_guitar && G.hasArt('bg:bedroom')) await S.visitGuitar();
+    else if (f.lyrics_on_stool && !f.lyrics_taken) await S.takeLyrics();
+    else await S.sinoTalk();
+    await S.ch3Close();
+  };
+  S.ch3Close = async function (carded) {
+    if (!carded) {
     // a quarter past five, in the Chiado…
     await G.fade(true);
     await G.goRoom('antiques', null, { instant: true, noEnter: true, noSave: true });
@@ -517,6 +614,7 @@
     await G.fade(true);
     F().steaming = false;
     await S.chapter(4, 'narr_ch4_card');
+    } else { await G.fade(true); F().steaming = false; }
     await G.goRoom('shop', null, { instant: true, noEnter: true, pos: [440, 606, 'e'] });
     G.player.visible = true;
     // back from the café: if Duarte stayed upstairs, he's downstairs now, charming Inês

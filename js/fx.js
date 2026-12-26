@@ -42,16 +42,30 @@
   }
   // Floating dust motes inside a rect.
   function motes(g, t, x, y, w, h, n, rgb) {
-    const r = rng(77);
+    const spot = moteSpot(rgb), frac = v => v - Math.floor(v), hash = (i, k) => frac(Math.sin(i * 127.1 + k * 311.7 + 7.3) * 43758.5453);
     g.save(); g.globalCompositeOperation = 'lighter';
-    for (let i = 0; i < n; i++) {
-      const sx = r(), sy = r(), sp = 0.3 + r();
-      const px = x + ((sx * w + Math.sin(t * 0.3 * sp + i) * 20) % w + w) % w;
-      const py = y + ((sy * h - t * 6 * sp) % h + h) % h;
-      g.fillStyle = `rgba(${rgb},${0.25 + 0.25 * Math.sin(t * 2 + i)})`;
-      g.beginPath(); g.arc(px, py, 1.2 + r(), 0, 7); g.fill();
+    for (let i = 0; i < n * 1.6; i++) {
+      // each speck lives its own while: it drifts into the light, hangs, turns, sinks a little and is gone, and the next one is somewhere else
+      const life = 9 + hash(i, 1) * 11, c = t / life + hash(i, 2), k = Math.floor(c), u = c - k, s = i + k * 57.31;
+      const near = hash(s, 3), big = near > 0.93; // (a few close to the eye: large, faint and out of focus)
+      const p1 = hash(s, 4) * 6.28, p2 = hash(s, 5) * 6.28, q = u * life;
+      const px = x + w * (0.04 + 0.92 * hash(s, 6)) + 13 * Math.sin(q * 0.21 + p1) + 5 * Math.sin(q * 0.53 + p2) + (hash(s, 7) - 0.5) * 3.2 * q;
+      const py = y + h * (0.04 + 0.88 * hash(s, 8)) + 8 * Math.sin(q * 0.17 + p2) + 3 * Math.sin(q * 0.61 + p1) + (0.4 + hash(s, 9)) * 1.1 * q;
+      const edge = Math.min(1, Math.min(px - x, x + w - px, py - y, y + h - py) / 26); if (edge <= 0) continue; // (no straight edge to the cloud of it)
+      const env = Math.sin(Math.PI * u) ** 1.4, turn = 0.72 + 0.28 * Math.sin(q * (0.5 + hash(s, 10) * 0.7) + p1); // catching the light as it turns
+      const a = env * turn * edge * (big ? 0.085 : 0.22 + 0.3 * near * near), R = big ? 5 + hash(s, 11) * 5 : 1.1 + near * 1.3;
+      if (a < 0.01) continue;
+      g.globalAlpha = Math.min(1, a); g.drawImage(spot, px - R, py - R, R * 2, R * 2);
     }
     g.restore();
+  }
+  // a speck of dust: a soft round spot, never a dot with an edge
+  const moteSpots = {};
+  function moteSpot(rgb) {
+    if (moteSpots[rgb]) return moteSpots[rgb];
+    const [c, q] = mk(32, 32), f = q.createRadialGradient(16, 16, 0, 16, 16, 16);
+    f.addColorStop(0, `rgba(${rgb},1)`); f.addColorStop(0.35, `rgba(${rgb},0.62)`); f.addColorStop(1, `rgba(${rgb},0)`);
+    q.fillStyle = f; q.fillRect(0, 0, 32, 32); return moteSpots[rgb] = c;
   }
   // Shimmering highlights on water.
   function water(g, t, x, y, w, h, rgb) {

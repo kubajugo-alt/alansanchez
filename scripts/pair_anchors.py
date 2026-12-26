@@ -19,7 +19,7 @@ ALAN_SIDE = {'pair_brow': (.45, 1), 'pair_kiss': (.5, 1), 'pair_unbutton': (.5, 
                                                        'shirtfly', 'u1', 'u2', 'undress2', 'l1', 'l2', 'p1', 'underwear']},
              'pair_guitar_lesson': (.45, 1),
              **{f'pair_vasco_{k}': (0, .5) for k in ['card', 'catch', 'clapper', 'coffee', 'fragment', 'kiss', 'kneel', 'ladder',
-                                                      'lanyard', 'shirtless', 'thumb']},
+                                                      'shirt', 'collar', 'shirtless', 'thumb']},
              **{f'pair_wring_{k}': (.55, 1) for k in '123'}}
 NOT_STANDING = {'pair_vasco_kneel', 'pair_vasco_ladder', 'pair_guitar_p1', 'pair_guitar_l2', 'pair_guitar_underwear',
                 'pair_guitar_hop', 'pair_guitar_h1', 'pair_guitar_h2', 'pair_guitar_d1', 'pair_guitar_d2', 'pair_guitar_l1',

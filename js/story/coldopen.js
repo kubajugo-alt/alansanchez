@@ -124,7 +124,7 @@
       sfx('water_seep', 0.5); await T(500); sfx('water_rise', 0.6);
       await say('narr_cold_open'); await T(600); sfx('splash', 0.35); await T(900);
     }, { zoom: [1.0, 1.15], pan: [[0.5, 0.65], [0.5, 0.45]] });
-    // f. dawn: the room empty, the boards dry, the tile on the floor
+    // f. dawn: the room empty, the boards dry, the tile on the pillow
     await T(900);
     if (has('still_maria_dawn')) await paint('still_maria_dawn', async () => {
       await T(600);
@@ -133,7 +133,7 @@
       await say('narr_maria_6');
       await T(1200);
     },
-      { zoom: [1.03, 1.2], pan: [[0.5, 0.5], [0.53, 0.62]], captionTop: true }); // the tile at the bottom, the caption up top
+      { zoom: [1.03, 1.2], pan: [[0.52, 0.5], [0.44, 0.46]] }); // closing in on the tile, on the pillow
     return true;
   };
 

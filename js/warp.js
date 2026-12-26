@@ -3,7 +3,7 @@
 // Warp.draw() returns false when WebGL is unavailable and the caller draws the frame flat.
 window.Warp = (function () {
   const COLS = 10, ROWS = 26;
-  let cv = null, gl = null, prog = null, pbuf, tbuf, ibuf, tex, uRes, nIdx = 0, ready = false, failed = false;
+  let cv = null, gl = null, prog = null, pbuf, tbuf, tex, uRes, grids = {}, ready = false, failed = false;
   let pos = null, uv = null, U = {};
   let small = null, blurX = null, blurY = null, qbuf = null, scr1 = null, scr2 = null, shared = null; // the figure's shape (SHAPE below)
   // Lighting for painted figures: a surface direction is read off the silhouette, softened (the slope of the outline
@@ -92,15 +92,7 @@ window.Warp = (function () {
       uRes = gl.getUniformLocation(prog, 'r');
       for (const n of ['uLit', 'uN', 'uShape', 'uKeySide', 'uFeet', 'uFig', 'uTex', 'uAmb', 'uFog', 'uKey', 'uLP', 'uLC']) U[n] = gl.getUniformLocation(prog, n);
       gl.uniform1i(U.uN, 1);
-      pbuf = gl.createBuffer(); tbuf = gl.createBuffer(); ibuf = gl.createBuffer();
-      const idx = [];
-      for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) {
-        const a = j * (COLS + 1) + i, b = a + 1, c = a + COLS + 1, d = c + 1;
-        idx.push(a, b, c, b, d, c);
-      }
-      nIdx = idx.length;
-      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibuf); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
-      pos = new Float32Array((COLS + 1) * (ROWS + 1) * 2); uv = new Float32Array(pos.length);
+      pbuf = gl.createBuffer(); tbuf = gl.createBuffer(); grids = {};
       const lp = gl.getAttribLocation(prog, 'p'), lt = gl.getAttribLocation(prog, 't');
       gl.bindBuffer(gl.ARRAY_BUFFER, pbuf); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, tbuf); gl.enableVertexAttribArray(lt); gl.vertexAttribPointer(lt, 2, gl.FLOAT, false, 0, 0);
@@ -110,6 +102,21 @@ window.Warp = (function () {
       ready = true;
     } catch (e) { failed = true; console.warn('Warp disabled:', e.message || e); }
     return ready;
+  }
+  // the grid a mesh is drawn on (its triangles, and room for its points): made once per size, then only bound
+  function useGrid(cols, rows) {
+    const k = cols + 'x' + rows; let q = grids[k];
+    if (!q) {
+      const idx = [];
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+        const a = j * (cols + 1) + i, b = a + 1, c = a + cols + 1, d = c + 1;
+        idx.push(a, b, c, b, d, c);
+      }
+      const n = (cols + 1) * (rows + 1) * 2;
+      q = grids[k] = { buf: gl.createBuffer(), n: idx.length, pos: new Float32Array(n), uv: new Float32Array(n) };
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, q.buf); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+    } else gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, q.buf);
+    pos = q.pos; uv = q.uv; return q.n;
   }
   function newTex() {
     const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
@@ -150,11 +157,13 @@ window.Warp = (function () {
     t.map = [1 / (c * w), 1 / (c * h), PADC / w, PADC / h]; // picture px -> where to read it
     return t;
   }
-  // src: canvas holding the frame at (0,0)-(sw,sh). fn(x, y) -> [x', y'] in the same pixel space.
+  // src: canvas holding the frame at (0,0)-(sw,sh). fn(x, y, i) -> [x', y'] in the same pixel space (i: which point of
+  // the grid, row by row, for a caller that keeps something per point).
   // Drawn to g with the source origin at (dx, dy); pad is the room the displacement may need.
   // L (optional): lighting in source pixels { amb:[r,g,b], fog:[r,g,b,a], key:[r,g,b,a], keySide, feet, fig, lights:[{x,y,rgb:[r,g,b],I,rim}] }
   // keep (optional): an object with a `ver` that changes whenever src's picture does; its texture is kept (heldTex)
-  function draw(g, src, sw, sh, dx, dy, fn, pad, L, keep) {
+  // grid (optional): [columns, rows] of the mesh (10 x 26 when not given)
+  function draw(g, src, sw, sh, dx, dy, fn, pad, L, keep, grid) {
     if (window.WARP === false || !init()) return false;
     pad = Math.ceil(pad);
     const W = Math.ceil(sw) + pad * 2, H = Math.ceil(sh) + pad * 2;
@@ -188,11 +197,12 @@ window.Warp = (function () {
       (L.lights || []).slice(0, 4).forEach((l, i) => { lp.set([l.x, l.y, l.I, l.rim], i * 4); lc.set(l.rgb, i * 3); });
       gl.uniform4fv(U.uLP, lp); gl.uniform3fv(U.uLC, lc);
     }
+    const cols = grid ? grid[0] : COLS, rows = grid ? grid[1] : ROWS, nIdx = useGrid(cols, rows);
     let k = 0;
-    for (let j = 0; j <= ROWS; j++) {
-      const y = sh * j / ROWS;
-      for (let i = 0; i <= COLS; i++) {
-        const x = sw * i / COLS, q = fn(x, y);
+    for (let j = 0; j <= rows; j++) {
+      const y = sh * j / rows;
+      for (let i = 0; i <= cols; i++) {
+        const x = sw * i / cols, q = fn(x, y, k >> 1);
         pos[k] = q[0] + pad; pos[k + 1] = q[1] + pad; uv[k] = x / tw; uv[k + 1] = y / th; k += 2;
       }
     }
@@ -216,7 +226,7 @@ window.Warp = (function () {
     gl.bindTexture(gl.TEXTURE_2D, tex);
     if (texVer !== ver) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); texVer = ver; }
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); // premultiplied: each part over the ones before
-    const tw = src.width, th = src.height;
+    const tw = src.width, th = src.height, nIdx = useGrid(COLS, ROWS);
     for (const m of meshes) {
       let k = 0;
       for (let j = 0; j <= ROWS; j++) {

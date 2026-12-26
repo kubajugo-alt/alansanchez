@@ -28,7 +28,7 @@ The main changes:
 
 This pass records the game as it is built; no story was invented. The walkthrough had fallen behind the code in several places, so every chapter was checked against it.
 
-- **Rui's Diário (II.3a, new).** Rui offers his paper when Alan tells him about Ferreira's tide clock, and Alan reaches past him and takes it there and then (the desk hotspot sat behind Rui). Old saves can ask for it. The turnings are now worked out from the Diário and the notebook; the tide clock only agrees.
+- **The tide clock opens Ferreira's bench (II.3, 25 December).** The four-wheel lock (0312) is hidden behind the carved front of the bench until Alan winds the tide clock; the tide table lies in the drawer, and that table on the notebook gives the turnings. Rui's Diário is only something to look at on his desk (it was a second copy of the same table, and a second trip).
 
 - **Teixeira (I.4, II.1a, new).** Rui leaves for the coroner after the list; Teixeira guards the bag and is flirted round to the wall before Alan can sketch. In Ch. II he brings the Ferreira key to the shop the next time Alan walks in from the street once the drawer is open, with the choice to take him upstairs (and Inês and the handcuff key an hour later).
 
@@ -224,7 +224,7 @@ Fourteen rooms in the v2 plan, nine of them existing; the build has nineteen (th
 | **bastos_out**, **bastos_stair**, **bastos_landing** (new) | Prof. Bastos's building, Graça: street, stairs, top landing | White fog at the top of the city; a cool tiled stair; a skylight, police tape, a warm hall next door | Inês; Dona Ofélia in her doorway | II (III in older saves) |
 | convent             | Convento do Carmo by day         | Roofless Gothic nave, lavender sky, holy-water stoup, the weeping stone         | Tomás (sweeping)                         | III                     |
 | **se_tower** (new)  | Bell chamber of the Sé cathedral | Dusty shafts of light through louvres, four great bells, ropes                  | Abílio                                   | III (up and down through the cloister) |
-| antiques            | Antiguidades Lacerda, Chiado     | Clocks keeping different centuries, glass case, music box                       | Lacerda                                  | III                     |
+| antiques            | Antiguidades Lacerda, Chiado     | Saints, ship pictures, charts, porcelain; one tall clock going, four small tagged ones; glass case, music box | Lacerda                                  | III                     |
 | **cais** (new)      | Cais do Sodré quay               | Fog over moored fishing boats, gulls, crates, a harbour clock                   | Celeste (laundry for the boats)          | IV                      |
 | **boat** (new)      | Deck of the *Maria Fé*           | Wet planks, hatch, mooring line, one porthole of grey light                     | Zé                                       | IV                      |
 | cabin               | Cabin of the *Maria Fé*          | A narrow bunk, a photo of Maria, the tile in a spreading puddle                 | Zé                                       | IV                      |
@@ -234,14 +234,16 @@ Fourteen rooms in the v2 plan, nine of them existing; the build has nineteen (th
 | **lavadouro_out**   | The washhouse from the lane      | Steam at the door, washing under a roof, the council's tin sign; the same at dusk | (no one)                               | II, IV                  |
 | **carmo_out**       | Largo do Carmo                   | The ruined front, the fountain; lavender by day; at midnight one lamp, a parked car, green light in the door | Rui (V) | III, V                  |
 | **se_out**          | The square of the Sé             | Fog at noon (I), later and dimmer (III); clear gold with a tram going by on Thursday morning | Inês, walking ahead (I)  | I, III, epilogue        |
-| **antiques_out**    | Lacerda's shopfront, Chiado      | Gas lamps, the lit window of clocks, dry stones in front of a wet street        | (no one)                                 | III                     |
+| **antiques_out**    | Lacerda's shopfront, Chiado      | Gas lamps, a lit window (ship model, saint, globe, china), dry stones in front of a wet street | (no one)                                 | III                     |
 | **pass_stair**      | Under the Carmo: the stair       | Moonlight from the grate, salt on the walls, an old smear of soot               | (voices, far off)                        | V                       |
 | **pass_gallery**    | Under the Carmo: the old gallery | A long tank whose water moves when he does, a bell carved in the rock, dry prints | (voices, nearer)                       | V                       |
 | **pass_gate**       | Under the Carmo: the gate        | An iron gate ajar, the cistern's green and amber behind it                      | (voices, clear)                          | V                       |
 
 **The outsides** come between the map and the room the first time a place is visited in each light (`S.OUT`); after that the pin goes straight in, and leaving always goes to the map. Nothing in them is needed to finish the game.
 
-**Map unlocks:** police after the answering machine (until Ch. II ends); the Sé after Inês's plan; the tavern door on the street after the register is read; lavadouro after the drawer is opened; ferreira once Teixeira has brought the key (shown as "Waiting for the key" until then); convent after Ch. II; the Sé again after decoding, and antiques after the choice to go to the Chiado; cais after the genealogy page; the Carmo at midnight after the ledger is found, Rui called and Amália seen; the Alfama closes then, so that only the Carmo is left before the finale. Rooms whose story is finished stay visitable with closing lines. The Sé is one pin (the museum): the cloister and the casting pit are through it, and the stair up the tower is in the cloister; coming down from the tower ends in the cloister, by the pit.
+**Map rule:** a place Alan has unlocked stays open, finished or not, until he comes to the quay in Chapter IV. From there it is evening and there is one way only: the quay, the boat, then the shop and the tavern, and the Carmo. (Once Alan has the tongue, Lacerda's shop has its door shut; in Chapter IV Rui is not at his desk and Inês stays in the shop.)
+
+**Map unlocks:** police after the answering machine; the Sé after Inês's plan; the tavern door on the street after the register is read; lavadouro after the drawer is opened; ferreira once Teixeira has brought the key (shown as "Waiting for the key" until then); convent after Ch. II; the Sé again after decoding, and antiques after the choice to go to the Chiado; cais after the genealogy page; the Carmo at midnight after the ledger is found, Rui called and Amália seen; the Alfama closes then, so that only the Carmo is left before the finale. Rooms whose story is finished stay visitable with closing lines. The Sé is one pin (the museum): the cloister and the casting pit are through it, and the stair up the tower is in the cloister; coming down from the tower ends in the cloister, by the pit.
 
 ## Structure
 
@@ -250,7 +252,7 @@ Five chapters over one day, each ending on a turn in what Alan knows. The in-gam
 | Ch. | Title                  | Clock       | Question the player answers                                | Rooms                                       | New this chapter                                                |
 |-----|------------------------|-------------|------------------------------------------------------------|---------------------------------------------|-----------------------------------------------------------------|
 | I   | The Fog                | 11:00–13:30 | What is killing people, and why is our name on the list?   | shop, street, police, se_museum, se_cloister, tavern | Pessoa desk gag, dripping hang-up, Teixeira, the Sé heist, Duarte, matches, glass |
-| II  | The Unexplained Drawer | 13:30–15:30 | Has this happened before, and when do they die?            | police, shop (bedroom), lavadouro, ferreira | All new chapter: 1955 file, Teixeira's visit, Celeste, tide clock, Rui's Diário, vitrine key |
+| II  | The Unexplained Drawer | 13:30–15:30 | Has this happened before, and when do they die?            | police, shop (bedroom), lavadouro, ferreira | All new chapter: 1955 file, Teixeira's visit, Celeste, tide clock, vitrine key |
 | III | The Weeping Stone      | 15:30–17:15 | What is the bell, who is ringing it, and how do I stop it? | convent, se_cloister, se_tower, antiques, se_store, tavern (opt.), shop (bedroom) | The bell's baptism, holy-water stone, the midpoint choice, Abílio, founder order, the J.C. clock, the twin, Duarte's visit |
 | IV  | The Founders' Blood    | 17:15–18:25 | Who is the next to die, and can I get there first?         | shop, cais, boat, cabin                     | All new chapter: Zé, the tile broken with the tongue            |
 | V   | The Drowned Bell       | 19:00–dawn  | Can I do what my grandfather couldn't?                     | shop, tavern, convent_night, cistern | Pessoa on the machine, the calls to Rui and Vasco, Tomás's confession, the five-step rite |
@@ -279,6 +281,7 @@ The bell-legend, Chiado clock and shop-sign paintings and their lines (**narr_in
 
 - **ines_wake_up**: "Alan! It's eleven o'clock! Even the cat has done more today!" **alan_wake_up** (called down the stairs): "I'm thirty-seven, Inês! At my age you don't wake up. You resurface!"
 
+- New on 25 December, before the news from Madragoa: the ten days since the funeral, Grandfather at the desk with the light on, and why they are both afraid for Alan (**ines_intro_ten**, **alan_intro_gramps**, **ines_intro_heart**, **alan_intro_heart**, **ines_intro_fogcame**). He has not seen his mother for years, and no longer says that he sees her all the time (**gag_alan_ines_1**).
 - **ines_intro_3**: "And there's been another one. A fishwife in Madragoa. Door locked, windows shut. Drowned in her own bed." **alan_intro_4**: "Must have been a very small wave."
 
 ### I.2 The shop
@@ -355,9 +358,10 @@ Then the new lead: she has seen that seal before, on a sealed case in the Sé's 
 
 **Puzzle I-D: the reserve key.** Goal: get the curator's key to Inês and keep him busy while she's inside.
 
+- **Alan is on the list.** With the four names known, Inês says it aloud before any plan: three founders' families dead in ten days, and the fourth is Sanches (**ines_danger_1** to **ines_danger_3**, **alan_danger_1**, **alan_danger_2**). The Sé follows from that.
 - **The museum** ("Lisboa e o Mar, 1700–1755"). Inês lays out the plan (**ines_plan_se_1** to **ines_plan_se_3**): the iron door behind the desk is the reserve; the curator is out in the cloister digging a bell pit; he'll talk all day to someone who knows why this city was afraid of the sea. Two exhibits are required (the panorama of Lisbon in 1700 and the alminhas panel) and four are optional (the gold of the fleets, the sailors' ex-votos, the *História Trágico-Marítima*, the engraving of 1 November 1755); each is a short Inês and Alan exchange. Then **ines_go**: "Go and be interested in it. Genuinely. He'll smell flattery."
 
-- **The cloister.** Dr. Vasco Teles, curator of the treasury, in the Sanches casting pit (**vasco_hello**: "Please don't step on the Moors."). Look at the pit, the founder marks and the mould fragments, then ask him about each; on the third question he insists Alan see the bottom (**vasco_bottom**). Alan slips on the ladder and lands in Vasco's arms (**vasco_close**: "Careful. It's eighteenth-century.").
+- **The cloister.** Dr. Vasco Teles, curator of the treasury, in the Sanches casting pit (**vasco_hello**: "Please don't step on the Moors."). Look at the pit, the founder marks and the mould fragments, then ask him about each; on the third question he insists Alan see the bottom (**vasco_bottom**). At the rim Inês calls over (**ines_pit_ladder**: "Eyes on the ladder, Alan. Not on the archaeologist."); he turns to answer (**alan_pit_slip**: "I wasn't looking at... whoa!"), his heel goes, he fights for his balance and falls into Vasco's arms (**vasco_close**: "Careful. It's eighteenth-century.").
 
 - **The shirt.** Vasco has buttoned his shirt one hole off since six this morning (**vasco_shirt_1**). Alan does it up for him; **narr_shirt**: "Somewhere between the third button and the fourth, the reserve key slipped off its clip and into Alan's pocket... Nobody ever watches the hands."
 
@@ -443,7 +447,7 @@ Do not add a joke to alan_list_hand; play it with \[pause\].
 
 13:30–15:30. Alan learns that this happened in 1955, that his grandfather was there, and that the victims die when the river turns. Rooms: police, shop (Teixeira's visit), lavadouro, ferreira. After the drawer, the lavadouro and Ferreira threads can be played in either order; the chapter closes in the shop once Celeste has been met and shown the file, the tide clock has run, the turnings have been worked out from Rui's Diário, the tide card is in Alan's pocket, and Prof. Bastos's last tape has been heard (II.3b).
 
-**narr_ch2_card**: "There is a drawer in every city that will not close. In Lisbon it was on the second floor of the Judiciária, and it had been open for forty years."
+**narr_ch2_card**: "There is a drawer in every city that will not open. In Lisbon it was on the first floor of the Judiciária, and it had been stuck for forty years."
 
 ### II.1 The drawer
 
@@ -475,7 +479,7 @@ Rui reads the file over Alan's shoulder and gives three things:
 
 - **The times of death**, "the coroner was very precise": Ferreira 03:12, Bastos 13:28, Coutinho 06:01.
 
-- **His mother:** "My mother found a body in fifty-five. She never told me where. She still washes at the lavadouro. Don't tell her I sent you."
+- **His mother:** "My mother saw something in fifty-five. She never told me what. She still washes at the lavadouro. Don't tell her I sent you."
 
 - **The Ferreira key**, later: "I'll try to find a way to get you the key." (**rui_key_2**) The way turns out to be Teixeira (II.1a). Until then the workshop shows on the map as "Waiting for the key". (Saves from before the Teixeira flirt get the key from Rui at once, with **rui_key**.)
 
@@ -489,7 +493,7 @@ The choice: **"Show him the oak monographs."** or **"Just the key, Officer."**
 
 - **Declined:** **teixeira_doorkey** ("Right. The key. Of course. Just the key."), **alan_raincheck** ("Rain check, Officer. I've got a grandfather to avenge."), and he goes.
 
-- **Accepted:** **alan_visit_cop** ("It's upstairs, in my room, with the other... reference works."), **ines_visit_after** ("Discuss things. Of course. I'll mind the shop. Again."). Upstairs in Alan's room, Alan takes the lead: Teixeira backed against the bookshelf, his jacket, his shirt, his belt, then his own handcuffs, in painted pairs and two paintings (**narr_room_cop**; the later one, the two of them in bed and Alan smoking, under **narr_cuff**: "Officer Teixeira found himself handcuffed to the furniture, and began to wonder, quite reasonably, where the key had gone."). Afterwards, dressing: the cuff key turns up in his hat; Teixeira, quietly, "...Keep the key." (**teixeira_keep**); Inês calls up that the station wants its officer (**ines_cuff**); **alan_after_1**: "Ten minutes. Don't go anywhere, Officer." Left alone, to the empty room: "...Regulation." (**phone_after_2**). **narr_fun_1**: "It was fun. It was always fun." Downstairs, Inês: he has been "assisting with a monograph" (**ines_back_cop**).
+- **Accepted:** **alan_visit_cop** ("It's upstairs, in my room, with the other... reference works."), **ines_visit_after** ("Discuss things. Of course. I'll mind the shop. Again."). Upstairs in Alan's room: "I've never... I mean, not with a man who sells books." / "Then let me do the talking." / "Senhor..." (**phone_room_1**, **alan_room_cop_1**, **phone_room_2**), and from there the scene is told in 31 paintings, the user's choice, order and words (`js/story/zenight.js`, **alan_cuffs_1..25**, **phone_cuffs_1..18**, **narr_cuffs_1..2**; handoff 188): against the bookshelf, Alan turns the arrest round, Teixeira's hands go up and have to stay there ("That's... that's my line." / "Not tonight it isn't."); Alan's jacket and T-shirt, a kiss, the buttons of the uniform; "Is there a form?" / "There's a procedure."; then Alan gives the orders, Teixeira obeys gladly ("Yes, Senhor. Alan. Sir."), and the handcuffs come last, one wrist to the headboard, his police cap still on; "Shall I stop?" "Don't you dare!" (`?teixeira=old` plays the version before it, in painted movements and twelve paintings.) Afterwards, dressing: the cuff key turns up in his hat; Teixeira, quietly, "...Keep the key." (**teixeira_keep**); Inês calls up that the station wants its officer (**ines_cuff**); **alan_after_1**: "Ten minutes. Don't go anywhere, Officer." Left alone, to the empty room: "...Regulation." (**phone_after_2**). **narr_fun_1**: "It was fun. It was always fun." Downstairs, Inês: he has been "assisting with a monograph" (**ines_back_cop**).
 
   An hour later (a painting: Alan out for cigarettes, **narr_key_later**) Alan comes back to find Inês holding the handcuff key: he left it by the till with everything else in his pockets, and she went up and let the officer go (**ines_key_1**, **ines_key_2**). She doesn't judge him (**ines_key_3**: "Who you take upstairs is your business, and I like you exactly as you are.") but she worries (**ines_key_4**: "You deserve someone who stays for breakfast."). He can't look at her: "...It was a prank on a friend, Inês." (**alan_key_deny_3**). Teixeira slips out, mortified (**teixeira_bye**); **alan_teixeira_sorry**: "Sorry, Teixeira. I'm a lot before lunch. Mind the third step." From then on Teixeira is no longer at the station.
 
@@ -501,7 +505,7 @@ Steam, stone basins, wet sheets, two washerwomen at the far basins and a woman p
 
 - **The river:** it breathes four times a day, in and out. "You don't sleep at a turning in a fog. Everybody's grandmother knows that. Nobody's grandson listens." And: "salt is only the sea that forgot to leave. A little fresh water reminds it." (**celeste_salt**)
 
-- **The Lacerdas** (once Inês has the plan): "never let a Lacerda stand godfather to your boat" (**celeste_godfather**); "A tile is a little piece of the font. A door the size of your hand." (**celeste_font**)
+- **The Lacerdas** (once Inês has the plan): "never let a Lacerda stand godfather to your boat" (**celeste_godfather**); "The font's where you make the promise, menino. A tile is a little piece of it. A door the size of your hand." (**celeste_font**)
 
 - **The tiles** (show the sketch): "That's not a tile. That's a mouthful of the sea, kept in clay. Nothing breaks it but what the bell remembers." Alan: "Its first ding-dong, presumably." "Cheeky. Bronze, menino."
 
@@ -523,23 +527,23 @@ Police tape, shutters down. Teixeira's key is used on arrival: **alan_ferreira_s
 
 1.  Read the repair book on the bench. Ferreira's last entries: a tide clock "for myself, because the river is keeping time and I want to see it"; "Lacerda, vitrine lock, spare cut. (He asked twice.)"; and a 1961 note: "All my founder locks share one key-square. Ferreira, Bastos, Coutinho, Sanches. Old habit. Old families." **alan_repair_hint**: the desk key should fit anything he made for us.
 
-2.  The brass tide clock on the bench is unwound, and its winding key is missing. Use Joaquim's desk key on it (Ferreira made the Sanches desk lock). It ticks, and its tide dial swings.
+2.  The brass tide clock on the bench is unwound, and its winding key is missing. Use Joaquim's desk key on it (Ferreira made the Sanches desk lock). It ticks, and its tide dial swings, and a strip of the carving on the front of the bench slides aside: the lock (**narr_bench_lock**, **alan_bench_lock**). Before that the bench is only carved wood (**alan_look_bench**).
 
-3.  If Alan hasn't yet worked out the turnings: **alan_clock_puzzled** ("Why would a clockmaker care what the river's doing?"); if he has: **alan_clock_agrees** ("Ferreira worked it out too. He just ran out of time."). Either way, **alan_tide_today**: today's turnings are 18:25 and 00:35.
+3.  If Alan hasn't yet worked out the turnings: **alan_clock_puzzled** ("Why would a clockmaker care what the river's doing?"); if he has: **alan_clock_agrees** ("Ferreira worked it out too. He just ran out of time."). Looked at again later, the clock gives today's turnings (**alan_tide_today**: 18:25 and 00:35).
 
-**Puzzle II-E: the clockmaker's lock.** Ferreira's desk drawer has a four-dial lock. Every clock in the shop gives the combination: 0312. **alan_0312**: "The minute he died. The clocks have been telling everyone for days. Nobody asked them." Inside is the tide card, Ferreira's handwritten table of the turnings for the whole fog; Alan pockets it there and then.
+**Puzzle II-E: the clockmaker's lock.** Ferreira's desk drawer has a four-dial lock, to be seen only once the tide clock runs. Every clock in the shop gives the combination: 0312. **alan_0312**: "The minute he died. The clocks have been telling everyone for days. Nobody asked them." Inside is the tide card, Ferreira's handwritten table of the turnings for the whole fog; Alan pockets it there and then.
 
 **Free pickup:** the key board by the door has a hook tagged "Antig. L., vitrine (dup.)". Take the vitrine key. **alan_spare**: "Ferreira kept spares of everyone's locks. A clockmaker's revenge."
 
-The workshop leaves the map once the clock has run, the book has been read, and the card and the spare key are taken.
+The workshop stays on the map afterwards, as every place does (see the map rule).
 
-### II.3a Rui's Diário
+### II.3a The turnings
 
 **Puzzle II-D: the turnings.** Goal: see that the deaths fall on the tide.
 
-1.  Back at the Judiciária, tell Rui about the tide clock (**alan_tell_ferreira**). **rui_paper**: "The tide tables are in the Diário every morning. Mine's on the desk. Take it; I've read the football." The paper lies on the desk behind him, and Alan reaches past him and takes it there and then (**alan_paper**: "Weather, football, and the tides. In that order of importance, apparently."). Before Rui has offered it, Alan won't lift it (**alan_paper_wait**). A save from before the hand-over was moved can ask for it with "Your Diário, Inspector?".
+Use the tide table from Ferreira's drawer on the notebook. With Rui's times of death and Celeste's river, Alan circles the three deaths on it: every one two minutes before a turning. **alan_deduce**: "They don't die at night. They die when the river turns." **alan_turnings_celeste**: "Celeste was right. Celeste is always right, apparently." Flag: turnings_deduced. (Without the times he needs Rui; without the river he needs Celeste.)
 
-2.  Use the Diário on the notebook. With Rui's times of death and Celeste's river, Alan circles the three deaths on the paper's tide table: every one two minutes before a turning. **alan_deduce**: "They don't die at night. They die when the river turns." **alan_turnings_celeste**: "Celeste was right. Celeste is always right, apparently." Flag: turnings_deduced. (Without the times he needs Rui; without the river he needs Celeste.)
+Rui's Diário lies on his desk to be looked at (**alan_paper**); Alan won't lift it (**alan_paper_wait**).
 
 While Alan is at the station after the heist, he can also ask about the Sé (**alan_ask_theft**). **rui_withdrawn_2**: the curator came in and withdrew the complaint himself, "'On loan to a scholar,' he says. I didn't ask which scholar." **alan_covered**: "...He covered for me." Flag: knows_withdrawn (used in III.3).
 
@@ -559,13 +563,13 @@ On Ferreira's key board, beside Lacerda's vitrine spare, hangs a spare tagged "P
 
 The flat: a bright top-floor study and living room, fog in the windows, the collection knocked off its shelves by someone looking for "the old seal". **Puzzle II-F: the collection.** Eight objects, each with the book whose spine carries its drawn motif (a close-up: the painted bookcase with the eight books, the loose objects on a tray below it; pick one of each, and the object goes back above its book). Wrong pairs: **alan_match_wrong_1..3** in turn. Right: Inês reads the myth, Alan answers. Gran Canaria before the conquest (the Tara idol and a pintadera; the harimaguadas struck the sea until it answered; "a mark is a name the sea can read"), Ys, Rán ("the sea does not kill, it collects"), the Japanese tide jewels, Utnapishtim, Matsya, Deucalion ("every flood ends in a bargain"), Iemanjá (Inês's avó: "you don't bargain with Iemanjá"). The glass case by the desk stays locked (**ines_bastos_case_locked**: "A man who files the sea by its book spines doesn't hide his key under the mat."). With the last book back, a small brass key slides from its pages (**narr_bastos_case**). Then, before the tapes, Inês puts the eight together (**ines_sea_1..7**, **alan_sea_1..4**): eight peoples who never met wrote down the same thing: the sea is someone, older than any god they gave it, and it keeps rules. Call it and it answers; it doesn't kill, it collects what's owed; it warns first; it obeys whoever holds the right thing. Alan, quiet: "...And we've had nine days of fog." Inês: "That's the warning, Alan. We're in the dream part." The key opens the case (**alan_bastos_case_open**): his last index card, "Every people that lived by the sea kept a debt to it."
 
-**Puzzle II-G: the recording riddle.** The recorder close-up: nothing threaded. A reel from the rack onto the left spindle, the tape through the head, onto the take-up reel, Play (out of order: **alan_thread_wrong_1..3**). The lecture tapes (Bastos's own voice): bells baptised like children and rung against the storm; the Brotherhood had theirs baptised **in the sea, to call back their drowned**; the sea answered by coming itself, in the three waves of 1 November 1755: "It did not bring their husbands home. It came to collect more." A bell baptised in the sea is a summons, not a shield; the water obeys the godparent's family until the bell is rung, and then **the hand that rings it, and nobody else** (**bastos_tape_4b**: what Inês whispers in V.4); whoever rings it hoping for the dead gets the same answer; a baptism is undone by renouncing. The box "11 de Novembro" is empty, a rose drawn on its label: the reel is hidden in Iemanjá's boat on the shelf. His last tape (midday on Saturday 11 November): a collector came with a gift, a tile, a bell under three waves; "Find the Sanches boy. Tell him the bell must say no."; "And now I am going to lie down. Only for a minute." (He died in bed in his siesta at 13:28, as Rui says.) The notebook gains a page, **The Sea**. Flag: bastos_done; the shop's Chapter II end waits for it. In Chapter III, with the tapes heard, Alan asks Tomás only who stood godparent (**alan_ask_tomas_godparent**), and Tomás answers with **tomas_godparents**. (If Alan has not taken the spare, Inês's hint: **ines_hint_spares**.)
+**Puzzle II-G: the recording riddle.** The recorder close-up: nothing threaded. A reel from the rack onto the left spindle, the tape through the head, onto the take-up reel, Play (out of order: **alan_thread_wrong_1..3**). The lecture tapes (Bastos's own voice): bells baptised like children and rung against the storm; the Brotherhood had theirs baptised **in the sea, to call back their drowned**; the sea answered by coming itself, in the three waves of 1 November 1755: "It did not bring their husbands home. It came to collect more." A bell baptised in the sea is a summons, not a shield; the water obeys the godparent's family until the bell is rung, and then **the hand that rings it, and nobody else** (**bastos_tape_4b**: what Inês whispers in V.4); whoever rings it hoping for the dead gets what they got in 1755; a baptism is undone by renouncing. The box "11 de Novembro" is empty, a rose drawn on its label: the reel is hidden in Iemanjá's boat on the shelf. His last tape (midday on Saturday 11 November): a collector came with a gift, a tile, a bell under three waves; "Find the Sanches boy. Tell him the bell must say no."; "And now I am going to lie down. Only for a minute." (He died in bed in his siesta at 13:28, as Rui says.) The notebook gains a page, **The Sea**. Flag: bastos_done; the shop's Chapter II end waits for it. In Chapter III, with the tapes heard, Alan asks Tomás only who stood godparent (**alan_ask_tomas_godparent**), and Tomás answers with **tomas_godparents**. (If Alan has not taken the spare, Inês's hint: **ines_hint_spares**.)
 
 ### II.4 The shop
 
 Inês pulls it together: Joaquim was in that cistern in 1955, and a church that prays without a roof can only be the Carmo (**ines_pull**). She adds a piece of her thesis: the 1755 fog also lasted nine days, and every eyewitness says that morning was clear. The convent unlocks.
 
-- **ines_tenth**: "And Alan... every eyewitness says that morning was clear. Bright. Nine days of fog, then sunshine, then at twenty to ten the earth opened. I've written forty pages on why nobody saw it coming."
+- **ines_tenth**: "And Alan... in seventeen fifty-five, every eyewitness says the morning was clear. Bright. Nine days of fog, then sunshine, then at twenty to ten the earth opened. I've written forty pages on why nobody saw it coming."
 
 - **alan_tenth**: "Write a forty-first. Make it boring."
 
@@ -584,7 +588,7 @@ Inês pulls it together: Joaquim was in that cistern in 1955, and a church that 
 | alan_enter_ferreira  | Enter the workshop           | "Every clock stopped at the same minute. The only man in Lisbon who died on time."                    |
 | alan_lamp_lit        | Matches on oil lamp          | "Let there be light. Or a modest glow, like my career."                                               |
 | alan_clock_wound ★   | Key on tide clock            | "It's turning. First thing in this city that's turned on for me in years."                            |
-| alan_deduce          | Diário on the notebook       | "They don't die at night. They die when the river turns."                                             |
+| alan_deduce          | Tide table on the notebook   | "They don't die at night. They die when the river turns."                                             |
 
 ### Chapter II card
 
@@ -610,7 +614,7 @@ Tomás is sweeping the nave; a nun lights candles in the side chapel. Dialogue t
 
 - **Joaquim / 1955** (with the file): "Not here. Not in daylight. Ask me at midnight." (**tomas_notyet**) This plants the Ch. V confession.
 
-- **Bells** (with the Brotherhood's charter from the Sé). Alan shows him the charter. **tomas_charter**: "Where did you get this?" **alan_charter**: "A curator gave it to me. Indirectly." Then: "Bells are baptised, Alan. Holy water, a name, godparents. Then they're rung to drive storms away." (**tomas_baptism**) "Your bell was baptised in the sea. It doesn't drive the storm away. It invites it in." (**tomas_reverse**) "A priest from one of the Brotherhood's families held it over the font and made the promise in its name. A godparent speaks for the child. That's why the water still answers to that family. I was never told which." (**tomas_godparents**) Optional follow-up, **tomas_novena**: nine days of fog is a novena; in 1755 it ended on All Saints' Day, and they rang it to call their dead home. Flag: heard_bells. Until Alan has heard this, the stone waits (**alan_stone_wait**: "Father Tomás knows more about bells than he's telling.").
+- **Bells** (with the Brotherhood's charter from the Sé). Alan shows him the charter. **tomas_charter**: "Where did you get this?" **alan_charter**: "A curator gave it to me. Indirectly." Then: "Bells are baptised, Alan. Holy water, a name, godparents. Then they're rung to drive storms away." (**tomas_baptism**) "Your bell was baptised in the sea. It doesn't drive the storm away. It invites it in." (**tomas_reverse**) "A Lacerda priest held it over the font and made the promise in its name. A godparent speaks for the child. That's why the water still answers to that family. I had prayed the line had died out." (**tomas_godparents**) Optional follow-up, **tomas_novena**: nine days of fog is a novena; in 1755 it ended on All Saints' Day, and they rang it to call their dead home. Flag: heard_bells. Until Alan has heard this, the stone waits (**alan_stone_wait**: "Father Tomás knows more about bells than he's telling.").
 
 **Puzzle III-A: the weeping stone.** Goal: read it.
 
@@ -711,9 +715,11 @@ The chapter closes in the shop once Alan has the tongue and the order. Inês: "Y
 
 **Duarte's visit** (if Alan flirted with him in I.6). While Inês steams the pages, Duarte strolls in: "I was told the best stock in Lisbon is kept in the back." Inês: "Upstairs, actually. He keeps everything upstairs." Business first: Amália sent him; the box with the silver ship was hers, and she gave it to Joaquim the day he married (**duarte_message**; flag amalia_box, always). The choice: **"Show him the piano."** or **"Another time, Duarte."**
 
-- **Declined:** he plays her song on his stool instead (**narr_melody**: "Alan had heard that song all his life without listening to it. He listened now."), shrugs ("Tuesdays, then. The offer stands."), and leaves the words written out on the stool, "For when you're ready to listen properly." (a pick-up: Duarte's lyrics).
+- **Declined:** he plays her song on his stool instead (**narr_melody**: "Alan had heard that song all his life without listening to it. He listened now."), shrugs ("Tuesdays, then. The offer stands."), and leaves the words written out on the stool, "For when you're ready to listen properly.": two sheets, his own song and under it "O Sino Afogado", every verse (**duarte_sino_stool**). Alan picks them up as soon as he has gone, notices a verse about his bed (**alan_rima_bed**), and then reads the other to Inês.
 
-- **Accepted:** **alan_visit_guitar** ("He's tuning the... piano. Upstairs. It's very out of tune."); Inês: "People are drowning, Alan." **alan_schedule**: "Not until twenty-five past six. The river keeps a timetable. I checked." Upstairs, in painted pairs, Duarte browses the shelf ("So this is where the bookseller keeps his best stock.") and sets the terms before anything starts (**guitar_r2**: "I don't do second acts. No breakfasts, no names on doorbells."); Alan, relieved, has a drowned bell to stop by twenty-five past six and is not free for a second act either (**alan_r2**). A chord lesson that "was the excuse", a slow kiss, Duarte taking off Alan's leather jacket while Alan unbuttons his shirt, a longer kiss, shirts off; a push onto the bed, Duarte on his knees; then two paintings, a kiss on the bed and the two of them laughing (**narr_room_guitar_r**: "...Duarte it took in its stride, the way Duarte took everything. Downstairs, Inês turned the radio up and sold three dictionaries out of spite."). Afterwards: "Tuesdays, then? Or not. No promises." / "No promises. Bring the guitar." (**guitar_room_3r**, **alan_room_guitar_2r**). (Rewritten 2026-10-21; the first version, horseplay and a race for the bed, plays with ?duarte=old.) Afterwards, on the floor of Alan's room, Duarte plays him the song he wrote about him, "Rima para Livreiro" ("A Rhyme for a Bookseller"), in full, with captions. He gives Alan the lyrics, written out "In English too, for the foreigner in you." **alan_lyrics**: "\[pause\] Nobody's ever written anything out for me." **duarte_lyrics2**: "Then you've been sleeping with the wrong musicians." He calls after Alan, "Bring coffee!" (**guitar_after_1**; the rhyme for "bookseller" is in the song now); **narr_fun_2**: "It was fun. He told himself so on the stairs." Inês: "So the piano's in tune now? Strange. We don't own a piano." In Discreet mode the stairs go dark and the scene picks up at the afterwards.
+- **Alan and Inês over the song** (either way, once Duarte has left; **S.sinoTalk**, flag sino_talk): the verses against the decoded ledger and the founders' order. Joaquim wrote "if fear holds you, love" years before he ran (**ines_sino_2**). Alan stops hoping: "It has to be rung, backward, by a Sanches. I've looked round for another one. There's me and the cat." (**alan_sino_4**) / "It doesn't say you have to go down there by yourself." (**ines_sino_4**)
+
+- **Accepted:** **alan_visit_guitar** ("He's tuning the... piano. Upstairs. It's very out of tune."); Inês: "People are drowning, Alan." **alan_schedule**: "Not until twenty-five past six. The river keeps a timetable. I checked." Upstairs the scene is Duarte's song about the bookseller, "A Flauta de Pé", sung over 22 paintings with English captions (`js/story/duartesong.js`, handoff 187): two men who like each other's company and promise nothing. From the last painting straight to the stairs: "Bring coffee!" (**guitar_after_1**), called after Alan; **narr_fun_2**: "It was fun. He told himself so on the stairs." (The two versions before it, a chord lesson with a conversation and the horseplay, play with `?duarte=talk` and `?duarte=old`.) Inês: "So the piano's in tune now? Strange. We don't own a piano." In Discreet mode the stairs go dark and the scene picks up at the afterwards, where Duarte plays "Rima para Livreiro" ("A Rhyme for a Bookseller") and they agree on no promises (**guitar_room_3r**, **alan_room_guitar_2r**). He gives Alan the two songs later, at the shop door, as he leaves after the coffee: his own ("In English too, for the foreigner in you." / "Nobody's ever written anything out for me." / "Then you've been sleeping with the wrong musicians.") and Amália's "O Sino Afogado", which Alan and Inês then read together.
 
 Then the chapter card's Lacerda beat (below). When Alan comes back in with two coffees at the start of Ch. IV, an accepted Duarte is downstairs charming Inês (**guitar_ines_1**: "Menina, I'd write you a fado, but you'd correct my grammar."); a flicker of jealousy; Duarte, who never stays for a scene he didn't start, takes a cup and strolls out ("Friday, menina... And you... Tuesday. Maybe."), and Inês takes the other one.
 
@@ -766,7 +772,7 @@ Inês stays to telephone Rui (no answer) and keep reading. **ines_kettle**: "Go.
 
 Fog on the water; fishing boats moored three deep; gulls; two old men mending nets; Rosa selling sardines; the harbour clock reads 17:40. Celeste is on the quay with a basket of the fishermen's sweaters (**celeste_quay_hello**: "Menino! Twice in one day. People will talk."). She is Zé's madrinha.
 
-- **Zé:** "He fishes nights and sleeps days, and he bolts the hatch. Nobody wakes Zé before dark. Not even me. Not since his mother."
+- **Zé:** "He fishes nights and sleeps days, and he bolts the hatch. Nobody wakes Zé before dark. Not even me. And not today, with his mother gone this morning."
 
 - **The boat:** the *Maria Fé*, "Outboard, past the Esperança and the Rosa. Mind the gaps; the river likes a joke." Alan crosses the first two boats by their decks (no puzzle; a short walk with a comic wobble, and the clock reads 18:05).
 
@@ -782,7 +788,7 @@ The clock reads 18:05.
 
 1.  Knock on the hatch: snoring (**alan_knock**: "Zé! It's your life calling! He's screening."). Shout: snoring. Look through the porthole: fog on the glass, a shape in a bunk, something blue on the blanket.
 
-2.  Ask Celeste how to wake him (back on the quay). The hint is optional: once he has knocked, Alan can try the line.
+2.  Ask Celeste how to wake him (back on the quay). The hint is optional: once he has knocked, looking at the mooring line says what it is good for (**narr_look_line_2**), and Alan can try it.
 
 3.  Use the mooring line. It's a bowline swollen tight with wet; Alan fails the first time ("I know two knots, and they're both called 'tangled'."). Celeste shouts from the quay: "Pull the tail back through the loop, menino! You want it undone, not your opinion of it!"
 
@@ -802,27 +808,33 @@ Zé is furious, unshaven, in mourning. "You've got ten seconds, and then you're 
 
 Showing the 1955 file is optional: the drowned dockworker was his grandfather (**ze_file**).
 
-### IV.5 The cabin: breaking the tile
+### IV.5 The cabin: shut in with the tile
 
 The cabin is narrow; a photo of Maria is nailed above the bunk. The blanket around the tile is soaked, and the puddle is spreading uphill.
+
+As they come down the timbers groan and **the hatch slams shut above them**. The daylight goes, the lantern swings. Zé goes up the ladder and throws himself at it twice: "It won't shift. \[beat\] It only bolts from the inside." (**ze_hatch_1**) / "Does it often do that?" / "Never." On the bunk the blanket stops dripping and begins to pour (**narr_cabin_water**), and black water covers the boards. Zé knows what it is: "No. No. She was in her bed. \[beat\] That's how it does it." (**ze_water_1**). Alan jokes, thinly: "You did say I'd end up in the river. I didn't think you'd have it brought in." (**alan_cabin_river**)
+
+The water rises in steps, to the ankles, the knees, the thighs, the waist: about every forty seconds of the player's own time, and after the hammer fails. Each step is a cry from Zé (**ze_rise_2**, **ze_rise_3** from the hatch again: "I never learned to swim. \[beat\] They tell you it only makes it slower.", **ze_rise_4**: "Mãe. \[beat\] Mãe, not like this."), then once a plea that is also the hint (**ze_rise_hint**: "What else have you got in that coat? Anything!"). It stops just under the top of the bench and never drowns them: the hurry is Zé's, the player can always think. The ladder is refused until the tile is broken (**ze_hatch_2**).
 
 **Puzzle IV-C: break the tile.**
 
 1.  Take the tile. It is heavy and colder than it should be.
 
-2.  Use Zé's hammer (on the bench) on it: it bounces. **alan_hammer**: "It bounced. Like hitting the sea."
+2.  Use Zé's hammer on it, **on the bench, above the water**: it bounces. **alan_hammer**: "It bounced. Like hitting the sea." The water comes up a step for the blow.
 
-3.  Use the tongue on the tile. **alan_ask_tongue**: "Bronze breaks what iron won't. So, Zé. How do you feel about tongues?" Zé: "Just do it." It shatters. One low note rolls out over the river, and the fog shivers.
+3.  Use the tongue on the tile, on the bench again. **alan_ask_tongue**: "Bronze breaks what iron won't. So, Zé. How do you feel about tongues?" The water surges for the bench. Zé: "Just do it." It shatters. One low note, the water drops away through the boards, and the hatch falls open on the evening.
 
 Logic: Celeste's line in II.2 ("nothing breaks it but what the bell remembers: bronze"); the tongue is the only bronze the player owns; the hammer failing confirms that ordinary tools won't work.
 
-The harbour clock strikes 18:25. The puddle runs back down through the boards. **narr_turn**: "At twenty-five past six the river turned, and for the first time in nine days, nobody drowned."
+The harbour clock strikes 18:25. **narr_turn**: "At twenty-five past six the river turned, and for the first time, a tile had been left on a bed and nobody drowned."
 
 ### IV.6 Zé
 
-A quiet scene. **alan_turned**: "Twenty-five past six. \[pause\] Your mother would have wanted you awake for this." Zé learns his mother knew (**ze_knew**: "She just told me to keep my boots on in a fog."); Alan tells him about the founders in two sentences and a joke (**alan_two_sentences**).
+A quiet scene, the two of them soaked, in the silence, alive (**ze_alive**: "It's gone. \[beat\] It's gone."). What follows comes out of that relief. **alan_turned**: "Twenty-five past six. \[pause\] Your mother would have wanted you awake for this." Zé learns his mother knew (**ze_knew**: "She just told me to keep my boots on in a fog."); Alan tells him about the founders in two sentences and a joke (**alan_two_sentences**).
 
-**The romance.** **ze_rom_1**: "That thing took my mother. And a bookseller breaks it with a bell's tongue. Come here." The sweater comes off. **ze_rom_admire**: "I don't get men like you down here, bookseller. The river sends me sardines." Alan hesitates: "Zé... there's someone. Sort of. A man with a trowel, who doesn't know I lie to him." (**alan_rom_hesitate**) Zé steps back and leaves him the door: "Then go home to him. \[beat\] You're still standing here." (**ze_rom_hold_2**) **narr_rom_choice**: "...Then Alan Sanches, who had never once in his life made the first move, made it." From there Zé is in charge (**ze_rom_take**, **ze_rom_2**: "Stop talking, Sanches."): painted pairs, a painting (**narr_rom_1**), a quick tumble onto the bunk (**narr_rom_2**). Then dressing again, Zé back in his braces: "Button your shirt, bookseller. You've still got a bell to ring." / "Yes, Captain." **gag_ze**: "Celeste will ask why you were down here so long." / "Tide tables. Very dense. So many columns." And, to himself: "Thursday. I'll tell him Thursday." (**alan_rom_guilt**). **narr_fun_3**: "It was good. For the first time in his life, good wasn't the same as enough." In Discreet mode the scene goes from the build-up straight to the afterwards.
+**The romance** (the user's own cut, handoff 188). The sweater comes off because it is soaked (**ze_wet_1**), and Alan can't look anywhere else: "They put men like you on plinths. I'd write the little card." / "You're staring, bookseller." / "I'm valuing." (**alan_wet_1..3**, **ze_wet_2..3**) **ze_rom_admire**: "I don't get men like you down here, bookseller. The river sends me sardines." Then the suggestion: "And you're dripping on my floor. Get those wet things off, before you catch your death." (**ze_wet_4**) "This is a bad idea. \[pause\] I'm trying to remember why." (**alan_rom_tempted**), and Alan crosses to him and goes for the kiss; in the middle of it the scene goes into 56 paintings with short lines (`js/story/zenight.js`, **ze_boat_N**, **alan_boat_N**, **narr_boat_N**). Zé gives the orders, Alan is scared, obedient and a little cheeky: the wet things off, told off against the cabin wall (three slaps, heard and never seen; "Say 'low tide' and I stop." and later "Low tide, or three?" / "...Three."), carried to the bunk ("Cargo doesn't walk."), the Sea Monster, which has no other name, the clothes on the floor, and the Maria Fé from outside, rocking: "There was no wind. The whole quay pretended not to notice." In the bunk: "I can't feel my legs." / "Friday." Dressing again: "Ow. My arse." / "Jacket on, shrimp." / "Same time Friday, Captain?" In Discreet mode there is no kiss and there are no paintings: the ladder and his choice (**ze_rom_ladder**, **narr_rom_ladder**, **ze_rom_take**, **ze_rom_2**), then the afterwards with its earlier lines ("Get your jacket on, bookseller. You've still got a bell to ring." / "Yes, Captain.", **gag_ze**, **gag_alan_ze**). Nobody mentions Vasco on the boat. **narr_fun_3**: "It was good. For the first time in his life, good wasn't the same as enough."
+
+**Why the scene is never optional** (`S.quayGuilt`): back on the quay, alone, before Celeste teases him, Alan finds out that it isn't fun he needs any more, it's love, and Vasco. "It's always fun. \[beat\] And then I put my jacket on and go home, and there's nobody to tell." (**alan_rom_tell**) "And I know who I'd like to come home to. \[beat\] One Roman pit, one borrowed clapper, and I can't get him out of my head." (**alan_quay_vasco**) "I don't owe him a confession. We've barely had a conversation. \[beat\] So why do I feel as if I've trodden on something?" (**alan_quay_sanches**) "Thursday, then. \[pause\] And I'd like to turn up as somebody better than this." (**alan_rom_guilt**) He feels bad, but he owes Vasco no confession: they barely know each other. Zé is never brought up with Vasco.
 
 Zé gives two things:
 
@@ -830,7 +842,7 @@ Zé gives two things:
 
 - **A sardine,** after Alan mentions Pessoa: "For the cat. Not for you."
 
-**ze_river**: "If you need the river, I'm on it." (Pays off post-credits.) **ze_river_2**: "And if you need me on you again... you know where I moor." **alan_river_2**: "Noted. Strictly for... maritime emergencies."
+**ze_river**: "If you need the river, I'm on it." (Pays off post-credits.) **ze_river_sea**: "And if you ever want showing again what a real man of the sea can do... I'm always here." **alan_river_2**: "Noted. Strictly for... maritime emergencies."
 
 Back on the quay, the whole quay heard the *Maria Fé*. Celeste, knowing: "The Maria Fé was rocking harder than the river, and the river is flat as a plate." Zé is whistling for the first time since his mother died (**celeste_after_ze**). Rosa makes her dig now (**fish_remark**: "And still no wife, bookseller! My cousin sees you up the Bairro Alto, Thursdays."); the old mender stops her (**mender1_shush**: "Chega, Rosa. Sell your fish. A man's business is his own."), and Alan, quietly: "Obrigado." Celeste: the telephone box has been ringing for him, Inês, twice, frightened (**celeste_hint_phone**).
 
@@ -841,7 +853,7 @@ Alan uses the quay telephone to call the shop. It rings out. **alan_ringout**: "
 | Line id           | Trigger               | Line                                                                                          |
 |-------------------|-----------------------|-----------------------------------------------------------------------------------------------|
 | alan_genealogy ★  | Inês shows the pages  | "My whole family on one page. Shorter than I hoped, longer than they deserved."               |
-| alan_enter_cais   | Enter the quay        | "Cais do Sodré. Where Lisbon comes to make bad decisions after midnight. It's barely six."    |
+| alan_enter_cais   | Enter the quay        | "Cais do Sodré. Where Lisbon comes to make bad decisions after midnight. It isn't even six."    |
 | alan_sea_legs ★   | Crossing the boats    | "I have the sea legs of a library chair."                                                     |
 | alan_knock        | Knock on the hatch    | "Zé! It's your life calling!" (snore) "He's screening."                                       |
 | alan_untied ★     | Mooring line, success | "Look at that. I untied something without a lawyer."                                          |
@@ -849,7 +861,7 @@ Alan uses the quay telephone to call the shop. It rings out. **alan_ringout**: "
 | alan_take_tile    | Take the tile         | "Cold, wet and heavier than it should be. Like my last relationship."                         |
 | alan_ask_tongue ★ | Before tongue on tile | "Bronze breaks what iron won't. So, Zé. How do you feel about tongues?" Zé: "Just do it."     |
 | alan_turned       | After 18:25           | "Twenty-five past six. \[pause\] Your mother would have wanted you awake for this." (no joke) |
-| alan_rom_hesitate | Zé: "Look at you."    | "Zé... there's someone. Sort of. A man with a trowel, who doesn't know I lie to him." (no joke) |
+| alan_rom_tempted  | Zé: "Look at you."    | "This is a bad idea. \[pause\] I'm trying to remember why."                                   |
 | alan_sardine      | Take the sardine      | "Pessoa will finally respect me."                                                             |
 
 ### Chapter IV card
@@ -888,11 +900,11 @@ Logic: the player has the sardine from Zé and has already seen that the cat mus
 
 Alan can't take the tram to the Carmo before he has seen Amália: **alan_call_amalia_first**: "There's a light on at the Saudade. I'd rather not go under the Carmo without hearing one friendly voice first." Then the Carmo opens on the map and the Alfama closes: the Carmo is meant to be the only place left to go.
 
-The chairs are up on the tables; one lantern burns. Amália is alone, singing to an empty room (**narr_tavern_night**, **amalia_night_sing**: "Come back, come back, my bell-boy, and ring it backward with this song."). She doesn't stop when he comes in. Afterwards: **amalia_alone**: "Joaquim ran because he was alone down there. You are not alone, menino. Somebody is waiting for you, which is more than he ever had." **alan_amalia_thanks**: "That's the nicest thing anyone's said to me all week. Which tells you about my week." Flag: amalia_night.
+The chairs are up on the tables (the sueca players' table, its two chairs upside down on it; Duarte's stool empty in its place); one lantern burns. Amália is alone, singing to an empty room (**narr_tavern_night**, **amalia_night_sing**: "Come back, come back, my bell-boy, and ring it backward with this song."). She doesn't stop when he comes in. Afterwards: **amalia_alone**: "Joaquim ran because he was alone down there. You are not alone, menino. Somebody is waiting for you, which is more than he ever had." **alan_amalia_thanks**: "That's the nicest thing anyone's said to me all week. Which tells you about my week." Flag: amalia_night.
 
 ### V.3 The Carmo at midnight
 
-Moonlight in the roofless nave. The grate stands open, and green light comes up from below. Tomás is waiting with a lantern (**tomas_night_hello**: "I have been waiting for you longer than you have been alive."). Rui is outside in the square by his parked car, smoking: "busy not being there" (**narr_out_carmo_night**).
+Moonlight in the roofless nave. The grate stands open, and green light comes up from below. Tomás is alarmed from his first word (**tomas_grate_1** to **3**): he locked the grate at dusk and it is open; a Lacerda came out of the fog with a key, and a girl with her hands tied, who told him "Don't be brave, Father. Be useful." When Alan talks to him he admits he went seven steps down after them and could not take the eighth (**tomas_grate_5**), and the confession follows from that, with **tomas_night_hello**. Rui is outside in the square by his parked car, smoking: "busy not being there" (**narr_out_carmo_night**).
 
 **Tomás's confession** (the payoff for "Yes. I know."), over three sepia paintings: the 1955 cistern, Joaquim with the boy, Joaquim carrying him up the steps.
 
@@ -904,7 +916,7 @@ Moonlight in the roofless nave. The grate stands open, and green light comes up 
 
 - **tomas_1955_water**: "Afonso Lacerda spoke to the water the way you'd speak to a dog. It came when he called."
 
-**alan_thanks**: "\[pause\] Thank you, Father." He gives Alan the lantern: **tomas_lantern**: "Take the lantern. Hold it higher than he did." Then: "go and find whoever you were thinking of on those steps. God is less particular than His Church." (**gag_tomas**) He kneels to pray. Rui speaks only if Alan talks to him: first he passes on a question from Teixeira (**gag_rui**), then **rui_nothing**: "I didn't see you go in."
+**alan_thanks**: "\[pause\] Thank you, Father." He gives Alan the lantern: **tomas_lantern**: "Take the lantern. Hold it higher than he did." Then: "go and find whoever you were thinking of on those steps. God is less particular than His Church." (**gag_tomas**) He kneels to pray. Before that, **tomas_hurry**: "He will not be patient with her." Rui speaks only if Alan talks to him (S.talkRuiGate; the **rui_sq_** lines, each asked once, leave any time): Zé, the first call in nine days about somebody breathing; what he has on Lacerda; why he stays outside; his mother in the 1955 file; and dawn, when he comes down "in my good shoes, with no warrant" and then changes the subject to Teixeira (**gag_rui**). He ends with **rui_nothing**: "I didn't see you go in."
 
 At the grate, with the Thursday date: **narr_descent**: "He thought of a man standing in a pit full of his family's bronze, and found he wanted very much to come back up." Without the lantern Alan won't go down (**alan_need_lantern**).
 
@@ -920,7 +932,7 @@ Stone steps end on a ledge above black-green water. The Drowned Bell hangs on a 
 
 **The confrontation** (cutscene, then player control):
 
-- **lacerda_joaquim**: "A single drop of seawater, on the heart. He said your name. I thought that was touching." **alan_fin_angry**: "You killed him."
+- **lacerda_joaquim**: "Your grandfather was easy. A single drop of seawater, on the heart. He said your name. I thought that was touching." **alan_fin_angry**: "You killed him."
 
 - **lacerda_spared_2**: "The last Sineiro, and you never once came asking about bells. So I left you alone. I was grateful."
 
@@ -946,7 +958,7 @@ Stone steps end on a ledge above black-green water. The Drowned Bell hangs on a 
 
 **Puzzle V-B: the rite.** Five steps, each drawing on a different chapter. (This is the finale as it plays: the author's rewrite, in which the ledger doesn't distract Lacerda. The older version, where he knelt and read it to the end, is gone; the novel keeps something nearer to that one, see "Where the game differs from the novel".)
 
-1.  **The ledger (Ch. I).** Give it to him and he has no use for it: **lacerda_toss**: "\[turning it over, bored\] Joaquim's diary. Your family wrote down how to take the promise back, Senhor Sanches. Mine made the promise. I don't need his book. I need his hand." It goes into the water.
+1.  **The ledger (Ch. I).** Give it to him and he has no use for it: **lacerda_toss**: "\[turning it over, bored\] Joaquim's diary. Your family wrote down how to take the promise back, Senhor Sanches. Mine made the promise. I don't need his book. I need your hand." It goes into the water.
 
 2.  **Free Inês (knife, Ch. IV).** **alan_ask_lamp** / **lacerda_lamp_ok**: he lets it happen, sure the water is his. **ines_free**: "You took your time." **alan_cat**: "I had a cat to bribe." Then, under her breath, the rule from Bastos's tapes: **ines_whisper**: "\[low, fast\] Bastos, Alan. It obeys the hand on the bell. Not him. Yours."
 
@@ -956,7 +968,7 @@ Stone steps end on a ledge above black-green water. The Drowned Bell hangs on a 
 
 5.  **Ring it backward (order, Ch. III).** Sanches, Coutinho, Bastos, Ferreira, from the bell's platform.
 
-**The race during step 5.** The first right strike (**alan_strike_1**: "Last to first, Grandfather.") tells Lacerda what this is. **lacerda_ferreira**: "\[very still\] Ferreira first, I said." He calls the water; it rises to his hand, turns to the bell and sinks back. **lacerda_listening**: "\[slowly\] ...It's listening to you. \[beat\] Then I'll take the hand." He comes along the walkway on a swell of the water, a stage nearer at each strike, or on his own if Alan waits. After the second, Inês stands in his way (**ines_block**: "\[planting herself, lantern high\] You'll have to go through me." **lacerda_gladly**: "Gladly.") and the water flings her into the pool, where she keeps the lantern up and lit. After the third he sends the water at Alan's ankles (**lacerda_take**), and it stops. If he reaches the platform before the fourth, he has the hand, and the water takes Alan.
+**The race during step 5.** The first right strike (**alan_strike_1**: "Last to first, Grandfather.") tells Lacerda what this is. **lacerda_ferreira**: "\[very still\] Ferreira first, I said." He calls the water; it rises to his hand, turns to the bell and sinks back. **lacerda_listening**: "\[slowly\] ...It's listening to you. \[beat\] Then I'll take the hand." He comes along the walkway on a swell of the water, a stage nearer at each strike, or on his own if Alan waits. After the second, Inês stands in his way (**ines_block**: "\[planting herself, lantern high\] You'll have to go through me." **lacerda_gladly**: "Gladly.") and the water flings her off the left of the walkway into the pool. The lantern leaves her hand, goes under and goes out; she comes up without it (**ines_afloat**). The four marks go on shining by themselves (**narr_lamp_lost**), so Alan can still see them. She stays wet to the end of the chapter. After the third he sends the water at Alan's ankles (**lacerda_take**), and it stops. If he reaches the platform before the fourth, he has the hand, and the water takes Alan.
 
 | Event | Waterline |
 |---|---|
@@ -966,7 +978,7 @@ Stone steps end on a ledge above black-green water. The Drowned Bell hangs on a 
 
 A clean rite costs three marks, so there is room for one mistake.
 
-**The silence.** **alan_ringback**: "I never rang anyone back in my life, Grandfather. Let's start with you." On the fourth strike the bell un-rings (**narr_ring**): the sound is pulled backward out of the air. **lacerda_come**: "\[to the water\] Come. \[beat\] Come. COME!" Nothing answers him. **narr_renounce**: "The bell renounced the sea. And the sea, like any creditor, went looking for the man who had signed for the debt." **alan_let_go**: "\[quietly\] Let it go, Vicente." (his father's last words, from the ledger's last page). He goes under (**narr_end_1**).
+**The silence.** **alan_ringback**: "I never rang anyone back in my life, Grandfather. Let's start with you." On the fourth strike the bell un-rings (**narr_ring**): the sound is pulled backward out of the air. **lacerda_come**: "\[to the water\] Come. \[beat\] Come. COME!" Nothing answers him. **narr_renounce**: "The bell renounced the sea. And the sea, like any creditor, went looking for the man who had signed for the debt." **alan_let_go**: "\[quietly\] Let it go, Vicente." (his father's last words, from the ledger's last page). He goes under (**narr_end_1**), on the right of the walkway.
 
 Then the water clears, as in the novel. **narr_no_floor**: "For a moment the black water went clear, and there was no floor. The steps went down below it, one, two, three, and kept on going down." **narr_turned_away**: "And far, far below, something enormous, which had listened for two hundred and forty years at a door in a cellar, heard it close. It did not look at him. It turned away." **It never looked at Alan**: he doesn't know why it let him go, and Game II builds on that. The water stands no higher than his knees. The fog is drawn down the steps like a breath (**narr_silence**); five seconds of nothing, then the theme. **narr_still**, **ines_end**: "Alan... the fog. Can you feel it? It's lifting." **alan_end**: "Come on. Let's go and see what the city looks like." On the way up she asks why he smells of tar and a fisherman's sweater (**gag_ines_2**).
 
@@ -1025,7 +1037,7 @@ Played after still 3 if their flags are set. The order in the build: the city, t
 
 After the phone call, the last scene of the game: Thursday morning in the cloister, two coffees. "I came for the Romans." / "They're closed till ten." / "Then I'll wait." / "I owe you some documents." / "They're on loan." The two of them sit on the pit ladder while the Sé strikes nine (**narr_thursday**: "Alan Sanches, who had never waited for anything in his life, sat down in the hole where his family used to make bells, and waited."). If Vasco lent Alan the twin (twin_lent), Alan pays the debt with the truth, no jokes: **alan_thu_truth** (the key off the lanyard, the papers, the bell, the man in the Chiado; Vasco's clapper is in Lacerda's glass case). Vasco: "...You put a museum piece in a murderer's shop." Alan gives him the real tongue instead: "The one that rang. It's only bronze now." Vasco: "Clapper. Bronze. Provenance... known. I've never been able to write that before." Alan: "I still owe you one." Vasco: "Then come downstairs. The reserve is quiet before ten." Without the twin, the waiting is the ending.
 
-**The last romance (S.vascoLove, the reserve, se_store).** The shelves where they nearly kissed in Chapter III: "This is where I nearly kissed you. You were keeping something from me." / "I'm not keeping anything now." / "I know. You haven't made a single joke since the coffee. I've been counting." The painted pair kissing; Alan pulls Vasco's tie loose ("I've wanted to do that since the pit." / "It's a museum tie. It's catalogued."); the shirtless pair ("The Romans can wait." / "They've waited sixteen hundred years. They're professionals."). Then, as in every romance in the game, a painting and a fade: **still_store_kiss** with **narr_store** ("Upstairs, the Sé struck ten... Nobody came down to the reserve. Nobody ever does."), and the afterwards, played in the room rather than as a still (the painted pair **pair_vasco_after**: the two of them on the reserve floor, sitting against the shelves, shirts open, laughing, the clapper between them; no crate): "I'm going to have to catalogue this." / "Provenance known." / "And him. Back on his shelf by Monday. Nobody will ever know he left." (Vasco nudging the clapper with his boot) / "I'll know." / "Thursday?" / "Every Thursday." (vasco_after_1, alan_after_v, vasco_after_3, alan_after_know, vasco_after_2, alan_after_every). The narrator closes it over the scene (**narr_fun_4**): "It wasn't fun... for once in his life he didn't go looking for one." Then the fade. Discreet mode goes from the kiss straight to the afterwards, in the dark. Nothing is explicit. The ending card follows.
+**The last romance (S.vascoLove, the reserve, se_store).** The shelves where they nearly kissed in Chapter III: "This is where I nearly kissed you. You were keeping something from me." / "I'm not keeping anything now." / "I know. You haven't made a single joke since the coffee. I've been counting." The painted pair kissing; Alan pulls Vasco's tie loose ("I've wanted to do that since the pit." / "It's a museum tie. It's catalogued."); Then, as in every romance in the game, a painting and a fade: **still_store_kiss** with **narr_store** ("Upstairs, the Sé struck ten... Nobody came down to the reserve. Nobody ever does."), and the afterwards, played in the room rather than as a still (the painted pair **pair_vasco_after**: the two of them on the reserve floor, sitting against the shelves, shirts open, laughing, the clapper between them; no crate): "The Romans can wait." / "They've waited sixteen hundred years. They're professionals." (vasco_love_romans, alan_love_romans) / "I'm going to have to catalogue this." / "Provenance known." / "And him. Back on his shelf by Monday. Nobody will ever know he left." (Vasco nudging the clapper with his boot) / "I'll know." / "Thursday?" / "Every Thursday." (vasco_after_1, alan_after_v, vasco_after_3, alan_after_know, vasco_after_2, alan_after_every). The narrator closes it over the scene (**narr_fun_4**): "It wasn't fun... for once in his life he didn't go looking for one." Then the fade. Discreet mode goes from the kiss straight to the afterwards, in the dark. Nothing is explicit. The ending card follows.
 
 ### Post-credits
 
@@ -1037,13 +1049,13 @@ This hook seeds the sequel (the Brotherhood was never only the Lacerdas) without
 
 ## Items
 
-Twenty-six items in the build (the brass weight is gone). Every item from the v2 plan has at least one required use; the keepsakes (the fragment, Duarte's lyrics) have none. Items are removed from inventory after their last use.
+Twenty-seven items in the build (the brass weight is gone). Every item from the v2 plan has at least one required use; the keepsakes (the fragment, Duarte's two song sheets) have none. Items are removed from inventory after their last use.
 
 Everything carried can be looked at (a Look or Read tab on its icon, or a right-click; `S.inspectItems` in js/story/core.js): the first time Alan says what he thinks of it, and always he adds a vague word about what it might be for (the **alan_use_** lines), never anything he doesn't know yet. The hint follows the story: the ledger, the desk key, the glass, the tide card, the knife, the fragment and the tongue each change theirs. The papers (ledger, 1955 file, tide card, Diário, charter, lyrics) open again to be read. In Chapter V the notebook gives the next step instead.
 
 | Item             | Found (ch., room)                   | Used on (ch., room)                                                                                    | Removed after    |
 |------------------|-------------------------------------|--------------------------------------------------------------------------------------------------------|------------------|
-| Notebook         | Start                               | Evidence bag, sketch (I, police); Abílio (III, se_tower); the Diário (II); holds the founder order, the lore notes and the phone numbers | Never |
+| Notebook         | Start                               | Evidence bag, sketch (I, police); Abílio (III, se_tower); the tide table (II); holds the founder order, the lore notes and the phone numbers | Never |
 | Sketch of the tile | Notebook on the evidence bag (I, police) | Inês (I, shop); Celeste (II, lavadouro)                                                           | Never            |
 | Coins ×3         | Register (I, shop)                  | Bar, 2 ginjinhas (I, tavern); coffee machine (II, police)                                              | Last coin spent  |
 | Desk key         | Sugar tin (I, shop)                 | Grandfather's desk (I, shop); tide clock (II, ferreira)                                                | Tide clock       |
@@ -1059,12 +1071,12 @@ Everything carried can be looked at (a Look or Read tab on its icon, or a right-
 | Coffee           | Machine (II, police)                | Drawer seam (II, police)                                                                               | Drawer           |
 | 1955 file        | Drawer (II, police)                 | Celeste (II, lavadouro); Tomás (III, opt.); Zé (IV, opt.)                                              | Never            |
 | Ferreira key     | Teixeira (II, shop)                 | Workshop door (II, ferreira, automatic)                                                                | Door             |
-| Diário de Notícias | Rui's desk, once he offers it (II, police) | Notebook (II, the deduction)                                                                | Never            |
-| Tide card        | Ferreira's desk drawer, lock 0312 (II, ferreira) | Zé (IV, boat)                                                                             | Never            |
+| Tide card        | Ferreira's desk drawer, lock 0312 (II, ferreira) | Notebook (II, the deduction); Zé (IV, boat)                                                                             | Never            |
 | Vitrine key      | Key board (II, ferreira)            | Glass case (III, antiques)                                                                             | Never            |
 | Fragment of Sanches bronze | Vasco (III, se_cloister)  | (a keepsake) Optional: the tile in the cabin (IV, alan_fragment_tile: it fails, nothing consumed); Zé after the tile breaks (IV, alan_fragment_ze / ze_fragment: he keeps it by Maria's photograph; sets fragment_given) | Given to Zé (optional), else never |
 | Bell tongue (the twin) | Vasco (III, se_store)         | Glass case swap (III, antiques)                                                                        | Swap             |
-| Duarte's lyrics  | Duarte (III, shop: upstairs, or left on his stool) | (read only)                                                                             | Never            |
+| Duarte's own song | Duarte (IV, at the shop door after the coffee; or III, left on his stool) | (read only: "A Flauta de Pé" if he sang it, else "Rima para Livreiro"; Portuguese and English)                              | Never            |
+| O Sino Afogado    | Duarte, with it (saves from before get it too)     | (read only: every verse, Portuguese and English)                                        | Never            |
 | Tongue (clapper) | Glass case (III, antiques)          | Zé's tile (IV, boat); four marks on the bell (V, cistern)                                              | End of game      |
 | Blue tile        | Zé's bunk (IV, cabin)               | Hammer (fails), tongue (IV, cabin)                                                                     | Shattered        |
 | Knife            | Zé (IV, cabin)                      | Inês's ropes; Alan's hand (V, cistern)                                                                 | End of game      |
@@ -1110,9 +1122,7 @@ Story state stays as plain flags on F(). The table lists the story flags in the 
 | ferreira_lit       | Matches on the oil lamp (II.3)                         | Workshop hotspots; telling Rui (II.3a)                  |
 | tide_wound, tide_known | Desk key on the tide clock (II.3)                  | Ch. II gate                                             |
 | drawer_unlocked    | 0312 on Ferreira's desk lock (II.3)                    | Tide card                                               |
-| ferreira_told      | Telling Rui about the tide clock (II.3a)               | The Diário                                              |
-| paper_taken        | Taking the Diário (II.3a)                              | The deduction                                           |
-| turnings_deduced   | Diário on the notebook (II.3a)                         | Ch. II gate                                             |
+| turnings_deduced   | Tide table on the notebook (II.3a)                      | Ch. II gate                                             |
 | knows_withdrawn    | Asking Rui about the Sé (II.3a)                        | The straight question to Vasco (III.3)                  |
 | ch2_ready, ch2_done | met_celeste + tide_known + knows_1955_boy + turnings_deduced + tide card | **End of Ch. II** (in the shop); convent on map |
 | charter_shown, heard_bells | Charter to Tomás, the bells topic (III.1)      | The stone; the order (III.2)                            |
@@ -1147,6 +1157,7 @@ Story state stays as plain flags on F(). The table lists the story flags in the 
 | ze_believes        | Tide card shown to Zé (IV.4)                           | The cabin                                               |
 | ze_saved           | Tongue on tile (IV.5)                                  | Zé's romance, knife and sardine                         |
 | fragment_given     | Fragment of Sanches bronze given to Zé after ze_saved (IV.6) | Nothing gated; adds alan_thu_fragment on Thursday (epilogue) |
+| cabin_water        | The hatch has slammed (IV.5): the step the water has reached, 1 to 4 | The ladder, Zé, the water     |
 | ze_romance         | The cabin (IV.6)                                       | Rosa's dig on the quay                                  |
 | ch4_done           | The quay telephone (IV.6)                              | **End of Ch. IV**                                       |
 | ledger_found       | Sardine on Pessoa (V.1)                                | Message 3                                               |
@@ -1419,5 +1430,5 @@ Where the bible was silent or contradicted itself, the build made these choices.
 14. **The theft counter.** While Lacerda is in the back room, each interaction with a hotspot counts as an action (walking doesn't). After three actions he returns (at once, once the swap is made). If Alan has lifted the tongue without swapping it he says `lacerda_putback`; if he hasn't touched it, `lacerda_another`. Either way everything resets, and the player can ask about the box again.
 15. **Content: Full or Discreet.** Asked once, before the first new game, and changeable from the menu at any time. Discreet goes from each romantic build-up straight to its afterwards and hides those paintings; every joke and every clue stays.
 16. **The gossip.** Everyone who saw Alan with Teixeira or Duarte (Inês, Celeste, Amália, Rui), and later the Sé's bell-ringer and the Carmo's priest about the curator, makes one remark per conversation, in order, each once; Alan denies everything, flustered. Gossip refers to today only; the game is one day.
-17. **Rui's Diário** lies on the papers on Rui's desk, behind where he stands. Alan takes it the moment Rui offers it, reaching past him; a save from before that change can ask for it ("Your Diário, Inspector?").
+17. **Rui's Diário** lies on the papers on Rui's desk: something to look at, no longer an item (25 December). A save that carries it drops it on loading.
 18. **Alan's idle cigarette.** Twenty seconds without input and he lights up; never in a church (the Sé, the Carmo) and never mid-scene.

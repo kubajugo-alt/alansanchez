@@ -1,0 +1,84 @@
+    0.12 s  playMusic bell_motif
+    0.12 s  ambience cistern
+   16.00 s  sfx bell_forward 1
+   16.00 s  sfx water_rise 0.6100000000000001
+   16.02 s  line alan_strike_1
+   19.97 s  line lacerda_ferreira
+   23.40 s  sfx water_rise 0.8
+   26.07 s  sfx water_drain 0.6
+   27.67 s  line lacerda_listening
+   30.71 s  sfx water_rise_2 0.9
+   35.84 s  sfx bell_forward 1
+   35.84 s  sfx water_rise 0.67
+   35.84 s  sfx water_rise_3 0.9
+   37.38 s  line ines_block
+   40.33 s  sfx crash_wave 0.8
+   40.33 s  line lacerda_gladly
+   41.72 s  sfx splash_3 0.9
+   41.86 s  sfx splash 0.6
+   42.70 s  sfx splash 0.35
+   43.31 s  line ines_afloat
+   43.35 s  sfx water_lick 0.3
+   46.96 s  sfx water_lick 0.3
+   50.00 s  line narr_lamp_lost
+   50.46 s  sfx water_lick 0.3
+   53.93 s  sfx water_lick 0.3
+   57.52 s  sfx water_lick 0.3
+   61.02 s  sfx water_lick 0.3
+   64.08 s  sfx bell_forward 1
+   64.08 s  sfx water_rise 0.73
+   64.08 s  sfx water_rise_4 0.9
+   64.68 s  sfx water_lick 0.3
+   65.55 s  sfx water_seep 0.9
+   65.55 s  line lacerda_take
+   68.83 s  sfx water_lick 0.3
+   72.39 s  sfx water_lick 0.3
+   72.92 s  sfx bell_forward 1
+   72.93 s  line alan_ringback
+   75.90 s  sfx water_lick 0.3
+   79.55 s  sfx water_lick 0.3
+   79.61 s  sfx bell_drawn_in
+   81.17 s  line narr_ring
+   83.10 s  sfx water_lick 0.3
+   86.71 s  sfx water_lick 0.3
+   88.25 s  sfx fog_lift
+   90.38 s  sfx water_lick 0.3
+   91.79 s  line lacerda_come
+   93.88 s  sfx water_lick 0.3
+   94.49 s  line narr_renounce
+   97.40 s  sfx water_lick 0.3
+  100.88 s  sfx water_lick 0.3
+  102.56 s  line alan_let_go
+  103.07 s  sfx water_rise 0.9
+  104.36 s  sfx water_lick 0.3
+  105.78 s  sfx splash_3 0.9
+  105.81 s  line narr_end_1
+  108.10 s  sfx water_lick 0.3
+  109.29 s  sfx splash 0.6
+  111.90 s  sfx water_lick 0.3
+  115.41 s  sfx water_lick 0.3
+  115.90 s  line narr_no_floor
+  119.05 s  sfx water_lick 0.3
+  122.77 s  sfx water_lick 0.3
+  126.25 s  sfx water_lick 0.3
+  126.99 s  line narr_turned_away
+  129.86 s  sfx water_lick 0.3
+  133.41 s  sfx water_lick 0.3
+  136.96 s  sfx water_lick 0.3
+  140.46 s  sfx water_lick 0.3
+  140.80 s  sfx water_drain 0.9
+  144.15 s  sfx water_lick 0.3
+  145.20 s  ambience None
+  145.20 s  cue silence {"sticky":true,"xf":1.2}
+  145.20 s  line narr_silence
+  147.68 s  sfx water_lick 0.3
+  151.11 s  sfx water_lick 0.3
+  151.13 s  line narr_still
+  151.40 s  cue {"id":"main_theme","fadeIn":6} {"sticky":true}
+  166.27 s  sfx splash 0.6
+  167.89 s  sfx water_drain 0.3
+  172.37 s  line ines_end
+  177.71 s  line alan_end
+  180.91 s  line gag_ines_2
+  186.24 s  line gag_alan_ines_2
+  194.01 s  line narr_tr5_1

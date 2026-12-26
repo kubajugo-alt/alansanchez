@@ -33,7 +33,7 @@
     },
     npcs: [
       { id: 'tomas', ch: 'tomas_night', x: 430, y: 600, dir: 'w', set: () => F().confessed ? 'pray' : null, name: 'Father Tomás', look: 'narr_look_tomas_night', talk: () => S.tomasConfession(), when: () => !F().won,
-        items: { any: 'alan_fail_07' } },
+        items: { tongue: 'tomas_item_tongue', any: 'alan_fail_07' } },
       // (Rui is outside, in the square, by his car: js/story/outside.js)
     ],
     hotspots: [
@@ -45,17 +45,20 @@
           if (F().vasco_thursday && !F().descent_thought) { F().descent_thought = true; await G.say('narr_descent', { offscreen: true }); }
           await joke('alan_descend'); sfx('stairs'); await G.goRoom('pass_stair', 'convent_night'); // the passages (js/story/passages.js), and through them the cistern
         } },
-      { name: 'Way out', rect: [0, 590, 60, 126], at: [30, 672], exit: 'map', entry: 'convent' },
+      { name: 'Way out', rect: [0, 590, 60, 126], at: [30, 672], exit: 'carmo_out', entry: 'convent_night' },
     ],
     async enter() {
       G.setClock('00:10');
-      if (!F().night_entered) { F().night_entered = true; await say('narr_look_convent_night'); await say('tomas_night_hello'); }
+      if (!F().night_entered) { F().night_entered = true; await say('narr_look_convent_night'); await S.tomasGrate(); }
     },
   };
   S.moonLevel = t => 1 - 0.75 * S.nightClouds.alphaAt(800 + FX.cloudOffset(S.nightClouds, t, 7), 188);
+  // his first words: who went down, and with whom (a save from inside the nave before these lines hears them when he talks)
+  S.tomasGrate = async () => { if (F().grate_told) return; F().grate_told = true; await say('tomas_grate_1', 'tomas_grate_2', 'alan_grate_ines', 'tomas_grate_3'); };
   S.tomasConfession = async function () {
     if (F().confessed) return say(G.has('lantern') || F().bell_lit ? 'tomas_pray' : 'tomas_lantern');
-    await say('alan_ask_midnight');
+    await S.tomasGrate();
+    await say('tomas_grate_4', 'tomas_grate_5', 'alan_ask_midnight', 'tomas_night_hello'); // he couldn't follow them down, and why: 1955
     const kneel = window.Engine.ensure && !window.FAST && window.SPRITES.tomas_kneel ? window.Engine.ensure(['spr:tomas_kneel']) : null; // (ready for the moment he kneels)
     G.cutscene = true;
     try {
@@ -64,7 +67,7 @@
       await S.still('still_1955_b', 'cistern', () => say('tomas_ran'), { sepia: true, grain: true, zoom: [1.06, 1.0], keep: true, cross: true });
       await S.still('still_1955_c', 'convent_night', () => say('tomas_count', 'tomas_1955_water'), { sepia: true, grain: true, zoom: [1.0, 1.1], cross: true });
     } finally { G.cutscene = false; }
-    await say('alan_thanks', 'tomas_lantern', 'gag_tomas', 'gag_alan_tomas');
+    await say('alan_thanks', 'tomas_lantern', 'tomas_hurry', 'gag_tomas', 'gag_alan_tomas');
     await kneel;
     F().confessed = true; F().has_lantern = true; give('lantern');
     // the lantern is Alan's now: Tomás's hand is left open and empty, then he goes down on his knees to pray
@@ -80,7 +83,9 @@
   // for the hand: each correct strike lets him gain a stage, dawdling or a wrong strike too, and if he
   // reaches the platform before the fourth note, the water has Alan. Six marks of water, as before.
   const ORDER = ['sanches', 'coutinho', 'bastos', 'ferreira'];
-  const MARKS = { ferreira: [585, 232], coutinho: [692, 226], sanches: [604, 316], bastos: [706, 322] };
+  // the four founders' letters on the bronze: their middles, and where each one's glow (art/layers/mark_<id>.webp, four times the size) lies
+  const MARKS = { ferreira: [608, 217], coutinho: [699, 217], sanches: [600, 273], bastos: [703, 270] };
+  const LETTERS = { ferreira: [595, 198.5], coutinho: [682.75, 196.75], sanches: [585.25, 251], bastos: [685, 247] };
   const PLATFORM = [690, 420], CAUSEWAY_END = [600, 428]; // on the platform's front band; the walkway's top, where it meets it
   ROOMS.cistern = {
     quiet: true, // the sound between rooms (engine/rooms.js passSound)
@@ -95,13 +100,18 @@
       { x: 102, y: 205, rgb: '255,150,60', kind: 'torch', seed: 2, glow: 150, ga: 0.35, power: 0.75, reach: 1150, rim: 0.7, floor: [100, 560], height: 420 },
       { x: 1215, y: 250, rgb: '255,150,60', kind: 'torch', seed: 4, glow: 120, ga: 0.3, power: 0.6, reach: 950, rim: 0.7, floor: [1215, 560], height: 380 },
       { x: 650, y: 470, rgb: '110,255,170', kind: 'pulse', seed: 2, power: 0.22, reach: 700, rim: 0.5, shadow: false },
-      { actor: 'ines', off: [0, -0.85], offs: { ines_lantern: [-0.01, -0.88], ines_lantern_talk: [-0.01, -0.84], ines_lwalk1: [0.15, -0.75], ines_lwalk2: [0.15, -0.75], ines_block: [0.14, -1.04], ines_float: [0.12, -0.53] }, rgb: '255,195,120', kind: 'flame', seed: 8, glow: 90, ga: 0.4, power: 0.6, reach: 700, rim: 0.8, height: 120, when: () => F().bell_lit && !F().won },
+      { actor: 'ines', off: [0, -0.85], offs: { ines_lantern: [-0.01, -0.88], ines_lantern_talk: [-0.01, -0.84], ines_lwalk1: [0.15, -0.75], ines_lwalk2: [0.15, -0.75], ines_block: [0.14, -1.04] }, rgb: '255,195,120', kind: 'flame', seed: 8, glow: 90, ga: 0.4, power: 0.6, reach: 700, rim: 0.8, height: 120, when: () => F().bell_lit && !F().lamp_lost && !F().won },
+      // the lantern out of her hand, still burning till the water has it; then the four marks' own light on the bronze and the platform
+      { get x() { return flying ? flying.x : 0; }, get y() { return flying ? flying.y : 0; }, rgb: '255,195,120', kind: 'flame', seed: 8, glow: 70, ga: 0.4, power: 0.6, reach: 700, rim: 0.8, height: 120, when: () => !!flying && !flying.out },
+      { x: 652, y: 270, rgb: '130,255,200', kind: 'pulse', seed: 6, power: 0.45, reach: 620, rim: 0.8, floor: [652, 430], height: 160, shadow: false, level: () => ownLight(), when: () => !!F().lamp_lost && !F().won },
       { actor: 'alan', off: [0.152, -0.44], offs: { alan_lantern: [0.152, -0.44], alan_lwalk1: [0.15, -0.391], alan_lwalk2: [0.181, -0.42] }, rgb: '255,190,110', kind: 'flame', seed: 11, glow: 60, ga: 0.3, power: 0.4, reach: 450, rim: 0.6, height: 160, when: () => F().has_lantern && !F().bell_lit },
     ],
     entries: { default: [140, 640, 'e'], convent: [140, 640, 'e'] },
     layers: [
       { img: 'cistern_plate', x: 0, y: 0, full: true },
-      { img: 'cistern_bell', x: 524, y: 0, k: 0.5, pivot: [652, 0], swing: t => 0.4 * Math.sin(t * 0.6) + S.bellShudder(t) },
+      { img: 'cistern_bell', x: 524, y: 0, k: 0.25, pivot: [652, 0], swing: t => 0.4 * Math.sin(t * 0.6) + S.bellShudder(t), over: (g, t) => S.drawMarks(g, t) },
+      // (only to have the letters' glows loaded with the room: S.drawMarks lays them on the bell, so they swing with it)
+      ...Object.keys(LETTERS).map(id => ({ img: 'mark_' + id, x: 0, y: 0, when: () => false })),
     ],
     animBack(g, t) {
       S.filmLoad(); S.seaLoad('flood');
@@ -119,39 +129,42 @@
       FX.embers(g, t, 104, 175, 7); FX.embers(g, t + 3, 1216, 225, 6);
       if (F().sinkAt) FX.drips(g, t, [[F().sinkAt[0], F().sinkAt[1], F().sinkAt[1] - 1, 1.2]], '170,255,210', dropRing());
       if (S.seaFrame && S.film('arm')) S.drawFlood(g, t);
-      S.drawMarks(g, t);
+      S.drawPuddle(g, t);
+      S.drawTideMarks(g, t);
       S.drawBellHit(g, t);
       if (F().ringing) for (let i = 0; i < 3; i++) { // the fourth note drawn back in: rings close on the bell, brighter as they reach it
         const r = 480 - ((t * 220) + i * 160) % 480;
         if (swell()) S.swell.air(652, 300, r * 1.25, 0.9 * (1 - r / 480) * Math.min(1, r / 90)); else softRing(g, 652, 260, r, r * 0.45, '150,255,210', 0.12 * (1 - r / 480), 3);
       }
       if (S.swell) S.swell.draw(g, t, m => { S.seaCover(m, 'cistern'); offStone(m); if (fc && F().water > 0 && !F().won && S.seaOnFlood) m.drawImage(fc, 0, 480, 1280, 240, 0, 480, 1280, 240); });
+      S.drawSplashes(g, t, true);
       S.idleHint(t); S.raceTick(t); S.floatTick(t);
     },
-    animFg(g, t) { S.drawMarkLabels(g); if (S.seaFrame && S.film('arm')) S.drawWading(g, t); else S.drawFlood(g, t); S.drawVortex(g, t); S.drawLiving(g, t); S.drawSplashes(g, t); if (F().won) { g.fillStyle = 'rgba(255,200,140,0.08)'; g.fillRect(0, 0, 1280, 720); } },
+    animFg(g, t) { if (S.seaFrame && S.film('arm')) S.drawWading(g, t); else S.drawFlood(g, t); S.drawVortex(g, t); drawLamp(g); S.drawWet(g, t); S.drawLiving(g, t); S.drawSplashes(g, t); if (F().won) { g.fillStyle = 'rgba(255,200,140,0.08)'; g.fillRect(0, 0, 1280, 720); } },
     npcs: [
       { id: 'lacerda', ch: 'lacerda_robe', x: 845, y: 572, dir: 'w', fixedDir: true, name: 'Lacerda', when: () => !F().won,
         look: 'narr_look_lacerda_robe', talk: () => say('lacerda_patient'), // ("You killed him." was said once, on the way in)
         take: () => S.cisternDeath(),
         items: { ledger: () => S.giveLedger(), tongue: () => S.cisternDeath(), knife: () => S.cisternDeath(), any: 'alan_fail_lacerda_item' } },
-      { id: 'ines', x: 1078, y: 640, dir: 'w', fixedDir: true, set: () => F().bell_lit ? 'lantern' : F().ines_free ? null : 'tied', name: 'Inês',
-        look: () => say(F().ines_free ? 'narr_look_ines' : 'narr_look_ines_tied'), talk: () => say(S.cisternHint()),
-        items: { knife: () => S.cutRopes(), lantern: () => S.giveLantern(), any: 'alan_fail_ines_item' } },
+      { id: 'ines', x: 1078, y: 640, dir: 'w', fixedDir: true, set: () => F().bell_lit ? 'lantern' : F().ines_free ? 'freed' : 'tied', name: 'Inês',
+        look: () => say(F().ines_wet ? 'narr_look_ines_free' : F().ines_free ? 'narr_look_ines_loose' : 'narr_look_ines_tied'), talk: () => say(S.cisternHint()),
+        items: { knife: () => S.cutRopes(), lantern: () => S.giveLantern(), any: 'alan_fail_07' } },
     ],
     hotspots: [
       { name: 'Waterline marks', rect: [990, 280, 160, 300], look: 'narr_look_marks' },
       { name: 'Walkway', rect: [210, 410, 560, 150], look: 'narr_look_walkway' },
-      { name: 'The Drowned Bell', rect: [533, 60, 236, 330], reach: false, look: () => say(F().bell_lit ? 'narr_bell_lit' : 'narr_look_bell'),
+      { name: 'The Drowned Bell', rect: [533, 60, 236, 330], reach: false, look: 'narr_look_bell',
         use: () => say(!F().bell_lit ? 'alan_too_dark' : !F().blood ? 'alan_need_blood' : 'ines_hint_lastfirst'),
         items: { tongue: () => S.strike(null), any: 'alan_fail_09' } },
       ...Object.keys(MARKS).map(id => ({ name: () => `${id[0].toUpperCase() + id.slice(1)} mark`, rect: [MARKS[id][0] - 26, MARKS[id][1] - 22, 52, 44], reach: false,
-        when: () => F().bell_lit, look: 'narr_bell_lit', items: { tongue: () => S.strike(id), any: 'alan_fail_09' } })),
+        when: () => F().bell_lit, look: () => S.markHint(), use: () => F().strikes && G.has('tongue') ? S.strike(id) : S.markHint(), items: { tongue: () => S.strike(id), any: 'alan_fail_09' } })),
       { name: 'Black water', rect: [160, 395, 850, 150], look: 'narr_look_cistern' },
     ],
     self: { items: { knife: () => S.cutPalm(), any: 'alan_fail_06' } },
     async enter() {
       // the finale's own frames, loaded now rather than when first needed (the surge, the throw, afloat, the grab)
       G.ensure(FINALE_FRAMES);
+      if (!F().won) S.riteClock();
       if (F().finaleIntro) return;
       F().finaleIntro = true; F().water = 0; F().strikes = 0;
       Sound.cue('lacerda_theme'); // Lacerda, with Inês tied up behind him
@@ -227,7 +240,27 @@
     }
     g.restore();
   };
-  S.drawMarks = function (g, t) {
+  // the lantern once it has left Inês's hand: over the walkway and into the water on the left, with a splash of its own, and out
+  // (F().lamp_lost). From then on the marks shine by themselves (ownLight: 0 the lantern's light on them, 1 their own)
+  let flying = null, drowned = -1e9;
+  const ownLight = () => F().lamp_lost ? Math.min(1, Math.max(0, (performance.now() - drowned - 500) / 1400)) : 0;
+  const LAMP = new Image(); LAMP.src = 'art/layers/ines_lamp.webp';
+  const LAMP_IN = [212, 462]; // where it goes under: farther out than she does
+  const throwLamp = async (x0, y0) => {
+    const L = flying = { x: x0, y: y0, rot: 0, out: false }, [x1, y1] = LAMP_IN;
+    await tween(window.FAST ? 40 : 800, k => { L.x = x0 + (x1 - x0) * k; L.y = y0 + (y1 - y0) * k * k - Math.sin(k * Math.PI) * 95; L.rot = -2.6 * k; });
+    L.out = true; F().lamp_lost = true; drowned = performance.now(); S.splashAt(x1, y1, false, true);
+    await tween(window.FAST ? 10 : 500, k => { L.sink = k; }); // under, its glass dark
+    flying = null;
+  };
+  const drawLamp = g => {
+    const L = flying; if (!L || !LAMP.complete || !LAMP.naturalWidth) return;
+    const h = 38, w = h * LAMP.naturalWidth / LAMP.naturalHeight;
+    g.save(); if (L.out) { g.beginPath(); g.rect(0, 0, 1280, LAMP_IN[1] + 2); g.clip(); g.filter = 'brightness(0.35)'; }
+    g.translate(L.x, L.y + (L.sink || 0) * 40); g.rotate(L.rot); g.drawImage(LAMP, -w / 2, -h / 2, w, h); g.restore();
+    if (!L.out) FX.glow(g, L.x, L.y, 60, '255,195,120', 0.45);
+  };
+  S.drawTideMarks = function (g, t) {
     // six painted marks on the pillar; the ones under water glow
     // chiselled tide marks wrapping round the pillar, numbered in Roman; the
     // ones under water glow
@@ -249,22 +282,33 @@
       g.fillStyle = on ? 'rgba(200,255,225,0.95)' : 'rgba(18,12,6,0.8)'; g.fillText(NUM[k - 1], 1023, y + 4);
     }
     g.textAlign = 'left';
-    if (!F().bell_lit || F().won) return;
-    // the four foundry marks in the carved waves, catching the lantern light
-    for (const id of Object.keys(MARKS)) {
-      const [x, y] = MARKS[id], done = (F().struck || []).includes(id);
-      FX.glow(g, x, y, 34, done ? '140,255,200' : '255,210,130', 0.32 + 0.1 * Math.sin(t * 3 + x));
-    }
   };
-  // their names, drawn over the figures (animFg) so Alan and Lacerda never hide them
-  S.drawMarkLabels = function (g) {
-    if (!F().bell_lit || F().won) return;
-    g.font = "700 12px 'Cinzel', serif"; g.textAlign = 'center';
-    for (const id of Object.keys(MARKS)) {
-      const [x, y] = MARKS[id], done = (F().struck || []).includes(id);
-      g.fillStyle = done ? 'rgba(200,255,225,0.95)' : 'rgba(255,235,190,0.92)'; g.fillText(id.toUpperCase(), x, y + 4);
-    }
-    g.textAlign = 'left';
+  // the founders' four letters: nothing on the bronze until Inês brings the lantern near, then each comes up in the light, one
+  // after the other, amber; with the lantern drowned they shine by themselves, sea-blue; one that has been struck stays green.
+  // (Drawn with the bell, so they swing with it.) The glows are painted; a colour of their own is laid on once and kept.
+  const TINT = { own: '120,225,255', done: '120,255,180' }, tinted = {};
+  const letter = (id, tint) => {
+    const im = window.Engine.IMG['lay:mark_' + id]; if (!im || !tint) return im;
+    const k = id + tint; if (tinted[k] && tinted[k].of === im) return tinted[k];
+    const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.of = im;
+    const m = c.getContext('2d'); m.drawImage(im, 0, 0); m.globalCompositeOperation = 'source-atop'; m.fillStyle = `rgba(${TINT[tint]},0.8)`; m.fillRect(0, 0, c.width, c.height);
+    return tinted[k] = c;
+  };
+  let litAt = null;
+  S.drawMarks = function (g, t) {
+    if (!F().bell_lit || F().won) { litAt = null; return; }
+    if (litAt === null) litAt = t;
+    const own = ownLight();
+    Object.keys(MARKS).forEach((id, i) => {
+      const [x, y] = MARKS[id], [lx, ly] = LETTERS[id], done = (F().struck || []).includes(id), up = window.FAST ? 1 : Math.min(1, Math.max(0, (t - litAt - i * 0.45) / 1.1));
+      const lay = (tint, a) => {
+        const im = letter(id, tint); if (!im || a <= 0) return;
+        FX.glow(g, x, y, 40, tint ? TINT[tint] : '255,190,100', 0.3 * a);
+        g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = Math.min(1, a); g.drawImage(im, lx, ly, im.width / 4, im.height / 4); g.restore();
+      };
+      const a = up * (0.88 + 0.12 * Math.sin(t * 2.6 + x)); // (breathing, each in its own time)
+      if (done) lay('done', a); else { lay(null, a * (1 - own)); lay('own', a * own); }
+    });
   };
   // the black water closing over Lacerda: a churning pool at his feet, foam, bubbles
   let vortex = null;
@@ -477,16 +521,18 @@
   };
   // a splash where something hits the water: a ring and a burst of drops
   const splashes = [];
-  S.splashAt = (x, y, big) => { splashes.push({ x, y, t0: performance.now() / 1000, big: big ? 1.6 : 1 }); sfx(big ? 'splash_3' : 'splash', big ? 0.9 : 0.6); };
-  S.drawSplashes = function (g, t) {
+  S.splashAt = (x, y, big, left) => { splashes.push({ x, y, t0: performance.now() / 1000, big: big ? 1.6 : 1, left }); // (left: on the left of the walkway: behind whoever stands on it, and not over its stone)
+    sfx(big ? 'splash_3' : 'splash', big ? 0.9 : 0.6); };
+  S.drawSplashes = function (g, t, left) {
     const now = performance.now() / 1000;
+    if (left) { if (!splashes.some(q => q.left)) return; g.save(); g.beginPath(); [[0, 0], [1280, 0], [1280, 405], [553, 407], [545, 421], [194, 532], [186, 560], [0, 560]].forEach((q, i) => i ? g.lineTo(...q) : g.moveTo(...q)); g.clip(); }
     // Inês afloat: the water round her waist, rings spreading from her
-    if (F().ines_afloat && !F().won) { const i = G.npc('ines'); if (i) {
-      g.fillStyle = 'rgba(10,46,36,0.55)'; g.beginPath(); g.ellipse(i.x, i.y, 42, 8, 0, 0, 7); g.fill();
+    if (!left && F().ines_afloat && !F().won) { const i = G.npc('ines'); if (i) {
+      g.fillStyle = 'rgba(10,46,36,0.55)'; g.beginPath(); g.ellipse(i.x, i.y, 60, 9, 0, 0, 7); g.fill();
       for (let r = 0; r < 3; r++) { const k = ((t * 0.6 + r / 3) % 1); if (swell()) { S.swell.ring(i.x, i.y, 26 + k * 130, 0.8 * (1 - k), 22); continue; } ripple(g, i.x, i.y, 30 + k * 90, (30 + k * 90) * 0.2, '180,255,220', 0.4 * (1 - k), t); }
     } }
     for (let i = splashes.length - 1; i >= 0; i--) {
-      const S2 = splashes[i], a = now - S2.t0;
+      const S2 = splashes[i], a = now - S2.t0; if (!S2.left !== !left) continue;
       if (filmsReady()) {
         if (swell()) for (let r = 0; r < 2; r++) { const k = (a - r * 0.35) / 2.4; if (k > 0 && k < 1) S.swell.ring(S2.x, S2.y, 14 + k * 330 * S2.big, (1 - k) * Math.min(1, k * 14), 26 + 6 * S2.big); }
         const n = S.filmLength('splash') - 1, f = 1 + a * 17; if (f > n) { splashes.splice(i, 1); continue; }
@@ -497,6 +543,7 @@
       const r2 = FX.rng(Math.floor(S2.t0 * 10));
       for (let d = 0; d < 26 * S2.big; d++) { const vx = (r2() - 0.5) * 260 * S2.big, vy = -(160 + r2() * 260) * S2.big; const x = S2.x + vx * a, y = S2.y + vy * a + 520 * a * a; if (y > S2.y + 4) continue; g.fillStyle = 'rgba(200,255,230,0.75)'; g.beginPath(); g.arc(x, y, 2.2, 0, 7); g.fill(); }
     }
+    if (left) g.restore();
   };
   // the room jolts (the cistern room's shake, which the renderer applies as a shift): S.quake(strength) is a knock
   // that dies away fast, S.rumble(sec) a low slow roll that swells and fades
@@ -599,7 +646,7 @@
   S.cisternHint = () => !F().ines_free ? 'ines_hint_free' : !F().bell_lit ? 'ines_hint_light' : !F().blood ? 'ines_hint_blood' : 'ines_hint_lastfirst';
   const raise = async (n) => {
     F().water = Math.min(6, (F().water || 0) + n); sfx('water_rise', 0.55 + F().water * 0.06, 1.05 - F().water * 0.04);
-    if (F().water >= 6) { await G.wait(window.FAST ? 20 : 600); await S.cisternDeath(true); return true; }
+    if (F().water >= 6) { await G.wait(window.FAST ? 20 : 600); await S.cisternDeath(true, F().struck_wrong ? 'order' : 'slow'); return true; }
     return false;
   };
   // the ledger: Lacerda has no use for it (he wrote the rite Joaquim was hiding from)
@@ -616,7 +663,7 @@
     if (!window.FAST) await G.player.walkTo(1010, 646);
     G.player.dir = 'e'; G.player.pose = 'reach'; sfx('rope_cut'); // close to her, and turned to her
     await G.wait(window.FAST ? 20 : 700); G.player.pose = null;
-    F().ines_free = true; ines.idleIdx = 0; ines.set = null; ines.pose = 'free'; ines.def.fixedDir = false; // (the ropes drop off her as she straightens)
+    F().ines_free = true; ines.idleIdx = 0; ines.set = 'freed'; ines.pose = 'free'; ines.def.fixedDir = false; // (the ropes drop off her as she straightens)
     await say('ines_free', 'alan_cat');
     await say('ines_whisper'); // Bastos's rule: the sea obeys the hand on the bell
     ines.pose = null;
@@ -647,7 +694,19 @@
   S.toPlatform = async function () {
     const p = G.player;
     if (p.y < 470) { p.dir = 'w'; return; } // (already up there: turned to the bell all the same)
-    await p.walkTo(272, 556); await p.walkTo(CAUSEWAY_END[0], CAUSEWAY_END[1]); await p.walkTo(PLATFORM[0], PLATFORM[1]);
+    await p.walkTo(272, 556);
+    // the old man is on the walkway already: he shrinks back to its far edge from the bronze in Alan's hand, and Alan goes by
+    // in front of him, on the near one
+    const lac = G.npc('lacerda'), [cx, cy] = CAUSEWAY_END, by = lac && lac.visible && !S.dead && lac.x > 285 && lac.x < cx - 20 && lac.y < 550;
+    if (by) {
+      const [x0, y0] = [lac.x, lac.y], aside = (from, to) => tween(window.FAST ? 20 : 420, k => { const u = from + (to - from) * k * k * (3 - 2 * k); lac.x = x0 - 12 * u; lac.y = y0 - 13 * u; });
+      if (!lac.pose) { lac.crossFade(0.15); lac.pose = 'terror'; }
+      const gave = aside(0, 1);
+      await p.walkTo(x0 + 10, y0 + 9); await gave; await p.walkTo(cx, cy);
+      if (lac.pose === 'terror') { lac.crossFade(0.2); lac.pose = null; }
+      aside(1, 0);
+    } else await p.walkTo(cx, cy);
+    await p.walkTo(PLATFORM[0], PLATFORM[1]);
     p.dir = 'w';
   };
   // the race: where Lacerda stands on his way to the hand on the bell (0 his step by the water;
@@ -655,10 +714,10 @@
   // past where she stood; 4 at the platform: too late)
   const STAGES = [null, [272, 556], [372, 520], [500, 462], CAUSEWAY_END];
   const RACE_GAP = 25; // seconds he gives Alan between notes before he gains a stage on his own
-  let raceAt = 0;
+  let raceAt = 0, bracing = false;
   // he doesn't walk: he rides a swell of the water along the walkway, robe flying, and the room shakes. The swell is
   // smaller each time (the sea slipping away from him); the last step, onto the platform, is a lunge with no water at all
-  const FINALE_FRAMES = ['robe_walk1', 'robe_pass1', 'robe_command', 'robe_grab', 'robe_surge', 'robe_terror', 'robe_lunge', 'ines_block', 'ines_float', 'alan_pull', 'pair_lacerda_grab', 'alan_ring_ready', 'alan_ring', 'alan_strike']
+  const FINALE_FRAMES = ['robe_walk1', 'robe_pass1', 'robe_command', 'robe_grab', 'robe_surge', 'robe_terror', 'robe_lunge', 'ines_block', 'ines_thrown', 'ines_wet_float', 'ines_wet_climb', 'ines_wet', 'ines_wet_talk', 'alan_pull', 'pair_lacerda_grab', 'alan_ring_ready', 'alan_ring', 'alan_strike']
     .concat(Object.keys(window.SPRITES).filter(k => /^lacerda_robe_lu_|^alan_lu_(ring_|lac_tug)/.test(k))).map(k => 'spr:' + k);
   const CREST = [0.42, 0.42, 0.32, 0.22];
   const RISE = ['water_rise_2', 'water_rise_2', 'water_rise_3', 'water_rise_4'];
@@ -709,33 +768,76 @@
   S.lacAdvance = async function (to) {
     const lac = G.npc('lacerda'); if (!lac || S.dead) return;
     F().lac_stage = Math.max(F().lac_stage || 0, to);
-    const [x, y] = STAGES[F().lac_stage];
+    const [x, y] = STAGES[F().lac_stage]; S.riteClock();
     if (F().lac_stage >= 4) await S.lungeTo(lac, x, y); else await S.surgeTo(lac, x, y);
-    if (F().lac_stage >= 4 && F().strikes < 4) return S.cisternDeath(true); // he has the hand
+    if (F().lac_stage >= 4 && F().strikes < 4) return S.cisternDeath(true, 'slow'); // he has the hand
   };
-  // "Gladly.": the water flings Inês off the walkway, away from him, into the pool in front, where she stays afloat
-  // with the lantern up, lit and close to the bell
-  const FLOAT_AT = [540, 500];
+  // "Gladly.": the wave comes up on her right, out of his side of the pool, and flings Inês off the left of the walkway; the
+  // lantern leaves her hand and goes out in the water. She stays afloat there, wet to the hair from now on (the 'wet' set)
+  const FLOAT_AT = [276, 486], SHORE = [212, 522], OUT_AT = [216, 574];
+  const WET_FRAMES = ['ines_thrown', 'ines_wet_float', 'ines_wet_climb', 'ines_wet', 'ines_wet_talk'].map(k => 'spr:' + k);
+  // (the ?scene=finale link starts after it: she is in the water already)
+  S.setAfloat = () => { const i = G.npc('ines'); F().lamp_lost = F().ines_wet = F().ines_afloat = true; i.def.fixedDir = false; i.dir = 'e'; i.set = 'wet'; i.pose = 'float'; [i.x, i.y] = FLOAT_AT; };
   S.throwInes = async function () {
     const ines = G.npc('ines'); if (!ines) return;
-    await G.ensure(['spr:ines_block', 'spr:ines_float']);
-    ines.def.fixedDir = false; ines.pose = 'block';
+    await G.ensure(['spr:ines_block'].concat(WET_FRAMES));
+    ines.def.fixedDir = false; ines.dir = 'e'; ines.set = null; ines.crossFade(0.08); ines.pose = 'thrown';
     const x0 = ines.x, y0 = ines.y, [x1, y1] = FLOAT_AT;
+    const lamp = throwLamp(x0 + 30, y0 - 225); // from her raised hand
     // a short arc, falling faster than it rose, turning over as she goes
-    await tween(window.FAST ? 40 : 700, k => { ines.x = x0 + (x1 - x0) * k; ines.y = y0 + (y1 - y0) * k * k - Math.sin(k * Math.PI) * 65; ines.rot = 0.44 * k; });
-    ines.rot = 0;
-    S.splashAt(x1, y1, true); S.quake(0.6);
-    F().ines_afloat = true; ines.pose = window.SPRITES.ines_float ? 'float' : null; ines.dir = 'e';
+    await tween(window.FAST ? 40 : 700, k => { ines.x = x0 + (x1 - x0) * k; ines.y = y0 + (y1 - y0) * k * k - Math.sin(k * Math.PI) * 60; ines.rot = -0.5 * k; });
+    ines.rot = 0; ines.sink = 1; ines.x = x1; ines.y = y1; // under for a moment, and up again
+    S.splashAt(x1, y1, true, true); S.quake(0.6);
+    ines.set = 'wet'; ines.pose = 'float'; ines.crossFade(0.01); F().ines_wet = true;
+    await lamp; await G.wait(window.FAST ? 10 : 250);
+    sfx('splash', 0.35);
+    await tween(window.FAST ? 20 : 600, k => { ines.sink = (1 - k) ** 2; });
+    ines.sink = 0; F().ines_afloat = true;
   };
-  let lapAt = 0;
+  // the water still on her: drops off her hair and sleeves, and a small pool where she stands
+  let puddle = null;
+  S.drawPuddle = function (g, t) { // (under her, spreading as she drips)
+    const a = F().ines_wet && G.npc('ines'); if (!a || !a.visible || a.y < 560 || a.sink > 0) { puddle = null; return; }
+    if (puddle === null) puddle = t;
+    const k = Math.min(1, (t - puddle) / 9), rx = 26 + 40 * k, ry = 5 + 7 * k;
+    g.save(); g.beginPath(); g.ellipse(a.x + 4, a.y + 1, rx, ry, 0, 0, 7); g.ellipse(a.x + rx * 0.7, a.y + ry * 0.6, rx * 0.5, ry * 0.5, 0, 0, 7); g.fillStyle = 'rgba(8,16,18,0.5)'; g.fill();
+    g.strokeStyle = 'rgba(200,225,220,0.16)'; g.lineWidth = 1; g.beginPath(); g.ellipse(a.x + 4, a.y + 1, rx * 0.86, ry * 0.8, 0, 0.3, 2.6); g.stroke(); g.restore();
+  };
+  S.drawWet = function (g, t) {
+    const a = F().ines_wet && G.npc('ines'); if (!a || !a.visible || a.sink > 0.5) return;
+    const h = a.pose === 'float' ? 118 : a.pose === 'climb' ? 130 : 262, floor = a.y - 1, r = FX.rng(77);
+    for (let i = 0; i < 9; i++) {
+      const per = 1.1 + r() * 1.7, ox = (r() - 0.5) * 62, top = 0.35 + r() * 0.42, q = ((t + r() * 9) % per) / per, y0 = floor - h * top, y = y0 + 420 * (q * per) ** 2;
+      if (y >= floor) continue;
+      g.fillStyle = 'rgba(190,235,240,0.5)'; g.beginPath(); g.ellipse(a.x + ox, y, 0.9, 2.2, 0, 0, 7); g.fill();
+    }
+  };
+  let lapAt = 0, lapIn = 3;
   S.floatTick = function (t) {
     const ines = G.npc('ines'); if (!ines || !F().ines_afloat || F().won) return;
     ines.x = FLOAT_AT[0]; ines.y = FLOAT_AT[1] + Math.sin(t * 1.6) * 2.5;
-    if (t - lapAt > 3.4) { lapAt = t; sfx('water_lap', 0.25); } // the water lapping round her
+    if (t < lapAt) lapAt = t;
+    if (t - lapAt > lapIn) { lapAt = t; lapIn = 2.5 + Math.random() * 3.5; if ((F().struck || []).length < 4) sfx('water_lick', 0.3); } // the water lapping round her
   };
+  const WARN = 6; // seconds before he moves by himself: he raises his hand and the water answers
+  let warned = false, raceT = 0;
+  // his time starts again after each blow and each step he gains; a line said meanwhile only holds it (it used to start it
+  // again, so Inês's own hints kept him where he was)
+  const raceReset = () => { raceAt = null; if (warned) { warned = false; const l = G.npc('lacerda'); if (l && l.pose === 'command') l.pose = null; } };
   S.raceTick = function (t) {
-    if (!F().race || F().won || S.dead || G.isBusy) { raceAt = t; return; }
-    if (t - raceAt > (window.FAST ? 6 : RACE_GAP)) { raceAt = t; G.busy(() => S.lacAdvance((F().lac_stage || 0) + 1)); }
+    // between blows Alan stands braced on the platform, the clapper up at his shoulder (not while he walks or speaks)
+    const p = G.player, up = F().race && !F().won && !S.dead && p.y < 470;
+    if (p.pose === 'ringReady' && bracing && (!up || p.walking || p.talking)) { p.crossFade(0.12); p.pose = null; bracing = false; }
+    else if (up && !p.pose && !p.walking && !p.talking && !p.pairKey && !G.isBusy) { p.dir = 'w'; p.crossFade(0.12); p.pose = 'ringReady'; bracing = true; }
+    const dt = t - raceT; raceT = t;
+    if (!F().race || F().won || S.dead) { raceReset(); return; }
+    if (raceAt === null || raceAt > t) raceAt = t;
+    if (G.isBusy) { raceAt = Math.min(t, raceAt + dt); return; }
+    if (!warned && !window.FAST && t - raceAt > RACE_GAP - WARN) {
+      warned = true; const lac = G.npc('lacerda'); if (lac && !lac.pose) lac.pose = 'command';
+      sfx('water_rise', 0.6, 0.8); S.quake(0.35); const c = document.getElementById('clock'); c.classList.remove('tick'); void c.offsetWidth; c.classList.add('tick');
+    }
+    if (t - raceAt > (window.FAST ? 6 : RACE_GAP)) { raceReset(); G.busy(() => S.lacAdvance((F().lac_stage || 0) + 1)); }
   };
   // Alan's blow with the clapper (the bell here, the tile in Zé's cabin): raised over the shoulder, then down; it returns as
   // it lands. swingDone lets him hold the blow a moment before he straightens up
@@ -746,14 +848,21 @@
     p.pose = 'ring'; await w(700);
     if (P[blow]) { p.crossFade(0.04); p.pose = blow; await w(260); }   // (a blow is quick: no picture over picture)
   };
-  S.swingDone = () => { const p = G.player, k = p.pose; setTimeout(() => { if (p.pose === k) { p.crossFade(0.08); p.pose = null; } }, window.FAST ? 0 : 320); };
+  S.swingDone = () => { const p = G.player, k = p.pose; bracing = false; setTimeout(() => { if (p.pose === k) { p.crossFade(0.08); p.pose = null; } }, window.FAST ? 0 : 320); };
+  // a mark clicked with nothing in hand: what is still missing. (Once he has struck, the clapper stays in his hand: a click on
+  // a mark is the next blow.) The narrator's lines about the marks are heard once each, as the light comes and goes.
+  S.markHint = () => say(!F().blood ? 'alan_need_blood' : 'ines_hint_lastfirst');
+  // the clock over the rite: half past twelve as he comes in, and every step Lacerda gains (after each blow, or by himself when
+  // Alan is slow) takes it on; the turning, 00:35, is the fourth note, or Lacerda's hand on the bell
+  const RITE = ['00:30', '00:31', '00:32', '00:34', '00:35'];
+  S.riteClock = n => G.setClock(RITE[Math.max(0, Math.min(4, n == null ? Math.max(F().strikes || 0, F().lac_stage || 0) : n))]);
   S.strike = async function (id) {
     if (!F().bell_lit) return say('alan_too_dark');
     if (!F().blood) return say('alan_need_blood');
-    if (!id) return say('narr_bell_lit');
+    if (!id) return S.markHint();
     await G.ensure(FINALE_FRAMES); // his commanding poses, before anything needs them
     await S.toPlatform();
-    const p = G.player; await S.swing('strike');
+    const p = G.player; await S.swing('strike'); raceReset();
     const struck = F().struck || (F().struck = []);
     const want = ORDER[struck.length];
     const PITCH = { sanches: 1.18, coutinho: 1.06, bastos: 0.94, ferreira: 0.84 };
@@ -766,7 +875,8 @@
     }
     struck.push(id); F().strikes = (F().strikes || 0) + 1;
     S.bellHit('back'); S.swingDone();
-    if (struck.length === 4) { F().race = false; await say('alan_ringback'); return S.silence(); }
+    if (struck.length === 4) { F().race = false; S.riteClock(4); await say('alan_ringback'); return S.silence(); }
+    S.riteClock();
     if (await raise(1)) return;
     const lac = G.npc('lacerda');
     const wait = ms => G.wait(window.FAST ? 10 : ms);
@@ -789,12 +899,15 @@
       if (ines) { ines.dir = 'w'; ines.pose = 'block'; } // the lantern high, her arm across the walkway
       await say('ines_block');
       if (lac) lac.pose = 'command';
-      const thrown = S.living('throw', { x: ines ? ines.x + 70 : 530, y: ines ? ines.y : 482 }); // a wave out of the water at her side
+      const thrown = S.living('throw', { x: ines ? ines.x + 80 : 540, y: ines ? ines.y : 482 }); // a wave out of the water on her right
       sfx('crash_wave', 0.8);
       const line = say('lacerda_gladly');
-      await wait(550); // she goes as the wave peaks
-      await S.throwInes(); // into the pool: she keeps the lantern up, and the marks stay lit
+      await wait(300); if (ines) ines.dir = 'e'; // she turns to it as it comes up
+      await wait(250); // and goes as it peaks
+      await S.throwInes(); // off the left of the walkway, the lantern gone
       await line; await thrown;
+      p.dir = 'w';
+      await say('ines_afloat', 'narr_lamp_lost'); // the marks go on by themselves
       if (lac) lac.pose = null;
     } else if (struck.length === 3) {
       await S.lacAdvance(3);
@@ -806,20 +919,22 @@
       if (lac) lac.pose = null;
     }
   };
-  S.cisternDeath = async function (step5) {
+  S.cisternDeath = async function (step5, why) { // (why: what the narrator advises, the order or the time; else, not to go at him)
     S.dead = true;
     F()._flooded = !!step5;
     await G.busy(async () => {
       const lac = G.npc('lacerda');
       if (lac && G.player.pairKey !== 'pair_lacerda_grab') { lac.set = null; lac.def.fixedDir = false; lac.dir = G.player.x < lac.x ? 'w' : 'e'; lac.pose = 'lunge'; }
+      const told = why === 'order' ? 'narr_death_order' : why === 'slow' ? 'narr_death_slow' : 'narr_death';
       Sound.cue('bell_motif'); // game over
       await say('lacerda_death');
       sfx('splash');
       await G.fade(true);
-      document.querySelector('#death .msg').textContent = LINES.narr_death[1];
+      G.setClock(null); // (no clock over the black)
+      document.querySelector('#death .msg').textContent = LINES[told][1];
       F()._deathStep5 = !!step5 && F().blood;
       G.showModal('death', true);
-      Sound.playVoice('narr_death');
+      Sound.playVoice(told);
     });
   };
   S.retryCistern = async function () {
@@ -842,8 +957,8 @@
       const ines = G.npc('ines');
       if (ines) { ines.x = LAMP_SPOT[0]; ines.y = LAMP_SPOT[1]; ines.dir = 'e'; ines.def.fixedDir = false; }
     }
-    F().water = 0; F().strikes = 0; F().struck = []; F().race = false; F().lac_stage = 0; F().ines_afloat = false;
-    { const lac = G.npc('lacerda'); S.tugOff(lac); if (lac) { lac.set = null; lac.pose = null; } const i = G.npc('ines'); if (i) i.rot = 0; G.player.pose = null; }
+    F().water = 0; F().strikes = 0; F().struck = []; F().race = false; F().lac_stage = 0; S.riteClock(0); bracing = false; F().ines_afloat = F().ines_wet = F().lamp_lost = false; flying = null;
+    { const lac = G.npc('lacerda'); S.tugOff(lac); if (lac) { lac.set = null; lac.pose = null; } const i = G.npc('ines'); if (i) { i.rot = 0; i.sink = 0; i.pose = null; if (F().bell_lit) i.set = 'lantern'; } G.player.pose = null; }
     await G.fade(false);
   };
   document.getElementById('btn-retry').onclick = () => S.retryCistern();
@@ -867,8 +982,8 @@
     await wait(Math.max(800, DRAWN * 1000 + 1000 - (performance.now() - t0)));
     await say('lacerda_come'); // the water doesn't answer him any more
     await G.say('narr_renounce', { offscreen: true });
-    // the water comes up out of the pool on his own side, in front of the walkway's end, and pulls him in backwards
-    const POOL = [585, 470];
+    // the water comes up out of the pool on the right of the walkway (Inês is on the left of it) and pulls him in
+    const POOL = [668, 482];
     const letGo = say('alan_let_go'); // he doesn't
     await wait(500);
     const drag = S.living('drag', { x: POOL[0], y: POOL[1], actor: lac, dur: 3.2 }); const dragAt = performance.now();
@@ -876,7 +991,7 @@
     await letGo;
     await wait(Math.max(0, 1100 - (performance.now() - dragAt))); // the arms at their height
     S.tugOff(lac); lac.pose = 'terror'; p.pose = null; lac.def.fixedDir = false;
-    { const x0 = lac.x, y0 = lac.y, x1 = x0 - 20, y1 = y0 + 46; // backwards and down, off the stone
+    { const x0 = lac.x, y0 = lac.y, [x1, y1] = [POOL[0] - 8, POOL[1] + 4]; // off the stone and down, on the right
       await tween(fast ? 40 : 650, k => { const e = k * k * k; lac.x = x0 + (x1 - x0) * e; lac.y = y0 + (y1 - y0) * e; }); }
     S.splashAt(lac.x, lac.y, true); S.quake(1);
     p.dir = lac.x < p.x ? 'w' : 'e';
@@ -904,15 +1019,21 @@
     await say('narr_silence');
     F().won = true;
     await say('narr_still');
-    ines.set = 'lantern'; ines.def.fixedDir = false; // (she keeps the lantern to the end of the scene)
-    if (F().ines_afloat) { // she swims to the floor's edge, lantern up, and hauls herself out
-      F().ines_afloat = false; const x0 = ines.x, y0 = ines.y, [x1, y1] = [500, 552];
-      await tween(window.FAST ? 20 : 2000, k => { const e = k * k * (3 - 2 * k); ines.x = x0 + (x1 - x0) * e; ines.y = y0 + (y1 - y0) * e + Math.sin(k * 9) * 2; });
-      S.splashAt(ines.x, ines.y); ines.pose = null; ines.y = 572;
+    ines.def.fixedDir = false;
+    if (F().ines_afloat) { // she swims to the floor's edge on the left, gets her arms and a knee over it, and stands up, streaming
+      F().ines_afloat = false; const x0 = ines.x, y0 = ines.y, [x1, y1] = SHORE;
+      await tween(fast ? 20 : 1900, k => { const e = k * k * (3 - 2 * k); ines.x = x0 + (x1 - x0) * e; ines.y = y0 + (y1 - y0) * e + Math.sin(k * 9) * 2; });
+      // down for a breath, then up behind the edge of the stone (clipY cuts her there) and over it on hands and knee
+      await tween(fast ? 10 : 260, k => { ines.sink = 0.3 * k * k; });
+      S.splashAt(ines.x, ines.y, false, true);
+      ines.crossFade(0.01); ines.pose = 'climb'; [ines.x, ines.y] = OUT_AT; ines.y -= 12; ines.clipY = 533; ines.sink = 0.6;
+      await tween(fast ? 20 : 620, k => { ines.sink = 0.6 * (1 - k * k * (3 - 2 * k)) + 0.001; });
+      ines.sink = 0; ines.clipY = null;
+      await wait(1000); ines.crossFade(0.25); ines.y = OUT_AT[1]; ines.pose = null; sfx('water_drain', 0.3);
     }
     if (p.y < 470) await p.walkTo(CAUSEWAY_END[0], CAUSEWAY_END[1]);
-    await p.walkTo(272, 556); await p.walkTo(420, 640);
-    await ines.walkTo(p.x + 140, p.y + 4); ines.dir = 'w'; p.dir = 'e';
+    await p.walkTo(344, 538); await p.walkTo(346, 578); // to her, where she stands dripping
+    ines.dir = 'e'; p.dir = 'w';
     await say('ines_end', 'alan_end', 'gag_ines_2', 'gag_alan_ines_2');
     G.cutscene = false;
     await S.dawn();
@@ -974,7 +1095,7 @@
     G.showModal('ending', true);
     await G.fade(false);
     G.cutscene = false;
-    try { localStorage.removeItem('drowned-bell-save-v3'); localStorage.removeItem('drowned-bell-save-v3-manual'); } catch (e) { /* ignore */ }
+    if (!/[?&]scene=/.test(location.search)) try { localStorage.removeItem('drowned-bell-save-v3'); } catch (e) { /* ignore */ } // (the game's own save only: the one the player made in the menu stays theirs, and Continue opens it)
   };
   document.getElementById('btn-again').onclick = () => location.reload();
 })();

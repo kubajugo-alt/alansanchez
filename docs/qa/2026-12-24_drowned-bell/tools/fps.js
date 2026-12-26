@@ -1,0 +1,7 @@
+// Usage: node fps.js <base> : frame intervals in rooms with the moving details on and off, 6 s each (software drawing: compare only)
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--mute-audio']});for(const [q,n] of [['','on'],['&life=0','off']]){const p=await (await b.newContext({viewport:{width:1280,height:720}})).newPage();
+await p.addInitScript(()=>{localStorage.setItem('drowned-bell-content','full');localStorage.setItem('drowned-bell-tips','{"seen":[],"off":true}');localStorage.setItem('drowned-bell-effects','full')});
+await p.goto(process.argv[2]+'?scene=walklab'+q);await p.waitForSelector('#title.ready',{timeout:90000});await p.evaluate(()=>{S.walkLab=null;document.querySelector('#btn-new').click()});await p.waitForTimeout(3000);
+for(const [r,c] of [['cais',4],['boat',4],['street',1],['lavadouro',2],['shop',2]]){await p.evaluate(([r,c])=>{const f=Engine.state.flags;Object.assign(f,{ch:c,cais_entered:true,met_celeste:true});Engine.goRoom(r,'map',{noSave:true,noEnter:true})},[r,c]);await p.waitForTimeout(4000);
+const a=await p.evaluate(()=>new Promise(R=>{const d=[];let l=performance.now(),t0=l;(function f(){const n=performance.now();d.push(n-l);l=n;n-t0<6000?requestAnimationFrame(f):R(d)})()}));a.sort((x,y)=>x-y);console.log(n,r,'median',a[a.length>>1].toFixed(0),'p95',a[Math.floor(a.length*.95)].toFixed(0),'effects',await p.evaluate(()=>localStorage.getItem('drowned-bell-effects')))}
+await p.close()}await b.close()})();

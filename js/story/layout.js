@@ -21,4 +21,10 @@
     }
   };
   S.applyPlacements(S.ROOMS);
+  // Paintings cut a little to one side of the ones they follow: the planted feet are brought back over each other (how many
+  // of the painting's own px each one moves right; measured from the legs, handoff 182)
+  const FEET = { guitar_floor2: -16, guitar_floor3: -48, guitar_floor4: -17, lacerda_idle3: 16, lacerda_talk3: 18, lacerda_talk4: 18, ofelia_peek: -29,
+    alan_lu_fluster_a04: 55, alan_lu_fluster_a05: 62, alan_lu_fluster_a06: 57, alan_lu_fluster_a07: 52,
+    alan_lu_turn_back_a05: 42, alan_lu_turn_back_a06: 50, alan_lu_turn_back_a07: 44, alan_lu_turn_back_a08: 40, alan_lu_turn_back_a09: 37 };
+  S.plantFeet = () => { for (const k in FEET) { const m = window.SPRITES[k]; if (m && !m.feet) { m.ax -= FEET[k]; m.feet = true; } } }; // (called by main.js once every painting is known)
 })();

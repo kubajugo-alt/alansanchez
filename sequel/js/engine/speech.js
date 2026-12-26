@@ -97,11 +97,19 @@
       if (window.CAPTION_OLD) { keepInside(speechEl, 14); cap.stale = true; return; } // (the old way: tests)
       const r = speechEl.getBoundingClientRect(), gr = wrap.getBoundingClientRect();
       cap.w = r.width; cap.h = r.height; cap.gw = gr.width; cap.gh = gr.height; cap.at = at; cap.stale = false;
+      // over somebody else's face it goes up, clear of the top of their head (as far as the frame lets it)
+      cap.up = 0;
+      const px = gr.width / W, foot = Math.max(sy * px, cap.h + 14 * px), l = Math.max(14 * px, Math.min(gr.width - 14 * px - cap.w, sx * px - cap.w / 2));
+      for (const o of E.npcs.concat(E.player || [])) {
+        if (!o || o === a || !o.visible || o.alpha < 0.5) continue;
+        const h = o.bbox(), head = { l: (h.x + h.w * 0.25) * px, r: (h.x + h.w * 0.75) * px, t: h.y * px, b: (h.y + h.h * 0.16) * px };
+        if (head.r > l && head.l < l + cap.w && head.b > foot - cap.h && head.t < foot) cap.up = Math.max(cap.up, foot - head.t + 4 * px);
+      }
     }
     if (!cap.w || !cap.gw) return;
     // the caption's middle (x) and foot (y) in the frame's own px, kept 14 scene px inside its edges
     const m = 14 * cap.gw / W;
-    let x = sx / W * cap.gw, y = sy / H * cap.gh;
+    let x = sx / W * cap.gw, y = sy / H * cap.gh - (cap.up || 0);
     if (cap.w > cap.gw - 2 * m) x = cap.gw / 2; else x = Math.max(m + cap.w / 2, Math.min(cap.gw - m - cap.w / 2, x));
     if (y - cap.h < m) y = m + cap.h; else if (y > cap.gh - m) y = cap.gh - m;
     const left = (x / cap.gw * 100).toFixed(2) + '%', top = (y / cap.gh * 100).toFixed(2) + '%';
@@ -120,9 +128,11 @@
   // One voice at a time: if two scripts ever try to speak at once, the second
   // waits its turn, so the caption on screen is always the line being heard.
   let speechChain = Promise.resolve();
+  // (a painting already on its way out doesn't count: the first line after it was said from off the picture, lips still)
+  const stillUp = () => !!(E.still && E.still.target > 0);
   function say(id, opts) {
     if (Sound.preloadVoice) Sound.preloadVoice(id); // decoding starts now, so the line is ready when its turn comes
-    const La = LINES[id], spk = La && !(opts && opts.offscreen) && !E.still && E.wantFaces && actorFor(La[0]);
+    const La = LINES[id], spk = La && !(opts && opts.offscreen) && !stillUp() && E.wantFaces && actorFor(La[0]);
     if (spk) E.wantFaces(spk, La[0]); // ...and the mouths of the paintings he talks in, so the first word already moves them
     const run = speechChain.then(() => sayNow(id, opts));
     speechChain = run.catch(() => {});
@@ -139,7 +149,7 @@
     let held = true;
     try {
       clearSpeech();
-      const actor = (opts.offscreen || E.still) ? null : actorFor(who);
+      const actor = (opts.offscreen || stillUp()) ? null : actorFor(who);
       E.speaking = { id, actor };
       if (actor) {
         actor.talking = true; actor.talkPose = true; actor.talkT = 0.6; actor.talkWho = who;
@@ -149,9 +159,9 @@
         // (or set but not drawn yet: the frame on screen still looks the other way)
         const p = E.player, unshown = (p.dir === 'e' || p.dir === 'w') && !p.pairKey && p.lastLooksLeft != null && p.lastLooksLeft !== (p.dir === 'w');
         if (!window.FAST && p.visible && (p.dir !== pd || p.viaT != null || unshown)) await wait(220);
-        speechEl.textContent = text; speechEl.style.color = COLORS[who] || '#fff';
-        speechEl.style.display = 'block'; positionSpeech(true);
-      } else {
+        if (!opts.low) { speechEl.textContent = text; speechEl.style.color = COLORS[who] || '#fff'; speechEl.style.display = 'block'; positionSpeech(true); }
+      }
+      if (!actor || opts.low) { // (low: he speaks where he stands, and his words are in the box at the bottom, off the things he is showing)
         narrEl.querySelector('.who').textContent = who === 'narr' ? '' : (opts.label || NAMES[who] || '');
         const t = narrEl.querySelector('.txt');
         t.textContent = text;
@@ -221,6 +231,8 @@
           b.onclick = e => { e.stopPropagation(); Sound.sfx('click'); res(t); };
           dialogEl.appendChild(b);
         });
+        // short choices stand in two or three columns, long ones one under another (style.css: the width of the longest)
+        const ch = Math.max(...[...dialogEl.children].map(b => b.textContent.length)); dialogEl.style.setProperty('--ch', ch); dialogEl.classList.toggle('short', ch <= 40);
         dialogEl.classList.add('open');
       });
       E.dialogResolve = null;

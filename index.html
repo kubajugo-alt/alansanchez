@@ -5,13 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alan Sanches: The Drowned Bell</title>
 <meta name="description" content="A hand-painted point-and-click mystery set in fog-bound Lisbon, 1995. Fully voiced.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya+Sans:ital,wght@0,500;0,700;1,500&family=Homemade+Apple&family=Special+Elite&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/fonts.css?v=bcaafeea">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#16120c">
 <link rel="apple-touch-icon" href="art/app/icon-192.png">
-<link rel="stylesheet" href="css/style.css?v=36b5ed6c">
+<link rel="stylesheet" href="css/style.css?v=a866b98b">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 3h6l1 8h2v2H2v-2h2z' fill='%23b89040'/><rect x='7' y='13' width='2' height='2' fill='%23b89040'/></svg>">
 </head>
 <body>
@@ -23,7 +21,7 @@
     <div id="invbar"><div id="inventory"></div></div>
     <button id="bag" title="Inventory (I)">✦</button>
     <button id="nb-btn" class="hidden" title="Notebook (N)">✎</button>
-    <button id="menu-btn" title="Menu">☰</button>
+    <button id="menu-btn" title="Menu (M)">☰</button>
     <button id="hot-btn" title="Show what you can click (H)">◎</button>
     <div id="marks"></div>
     <div id="menu">
@@ -61,7 +59,8 @@
         <button id="btn-new">New Game</button>
         <button id="btn-continue">Continue</button>
       </div>
-      <p class="small">Left-click to walk, talk, take and use &middot; Right-click to examine &middot; Move to the bottom edge for your inventory &middot; N (or ✎) opens Alan's notebook<br>Click to skip a line &middot; Headphones recommended</p>
+      <p class="small touch">Tap to walk, talk, take and use &middot; Press and hold to examine &middot; &#10022; opens your bag, &#9998; Alan's notebook<br>Tap to skip a line &middot; Headphones recommended</p>
+      <p class="small mouse">Left-click to walk, talk, take and use &middot; Right-click to examine &middot; Move to the bottom edge for your inventory &middot; N (or ✎) opens Alan's notebook<br>Click to skip a line &middot; Headphones recommended</p>
     </div>
     <div id="death" class="modal hidden">
       <h2>The water rises.</h2>
@@ -73,67 +72,82 @@
       <p>Alan Sanches will return.</p>
       <div class="credits">
         <p>Story &amp; code &mdash; made with Claude</p>
-        <p>Painted art &mdash; Canva &middot; Voices &mdash; ElevenLabs</p>
+        <p>Painted art &mdash; Canva and Higgsfield &middot; Voices &mdash; ElevenLabs</p>
+        <p>&ldquo;Rima para Livreiro&rdquo; &mdash; Duarte&rsquo;s song</p>
+        <p>With thanks to Lisbon, for its history</p>
         <p>For the great adventure games of the 1990s</p>
       </div>
       <button id="btn-again">Play again</button>
     </div>
   </div>
 </div>
-<script src="js/game.js?v=c5710554"></script>
-<script src="js/lines.js?v=538e5772"></script>
-<script src="js/sprites.js?v=e734a014"></script>
+<script src="js/game.js?v=42275bf6"></script>
+<script src="js/lines.js?v=069897f2"></script>
+<script src="js/sprites.js?v=e108d2ef"></script>
 <script src="js/morphs.js?v=771a36ba" async></script>
-<script src="js/similar.js?v=fc35eff7"></script>
-<script src="js/fx.js?v=2b3585f0"></script>
-<script src="js/audio.js?v=92dd669c"></script>
-<script src="js/warp.js?v=25349849"></script>
+<script src="js/similar.js?v=c2053ab6"></script>
+<script src="js/fx.js?v=7cf5a01c"></script>
+<script src="js/audio.js?v=57b5eac4"></script>
+<script src="js/warp.js?v=d154a404"></script>
+<script src="js/breath.js?v=c25d9df1"></script>
 <script src="js/parallax.js?v=ac9a0f50"></script>
 <script src="js/engine/base.js?v=e92e9fbd"></script>
-<script src="js/engine/actor.js?v=15208c51"></script>
-<script src="js/engine/lights.js?v=f9ba40f2"></script>
+<script src="js/engine/actor.js?v=68a083c2"></script>
+<script src="js/engine/lights.js?v=bbceb041"></script>
 <script src="js/engine/geometry.js?v=5ecb6bc1"></script>
 <script src="js/engine/rooms.js?v=fd81933d"></script>
-<script src="js/engine/render.js?v=08bf0838"></script>
-<script src="js/lipsync.js?v=2b216223"></script>
+<script src="js/engine/render.js?v=8acbdc87"></script>
+<script src="js/lipsync.js?v=8634a723"></script>
 <script src="js/songcues.js?v=29bb61de"></script>
-<script src="js/faces.js?v=e2a89fe1"></script>
-<script src="js/engine/faces.js?v=d85cc430"></script>
+<script src="js/faces.js?v=6d3f2b9f"></script>
+<script src="js/engine/faces.js?v=9f4bb58a"></script>
 <script src="js/engine/rig.js?v=a2da683c"></script>
 <script src="js/engine/smoke.js?v=e93eab5f"></script>
-<script src="js/engine/speech.js?v=9d4c1e85"></script>
-<script src="js/engine/inventory.js?v=c02859e4"></script>
-<script src="js/engine/input.js?v=c5702645"></script>
-<script src="js/engine/stills.js?v=8c133051"></script>
-<script src="js/engine/saves.js?v=5a0106c6"></script>
+<script src="js/engine/speech.js?v=174fe843"></script>
+<script src="js/engine/inventory.js?v=8c1d3d48"></script>
+<script src="js/engine/input.js?v=a6a2b7e6"></script>
+<script src="js/engine/stills.js?v=0864d81b"></script>
+<script src="js/engine/saves.js?v=aacd6abb"></script>
 <script src="js/engine/tips.js?v=023ef102"></script>
-<script src="js/engine.js?v=1ad6ab2e"></script>
-<script src="js/story/core.js?v=3fbe8350"></script>
-<script src="js/story/cast.js?v=488791a1"></script>
-<script src="js/story/ines.js?v=953739f1"></script>
-<script src="js/story/docs.js?v=b5e55ab3"></script>
+<script src="js/engine.js?v=abde1820"></script>
+<script src="js/story/core.js?v=eef71b6f"></script>
+<script src="js/story/cast.js?v=028bd07c"></script>
+<script src="js/story/ines.js?v=eb6f7d65"></script>
+<script src="js/story/docs.js?v=5a453f56"></script>
 <script src="js/story/sea_clips.js?v=c28d25e0"></script>
 <script src="js/story/sea.js?v=a2666b23"></script>
 <script src="js/story/swell.js?v=dde91073"></script>
-<script src="js/story/ch1.js?v=a0333664"></script>
-<script src="js/story/ch2.js?v=825912c7"></script>
-<script src="js/story/ch3.js?v=15699e0c"></script>
-<script src="js/story/bastos.js?v=6ab0ac16"></script>
-<script src="js/story/graca.js?v=60a307a4"></script>
-<script src="js/story/ch4.js?v=19ddd370"></script>
-<script src="js/story/ch5.js?v=0ba751fa"></script>
-<script src="js/story/visits.js?v=6748858e"></script>
-<script src="js/story/se.js?v=c2b9b610"></script>
-<script src="js/story/vasco.js?v=006b0f29"></script>
-<script src="js/story/coldopen.js?v=a7c4cfc0"></script>
+<script src="js/story/water.js?v=e1979c3f"></script>
+<script src="js/story/ch1.js?v=bdbf533b"></script>
+<script src="js/story/bathruns.js?v=140ca5e5"></script>
+<script src="js/story/ch2.js?v=f1a23e68"></script>
+<script src="js/story/zeruns.js?v=3c25b83a"></script>
+<script src="js/story/embrace.js?v=534e2f3b"></script>
+<script src="js/story/zenight.js?v=adeadbd2"></script>
+<script src="js/story/dressing.js?v=b5919e99"></script>
+<script src="js/story/ch3.js?v=ee818f3d"></script>
+<script src="js/story/bastos.js?v=271c79dc"></script>
+<script src="js/story/graca.js?v=8b2c41de"></script>
+<script src="js/story/ch4.js?v=eec54b14"></script>
+<script src="js/story/ch5.js?v=a83ede27"></script>
+<script src="js/story/duarteruns.js?v=95fa3572"></script>
+<script src="js/story/visits.js?v=8df2537a"></script>
+<script src="js/story/copruns.js?v=03819c4e"></script>
+<script src="js/story/copmoves.js?v=2fe6ae83"></script>
+<script src="js/story/moves.js?v=353783a7"></script>
+<script src="js/story/se.js?v=8b730cfd"></script>
+<script src="js/story/vasco.js?v=b06b245b"></script>
+<script src="js/story/coldopen.js?v=5350104d"></script>
 <script src="js/story/fado.js?v=0c08b69c"></script>
-<script src="js/story/transitions.js?v=97ebabda"></script>
-<script src="js/story/outside.js?v=459a5124"></script>
-<script src="js/story/passages.js?v=91f7d85d"></script>
-<script src="js/story/doors.js?v=7b955a87"></script>
+<script src="js/story/transitions.js?v=ef52db84"></script>
+<script src="js/story/outside.js?v=fd85658c"></script>
+<script src="js/story/passages.js?v=d1972c26"></script>
+<script src="js/story/doors.js?v=40acff10"></script>
 <script src="js/story/placed.js?v=f74928ab"></script>
-<script src="js/story/layout.js?v=872a28cf"></script>
-<script src="js/story/main.js?v=da2417a1"></script>
-<script src="js/offline.js?v=b21e985c"></script>
+<script src="js/story/layout.js?v=88bec9c5"></script>
+<script src="js/story/life.js?v=3ba23435"></script>
+<script src="js/story/duartesong.js?v=bf8ffccb"></script>
+<script src="js/story/main.js?v=5d3b18ac"></script>
+<script src="js/offline.js?v=a5889833"></script>
 </body>
 </html>

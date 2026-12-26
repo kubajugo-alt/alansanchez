@@ -114,7 +114,9 @@ PLAN = {
  'vasco_card_in': dict(n=9, wire=lambda a: {'pairRunIn': {'pair_vasco_card': a}, 'pairRunFps': {'in:pair_vasco_card': 18}}),
  'vasco_fragment_in': dict(n=9, wire=lambda a: {'pairRunIn': {'pair_vasco_fragment': a}, 'pairRunFps': {'in:pair_vasco_fragment': 18}}),
  # the walks: one whole stride (cycle: frames a full cycle keeps; their ground is measured on the art)
- 'rui_walk': dict(loop=True, cycle=True, n=12, wire=lambda a: {'walk': a}),
+ # (his first walk was painted with his feet going left and his face looking right: he walked backwards either way)
+ 'rui_walk': dict(off=True, loop=True, cycle=True, n=12, wire=lambda a: {'walk': a}),
+ 'rui_side_walk': dict(char='rui', loop=True, cycle=True, n=14, step=.051, wire=lambda a: {'walk': a}),
  'pessoa_walk': dict(loop=True, cycle=True, n=10, wire=lambda a: {'walk': a}),
  'lino_walk_cycle': dict(off=True, loop=True, cycle=True, n=12, wire=lambda a: {'walkRun': a}),
  'lino_carry_cycle': dict(off=True, loop=True, cycle=True, n=12, wire=lambda a: {'carryRun': a}),

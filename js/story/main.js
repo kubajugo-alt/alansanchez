@@ -21,9 +21,12 @@
   const shopEnter = ROOMS.shop.enter;
   // a chapter end due in the shop (checked afresh, not read from ch2_ready: some last clues, like the case file used on
   // Celeste, never set it); null when there is none
+  // (a save made during the end of Chapter III, before Inês has read the pages out, goes on with that ending)
+  const ch3Left = () => F().ch3_done && !F().genealogy_read && !F().cais_entered && (F().ch === 3 || F().ch === 4);
   const shopChapterEnd = () => {
     if (F().ch === 2 && !F().ch2_done) { const end = S.checkCh2(); if (end) return end; }
     if (F().ch === 3 && F().has_tongue && F().founder_order && !F().ch3_done) return S.ch3End();
+    if (ch3Left()) return S.ch3Resume();
     return null;
   };
   ROOMS.shop.enter = async function (entry) {
@@ -32,13 +35,14 @@
   };
   // Continue into the shop skips its way-in (the scene is already set), but a chapter end due there still plays
   ROOMS.shop.resume = () => shopChapterEnd();
+  ROOMS.antiques.resume = () => ch3Left() && F().ch === 4 ? S.ch3Resume() : null;
 
   // ---------------------------------------------------------------- art the engine preloads
   // the room paintings with a 2x upscale (art/bg2x/: engine.js uses them on screens drawn above 1280 px)
-  window.BG2X = ['antiques', 'bastos', 'bastos_out', 'bastos_stair', 'bastos_landing', 'bastos_landing_open', 'bedroom', 'bedroom_after_cop', 'bedroom_after_guitar', 'boat', 'cabin', 'cais', 'cistern', 'cold_open', 'convent', 'convent_night', 'ferreira', 'ferreira_drawer', 'ferreira_drawer_empty', 'lavadouro', 'lavadouro_tall_smalltowel', 'lavadouro_tall_notowel', 'map', 'police', 'se_cloister', 'se_cloister_morning', 'se_museum', 'se_store', 'se_tower', 'shop', 'shop_drawer', 'shop_drawer_nomag', 'shop_night', 'shop_nomag', 'street', 'street_night', 'tavern', 'tavern_night', 'tavern_noguitar', 'antiques_out', 'carmo_out', 'carmo_out_night', 'lavadouro_out', 'lavadouro_out_dusk', 'pass_gallery', 'pass_gate', 'pass_stair', 'police_out', 'se_out', 'se_out_late', 'se_out_morning', 'map_night'];
+  window.BG2X = ['antiques', 'bastos', 'bastos_out', 'bastos_stair_b', 'bastos_landing', 'bastos_landing_open', 'ferreira_out', 'bedroom', 'bedroom_after_cop', 'bedroom_after_guitar', 'boat', 'cabin', 'cais', 'cistern', 'cold_open', 'convent', 'convent_night', 'ferreira', 'ferreira_drawer', 'ferreira_drawer_empty', 'lavadouro', 'lavadouro_tall_smalltowel', 'lavadouro_tall_notowel', 'map', 'police', 'se_cloister', 'se_cloister_morning', 'se_museum', 'se_store', 'se_tower', 'shop', 'shop_drawer', 'shop_drawer_nomag', 'shop_night', 'shop_nomag', 'street', 'street_night', 'tavern', 'tavern_night', 'tavern_noguitar', 'antiques_out', 'carmo_out', 'carmo_out_night', 'lavadouro_out', 'lavadouro_out_dusk', 'pass_gallery', 'pass_gate', 'pass_stair', 'police_out', 'se_out', 'se_out_late', 'se_out_morning', 'map_night'];
   window.STILLS = ['still_intro', 'still_bookshop', 'still_madragoa', 'still_maria_sleep', 'still_maria_tile', 'still_maria_list', 'still_maria_water', 'still_maria_dawn',
     'still_newspaper', 'still_1755', 'still_1955_a', 'still_1955_b', 'still_1955_c', 'still_city_morning', 'still_drawer', 'still_shop_after',
-    'still_phone', 'still_amalia_box', 'still_tavern_full', 'still_quay_sweater', 'still_abilio_ring', 'still_shelf', 'still_ze_kiss', 'still_ze_bunk', 'still_cop_shelf', 'still_guitar_bed', 'still_cop_bed', 'still_cigarettes'].concat(window.EXTRA_STILLS || []);
+    'still_phone', 'still_amalia_box', 'still_tavern_full', 'still_quay_sweater', 'still_abilio_ring', 'still_shelf', 'still_cop_shelf', 'still_guitar_bed', 'still_cop_wall', 'still_cop_floor', 'still_cop_serve', 'still_cop_salute', 'still_cop_train', 'still_cop_cuffs', 'still_cop_key', 'still_cop_cap', 'still_cop_wrist', 'still_cop_bed', 'still_cop_push', 'still_cop_dare', 'still_cigarettes'].concat(window.EXTRA_STILLS || []);
   window.CLOSEUPS = ['paper_aged', 'close_photo1934', 'close_porthole', 'close_tideclock', 'close_bronze', 'close_bell_ferreira', 'close_bell_bastos', 'close_bell_coutinho', 'close_bell_sanches', 'close_clocks', 'close_drawerlock', 'close_recorder', 'close_recorder_reels'];
 
   // ---------------------------------------------------------------- new game
@@ -62,7 +66,7 @@
         await p.walkTo(300, 690); await G.wait(2600);
       }
     } },
-    bath: { flags: { ch: 2, met_celeste: true }, room: 'lavadouro', pos: [800, 640, 'e'], run: () => S.bathEgg() },
+    bath: { flags: { ch: 2, met_celeste: true }, room: 'lavadouro', pos: [770, 650, 'e'], run: () => S.bathEgg() },
     cop: { flags: { ch: 1 }, room: 'police', pos: [420, 690, 'w'], run: () => S.flirtCop() },
     // the Judiciária with the Inspector out and Teixeira guarding the evidence (the flirt, then the sketch)
     copguard: { flags: { ch: 1, metRui: true, ruiMurders: true, saw_list: true, rui_out: true }, room: 'police', pos: [700, 660, 'e'], run: () => { G.giveItem('notebook', true); return S.flirtCop(); } },
@@ -79,6 +83,8 @@
     } },
     // the whole opening, from the fog over Lisbon to Inês waking Alan
     intro: { flags: { ch: 1, clock: '11:00' }, room: 'shop', pos: [815, 616, 'e'], run: () => opening() },
+    // the cabin: the hatch slams, the water comes up (then it's the player's: tile, hammer, tongue)
+    cabin: { flags: { ch: 4, ze_awake: true, ze_believes: true }, room: 'cabin', pos: [520, 620, 'e'], run: async () => { G.giveItem('tongue', true); G.giveItem('notebook', true); G.giveItem('sanches_fragment', true); } },
     romance: { flags: { ch: 4, ze_awake: true, ze_believes: true, ze_in_cabin: true, ze_saved: true }, room: 'cabin', pos: [560, 640, 'e'], run: () => S.romance() },
     // the ending: free Inês, light the bell, then the last strike with Lacerda already up the walkway (the race is skipped)
     finale: { flags: { ch: 5, tomas_confessed: true }, room: 'cistern', pos: [520, 640, 'e'], run: async () => {
@@ -86,6 +92,7 @@
       await S.cutRopes(); await S.giveLantern();
       Object.assign(F(), { blood: true, struck: ['sanches', 'coutinho', 'bastos'], strikes: 3, water: 3, lac_stage: 3 });
       const lac = G.npc('lacerda'); if (lac) { lac.x = 500; lac.y = 462; lac.def.fixedDir = false; lac.dir = 'e'; lac.set = 'race'; } // (ch5.js STAGES[3])
+      S.setAfloat();
       await G.wait(window.FAST ? 20 : 700);
       await S.strike('ferreira');
     } },
@@ -99,8 +106,9 @@
     // the quay gossip (Rosa and the old mender) and Lacerda's threat about Vasco
     bench: { flags: { ch: 2, heard_machine: true }, room: 'street', pos: [860, 640, 'e'], run: () => S.benchTalk() },
     ineskey: { flags: { ch: 3, teixeira_scene: true, visit_cop: true }, room: 'shop', pos: [760, 612, 'w'], run: async () => { await S.inesKey(); await S.teixeiraKey(); } },
-    duarteines: { flags: { ch: 4, duarte_scene: true, flirted_guitar: true, visit_guitar: true, ch3_done: true }, room: 'shop', pos: [970, 712, 'w'], run: () => S.duarteInes() },
-    quayfish: { flags: { ch: 4, harbour: true, cais_entered: true, celeste_after: true, ze_awake: true, ze_believes: true, ze_in_cabin: true, ze_saved: true, ze_romance: true }, room: 'cais', pos: [540, 650, 'w'], run: () => S.fishTalk() }, // Rosa's dig comes only after Zé's boat
+    duarteines: { flags: { ch: 4, flauta_sung: true, heard_song: true, decoded: true, founder_order: true, duarte_scene: true, flirted_guitar: true, visit_guitar: true, ch3_done: true }, room: 'shop', pos: [970, 712, 'w'], run: () => S.duarteInes() },
+    quayafter: { flags: { ch: 4, harbour: true, cais_entered: true, ze_awake: true, ze_believes: true, ze_in_cabin: true, ze_saved: true, ze_romance: true, quay_heard: true }, room: 'cais', pos: [1000, 702, 'e'], run: () => S.quayBack() }, // off the boat: Alan alone with it, then Celeste (S.quayGuilt)
+    quayfish: { flags: { ch: 4, harbour: true, cais_entered: true, celeste_after: true, ze_awake: true, ze_believes: true, ze_in_cabin: true, ze_saved: true, ze_romance: true, quay_heard: true }, room: 'cais', pos: [540, 650, 'w'], run: () => S.fishTalk() }, // Rosa's dig comes only after Zé's boat
     // the washhouse after the bath: the woman under the sheets, and Celeste shutting her down
     laundry: { flags: { ch: 2, met_celeste: true, bathed: true }, room: 'lavadouro', pos: [800, 650, 'w'], run: () => S.laundryRemark() },
     lacthreat: { flags: { ch: 3, vasco_thursday: true }, room: 'antiques', pos: [700, 650, 'e'], run: () => S.talkLacerda() },
@@ -109,18 +117,19 @@
     celeste: { flags: { ch: 2, heard_machine: true }, room: 'lavadouro', pos: [760, 650, 'w'], run: async () => { await S.talkCeleste(); await S.wringSheet(); } },
     // the rooms after the visits: the officer gone from the station, Duarte gone from the tavern
     stationafter: { flags: { ch: 2, visit_cop: true, flirted_cop: true }, room: 'police', pos: [560, 680, 'w'], run: async () => {} },
-    tavernafter: { flags: { ch: 2, visit_guitar: true, flirted_guitar: true }, room: 'tavern', pos: [720, 660, 'w'], run: async () => {} },
+    tavernafter: { flags: { ch: 4, visit_guitar: true, flirted_guitar: true, duarte_scene: true }, room: 'tavern', pos: [720, 660, 'w'], run: async () => {} },
     // the visits: Teixeira's, walking into the shop from the street once the drawer is open (Inês minding the shop);
     // Duarte's, while Inês steams the ledger at the end of Chapter III (S.ch3End)
     copbed: { flags: { ch: 2, heard_machine: true, flirted_cop: true, drawer_open: true, visit_cop: true, teixeira_scene: true }, room: 'bedroom', pos: [640, 650, 'e'], run: () => S.copAfter() },
     visitcop: { flags: { ch: 2, heard_machine: true, flirted_cop: true, drawer_open: true }, room: 'street', pos: [640, 660, 'e'], run: () => G.goRoom('shop', 'street') },
-    visitguitar: { flags: { ch: 3, heard_machine: true, flirted_guitar: true, visit_cop: true, ch3_done: true, steaming: true, pages_steaming: true }, room: 'shop', pos: [716, 618, 'w'], run: () => S.visitGuitar() },
+    visitcop2: { flags: { ch: 2, heard_machine: true, flirted_cop: true, drawer_open: true, visit_cop: true, teixeira_scene: true }, room: 'bedroom', pos: [640, 650, 'w'], run: () => S.copSecondOnly() }, // his second half alone
+    visitguitar: { flags: { ch: 3, heard_machine: true, heard_song: true, decoded: true, founder_order: true, heard_bells: true, flirted_guitar: true, visit_cop: true, ch3_done: true, steaming: true, pages_steaming: true }, room: 'shop', pos: [716, 618, 'w'], run: () => S.visitGuitar() },
     // the Sé: the museum with Inês, and the cloister with the dig questions done (Vasco about to show Alan the pit)
     semuseum: { flags: { ch: 1, heard_machine: true, knows_brotherhood: true, ines_plan: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('se_museum', 'map') },
-    sepit: { flags: { ch: 1, heard_machine: true, knows_brotherhood: true, ines_plan: true, se_visited: true, se_exhibits: 4, se_plan_on: true, saw_pit: true, saw_marks: true, saw_frags: true, met_vasco: true },
+    sepit: { flags: { ch: 1, heard_machine: true, knows_brotherhood: true, ines_plan: true, se_visited: true, se_exhibits: 6, se_plan_on: true, saw_pit: true, saw_marks: true, saw_frags: true, met_vasco: true },
       room: 'se_cloister', pos: [1000, 650, 'w'], run: () => S.talkVasco() },
     // in the pit with the key tossed: the five exchanges, the kiss, the reserve, Thursday's card
-    sepitgame: { flags: { ch: 1, heard_machine: true, knows_brotherhood: true, ines_plan: true, se_visited: true, se_exhibits: 4, se_plan_on: true, saw_pit: true, saw_marks: true, saw_frags: true, met_vasco: true, dig_questions: 3, in_pit: true, lanyard_taken: true, key_tossed: true },
+    sepitgame: { flags: { ch: 1, heard_machine: true, knows_brotherhood: true, ines_plan: true, se_visited: true, se_exhibits: 6, se_plan_on: true, saw_pit: true, saw_marks: true, saw_frags: true, met_vasco: true, dig_questions: 3, in_pit: true, lanyard_taken: true, key_tossed: true },
       room: 'se_cloister', pos: [770, 642, 'e'], run: () => { const v = G.npc('vasco'); if (v) { v.x = 880; v.y = 644; v.dir = 'w'; } return S.pitGame(); } },
     // Chapter III: on the way up the tower, Vasco climbs out of the pit with the fragment
     sech3: { flags: { ch: 3, heard_machine: true, knows_brotherhood: true, ines_plan: true, heist_done: true, reserve_raided: true, vasco_thursday: true, decoded: true, chose_chiado: true },
@@ -150,9 +159,13 @@
     outlav: { flags: { ch: 2, heard_machine: true, drawer_open: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('lavadouro_out', 'map') },
     outlavdusk: { flags: { ch: 4, met_celeste: true, drawer_open: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('lavadouro_out', 'map') },
     outcarmo: { flags: { ch: 3, ch2_done: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('carmo_out', 'map') },
-    outcarmonight: { flags: { ch: 5, ledger_found: true, rui_called: true, amalia_night: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('carmo_out', 'map') },
+    tavernnight: { flags: { ch: 5, ledger_found: true, heard_msg3: true, rui_called: true }, room: 'street', pos: [640, 660, 'e'], run: () => G.goRoom('tavern', 'street') },
+    // midnight in the nave: Tomás, who saw them go down
+    tomasnight: { flags: { ch: 5, ledger_found: true, rui_called: true, amalia_night: true }, room: 'carmo_out', pos: [900, 560, 'n'], run: () => G.goRoom('convent_night', 'map') },
+    outcarmonight: { flags: { ch: 5, ledger_found: true, rui_called: true, amalia_night: true, knows_1955_boy: true, amalia_box: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('carmo_out', 'map') },
     outse: { flags: { ch: 1, heard_machine: true, knows_brotherhood: true, ines_plan: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('se_out', 'map') },
     outse3: { flags: { ch: 3, knows_brotherhood: true, ines_plan: true, heist_done: true, se_visited: true, decoded: true, chose_chiado: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('se_out', 'map') },
+    outferreira: { flags: { ch: 2, heard_machine: true, drawer_open: true }, room: 'map', pos: [640, 660, 'e'], run: () => { ['fkey', 'matches', 'key'].forEach(i => G.giveItem(i, true)); return G.goRoom('ferreira_out', 'map'); } },
     outlacerda: { flags: { ch: 3, decoded: true, chose_chiado: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('antiques_out', 'map') },
     passstair: { flags: { ch: 5, ledger_found: true, rui_called: true, amalia_night: true, night_entered: true, confessed: true, has_lantern: true }, room: 'convent_night', pos: [740, 650, 'e'], run: () => { ['tongue', 'lantern', 'knife', 'ledger'].forEach(i => G.giveItem(i, true)); return G.goRoom('pass_stair'); } },
     passgallery: { flags: { ch: 5, ledger_found: true, rui_called: true, amalia_night: true, night_entered: true, confessed: true, has_lantern: true, pass_1: true }, room: 'convent_night', pos: [740, 650, 'e'], run: () => { ['tongue', 'lantern', 'knife', 'ledger'].forEach(i => G.giveItem(i, true)); return G.goRoom('pass_gallery'); } },
@@ -258,7 +271,8 @@
       pose('stretch');
       await say('alan_wake_stretch');
       pose(null);
-      await say('ines_intro_2', 'alan_intro_3', 'gag_ines_1', 'gag_alan_ines_1', 'ines_intro_3');
+      await say('ines_intro_2', 'alan_intro_3', 'gag_ines_1', 'gag_alan_ines_1',
+        'ines_intro_ten', 'alan_intro_gramps', 'ines_intro_heart', 'alan_intro_heart', 'ines_intro_fogcame', 'ines_intro_3');
       await S.joke('alan_intro_4');
       await say('ines_intro_4');
     });
@@ -397,6 +411,7 @@
     // Alan's 24-painting walk from the user's sheet (core.js S.WALK24), on review; ?walk=old shows the cycle before it,
     // ?walk=ludo the approved Ludo side walk (walk_side) it takes the place of
     if (!['old', 'ludo'].includes(new URLSearchParams(location.search).get('walk')) && S.WALK24.every(k => window.SPRITES[k])) S.CHARS.alan.frames.walk = S.WALK24.slice();
+    if (S.COP_WALK && S.COP_WALK.every(k => window.SPRITES[k])) S.CHARS.cop_visit.frames.walk = S.COP_WALK.slice(); // his real build (js/story/moves.js)
     // ?walk=a: the walk plan's step A, for review (not the game's default): Alan back on his first 8-painting cycle,
     // moving at a steady speed (no foot lock), every painting held alike, cut between them, the bob once per step
     if (new URLSearchParams(location.search).get('walk') === 'a') { window.WALK = S.WALK_A; S.CHARS.alan.frames.walk = S.WALK_ORIGINAL.alan.slice(); }
@@ -454,6 +469,7 @@
     if (review) { const sc = document.createElement('script'); sc.src = 'js/review.js?v=' + Date.now(); document.head.appendChild(sc); }
     if (new URLSearchParams(location.search).get('scene') === 'walklab') { const sc = document.createElement('script'); sc.src = 'js/walklab.js?v=' + Date.now(); document.head.appendChild(sc); }
     S.inspectItems(); // (js/story/core.js: a Look or Read tab on everything carried)
+    S.plantFeet();
     G.init(S.CHARS, S.ITEMS, ROOMS, window.SPRITES);
   });
 })();

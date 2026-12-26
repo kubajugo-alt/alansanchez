@@ -1,0 +1,1 @@
+await sleep(2500); await page.evaluate(()=>{ S.readLyrics(); }); await sleep(1200); await shot('lyrics_pt'); await page.click('#closeup .next').catch(e=>log('no next')); await sleep(600); await shot('lyrics_en'); log(await page.evaluate(()=>document.querySelector('#closeup').innerText.replace(/\s+/g,' ').slice(0,900)));

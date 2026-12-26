@@ -46,7 +46,7 @@ const some = (ids, n = 6) => LIST || ids.length <= n ? ids.join(', ') : ids.slic
 const rel = f => path.relative(SEQ, f);
 // every hand-written script (generated data aside: they name every line and frame)
 const GENERATED = new Set(['js/lines.js', 'js/sprites_game1.js', 'js/sprites_placeholders.js', 'js/sprites_canva.js', 'js/sprites_ludo.js',
-  'js/lipsync.js', 'js/faces.js', 'js/story/extras.js', 'js/story/sea_clips.js']);
+  'js/lipsync.js', 'js/faces.js', 'js/breath.js', 'js/story/extras.js', 'js/story/sea_clips.js']);
 const walkJs = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walkJs(path.join(d, e.name)) : e.name.endsWith('.js') ? [path.join(d, e.name)] : []);
 const SRC = Object.fromEntries(walkJs(path.join(SEQ, 'js')).filter(f => !GENERATED.has(rel(f))).map(f => [f, fs.readFileSync(f, 'utf8')]));
 const at = (f, i) => `${rel(f)}:${i + 1}`;

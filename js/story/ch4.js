@@ -9,6 +9,7 @@
     await G.closeup(S.genealogyPages());
     await joke('alan_genealogy');
     await say('alan_let_him_sleep'); // no joke, no score
+    await say('ines_kept_alive'); // why he is still alive, and why Lacerda kills
     await posed('read', () => say('alan_read_coutinho'));
     F().genealogy_read = true;
     if (F().saw_jc_clock) { await say('alan_jc_click', 'ines_time'); if (F().met_celeste) await say('alan_celeste_sweaters'); }
@@ -42,7 +43,8 @@
       { x: 474, y: 299, rgb: '255,190,110', kind: 'gas', seed: 7, glow: 60, ga: 0.3, power: 0.3, reach: 500, floor: [474, 470], height: 260 },
       { x: 273, y: 122, rgb: '255,235,190', glow: 50, ga: 0.18, power: 0.12, reach: 500, shadow: false },
     ],
-    entries: { default: [140, 640, 'e'], map: [140, 640, 'e'], boat: [1000, 702, 'w'] },
+    entries: { default: [140, 640, 'e'], map: [140, 640, 'e'],
+      get boat() { return [1000, 702, F().ze_romance && !F().celeste_after ? 'e' : 'w']; } }, // after Zé's boat he comes up facing the river (S.quayGuilt)
     anim(g, t) {
       if (!S.seaOn('cais')) FX.water(g, t, 700, 560, 580, 160, '200,210,220'); // (the river's shimmer: only while there's no water loop, js/story/sea.js)
       for (let i = 0; i < 4; i++) FX.wisps(g, t + i * 2.2, 760 + i * 130, 600, { n: 3, rise: 40, spread: 70, rgb: '215,220,228', a: 0.05, size: 60, speed: 0.05 });
@@ -75,11 +77,11 @@
     animFg(g) { if (S.quayCall && G.player.pose === 'phone') { g.save(); const c = g.createLinearGradient(166, 0, 208, 0); c.addColorStop(0, 'rgb(98,98,102)'); c.addColorStop(0.5, 'rgb(52,48,48)'); c.addColorStop(1, 'rgb(36,31,29)'); g.strokeStyle = c; g.lineWidth = 1.5; g.lineCap = 'round'; g.beginPath(); g.moveTo(166, 385.5); g.bezierCurveTo(178, 391, 196, 388, 209, 366); g.stroke(); g.restore(); } },
     npcs: [
       { id: 'celeste', x: 360, y: 556, dir: 'w', set: 'basket', fixedDir: true, at: [235, 606], face: 'e', name: 'Dona Celeste', look: 'narr_look_celeste', talk: () => S.talkCelesteQuay(),
-        items: { tidecard: () => say('celeste_hint_ze'), any: 'alan_fail_06' } },
+        items: { tidecard: () => say('celeste_hint_ze'), tongue: 'celeste_item_tongue', any: 'alan_fail_06' } },
     ],
     ambient: [
-      { id: 'npc_mender1', at: [566, 712], face: 'e', poses: { turned: 'npc_mender1_turned' }, name: 'Fisherman mending nets', frames: ['npc_mender1', 'npc_mender1_b'], talkFrames: ['npc_mender1_talk', 'npc_mender1'], talk: () => F().ze_saved ? say('mender1_after') : S.chat('chat_mender1', ['mender1_talk_1'], ['mender1_talk_2'])(), x: 650, y: 712, h: 290, look: 'alan_npc_menders', variantHold: [2.4, 3.6] },
-      { id: 'npc_mender2', dir: 'w', at: [744, 722], name: 'Fisherman mending nets', frames: ['npc_mender2', 'npc_mender2_b'], idleHold: [5, 11], variantHold: [2, 4], talkFrames: ['npc_mender2_talk', 'npc_mender2'], talk: () => F().ze_saved ? say('mender2_after') : S.chat('chat_mender2', ['mender2_talk_1', 'alan_mender2_1'], ['mender2_talk_2'])(), x: 835, y: 714, h: 292, look: 'alan_npc_menders' },
+      { id: 'npc_mender1', at: [566, 712], face: 'e', poses: { turned: 'npc_mender1_turned' }, name: 'Fisherman mending nets', frames: ['npc_mender1', 'npc_mender1_b'], talkFrames: ['npc_mender1_talk', 'npc_mender1'], talk: () => F().ze_saved ? S.menderAfter(1) : S.chat('chat_mender1', ['mender1_talk_1'], ['mender1_talk_2'])(), x: 650, y: 712, h: 290, look: 'alan_npc_menders', variantHold: [2.4, 3.6] },
+      { id: 'npc_mender2', dir: 'w', at: [744, 722], name: 'Fisherman mending nets', frames: ['npc_mender2', 'npc_mender2_b'], idleHold: [5, 11], variantHold: [2, 4], talkFrames: ['npc_mender2_talk', 'npc_mender2'], talk: () => F().ze_saved ? S.menderAfter(2) : S.chat('chat_mender2', ['mender2_talk_1', 'alan_mender2_1'], ['mender2_talk_2'])(), x: 835, y: 714, h: 292, look: 'alan_npc_menders' },
       { id: 'npc_fish', name: 'Fishwife', frames: ['npc_fish', 'npc_fish_b'], talkFrames: ['npc_fish_b', 'npc_fish'], talk: () => S.fishTalk(), x: 485, y: 592, h: 282, at: [598, 624], face: 'w', look: 'alan_npc_fish' }, // past the right end of her stall, across the crate from her
     ],
     hotspots: [
@@ -93,19 +95,56 @@
     async enter(entry) {
       if (F().ch >= 4) await S.ensureTideCard();
       if (!F().cais_entered) { F().cais_entered = true; clock('17:40'); await joke('alan_enter_cais'); await say('celeste_quay_hello'); }
-      else if (F().ze_saved && !F().celeste_after) { F().celeste_after = true; await say('celeste_after_hello', 'alan_after_celeste', 'celeste_after_laugh', 'celeste_hint_phone'); }
+      else if (F().ze_saved && !F().celeste_after) await S.quayBack();
     },
+  };
+  // off the boat, alone on the quay for a moment, before Celeste has seen him: it isn't fun he wants any more, it's somebody to
+  // come home to, and who. He feels bad about it, but he owes Vasco no confession yet: they barely know each other (the user, 25 December 2026)
+  S.quayGuilt = async function () {
+    const T = ms => G.wait(window.FAST ? 20 : ms);
+    G.player.dir = 'e'; // to the river, his back to the quay; Celeste turns him round
+    await T(500); await say('alan_rom_tell'); await T(700);
+    await say('alan_quay_vasco'); await T(500);
+    await say('alan_quay_sanches'); await T(400);
+    await say('alan_rom_guilt'); await T(600);
+  };
+  // the quay after Zé's boat, once
+  S.quayBack = async function () {
+    if (F().celeste_after) return;
+    const T = ms => G.wait(window.FAST ? 20 : ms);
+    F().celeste_after = true; const heard = F().quay_heard;
+    if (F().ze_romance) await S.quayGuilt();
+    // (her voice first, then he turns)
+    if (F().ze_romance) T(700).then(() => { G.player.dir = 'w'; });
+    await say(heard ? 'celeste_heard_hello' : 'celeste_after_hello', 'alan_after_celeste', heard ? 'celeste_heard_laugh' : 'celeste_after_laugh', 'celeste_hint_phone');
   };
   // Rosa sells loud and gossips louder; the old mender is the one who stops her.
   // Her dig about Alan's Thursdays only comes once the whole quay has heard Zé's boat (ze_romance, set in the cabin)
+  // the quay after Zé's boat: something else for every further try, then round again (what they heard, only if there was
+  // anything to hear: not in Discreet)
+  S.quayMore = (who, list) => { const k = 'more_' + who, n = F()[k] || 0; F()[k] = n + 1; return say(...list[n % list.length]); };
+  S.menderAfter = n => {
+    const heard = F().quay_heard, k = 'mender' + n + '_after_said';
+    if (!F()[k]) { F()[k] = true; return say(n === 1 ? (heard ? 'mender1_heard' : 'mender1_after') : heard ? 'mender2_heard' : 'mender2_after'); }
+    return n === 1 ? S.quayMore('m1', heard ? [['mender1_more_1'], ['mender1_more_2']] : [['mender1_more_1']])
+      : S.quayMore('m2', heard ? [['mender2_more_1', 'alan_mender2_more'], ['mender2_more_2']] : [['mender2_more_2']]);
+  };
+  // Zé in his cabin afterwards (the first is for the bench: once)
+  S.zeAfter = () => {
+    if (S.discreet()) return S.quayMore('ze_d', [['ze_post_2', 'alan_post_2'], ['ze_post_5']]);
+    const L = [['ze_post_1', 'alan_post_1'], ['ze_post_2', 'alan_post_2'], ['ze_post_3', 'alan_post_3'], ['ze_post_4', 'alan_post_4', 'ze_post_4b'], ['ze_post_5'], ['ze_post_6']];
+    const n = F().more_ze || 0; F().more_ze = n + 1; return say(...(n < L.length ? L[n] : L[1 + (n - L.length) % (L.length - 1)]));
+  };
   S.fishTalk = async function () {
     if (!F().ze_romance) {
       if (F().chat_fish) return say('fish_talk_3');
       F().chat_fish = true;
       return say('fish_talk_1', 'alan_fish_1', 'fish_talk_2');
     }
-    if (F().fish_remark) return S.done();
-    await say(F().chat_fish ? 'fish_after' : 'fish_after_first', 'alan_after_fish'); // "browsing again" only if he told her he was browsing
+    if (F().fish_remark) return S.quayMore('fish', F().quay_heard ? [['fish_more_1', 'alan_fish_more_1', 'fish_more_1b'], ['fish_more_2'], ['fish_more_3']] : [['fish_more_3']]);
+    // "browsing again" only if he told her he was browsing
+    if (F().quay_heard) await say(F().chat_fish ? 'fish_heard' : 'fish_heard_first', 'alan_after_fish', 'fish_heard_ouch');
+    else await say(F().chat_fish ? 'fish_after' : 'fish_after_first', 'alan_after_fish');
     F().fish_remark = true;
     const p = G.player;
     await say('fish_remark');
@@ -123,9 +162,9 @@
   S.talkCelesteQuay = async function () {
     // after the Maria Fé: the whole quay saw that boat rock, and Celeste is enjoying it
     if (F().ze_saved) {
-      if (!F().celeste_after) { F().celeste_after = true; await say('celeste_after_hello', 'alan_after_celeste', 'celeste_after_laugh'); }
+      if (!F().celeste_after) { F().celeste_after = true; await say(F().quay_heard ? 'celeste_heard_hello' : 'celeste_after_hello', 'alan_after_celeste', F().quay_heard ? 'celeste_heard_laugh' : 'celeste_after_laugh'); }
       return G.dialog([
-        { line: 'alan_ask_ze_ok', once: true, run: () => say('celeste_after_ze', 'alan_after_ze') },
+        { line: 'alan_ask_ze_ok', once: true, run: () => say(F().quay_heard ? 'celeste_heard_ze' : 'celeste_after_ze', 'alan_after_ze') },
         { label: 'What now?', run: () => say(S.quayHint()) },
         { label: 'Goodbye.', bye: true, run: () => say('celeste_quay_bye') },
       ]);
@@ -205,7 +244,7 @@
         await S.showPorthole();
         await say('narr_look_porthole');
       } }, // once Zé is up, the bunk is empty
-      { name: 'Mooring line', rect: [0, 341, 280, 200], at: PULL_AT, face: 'w', look: 'narr_look_line',
+      { name: 'Mooring line', rect: [0, 341, 280, 200], at: PULL_AT, face: 'w', look: () => say(F().knocked && !F().ze_awake ? 'narr_look_line_2' : 'narr_look_line'),
         use: () => S.mooring(), take: () => S.mooring() },
       { name: "Ship's bell", rect: [855, 238, 40, 46], get at() { return F().ze_awake && !F().ze_in_cabin ? [795, 612] : [900, 610]; }, face: 'n', look: 'narr_look_shipbell', use: async () => { sfx('ship_bell', 0.8); await say('alan_ring_shipbell'); } }, // beside Zé when he stands under it, not inside him
       { name: 'Back to the quay', rect: [0, 540, 130, 176], at: [245, 700], exit: 'cais', entry: 'boat' },
@@ -297,18 +336,30 @@
   ROOMS.cabin = {
     door: 'hatch_ladder', // the sound between rooms (engine/rooms.js passSound)
     name: 'The cabin', bg: 'cabin',
-    sway: t => Math.sin(t * 0.7) * 0.0025 + Math.sin(t * 0.31 + 1) * 0.001, // below decks, the same swell, gentler
+    // below decks, the same swell, gentler; with the hatch shut on them she heaves, and heels when it slams
+    sway: t => Math.sin(t * 0.7) * 0.0025 + Math.sin(t * 0.31 + 1) * 0.001 + S.shutK * Math.sin(t * 1.15) * 0.0045 + lurch(0.02, 0.7, 3.1),
+    shake: t => S.shakeAt(t), // (S.quake, js/story/ch5.js)
     layers: [{ img: 'cabin_notile', x: 0, y: 0, full: true, when: () => F().ze_saved || F().tile_held },
       { img: 'cabin_belltile', x: 1101, y: 487, k: 0.5, when: () => !F().ze_saved && !F().tile_held }, // the tile's own drawing, a bell in the waves, on the painted tile
       // the lantern swings against the roll, its flame with it (scripts/repaint_install.py)
       { img: 'cabin_lantern_under', x: 190, y: 152, k: 0.5 },
-      { img: 'cabin_lantern', x: 197, y: 160, k: 0.5, pivot: [221, 163], swing: t => -2 * Math.sin(t * 0.7), over: (g, t) => FX.flame(g, t, 221, 234, 10, 4) }],
-    animFg(g, t) { if (!S.strikeSettled()) S.drawStrike(g, t); },
+      { img: 'cabin_lantern', x: 197, y: 160, k: 0.5, pivot: [221, 163], swing: t => -2 * Math.sin(t * 0.7) - S.shutK * 4.5 * Math.sin(t * 1.9) + lurch(15, 0.55, 3.7), over: (g, t) => FX.flame(g, t, 221, 234, 10, 4) },
+      { img: 'cabin_nohammer', x: 8, y: 377, k: 0.5, when: () => mallet }, // the bench without the mallet, while it's in Alan's hands
+      { img: 'cabin_hatch', x: 420, y: 64, k: 0.5, when: () => false }], // the hatch's two boards (drawn by S.drawHatchShut)
+    animFg(g, t) {
+      if (S.zeHeap && S.zeHeap.im.complete) { const o = S.zeHeap; g.drawImage(o.im, o.x, o.y, o.w, o.h); } // his sweater where he let it fall (painted in this lamplight already)
+      S.cabinSpill(g, t); // off the bunk into the cabin
+      if (!S.strikeSettled()) S.drawStrike(g, t);
+      S.drawWetDrips(g, t);
+    },
+    get grade() { return S.shutK > 0.01 ? `rgba(3,6,12,${(0.07 * S.shutK).toFixed(3)})` : null; }, // no daylight: the lantern alone
     animBack(g, t) {
       FX.sway(g, G.bgImage(), [738, 165, 122, 225], t * 0.44, 1.4, 0); // the oilskins swinging with the swell
-      g.save(); g.beginPath(); g.arc(695, 206, 28, 0, 7); g.clip(); S.windowFog(g, t, [665, 176, 60, 60], '215,220,228', 0.2); g.restore(); // fog past the porthole
+      g.save(); g.beginPath(); g.arc(695, 206, 28, 0, 7); g.clip(); S.windowFog(g, t, [665, 176, 60, 60], '150,154,168', 0.2); g.restore(); // fog past the porthole
+      duskSky(g); // the painting's openings are noon white: at this hour the fog is grey, as on the quay and on deck
+      S.drawHatchShut(g);
     },
-    music: () => F().ze_saved ? null : { id: 'ze_boat_deck', lowpass: 900 }, ambience: 'boat', floor: 'wood', // the deck's music through the boards; Zé's scene has none
+    music: () => F().ze_saved ? null : F().cabin_water ? FLOOD_MUSIC : { id: 'ze_boat_deck', lowpass: 900 }, ambience: 'boat', floor: 'wood', // the deck's music through the boards, then his mother's last night; Zé's scene has none
     occluders: [
       { y: 548, polys: [[[760, 387], [814, 387], [814, 548], [760, 548]]] },                                            // sea chest
       { y: 718, base: [[810, 583], [1000, 718]], polys: [[[810, 425], [840, 415], [1280, 300], [1280, 720], [1000, 720], [837, 585], [810, 585]]] }, // bunk
@@ -317,13 +368,15 @@
     scale: [500, 330, 716, 420],
     light: { ambient: 'rgb(170,150,130)', base: 0.66, flickerShade: 0.25 },
     lights: [
-      { x: 221, y: 226, rgb: '255,185,100', kind: 'flame', seed: 4, glow: 110, ga: 0.3, power: 0.6, reach: 800, floor: [213, 520], height: 300 },
-      { x: 528, y: 80, rgb: '210,215,222', power: 0.25, reach: 700, rim: 0.5, floor: [528, 500], height: 400 }, // hatch light
+      { x: 221, y: 226, rgb: '255,185,100', kind: 'flame', seed: 4, glow: 110, ga: 0.3, get power() { return 0.6 + 0.3 * S.shutK; }, reach: 800, floor: [213, 520], height: 300 },
+      { x: 528, y: 80, rgb: '210,215,222', power: 0.25, reach: 700, rim: 0.5, floor: [528, 500], height: 400, level: () => 1 - 0.97 * S.shutK }, // hatch light
     ],
     entries: { default: [520, 620, 'e'], boat: [520, 620, 'e'] },
     anim(g, t) {
-      if (S.strikeSettled()) S.drawStrike(g, t); // the pieces on the floor, under their feet
-      FX.drips(g, t, [[520, 560, 140, 6.2]], '190,200,210'); // rain dripping through the hatch
+      S.cabinTick(t);
+      if (S.strikeSettled()) S.drawStrike(g, t); // the pieces on the bench
+      if (!(S.water.cabin > 0.02)) FX.drips(g, t, [[520, 560, 140, 6.2]], '190,200,210'); // rain dripping through the hatch
+      else { const y = 600 - 330 * S.water.cabin; FX.drips(g, t, [[470, y, 140, 1.3], [528, y, 138, 0.9], [588, y, 140, 1.7]], '170,185,200'); } // the seams of the hatch, weeping
       if (!F().ze_saved) {
         // the puddle spreads uphill, and the tile glows faintly
         const k = Math.min(1, 0.4 + (t % 30) / 50);
@@ -332,35 +385,216 @@
       }
     },
     npcs: [
-      { id: 'ze', x: 740, y: 640, dir: 'w', set: 'calm', name: 'Zé Coutinho', look: 'narr_look_ze', talk: () => F().ze_saved ? S.done() : say('ze_talk_bunk'), // ze_justdo answers alan_ask_tongue
-        items: { sanches_fragment: () => S.fragmentToZe(), any: () => say(F().ze_saved ? 'alan_fail_09' : 'alan_fail_ze_item') } }, // after the romance he doesn't want Alan off his boat
+      { id: 'ze', x: 740, y: 640, dir: 'w', set: 'calm', name: 'Zé Coutinho', look: 'narr_look_ze', talk: () => F().ze_saved ? S.zeAfter() : say(F().tile_held ? 'ze_talk_flood' : 'ze_talk_bunk'), // ze_justdo answers alan_ask_tongue
+        items: { sanches_fragment: () => S.fragmentToZe(), any: () => say(F().ze_saved ? 'alan_fail_09' : 'ze_talk_flood') } }, // after the romance he doesn't want Alan off his boat
     ],
     hotspots: [
       { name: 'Photograph', rect: [1067, 160, 64, 117], look: 'narr_look_maria' },
       { name: 'Tile on the bunk', rect: [1100, 480, 90, 50], at: [800, 650], face: 'e', when: () => !F().ze_saved && !F().tile_held, look: 'narr_look_bunktile',
-        take: async () => { F().tile_held = true; give('bunktile'); await say('alan_take_tile'); },
-        items: { sanches_fragment: 'alan_fragment_tile' } }, // never rung: nothing happens, nothing is used up
-      { name: 'Hammer', rect: [22, 382, 142, 48], at: [420, 620], face: 'w', look: 'narr_look_hammer',
-        take: () => S.hammerTile(), use: () => S.hammerTile(), items: { bunktile: () => S.hammerTile() } },
-      { name: 'Bunk', rect: [832, 340, 448, 380], look: () => say(F().ze_saved ? 'narr_look_cabin' : F().tile_held ? 'alan_tile_pocket' : 'narr_look_bunktile'),
-        items: { tongue: () => F().tile_held ? say('alan_tile_pocket') : S.breakTile(), bunktile: () => say('alan_fail_04') } },
-      { name: 'Ladder', rect: [437, 85, 182, 416], at: [528, 560], face: 'n', exit: 'boat', entry: 'cabin' },
+        take: () => S.tileTaken(),
+        items: { sanches_fragment: 'alan_fragment_tile', tongue: () => S.tileTaken(() => S.breakTile()) } }, // the tongue is the answer: he picks the tile up himself. The fragment was never rung: nothing happens, nothing is used up
+      { name: 'Hammer', rect: [22, 382, 142, 48], get at() { return BENCH_AT; }, face: 'w', look: 'narr_look_hammer',
+        take: () => S.hammerTile(), use: () => S.hammerTile(), items: { bunktile: () => S.hammerTile(), tongue: () => S.breakTile() } },
+      { name: 'Bunk', rect: [832, 340, 448, 380], look: () => say(F().ze_saved ? 'narr_look_cabin' : F().tile_held ? 'alan_bunk_flood' : 'narr_look_bunktile'),
+        items: { tongue: () => S.tileTaken(() => S.breakTile()), bunktile: () => say('alan_fail_04') } },
+      { name: 'Ladder', rect: [437, 85, 182, 416], at: [528, 560], face: 'n', when: () => !S.cabinShutNow(), exit: 'boat', entry: 'cabin' },
+      { name: 'Ladder', rect: [437, 64, 182, 437], at: [528, 560], face: 'n', when: () => S.cabinShutNow(), look: 'ze_hatch_2', use: async () => { sfx('door_rattle', 0.7); await say('ze_hatch_2'); } }, // shut on them until the tile is broken
     ],
     self: { items: { tongue: () => S.breakTile() } },
     async enter() {
       if (!F().ze_in_cabin) { F().ze_in_cabin = true; }
+      S.cabinRestore();
+      S.romanceArt(); // the scene that follows, fetched from now on: nothing to wait for in the middle of it
     },
   };
+  // ================================================================ THE CABIN FILLS
+  // As they come down the hatch slams on them and the water that was in the tile comes up through the bunk: over the
+  // boards, to the ankles, the knees, the thighs, the waist (js/story/water.js draws it). It climbs with time and with
+  // every blow that fails, and stops just under the bench top and the bunk. It never drowns them: two things to do, and
+  // starting again would only make the player hear it all twice; the hurry is Zé's. Breaking the tile lets it go.
+  // F().cabin_water: the step it has reached (0: not yet begun); kept in the save.
+  const LEVEL = [0, 0.13, 0.27, 0.39, 0.5], TOP = LEVEL.length - 1; // in figure heights
+  const RISE_S = 42;                    // seconds of the player's own time between steps
+  const BENCH_AT = [386, 532], ZE_AT = [690, 622], LADDER_AT = [528, 522];
+  const FLOOD_MUSIC = { id: 'cold_open', vol: 'low' };
+  S.cabinShutNow = () => !!F().cabin_water && !F().ze_saved;
+  S.shutK = 0;                          // the hatch: 0 open, 1 shut
+  let slamT = -99, riseT = 0, riseLast = 0, mallet = false;
+  const lurch = (amp, damp, w) => { const a = performance.now() / 1000 - slamT; return a > 9 ? 0 : amp * Math.exp(-a * damp) * Math.sin(a * w); };
+  const slide = (from, to, ms, fn) => { if (window.FAST) { fn(to); return Promise.resolve(); } const t0 = performance.now(); return new Promise(res => { const st = () => { const k = Math.min(1, (performance.now() - t0) / ms); fn(from + (to - from) * k); if (k < 1) requestAnimationFrame(st); else res(); }; st(); }); };
+  // the bag and its label put away: a scene has begun
+  S.putAway = function () {
+    const E = window.Engine; E.selItem = null; E.renderInv(); E.invHover = false; if (E.hideHover) E.hideHover();
+    const bar = document.getElementById('invbar'), hov = document.getElementById('hover');
+    if (bar) bar.classList.remove('show', 'flash'); if (hov) hov.style.display = 'none';
+  };
+  // the paintings of the scene after the tile, fetched while the player is still busy with it (and kept in use, so memory
+  // doesn't let go of them): no "Loading" in the middle of it
+  let artT = 0;
+  const ROMANCE = /^(ze_(dress|strip3|shirtless|suspenders|give|toss)|alan_(jacket|undress([1-4]|2a)|dress([1-4]|_final)|strike_table|mallet_up|mallet_down|ring|ring_ready))$|^alan_lu_ring_/;
+  S.romanceArt = function () {
+    const E = window.Engine, R = S.CHARS.alan.frames.pairRunIn || {}, Q = S.CHARS.alan.frames.pairRun || {};
+    if (!E.want || window.FAST) return;
+    artT = performance.now();
+    const runs = [].concat(...Object.keys(R).filter(k => ROMANCE.test(k)).map(k => R[k]), ...Object.keys(Q).filter(k => k.split('>').every(x => ROMANCE.test(x))).map(k => Q[k]));
+    const keys = Object.keys(window.SPRITES).filter(k => ROMANCE.test(k)).concat(runs).map(k => 'spr:' + k).concat(...S.ZE_NIGHT.slice(0, 6).concat('cais').map(E.stillKeys));
+    for (const k of keys.reverse()) if (E.IMG[k]) E.touchImg(k); else E.want(k, true);
+  };
+
+  // ---------------------------------------------------------------- the hatch
+  const SKY = [[429, 72], [634, 72], [600, 138], [450, 138]];
+  const trace = (g, P) => { g.beginPath(); P.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x, y)); g.closePath(); };
+  const openings = g => { trace(g, SKY); g.moveTo(724, 209); g.arc(695, 209, 29, 0, 7); };
+  function duskSky(g) { g.save(); openings(g); g.clip(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(122,125,140)'; g.fillRect(420, 60, 320, 190); g.restore(); }
+  // the two boards coming together over the opening, and the daylight gone from round the ladder
+  S.drawHatchShut = function (g) {
+    const k = S.shutK, im = G.image('lay:cabin_hatch'); if (!(k > 0) || !im) return;
+    const off = (1 - k) * 112, w = im.width / 2;
+    g.save(); g.beginPath(); g.rect(415, 60, 230, 90); g.clip();
+    for (const s of [0, 1]) { g.save(); g.beginPath(); g.rect(s ? 530 : 420 - off, 60, s ? 120 : 110 + off - off, 90); g.clip(); g.drawImage(im, s * w, 0, w, im.height, 420 + s * w / 2 + (s ? off : -off), 64, w / 2, im.height / 2); g.restore(); }
+    g.restore();
+    const d = k * k;
+    g.save(); g.globalCompositeOperation = 'multiply';
+    for (const [x, y, rx, ry, a] of [[530, 110, 215, 150, 0.5], [528, 330, 190, 230, 0.2], [530, 548, 190, 62, 0.4]]) {
+      g.save(); g.translate(x, y); g.scale(rx, ry); const f = g.createRadialGradient(0, 0, 0, 0, 0, 1), c = v => { const u = Math.round(255 * (1 - a * d * v)); return `rgb(${u},${u},${Math.min(255, u + 4)})`; };
+      f.addColorStop(0, c(1)); f.addColorStop(0.55, c(0.75)); f.addColorStop(1, 'rgb(255,255,255)'); g.fillStyle = f; g.fillRect(-1, -1, 2, 2); g.restore();
+    }
+    g.restore();
+  };
+  const slam = async () => { await slide(S.shutK, 1, 130, k => { S.shutK = k; }); sfx('hatch_slam', 1); slamT = performance.now() / 1000; S.quake(1.8); };
+
+  // ---------------------------------------------------------------- the water coming off the bunk
+  // from the soaked blanket's edge down over the side board, in ropes that break and join; it fails when the tile does
+  let spill = 0;
+  S.cabinSpill = function (g, t) {
+    const want = S.cabinShutNow() && S.water.cabin > 0.004 ? 1 : 0; spill += (want - spill) * 0.04; if (spill < 0.02) return;
+    const L = S.water.cabin || 0;
+    g.save(); g.lineCap = 'round';
+    // many thin strands, each barely there: together a moving sheet, darker than the blanket, the lantern caught in it
+    for (let i = 0; i < 30; i++) {
+      const r = (i * 0.618) % 1, r2 = (i * 0.755 + 0.3) % 1, x = 966 + r * 96, y = 540 + r * 66 + r2 * 16, foot = Math.min(720, 700 + (x - 1000) * 0.72 - L * 420); if (foot < y + 8) continue;
+      const n = 0.5 + 0.5 * Math.sin(t * (1.3 + r2 * 2.2) + i * 1.9), bend = 5 * Math.sin(t * 1.1 + i * 2.7), lit = i % 4 === 0;
+      const f = g.createLinearGradient(0, y, 0, foot), c = lit ? '168,160,146' : '58,68,80', a = (lit ? 0.10 + 0.16 * n : 0.16 + 0.14 * n) * spill;
+      f.addColorStop(0, `rgba(${c},0)`); f.addColorStop(0.25, `rgba(${c},${a.toFixed(3)})`); f.addColorStop(1, `rgba(${c},${(a * 0.8).toFixed(3)})`);
+      g.strokeStyle = f; g.lineWidth = lit ? 1.2 + r2 * 1.4 : 3 + r2 * 5; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x - 3 + bend * 0.4, (y + foot) / 2, x - 6 + bend, foot); g.stroke();
+      if (lit) { const u = (t * (0.9 + r2 * 0.5) + r) % 1, py = y + (foot - y) * u; g.fillStyle = `rgba(214,204,184,${(0.4 * Math.sin(Math.PI * u) * spill).toFixed(3)})`; g.beginPath(); g.ellipse(x - 5 * u + bend * u, py, 1.3, 5 + 6 * u, 0, 0, 7); g.fill(); }
+      if (i % 3 === 0) { const q = (t * 0.8 + r2) % 1; g.strokeStyle = `rgba(190,186,174,${(0.28 * (1 - q) * spill).toFixed(3)})`; g.lineWidth = 1; g.beginPath(); g.ellipse(x - 6 + bend, foot, 3 + 16 * q, 1 + 4 * q, 0, 0, 7); g.stroke(); }
+    }
+    g.restore();
+  };
+
+  // ---------------------------------------------------------------- wet through
+  // their clothes darkened up to where the water came, and dripping (E.skinTint, js/engine/actor.js: a painting is
+  // changed before it is lit); not on the paintings of them undressed, or together
+  let wetTo = { alan: 0, ze: 0 }, wetK = { alan: 0, ze: 0 }, wetVer = 2e9;
+  const BARE = /undress|dress(\d|_final)|jacket|shirtless|strip|pair|ze_dress|ze_b(are|races)|ze_(un|dr)\d|suspenders/, wetCv = new WeakMap();
+  S.soak = v => { wetTo = { alan: v, ze: v }; };
+  S.dryOff = () => { wetTo = { alan: 0, ze: 0 }; };
+  function wetTint(actor, key, im) {
+    if (!E0.room || E0.room.id !== 'cabin' || !im || !im.width) return im;
+    const who = actor === E0.player ? 'alan' : actor.id, k = Math.round((wetK[who] || 0) * 12) / 12; un = /^ze_(?:un(\d\d)|bare)/.exec(key); if (!(k > 0) || (BARE.test(key) && !un)) return im;
+    const top = !un ? 1 : un[1] ? Math.max(0, Math.min(1, (36 - un[1]) / 9)) : 0; // Zé pulling his jumper off: his chest is dry, his oilskins stay wet
+    const m = window.SPRITES[key]; if (!m) return im;
+    const sig = (im._sig || '') + '|' + (im._v || 0) + '|' + k; let c = wetCv.get(im);
+    if (c && c._wet === sig) return c;
+    if (!c) { c = document.createElement('canvas'); wetCv.set(im, c); }
+    if (c.width !== im.width || c.height !== im.height) { c.width = im.width; c.height = im.height; }
+    const x = c.getContext('2d'); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0);
+    const waist = m.fy - m.h * 0.57, line = m.fy - m.h * (top > 0 ? 0.66 : 0.57), f = x.createLinearGradient(0, line - 20, 0, line + 70); // (up to the chest: it splashed)
+    f.addColorStop(0, 'rgba(7,13,24,0)'); f.addColorStop(1, `rgba(7,13,24,${(0.46 * k).toFixed(3)})`);
+    x.globalCompositeOperation = 'source-atop'; x.fillStyle = f;
+    if (top > 0 && top < 1) { x.globalAlpha = top; x.fillRect(0, line - 20, c.width, waist - line + 20); x.globalAlpha = 1; x.fillRect(0, waist, c.width, c.height); } else x.fillRect(0, line - 20, c.width, c.height);
+    // the cloth shining where it clings: thin runs of lantern light
+    for (let i = 0; i < 26; i++) { const u = (i * 0.618) % 1, y = (un ? waist : line) + 40 + ((i * 97) % 100) / 100 * m.h * (un ? 0.44 : 0.52), X = u * c.width; x.strokeStyle = `rgba(255,214,160,${(0.26 * k).toFixed(3)})`; x.lineWidth = 1.4 + i % 3; x.beginPath(); x.moveTo(X, y); x.quadraticCurveTo(X + 3 - i % 7, y + 12, X + 1, y + 24 + i % 4 * 7); x.stroke(); }
+    c._wet = sig; c._v = (wetVer += 1);
+    return c;
+  }
+  const E0 = window.Engine; E0.skinTint = wetTint;
+  S.drawWetDrips = function (g, t) {
+    for (const [who, a] of [['alan', G.player], ['ze', G.npc('ze')]]) {
+      wetK[who] += (wetTo[who] - wetK[who]) * 0.03; if (wetK[who] < 0.01 && !wetTo[who]) wetK[who] = 0;
+      if (!a || !a.visible || a.pairKey || wetK[who] < 0.25 || (S.water.cabin || 0) > 0.06 || BARE.test(a.cur || '')) continue;
+      const h = a.height(), D = [[-0.09, 0.46, 1.1], [0.05, 0.44, 0.8], [0.1, 0.5, 1.6], [-0.03, 0.12, 0.7]];
+      FX.drips(g, t + (who === 'ze' ? 0.4 : 0), D.map(([dx, up, per]) => [a.x + dx * h, a.y - 2 + dx * 20, a.y - up * h, per / wetK[who]]), '170,184,198');
+    }
+  };
+
+  // ---------------------------------------------------------------- the beats
+  // Zé at the hatch: up the ladder, both hands on the boards, and it doesn't give
+  async function zeShoves(n) {
+    const ze = G.npc('ze'); if (!ze) return;
+    ze.pose = null; if (!window.FAST) { ze.set = 'calm'; await ze.walkTo(600, 548); await ze.walkTo(...LADDER_AT); } // (walking: his own steps)
+    const fixed = ze.def.fixedDir; ze.def.fixedDir = true; ze.dir = 'e'; ze.h = window.Engine.scaleAt(LADDER_AT[1]); ze.footRow = LADDER_AT[1];
+    ze.crossFade(0.12); ze.pose = 'shove'; ze.x = LADDER_AT[0]; sfx('ladder_creak', 0.5);
+    await slide(LADDER_AT[1], LADDER_AT[1] - 40, 340, y => { ze.y = y; });
+    for (let i = 0; i < n; i++) {
+      await T(i ? 260 : 120); await slide(LADDER_AT[1] - 40, LADDER_AT[1] - 54, 90, y => { ze.y = y; }); sfx('shutter_bang', 0.55, 0.8 + i * 0.07); S.quake(0.5);
+      await T(240); await slide(LADDER_AT[1] - 54, LADDER_AT[1] - 40, 180, y => { ze.y = y; });
+    }
+    return async () => { // and down again, off it
+      await slide(ze.y, LADDER_AT[1], 260, y => { ze.y = y; }); ze.def.fixedDir = fixed; ze.h = null; ze.footRow = null;
+      ze.crossFade(0.12); ze.pose = null; if (!window.FAST) { ze.set = 'calm'; await ze.walkTo(...ZE_AT); } else { ze.x = ZE_AT[0]; ze.y = ZE_AT[1]; }
+      ze.set = 'panic'; ze.dir = G.player.x > ze.x ? 'e' : 'w';
+    };
+  }
+  S.cabinShut = async function () {
+    if (F().cabin_water || F().ze_saved) return;
+    const ze = G.npc('ze'), p = G.player;
+    F().cabin_water = 1; riseT = 0; S.putAway(); S.romanceArt();
+    sfx('timber_creak', 0.9); S.rumble(1.2); await T(900);
+    await slam(); Sound.cue(FLOOD_MUSIC, { xf: 2 }); sfx('building_creak', 0.7);
+    p.dir = 'e'; if (ze) ze.dir = 'w';
+    await T(700);
+    if (!window.FAST) p.walkTo(400, 640).then(() => { p.dir = 'e'; }); // out of his way
+    const down = await zeShoves(2);
+    await say('ze_hatch_1', 'alan_cabin_shut', 'ze_never');
+    sfx('water_seep', 0.8); S.waterTo('cabin', 0.05, 2600);
+    await G.say('narr_cabin_water', { offscreen: true });
+    const rise = S.waterTo('cabin', LEVEL[1], 3600); sfx('water_rise', 0.6);
+    if (down) await down();
+    await say('ze_water_1'); await rise; await joke('alan_cabin_river');
+    if (G.autosave) G.autosave();
+  };
+  // as it was left (a save made while the water was up): the hatch shut, the water at its step, Zé as he was. A loaded save
+  // skips enter(), so the first frame drawn does it (S.cabinTick)
+  let restored = null;
+  S.cabinRestore = () => {
+    const up = S.cabinShutNow(), ze = G.npc('ze'); restored = E0.state;
+    S.shutK = up ? 1 : 0; S.water.cabin = up ? LEVEL[F().cabin_water] : 0; riseT = 0; mallet = false; strike = null; wetTo = { alan: 0, ze: 0 }; wetK = { alan: 0, ze: 0 };
+    if (ze && up) { ze.set = 'panic'; ze.x = ZE_AT[0]; ze.y = ZE_AT[1]; }
+  };
+  const CRY = { 2: 'ze_rise_2', 3: 'ze_rise_3', 4: 'ze_rise_4' };
+  // a step up: with time, or after a blow that failed
+  S.cabinRise = async function () {
+    const n = Math.min(TOP, (F().cabin_water || 1) + 1); riseT = 0;
+    if (n === F().cabin_water) { // as high as it goes: he asks for anything, once; after that only the boat complains
+      if (!F().cabin_hint) { F().cabin_hint = true; await say('ze_rise_hint'); } else { sfx('timber_creak', 0.8); S.rumble(1.4); }
+      return;
+    }
+    F().cabin_water = n; sfx('water_rise_' + n, 0.7); S.rumble(1.6);
+    const up = S.waterTo('cabin', LEVEL[n], 4200); await T(900);
+    if (n === 3) { const down = await zeShoves(2); await say(CRY[n]); if (down) await down(); } else await say(CRY[n]);
+    await up;
+  };
+  S.cabinTick = function (t) {
+    if (restored !== E0.state) S.cabinRestore();
+    const now = performance.now(), dt = Math.min(0.25, (now - riseLast) / 1000); riseLast = now;
+    if (now - artT > 5000 && F().cabin_water && !F().ze_romance) S.romanceArt();
+    if (F().ze_saved || G.isBusy || E0.still) return;
+    if (!F().cabin_water) { riseT += dt; if (riseT > (window.FAST ? 0 : 0.7)) G.busy(() => S.cabinShut()); return; }
+    riseT += dt; if (riseT > RISE_S) G.busy(() => S.cabinRise());
+  };
+
   // the fragment of Sanches bronze, given to Zé once the tile is broken (optional)
   S.fragmentToZe = async function () {
-    if (!F().ze_saved) return say('alan_fail_ze_item');
+    if (!F().ze_saved) return say('ze_talk_flood');
     G.takeItem('sanches_fragment'); F().fragment_given = true;
     await say('alan_fragment_ze', 'ze_fragment');
   };
-  // the tile set down on the boards in front of Alan, and what happens when he hits it
+  // the tile set down on the bench, above the water, and what happens when he hits it
   let strike = null;
   const T = ms => G.wait(window.FAST ? 20 : ms);
-  const tileSpot = () => { const p = G.player; return [p.x + (p.dir === 'w' ? -90 : 90), p.y - 8]; };
+  const TILE_AT = [268, 386]; // on the bench's top, under the tongue's (and the mallet's) head when he swings from BENCH_AT
   S.strikeSettled = () => !!strike && !!strike.broken && performance.now() - strike.t0 > 700;
   S.drawStrike = function (g, t) {
     if (!strike) return;
@@ -368,62 +602,90 @@
     g.save();
     if (!strike.broken) {
       const hop = strike.hop ? Math.max(0, Math.sin(Math.min(1, (performance.now() - strike.hop) / 260) * Math.PI)) * 10 : 0;
-      g.translate(x, y - hop); g.scale(1, 0.42);
+      g.translate(x, y - hop); g.scale(0.62, 0.62); g.transform(1, 0, -0.35, 0.4, 0, 0); // flat on the bench, in its perspective
       g.fillStyle = '#eef2f6'; g.strokeStyle = '#1d140e'; g.lineWidth = 2; g.fillRect(-22, -22, 44, 44); g.strokeRect(-22, -22, 44, 44);
       g.strokeStyle = '#1f4fa8'; g.lineWidth = 3; g.strokeRect(-17, -17, 34, 34);
       g.beginPath(); g.moveTo(-12, 8); g.bezierCurveTo(-6, -8, 4, 6, 12, -10); g.stroke();
       g.globalAlpha = 0.35; g.fillStyle = '#7ab0ff'; g.beginPath(); g.ellipse(0, 0, 40, 40, 0, 0, 7); g.fill(); // it glows faintly
     } else {
-      // shards skitter out, and the sea it held runs away between the boards
+      // shards skitter over the bench, and the light it held goes out of it
       for (let i = 0; i < 14; i++) {
         // each a broken piece of its own shape, spinning as it flies, still and flat on the boards once it lands
-        const a = i * 2.39, d = Math.min(1, k * 1.6) * (30 + (i * 17) % 60), r = 4 + (i * 7) % 5, n = 3 + i % 3;
+        const a = i * 2.39, d = Math.min(1, k * 1.6) * (16 + (i * 17) % 52), r = 3 + (i * 7) % 4, n = 3 + i % 3;
         g.fillStyle = i % 3 ? '#b9b3a6' : '#2a4678'; g.strokeStyle = 'rgba(20,12,8,0.6)'; g.lineWidth = 1;
-        g.save(); g.translate(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.35); g.scale(1, 0.42); g.rotate(a + Math.min(k, 0.6) * 3);
+        g.save(); g.translate(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.12 - Math.cos(a) * d * 0.16); g.scale(1, 0.42); g.rotate(a + Math.min(k, 0.6) * 3);
         g.beginPath(); for (let j = 0; j < n; j++) { const b = (j + ((i * 5 + j * 3) % 4) * 0.12) * 2 * Math.PI / n, q = r * (0.75 + ((i * 3 + j * 5) % 5) * 0.12); g[j ? 'lineTo' : 'moveTo'](Math.cos(b) * q, Math.sin(b) * q); }
         g.closePath(); g.fill(); g.stroke(); g.restore();
       }
-      if (k < 1.5) { g.globalAlpha = 0.5 * (1 - k / 1.5); g.fillStyle = '#9cc4ff'; g.beginPath(); g.ellipse(x, y, 30 + k * 90, 8 + k * 20, 0, 0, 7); g.fill(); }
+      if (k < 1.5) { g.globalAlpha = 0.5 * (1 - k / 1.5); g.fillStyle = '#9cc4ff'; g.beginPath(); g.ellipse(x, y, 20 + k * 70, 6 + k * 14, 0, 0, 7); g.fill(); }
     }
     g.restore();
   };
-  // the hammer bounces off it: the sea won't break for iron
+  // to the bench, with Zé well clear of the swing (the tongue and the mallet both come round a long way)
+  async function toBench() {
+    const p = G.player, ze = G.npc('ze');
+    if (ze && Math.hypot(ze.x - BENCH_AT[0], ze.y - BENCH_AT[1]) < 250) { if (window.FAST) [ze.x, ze.y] = ZE_AT; else await ze.walkTo(...ZE_AT); }
+    if (window.FAST) [p.x, p.y] = BENCH_AT; else await p.walkTo(...BENCH_AT);
+    p.dir = 'w'; if (ze) ze.dir = 'w';
+    if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(['alan_strike_table', 'alan_mallet_up', 'alan_mallet_down'].map(k => 'spr:' + k));
+  }
+  // the hammer bounces off it: the sea won't break for iron, and the water comes up for the blow
+  // the tile up off the bunk; the bell's tongue used on it where it lies goes straight on to the bench (`then`)
+  S.tileTaken = async function (then) {
+    if (!F().ze_saved && !F().tile_held) { F().tile_held = true; give('bunktile'); await say('alan_take_tile'); }
+    if (then) await then();
+  };
   S.hammerTile = async function () {
     if (F().ze_saved) return say('alan_fail_use');
     if (!F().tile_held) return say(F().ze_in_cabin ? 'narr_look_hammer' : 'alan_fail_use');
     if (F().hammer_tried) return say('alan_hammer');
     const p = G.player;
     await G.busy(async () => {
-      p.pose = 'reach'; sfx('hammer_lift', 0.5); await T(500); p.pose = null;
-      strike = { at: tileSpot(), t0: performance.now() };
-      for (let i = 0; i < 2; i++) { await S.swing('strikeLow'); sfx('hammer_bounce'); strike.hop = performance.now(); await T(300); }
-      p.crossFade(0.08); p.pose = null; await T(250);
+      if (!F().cabin_water) await S.cabinShut();
+      S.putAway(); await toBench();
+      p.pose = 'reach'; await T(420); strike = { at: TILE_AT, t0: performance.now() }; sfx('stone_clack', 0.4); await T(260); // the tile down on the bench
+      sfx('hammer_lift', 0.5); mallet = true; p.crossFade(0.1); p.pose = 'malletUp'; await T(620);
+      for (let i = 0; i < 2; i++) {
+        if (i) { p.crossFade(0.12); p.pose = 'malletUp'; await T(520); }
+        p.crossFade(0.04); p.pose = 'malletDown'; await T(70); sfx('hammer_bounce'); strike.hop = performance.now(); S.quake(0.25); await T(430);
+      }
+      p.crossFade(0.1); p.pose = 'reach'; mallet = false; await T(300); p.pose = null;
       await say('alan_hammer');
-      p.pose = 'reach'; await T(400); strike = null; p.pose = null; // back in the pocket
+      p.dir = 'w'; await T(200); p.pose = 'reach'; await T(400); strike = null; p.pose = null; // back in the pocket
+      F().hammer_tried = true;
+      await S.cabinRise();
     });
-    F().hammer_tried = true;
   };
   S.breakTile = async function () {
     if (F().ze_saved) return S.done();
     if (!F().tile_held) return say('narr_look_bunktile');
-    await joke('alan_ask_tongue'); await say('ze_justdo');
-    const p = G.player;
-    p.pose = 'reach'; await T(450); p.pose = null;
-    strike = { at: tileSpot(), t0: performance.now() };
-    await S.swing('strikeLow');
-    sfx('tile_shatter'); Sound.cue('bell_motif'); strike.broken = true; strike.t0 = performance.now();
-    G.takeItem('bunktile'); F().tile_held = false; F().ze_saved = true;
+    const p = G.player, ze = G.npc('ze');
+    if (!F().cabin_water) await S.cabinShut();
+    S.putAway(); await toBench();
+    p.pose = 'reach'; await T(450); strike = { at: TILE_AT, t0: performance.now() }; sfx('stone_clack', 0.4); await T(250); p.pose = null;
+    await joke('alan_ask_tongue');
+    // it knows: the water comes for the bench
+    sfx('water_rise_4', 0.9); S.rumble(2.6); const surge = S.waterTo('cabin', 0.56, 2400);
+    await say('ze_justdo'); p.dir = 'w'; await surge;
+    await S.swing('strikeTable');
+    sfx('tile_shatter'); Sound.cue('bell_motif'); strike.broken = true; strike.t0 = performance.now(); S.quake(1.4);
+    G.takeItem('bunktile'); F().tile_held = false; F().ze_saved = true; S.putAway();
+    S.soak(1);
     await T(700); p.crossFade(0.08); p.pose = null;
+    // and all of it goes, down through the boards; the hatch falls open on the evening
+    sfx('water_drain'); const gone = S.waterTo('cabin', 0, 3600); await T(1500);
+    sfx('hatch_slam', 0.55); S.quake(0.5); await slide(S.shutK, 0, 300, k => { S.shutK = k; });
+    await gone; await T(700);
     await G.showStill('cais', async () => {
-      clock('18:25');
-      sfx('water_drain');
+      clock('18:25'); if (ze) ze.set = 'calm'; // (out of his crouch behind the painting)
       await G.say('narr_turn', { offscreen: true });
     }, { hold: 2500, zoom: [1.0, 1.06] });
     G.refreshNpcs();
     Sound.cue(null, { xf: 3 }); // then only the boat: water and timber
+    await T(1600); // the two of them, soaked, and alive
+    await say('ze_alive'); await T(500);
     await say('alan_turned', 'ze_knew', 'alan_two_sentences');
     await S.romance();
-    const ze = G.npc('ze');
     if (S.flingBeat) await S.flingBeat(3, true);
     // back from the dark at arm's length, facing each other: what he gives, he gives to Alan
     if (ze) { ze.x = 680; ze.y = 640; ze.dir = 'e'; p.x = 842; p.y = 642; p.dir = 'w'; }
@@ -441,75 +703,90 @@
     await say('alan_pessoa_mention');
     await say('ze_sardine'); ze.pose = 'toss'; await T(620); give('sardine'); await T(420); ze.pose = null;
     strike = null;
-    await say('alan_sardine', 'ze_river', 'ze_river_2', 'alan_river_2');
+    await say('alan_sardine', 'ze_river', 'ze_river_sea', 'alan_river_2');
   };
   // Zé and Alan: one quick, fierce moment in the lantern light, then back to the night's business
+  // Zé out of his sweater ('un') or back into it ('dr'), one movement each (js/story/zeruns.js), its sounds on its frames;
+  // the sweater he drops stays on the boards (S.zeHeap, drawn by the cabin) when he moves on
+  // (upto: only the first so many frames, for a movement a painting cuts into)
+  S.zeRun = async function (ze, k, upto) {
+    const R = S.ZE_RUNS, run = upto ? R[k].slice(0, upto) : R[k], T = ms => G.wait(window.FAST ? 20 : Math.max(0, ms)), now = () => performance.now(), fr = ze.c.frames, set = ze.set && fr.sets && fr.sets[ze.set], Fz = set && set.poses ? set : fr, id = 'zr_' + k;
+    if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(run.map(f => 'spr:' + f));
+    Fz.poses = Object.assign({}, Fz.poses, { [id]: { frames: run, fps: R.fps } });
+    const heap = new Image(); if (k === 'un') heap.src = 'art/sprites/ze_heap.webp';
+    ze.pose = id; const t0 = now();
+    for (const [s, v, n] of R.snd[k]) if (n < run.length) { await T(t0 + n * 1000 / R.fps - now()); sfx(s, v); }
+    await T(t0 + run.length * 1000 / R.fps - now());
+    if (k === 'un') { const H = R.heap, q = ze.height() / H.h; S.zeHeap = { im: heap, x: ze.x + H.dx * q, y: ze.y + H.dy * q, w: H.w * q, h: H.hh * q }; }
+  };
   S.romance = async function () {
     if (F().ze_romance) return;
     F().ze_romance = true;
     const ze = G.npc('ze'), p = G.player, E = window.Engine;
     const T = ms => G.wait(window.FAST ? 20 : ms);
-    const zeArt = E.ensure && !window.FAST ? E.ensure(['ze_dress', 'ze_strip3', 'ze_shirtless', 'ze_suspenders'].filter(k => window.SPRITES[k]).map(k => 'spr:' + k)) : null;
+    const zeArt = E.ensure && !window.FAST ? E.ensure(S.ZE_RUNS.un.concat('ze_bare').map(k => 'spr:' + k)) : null;
+    S.romanceArt();
     await G.busy(async () => {
       if (ze) { ze.pose = null; await p.walkTo(ze.x + 120, ze.y); p.dir = 'w'; ze.dir = 'e'; }
-      await say('ze_rom_1');
-      // the sweater comes off over his head
+      // wet to the bone, both of them: the jumper comes off over his head because of that, and Alan can't look anywhere else
       if (ze) {
         await zeArt;
-        ze.pose = 'ze_dress';
-        await T(800);
-        ze.pose = 'ze_strip3';
-        sfx('sheet_slap', 0.25);
-        await T(900);
-        ze.pose = 'ze_shirtless';
+        await S.zeRun(ze, 'un'); // the braces first, or it can't come off
+        ze.pose = 'ze_bare';
       }
-      // he's already half in love with someone else: he says so, Zé leaves him the door, and Alan chooses
-      await G.wait(window.FAST ? 20 : 700);
-      await say('ze_rom_admire');
-      await say('alan_rom_hesitate');
-      if (ze) { const zx = ze.x; for (let i = 0; i < 5 && !window.FAST; i++) { ze.x -= 6; await T(60); } ze.x = window.FAST ? zx - 30 : ze.x; }
-      await say('ze_rom_hold_2');
-      await T(1400);
-      await G.say('narr_rom_choice', { offscreen: true });
-      if (ze) { await p.walkTo(ze.x + 95, ze.y); p.dir = 'w'; } // Alan closes the gap himself
-      await say('ze_rom_take'); // and from there Zé is in charge
-      await say('alan_rom_1', 'ze_rom_2');
-      const home = p.x;
-      if (!S.discreet()) { // Discreet: straight from the build-up to the afterwards
-      // the two of them as one painted pair: Zé on the left, Alan on the right (Alan steps into it, Zé stays put)
-      if (!ze || !await S.pairIn(ze, 'pair_unbutton')) { p.dir = 'e'; p.pose = 'pair_unbutton'; }
-      sfx('sheet_slap', 0.2); sfx('v_ze_sigh', 0.5);
-      await T(2200);
-      await S.pairStep('pair_kiss'); sfx('v_alan_mmm', 0.5); await T(1200); sfx('v_ze_moan', 0.45); await T(1300);
-      await S.pairStep('pair_brow'); sfx('v_alan_sigh', 0.45); await T(1600);
-      await G.showStill('still_ze_kiss', () => G.say('narr_rom_1', { offscreen: true }), { zoom: [1.02, 1.16], pan: [[0.5, 0.45], [0.5, 0.4]], keep: true });
-      // a quick tumble onto the bunk, the same night
-      await G.fade(true); await T(600);
-      await G.showStill('still_ze_bunk', async () => {
-        await G.fade(false); sfx('v_alan_groan', 0.45); await T(1600);
-        await G.say('narr_rom_2', { offscreen: true });
-      }, { zoom: [1.0, 1.1], pan: [[0.55, 0.55], [0.6, 0.5]], keep: true });
-      await G.fade(true); G.endStill();
-      } else { await G.fade(true); if (ze) ze.visible = false; await T(900); }
-      if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(['alan_jacket', 'alan_undress4', 'alan_dress1', 'alan_dress2', 'alan_dress3', 'alan_dress4', 'alan_button', 'ze_shirtless', 'ze_dress', 'ze_suspenders'].map(k => 'spr:' + k));
-      // apart again, putting themselves back together (Alan's washhouse frames, played backwards)
-      p.x = home; p.dir = 'w'; p.pose = 'jacket'; p.pairWho = p.pairNpc = p.pairKey = null; // nothing on but the jacket held in front
-      if (ze) { ze.visible = true; ze.pose = 'ze_shirtless'; }
+      await say('ze_wet_1'); await T(700);
+      await say('alan_wet_1', 'ze_wet_2', 'alan_wet_2'); await T(300);
+      await say('ze_wet_3', 'alan_wet_3');
+      await say('ze_rom_admire', 'ze_wet_4'); // the suggestion: out of those wet things
+      const zx = ze ? ze.x : p.x, full = !S.discreet(), KISS = 100; // (the embrace as far as the middle of the kiss)
+      const em = ze && full && E.ensure && !window.FAST ? E.ensure(S.ZE_RUNS.em.slice(0, KISS).map(k => 'spr:' + k).concat(E.stillKeys(S.ZE_NIGHT[0]))) : null; // (fetched while they talk)
+      await say('alan_rom_tempted');
+      let home = p.x;
+      if (full) {
+        // Alan closes the gap himself and goes for the kiss; both men in every frame, on Zé's place (js/story/embrace.js), and in
+        // the middle of it the paintings take over
+        let run = null;
+        if (ze) {
+          await p.walkTo(zx + S.ZE_RUNS.dist * ze.height() / 720, ze.y); p.dir = 'w'; home = p.x;
+          await em;
+          run = S.zeRun(ze, 'em', KISS); await T(75); p.visible = false; // (Alan goes once he is in the frames)
+          await T((KISS - 18) * 1000 / S.ZE_RUNS.fps - 75);
+        }
+        await G.showStill(S.ZE_NIGHT[0], async () => {
+          await run; if (ze) ze.pose = S.ZE_RUNS.em[KISS - 1];
+          S.dryOff();
+          F().quay_heard = true; // (and so does everybody on the quay: their lines afterwards)
+          await S.zeNight(); // the paintings, to the bunk (js/story/zenight.js)
+        }, Object.assign({ keep: true, dur: 8 }, S.nightCam(0)));
+        await G.fade(true); G.endStill();
+      } else { // Discreet: the ladder, his choice, and straight from there to the afterwards
+        await say('ze_rom_ladder');
+        await T(1400); S.dryOff();
+        await G.say('narr_rom_ladder', { offscreen: true });
+        if (ze) { await p.walkTo(ze.x + S.ZE_RUNS.dist * ze.height() / 720, ze.y); p.dir = 'w'; }
+        await say('ze_rom_take', 'alan_rom_1', 'ze_rom_2'); home = p.x;
+        await G.fade(true); if (ze) ze.visible = false; await T(900);
+      }
+      if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(S.ZE_RUNS.dr.map(k => 'spr:' + k));
+      // apart again, putting themselves back together: Alan as after the bath (js/story/dressing.js), Zé a little behind him
+      const D = S.dressing('w');
+      p.visible = true; p.x = home + 60; p.dir = 'w'; p.pairWho = p.pairNpc = p.pairKey = null; if (!S.discreet()) await D.soreLoad(); await D.stand();
+      if (ze) { ze.visible = true; ze.pose = 'ze_dr00'; ze.x = home - 230; S.zeHeap = null; }  // (across the clothes on the floor from him, his sweater in his hand again)
       await T(500); await G.fade(false);
-      await say('alan_rom_2');
-      if (ze) ze.pose = 'ze_dress';
-      // dressing again, the same frames as after the bath and upstairs: trunks, jeans, tee, jacket
-      const D = k => window.SPRITES['alan_dress' + k] ? 'alan_dress' + k : null;
-      p.pose = 'undress4'; await T(700);                                   // trunks back on
-      if (D(1)) { p.pose = D(1); await T(700); }                           // jeans in hand
-      if (D(2)) { p.pose = D(2); await T(800); }                           // hopping into them
-      p.pose = D(3) || 'undress2'; await T(800);                           // the tee coming down
-      p.pose = D(4) || 'undress1'; if (ze) ze.pose = 'ze_suspenders'; await T(800); // jacket back on
-      p.pose = 'button';
-      await say('ze_rom_3');
-      if (ze) ze.pose = null; p.pose = null;
-      await say('alan_rom_3', 'gag_ze', 'gag_alan_ze');
-      await T(600); await say('alan_rom_guilt'); // the trowel man deserves the truth
+      if (!S.discreet()) { // the slaps, felt: the first thing. His hand goes to it, and stays
+        if (ze) ze.dir = 'e'; sfx('cloth_shirt', 0.2); await D.sore(); await say('alan_boat_35');
+        const reb = D.soreRub(); await say('ze_boat_36'); await reb; await D.soreOff();
+        await D.jeans(true);
+      } else {
+        await say('alan_rom_2');
+        await Promise.all([D.jeans(true), T(1700).then(() => say('ze_rom_3'))]);
+        await say('alan_rom_3');
+      }
+      // his sweater while Alan does the T-shirt and the jacket: over the head, down, braces up
+      const his = ze ? T(450).then(() => S.zeRun(ze, 'dr')) : null;
+      await D.teeOn(); await D.jacket(); await his; D.done();
+      if (ze) ze.pose = null;
+      if (S.discreet()) await say('gag_ze', 'gag_alan_ze'); else await say('alan_boat_36');
     });
   };
   S.ch4End = async function () {

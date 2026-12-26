@@ -1,0 +1,3 @@
+ze_night_18: "sea monster"
+ze_night_23: "Sea Monster"
+ze_night_25: "sea monster"

@@ -1,0 +1,12 @@
+// usage: node live.mjs <liveUrl> <saves dir> <out.json>   short check on the published game: version, BATH_RUNS.scoop, the looks of VOI-003, the order at Lacerda's, a voice file and a sound file arrive
+import { createRequire } from 'module'; import fs from 'fs';
+const { chromium } = createRequire('/opt/node22/lib/node_modules/')('playwright'); const [,, url, dir, out] = process.argv;
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--autoplay-policy=no-user-gesture-required'], ...(process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {}) });
+const p = await (await b.newContext({ viewport: { width: 1280, height: 720 } })).newPage(), errs = [], bad = []; p.on('pageerror', e => errs.push(e.message)); p.on('response', r => { if (r.status() >= 400) bad.push(r.status() + ' ' + r.url()); });
+await p.addInitScript(() => { window.FAST = true; localStorage.setItem('drowned-bell-tips', JSON.stringify({ seen: [], off: true })); });
+await p.goto(url + '?life=0', { timeout: 120000 }); await p.waitForSelector('#title.ready', { timeout: 180000 });
+const load = n => JSON.parse(fs.readFileSync(`${dir}/${n}.json`)).state;
+const r = await p.evaluate(async ([a, c, d]) => { document.querySelector('#title').classList.add('hidden'); try { Sound.init && Sound.init(); } catch (e) {} const w = ms => new Promise(r => setTimeout(r, ms)), said = [], pv = Sound.playVoice; Sound.playVoice = function (id, ...x) { said.push(id); return pv.call(this, id, ...x); };
+  const go = async (s, t, v) => { await Promise.race([Game.loadSave(s), w(40000)]); let q = 0; for (let i = 0; i < 300 && q < 5; i++) { await w(50); const g = document.querySelectorAll('#dialog.open button'); if (g.length) g[g.length - 1].click(); q = Engine.busy ? 0 : q + 1; } said.length = 0; let done = false; Game.act(t, v).then(() => done = true, e => done = e.message); for (let i = 0; i < 400 && !done; i++) { await w(50); const g = document.querySelectorAll('#dialog.open button'); if (g.length) g[g.length - 1].click(); } return said.slice(0, 4); };
+  return { scoop: String(S.BATH_RUNS.scoop), lines: Object.keys(LINES).length, lamp: await go(a, "Banker's lamp", 'look'), vasco: await go(c, 'vasco', 'look'), lacerda: await go(d, 'lacerda', 'talk') }; }, [load('169'), load('037'), load('127')]);
+fs.writeFileSync(out, JSON.stringify({ ...r, errs, bad })); console.log(JSON.stringify({ ...r, errs, bad })); await b.close();

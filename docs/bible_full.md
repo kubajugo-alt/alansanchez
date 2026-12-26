@@ -1376,7 +1376,7 @@ Where the bible was silent or contradicted itself, the build made these choices.
 > **Author's decisions (Oct 2026), these override the rest of this document:**
 > - **Inês** stays as in the game: a Black Brazilian woman from Salvador, black blazer over a band tee, high-waisted jeans, heels, gold hoops. Ignore the Barreiro/glasses/Doc Martens version below.
 > - **Celeste is Rui's mother** (not his grandmother).
-> - **Alan's mother, Eleanor, lives in St. Augustine, Florida** (not Porto); this is explored in the sequel.
+> - **Alan's mother, Lorraine, lives in St. Augustine, Florida** (not Porto); this is explored in the sequel.
 > - **Rui's line:** the game version stays. "Stop feeling up my constable" is retired; when Rui walks back in, Alan and Teixeira spring apart and Rui comments, mildly surprised.
 
 # The Drowned Bell — Character Backstories & Psychological Profiles
@@ -1411,14 +1411,14 @@ before the game.
 |--------|----------------------------------------------------------------------------------------------------------------|
 | Born   | 1958, Lisbon; 37 in 1995                                                                                       |
 | Work   | Owner of Livraria Sanches, Alfama, since Joaquim stepped back; the last Sineiro                                |
-| Family | Father Pedro (d. 1967); mother Eleanor Solana, American, from St. Augustine; raised by his grandfather Joaquim |
+| Family | Father Pedro (d. 1967); mother Lorraine Solana, American, from St. Augustine; raised by his grandfather Joaquim |
 | Look   | Leather jacket, a cream suit for occasions, a cigarette when idle                                              |
 | Voice  | Laid-back, quick, warm; ElevenLabs Roger                                                                       |
 
 **Backstory.** Alan's first name is his mother's doing: "Alan" is
-Eleanor's American choice, and it marked him as foreign in every Alfama
+Lorraine's American choice, and it marked him as foreign in every Alfama
 classroom. His father Pedro died in 1967, when
-Alan was nine. Within months Eleanor left Lisbon and left him with
+Alan was nine. Within months Lorraine left Lisbon and left him with
 Joaquim, above the shop. She sent cards, then fewer. He has her number
 and hasn't called in two years.
 
@@ -1688,7 +1688,7 @@ and never spoke of that night again. A year later he deposited the
 Brotherhood's papers with the Sé, and told a museum what he never told
 his family.
 
-When Pedro died and Eleanor left, he raised Alan without a word about
+When Pedro died and Lorraine left, he raised Alan without a word about
 bells, hoping silence would protect him. In his last weeks he could see
 it starting again. He wrote warnings, a list of founders and a cipher,
 and was drowned before he could finish.
@@ -1991,14 +1991,14 @@ stopped, and the reason the finale works.
 ### Pedro Sanches (1936–1967)
 
 Alan's father, Joaquim's only son. Warm, restless, the one Sanches who
-wanted to leave Lisbon; he met Eleanor when she came to Lisbon as a
+wanted to leave Lisbon; he met Lorraine when she came to Lisbon as a
 young woman. He served in the navy during the colonial wars and was lost
 at sea off Guinea in 1967, when Alan was nine. No body came home. The
 sea took the Sineiro's son without any bell at all, and Joaquim read it
 as a judgement **(new)**. His silence about it is part of what Alan
 inherited.
 
-### Eleanor Solana
+### Lorraine Solana
 
 Alan's mother, an American from St. Augustine, Florida. Her grandmother
 sent her to Lisbon in 1957 to marry into a founder line and bear "a
@@ -2077,7 +2077,7 @@ piece Alan uncovers moves him from avoidance to commitment.
 | Duarte    | Someone who listens                          | That he never waits for anyone              | The song, Amália's message, the lyrics sheet              |
 | Zé        | To be left alone, and not to be              | That he's had men before                    | His knife, a sardine, Lacerda's jacket                    |
 
-**Settled:** Pedro was lost at sea in the colonial wars; Eleanor's
+**Settled:** Pedro was lost at sea in the colonial wars; Lorraine's
 version is protective, and she lives in St. Augustine in 1995; Alan is
 his legal name, chosen by his mother. **Still open:** which **(new)**
 details above you want to keep.
@@ -2101,7 +2101,7 @@ any line that contradicts this.
 
 ---
 
-> **Reference for writing lore, dialogue and scenes (supplied by the author, Oct 2026).** Draw on it for future work. It is not a to-do list: don't retrofit existing scenes or apply its **(proposal)** items unless the author asks. Author's decisions recorded in docs/CHARACTERS.md (Celeste is Rui's mother; Eleanor lives in St. Augustine; Inês as in the game) still apply.
+> **Reference for writing lore, dialogue and scenes (supplied by the author, Oct 2026).** Draw on it for future work. It is not a to-do list: don't retrofit existing scenes or apply its **(proposal)** items unless the author asks. Author's decisions recorded in docs/CHARACTERS.md (Celeste is Rui's mother; Lorraine lives in St. Augustine; Inês as in the game) still apply.
 
 # The Drowned Bell — Lore of the Sea
 
@@ -2492,11 +2492,11 @@ fleets. Where Vicente asked the Sea for his father, Pell wants to ask it
 for its treasure. Grief made the first game's villain; greed makes the
 sequel's, and the Sea keeps bargains with both to the letter.
 
-**A child of both bloods.** Eleanor's grandmother sent her to Lisbon in
+**A child of both bloods.** Lorraine's grandmother sent her to Lisbon in
 1957 to marry into a founder line. A child of a godparent family and a
 founder family could do what no Lacerda or Sanches can alone: both
 command the bell and ring it. That child is Alan. **(proposal: this is
-why the Solanas want him, and why Eleanor kept him away.)**
+why the Solanas want him, and why Lorraine kept him away.)**
 
 **The oldest layer.** The serpent mark under the Sé appears again under
 each sister bell's church. Whoever cut it came before the founders,

@@ -1,0 +1,154 @@
+{
+ "char": "rui",
+ "fits": [
+  [
+   0.874,
+   1.389,
+   -4,
+   72
+  ],
+  [
+   0.874,
+   1.389,
+   -4,
+   72
+  ]
+ ],
+ "at": [
+  0,
+  36
+ ],
+ "segs": [
+  [
+   "rui_lu_rui_side_walk_a01",
+   "rui_lu_rui_side_walk_a02",
+   "rui_lu_rui_side_walk_a03",
+   "rui_lu_rui_side_walk_a04",
+   "rui_lu_rui_side_walk_a05",
+   "rui_lu_rui_side_walk_a06",
+   "rui_lu_rui_side_walk_a07",
+   "rui_lu_rui_side_walk_a08",
+   "rui_lu_rui_side_walk_a09",
+   "rui_lu_rui_side_walk_a10",
+   "rui_lu_rui_side_walk_a11",
+   "rui_lu_rui_side_walk_a12",
+   "rui_lu_rui_side_walk_a13",
+   "rui_lu_rui_side_walk_a14"
+  ]
+ ],
+ "meta": {
+  "rui_lu_rui_side_walk_a01": {
+   "w": 445,
+   "hh": 755,
+   "h": 760.0,
+   "ax": 244.6,
+   "fy": 750.5,
+   "top": 3.0
+  },
+  "rui_lu_rui_side_walk_a02": {
+   "w": 401,
+   "hh": 760,
+   "h": 760.0,
+   "ax": 225.9,
+   "fy": 755.5,
+   "top": 3.0
+  },
+  "rui_lu_rui_side_walk_a03": {
+   "w": 333,
+   "hh": 765,
+   "h": 760.0,
+   "ax": 184.1,
+   "fy": 760.5,
+   "top": 3.0
+  },
+  "rui_lu_rui_side_walk_a04": {
+   "w": 273,
+   "hh": 771,
+   "h": 760.0,
+   "ax": 129.5,
+   "fy": 766.5,
+   "top": 3.0
+  },
+  "rui_lu_rui_side_walk_a05": {
+   "w": 283,
+   "hh": 771,
+   "h": 760.0,
+   "ax": 138.5,
+   "fy": 766.5,
+   "top": 3.0
+  },
+  "rui_lu_rui_side_walk_a06": {
+   "w": 342,
+   "hh": 768,
+   "h": 760.0,
+   "ax": 142.2,
+   "fy": 763.5,
+   "top": 3.0
+  },
+  "rui_lu_rui_side_walk_a07": {
+   "w": 392,
+   "hh": 760,
+   "h": 760.0,
+   "ax": 175.1,
+   "fy": 755.5,
+   "top": 3.0
+  },
+  "rui_lu_rui_side_walk_a08": {
+   "w": 405,
+   "hh": 754,
+   "h": 760.0,
+   "ax": 212.5,
+   "fy": 749.5,
+   "top": 3.0
+  },
+  "rui_lu_rui_side_walk_a09": {
+   "w": 372,
+   "hh": 755,
+   "h": 760.0,
+   "ax": 228.2,
+   "fy": 750.5,
+   "top": 3.0
+  },
+  "rui_lu_rui_side_walk_a10": {
+   "w": 342,
+   "hh": 750,
+   "h": 760.0,
+   "ax": 193.1,
+   "fy": 745.5,
+   "top": 3.0
+  },
+  "rui_lu_rui_side_walk_a11": {
+   "w": 293,
+   "hh": 754,
+   "h": 760.0,
+   "ax": 140.7,
+   "fy": 749.5,
+   "top": 3.0
+  },
+  "rui_lu_rui_side_walk_a12": {
+   "w": 291,
+   "hh": 761,
+   "h": 760.0,
+   "ax": 140.7,
+   "fy": 756.5,
+   "top": 3.0
+  },
+  "rui_lu_rui_side_walk_a13": {
+   "w": 346,
+   "hh": 759,
+   "h": 760.0,
+   "ax": 157.9,
+   "fy": 754.5,
+   "top": 3.0
+  },
+  "rui_lu_rui_side_walk_a14": {
+   "w": 415,
+   "hh": 753,
+   "h": 760.0,
+   "ax": 193.8,
+   "fy": 748.5,
+   "top": 3.0
+  }
+ },
+ "step": 0.051
+}

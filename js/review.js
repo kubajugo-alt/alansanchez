@@ -18,8 +18,8 @@
     { scene: 'visitcop', label: 'Bedroom visit: Teixeira', frames: P_('pair_cop_', ['neck', 'shelf', 'jacket', 'tshirt', 'buttons', 'shelf2', 'belt', 'belt2', 'trousers', 'cuffs']) },
     { scene: 'visitguitar', label: 'Bedroom visit: Duarte', frames: P_('pair_guitar_', ['j0', 'jackets', 'j1', 'j2', 'u1', 'u2', 'shirtfly', 's1', 's2', 'undress2', 'd1', 'd2', 'hop', 'h1', 'h2', 'lasso', 'l1', 'l2', 'underwear', 'p1']) },
     { scene: 'romance', label: 'Ch. IV cabin: Zé', frames: ['pair_unbutton', 'pair_kiss', 'pair_brow'] },
-    { scene: 'sepit', label: 'Sé pit: the catch, the shirt buttons', frames: ['pair_vasco_catch', 'pair_vasco_lanyard'] },
-    { scene: 'sepitgame', label: 'Sé pit: the five exchanges, the card', frames: ['pair_vasco_lanyard', 'pair_vasco_card'] },
+    { scene: 'sepit', label: 'Sé pit: the catch, the shirt buttons', frames: ['pair_vasco_catch', 'pair_vasco_shirt'] },
+    { scene: 'sepitgame', label: 'Sé pit: the five exchanges, the card', frames: ['pair_vasco_collar', 'pair_vasco_card'] },
     { scene: 'sech3', label: 'Sé cloister, Ch. III: the fragment', frames: ['pair_vasco_fragment'] },
     { scene: 'vascostore', label: 'Sé store room: the dust', frames: ['pair_vasco_clapper'] },
     { scene: 'thursday', label: 'Thursday: coffee with Vasco, the ladder', frames: ['pair_vasco_coffee', 'pair_vasco_ladder'] },
@@ -28,9 +28,9 @@
   ];
   // full-screen paintings of Alan with someone (they fade in and out over the scene; no feet to line up)
   const COMBINED_STILLS = [
-    { scene: 'visitcop', label: 'Bedroom visit: Teixeira', stills: ['still_cop_shelf', 'still_cop_bed', 'still_cop_cuffed', 'still_cop_smoke'] },
+    { scene: 'visitcop', label: 'Bedroom visit: Teixeira', stills: ['still_cop_shelf', 'still_cop_wall', 'still_cop_floor', 'still_cop_serve', 'still_cop_salute', 'still_cop_train', 'still_cop_cuffs', 'still_cop_key', 'still_cop_cap', 'still_cop_wrist', 'still_cop_bed', 'still_cop_push', 'still_cop_dare', 'still_cop_cuffed', 'still_cop_smoke'] },
     { scene: 'visitguitar', label: 'Bedroom visit: Duarte', stills: ['still_guitar_bed'] },
-    { scene: 'romance', label: 'Ch. IV cabin: Zé', stills: ['still_ze_kiss', 'still_ze_bunk'] },
+    { scene: 'romance', label: 'Ch. IV cabin: Zé', stills: ['still_ze_01', 'still_ze_24', 'still_ze_55', 'still_ze_56'] },
     { scene: 'sepitgame', label: 'Sé pit: Vasco', stills: ['still_se_pit', 'still_se_kiss'] },
   ];
 

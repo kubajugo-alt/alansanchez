@@ -205,6 +205,7 @@
     // drawn at the screen's pixel count, laid out in scene px (base.js: the render scale)
     const RS = E.syncRenderScale(); g.setTransform(RS, 0, 0, RS, 0, 0); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
     const c = !!E.still; if (c !== cine) { cine = c; E.wrap.classList.toggle('cine', c); } // the buttons step aside for a painting
+    E.inputTick(); // the bag and the cursor while the player can't act, and a click kept from then (input.js)
     if (E.room) {
       E.player.update(dt); E.npcs.forEach(a => a.update(dt));
       E.idleSmokeTick(dt);
@@ -222,9 +223,10 @@
       if (dm) {
         Parallax.update(dt, E.time, E.player.visible ? E.player.x : null);
         if (!bgc || bgc.width !== Math.round(W * RS)) { bgc = bgc || document.createElement('canvas'); bgc.width = Math.round(W * RS); bgc.height = Math.round(H * RS); bgKey = null; }
-        // redrawn (and sent to the GPU) only when something in it moves or changes: a still room costs nothing
+        // redrawn (and sent to the GPU) only when something in it moves or changes: a still room costs nothing. What moves goes to
+        // the GPU every second picture; what appears or goes at a cut must go at once: the room's backKey() names it
         const ls = (E.room.layers || []).filter(l => !l.when || l.when());
-        const key = E.room.id + '|' + curBg() + '|' + ls.map(l => l.img).join(','), live = !!E.room.animBack || ls.some(l => l.swing || l.bob || l.over) || key !== bgKey, now = key !== bgKey;
+        const key = E.room.id + '|' + curBg() + '|' + ls.map(l => l.img).join(',') + '|' + (E.room.backKey ? E.room.backKey() : ''), live = !!E.room.animBack || ls.some(l => l.swing || l.bob || l.over) || key !== bgKey, now = key !== bgKey;
         if (live) {
           const x = bgc.getContext('2d'), im = IMG['bg:' + curBg()];
           x.setTransform(RS, 0, 0, RS, 0, 0); x.imageSmoothingQuality = 'high';

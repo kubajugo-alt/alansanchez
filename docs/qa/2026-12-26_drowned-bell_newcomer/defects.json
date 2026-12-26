@@ -1,0 +1,763 @@
+[
+ {
+  "id": "NEW-001",
+  "title": "The right answer is laughed at: the bell's tongue on the tile while the tile lies on the bunk",
+  "category": "puzzle",
+  "severity": "P2",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "IV",
+   "place": "Zé's cabin",
+   "subject": "tile on the bunk, bell tongue"
+  },
+  "build": "live build 6b2f4a261327ca8cbfcec378 (commit 6c44bb1d), served at http://localhost:8110/",
+  "environment": "Chromium through docs/qa/tools/blind.mjs, 1280x720, Full, fresh profile, visual effects set to Light by the game",
+  "preconditions": "normal blind play from New Game",
+  "steps": [
+   "Use the bronze fragment 'S' on the tile on the bunk: 'Bronze from the bell itself, not just any bronze.'",
+   "Use the bell's tongue on the tile on the bunk (steps 869 and 874)."
+  ],
+  "expected": "The idea the game has just named is accepted, or refused with a word about the place (the bench).",
+  "actual": "Two stock refusals: 'Even Pessoa would look at me funny for that' and 'Those two things have nothing to say to each other. Like me at a wedding.' Taking the tile first and using the tongue on it in the bag works at once.",
+  "frequency": "2/2",
+  "reproduced": true,
+  "impact": "At the most tense moment I dropped the right idea and looked for another; only luck (touching the tile) brought me back. Felt cheated.",
+  "evidence": [
+   "evidence/NEW-001/0869_stock_refusal.jpg",
+   "evidence/NEW-001/0868_aiming.jpg"
+  ],
+  "suspected_cause": "The solution is only bound to the tile on the bench or in the bag; the tile on the bunk has its own answer for the fragment but none for the tongue.",
+  "recommendation": "Let the tongue on the tile on the bunk play the solution (Alan lifts it to the bench himself), or answer: 'Not on a mattress. It needs something hard under it.'",
+  "acceptance_criteria": [
+   "Tongue on the tile on the bunk never gives a stock refusal",
+   "The same for the hammer"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "NEW-002",
+  "title": "After the empty tape box there is no lead: twelve minutes and seven places for nothing",
+  "category": "puzzle",
+  "severity": "P2",
+  "classification": "design concern",
+  "basis": "observed",
+  "location": {
+   "chapter": "II",
+   "place": "Bastos's flat and the whole map",
+   "subject": "the last tape, the rose"
+  },
+  "build": "live build 6b2f4a261327ca8cbfcec378 (commit 6c44bb1d), served at http://localhost:8110/",
+  "environment": "Chromium through docs/qa/tools/blind.mjs, 1280x720, Full, fresh profile, visual effects set to Light by the game",
+  "preconditions": "normal blind play from New Game",
+  "steps": [
+   "Hear the tapes, find the last box empty with a rose drawn on it (464)",
+   "Ask Dona Ofélia (465-473): no question about box or rose",
+   "Leave the flat; tour the shop, tavern, police, Sé, washhouse (479-541)"
+  ],
+  "expected": "A sign that the flat isn't finished, or an answer about the rose from anybody asked.",
+  "actual": "Nobody can be asked about the rose. The tavern's poster shows Amália with a rose in her hair (false trail), Rui, Amália and Celeste offer only 'Goodbye' or an old question. In words it's a 'rose', on the book's spine a plain round flower. Inês, who came along, isn't in the shop and hasn't said where she is.",
+  "frequency": "1/1",
+  "reproduced": false,
+  "impact": "The only time in the game I was lost; interest fell from 9 to 5. One question to Inês, back in Graça, solved it (her hint was exactly enough).",
+  "evidence": [
+   "evidence/NEW-002/0560_flower_on_spine.jpg",
+   "evidence/NEW-002/0580_map.jpg",
+   "evidence/NEW-002/0541_only_goodbye.jpg"
+  ],
+  "suspected_cause": "No line at the door of the flat; Inês stays behind in silence; the map does mark Graça brighter, but this mark is never explained (NEW-007).",
+  "recommendation": "When Alan leaves with the box still empty, let Inês say at the door: 'I'll stay with the shelves. He drew that rose somewhere, Alan.' And give Dona Ofélia a topic 'The rose on the box'.",
+  "acceptance_criteria": [
+   "A player who leaves too early hears that something is left in the flat",
+   "Ofélia or Inês answers about the rose"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "NEW-003",
+  "title": "Why Lacerda kills is understood the wrong way round",
+  "category": "narrative",
+  "severity": "P2",
+  "classification": "design concern",
+  "basis": "observed",
+  "location": {
+   "chapter": "III and V",
+   "place": "Sé tower; cistern",
+   "subject": "Lacerda's reason"
+  },
+  "build": "live build 6b2f4a261327ca8cbfcec378 (commit 6c44bb1d), served at http://localhost:8110/",
+  "environment": "Chromium through docs/qa/tools/blind.mjs, 1280x720, Full, fresh profile, visual effects set to Light by the game",
+  "preconditions": "normal blind play from New Game",
+  "steps": [
+   "Abílio: 'WHILE THEIR HEARTS BEAT, IT WAITS FOR THEM' (720)",
+   "Answering machine: 'The bell wants a founder's hand, and yours is the last one I have' (918)",
+   "Cistern: 'Maria knew, so I assumed the son did... So I left you alone' (951+39)"
+  ],
+  "expected": "I understand: only a founder can ring or silence it, so he removes all who know how and keeps one who doesn't.",
+  "actual": "From 720 on I believed all four lines had to die before the bell would obey him. Then he suddenly needed a living founder, which looked like a contradiction. The true reason is only in half-sentences during the confrontation. I also never understood that he himself calls the fog with the tongue.",
+  "frequency": "1/1",
+  "reproduced": false,
+  "impact": "The villain's plan is the one part of the story I told wrongly afterwards ('understood wrongly').",
+  "evidence": [
+   "evidence/NEW-003/0823_founders_page.jpg"
+  ],
+  "suspected_cause": "Abílio's line is stronger than any later correction; no one draws the conclusion.",
+  "recommendation": "One plain line where there's time, e.g. Inês over the founders' page (822): 'He isn't killing the people who can ring it, Alan. He's killing the ones who know how to stop it. He'll need one of you left.' And one of Tomás's (610) that a Lacerda with the tongue began this novena.",
+  "acceptance_criteria": [
+   "A first-time player can say after chapter III why Alan is still alive",
+   "... and who raised the fog"
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "NEW-004",
+  "title": "The biggest discoveries can't be told to anybody",
+  "category": "narrative",
+  "severity": "P3",
+  "classification": "design concern",
+  "basis": "observed",
+  "location": {
+   "chapter": "II-III",
+   "place": "police office, shop",
+   "subject": "tide pattern; fourth clock J.C. 18:23"
+  },
+  "build": "live build 6b2f4a261327ca8cbfcec378 (commit 6c44bb1d), served at http://localhost:8110/",
+  "environment": "Chromium through docs/qa/tools/blind.mjs, 1280x720, Full, fresh profile, visual effects set to Light by the game",
+  "preconditions": "normal blind play from New Game",
+  "steps": [
+   "Show Rui the tide table after finding that everyone died two minutes before a turning (515)",
+   "Come home from Lacerda's shop with 'J.C. 18:23' and talk to Inês (670-696)"
+  ],
+  "expected": "A word from Rui; a topic 'The fourth clock' with Inês.",
+  "actual": "Rui's desk: 'Offering evidence to a policeman. That's how they get you.' Inês: nothing about a clock that names the next victim and his minute; it is taken up only a chapter later (822-826).",
+  "frequency": "1/1",
+  "reproduced": false,
+  "impact": "I had solved it proudly and found nobody at home; Alan seems not to notice the most urgent fact in the game.",
+  "evidence": [
+   "evidence/NEW-004/0515_rui_stock_line.jpg",
+   "evidence/NEW-004/0665_four_clocks.jpg"
+  ],
+  "suspected_cause": "No topics for these facts (related: TDB-024, left open by choice of the user).",
+  "recommendation": "Two short topics: Rui 'The times' ('So it isn't the night. It's the river. There's no form for a river either.'), Inês 'The fourth clock'.",
+  "acceptance_criteria": [
+   "Both facts get an answer that isn't a stock line"
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "NEW-005",
+  "title": "Which Thursday? The epilogue jumps to Friday and back before the last scene",
+  "category": "narrative",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "Epilogue",
+   "place": "stills and cloister",
+   "subject": "order of time"
+  },
+  "build": "live build 6b2f4a261327ca8cbfcec378 (commit 6c44bb1d), served at http://localhost:8110/",
+  "environment": "Chromium through docs/qa/tools/blind.mjs, 1280x720, Full, fresh profile, visual effects set to Light by the game",
+  "preconditions": "normal blind play from New Game",
+  "steps": [
+   "Ring the bell; watch the ending (951+107 to +113)"
+  ],
+  "expected": "The last scene follows in time or says when it is.",
+  "actual": "Dawn of the tenth morning (a Thursday), then 'On the Friday, Rui...', 'That evening the Taberna was full', 'At nine o'clock... Abílio rang', then 'It was Thursday' and 'It was an ordinary Thursday... The Sé struck nine'.",
+  "frequency": "1/1",
+  "reproduced": false,
+  "impact": "In the middle of the best scene I worked out dates; I still don't know whether it is the same morning or a week later.",
+  "evidence": [],
+  "suspected_cause": "Vignettes of later days stand before the scene of the first morning.",
+  "recommendation": "Put it into the words: 'That same Thursday, at nine...' at the start of the cloister, or move the Friday pictures behind it.",
+  "acceptance_criteria": [
+   "A player can say which day the cloister scene is"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "NEW-006",
+  "title": "Marks out of ten for Alan's jokes are given before anybody says what they are",
+  "category": "narrative",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "I, II",
+   "place": "shop; Bastos's shelf",
+   "subject": "Inês's marks"
+  },
+  "build": "live build 6b2f4a261327ca8cbfcec378 (commit 6c44bb1d), served at http://localhost:8110/",
+  "environment": "Chromium through docs/qa/tools/blind.mjs, 1280x720, Full, fresh profile, visual effects set to Light by the game",
+  "preconditions": "normal blind play from New Game",
+  "steps": [
+   "Put out the lamp (103): 'Three. All three are for the double meaning. None for the joke.'",
+   "Shelf close-up (427, 431): 'Seven...', 'One. The one is for bravery', without a speaker's name"
+  ],
+  "expected": "The running joke is set up at its first appearance.",
+  "actual": "First explained at 179: 'Two out of ten, and one of those is for effort.' In the shelf close-up the numbers come without speaker.",
+  "frequency": "1/1",
+  "reproduced": false,
+  "impact": "Read as riddle or bug for about an hour; later one of my favourite running jokes, to the last line but few ('Five. My avó would have laughed').",
+  "evidence": [],
+  "suspected_cause": "The first mark lacks 'out of ten'.",
+  "recommendation": "Make the first one 'Three out of ten. All three are for the double meaning.' and show Inês's name in close-ups.",
+  "acceptance_criteria": [
+   "The first mark contains 'out of ten'",
+   "Captions in the shelf close-up name the speaker"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "NEW-007",
+  "title": "The map shows where something is left to do, but nobody knows it",
+  "category": "ux",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "II-III",
+   "place": "map",
+   "subject": "brighter pins; ◎ button; clock"
+  },
+  "build": "live build 6b2f4a261327ca8cbfcec378 (commit 6c44bb1d), served at http://localhost:8110/",
+  "environment": "Chromium through docs/qa/tools/blind.mjs, 1280x720, Full, fresh profile, visual effects set to Light by the game",
+  "preconditions": "normal blind play from New Game",
+  "steps": [
+   "Open the map with something open in one place (484, 580, 645)"
+  ],
+  "expected": "The help the game gives is noticed.",
+  "actual": "The pin of Graça glowed yellow all the while I toured seven other places; I saw it only when it had gone. The ◎ button is never introduced either; I tried it by chance. The map's clock stands at 13:30 for about fifty minutes of play while people speak of two and three o'clock (TDB-033).",
+  "frequency": "1/1",
+  "reproduced": false,
+  "impact": "Would have saved the twelve minutes of NEW-002.",
+  "evidence": [
+   "evidence/NEW-007/0580_map.jpg"
+  ],
+  "suspected_cause": "No line and no tip the first time a pin glows.",
+  "recommendation": "A single remark at the first glow ('Inês has put a light on the places I haven't finished with'), and one tip for ◎ in the first room.",
+  "acceptance_criteria": [
+   "First glowing pin comes with one line or tip",
+   "◎ is named once in the first ten minutes"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "NEW-008",
+  "title": "The game says my solution out loud: Grandfather's key fits Ferreira's clock",
+  "category": "puzzle",
+  "severity": "P3",
+  "classification": "subjective observation",
+  "basis": "observed",
+  "location": {
+   "chapter": "II",
+   "place": "Relojoaria Ferreira",
+   "subject": "order book"
+  },
+  "build": "live build 6b2f4a261327ca8cbfcec378 (commit 6c44bb1d), served at http://localhost:8110/",
+  "environment": "Chromium through docs/qa/tools/blind.mjs, 1280x720, Full, fresh profile, visual effects set to Light by the game",
+  "preconditions": "normal blind play from New Game",
+  "steps": [
+   "Read the last page of the order book (351-352)"
+  ],
+  "expected": "I make the step from 'one key-square' to the desk key.",
+  "actual": "Directly after the page Alan says it in full: 'So Grandfather's desk key should fit... His own clock included.'",
+  "frequency": "1/1",
+  "reproduced": false,
+  "impact": "A small triumph taken away; the clue on the page was enough.",
+  "evidence": [],
+  "suspected_cause": "The conclusion is spoken at the first reading.",
+  "recommendation": "Keep only 'All my founder locks share one key-square... Old families.' and move the conclusion to Inês's 'What now?'.",
+  "acceptance_criteria": [
+   "No line names the key before it is used or a hint is asked for"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "NEW-009",
+  "title": "'That's done. Keep moving, Alan.' about a person who has just blessed him",
+  "category": "ux",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "V (also II)",
+   "place": "Taberna; washhouse",
+   "subject": "stock lines on people and on things never done"
+  },
+  "build": "live build 6b2f4a261327ca8cbfcec378 (commit 6c44bb1d), served at http://localhost:8110/",
+  "environment": "Chromium through docs/qa/tools/blind.mjs, 1280x720, Full, fresh profile, visual effects set to Light by the game",
+  "preconditions": "normal blind play from New Game",
+  "steps": [
+   "Hear Amália on the last night, then click her (945)",
+   "Use an item on Celeste's sheet for the first time (287): 'Done that already.'"
+  ],
+  "expected": "A person answers, or a silent gesture; 'already' only for what was done.",
+  "actual": "The stock line for finished objects, right after 'You are not alone, menino'. At 287 'Done that already. Doing it twice won't make it more done' for something never done.",
+  "frequency": "2/2",
+  "reproduced": true,
+  "impact": "Breaks a tender moment; at 287 I looked for what I was supposed to have done.",
+  "evidence": [
+   "evidence/NEW-009/0945_amalia.jpg",
+   "evidence/NEW-009/0287_never_done.jpg"
+  ],
+  "suspected_cause": "General fallback for used hotspots.",
+  "recommendation": "Amália: 'Go, menino. I'll leave the lantern.' No 'done' line for people at all.",
+  "acceptance_criteria": [
+   "No person ever gives a 'done' line"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "NEW-010",
+  "title": "Three accounts of what Joaquim did with the tongue in 1955",
+  "category": "narrative",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "III and V",
+   "place": "Carmo",
+   "subject": "Joaquim, the tongue, the boy"
+  },
+  "build": "live build 6b2f4a261327ca8cbfcec378 (commit 6c44bb1d), served at http://localhost:8110/",
+  "environment": "Chromium through docs/qa/tools/blind.mjs, 1280x720, Full, fresh profile, visual effects set to Light by the game",
+  "preconditions": "normal blind play from New Game",
+  "steps": [
+   "His page (640): 'I had the tongue in my hand... and I ran.'",
+   "Tomás (951+20): 'He put me on his shoulders and ran. Then he went back down for the tongue, in the dark, by himself.'",
+   "The painting to it: he climbs out at dawn with the boy on his back AND a wrapped long thing under his arm"
+  ],
+  "expected": "One order of events in words and picture.",
+  "actual": "Did he hold it, drop it, fetch it? The picture shows both carried up together while the words say he went back alone.",
+  "frequency": "1/1",
+  "reproduced": false,
+  "impact": "A stumble in the finest speech of the game; and my open question how Lacerda came by it stays foggy.",
+  "evidence": [
+   "evidence/NEW-010/1955_boy_and_bundle.jpg"
+  ],
+  "suspected_cause": "Words changed, paintings not (Tomás's explanation is on the user's waiting list).",
+  "recommendation": "One half-sentence: 'He let the tongue fall and put me on his shoulders...', and a painting without the bundle; at the telephone (922) 'the box, and what was in the wall behind it' or the like, to say the tongue came from Joaquim's flat.",
+  "acceptance_criteria": [
+   "Words and paintings agree",
+   "It is said once where Lacerda found the tongue"
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Tomás's explanation and the painting 1955_b are known and waiting"
+ },
+ {
+  "id": "NEW-011",
+  "title": "The page 'stuck shut for forty years' carries a note of 1994",
+  "category": "narrative",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "III",
+   "place": "shop",
+   "subject": "founders' page"
+  },
+  "build": "live build 6b2f4a261327ca8cbfcec378 (commit 6c44bb1d), served at http://localhost:8110/",
+  "environment": "Chromium through docs/qa/tools/blind.mjs, 1280x720, Full, fresh profile, visual effects set to Light by the game",
+  "preconditions": "normal blind play from New Game",
+  "steps": [
+   "End of chapter III: 'kept theirs for forty years, stuck shut with salt' (822)",
+   "Read the page (823): 'I have not told the boy. J.S., 1994'"
+  ],
+  "expected": "Dates agree.",
+  "actual": "The salted page has an entry one year old; it also knows Alan as grown-up.",
+  "frequency": "1/1",
+  "reproduced": false,
+  "impact": "Noticed at once, in a game that trains me to compare dates.",
+  "evidence": [
+   "evidence/NEW-011/0823_founders_page.jpg"
+  ],
+  "suspected_cause": "Narrator's number and prop disagree.",
+  "recommendation": "'...had kept theirs stuck shut with salt.' without the years, or 'for a year'.",
+  "acceptance_criteria": [
+   "No contradiction between narrator and page"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "NEW-012",
+  "title": "The clue about the altar boy stands only in Portuguese",
+  "category": "narrative",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "II",
+   "place": "police office",
+   "subject": "file 55/114"
+  },
+  "build": "live build 6b2f4a261327ca8cbfcec378 (commit 6c44bb1d), served at http://localhost:8110/",
+  "environment": "Chromium through docs/qa/tools/blind.mjs, 1280x720, Full, fresh profile, visual effects set to Light by the game",
+  "preconditions": "normal blind play from New Game",
+  "steps": [
+   "Read the file of 1955 (258-259)"
+  ],
+  "expected": "All facts that matter are given in English, as with the song (818).",
+  "actual": "Alan reads out the bookseller, Lacerda and the docker, but not 'Um menor, acólito, sem nome'. I only know it because I could guess the words. 'quintas' (Thursdays) in the notebook and 'Sineiro' until 222 stay unexplained too; 'Out. 1995' (October) reads as English 'out' (350).",
+  "frequency": "1/1",
+  "reproduced": false,
+  "impact": "The one fact that makes Father Tomás's secret guessable is lost to most players.",
+  "evidence": [
+   "evidence/NEW-012/0258_file.jpg"
+  ],
+  "suspected_cause": "The third witness was left out of the reading.",
+  "recommendation": "One line: 'And a boy. An altar boy, no name. Nobody asked him anything.' Write 'Outubro' in full.",
+  "acceptance_criteria": [
+   "The altar boy is mentioned in English in chapter II"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "NEW-013",
+  "title": "The way to lure Lacerda away can't be found on the music box itself",
+  "category": "puzzle",
+  "severity": "P3",
+  "classification": "design concern",
+  "basis": "observed",
+  "location": {
+   "chapter": "III",
+   "place": "Antiguidades Lacerda",
+   "subject": "music box, swap"
+  },
+  "build": "live build 6b2f4a261327ca8cbfcec378 (commit 6c44bb1d), served at http://localhost:8110/",
+  "environment": "Chromium through docs/qa/tools/blind.mjs, 1280x720, Full, fresh profile, visual effects set to Light by the game",
+  "preconditions": "normal blind play from New Game",
+  "steps": [
+   "With the twin in the bag click the music box, use things on it and on the case (786-793)",
+   "Talk to Lacerda: a new topic 'The music box.' (794)",
+   "Swap (795-805)"
+  ],
+  "expected": "My right idea (distract him with the box) works where I try it.",
+  "actual": "Nothing at the box; the topic appears in the talk without a sign. While he is away there is no hurry, no sound of him, no line.",
+  "frequency": "1/1",
+  "reproduced": false,
+  "impact": "Two minutes stuck with the right idea; the heist itself has no sweat.",
+  "evidence": [
+   "evidence/NEW-013/0794_topic.jpg"
+  ],
+  "suspected_cause": "The step hangs on the topic list only.",
+  "recommendation": "A click on the box with the twin in the bag opens the same talk; one line from behind the curtain while Alan is at the case ('One moment, Senhor Sanches...').",
+  "acceptance_criteria": [
+   "Box and topic both start it",
+   "At least one line is heard from Lacerda while he's away"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "NEW-014",
+  "title": "'They were dry' over a picture of wet cobbles",
+  "category": "graphics",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "III",
+   "place": "street before Antiguidades Lacerda",
+   "subject": "pavement"
+  },
+  "build": "live build 6b2f4a261327ca8cbfcec378 (commit 6c44bb1d), served at http://localhost:8110/",
+  "environment": "Chromium through docs/qa/tools/blind.mjs, 1280x720, Full, fresh profile, visual effects set to Light by the game",
+  "preconditions": "normal blind play from New Game",
+  "steps": [
+   "Go to the Chiado for the first time (646)"
+  ],
+  "expected": "A dry patch at his door.",
+  "actual": "'In front of Antiguidades Lacerda, they were dry.' The stones there shine like the rest.",
+  "frequency": "1/1",
+  "reproduced": false,
+  "impact": "A splendid clue is denied by the picture.",
+  "evidence": [
+   "evidence/NEW-014/0646_street.jpg"
+  ],
+  "suspected_cause": "Painting has no dry patch.",
+  "recommendation": "Lay a matt, light patch before the door and window.",
+  "acceptance_criteria": [
+   "The dry patch is seen without zooming"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "NEW-015",
+  "title": "The professor's floor stays full of thrown books after the last one is back",
+  "category": "graphics",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "II",
+   "place": "Bastos's flat",
+   "subject": "floor"
+  },
+  "build": "live build 6b2f4a261327ca8cbfcec378 (commit 6c44bb1d), served at http://localhost:8110/",
+  "environment": "Chromium through docs/qa/tools/blind.mjs, 1280x720, Full, fresh profile, visual effects set to Light by the game",
+  "preconditions": "normal blind play from New Game",
+  "steps": [
+   "Put the eighth book back (433)",
+   "Look at the room (440)"
+  ],
+  "expected": "A tidy floor.",
+  "actual": "'With the last book back in its place, the room looked as if a man had only just stepped out of it', and books and papers lie all over the floor.",
+  "frequency": "1/1",
+  "reproduced": false,
+  "impact": "I went looking for more books to pick up.",
+  "evidence": [
+   "evidence/NEW-015/0440_floor.jpg"
+  ],
+  "suspected_cause": "One painting for both states.",
+  "recommendation": "Take the books off the floor with the last one, or change the sentence to 'the shelf looked'.",
+  "acceptance_criteria": [
+   "Words and floor agree"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "NEW-016",
+  "title": "In the police office the objects answer for each other",
+  "category": "graphics",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "I",
+   "place": "Polícia Judiciária",
+   "subject": "corkboard, typewriter, paper stack"
+  },
+  "build": "live build 6b2f4a261327ca8cbfcec378 (commit 6c44bb1d), served at http://localhost:8110/",
+  "environment": "Chromium through docs/qa/tools/blind.mjs, 1280x720, Full, fresh profile, visual effects set to Light by the game",
+  "preconditions": "normal blind play from New Game",
+  "steps": [
+   "Click the corkboard, the typewriter, the pile of paper (70-73)"
+  ],
+  "expected": "Words fit things.",
+  "actual": "'Three bedrooms, three bodies' for a board with street views; the typewriter answers as the corkboard; the stack of paper is 'Rui's Diário'.",
+  "frequency": "1/1",
+  "reproduced": false,
+  "impact": "In the first half hour one learns whether to trust one's eyes.",
+  "evidence": [
+   "evidence/NEW-016/0070_board.jpg"
+  ],
+  "suspected_cause": "Hotspot areas and an old painting.",
+  "recommendation": "Move the corkboard's area off the typewriter; bedrooms (not streets) on three of the photographs, or 'streets' in the words.",
+  "acceptance_criteria": [
+   "Each of the three answers for itself"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "NEW-017",
+  "title": "Inês asks 'Who came last?' after the first right stroke",
+  "category": "puzzle",
+  "severity": "P4",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "V",
+   "place": "cistern",
+   "subject": "hint during the rite"
+  },
+  "build": "live build 6b2f4a261327ca8cbfcec378 (commit 6c44bb1d), served at http://localhost:8110/",
+  "environment": "Chromium through docs/qa/tools/blind.mjs, 1280x720, Full, fresh profile, visual effects set to Light by the game",
+  "preconditions": "normal blind play from New Game",
+  "steps": [
+   "Strike Sanches first (951+87)",
+   "Open the bag, take the tongue again (951+91)"
+  ],
+  "expected": "The hint moves on, or she is silent.",
+  "actual": "'Last to first, Alan. Who came last?' once more, though the last one has been struck.",
+  "frequency": "1/1",
+  "reproduced": false,
+  "impact": "I doubted a right solution in the middle of the climax.",
+  "evidence": [
+   "evidence/NEW-017/B_mark_behind_Alan.jpg"
+  ],
+  "suspected_cause": "The hint doesn't know the strokes (related: TDB-056).",
+  "recommendation": "After the first stroke: 'It worked. Who came before you?'",
+  "acceptance_criteria": [
+   "No hint contradicts a right stroke"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "NEW-018",
+  "title": "One refusal four times at the four great bells",
+  "category": "ux",
+  "severity": "P4",
+  "classification": "subjective observation",
+  "basis": "observed",
+  "location": {
+   "chapter": "III",
+   "place": "Sé tower",
+   "subject": "bells"
+  },
+  "build": "live build 6b2f4a261327ca8cbfcec378 (commit 6c44bb1d), served at http://localhost:8110/",
+  "environment": "Chromium through docs/qa/tools/blind.mjs, 1280x720, Full, fresh profile, visual effects set to Light by the game",
+  "preconditions": "normal blind play from New Game",
+  "steps": [
+   "Click the four bells (725-728), then take the lens out four times (730-745)"
+  ],
+  "expected": "The refusal teaches or varies; the lens stays in the hand.",
+  "actual": "'Ring the Sé bells without permission? Abílio would have my ears. He could use them.' four times; about sixteen clicks for four dates.",
+  "frequency": "1/1",
+  "reproduced": false,
+  "impact": "Funny once, grating the fourth time; the one mechanical stretch of chapter III.",
+  "evidence": [
+   "evidence/NEW-018/0725_bells.jpg"
+  ],
+  "suspected_cause": "One line for four objects.",
+  "recommendation": "From the second bell on: 'There's writing on the shoulder. Too small for me.' (a hint for the lens); keep the lens in hand here.",
+  "acceptance_criteria": [
+   "No line heard more than twice in the tower"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "NEW-019",
+  "title": "Second ways out promise a street and give the map",
+  "category": "ux",
+  "severity": "P4",
+  "classification": "subjective observation",
+  "basis": "observed",
+  "location": {
+   "chapter": "II-III",
+   "place": "streets",
+   "subject": "extra exits"
+  },
+  "build": "live build 6b2f4a261327ca8cbfcec378 (commit 6c44bb1d), served at http://localhost:8110/",
+  "environment": "Chromium through docs/qa/tools/blind.mjs, 1280x720, Full, fresh profile, visual effects set to Light by the game",
+  "preconditions": "normal blind play from New Game",
+  "steps": [
+   "Take 'Down the street' (334), 'The street down to the Chiado' (598), the same right after 'I'm going to the Chiado' (644)"
+  ],
+  "expected": "The Chiado.",
+  "actual": "The map each time.",
+  "frequency": "1/1",
+  "reproduced": false,
+  "impact": "Small let-down three times; at 644 I had said where I was going.",
+  "evidence": [
+   "evidence/NEW-019/0334_exits.jpg"
+  ],
+  "suspected_cause": "Both exits lead to the map.",
+  "recommendation": "From the Carmo to the Chiado directly once Lacerda's shop is known.",
+  "acceptance_criteria": [
+   "At 644 the exit leads to the Chiado"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "NEW-020",
+  "title": "The first joke is covered by 'Effects lowered for this device'",
+  "category": "ux",
+  "severity": "P4",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "I",
+   "place": "bedroom",
+   "subject": "message on loading"
+  },
+  "build": "live build 6b2f4a261327ca8cbfcec378 (commit 6c44bb1d), served at http://localhost:8110/",
+  "environment": "Chromium through docs/qa/tools/blind.mjs, 1280x720, Full, fresh profile, visual effects set to Light by the game",
+  "preconditions": "normal blind play from New Game",
+  "steps": [
+   "New Game or Continue on a slower machine (6, 479, 951+3, 951+124)"
+  ],
+  "expected": "A technical message comes at a quiet moment.",
+  "actual": "It appears exactly over 'I'm thirty-seven, Inês! At my age you don't wake up. You resurface!', and again after each Continue.",
+  "frequency": "4/4",
+  "reproduced": true,
+  "impact": "Pulls out of the story in the first minute of play.",
+  "evidence": [
+   "evidence/NEW-020/0006_message.jpg"
+  ],
+  "suspected_cause": "Measured and shown at once.",
+  "recommendation": "Hold it back until the first free moment; not again after Continue.",
+  "acceptance_criteria": [
+   "Never shown while somebody speaks",
+   "Once per profile"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ },
+ {
+  "id": "NEW-021",
+  "title": "Small slips against the logic of things",
+  "category": "narrative",
+  "severity": "P4",
+  "classification": "subjective observation",
+  "basis": "observed",
+  "location": {
+   "chapter": "I-V",
+   "place": "several",
+   "subject": "details"
+  },
+  "build": "live build 6b2f4a261327ca8cbfcec378 (commit 6c44bb1d), served at http://localhost:8110/",
+  "environment": "Chromium through docs/qa/tools/blind.mjs, 1280x720, Full, fresh profile, visual effects set to Light by the game",
+  "preconditions": "normal blind play from New Game",
+  "steps": [
+   "331: Alan 'went out for cigarettes' an hour ago but has no match for the lamp",
+   "361: the hands of the tide clock turn about a point above the hub",
+   "373: Ferreira's lock is set to the minute of his own death",
+   "951+106: 'two hundred years' where all others say two hundred and forty",
+   "902: 'Livraria Sanches standing open' is spoken over a picture of the quay"
+  ],
+  "expected": "",
+  "actual": "Each noticed in passing; none spoilt anything.",
+  "frequency": "1/1",
+  "reproduced": false,
+  "impact": "Tiny; people who like detective stories collect these.",
+  "evidence": [
+   "evidence/NEW-021/0361_hands.jpg"
+  ],
+  "suspected_cause": "",
+  "recommendation": "Matches: 'The Taberna keeps the matches. I keep the habit.'; hub under the hands; 0312: one line that it is Joaquim or the river that moved the wheels, or leave it as poetry.",
+  "acceptance_criteria": [
+   "At choice"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": ""
+ }
+]

@@ -1,0 +1,23 @@
+{
+ "PLA-001": "play.mjs never closes the page inside a scene. A test that loads every autosave written while a scene runs catches it (the project now has ch3_reload.mjs for this scene; the same check should cover all scenes).",
+ "PLA-002": "As PLA-001.",
+ "PLA-003": "play.mjs does the swap in one order only. Check: take first, then lay the twin, and compare the case's picture.",
+ "PLA-004": "No test reloads while Lacerda is away. Check: reload at step 149 and compare his place with lac_away.",
+ "PLA-005": "The tests run with FAST, which skips the climb, and never leave the pit by the door. Check: in every room player.h is null on entering.",
+ "PLA-006": "loading.mjs waits for the title to be ready before it clicks. Check: click at 50 ms steps from the first moment, throttled, content question already answered.",
+ "PLA-007": "No test compares the stored save before and after a preview link. Check: byte comparison round every ?scene= link that reaches the credits.",
+ "PLA-008": "No test asks whether a hint is still true. Check: for each item, its hint after the step that uses it.",
+ "PLA-009": "Line checks only ask that a line exists. Check: a list of which line belongs to which room, read by a person.",
+ "PLA-010": "a11y.mjs tabs through a room, not to the menu. Check: reach #menu-btn and #opt-save with keys only.",
+ "PLA-011": "touch_press.mjs tests how a press works, not the size of the target. Check: targets.mjs of this run, limit 44 px.",
+ "PLA-012": "No test covers items on people. table.mjs of this run lists the stock answers.",
+ "PLA-013": "robustness.mjs checks that nothing crashes, not that the player is told. Check: the toast after Continue with each kind of damaged save.",
+ "PLA-014": "The tests save by acting in a room. Check: the save right after an item is used on another in the bag.",
+ "PLA-015": "A matter of wording; no test can see it.",
+ "PLA-016": "input_ui.mjs plays the rite with the keyboard but not the lock. Check: keys_lock_route.mjs of this run.",
+ "PLA-017": "It did not miss it: qol.mjs is red on this line. Red lines need an owner, or they hide the next fault.",
+ "PLA-018": "loading.mjs measures the title and the rooms, not the waits inside a scene. Check: the longest time without movement or voice, on 1.6 Mbit/s.",
+ "PLA-019": "The tests run where the font server is refused or answers. Check: open the game with that request left unanswered.",
+ "PLA-020": "offline.mjs is not part of the usual run, waits up to 30 minutes for the end and reports no page error meanwhile. Check: fail at once on a page error, and run it on every build.",
+ "PLA-021": "play.mjs only clicks what the story needs. Check: every named thing gives a line, a document or a panel in every chapter (table.mjs of this run, list \"silent\")."
+}

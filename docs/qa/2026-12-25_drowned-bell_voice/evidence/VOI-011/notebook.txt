@@ -1,0 +1,4 @@
+    ['rules', 'Every people that lived by the sea knew it as someone, older than its gods, and knew its rules: it answers when called; it collects what is owed; it warns first; it obeys whoever holds the right thing.'],
+    ['debt', 'Every people that lived by the sea kept a debt to it. Bells were how Europe paid the instalments. (Bastos)'],
+ines_bastos_card [ines] His last index card. "Every people that lived by the sea kept a debt to it. The bells were how Europe paid the instalments."
+alan_bastos_card [alan] Bells as repayments. Every Sunday morning, ding-dong, the cheque's in the post.

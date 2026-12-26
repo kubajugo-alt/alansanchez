@@ -1,0 +1,13 @@
+// The clock lock by a player's own keys, from the room: BASE=<url> node keys_lock_route.mjs <snaps> <out dir>: Tab to the drawer, Enter, then every key; then the cipher wheel: Tab once, Enter seven times, Tab, Enter.
+import { launch, open, settle, st, said, snap, NODRAW } from './lib.mjs';
+const [dir, out] = process.argv.slice(2), b = await launch();
+const what = p => p.evaluate(() => { const e = document.activeElement; return e.tagName + (e.id ? '#' + e.id : '') + '.' + e.className; });
+{ const p = await open(b, { save: snap(dir, 74).state, fast: false, query: '?life=0' }); await settle(p, { other: 'stop' }); const seen = []; let hit = null;
+  for (let i = 0; i < 30 && !hit; i++) { await p.keyboard.press('Tab'); await p.waitForTimeout(80); const h = await p.evaluate(() => document.querySelector('#hover').textContent); seen.push(h); if (/drawer|tide clock/i.test(h)) hit = h; }
+  console.log('things by Tab:', seen.join(' > ')); await p.keyboard.press('Enter'); let up = false; for (let i = 0; i < 60; i++) { await p.waitForTimeout(500); if (await p.evaluate(() => !document.querySelector('#closeup').classList.contains('hidden') && !!document.querySelector('#closeup canvas'))) { up = true; break; } }
+  console.log(hit, 'Enter -> lock shown', up, 'said', (await said(p)).said.join(' ')); await p.waitForTimeout(1200);
+  for (let r = 0; r < 3; r++) for (const k of ['Tab', 'ArrowUp', 'ArrowDown', 'ArrowRight', '0', '3', '1', '2', ' ']) { await p.keyboard.press(k); await p.waitForTimeout(80); }
+  console.log('after 27 keys: code', await p.evaluate(() => (Game.flags.lock_digits || []).join('')), 'unlocked', await p.evaluate(() => !!Game.flags.drawer_unlocked), 'lock still shown', await p.evaluate(() => !document.querySelector('#closeup').classList.contains('hidden')));
+  await p.screenshot({ path: `${out}/lock_by_keys.jpg`, type: 'jpeg', quality: 80 }); await p.context().close(); }
+{ const p = await open(b, { save: snap(dir, 122).state, fast: false, query: '?life=0', init: NODRAW }); await settle(p, { other: 'stop' }); await p.evaluate(() => { S.openCipher(); }); await p.waitForTimeout(900); console.log('cipher focus', await what(p)); await p.keyboard.press('Tab'); console.log(' Tab', await what(p)); for (let i = 0; i < 7; i++) { await p.keyboard.press('Enter'); await p.waitForTimeout(120); } console.log(' plain', await p.evaluate(() => document.querySelector('#cipher .pt').textContent)); await p.keyboard.press('Tab'); console.log(' Tab', await what(p)); await p.keyboard.press('Enter'); await p.waitForTimeout(2500); console.log(' decoded', await p.evaluate(() => !!Game.flags.decoded)); await p.context().close(); }
+await b.close();
