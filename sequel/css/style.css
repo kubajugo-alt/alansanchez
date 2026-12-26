@@ -187,8 +187,8 @@ body.calm #title { animation: none; }
 #title { background: #000 url('../art/bg/title.jpg') center / cover no-repeat; justify-content: space-between; padding: 5% 4% 3%; animation: titleDrift 40s ease-in-out infinite alternate; }
 @keyframes titleDrift { from { background-size: 100% auto; background-position: 50% 50%; } to { background-size: 107% auto; background-position: 46% 42%; } }
 #title .title-text { margin-top: 1%; }
-#title .menu { display: flex; gap: 1em; opacity: 0; transition: opacity .6s; }
-#title.ready .menu { opacity: 1; }
+#title .menu { display: flex; gap: 1em; opacity: 0; visibility: hidden; transition: opacity .6s; } /* (not to be pressed before it is seen) */
+#title.ready .menu { opacity: 1; visibility: visible; }
 #title .loading { width: 30%; height: 4px; background: rgba(255,255,255,.15); }
 #title.ready .loading { visibility: hidden; }
 #loadbar { height: 100%; width: 0; background: var(--gold); transition: width .2s; }

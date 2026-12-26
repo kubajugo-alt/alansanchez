@@ -403,7 +403,7 @@
       { name: 'Sea-monster tile', rect: [316, 219, 97, 99], at: [360, 600], face: 'n', look: () => say('narr_look_azulejo', 'alan_look_monster'),
         items: { magnifier: async () => { F().mag_monster = true; await joke('alan_mag_monster'); } } },
       { name: 'Bookshop window', rect: [30, 320, 160, 230], look: 'narr_look_shelves' },
-      { name: 'Street lamp', rect: [455, 140, 95, 410], look: () => say(S.streetNight() ? 'narr_look_lamp_night' : 'narr_look_lamp') },
+      { name: 'Street lamp', rect: [455, 140, 95, 410], look: () => say(S.streetNight() || F().ch >= 4 ? 'narr_look_lamp_night' : 'narr_look_lamp') },
       { name: 'The Alfama', rect: [600, 90, 300, 440], look: 'narr_look_street' },
       { name: 'Tram', get rect() { return S.tramRect(); }, when: () => S.tramVisible(), look: 'alan_npc_tram' },
       { name: 'House door', rect: [322, 335, 95, 205], at: [368, 595], face: 'n', look: 'narr_look_housedoor' },

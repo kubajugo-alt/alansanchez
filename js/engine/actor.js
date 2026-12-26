@@ -138,7 +138,9 @@
         // everyone goes round the furniture cut out of the floor, not through it (route() keeps a straight line when either
         // end is off Alan's floor, as for someone behind a counter, or when the straight line stays on it)
         const [first, ...rest] = !(this.def && this.def.ambient) && E.room && E.room.walk ? E.roundCorners([this.x, this.y], E.route([this.x, this.y], [x, y], E.room.walk), E.room.walk, this.height()) : [[x, y]];
-        if (!this.walking) this.walkT = 0; // a fresh start eases in; a change of mind mid-stride keeps the pace
+        const on = this.lastLeg; this.lastLeg = null;
+        if (!this.walking && on && on.t === E.time && !window.FAST) { this.walkT = WALK_EASE_IN * 0.55; this.phase = on.phase; this.stepIdx = on.stepIdx; this.stopAt = null; } // a scene's walk in several legs: on from the same step, no halt at the corner
+        else if (!this.walking) this.walkT = 0; // a fresh start eases in; a change of mind mid-stride keeps the pace
         this.target = { x: first[0], y: first[1] }; this.path = rest; this.resolve = res; this.walking = true;
       });
     }
@@ -349,6 +351,7 @@
     loopActive() { const F = this.F; return !!(this.calmPose == null && this.loop && F.loops && F.loops[this.loop] && !this.engaged && this.resumeT <= 0 && !this.talking); }
     stop() {
       if (this.walking && !window.FAST) this.leanV -= (this.dir === 'e' ? 1 : this.dir === 'w' ? -1 : 0) * LEAN_SETTLE; // planted: the body rocks back a touch
+      this.lastLeg = this.walking ? { t: E.time, phase: this.phase, stepIdx: this.stepIdx } : null;
       if (this.walking) this.stopAt = E.time;
       this.target = null;
       this.path = null;

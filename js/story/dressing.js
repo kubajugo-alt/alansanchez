@@ -26,12 +26,13 @@
       for (const [id, v, n] of snd || []) { await T(t0 + n * 1000 / fps - now()); sfx(id, v); }
       await T(t0 + fr.length * 1000 / fps - now());
     };
+    const step = 'step_' + ((G.room && G.room.floor) || (window.Engine.room && window.Engine.room.floor) || 'stone'); // the floor he stands on
     let raised = false; const up = async k => { await run('up_' + k); raised = true; }, down = async k => { if (raised) await run('dn_' + k); raised = false; };
     return {
       stand: async () => { await need('stand_t', 'jeans'); p.dir = away; p.pose = 'dr_stand_t'; p.cur = p.prev = null; need('up_j', 'dn_j', 'tee'); },
       sore: () => run('sore'), soreRub: () => run('sore_rub'), soreOff: () => run('sore_off'), soreLoad: () => need('sore'),
       // (straight on: he doesn't look up before the next part)
-      jeans: async on => { await run('jeans', [['cloth_sweater', 0.35, 21], ['cloth_sweater', 0.25, 33], ['step_stone', 0.3, 67], ['step_stone', 0.35, 81], ['belt_buckle', 0.4, 86]]); need('up_s', 'dn_s', 'jacket', 'settle'); if (on !== true) await up('j'); },
+      jeans: async on => { await run('jeans', [['cloth_sweater', 0.35, 21], ['cloth_sweater', 0.25, 33], [step, 0.3, 67], [step, 0.35, 81], ['belt_buckle', 0.4, 86]]); need('up_s', 'dn_s', 'jacket', 'settle'); if (on !== true) await up('j'); },
       tee: async on => { await down('j'); await run('tee', [['cloth_shirt', 0.45, 24]]); if (on !== true) await up('s'); },
       teeOn() { return this.tee(true); },
       jacket: async () => { await down('s'); await run('jacket', [['cloth_jacket', 0.3, 8], ['cloth_jacket', 0.45, 22]]); await T(120); p.dir = side; p.cur = p.prev = null; await run('settle'); p.idleIdx = 0; p.idleT = 5; p.pose = null; p.crossFade(0.05); }, // (into his plain stance, not an idle variant)

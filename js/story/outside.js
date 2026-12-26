@@ -49,6 +49,18 @@
   };
   // a layer that a door swings over (the room's own layers are drawn after animBack, over an open door)
   const under = (g, n, x, y) => { const im = E.IMG['lay:' + n]; if (im) g.drawImage(im, x, y, im.width / 2, im.height / 2); };
+  // Lacerda's gold letters are a layer over the painting: written into a copy of it for as long as his door moves, so they
+  // swing with the glass
+  let gilt = null;
+  S.doorSkin = id => {
+    if (id !== 'antiques_out') return null;
+    const bg = G.bgImage(), im = E.IMG['lay:out_goldletters']; if (!bg || !im) return null;
+    if (!gilt || gilt.bg !== bg) {
+      const c = document.createElement('canvas'), k = bg.width / 1280; c.width = bg.width; c.height = bg.height; const g = c.getContext('2d');
+      g.drawImage(bg, 0, 0); g.drawImage(im, 632 * k, 366 * k, im.width / 2 * k, im.height / 2 * k); gilt = { bg, c };
+    }
+    return gilt.c;
+  };
   // fog crossing the street in slow banks, thin at both ends of each
   const banks = (g, t, y, h, rgb, a, n, speed) => {
     for (let i = 0; i < n; i++) {

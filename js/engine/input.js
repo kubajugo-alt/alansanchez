@@ -75,6 +75,18 @@
       if (!E.hitShape(h, x, y)) continue;
       const ar = E.hotArea(h); if (ar <= bestA) { best = h; bestA = ar; }
     }
+    // a finger is broader than a mouse's point: near a small thing (under 44 px on the glass) it means that thing, unless
+    // something about as small is right under it
+    if (finger) {
+      const k = canvas.getBoundingClientRect().width / W || 1; let nb = null, nd = Infinity;
+      for (const h of E.room.hotspots || []) {
+        if (!h.rect || (h.when && !h.when())) continue;
+        const [rx, ry, rw, rh] = h.rect, side = Math.min(rw, rh) * k; if (side >= 44) continue;
+        const ox = Math.max(rx - x, 0, x - rx - rw) * k, oy = Math.max(ry - y, 0, y - ry - rh) * k, d = Math.hypot(ox, oy);
+        if (d > 0 && d <= Math.min(24, (44 - side) / 2 + 8) && d < nd) { nb = h; nd = d; }
+      }
+      if (nb && (!best || E.hotArea(nb) * 4 < bestA)) { best = nb; bestA = E.hotArea(nb); }
+    }
     const people = E.npcs.filter(a => a.visible && a.def && !(a.def.ambient && !a.def.name)).sort(   // (nameless extras: clicks go through them)
       (a, b) => b.y - a.y);
     const inBox = a => { const b = a.bbox(); return x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h; };
@@ -122,6 +134,8 @@
     if (window.Parallax && Parallax.active && E.room && E.room.depth) { const [ux, uy] = Parallax.unzoom(x, y); return { x: ux, y: uy }; } // (the parallax zoom)
     return { x, y };
   }
+  let finger = false; // (the last press was a finger's)
+  canvas.addEventListener('pointerdown', e => { finger = e.pointerType === 'touch'; }, true);
   canvas.addEventListener('mousemove', e => {
     kbAt = -1; // (the mouse takes over from the keyboard)
     mouse = sceneCoords(e); updateHover();
@@ -221,8 +235,8 @@
   }
   // double-click: on the way to an exit, go straight through; any other walk, hurry (twice the pace to the end of it)
   canvas.addEventListener('dblclick', () => {
-    const p = E.player; if (!p || !p.walking || E.cutscene) return;
-    if (E.exitWalk) p.stop(); else p.hurry = true;
+    const p = E.player; if (!p || E.cutscene) return;
+    if (E.exitWalk) { E.exitNow = true; if (p.walking) p.stop(); } else if (p.walking) p.hurry = true; // (exitNow: the way through the door is skipped too)
   });
   // long-press = examine on touch devices
   // (a finger that moves more than about 10 px is a drag, not a press)
@@ -265,6 +279,13 @@
     if ((e.key === 'Enter' || e.key === 'l' || e.key === 'L') && inGame && kbAt >= 0 && kbList[kbAt]) {
       const t = kbList[kbAt].t; kbAt = -1; hideHover(); e.preventDefault();
       interact(t, e.key === 'Enter' ? (E.selItem ? 'item' : defaultVerb(t.def)) : 'look'); return;
+    }
+    // M: the menu, its first button focused (Tab goes on through it, Escape or M shuts it)
+    const menu = $('#menu');
+    if ((e.key === 'm' || e.key === 'M' || (e.key === 'Escape' && menu.classList.contains('open'))) && !e.ctrlKey && !e.metaKey && !e.altKey && $('#title').classList.contains('hidden') && !document.querySelector('.modal:not(.hidden)')) {
+      const on = !menu.classList.contains('open') && e.key !== 'Escape'; menu.classList.toggle('open', on); hideHover();
+      if (on) { const b = menu.querySelector('button'); if (b) b.focus({ preventScroll: true }); } else if (menu.contains(document.activeElement)) document.activeElement.blur();
+      e.preventDefault(); return;
     }
     if (e.key === 'Escape' || e.key === '.' || e.key === ' ') { if (E.skipFn) { E.skipFn(); e.preventDefault(); } return; }
     if ((e.key === 'i' || e.key === 'I') && !staged && !e.ctrlKey && !e.metaKey) { if (invBar.classList.contains('show')) { shutBag(); hideHover(); } else { invBar.classList.add('show'); if (inGame) slotStep(1); } }
@@ -323,6 +344,7 @@
     // read here, not when this file loads, which is before the story sets it)
     if (verb === 'item' && t.actor && byChar[t.actor.id]) return byChar[t.actor.id];
     const who = E.player.speaker || 'alan'; // (Vasco has his own, in his chapter)
+    const now = window.FAIL_POOL && window.FAIL_POOL(verb, t); if (now) return now; // (the story's own, for a time when the usual jokes don't fit)
     if (verb === 'look') return who + '_fail_look';
     if (verb === 'talk') return who + '_fail_talk';
     if (verb === 'take' && Math.random() < 0.5) return who + '_fail_take';
@@ -361,9 +383,9 @@
           await E.say((typeof def.lockedLine === 'function' ? def.lockedLine() : def.lockedLine) || 'alan_fail_04');
           return;
         }
-        E.exitWalk = true; // (a double-click now goes straight through)
+        E.exitWalk = true; E.exitNow = false; // (a double-click now goes straight through)
         try { await approach(def, t.actor); } finally { E.exitWalk = false; }
-        await E.goRoom(typeof def.exit === 'function' ? def.exit() : def.exit, def.entry || E.room.id); return;
+        await E.goRoom(typeof def.exit === 'function' ? def.exit() : def.exit, def.entry || E.room.id); E.exitNow = false; return;
       }
       if (t.actor) t.actor.engaged++;
       await approach(def, t.actor);

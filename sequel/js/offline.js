@@ -41,15 +41,18 @@
     if (!r.ok) throw new Error('offline.json ' + r.status);
     return (pack = await r.json());
   }
-  // what is stored where: path -> hash, kept beside the copy and checked against what the caches really hold
+  // what is stored where: path -> hash, kept beside the copy and checked against what the cache holds
   async function haveMap(name) {
     try {
       if (!(await caches.has(META))) return {};   // (opening it would make it: after Remove nothing must be left)
       const meta = await caches.open(META), r = await meta.match('have-' + name);
       const m = r ? await r.json() : {};
       if (!(await caches.has(name))) return {};
-      const keys = new Set((await (await caches.open(name)).keys()).map(q => q.url.slice(BASE.length)));
-      for (const p of Object.keys(m)) if (!keys.has(p)) delete m[p];
+      // (a browser refuses to list a cache of some 19,000 files, "Operation too large": a few of the files are looked up
+      // instead, and only when one of those is gone is every one of them)
+      const c = await caches.open(name), all = Object.keys(m), some = all.filter((p, i) => i % Math.ceil(all.length / 12) === 0);
+      const lost = async list => (await Promise.all(list.map(async p => (await c.match(BASE + p)) ? null : p))).filter(Boolean);
+      if ((await lost(some)).length) for (let i = 0; i < all.length; i += 100) for (const p of await lost(all.slice(i, i + 100))) delete m[p];
       return m;
     } catch (e) { return {}; }
   }
@@ -68,7 +71,9 @@
   async function download() {
     if (job || starting) return;
     starting = true;
-    try { await run(); } finally { starting = false; }
+    try { await run(); } catch (e) { // (never left at "Downloading" for good)
+      console.warn('offline: the download stopped', e); job = null; note = 'The download could not be finished. Press Continue: it carries on from where it stopped.'; draw();
+    } finally { starting = false; }
   }
   async function run() {
     note = '';
@@ -126,17 +131,17 @@
     // complete: an update's files replace the old ones now, all together
     if (update) {
       const main = await caches.open(PACK), mainHave = await haveMap(PACK);
-      const want = new Map(list.map(e => [e.p, e.h]));
-      for (const req of await cache.keys()) {   // (only the staged files of this version: a stage left by an older update may hold others)
-        const r = await cache.match(req), p = req.url.slice(BASE.length), h = r.headers.get('X-Offline-Hash');
-        if (want.get(p) === h) { await main.put(req, r); mainHave[p] = h; }
+      for (const e of list) {   // (only the staged files of this version: a stage left by an older update may hold others)
+        if (have[e.p] !== e.h) continue;
+        const r = await cache.match(BASE + e.p);
+        if (r && r.headers.get('X-Offline-Hash') === e.h) { await main.put(BASE + e.p, r); mainHave[e.p] = e.h; }
       }
       await caches.delete(STAGE); await (await caches.open(META)).delete('have-' + STAGE);
       await saveHave(PACK, mainHave);
     }
     // files the pack no longer holds (or the other format's) go
     const keepSet = new Set(list.map(e => e.p)), main = await caches.open(PACK), mainHave = await haveMap(PACK);
-    for (const req of await main.keys()) { const p = req.url.slice(BASE.length); if (!keepSet.has(p)) { await main.delete(req); delete mainHave[p]; } }
+    for (const p of Object.keys(mainHave)) if (!keepSet.has(p)) { await main.delete(BASE + p); delete mainHave[p]; }
     await saveHave(PACK, mainHave);
     await (await caches.open(META)).put('latest', new Response(JSON.stringify(pack), { headers: { 'Content-Type': 'application/json' } }));
     await fonts();
@@ -149,10 +154,11 @@
     try {
       const link = $('link[rel="stylesheet"][href*="fonts.googleapis.com"]'); if (!link) return;   // (not the preconnect link)
       const cache = await caches.open(FONTS);
-      const r = await fetch(link.href, { mode: 'cors', credentials: 'omit' }); if (!r.ok) return;
+      const quick = u => { const a = new AbortController(); setTimeout(() => a.abort(), 6000); return fetch(u, { mode: 'cors', credentials: 'omit', signal: a.signal }); }; // (a font server that doesn't answer must not hold up the copy)
+      const r = await quick(link.href); if (!r.ok) return;
       const css = await r.clone().text(); await cache.put(link.href, r);
       const urls = [...css.matchAll(/url\((https:\/\/fonts\.gstatic\.com\/[^)]+)\)/g)].map(m => m[1]);
-      await Promise.all(urls.map(u => fetch(u, { mode: 'cors', credentials: 'omit' }).then(f => f.ok && cache.put(u, f)).catch(() => {})));
+      await Promise.all(urls.map(u => quick(u).then(f => f.ok && cache.put(u, f)).catch(() => {})));
     } catch (e) { /* the game falls back on the browser's fonts */ }
   }
 

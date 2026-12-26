@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs `6c44bb1d` (Netlify `6b2f4a261327ca8cbfcec378`, entry 181; before that entry 177;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-181; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-182; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2742,6 +2742,22 @@ times in 9 s, a steady noise under the narrator. Now `"scoop":17` (the hands bre
      plain bell, pit pair and tied Inês (179), Zé's new scene (180). Before it: the full playthrough on a clean export, 201 steps, won (on `c7257ffd`; the fishwife's two lines came after it and were
      smoke-tested: quayafter, quayfish, romance). After it: the live files compared with the export, the same scenes loaded from the live address. Not in it: the twelve repaints sent back, Duarte's and
      Vasco's new scenes, the two unmerged repair branches (90a0fda0, d6f2d8ad).
+
+182. **Fixes from the picture, voice and play reports of 25 and 26 December** (2026-12-26; user: "fix everything that you can, based on these reports"; not deployed). The numbers are the reports'.
+   - **Shared engine:** fonts in the game's own files, nothing asked from Google (`css/fonts.css`, PLA-019); the offline copy no longer lists its whole cache at every start (PLA-020); menu hidden until it works (006); M opens
+     and closes the menu, top buttons unreachable under the title (010); a double-click on a door goes straight out (011); a damaged save falls back on the other one, is told to the player and kept as `…-damaged` (013);
+     looking, reading and combining save too (014); a finger's margin round small hotspots (017); long captions move off another person's face, `opts.low` puts one in the bottom box (VOI-021, 023); a corner in a walk
+     keeps its step (PIC-005, partly); first pictures of a room's people are fetched with the room (022); washhouse bed lower (VOI-012). Same files in Game II, which has the local fonts too.
+   - **Story code:** the lock can be worked from the keyboard (PLA-016); Chapter V has its own refusals (VOI-004); no save lost in a `?scene=` preview (PLA-007); Lacerda gone after a reload while he is away (004), twin swap state (003);
+     order of the first lines in his shop (VOI-002), his shop's name on the door by night (PIC-029), his size at the counter changes with the ground he covers (PIC-012, `counterH` in ch3.js); planted feet brought over each
+     other (`S.plantFeet`, layout.js, PIC-004); objects no longer handed back and forth at the Sé (PIC-001 to 003, 006, 015), so Vasco's sip of coffee at Thursday is gone; steps, shop bell, catch, cloth, water laps in time (VOI-005, 006, 007, 015, 022).
+   - **Art:** Vasco's brow patches opaque (PIC-001); dark lids on `alan_coffees` (003); the white fleck out of Zé's hair in ten stills and his face sheet (024); the tide card's icon shows the hours of the story (017);
+     light bits of paper out of the hair of 377 sprites (020).
+   - **Sound:** 59 effect takes levelled (`scripts/takes_level.py`, brought from 90a0fda0), peaks of effects and voices under -1 dBTP, seven lines brought to the level of the rest, five cut-off endings faded (VOI-013, 014, 016, 029). Lengths
+     did not change, so the lip-sync files were only stamped again (their `src`).
+   - **Left:** PIC-007, 014, 016, 018, 019, 021, 023, 025 to 028 (painting), PIC-008, 009, 010, PLA-018; everything that needs new words (VOI-003, 008 to 011, 017 to 020, 024 to 026, 028, PLA-008, 009, 012, 015, 021) waits for the user.
+   - **Checked:** units 72/72 for both games, validators 0 errors, smokes sepit, vascostore, thursday, visitguitar, visitcop2, vascolove, outlacerda, twinswap, sech3, quayafter, passgate, finale, Game II's start; browser checks of menu, M, fonts,
+     damaged save; Thursday and the pit filmed and looked through. Full playthrough: running when this was written, see below.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

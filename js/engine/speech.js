@@ -97,11 +97,19 @@
       if (window.CAPTION_OLD) { keepInside(speechEl, 14); cap.stale = true; return; } // (the old way: tests)
       const r = speechEl.getBoundingClientRect(), gr = wrap.getBoundingClientRect();
       cap.w = r.width; cap.h = r.height; cap.gw = gr.width; cap.gh = gr.height; cap.at = at; cap.stale = false;
+      // over somebody else's face it goes up, clear of the top of their head (as far as the frame lets it)
+      cap.up = 0;
+      const px = gr.width / W, foot = Math.max(sy * px, cap.h + 14 * px), l = Math.max(14 * px, Math.min(gr.width - 14 * px - cap.w, sx * px - cap.w / 2));
+      for (const o of E.npcs.concat(E.player || [])) {
+        if (!o || o === a || !o.visible || o.alpha < 0.5) continue;
+        const h = o.bbox(), head = { l: (h.x + h.w * 0.25) * px, r: (h.x + h.w * 0.75) * px, t: h.y * px, b: (h.y + h.h * 0.16) * px };
+        if (head.r > l && head.l < l + cap.w && head.b > foot - cap.h && head.t < foot) cap.up = Math.max(cap.up, foot - head.t + 4 * px);
+      }
     }
     if (!cap.w || !cap.gw) return;
     // the caption's middle (x) and foot (y) in the frame's own px, kept 14 scene px inside its edges
     const m = 14 * cap.gw / W;
-    let x = sx / W * cap.gw, y = sy / H * cap.gh;
+    let x = sx / W * cap.gw, y = sy / H * cap.gh - (cap.up || 0);
     if (cap.w > cap.gw - 2 * m) x = cap.gw / 2; else x = Math.max(m + cap.w / 2, Math.min(cap.gw - m - cap.w / 2, x));
     if (y - cap.h < m) y = m + cap.h; else if (y > cap.gh - m) y = cap.gh - m;
     const left = (x / cap.gw * 100).toFixed(2) + '%', top = (y / cap.gh * 100).toFixed(2) + '%';
@@ -151,9 +159,9 @@
         // (or set but not drawn yet: the frame on screen still looks the other way)
         const p = E.player, unshown = (p.dir === 'e' || p.dir === 'w') && !p.pairKey && p.lastLooksLeft != null && p.lastLooksLeft !== (p.dir === 'w');
         if (!window.FAST && p.visible && (p.dir !== pd || p.viaT != null || unshown)) await wait(220);
-        speechEl.textContent = text; speechEl.style.color = COLORS[who] || '#fff';
-        speechEl.style.display = 'block'; positionSpeech(true);
-      } else {
+        if (!opts.low) { speechEl.textContent = text; speechEl.style.color = COLORS[who] || '#fff'; speechEl.style.display = 'block'; positionSpeech(true); }
+      }
+      if (!actor || opts.low) { // (low: he speaks where he stands, and his words are in the box at the bottom, off the things he is showing)
         narrEl.querySelector('.who').textContent = who === 'narr' ? '' : (opts.label || NAMES[who] || '');
         const t = narrEl.querySelector('.txt');
         t.textContent = text;

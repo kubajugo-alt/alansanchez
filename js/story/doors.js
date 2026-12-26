@@ -112,7 +112,7 @@
   }
   function drawDoor(g, d) {
     if (d.arch || (!d.k && !d.who)) return;
-    const im = G.bgImage(), a = d.open * ease(d.k || 0);
+    const im = S.doorSkin && S.doorSkin(E.room.id) || G.bgImage(), a = d.open * ease(d.k || 0); // (doorSkin: a painting with what is written on its door, js/story/outside.js)
     if (!im) return;
     const xs = d.clip.map(p => p[0]), ys = d.clip.map(p => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0;
     const full = d.hinge[2] > Math.max(...ys) ? Math.max(d.hinge[2], d.free[2]) : Math.max(...ys);
@@ -293,7 +293,7 @@
     const staged = live && p.visible && !p.pairKey && from.wayOut ? from.wayOut(id) : null;
     const back = !opts.instant && !fast() && !opts.pos ? (from && from.id === 'cabin' && id === 'boat' ? H : from && find(id, from.id)) : null;
     if (staged || out && (out === H || out.at)) {
-      let skip = false; const was = E.exitWalk, canvas = g0.canvas, dbl = () => { skip = true; p.stop(); };
+      let skip = !!E.exitNow; const was = E.exitWalk, canvas = g0.canvas, dbl = () => { skip = true; p.stop(); };
       E.busy++; E.exitWalk = true; canvas.addEventListener('dblclick', dbl);
       try { if (staged) await staged(() => skip); else if (out === H) await S.downHatch(p, { cut: () => skip, leaveOpen: true }); else await S.leaveBy(p, id, { cut: () => skip, hurry: out.quick, sound: opts.sound }); }
       finally { canvas.removeEventListener('dblclick', dbl); E.exitWalk = was; E.busy--; }

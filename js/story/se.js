@@ -119,10 +119,11 @@
     };
   };
   // Alan steps into the pair (Vasco keeps his place), and out again where the painting left them
+  // (opts.out: S.pairOut's own, {kept, pose})
   S.withPair = async function (k, fn, opts) {
     const key = 'pair_vasco_' + k, v = G.npc('vasco'), keep = { pd: G.player.dir, vp: v && v.pose };
     if (!window.SPRITES[key] || !v || !v.visible || !await S.pairIn(v, key, opts)) return fn();
-    try { await fn(); } finally { await S.pairOut(v); v.pose = keep.vp; } // (out facing him, where the painting left him)
+    try { await fn(); } finally { await S.pairOut(v, opts && opts.out); v.pose = keep.vp; } // (out facing him, where the painting left him)
   };
   // The pit: the slip, the fall, the catch and the turn, the hands at the shirt and at the collar (handoff 161). Each is a film of
   // the two of them, from one painting to the next (art/review/pit_fall), cut into pictures as they stand in the pit (the
@@ -508,7 +509,7 @@
     F().in_pit = true; p.x = x0; p.y = PIT_RIM; p.h = PIT_H; p.dir = 'e'; // (the film has him on the rim still; it starts in the same breath)
     runPair('catch');
     // the boot over the stone, pebbles into the pit, and the ladder as he goes past it
-    for (const [ms, name, vol, rate] of [[60, 'stone_notch', 0.4, 0.75], [260, 'stone_clack', 0.12, 1.7], [420, 'stone_clack', 0.08, 2], [900, 'stone_notch', 0.25, 0.85], [1080, 'stone_clack', 0.1, 1.8], [1450, 'ladder_creak', 0.5]]) T(ms).then(() => sfx(name, vol, rate));
+    for (const [ms, name, vol, rate] of [[60, 'stone_notch', 0.4, 0.75], [260, 'stone_clack', 0.12, 1.7], [420, 'stone_clack', 0.08, 2], [900, 'stone_notch', 0.25, 0.85], [1080, 'stone_clack', 0.1, 1.8], [1450, 'ladder_creak', 0.5], [2270, 'cloth_jacket', 0.5], [2270, 'step_stone', 0.3, 0.6]]) T(ms).then(() => sfx(name, vol, rate));
     await S.withPair('catch', async () => { runPair('catch', true); await say('vasco_close'); await plain(0); }, { walk: false }); // (a fall: straight into his arms)
     if (v) p.x = v.x - FILM_X;
     runDone('catch'); runLoad(['shirt']); await plain(240);
@@ -736,7 +737,7 @@
     }
     S.vascoHeld = false;
     await say('ines_innocent', 'vasco_flustered');
-    await S.withPair('card', () => say('vasco_card'));
+    await S.withPair('card', () => say('vasco_card'), { out: { kept: true } }); sfx('cloth_jacket', 0.3); // (into his pocket)
     give('vasco_card');
     await joke('alan_thursday');
     await say('vasco_liar'); // he knows; he isn't saying
@@ -808,11 +809,12 @@
   // wind-up (already held), release, the key's arc, and Inês's catch
   let flight = null;
   S.throwKey = async function (p, ines) {
-    p.pose = window.SPRITES.alan_throw2 ? 'throw2' : 'reach';
-    sfx('key_jingle', 0.6);
+    // the arm comes over in one cut, and the key leaves the hand in the picture after it
+    p.pose = window.SPRITES.alan_throw2 ? 'throw2' : 'reach'; p.cur = p.prev = null; p.fadeT = 0;
+    sfx('key_jingle', 0.6); await T(window.FAST ? 0 : 34);
     if (ines && ines.visible) {
       const s = p.dir === 'w' ? -1 : 1;
-      const from = [p.x + s * 34, PIT_RIM - 112];
+      const H = p.height(), from = [p.x + s * H * 0.243, p.y - H * 0.864]; // his hand in alan_throw2
       const ih = ines.height ? ines.height() : 300;
       const to = [ines.x - s * 26, ines.y - ih * 0.86];
       const dur = window.FAST ? 30 : 650;
@@ -853,7 +855,7 @@
       <p style="font-family:'IM Fell English',serif;margin-top:1.6em">No Masses are entered after this day.</p>` },
     { img: PAPER, cls: 'doc-hand', html: `<p style="margin-top:3em">O Sino Afogado.</p><p>Sung at the Taberna da Saudade.</p>` }]);
   S.readCharter = async function (quiet) {
-    await G.closeup([{ img: PAPER, cls: 'doc-typed', html: `<p style="font-family:'IM Fell English',serif;text-align:center">RULE OF THE BROTHERHOOD OF THE DROWNED BELL<br>Lisbon, 1754</p>
+    await G.closeup([{ img: PAPER, cls: 'doc-typed', html: `<p style="font-family:'IM Fell English',serif;text-align:center">RULE OF THE BROTHERHOOD OF THE DROWNED BELL<br>Lisbon, 1755</p>
       <p>I. The Sea has taken our husbands, our sons and our ships, and what is taken must be returned.</p>
       <p>II. We have caused a bell to be made, and have baptised it not in the font of the Church but in the font of the Sea, and named it for the Sea.</p>
       <p>III. The House of Lacerda stood as its godparents, and spoke the promise in its name: that when it rings, the Sea shall come, and bring our drowned home.</p>` }, { img: PAPER, cls: 'doc-typed', html: `
@@ -894,7 +896,7 @@
         await go;
         await v.walkTo(p.x + 150, p.y); v.dir = 'w'; p.dir = 'e';
       }
-      await S.withPair('fragment', () => say('vasco_fragment'));
+      await S.withPair('fragment', () => say('vasco_fragment'), { out: { kept: true } }); sfx('cloth_jacket', 0.3);
       give('sanches_fragment');
       await say('vasco_sleep', 'alan_fine', 'vasco_thursday_then', 'alan_cameo');
     });
@@ -933,20 +935,20 @@
     // Alan comes to the rim and looks down at him
     await p.walkTo(700, 628); p.dir = 'e'; coffees(true);
     await say('alan_romans', 'vasco_closed', 'alan_wait', 'alan_documents', 'vasco_loan');
-    coffees(false); trowel(false);
+    trowel(false); // (both cups stay in Alan's hands until one of them is Vasco's)
     // he comes up the ladder for his coffee
     if (v) {
       const E = window.Engine; // (his cup, ready for the moment the two of them part)
       if (E.ensure && !window.FAST) E.ensure(Object.keys(window.SPRITES).filter(k => /^vasco_(lu_)?coffee/.test(k)).map(k => 'spr:' + k));
-      await S.vascoOut(v); v.dir = 'w'; await v.walkTo(800, 630); v.dir = 'w';
+      await S.vascoOut(v); v.dir = 'w';
+      const at = window.SPRITES.pair_vasco_coffee ? S.pairPartnerAt('pair_vasco_coffee') : { x: 800, y: 630 }; // (where the painting has him, so Alan needn't move)
+      await v.walkTo(at.x, at.y); v.dir = 'w';
     }
-    await S.withPair('coffee', async () => { await T(1400); if (v && S.CHARS.vasco.frames.sets.coffee) v.set = 'coffee'; });
-    if (v && S.CHARS.vasco.frames.sets.coffee) { // cup in hand; a sip
-      v.set = 'coffee'; await T(500); v.pose = window.SPRITES.vasco_coffee_sip ? 'coffee_sip' : null;
-      await T(1700); v.pose = null; await T(600);
-    } else if (v && window.SPRITES.vasco_coffee) v.pose = 'coffee';
+    // one cup each, and the picture stays until the fade: neither of them puts his down
+    const given = v && await S.pairIn(v, 'pair_vasco_coffee', { walk: false }); await T(2600);
     // and the two of them sit down in the hole, on the ladder, out of the wind
     await G.fade(true);
+    if (given) { p.pairWho = p.pairNpc = p.pairKey = null; v.visible = true; v.alpha = 1; } coffees(false); p.pose = null;
     p.x = 760; p.y = PIT_RIM; p.dir = 'e';
     if (v) { v.x = 860; v.y = PIT_RIM; v.dir = 'w'; }
     const sat = S.vpair('ladder'); if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(['spr:pair_vasco_ladder', 'spr:vasco_stand_up', 'spr:vasco_hand_out']);
@@ -964,13 +966,12 @@
       await say('vasco_thu_catalogue', 'alan_thu_owe');
     }
     else await T(window.FAST ? 20 : 2500);
-    if (F().twin_lent && v && window.SPRITES.vasco_stand_up) v.pose = 'stand_up'; // (out of the painting already getting up)
-    if (sat) await S.pairOut(v, { pose: null });
-    if (F().twin_lent && v) { if (window.SPRITES.vasco_stand_up) v.pose = 'stand_up'; v.x = Math.max(v.x, 905); }
-    if (v) v.set = null;
-    // he gets up first, and holds out his hand
+    // a moment later they are on their feet (the change is made in the dark), and he holds out his hand. Without that they
+    // stay as they sit, until the credits
     if (F().twin_lent) {
-      if (v && window.SPRITES.vasco_stand_up) { await T(600); }
+      await G.fade(true);
+      if (sat) sat(); p.pose = null; p.dir = 'e'; if (v) { v.set = null; v.pose = null; v.x = Math.max(v.x, 905); v.dir = 'w'; }
+      await T(500); await G.fade(false); await T(500);
       if (v && window.SPRITES.vasco_hand_out) v.pose = 'hand_out';
       await say('vasco_thu_down');
       if (v) v.pose = null;
@@ -1073,8 +1074,9 @@
       await say('alan_owe_one');
       give('twin'); F().twin_lent = true;
       // he doesn't let go of it
-      await S.withPair('clapper', async () => { await say('vasco_dust', 'alan_dust'); await T(1400); });
-      if (v) { v.set = null; v.pose = null; } // (Alan has it now)
+      await S.withPair('clapper', async () => { await say('vasco_dust', 'alan_dust'); await T(1400); if (v) { v.set = null; } }, { out: { kept: true, pose: window.SPRITES.alan_ring_ready ? 'ringReady' : null } });
+      if (v) { v.set = null; v.pose = null; } // (Alan has it now: in his own two hands, then away in the bag)
+      await T(1100); sfx('cloth_jacket', 0.35); p.crossFade(0.2); p.pose = null;
       if (v && !window.FAST && v.x < p.x + 140) { await v.walkTo(p.x + 142, v.y); v.dir = 'w'; } // and he steps away from him
       await say('vasco_not_here', 'alan_withhold_2', 'vasco_thursday_truth');
       F().vasco_thursday = true; // (saves where the heist never happened: this is their Thursday too)
@@ -1109,7 +1111,7 @@
       if (!brow) { sfx('v_alan_mmm', 0.5); const k = v0 && window.SPRITES.pair_vasco_kiss && await S.pairIn(v0, 'pair_vasco_kiss'); await T(1600); await say('alan_love_tie', 'vasco_love_tie'); return k; }
       if (window.Engine.ensure && !window.FAST) window.Engine.ensure(LEAN.concat('pair_vasco_kiss').map(f => 'spr:' + f));
       await S.pairIn(v0, 'pair_vasco_brow'); await T(700);
-      await say('alan_love_tie', 'vasco_love_tie'); await T(350);
+      sfx('cloth_shirt', 0.25); await say('alan_love_tie', 'vasco_love_tie'); await T(350);
       sfx('v_alan_mmm', 0.5); await S.pairStep('pair_vasco_kiss'); await T(1900);
       return true;
     };
@@ -1125,6 +1127,7 @@
       const inKiss = await kiss();
       if (G.hasArt('still:still_store_kiss')) {
         sfx('v_alan_sigh', 0.45);
+        if (!window.FAST) for (let i = 0; i < 10; i++) T(600 + i * 1500).then(() => { if (E.still) sfx('hour', 0.1, 1); }); // the Sé strikes ten, far up over them
         await G.showStill('still_store_kiss', () => G.say('narr_store', { offscreen: true }), { zoom: [1.02, 1.14], pan: [[0.5, 0.45], [0.48, 0.4]], keep: true });
         await G.fade(true);
       } else { await G.fade(true); await T(900); await G.say('narr_store', { offscreen: true }); }

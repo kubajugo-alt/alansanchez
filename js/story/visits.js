@@ -264,7 +264,7 @@
     await G.fade(true);
     if (E.ensure && !window.FAST) await E.ensure(E.stillKeys(HARD[0]));
     const off = async (...ids) => { for (const id of ids) { await G.say(id, { offscreen: true }); await T(180); } };
-    const shot = async (name, z0, z1, a, b, dur = 11) => { G.stillTo('still_cop_' + name, { cross: true, rate: 1000, dur, zoom: [z0, z1], pan: [a, b] }); await T(350); };
+    const shot = async (name, z0, z1, a, b, dur = 11) => { if (E.ensure && !window.FAST) await E.ensure(E.stillKeys('still_cop_' + name)); G.stillTo('still_cop_' + name, { cross: true, rate: 1000, dur, zoom: [z0, z1], pan: [a, b] }); await T(350); };
     await G.showStill(HARD[0], async () => {
       await G.fade(false); await T(300);
       await off('phone_hard_1', 'alan_hard_1'); await T(250);
@@ -351,8 +351,8 @@
   async function arrive(who) {
     await G.player.walkTo(716, who === 'cop' ? 646 : 618); // in from the street, out of the doorway (level with the officer, so they stand face to face)
     if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(Object.keys(window.SPRITES).filter(k => (who === 'cop' ? /^cop_(walk[68]_|visit)/ : /^guitar_(walk6_|visit)/).test(k)).map(k => 'spr:' + k));
-    visitor = who; G.refreshNpcs();
     { const i = G.npc('ines'); if (i && !window.FAST && Math.hypot(i.x - 610, i.y - 590) > 12) { i.pose = null; await i.walkTo(610, 590); i.dir = 'e'; } } // from her work to her own place, clear of Alan
+    visitor = who; G.refreshNpcs(); // (only now: before the door opens nobody is standing on the rug)
     G.player.dir = 'e';
     // in from the door side, a few steps across the front of the counter to the rug
     const v = G.npc(who === 'cop' ? 'npc_phone' : 'npc_guitar');

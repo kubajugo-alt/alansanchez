@@ -148,7 +148,7 @@
         items: { ledger: () => S.giveLedger(), tongue: () => S.cisternDeath(), knife: () => S.cisternDeath(), any: 'alan_fail_lacerda_item' } },
       { id: 'ines', x: 1078, y: 640, dir: 'w', fixedDir: true, set: () => F().bell_lit ? 'lantern' : F().ines_free ? 'freed' : 'tied', name: 'Inês',
         look: () => say(F().ines_free ? 'narr_look_ines' : 'narr_look_ines_tied'), talk: () => say(S.cisternHint()),
-        items: { knife: () => S.cutRopes(), lantern: () => S.giveLantern(), any: 'alan_fail_ines_item' } },
+        items: { knife: () => S.cutRopes(), lantern: () => S.giveLantern(), any: 'alan_fail_07' } },
     ],
     hotspots: [
       { name: 'Waterline marks', rect: [990, 280, 160, 300], look: 'narr_look_marks' },
@@ -800,11 +800,12 @@
       g.fillStyle = 'rgba(190,235,240,0.5)'; g.beginPath(); g.ellipse(a.x + ox, y, 0.9, 2.2, 0, 0, 7); g.fill();
     }
   };
-  let lapAt = 0;
+  let lapAt = 0, lapIn = 3;
   S.floatTick = function (t) {
     const ines = G.npc('ines'); if (!ines || !F().ines_afloat || F().won) return;
     ines.x = FLOAT_AT[0]; ines.y = FLOAT_AT[1] + Math.sin(t * 1.6) * 2.5;
-    if (t - lapAt > 3.4) { lapAt = t; sfx('water_lick', 0.3); } // the water lapping round her
+    if (t < lapAt) lapAt = t;
+    if (t - lapAt > lapIn) { lapAt = t; lapIn = 2.5 + Math.random() * 3.5; if ((F().struck || []).length < 4) sfx('water_lick', 0.3); } // the water lapping round her
   };
   const WARN = 6; // seconds before he moves by himself: he raises his hand and the water answers
   let warned = false, raceT = 0;
@@ -1081,7 +1082,7 @@
     G.showModal('ending', true);
     await G.fade(false);
     G.cutscene = false;
-    try { localStorage.removeItem('drowned-bell-save-v3'); } catch (e) { /* ignore */ } // (the game's own save only: the one the player made in the menu stays theirs, and Continue opens it)
+    if (!/[?&]scene=/.test(location.search)) try { localStorage.removeItem('drowned-bell-save-v3'); } catch (e) { /* ignore */ } // (the game's own save only: the one the player made in the menu stays theirs, and Continue opens it)
   };
   document.getElementById('btn-again').onclick = () => location.reload();
 })();

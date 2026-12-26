@@ -2384,3 +2384,7 @@ the Sea, one glimpse only, no line gives it a voice; the Sea is never funny.
    Checked: unit 72/72, smoke prologue.
 
 177. **Engine sync from Game I: the sound of clocks** (2026-12-25; Game I's log 155; not deployed). `audio.js`: the room sound of clocks in Lacerda's shop is now one clock. No room here uses it.
+
+178. **Engine sync from Game I: menu key, saves, touch, offline, local fonts** (2026-12-26; Game I's log 182; not deployed). The fonts are the game's own files (`css/fonts.css`), nothing is asked from Google; M opens the menu;
+   a damaged save falls back on the other one; looking and combining save; double-click on a door goes straight out; a finger's margin round small hotspots; captions move off faces.
+   Checked: unit 72/72, validator 0 errors, smoke of a new game.

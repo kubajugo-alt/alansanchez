@@ -379,7 +379,7 @@
       FX.sway(g, im, [743, 174, 18, 40], t * 0.7, 0.5, 1.2); // the bell's rope
     },
     npcs: [
-      { id: 'lacerda', x: 250, y: 545, h: 348, dir: 'e', at: [540, 615], name: 'Senhor Lacerda', look: 'narr_look_lacerda', talk: () => S.talkLacerda(),
+      { id: 'lacerda', x: 250, y: 545, h: 348, dir: 'e', at: [540, 615], name: 'Senhor Lacerda', init: a => { if (F().lac_away) a.visible = false; }, /* (a save made while he is in the back) */ look: 'narr_look_lacerda', talk: () => S.talkLacerda(),
         items: { ledger: () => say('lacerda_charming'), tongue: () => say('lacerda_putback'), twin: () => say('lacerda_hands'), any: 'alan_fail_lacerda_item' } },
     ],
     hotspots: [
@@ -426,7 +426,7 @@
           twin: async () => {
             if (S.lacerdaHere()) return say('lacerda_hands');
             if (!F().case_open) return say('alan_case_locked');
-            G.takeItem('twin'); give('tongue'); F().has_tongue = true; F().swapped = true; F().twin_swapped = true;
+            G.takeItem('twin'); give('tongue'); F().has_tongue = true; F().swapped = true; F().twin_swapped = true; F().grabbed = false;
             // the real one lifted off the velvet, the twin laid where it was
             const p = G.player; p.dir = 'e'; p.pose = 'reach'; lifted = true;
             await G.wait(window.FAST ? 20 : 650); lifted = false; await G.wait(window.FAST ? 20 : 250); p.pose = null;
@@ -455,7 +455,9 @@
     },
     async enter() {
       // the first sight of him: the cream suit Celeste described
-      if (!F().lac_suit_seen && S.lacerdaHere()) { F().lac_suit_seen = true; await say('alan_suit_recognise', 'lacerda_weather'); }
+      if (!F().lac_suit_seen && S.lacerdaHere()) { // he greets him, and Alan looks at the suit
+        F().lac_suit_seen = true; if (!F().lac_greeted) { F().lac_greeted = true; await say('lacerda_hello_2'); } await say('alan_suit_recognise', 'lacerda_weather');
+      }
     },
   };
   // Each fact is told once, and only while he is in the room; after that (or without him) the narrator speaks for the shop.
@@ -477,7 +479,8 @@
     await G.wait(window.FAST ? 20 : 500); // a moment's look at the thing, then he turns to the voice
     const p = G.player, l = G.npc('lacerda');
     p.dir = l.x > p.x ? 'e' : 'w'; l.dir = p.x > l.x ? 'e' : 'w';
-    await say(...TELLS[k]);
+    // (these hang round his head: his words go to the box at the bottom)
+    if (['tiles', 'river', 'map', 'wood'].includes(k)) for (const id of TELLS[k]) await G.say(id, { low: id.startsWith('lacerda') }); else await say(...TELLS[k]);
   };
   S.lacerdaHere = () => { const l = G.npc('lacerda'); return l && l.visible; };
   // Alan can't touch it, so he draws it: the notebook page Abílio will read
@@ -493,7 +496,7 @@
     await say('alan_noswap');
   };
   S.talkLacerda = async function () {
-    // they have never met: he knows of Alan only as the last Sineiro (said once; later talks open without it)
+    // they have never met: he knows of Alan only as the last Sineiro (said once, as Alan comes in; a save from before that hears it at the first talk)
     if (!F().lac_greeted) { F().lac_greeted = true; await say('lacerda_hello_2'); }
     await G.dialog([
       { line: 'alan_lac_clocks', once: true, run: async () => {
@@ -509,12 +512,21 @@
       { label: 'Goodbye.', bye: true, run: () => say('lacerda_bye') },
     ]);
   };
+  // behind the counter he stands a little taller than the floor there would have him (348 px): on his way out and back in
+  // he comes to the other size with the ground he covers, not in one step
+  const counterH = (a, into) => {
+    if (window.FAST) return; const E = window.Engine, K = 220;
+    const iv = setInterval(() => {
+      const u = Math.max(0, Math.min(1, (a.x - 250) / K)), own = E.scaleAt(a.y); a.h = 348 + (own - 348) * u;
+      if (!a.walking || !into && u >= 1) { clearInterval(iv); if (!into && u >= 1) a.h = null; }
+    }, 16);
+  };
   S.lacerdaLeaves = async function () {
     // Alan knows the box: it's on the shelf behind his grandfather in Amália's photograph
     if (!F().box_recognised) { F().box_recognised = true; await say('alan_recognise'); await say('lacerda_trinket'); }
     await say('lacerda_box');
-    const lac = G.npc('lacerda'); lac.h = null;
-    await lac.walkTo(470, 565); await lac.walkTo(1190, 565);
+    const lac = G.npc('lacerda'); counterH(lac, false);
+    await lac.walkTo(470, 565); await lac.walkTo(1190, 565); lac.h = null;
     lac.visible = false; F().lac_away = true; F().lac_actions = 0;
   };
   S.lacerdaReturns = async function () {
@@ -526,7 +538,7 @@
     if (F().grabbed && !F().swapped) {
       await say('lacerda_putback');
       G.takeItem('tongue'); F().grabbed = false; F().has_tongue = false; F().case_open = false;
-      await lac.walkTo(470, 565); await lac.walkTo(250, 545); lac.h = 348; lac.dir = 'e'; // back behind the counter, the size he stands there at
+      await lac.walkTo(470, 565); counterH(lac, true); await lac.walkTo(250, 545); lac.h = 348; lac.dir = 'e'; // back behind the counter, the size he stands there at
       return;
     }
     await say('lacerda_back_box');
@@ -544,7 +556,7 @@
     } else {
       F().case_open = false;
       await say('lacerda_another');
-      await lac.walkTo(470, 565); await lac.walkTo(250, 545); lac.h = 348; lac.dir = 'e'; // back behind the counter, the size he stands there at
+      await lac.walkTo(470, 565); counterH(lac, true); await lac.walkTo(250, 545); lac.h = 348; lac.dir = 'e'; // back behind the counter, the size he stands there at
     }
   };
 

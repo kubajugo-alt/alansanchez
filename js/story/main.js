@@ -469,6 +469,7 @@
     if (review) { const sc = document.createElement('script'); sc.src = 'js/review.js?v=' + Date.now(); document.head.appendChild(sc); }
     if (new URLSearchParams(location.search).get('scene') === 'walklab') { const sc = document.createElement('script'); sc.src = 'js/walklab.js?v=' + Date.now(); document.head.appendChild(sc); }
     S.inspectItems(); // (js/story/core.js: a Look or Read tab on everything carried)
+    S.plantFeet();
     G.init(S.CHARS, S.ITEMS, ROOMS, window.SPRITES);
   });
 })();

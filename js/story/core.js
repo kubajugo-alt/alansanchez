@@ -177,9 +177,9 @@
     opts = opts || {};
     const p = G.player, k = (p.cur && window.SPRITES[p.cur] && window.SPRITES[p.cur].rigid) ? p.cur : p.pairKey || p.pose, m = window.SPRITES[k];
     npc = npc || p.pairNpc; if (npc && window.Engine) window.Engine.lastPartner = npc; p.pairWho = null; p.pairNpc = null;
-    const away = (S.CHARS.alan.frames.pairRunIn || {})[k], byRun = !!(m && m.rigid && away && away.length); if (!byRun) p.pairKey = null; // (a run out: a pair until its last picture, or the pit would settle him, and the partner with him, in the middle of it)
+    const away = (S.CHARS.alan.frames.pairRunIn || {})[k], byRun = !!(m && m.rigid && away && away.length && !opts.kept); if (!byRun) p.pairKey = null; // (a run out: a pair until its last picture, or the pit would settle him, and the partner with him, in the middle of it)
     if (!m || !m.rigid) { if (npc) npc.visible = true; p.pose = opts.pose || null; if (opts.dir) p.dir = opts.dir; return; }
-    const outOf = (S.CHARS.alan.frames.pairRunIn || {})[k]; // the way in, played backwards
+    const outOf = opts.kept ? null : (S.CHARS.alan.frames.pairRunIn || {})[k]; // the way in, played backwards (kept: not after something was handed over, or it would be handed back)
     if (outOf && outOf.length && await runReady(outOf)) {
       const cut = (S.CHARS.alan.frames.pairCut || {})[k];
       await pairRun(outOf.slice().reverse(), runFps('in:' + k), null, cut);
@@ -335,6 +335,12 @@
   // art/icons (fx.js), and who refuses an item with a line of their own (engine/input.js)
   window.PAINTED_ICONS = ['notebook', 'sketch', 'bunktile', 'coins', 'key', 'ledger', 'magnifier', 'ginja', 'matches', 'glass', 'holywater', 'coffee', 'file55',
     'fkey', 'bkey', 'bkey2', 'ckey', 'tidecard', 'vkey', 'tongue', 'tongue_wet', 'knife', 'sardine', 'lantern', 'brotherhood_charter', 'reserve_key', 'vasco_card', 'sanches_fragment', 'lyrics_sheet', 'sino_sheet', 'reel'];
+  // on the last night the usual jokes don't fit (Inês is tied to a pillar): only the plainer ones
+  let lastPlain = null;
+  window.FAIL_POOL = verb => {
+    if (F().ch < 5 || !['item', 'use'].includes(verb)) return null;
+    const left = ['alan_fail_02', 'alan_fail_04', 'alan_fail_05', 'alan_fail_07'].filter(k => k !== lastPlain); return (lastPlain = left[Math.floor(Math.random() * left.length)]);
+  };
   window.FAIL_BY_CHAR = { lacerda: 'alan_fail_lacerda_item', ze: 'alan_fail_ze_item', abilio: 'alan_fail_abilio_item', ines: 'alan_fail_ines_item', rui: 'alan_fail_rui_item', ofelia: 'ofelia_prop' };
   S.ITEMS = {
     notebook: { name: 'Notebook', read: async () => { await S.readNotebook(); const h = S.ch5Hint(); if (h) await say(h); },

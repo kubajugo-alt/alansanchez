@@ -57,11 +57,13 @@
     if (!E.state.inv.includes(id) || !ITEMS[id]) return;
     if (E.busy || E.dialogResolve || E.cutscene) { E.toast('Not now'); return; }
     E.noteInput(); E.selItem = null; renderInv(); invBar.classList.remove('show');
-    E.busy++; try { await E.runHandler(ITEMS[id].inspect ? ITEMS[id].look : ITEMS[id].read || ITEMS[id].look); } finally { E.busy--; E.updateHover(); }
+    E.busy++; try { await E.runHandler(ITEMS[id].inspect ? ITEMS[id].look : ITEMS[id].read || ITEMS[id].look); } finally { E.busy--; E.updateHover(); keepIt(); }
   }
+  // what he works out from his papers is saved like anything done in the room
+  const keepIt = () => { if (!E.busy && !E.dialogResolve && !E.cutscene && E.room && !E.room.noSave && $('#title').classList.contains('hidden')) E.autosave(); };
   async function lookItem(id) {
     const room = E.room;
-    E.busy++; try { await E.runHandler(ITEMS[id].look); } finally { E.busy--; }
+    E.busy++; try { await E.runHandler(ITEMS[id].look); } finally { E.busy--; keepIt(); }
     if (E.room === room && !E.cutscene && !E.busy) E.bagBack();
   }
   function clickItem(id) {
@@ -71,7 +73,7 @@
       const a = ITEMS[E.selItem], b = ITEMS[id];
       const h = (a.with && a.with[id]) || (b.with && b.with[E.selItem]);
       E.selItem = null; renderInv();
-      E.busy++; E.runHandler(h || (E.player.speaker || 'alan') + '_def_item').finally(() => { E.busy--; });
+      E.busy++; E.runHandler(h || (E.player.speaker || 'alan') + '_def_item').finally(() => { E.busy--; keepIt(); });
       return;
     }
     E.selItem = E.selItem === id ? null : id;

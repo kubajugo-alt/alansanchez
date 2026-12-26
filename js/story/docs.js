@@ -183,18 +183,37 @@
           g.fillStyle = gl; g.beginPath(); g.arc(KNOB[0], KNOB[1], 90, 0, 7); g.fill();
         }
       };
+      // the keys: left and right choose a wheel, up and down turn it (or the digit itself), Enter tries the knob
+      let at = -1;
+      const mark = () => { paint(); if (at >= 0 && !solved) { g.save(); g.strokeStyle = 'rgba(255,226,140,0.9)'; g.lineWidth = 4; g.strokeRect(W[at] - HW - 6, WY - HH - 6, HW * 2 + 12, HH * 2 + 12); g.restore(); } };
+      const turn = (i, d) => { code[i] = (code[i] + d + 10) % 10; window.Sound && Sound.sfx('dial_click', 0.5, 0.9 + Math.random() * 0.2); at >= 0 ? mark() : paint(); };
+      const onKey = e => {
+        if (!c.isConnected) return document.removeEventListener('keydown', onKey, true);
+        if (e.ctrlKey || e.metaKey || e.altKey || solved) return;
+        const k = e.key;
+        if (k === 'ArrowLeft' || k === 'ArrowRight') { at = at < 0 ? 0 : (at + (k === 'ArrowRight' ? 1 : 3)) % 4; mark(); }
+        else if (k === 'ArrowUp' || k === 'ArrowDown') { if (at < 0) at = 0; turn(at, k === 'ArrowUp' ? 1 : 9); }
+        else if (/^[0-9]$/.test(k)) { if (at < 0) at = 0; code[at] = +k; if (at < 3) at++; window.Sound && Sound.sfx('dial_click', 0.5); mark(); }
+        else if (k === 'Enter' && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('#closeup button'))) tryIt();
+        else return;
+        e.preventDefault(); e.stopImmediatePropagation();
+      };
+      document.addEventListener('keydown', onKey, true);
+      c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'A lock of four wheels. Left and right choose a wheel, up and down turn it, Enter tries the drawer.');
+      const tryIt = () => {
+        if (solved) return;
+        if (code.join('') === '0312') { solved = true; paint(); window.Sound && Sound.sfx('drawer_open', 0.6); F().drawer_unlocked = true;
+          setTimeout(() => { const xb = document.querySelector('#closeup .x'); if (xb) xb.click(); else document.querySelector('#closeup').click(); }, 700); }
+        else { window.Sound && Sound.sfx('drawer_rattle', 0.5); G.say('alan_wrong_code'); }
+      };
       paint();
       c.style.cursor = 'pointer';
       c.onclick = async ev => {
         ev.stopPropagation();
         const r = c.getBoundingClientRect(), x = (ev.clientX - r.left) * 1280 / r.width, y = (ev.clientY - r.top) * 720 / r.height;
         const i = W.findIndex(wx => Math.abs(x - wx) < HW + 14 && Math.abs(y - WY) < HH + 10);
-        if (i >= 0) { code[i] = (code[i] + (y < WY ? 9 : 1)) % 10; window.Sound && Sound.sfx('dial_click', 0.5, 0.9 + Math.random() * 0.2); paint(); return; }
-        if (Math.hypot(x - KNOB[0], y - KNOB[1]) < 80 && !solved) {
-          if (code.join('') === '0312') { solved = true; paint(); window.Sound && Sound.sfx('drawer_open', 0.6); F().drawer_unlocked = true;
-            setTimeout(() => { const xb = document.querySelector('#closeup .x'); if (xb) xb.click(); else document.querySelector('#closeup').click(); }, 700); }
-          else { window.Sound && Sound.sfx('drawer_rattle', 0.5); G.say('alan_wrong_code'); }
-        }
+        if (i >= 0) { at = -1; turn(i, y < WY ? 9 : 1); return; }
+        if (Math.hypot(x - KNOB[0], y - KNOB[1]) < 80) tryIt();
       };
     } } }]).then(() => solved || !!F().drawer_unlocked);
   };

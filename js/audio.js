@@ -681,7 +681,7 @@
   // recorded ambience loops: volumes set so every room sits about 18-20 dB under the dialogue
   const LOOPS = { shop: ['amb_city', 0.16], street: ['amb_city', 0.5], tavern: ['amb_tavern', 0.28], clocks: ['grandfather_tick', 0.3],
     office: [['amb_office', 0.4], ['fluorescent_buzz', 0.08]], cistern: [['amb_cistern', 0.4], ['torch_fire', 0.12]],
-    washhouse: [['amb_washhouse', 0.2], ['tap_running', 0.12]], harbour: [['amb_harbour', 0.55], ['halyards', 0.25]], tower: ['amb_tower', 0.25],
+    washhouse: [['amb_washhouse', 0.11], ['tap_running', 0.07]], harbour: [['amb_harbour', 0.55], ['halyards', 0.25]], tower: ['amb_tower', 0.25],
     boat: [['boat_creak', 0.35], ['amb_harbour', 0.35], ['halyards', 0.2]], cabin: [['boat_creak', 0.3], ['hull_lap', 0.45]],
     museum: ['amb_museum', 0.35], shop_night: ['amb_shop_night', 0.35], street_night: ['amb_street_night', 0.4], ferreira: ['amb_ferreira', 0.3], cistern_calm: ['amb_cistern_calm', 0.4],
     convent: ['amb_convent', 0.4], cloister: ['amb_convent', 0.3], night: ['amb_night_city', 0.35] };
