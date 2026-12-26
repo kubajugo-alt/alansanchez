@@ -137,6 +137,7 @@
   ];
   const verses = list => list.map(v => `<p style="margin:0 0 .55em">${v.split('|').map(x => `<span style="display:block;padding-left:1.2em;text-indent:-1.2em">${x}</span>`).join('')}</p>`);
   S.readLyrics = () => {
+    if (G.flags.flauta_sung) return G.closeup([...songPages('A Flauta de Pé', verses(S.FLAUTA_PT), 2), ...songPages('The Standing Flute', verses(S.FLAUTA_EN), 2, D)]); // the song he sang him upstairs (duartesong.js)
     const en = S.RIMA_LYRICS.map(l => l[1]).filter(Boolean), of = [4, 4, 4, 4, 4, 5, 2]; let n = 0;
     const EN = of.map(k => en.slice(n, n += k).join('|'));
     return G.closeup([...songPages('Rima para Livreiro', verses(S.RIMA_PT), 2), ...songPages('A Rhyme for a Bookseller', verses(EN), 2, D)]);

@@ -28,6 +28,14 @@
     [116.42, "Legs tangled, no telling whose is whose,"],
     [123.26, "I'll leave his beautiful back for some other time"]
   ];
+  // the sheet he gives Alan afterwards (S.readLyrics, docs.js): the words as sung, and the English of the captions
+  S.FLAUTA_PT = [
+    'Cheguei de guitarra, com um livro na mão,|pedi-lhe os seus dedos: “É só uma lição.”|Mas mente o fadista, e o beijo não mentiu,|caiu-me a camisa, e o livreiro bem viu.|Despi-lhe a camisola, perdeu-se no linho,|e ao achar-lhe a boca, perdi o caminho.',
+    'Teimosa, a fivela não quis ajudar,|e ele prendeu-me os pulsos: “Aprende a esperar.”|Num leve empurrão, tombou a rir no leito,|e eu fui atrás dele, que a desistir não me ajeito.|Olhei-o do alto, qual rei ao seu chão,|e ele, na almofada: “Cantor, e então?”',
+    'Deixa-me olhar-te, que a noite é vagar,|neguei-lhe a minha boca, p’ra ver quem vai mandar.|Desci, p’ra tocar-lhe o instrumento a preceito,|e ele deu-me por música gemidos do peito.|Mal finda a cantiga, virou-se a maré,|apanhou-me na cama, e a flauta de pé.',
+    'Lá do alto sorria, senhor da canção,|e tocou-me a flauta com alma e com mão.|Pernas enleadas, não sei qual é qual,|e as costas tão belas... ficam p’ra outro final.',
+  ];
+  S.FLAUTA_EN = [[0, 6], [6, 12], [12, 18], [18, 22]].map(([a, b]) => LINES_EN.slice(a, b).map(l => l[1]).join('|'));
   const still = i => 'still_flauta_' + String(i + 1).padStart(2, '0');
   S.FLAUTA = LINES_EN.map((l, i) => still(i));
   S.DUARTE_SONG = !/[?&]duarte=(talk|old)\b/.test(location.search);

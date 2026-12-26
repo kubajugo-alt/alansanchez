@@ -1075,7 +1075,7 @@ Everything carried can be looked at (a Look or Read tab on its icon, or a right-
 | Vitrine key      | Key board (II, ferreira)            | Glass case (III, antiques)                                                                             | Never            |
 | Fragment of Sanches bronze | Vasco (III, se_cloister)  | (a keepsake) Optional: the tile in the cabin (IV, alan_fragment_tile: it fails, nothing consumed); Zé after the tile breaks (IV, alan_fragment_ze / ze_fragment: he keeps it by Maria's photograph; sets fragment_given) | Given to Zé (optional), else never |
 | Bell tongue (the twin) | Vasco (III, se_store)         | Glass case swap (III, antiques)                                                                        | Swap             |
-| Duarte's own song | Duarte (IV, at the shop door after the coffee; or III, left on his stool) | (read only: "Rima para Livreiro", Portuguese and English)                              | Never            |
+| Duarte's own song | Duarte (IV, at the shop door after the coffee; or III, left on his stool) | (read only: "A Flauta de Pé" if he sang it, else "Rima para Livreiro"; Portuguese and English)                              | Never            |
 | O Sino Afogado    | Duarte, with it (saves from before get it too)     | (read only: every verse, Portuguese and English)                                        | Never            |
 | Tongue (clapper) | Glass case (III, antiques)          | Zé's tile (IV, boat); four marks on the bell (V, cistern)                                              | End of game      |
 | Blue tile        | Zé's bunk (IV, cabin)               | Hammer (fails), tongue (IV, cabin)                                                                     | Shattered        |
