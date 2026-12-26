@@ -56,7 +56,7 @@ Then go through the 51 findings of the last register (`2026-12-23b_drowned-bell/
 - The scene with Zé (row 46) is the user's own story, words and order of pictures: his "Captain", the three slaps heard and never seen, the boat rocking outside with groans and sighs, the Sea Monster without a name. Zé has short cropped hair and no cap in it. Alan is willing throughout.
 - Teixeira's visit: the words, the order of the paintings and the voice takes were chosen by the user one by one. Alan is in charge there; Zé is in charge in his scene; Duarte is an equal.
 - Hard cuts between paintings with people are meant; soft fades only to places.
-- Known and waiting, not to be counted as new: `still_ze_lift` (if still met) and Zé's old face in `quay_sweater`, `cigarettes`; Vasco's new scene; repairs of walks, floors and water, and the coffees, on two branches that are not in this build; the light in Maria's opening pictures goes from cool blue to lantern warm.
+- Known and waiting, not to be counted as new: `still_ze_lift` (if still met) and Zé's old face in `quay_sweater`, `cigarettes`; Vasco's new scene; repairs of walks, floors and water, and the coffees, on two branches that are not in this build; fog fading in the cistern, the bad ending, Tomás's explanation (but see row 53); the clock at 16:40 in Lacerda's shop; the light in Maria's opening pictures goes from cool blue to lantern warm.
 
 - The scene with Ze is not optional, on purpose. The love scenes show heat, not nudity; Discreet skips them.
 - Alan has no facial expressions of his own: poses, blinking and talking only. The light effects on the figures stay.
