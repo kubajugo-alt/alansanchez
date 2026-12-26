@@ -44,7 +44,7 @@
   }
   const nearHim = sd => a => { const p = G.player, [x, y] = E.clampToPoly(p.x + sd * E.scaleAt(p.y) * 0.52, p.y - 8, roomWalk()); a.x = x; a.y = y; a.dir = p.dir === 'w' ? 'w' : 'e'; };
   const look = (a, b) => { if (a && b && a.visible && b.visible && Math.abs(a.x - b.x) > 12) a.dir = b.x > a.x ? 'e' : 'w'; };
-  const ines = hint => ({ id: 'ines', x: 640, y: 640, dir: 'e', name: 'Inês', look: 'narr_look_ines', when: () => F().ch !== 4, /* (she's in the shop then, ringing Rui) */ talk: () => say(hint()), items: { any: 'alan_fail_ines_item' } });
+  const ines = hint => ({ id: 'ines', x: 640, y: 640, dir: 'e', name: 'Inês', look: 'narr_look_ines', when: () => F().ch !== 4, /* (she's in the shop then, ringing Rui) */ talk: () => say(hint()), items: { ...S.INES_ITEMS, any: 'alan_fail_ines_item' } });
 
   // both of them through a door: him first, then her, and it stays open behind them as the picture fades
   async function bothThrough(to, cut, wait) {

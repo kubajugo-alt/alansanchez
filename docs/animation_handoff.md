@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs `6c44bb1d` (Netlify `6b2f4a261327ca8cbfcec378`, entry 181; before that entry 177;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-184; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-185; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2775,6 +2775,15 @@ times in 9 s, a steady noise under the narrator. Now `"scoop":17` (the hands bre
      bedroom's names what lies on its floor).
    - `#loadnote` (PLA-018): past 2 s a larger sign on a dark plate with a turning ring, over a lit room too; it stays while any other wait goes on. Shared engine: copied to Game II.
    - **Checked:** the Carmo filmed, both talks and the grate; five changes of the floor, none late; the sign with pictures held back 5.5 s; smokes of both games, validators, units.
+
+185. **41 new or changed lines after the QA of December** (2026-12-26; user: "Record all the lines"; not deployed). The list as approved is in the lines file under this log number and in the ids below.
+   - Changed in place: narr_look_bell, narr_bell_lit, narr_look_arches, narr_tr5_1, ines_salt_pages, alan_sq_mother, rui_sq_mother_1/2, alan_stall_rule, fish_more_1b, vasco_sleep, celeste_file_again, alan_npc_cards, alan_coffee_ch1.
+   - New looks: narr_look_lamp_ch5 (if he switched the lamp off), narr_look_vasco_nokey (`S.keyOff`), narr_look_poster, narr_look_shopwindow, narr_look_ines_loose (cut free) and narr_look_ines_free (after the water: "soaked"), alan_shelf_dark,
+     alan_machine_once. Two more deaths, narr_death_order and narr_death_slow (`S.cisternDeath(step5, why)`). Hints of things already used: `alan_done_*` (core.js, USES).
+   - Things shown to people: `S.INES_ITEMS`, `S.VASCO_ITEMS` (core.js) and the items of Amália, Tomás, Celeste, Abílio; what is out of date falls back on the usual answer.
+   - Notebook page 'rules' and the credits (Higgsfield, "Rima para Livreiro", thanks to Lisbon). Retired: narr_look_tavern.
+   - Not put in: Duarte on his own song (recorded): he has left the tavern for good by the time Alan has the song.
+   - **Checked:** each take transcribed; levels; 55 checks in the running game that the right line plays in its state and the old one outside it; smokes finale, sech3, thursday; validators, units.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

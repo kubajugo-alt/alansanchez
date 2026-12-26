@@ -48,7 +48,7 @@
     },
     npcs: [
       { id: 'tomas', x: 640, y: 590, dir: 'e', fixedDir: true, at: [800, 600], face: 'w', /* (he never turns, or his broom changes hands: Alan comes round to him) */ loop: 'sweep', name: 'Father Tomás', look: 'narr_look_tomas', talk: () => S.talkTomas(),
-        items: { file55: () => S.tomasOnce('1955', 'alan_ask_tomas_1955', 'tomas_notyet'), ledger: () => S.tomasOnce('stone', 'tomas_stone'), brotherhood_charter: () => S.tomasCharter(), any: 'alan_fail_07' } },
+        items: { file55: () => S.tomasOnce('1955', 'alan_ask_tomas_1955', 'tomas_notyet'), ledger: () => S.tomasOnce('stone', 'tomas_stone'), brotherhood_charter: () => S.tomasCharter(), tongue: 'tomas_item_tongue', any: 'alan_fail_07' } },
       { id: 'ines', x: 1000, y: 652, dir: 'w', name: 'Inês', look: 'narr_look_ines', when: () => !!F().dawn }, // the tenth morning: she came up with him
     ],
     ambient: [
@@ -278,7 +278,7 @@
     },
     npcs: [
       { id: 'abilio', x: 1060, y: 640, dir: 'w', name: 'Senhor Abílio', look: 'narr_look_abilio', talk: () => S.talkAbilio(),
-        items: { notebook: () => S.writeAbilio(), any: 'alan_fail_abilio_item' } },
+        items: { notebook: () => S.writeAbilio(), sanches_fragment: 'abilio_item_fragment', any: 'alan_fail_abilio_item' } },
     ],
     hotspots: [
       { name: 'Bell ropes', rect: [380, 300, 330, 300], look: 'narr_look_ropes', use: 'alan_rope' },

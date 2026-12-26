@@ -254,7 +254,7 @@
 
   // ---------------------------------------------------------------- the notebook: "The Sea"
   const SEA = [
-    ['rules', 'Every people that lived by the sea knew it as someone, older than its gods, and knew its rules: it answers when called; it collects what is owed; it warns first; it obeys whoever holds the right thing.'],
+    ['rules', 'The same story on every coast: the sea is someone, older than its gods, and it has rules: it answers when called; it collects what is owed; it warns first; it obeys whoever holds the right thing.'],
     ['debt', 'Every people that lived by the sea kept a debt to it. Bells were how Europe paid the instalments. (Bastos)'],
     ['baptism', 'The Brotherhood baptised the bell in the sea to call back their drowned. The sea answered by coming itself: the three waves of 1 November 1755. Not the dead. It came to collect more.'],
     ['summons', 'A bell baptised in the sea is a summons, not a shield. The water obeys the godparent’s family, until the bell is rung. Then it answers the hand that rings it, and nobody else.'],
@@ -320,7 +320,7 @@
     anim(g, t) { FX.motes(g, t, 380, 60, 700, 420, 22, '240,238,232'); },
     npcs: [
       { id: 'ines', x: 840, y: 600, dir: 'w', name: 'Inês', look: 'narr_look_ines', when: () => F().ch !== 4, talk: () => say(S.bastosHint()),
-        items: { any: 'alan_fail_ines_item' } },
+        items: { ...S.INES_ITEMS, any: 'alan_fail_ines_item' } },
     ],
     hotspots: [
       { name: 'Bookshelves', rect: [0, 0, 322, 540], at: [260, 560], face: 'w', look: () => S.bastosShelves(), use: () => S.bastosShelves() },

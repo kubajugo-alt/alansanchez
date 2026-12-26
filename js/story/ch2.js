@@ -45,7 +45,7 @@
       { y: 680, when: () => !swimmer && !onTank, polys: [[[839, 453], [1011, 446], [1160, 452], [1280, 470], [1280, 680], [874, 680], [860, 650], [842, 600]]] }], // the big tank and its towel (the basket is gone: Alan washes in that corner)
     npcs: [
       { id: 'celeste', x: 500, y: 610, dir: 'e', set: 'wring', loop: 'wring', when: () => F().ch < 4, name: 'Dona Celeste', look: 'narr_look_celeste', talk: () => S.talkCeleste(),
-        items: { sketch: () => S.celesteTile(), notebook: () => S.celesteTile(), file55: () => S.celeste1955(), any: 'alan_fail_06' } },
+        items: { sketch: () => S.celesteTile(), notebook: () => S.celesteTile(), file55: () => S.celeste1955(), tongue: 'celeste_item_tongue', any: 'alan_fail_06' } },
     ],
     ambient: [
       { id: 'npc_washer1', name: 'Washerwoman', x: 300, y: 484, h: 205, look: 'alan_npc_washers', idleHold: [2, 5], variantHold: [1.6, 3], talk: () => S.washersBath(),

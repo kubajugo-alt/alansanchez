@@ -76,7 +76,7 @@
     animFg(g) { if (S.quayCall && G.player.pose === 'phone') { g.save(); const c = g.createLinearGradient(166, 0, 208, 0); c.addColorStop(0, 'rgb(98,98,102)'); c.addColorStop(0.5, 'rgb(52,48,48)'); c.addColorStop(1, 'rgb(36,31,29)'); g.strokeStyle = c; g.lineWidth = 1.5; g.lineCap = 'round'; g.beginPath(); g.moveTo(166, 385.5); g.bezierCurveTo(178, 391, 196, 388, 209, 366); g.stroke(); g.restore(); } },
     npcs: [
       { id: 'celeste', x: 360, y: 556, dir: 'w', set: 'basket', fixedDir: true, at: [235, 606], face: 'e', name: 'Dona Celeste', look: 'narr_look_celeste', talk: () => S.talkCelesteQuay(),
-        items: { tidecard: () => say('celeste_hint_ze'), any: 'alan_fail_06' } },
+        items: { tidecard: () => say('celeste_hint_ze'), tongue: 'celeste_item_tongue', any: 'alan_fail_06' } },
     ],
     ambient: [
       { id: 'npc_mender1', at: [566, 712], face: 'e', poses: { turned: 'npc_mender1_turned' }, name: 'Fisherman mending nets', frames: ['npc_mender1', 'npc_mender1_b'], talkFrames: ['npc_mender1_talk', 'npc_mender1'], talk: () => F().ze_saved ? S.menderAfter(1) : S.chat('chat_mender1', ['mender1_talk_1'], ['mender1_talk_2'])(), x: 650, y: 712, h: 290, look: 'alan_npc_menders', variantHold: [2.4, 3.6] },

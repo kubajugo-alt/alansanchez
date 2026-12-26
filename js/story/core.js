@@ -374,15 +374,19 @@
   // Everything carried can be looked at (the tab on its icon, or a right-click): what Alan thinks of it the first time,
   // and always a vague word about what it might be for, never anything he doesn't know yet. The papers open first.
   const USES = {
-    notebook: () => S.ch5Hint() ? null : 'alan_use_notebook', sketch: 'alan_use_sketch', bunktile: 'alan_use_bunktile', coins: 'alan_use_coins',
+    notebook: () => S.ch5Hint() ? null : 'alan_use_notebook', sketch: () => F().knows_brotherhood ? 'alan_done_sketch' : 'alan_use_sketch', bunktile: 'alan_use_bunktile', coins: 'alan_use_coins',
     key: () => F().got_ledger ? 'alan_use_key2' : 'alan_use_key', magnifier: 'alan_use_magnifier', ginja: () => F().ginja === 2 ? 'alan_use_ginja' : 'alan_look_ginja_one',
     ledger: () => F().genealogy_read ? 'alan_use_ledger3' : F().decoded ? 'alan_use_ledger2' : F().stone_read ? 'alan_use_ledger' : 'alan_use_ledger0', matches: () => F().visited_ferreira ? 'alan_use_matches' : 'alan_use_matches0',
-    glass: () => F().glassHoly ? 'alan_use_holywater' : F().ch >= 3 ? 'alan_use_glass' : 'alan_use_glass0', coffee: 'alan_use_coffee', file55: 'alan_use_file55', fkey: 'alan_use_fkey',
-    tidecard: () => F().genealogy_read ? 'alan_use_tidecard' : 'alan_use_tidecard0', vkey: 'alan_use_vkey', bkey: 'alan_use_bkey', bkey2: 'alan_use_bkey2', ckey: 'alan_use_ckey', reel: 'alan_use_reel', tongue: () => F().blood ? 'alan_use_tongue_wet' : 'alan_use_tongue',
+    glass: () => F().glassHoly ? 'alan_use_holywater' : F().ch >= 3 ? 'alan_use_glass' : 'alan_use_glass0', coffee: 'alan_use_coffee', file55: () => F().knows_1955_boy ? 'alan_done_file55' : 'alan_use_file55', fkey: 'alan_use_fkey',
+    tidecard: () => F().ze_believes ? 'alan_done_tidecard' : F().genealogy_read ? 'alan_use_tidecard' : 'alan_use_tidecard0', vkey: () => F().twin_swapped ? 'alan_done_vkey' : 'alan_use_vkey', bkey: 'alan_use_bkey', bkey2: 'alan_use_bkey2', ckey: 'alan_use_ckey', reel: 'alan_use_reel', tongue: () => F().blood ? 'alan_use_tongue_wet' : 'alan_use_tongue',
     knife: () => F().finaleIntro ? 'alan_use_knife' : 'alan_use_knife0', sardine: 'alan_use_sardine', lantern: 'alan_use_lantern', brotherhood_charter: 'alan_use_charter',
-    reserve_key: 'alan_toss_wait', vasco_card: 'alan_use_vasco_card', sanches_fragment: () => F().genealogy_read ? 'alan_use_fragment' : 'alan_use_fragment0', twin: 'alan_use_twin', lyrics_sheet: 'alan_use_lyrics', sino_sheet: 'alan_use_sino',
+    reserve_key: 'alan_toss_wait', vasco_card: 'alan_use_vasco_card', sanches_fragment: () => F().ch >= 5 ? 'alan_done_fragment' : F().genealogy_read ? 'alan_use_fragment' : 'alan_use_fragment0', twin: 'alan_use_twin', lyrics_sheet: 'alan_use_lyrics', sino_sheet: 'alan_use_sino',
   };
   const PAPERS = { ledger: () => S.readLedger(true), file55: () => S.readFile55(true), tidecard: () => S.readTideCard(true), brotherhood_charter: () => S.readCharter(true), lyrics_sheet: () => S.readLyrics(), sino_sheet: () => S.readSino() };
+  // what matters to the person it is shown to; once it is out of date, their usual answer
+  const shown = (when, id, fail) => () => say(when() ? id : fail);
+  S.INES_ITEMS = { brotherhood_charter: 'ines_item_charter', sanches_fragment: 'ines_item_fragment', tidecard: shown(() => !F().ze_believes, 'ines_item_tidecard', 'alan_fail_ines_item'), file55: shown(() => !F().knows_1955_boy, 'ines_item_file55', 'alan_fail_ines_item') };
+  S.VASCO_ITEMS = { brotherhood_charter: 'vasco_item_charter', sanches_fragment: 'vasco_item_fragment', notebook: shown(() => F().knows_twin && !G.has('twin') && !F().has_tongue, 'vasco_item_drawing', 'alan_fail_04') }; // (the drawing: the twin is in his reserve)
   S.inspectItems = function () { // (js/story/main.js, once every item is listed)
     for (const id in USES) {
       const it = S.ITEMS[id]; if (!it) continue;

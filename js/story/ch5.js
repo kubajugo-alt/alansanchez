@@ -33,7 +33,7 @@
     },
     npcs: [
       { id: 'tomas', ch: 'tomas_night', x: 430, y: 600, dir: 'w', set: () => F().confessed ? 'pray' : null, name: 'Father Tomás', look: 'narr_look_tomas_night', talk: () => S.tomasConfession(), when: () => !F().won,
-        items: { any: 'alan_fail_07' } },
+        items: { tongue: 'tomas_item_tongue', any: 'alan_fail_07' } },
       // (Rui is outside, in the square, by his car: js/story/outside.js)
     ],
     hotspots: [
@@ -147,7 +147,7 @@
         take: () => S.cisternDeath(),
         items: { ledger: () => S.giveLedger(), tongue: () => S.cisternDeath(), knife: () => S.cisternDeath(), any: 'alan_fail_lacerda_item' } },
       { id: 'ines', x: 1078, y: 640, dir: 'w', fixedDir: true, set: () => F().bell_lit ? 'lantern' : F().ines_free ? 'freed' : 'tied', name: 'Inês',
-        look: () => say(F().ines_free ? 'narr_look_ines' : 'narr_look_ines_tied'), talk: () => say(S.cisternHint()),
+        look: () => say(F().ines_wet ? 'narr_look_ines_free' : F().ines_free ? 'narr_look_ines_loose' : 'narr_look_ines_tied'), talk: () => say(S.cisternHint()),
         items: { knife: () => S.cutRopes(), lantern: () => S.giveLantern(), any: 'alan_fail_07' } },
     ],
     hotspots: [
@@ -646,7 +646,7 @@
   S.cisternHint = () => !F().ines_free ? 'ines_hint_free' : !F().bell_lit ? 'ines_hint_light' : !F().blood ? 'ines_hint_blood' : 'ines_hint_lastfirst';
   const raise = async (n) => {
     F().water = Math.min(6, (F().water || 0) + n); sfx('water_rise', 0.55 + F().water * 0.06, 1.05 - F().water * 0.04);
-    if (F().water >= 6) { await G.wait(window.FAST ? 20 : 600); await S.cisternDeath(true); return true; }
+    if (F().water >= 6) { await G.wait(window.FAST ? 20 : 600); await S.cisternDeath(true, F().struck_wrong ? 'order' : 'slow'); return true; }
     return false;
   };
   // the ledger: Lacerda has no use for it (he wrote the rite Joaquim was hiding from)
@@ -770,7 +770,7 @@
     F().lac_stage = Math.max(F().lac_stage || 0, to);
     const [x, y] = STAGES[F().lac_stage]; S.riteClock();
     if (F().lac_stage >= 4) await S.lungeTo(lac, x, y); else await S.surgeTo(lac, x, y);
-    if (F().lac_stage >= 4 && F().strikes < 4) return S.cisternDeath(true); // he has the hand
+    if (F().lac_stage >= 4 && F().strikes < 4) return S.cisternDeath(true, 'slow'); // he has the hand
   };
   // "Gladly.": the wave comes up on her right, out of his side of the pool, and flings Inês off the left of the walkway; the
   // lantern leaves her hand and goes out in the water. She stays afloat there, wet to the hair from now on (the 'wet' set)
@@ -919,21 +919,22 @@
       if (lac) lac.pose = null;
     }
   };
-  S.cisternDeath = async function (step5) {
+  S.cisternDeath = async function (step5, why) { // (why: what the narrator advises, the order or the time; else, not to go at him)
     S.dead = true;
     F()._flooded = !!step5;
     await G.busy(async () => {
       const lac = G.npc('lacerda');
       if (lac && G.player.pairKey !== 'pair_lacerda_grab') { lac.set = null; lac.def.fixedDir = false; lac.dir = G.player.x < lac.x ? 'w' : 'e'; lac.pose = 'lunge'; }
+      const told = why === 'order' ? 'narr_death_order' : why === 'slow' ? 'narr_death_slow' : 'narr_death';
       Sound.cue('bell_motif'); // game over
       await say('lacerda_death');
       sfx('splash');
       await G.fade(true);
       G.setClock(null); // (no clock over the black)
-      document.querySelector('#death .msg').textContent = LINES.narr_death[1];
+      document.querySelector('#death .msg').textContent = LINES[told][1];
       F()._deathStep5 = !!step5 && F().blood;
       G.showModal('death', true);
-      Sound.playVoice('narr_death');
+      Sound.playVoice(told);
     });
   };
   S.retryCistern = async function () {

@@ -79,7 +79,7 @@
     },
     npcs: [
       { id: 'ines', x: 610, y: 590, dir: 'w', name: 'Inês', when: () => !S.inesGone(), look: 'narr_look_ines', talk: () => S.talkInes(),
-        items: { sketch: () => S.inesSketch(), notebook: () => S.inesSketch(), ledger: () => S.inesLedger(), tongue: () => say(F().twin_swapped ? 'ines_vandal2' : 'ines_vandal'), twin: () => say('ines_hint_swap'), any: 'alan_fail_ines_item' } },
+        items: { sketch: () => S.inesSketch(), notebook: () => S.inesSketch(), ledger: () => S.inesLedger(), tongue: () => say(F().twin_swapped ? 'ines_vandal2' : 'ines_vandal'), twin: () => say('ines_hint_swap'), ...S.INES_ITEMS, any: 'alan_fail_ines_item' } },
       // sortY: on the desk (or the radiator, the machine) he lies on top of the furniture, so the desk cut out in front of
       // whoever stands behind it (Inês) is never drawn over him (it hid him from 21 Oct)
       { id: 'pessoa', h: 46, hitW: 74, x: 0, y: 0, dir: 'w', fixedDir: true, sortY: 565, name: 'Pessoa', when: () => !(F().ch >= 5 && F().pessoa_fed), init: a => {
@@ -105,7 +105,7 @@
           await say('alan_unlock');
         }, any: 'alan_fail_02' } },
       { name: 'Ledger', rect: [212, 472, 72, 30], at: [380, 600], face: 'w', when: () => F().shop_drawer && !F().got_ledger && F().ch < 5, look: 'narr_look_ledger_drawer', take: () => takeLedger(), use: () => takeLedger() },
-      { name: "Banker's lamp", rect: [134, 324, 74, 126], at: [380, 600], face: 'w', look: () => say(F().lampOff && F().ch < 5 ? 'narr_look_lamp_off' : 'narr_look_lamp_banker'),
+      { name: "Banker's lamp", rect: [134, 324, 74, 126], at: [380, 600], face: 'w', look: () => say(!F().lampOff ? 'narr_look_lamp_banker' : F().ch < 5 ? 'narr_look_lamp_off' : 'narr_look_lamp_ch5'),
         use: async () => {
           if (F().ch >= 5) { sfx('lamp_switch'); return say('alan_lamp_machine'); }
           if (F().lampOff) return say('alan_lamp_again');
@@ -206,7 +206,7 @@
   S.playMachine = async function () {
     if (F().ch >= 5) {
       if (!F().ledger_found) return say('alan_take_pessoa_machine'); // the cat is still on it
-      if (F().heard_msg3) return say('alan_machine_again');
+      if (F().heard_msg3) return say('alan_machine_once');
       Sound.cue('lacerda_theme'); // Lacerda, on the tape
       sfx('beep');
       await G.say('lacerda_msg3', { offscreen: true, label: 'Answering machine' });
@@ -298,7 +298,7 @@
   // the shelves: the narrator first, once; then one of Alan's twenty books at a time, at random,
   // none again until all twenty have been heard; nothing in Chapter V
   S.shelfLook = async function () {
-    if (F().ch >= 5) return;
+    if (F().ch >= 5) return say('alan_shelf_dark');
     if (!F().shelves_seen) { F().shelves_seen = true; return say('narr_look_shelves'); }
     let left = (F().shelf_left || []).filter(n => n >= 1 && n <= 20);
     if (!left.length) left = Array.from({ length: 20 }, (_, i) => i + 1);
@@ -402,7 +402,7 @@
       { name: 'Old azulejos', rect: [0, 0, 440, 140], look: 'narr_look_azulejo' },
       { name: 'Sea-monster tile', rect: [316, 219, 97, 99], at: [360, 600], face: 'n', look: () => say('narr_look_azulejo', 'alan_look_monster'),
         items: { magnifier: async () => { F().mag_monster = true; await joke('alan_mag_monster'); } } },
-      { name: 'Bookshop window', rect: [30, 320, 160, 230], look: 'narr_look_shelves' },
+      { name: 'Bookshop window', rect: [30, 320, 160, 230], look: 'narr_look_shopwindow' },
       { name: 'Street lamp', rect: [455, 140, 95, 410], look: () => say(S.streetNight() || F().ch >= 4 ? 'narr_look_lamp_night' : 'narr_look_lamp') },
       { name: 'The Alfama', rect: [600, 90, 300, 440], look: 'narr_look_street' },
       { name: 'Tram', get rect() { return S.tramRect(); }, when: () => S.tramVisible(), look: 'alan_npc_tram' },
@@ -713,7 +713,7 @@
     },
     npcs: [
       { id: 'amalia', x: 1000, y: 618, dir: 'w', name: 'Dona Amália', look: 'narr_look_amalia', talk: () => S.talkAmalia(),
-        items: { ginja: () => S.giveGinja(), any: 'alan_fail_08' } },
+        items: { ginja: () => S.giveGinja(), sino_sheet: 'amalia_item_song', ledger: 'amalia_item_ledger', any: 'alan_fail_08' } },
     ],
     ambient: [
       { id: 'npc_lino', name: 'Senhor Lino', frames: ['npc_lino', 'npc_lino_b'], talkFrames: ['npc_lino_talkr', 'npc_lino_b'], talk: () => S.talkLino(), items: { coins: () => S.buyGinja() }, x: 1160, y: 520, h: 360, dir: 'w', at: [1226, 655], face: 'w', look: 'alan_npc_lino', when: () => F().ch < 5, idleHold: [2.5, 5], variantHold: [2.6, 3.4] },
@@ -729,7 +729,7 @@
     { y: 600.1, when: () => S.glassOnBar(), poly: [[1079.5, 366], [1078, 350], [1093.5, 350], [1091.5, 366]], draw: g => S.drawGlass(g, 1086, 371) }],
     hotspots: [
       { name: 'Door', rect: [20, 100, 215, 450], at: [140, 640], exit: 'street', entry: 'tavern' },
-      { name: 'Fado poster', rect: [265, 130, 135, 210], look: 'narr_look_tavern' },
+      { name: 'Fado poster', rect: [265, 130, 135, 210], look: 'narr_look_poster' },
       { name: 'Old photograph', rect: [548, 178, 103, 100], at: [600, 625], face: 'n', look: async () => {
         await say('narr_look_photo');
         await S.showPhoto();

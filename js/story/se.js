@@ -265,7 +265,7 @@
     layers: [{ img: 'museum_arch_fog', x: 1160, y: 85, k: 0.5, when: () => F().ch < 5 }], // the cloister in the fog, as it is when he walks into it
     npcs: [
       { id: 'ines', x: 520, y: 640, dir: 'e', name: 'Inês', when: () => inesAtSe() && !F().se_plan_on, look: 'narr_look_ines', talk: () => S.talkInesSe(),
-        items: { any: 'alan_fail_ines_item' } },
+        items: { ...S.INES_ITEMS, any: 'alan_fail_ines_item' } },
     ],
     ambient: [
       { id: 'npc_guard', name: 'Museum guard', frames: ['npc_guard', 'npc_guard_b'], x: 1090, y: 605, h: 230, look: 'alan_npc_guard', idleHold: [6, 12], variantHold: [3, 6] },
@@ -389,12 +389,12 @@
       FX.sway(g, G.bgImage(), [626, 100, 44, 120], t * 0.6, 1.2, 0, true); FX.sway(g, G.bgImage(), [688, 125, 36, 97], t * 0.6, 1.0, 0.8, true); // the cypresses
     },
     npcs: [
-      { id: 'vasco', x: 1110, y: 640, dir: 'w', name: 'Dr. Vasco Teles', when: vascoHere, look: 'narr_look_vasco', talk: () => S.talkVasco(),
-        items: { any: 'alan_fail_04' },
+      { id: 'vasco', x: 1110, y: 640, dir: 'w', name: 'Dr. Vasco Teles', when: vascoHere, look: () => say(S.keyOff() ? 'narr_look_vasco_nokey' : 'narr_look_vasco'), talk: () => S.talkVasco(),
+        items: { ...S.VASCO_ITEMS, any: 'alan_fail_04' },
         // in the pit: all of Chapter I (digging; vasco.js), and in Chapter III until he climbs out with the fragment
         init: a => { if (F().ch <= 1 || F().in_pit || (F().ch === 3 && F().vasco_thursday && !F().vasco_cameo)) { a.x = 870; a.y = PIT_RIM; } } },
       { id: 'ines', x: 430, y: 600, dir: 'e', name: 'Inês', when: () => inesAtSe() && F().se_plan_on && !F().key_tossed, look: 'narr_look_ines', talk: () => say(S.hint()),
-        items: { reserve_key: 'alan_toss_wait', any: 'alan_fail_ines_item' } },
+        items: { reserve_key: 'alan_toss_wait', ...S.INES_ITEMS, any: 'alan_fail_ines_item' } },
     ],
     ambient: [
       { id: 'npc_volunteer', name: 'Dig volunteer', frames: ['npc_volunteer', 'npc_volunteer_b'], x: 700, y: 462, h: 120, look: 'alan_npc_volunteer', idleHold: [1.2, 2], variantHold: [1, 1.8] },
@@ -1022,7 +1022,7 @@
     },
     animBack(g, t) { S.windowFog(g, t, [748, 115, 70, 70], '225,230,236', 0.18); FX.billow(g, G.bgImage(), [800, 260, 150, 240], t, 1.2, 9); }, // fog past the bars; the dust sheet in the draught
     layers: [{ img: 'store_lamp_under', x: 610, y: 36, k: 0.5 }, { img: 'store_lamp', x: 619, y: 45, k: 0.5, pivot: [654, 45], swing: t => 0.9 * Math.sin(t * 0.6) }], // the pendant lamp in the draught (scripts/swing_cut.py)
-    npcs: [{ id: 'vasco', x: 260, y: 640, dir: 'e', name: 'Dr. Vasco Teles', when: inStore, look: 'narr_look_vasco', talk: () => S.vascoIdle(), items: { any: 'alan_fail_04' } }],
+    npcs: [{ id: 'vasco', x: 260, y: 640, dir: 'e', name: 'Dr. Vasco Teles', when: inStore, look: () => say(S.keyOff() ? 'narr_look_vasco_nokey' : 'narr_look_vasco'), talk: () => S.vascoIdle(), items: { ...S.VASCO_ITEMS, any: 'alan_fail_04' } }],
     hotspots: [
       { name: 'Shelves', rect: [280, 150, 700, 370], look: 'narr_look_store' },
       { name: 'Stairs up', rect: [40, 120, 240, 460], at: [200, 610], exit: 'se_museum', entry: 'se_store' },
