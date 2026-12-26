@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs `6c44bb1d` (Netlify `6b2f4a261327ca8cbfcec378`, entry 181; before that entry 177;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-185; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-186; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2784,6 +2784,11 @@ times in 9 s, a steady noise under the narrator. Now `"scoop":17` (the hands bre
    - Notebook page 'rules' and the credits (Higgsfield, "Rima para Livreiro", thanks to Lisbon). Retired: narr_look_tavern.
    - Not put in: Duarte on his own song (recorded): he has left the tavern for good by the time Alan has the song.
    - **Checked:** each take transcribed; levels; 55 checks in the running game that the right line plays in its state and the old one outside it; smokes finale, sech3, thursday; validators, units.
+
+186. **Two dead ends the newcomer met** (2026-12-26; user: "ok, fix those 3 problems"; not deployed). NEW-001: the bell's tongue used on the tile while it lies on the bunk (or on the bunk) is the solution:
+   Alan picks the tile up himself and goes straight on (`S.tileTaken(then)`, ch4.js). NEW-002, first half: whoever looked into the empty box before the lessons never heard about the rose; now ines_hint_reel follows the lessons (bastos.js).
+   - Open, words drafted and waiting for the user's yes: Inês at the flat's door and Dona Ofélia on the rose (NEW-002), Inês over the founders' page and Tomás on who calls the fog (NEW-003).
+   - **Checked:** a real mouse click with the tongue on the tile after the hatch has slammed (solved, lines in order), the bunk; the lessons with the box before and after (the hint once each); smoke cabin; validators, units.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

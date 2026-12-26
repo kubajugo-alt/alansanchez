@@ -242,6 +242,7 @@
     S.sea('summons'); S.sea('renounce');
     F().bastos_lessons = true;
     await say('ines_tape_wave', 'alan_tapes_after', 'ines_tape_missing');
+    if (F().bastos_box_seen && !F().bastos_reel_found) await say('ines_hint_reel'); // (the box looked into before the lessons: the hint about the rose never came)
   };
   S.bastosLastTape = async function () {
     sfx('relay_click', 0.7);

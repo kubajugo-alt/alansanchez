@@ -390,12 +390,12 @@
     hotspots: [
       { name: 'Photograph', rect: [1067, 160, 64, 117], look: 'narr_look_maria' },
       { name: 'Tile on the bunk', rect: [1100, 480, 90, 50], at: [800, 650], face: 'e', when: () => !F().ze_saved && !F().tile_held, look: 'narr_look_bunktile',
-        take: async () => { F().tile_held = true; give('bunktile'); await say('alan_take_tile'); },
-        items: { sanches_fragment: 'alan_fragment_tile' } }, // never rung: nothing happens, nothing is used up
+        take: () => S.tileTaken(),
+        items: { sanches_fragment: 'alan_fragment_tile', tongue: () => S.tileTaken(() => S.breakTile()) } }, // the tongue is the answer: he picks the tile up himself. The fragment was never rung: nothing happens, nothing is used up
       { name: 'Hammer', rect: [22, 382, 142, 48], get at() { return BENCH_AT; }, face: 'w', look: 'narr_look_hammer',
         take: () => S.hammerTile(), use: () => S.hammerTile(), items: { bunktile: () => S.hammerTile(), tongue: () => S.breakTile() } },
       { name: 'Bunk', rect: [832, 340, 448, 380], look: () => say(F().ze_saved ? 'narr_look_cabin' : F().tile_held ? 'alan_bunk_flood' : 'narr_look_bunktile'),
-        items: { tongue: () => S.breakTile(), bunktile: () => say('alan_fail_04') } },
+        items: { tongue: () => S.tileTaken(() => S.breakTile()), bunktile: () => say('alan_fail_04') } },
       { name: 'Ladder', rect: [437, 85, 182, 416], at: [528, 560], face: 'n', when: () => !S.cabinShutNow(), exit: 'boat', entry: 'cabin' },
       { name: 'Ladder', rect: [437, 64, 182, 437], at: [528, 560], face: 'n', when: () => S.cabinShutNow(), look: 'ze_hatch_2', use: async () => { sfx('door_rattle', 0.7); await say('ze_hatch_2'); } }, // shut on them until the tile is broken
     ],
@@ -629,6 +629,11 @@
     if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(['alan_strike_table', 'alan_mallet_up', 'alan_mallet_down'].map(k => 'spr:' + k));
   }
   // the hammer bounces off it: the sea won't break for iron, and the water comes up for the blow
+  // the tile up off the bunk; the bell's tongue used on it where it lies goes straight on to the bench (`then`)
+  S.tileTaken = async function (then) {
+    if (!F().ze_saved && !F().tile_held) { F().tile_held = true; give('bunktile'); await say('alan_take_tile'); }
+    if (then) await then();
+  };
   S.hammerTile = async function () {
     if (F().ze_saved) return say('alan_fail_use');
     if (!F().tile_held) return say(F().ze_in_cabin ? 'narr_look_hammer' : 'alan_fail_use');
