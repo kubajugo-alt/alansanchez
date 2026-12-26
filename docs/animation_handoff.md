@@ -5,7 +5,7 @@
 Work on `master` (it carries everything; no PRs). Two sessions ran side by side on 22 October: the cut-out audit,
 bath, Duarte, sound and NPC work on branch `claude/zen-dijkstra-o7cgsv` (entries 23-48) and the code review, loading,
 line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53); both are merged into master. The
-live site, https://alan-sanchez-drowned-bell.netlify.app, runs `846bd15d` (Netlify `6b3045c779ffd6522f4c3c09`, entry 189; before that entry 181;
+live site, https://alan-sanchez-drowned-bell.netlify.app, runs `8c77eeac` (Netlify `6b3049fac7b3412f4871eb89`, entry 190; before that entry 181;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
 change (entries 1-190; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
@@ -2811,6 +2811,7 @@ times in 9 s, a steady noise under the narrator. Now `"scoop":17` (the hands bre
 190. **The ten repaints made after the user's notes, in the game** (2026-12-26; user saw them beside the old ones: "Add all ten and deploy"). They had waited on the board "Repainted pictures: old and new" since entry 179 with nothing chosen, so no live version had them: `still_maria_list`, `still_maria_water`, `still_tr1_maria`, `still_1955_b`, `still_amalia_box`, `still_tavern_full`, `still_shelf`, `still_tr3_case`, `still_tr3_tomas`, `still_drawer`. From the full-size Higgsfield files (2720 wide), each matched to its picture on the board, at 1920x1080. The other two of the twelve (Zé's clothes) are not needed: his scene is new (188).
    - Checked on the way: no picture in the game equals an older version of itself in the history; every picture accepted on that board is in the game.
    - `still_shelf`: the raw file's clock stands at 12:25; the board's had its hands corrected to 12:35 ("twenty-five to one", narr_post), so its dial is pasted in. The other nine are the board's pictures unchanged.
+   - **Deployed (2026-12-26):** commit `8c77eeac`, merged to master first (PR 37), Netlify `6b3049fac7b3412f4871eb89`. Validator 0 errors; all ten shown in the running game; smokes on the clean export: newgame, tr1, romance, finale. Live: the ten pictures, `index.html` and `offline.json` identical to the export, `/.env` and `/sequel/` 404, smokes newgame and tr1 pass. No full playthrough.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
