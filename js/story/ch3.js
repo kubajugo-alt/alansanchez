@@ -107,13 +107,13 @@
   };
   S.tomasBells = async function () {
     await say('tomas_baptism', 'tomas_reverse'); S.lore && S.lore('reverse');
-    await say('tomas_godparents'); S.lore && S.lore('godparents');
+    await say('tomas_godparents'); S.lore && S.lore('godparents'); await say('tomas_fog_called');
     // tomas_novena is an optional follow-up now; tomas_renounce plays when the rite is decoded
     F().heard_bells = true; S.loreOrder && S.loreOrder();
   };
   S.tomasGodparent = async function () {
     S.lore && S.lore('reverse'); // (from Bastos's tapes)
-    await say('tomas_godparents'); S.lore && S.lore('godparents');
+    await say('tomas_godparents'); S.lore && S.lore('godparents'); await say('tomas_fog_called');
     F().heard_bells = true; S.loreOrder && S.loreOrder();
   };
   // asked by showing him something or in words: the same answer isn't given twice

@@ -44,7 +44,9 @@
   }
   const nearHim = sd => a => { const p = G.player, [x, y] = E.clampToPoly(p.x + sd * E.scaleAt(p.y) * 0.52, p.y - 8, roomWalk()); a.x = x; a.y = y; a.dir = p.dir === 'w' ? 'w' : 'e'; };
   const look = (a, b) => { if (a && b && a.visible && b.visible && Math.abs(a.x - b.x) > 12) a.dir = b.x > a.x ? 'e' : 'w'; };
-  const ines = hint => ({ id: 'ines', x: 640, y: 640, dir: 'e', name: 'Inês', look: 'narr_look_ines', when: () => F().ch !== 4, /* (she's in the shop then, ringing Rui) */ talk: () => say(hint()), items: { ...S.INES_ITEMS, any: 'alan_fail_ines_item' } });
+  // the lessons heard and the last tape not found: when he leaves, she stays with the shelves (ines_tape_stay through the door)
+  const staying = () => !!(F().bastos_lessons && !F().bastos_reel_found && !F().bastos_done);
+  const ines = hint => ({ id: 'ines', x: 640, y: 640, dir: 'e', name: 'Inês', look: 'narr_look_ines', when: () => F().ch !== 4 && !staying(), /* (she's in the shop then, ringing Rui) */ talk: () => say(hint()), items: { ...S.INES_ITEMS, any: 'alan_fail_ines_item' } });
 
   // both of them through a door: him first, then her, and it stays open behind them as the picture fades
   async function bothThrough(to, cut, wait) {
@@ -270,8 +272,9 @@
       if (i && !cut()) (async () => { await T(500); await i.walkTo(440, 500); if (G.room.id === 'bastos_landing') await climb(i, [[404, 482]].concat(way), landSize, { keep: true, dir: 'w' }); })();
       while (!cut() && p.walking && p.x > 285) await T(60);
     } : null,
-    async enter() {
+    async enter(entry) {
       due = 0; along = false; await arriving; arriving = null;
+      if (entry === 'bastos' && staying() && !F().ines_stays) { F().ines_stays = true; await G.say('ines_tape_stay', { offscreen: true }); }
       if (!met()) await S.meetOfelia();
       if (F().bastos_done && !F().ofelia_after) await S.ofeliaAfter();
       along = !fast();
@@ -370,7 +373,8 @@
   };
   // afterwards, for whoever stays to talk: each thing once
   S.askOfelia = async function () {
-    const f = F(), asked = id => (f.asked_topics || []).includes('bastos_landing:' + id), left = () => ['alan_ask_of_name', 'alan_ask_of_saturday', 'alan_ask_of_night', 'alan_ask_of_shoes', 'You worked in the Parque Mayer.'].some(id => !asked(id));
+    const rose = () => !!(F().bastos_box_seen && staying()) && !(F().asked_topics || []).includes('bastos_landing:The rose on the empty box.');
+    const f = F(), asked = id => (f.asked_topics || []).includes('bastos_landing:' + id), left = () => ['alan_ask_of_name', 'alan_ask_of_saturday', 'alan_ask_of_night', 'alan_ask_of_shoes', 'You worked in the Parque Mayer.'].some(id => !asked(id)) || rose();
     if (!left()) { if (f.of_bye) return say('narr_look_ofelia'); f.of_bye = true; return say('ofelia_bye'); }
     let bye = false;
     await G.dialog([
@@ -379,6 +383,7 @@
       { line: 'alan_ask_of_night', once: true, when: () => asked('alan_ask_of_saturday'), run: () => say('ofelia_night') },
       { line: 'alan_ask_of_shoes', once: true, when: () => asked('alan_ask_of_night'), run: () => say('ofelia_shoes') },
       { label: 'You worked in the Parque Mayer.', once: true, run: () => say('ofelia_boys', 'alan_of_boys', 'ofelia_boys_2') },
+      { label: 'The rose on the empty box.', once: true, when: () => !!(F().bastos_box_seen && staying()), run: () => say('ofelia_rose') },
       { label: 'Leave it there.', bye: true, run: () => { bye = true; } },
     ].map(t => t.bye ? t : Object.defineProperty(t, 'bye', { get: () => !left(), enumerable: true })));
     if (!bye && !left() && !f.of_bye) { f.of_bye = true; await say('ofelia_bye'); }

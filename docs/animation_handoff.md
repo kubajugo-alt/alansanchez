@@ -2787,7 +2787,10 @@ times in 9 s, a steady noise under the narrator. Now `"scoop":17` (the hands bre
 
 186. **Two dead ends the newcomer met** (2026-12-26; user: "ok, fix those 3 problems"; not deployed). NEW-001: the bell's tongue used on the tile while it lies on the bunk (or on the bunk) is the solution:
    Alan picks the tile up himself and goes straight on (`S.tileTaken(then)`, ch4.js). NEW-002, first half: whoever looked into the empty box before the lessons never heard about the rose; now ines_hint_reel follows the lessons (bastos.js).
-   - Open, words drafted and waiting for the user's yes: Inês at the flat's door and Dona Ofélia on the rose (NEW-002), Inês over the founders' page and Tomás on who calls the fog (NEW-003).
+   - Four lines (user: "Record all four"). ines_tape_stay: leaving the flat with the lessons heard and no last tape, Inês stays with the shelves (`staying()`, graca.js: she is then in the flat only) and calls it through the door, once;
+     ofelia_rose: "The rose on the empty box." in Dona Ofélia's menu while it is missing (NEW-002). ines_kept_alive after alan_let_him_sleep (ch4.js) and tomas_fog_called after tomas_godparents (ch3.js): why Lacerda kills, who calls the fog (NEW-003).
+     Dona Ofélia's voice is now in `scripts/cast.json`.
+   - **Checked (lines):** transcripts; levels; in the running game each in its place, once, and Inês back at his side when the tape is found.
    - **Checked:** a real mouse click with the tongue on the tile after the hatch has slammed (solved, lines in order), the bunk; the lessons with the box before and after (the hint once each); smoke cabin; validators, units.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
