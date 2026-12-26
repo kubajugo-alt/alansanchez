@@ -1,0 +1,3 @@
+fish_more_1 [fish] [loud, delighted] Ice, menino? I've got plenty! You tell me where it hurts!
+alan_fish_more_1 [alan] [flustered] I slipped. On the ladder.
+fish_more_1b [fish] [loud, delighted] What, five or six times?

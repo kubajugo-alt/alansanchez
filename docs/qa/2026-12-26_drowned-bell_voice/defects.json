@@ -1,0 +1,1152 @@
+[
+ {
+  "id": "VOI-001",
+  "title": "The washhouse bath: the hand-scoop of water sounds without a pause for nine seconds, under the narrator",
+  "category": "audio",
+  "severity": "P2",
+  "classification": "confirmed defect",
+  "basis": "automated",
+  "location": {
+   "chapter": "II-III",
+   "place": "Alfama washhouse, the rinsing tank",
+   "subject": "sound water_scoop; the drops of S.bathSplashAt"
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "Chapter II, after meeting Dona Celeste: click the rinsing tank.",
+   "Listen from the moment he comes up out of the water until he dives across to the near side.",
+   "Or open ?scene=bath."
+  ],
+  "expected": "One scoop of water for each time his hands lift it (every 3.1 s: two in the narrator's line).",
+  "actual": "water_scoop is started 89 times in 9.0 s on this loaded computer and 367 times when drawing costs nothing (a fast computer), about 50 copies at once: a steady roar. In the narrator's pauses the level stands at -22 to -23.5 dB instead of -27.7, 3 to 5 dB under her voice. Each call also throws a new burst of 50 drops.",
+  "frequency": "3/3 (preview, and twice by the player's way)",
+  "reproduced": true,
+  "impact": "The joke of the bath, one of the ten key scenes, is told through a hiss like an open tap; on a slow telephone it also costs time.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_voice/evidence/VOI-001/bath_calls.txt",
+   "../2026-12-25_drowned-bell_voice/evidence/VOI-001/washing.jpg",
+   "tools/bath_rt.mjs",
+   "evidence/VOI-001/bath_26dec.txt"
+  ],
+  "suspected_cause": "Fact: js/story/ch2.js:445 waits for `B.scoop / 15 * 1000`, but S.BATH_RUNS (js/story/bathruns.js, rebuilt in ba90b577) has no `scoop`: the time is NaN, the wait ends at once and the loop runs as fast as the browser allows. In fast test mode it waits 200 ms and plays nothing, so no test saw it.",
+  "recommendation": "Write the scoop's frame into BATH_RUNS (the frame of `bathe` where the hands leave the water; 14 looked right) in the build script as well as in the file, and let the loop stop if the number is missing. With 14 set by hand the scene played 2 scoops.",
+  "acceptance_criteria": [
+   "bath_rt.mjs prints calls 2 or 3 over the narrator's line.",
+   "No key of BATH_RUNS read in js/story is missing (checked by validate.mjs)."
+  ],
+  "effort": "S",
+  "status": "fixed",
+  "branch_note": "",
+  "known_as": null,
+  "build_first_seen": "live, Netlify deploy 6b2e88c5 (= commit f061a04e); measured in the working tree, same lines, recordings and sounds (sha1)",
+  "checked_26_december": "Observed on 26 December by the player's way (tools/bath_rt.mjs): BATH_RUNS.scoop is 17, water_scoop sounds 2 times under the narrator, no limiting."
+ },
+ {
+  "id": "VOI-002",
+  "title": "Lacerda calls Alan by name, tells him up to nine stories, and then introduces himself: \"I believe. We've never met\"",
+  "category": "narrative",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "III",
+   "place": "Antiguidades Lacerda",
+   "subject": "lacerda_weather, lacerda_hello_2, the nine facts"
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "Enter the shop for the first time.",
+   "Look at any of the nine objects, or none.",
+   "Speak to Lacerda."
+  ],
+  "expected": "He makes the acquaintance first, and names Alan because he has just placed him.",
+  "actual": "On entry always lacerda_weather, \"I never get wet, Senhor Sanches. It's a family gift.\" On the first talk, whatever came before, lacerda_hello_2: \"Senhor Sanches, I believe. We've never met, but I know the name.\"",
+  "frequency": "3/3 (the whole game, state 127 twice)",
+  "reproduced": true,
+  "impact": "The villain's first impression is spoiled: he doubts a name he has just used. Since the nine facts were added, many more words can come between.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_voice/evidence/VOI-002/order.txt"
+  ],
+  "suspected_cause": "Fact: js/story/ch3.js:456 plays the weather line at the first sight, :495 the greeting at the first talk; neither knows of the other.",
+  "recommendation": "Play lacerda_hello_2 at the first sight (right after alan_suit_recognise) with lacerda_weather as the answer to Alan's look at the dry street, or cut \"Senhor Sanches\" from the weather line (re-record: \"I never get wet. It's a family gift.\") and let the greeting come before the first fact.",
+  "acceptance_criteria": [
+   "In every order lacerda_hello_2 is the first line that holds Alan's name."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": null,
+  "build_first_seen": "live, Netlify deploy 6b2e88c5 (= commit f061a04e); measured in the working tree, same lines, recordings and sounds (sha1)",
+  "checked_26_december": "Same order in the traced full game of 26 December (lacerda_weather is line 438, lacerda_hello_2 line 500 of the play); ch3.js:458 and :497."
+ },
+ {
+  "id": "VOI-003",
+  "title": "Narrator's looks that are false at that moment: the banker's lamp, Vasco's key, the lamp at noon",
+  "category": "narrative",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "I, IV, V",
+   "place": "Shop, casting pit, Alfama street",
+   "subject": "narr_look_lamp_banker, narr_look_vasco, narr_look_lamp"
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "Chapter I: switch off the banker's lamp (the game asks for it). Chapter V: look at the lamp.",
+   "Chapter I: straighten Vasco's shirt (the key drops into Alan's pocket), look at Vasco.",
+   "Chapter IV, about 17:00: look at the street lamp in the Alfama."
+  ],
+  "expected": "The text fits what the player has done and sees.",
+  "actual": "Lamp in Chapter V: \"It has burned over his desk since the funeral. Nobody had the heart to switch it off\"; Alan switched it off that morning, and the narrator said then \"dark for the first time since the funeral\". Vasco while Alan holds the key: \"a brass key on a lanyard, bouncing against a very good chest\"; the picture rightly shows the cord without it (row 36). Lamp in Chapter IV at dusk: \"burning at noon\".",
+  "frequency": "Each 1/1 from a saved state of the full game",
+  "reproduced": true,
+  "impact": "The attentive player, who looks twice, catches the narrator telling something untrue; with the key it can make him doubt that the theft worked.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_voice/evidence/VOI-003/looks.txt"
+  ],
+  "suspected_cause": "Fact: js/story/ch1.js:108 goes back to the old text in Chapter V (F().lampOff && F().ch < 5); js/story/se.js:390 has one fixed text; narr_look_lamp changes only in Chapter V.",
+  "recommendation": "Lamp: a line for Chapter V (somebody lit it again: Inês, for the light, before she was taken), which would even be a clue. Vasco: without the key the same line ending before \"and a brass key\". Street lamp: narr_look_lamp_night from Chapter IV on.",
+  "acceptance_criteria": [
+   "In every saved state of the game the three looks agree with the flags lampOff, key_off and ch."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": null,
+  "build_first_seen": "live, Netlify deploy 6b2e88c5 (= commit f061a04e); measured in the working tree, same lines, recordings and sounds (sha1)",
+  "checked_26_december": "The three looks are unchanged; seen again in states 174 (lamp, Chapter V), 037 (Vasco, key taken) and 160 (street lamp, Chapter IV, dusk)."
+ },
+ {
+  "id": "VOI-004",
+  "title": "One joke pool for every wrong item, also on the last night",
+  "category": "narrative",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "V",
+   "place": "Shop, passages, cistern",
+   "subject": "alan_fail_01 to alan_fail_10, alan_fail_ines_item"
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "Chapter V, after Lacerda's message: use an item on something it does not fit, in the shop, in the passage or in the cistern."
+  ],
+  "expected": "After Inês has been taken he answers as he does for finished things: \"That's done. Keep moving, Alan.\"",
+  "actual": "Any of the ten jokes of Chapter I: \"I could, but then I'd have to explain it to Inês\" (who is tied to a pillar), \"Like me at a wedding\", \"Even Pessoa would look at me funny\". An item offered to Inês, who stands tied to the pillar: \"She'd only correct my history and give it back.\"",
+  "frequency": "282 of 312 tries in three saved states of Chapter V (81 of them the three jokes named here)",
+  "reproduced": true,
+  "impact": "The tension of the finale breaks at each wrong try, just where the player tries most.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_voice/evidence/VOI-004/fails.txt"
+  ],
+  "suspected_cause": "Fact: failLine in js/engine/input.js picks from alan_fail_01..10 without asking the chapter, while alan_done has its own line for Chapter V.",
+  "recommendation": "In Chapter V use two or three short, plain answers (\"No.\", \"Not that.\", \"Think, Alan.\"); leave 01, 08 and 10 out from the moment the message has been heard.",
+  "acceptance_criteria": [
+   "No alan_fail_01, _08 or _10 with ch 5 in a sweep of wrong items."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": "TDB-020 (part)",
+  "build_first_seen": "live, Netlify deploy 6b2e88c5 (= commit f061a04e); measured in the working tree, same lines, recordings and sounds (sha1)",
+  "checked_26_december": "failLine in js/input.js unchanged; no Chapter V set of answers."
+ },
+ {
+  "id": "VOI-005",
+  "title": "The catch in the pit makes no sound",
+  "category": "audio",
+  "severity": "P4",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "I",
+   "place": "Sé cloister, casting pit",
+   "subject": "S.intoPit, film of the fall"
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "Go down into the pit with Vasco, or open ?scene=sepit.",
+   "Listen at about 2.3 s of the film: Alan drops into Vasco's arms."
+  ],
+  "expected": "A dull thud of two bodies and leather on tweed, softer than a fall to the ground.",
+  "actual": "Slip, stones and creaking ladder sound at the right moments (within 80 ms); then two grown men collide in silence.",
+  "frequency": "2/2",
+  "reproduced": true,
+  "impact": "Small: the scene works, the user has passed it. The one moment that decides it has no weight.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_voice/evidence/VOI-005/pit_table.txt"
+  ],
+  "suspected_cause": "Fact: the list of sounds in S.intoPit (js/story/se.js:508 in the live build) ends at 1,450 ms with ladder_creak; the catch comes at about 2,270 ms.",
+  "recommendation": "Add [2270, 'cloth_jacket', 0.5] and a soft body thud at the same time, about -6 dB under the first stone.",
+  "acceptance_criteria": [
+   "Between 2.2 and 2.4 s of the film at least one effect starts."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": null,
+  "build_first_seen": "live, Netlify deploy 6b2e88c5 (= commit f061a04e); measured in the working tree, same lines, recordings and sounds (sha1)",
+  "checked_26_december": "js/story/se.js S.intoPit: sounds up to 1450 ms (ladder), none at the catch."
+ },
+ {
+  "id": "VOI-006",
+  "title": "Boots on stone where the floor is timber",
+  "category": "audio",
+  "severity": "P4",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "IV and wherever he dresses",
+   "place": "Zé's cabin (and Alan's bedroom)",
+   "subject": "S.dressing, jeans: step_stone"
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "Play the scene after the cabin with Zé, or ?scene=romance, to the point where Alan dresses."
+  ],
+  "expected": "He stamps into his boots on boards: step_deck or step_wood.",
+  "actual": "Two steps of step_stone (at 179.4 and 180.1 s of the preview) in a wooden boat.",
+  "frequency": "1/1; the code has one sound for every place",
+  "reproduced": true,
+  "impact": "Small break in a quiet scene.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_voice/evidence/VOI-006/dressing.txt"
+  ],
+  "suspected_cause": "Fact: js/story/dressing.js:29 names step_stone at frames 67 and 81 whatever the room.",
+  "recommendation": "Use the room's own floor ('step_' + Engine.room.floor), as the footsteps do.",
+  "acceptance_criteria": [
+   "In the cabin the two stamps are step_deck, in the bedroom step_wood, in the washhouse step_stone."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": null,
+  "build_first_seen": "live, Netlify deploy 6b2e88c5 (= commit f061a04e); measured in the working tree, same lines, recordings and sounds (sha1)",
+  "checked_26_december": "Observed at real speed: step_stone at 410.9 and 411.6 s of ?scene=romance; js/story/dressing.js:34."
+ },
+ {
+  "id": "VOI-007",
+  "title": "The professor's bell cannot be heard",
+  "category": "audio",
+  "severity": "P4",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "II",
+   "place": "Graça, street door",
+   "subject": "Bell-plate, alan_ring_bbell"
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "Outside the professor's house, use the bell-plate."
+  ],
+  "expected": "A bell far inside the house, then nothing: the line \"No answer. I'm not sure what I'd have done with one\" needs it.",
+  "actual": "The line alone, no sound.",
+  "frequency": "2/2",
+  "reproduced": true,
+  "impact": "It is not clear that he has rung at all, and a good dark joke loses its first half.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_voice/evidence/VOI-007/bell.txt"
+  ],
+  "suspected_cause": "Fact: js/story/graca.js:101, use: () => say('alan_ring_bbell').",
+  "recommendation": "An electric or pulled bell, low-passed and quiet, 0.8 s before the line.",
+  "acceptance_criteria": [
+   "Using the bell-plate starts one effect before the voice."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": null,
+  "build_first_seen": "live, Netlify deploy 6b2e88c5 (= commit f061a04e); measured in the working tree, same lines, recordings and sounds (sha1)",
+  "checked_26_december": "js/story/graca.js:101 unchanged; no bell sound asked for."
+ },
+ {
+  "id": "VOI-008",
+  "title": "Jokes, phrases and gestures that come twice in one game",
+  "category": "narrative",
+  "severity": "P4",
+  "classification": "subjective observation",
+  "basis": "observed",
+  "location": {
+   "chapter": "I-V",
+   "place": "throughout",
+   "subject": "see list"
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "Play a whole game and look at everything."
+  ],
+  "expected": "A joke is told once; a repeat is on purpose and noticed.",
+  "actual": "(a) \"You look like a man who hasn't slept\": alan_rui_hello and vasco_sleep, the same day; and four more \"you look like a man who...\" (ines_steam, ze_knife, alan_shirt_2, celeste_1955_2 \"He looked like a man who...\"). (b) \"Don't make an old woman sing twice / say it twice\": amalia_sung, celeste_file_again. (c) \"two-handed since the Revolution\": alan_npc_cards, cards_talk_1, one click apart. (d) \"Forty years on this quay. Never...\": mender1_talk_1, mender1_after, mender1_heard. (e) \"For once in my life\": alan_room_cop_1, alan_phone_cais_early, alan_lacdoor_shut. (f) \"Somebody in this city...\": alan_npc_busy, alan_use_sketch, alan_deduce_why, alan_myth_jewels. (g) \"If you're going to stand there\": ines_hello, vasco_idle_3. (h) \"That's the nicest thing anyone's (ever) said\": alan_amalia_thanks, vasco_warm_4. (i) \"Holy water, a name, godparents\": bastos_tape_1, tomas_baptism.",
+  "frequency": "1/1",
+  "reproduced": true,
+  "impact": "The characters lose their own voice where they share a phrase; (a), (b) and (c) are the ones a player will notice. (d) can stand as the mender's refrain, (i) as the professor quoting the priest if one of them says so.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_voice/evidence/VOI-008/repeats.txt"
+  ],
+  "suspected_cause": "Guess: lines written in different weeks.",
+  "recommendation": "Change one line of each pair, first: vasco_sleep (\"You haven't slept. Is everything all right?\"), celeste_file_again (\"I've said what I'll say about fifty-five. I'm not a gramophone.\"), alan_npc_cards (\"Sueca. It needs four. Nobody has told them.\").",
+  "acceptance_criteria": [
+   "tools/repeats.py finds no shared run of five words between two of these lines."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": null,
+  "build_first_seen": "live, Netlify deploy 6b2e88c5 (= commit f061a04e); measured in the working tree, same lines, recordings and sounds (sha1)",
+  "checked_26_december": "None of the listed pairs was changed."
+ },
+ {
+  "id": "VOI-009",
+  "title": "Looks that answer with another thing's text",
+  "category": "narrative",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "I-V",
+   "place": "Tavern, Alfama street, Carmo, Chiado, police, cistern passage",
+   "subject": "narr_look_tavern, narr_look_shelves, narr_look_arches, narr_look_antiques, alan_look_barometer, narr_look_board"
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "Look at the Fado poster in the tavern (also at night, in the closed room); the bookshop window from the street; the ruined arches of the Carmo; the ship's bell and the curios at Lacerda's; Lacerda's shop window from the street."
+  ],
+  "expected": "Each named thing has its own words, or no name.",
+  "actual": "Fado poster: \"Lamplight, cigarette smoke, and the ghost of a thousand grilled sardines.\" Bookshop window: the shelves inside. Ruined arches of a roofless church: \"black with a century of steam\" (written for the washhouse). Ship's bell and curios: one text for the whole shop, which is also the answer of the nine objects once told or without Lacerda. Shop window: the barometer.",
+  "frequency": "1/1 each, in the sweep of saved states",
+  "reproduced": true,
+  "impact": "The player looks at something particular and is told about something else.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_voice/evidence/VOI-009/looks.txt"
+  ],
+  "suspected_cause": "Fact: shared ids in js/story/ch1.js:722 and :405, ch3.js:49 and :405 (and the night Carmo), outside.js.",
+  "recommendation": "First the arches (wrong, not only general): \"The arches still stand and hold up nothing. In 1755 the roof came down on the congregation of All Saints'.\" Then the poster and the window.",
+  "acceptance_criteria": [
+   "No look id is shared by two things with different names, except pairs that show the same thing."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": "TDB-020",
+  "build_first_seen": "live, Netlify deploy 6b2e88c5 (= commit f061a04e); measured in the working tree, same lines, recordings and sounds (sha1)",
+  "checked_26_december": "Texts unchanged."
+ },
+ {
+  "id": "VOI-010",
+  "title": "The answering machine jokes about creditors just after Lacerda's threat",
+  "category": "narrative",
+  "severity": "P4",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "V",
+   "place": "Shop",
+   "subject": "alan_machine_again"
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "Chapter V: play Lacerda's message, then use the machine again."
+  ],
+  "expected": "He does not want to hear it again, or hears one sentence of it.",
+  "actual": "\"No new messages. Even my creditors have given up\", the line of Chapter I, seconds after \"Bring the tongue, and your blood.\"",
+  "frequency": "2/2",
+  "reproduced": true,
+  "impact": "Tone: the worst moment of his day gets the morning's joke; and the hour of the meeting cannot be heard again there.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_voice/evidence/VOI-010/machine.txt"
+  ],
+  "suspected_cause": "Fact: js/story/ch1.js:209 and :221 use one line.",
+  "recommendation": "Play the message's last two sentences again (the player may need the hour), or a short line such as \"Once was enough.\"",
+  "acceptance_criteria": [
+   "With heard_msg3 set the machine does not answer alan_machine_again."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": "TDB-020 (part)",
+  "build_first_seen": "live, Netlify deploy 6b2e88c5 (= commit f061a04e); measured in the working tree, same lines, recordings and sounds (sha1)",
+  "checked_26_december": "js/story/ch1.js:209, :221 unchanged."
+ },
+ {
+  "id": "VOI-011",
+  "title": "The notebook's page about the sea starts twice with the same sentence and tells Alan's joke again",
+  "category": "narrative",
+  "severity": "P4",
+  "classification": "subjective observation",
+  "basis": "code",
+  "location": {
+   "chapter": "II-III",
+   "place": "Notebook",
+   "subject": "entries 'rules' and 'debt' (js/story/bastos.js:254-255)"
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "After the professor's index cards open the notebook."
+  ],
+  "expected": "Two different thoughts in two different sentences.",
+  "actual": "\"Every people that lived by the sea knew it as someone...\" and below it \"Every people that lived by the sea kept a debt to it. Bells were how Europe paid the instalments\"; Inês reads the second aloud (ines_bastos_card) and Alan makes the instalments into a joke.",
+  "frequency": "1/1",
+  "reproduced": true,
+  "impact": "Reads like a slip.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_voice/evidence/VOI-011/notebook.txt"
+  ],
+  "suspected_cause": "Fact: the entries follow the professor's cards word for word.",
+  "recommendation": "First entry: \"The same story on every coast: the sea is someone, older than its gods, and it has rules...\"",
+  "acceptance_criteria": [
+   "The two entries have different openings."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": null,
+  "build_first_seen": "live, Netlify deploy 6b2e88c5 (= commit f061a04e); measured in the working tree, same lines, recordings and sounds (sha1)",
+  "checked_26_december": "js/story/bastos.js, page \"The Sea\": both sentences unchanged."
+ },
+ {
+  "id": "VOI-012",
+  "title": "The washhouse's background sound is the loudest of the rooms, 5 dB above the next",
+  "category": "audio",
+  "severity": "P4",
+  "classification": "subjective observation",
+  "basis": "automated",
+  "location": {
+   "chapter": "II-IV",
+   "place": "Alfama washhouse",
+   "subject": "amb_washhouse"
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "Enter the washhouse and stand still; compare with any other room."
+  ],
+  "expected": "All rooms on one level, 18 to 20 dB under the voices (the rule in js/audio.js).",
+  "actual": "With music and voices off the washhouse gives -35.6 dB at the output; tavern -40.8, tower -40.4, street and police -45.9, convent -46.9, museum -47.4, cloister -49.7, shops and workshops -52 to -59. Under a line that is 16 dB instead of 18 to 20, and music and water together stand 9.6 dB under the voice, the least of all rooms measured.",
+  "frequency": "measured once per room, 14 s each",
+  "reproduced": true,
+  "impact": "Water is the room's theme and may be louder, but the washerwomen's quieter lines sink into it.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_voice/evidence/VOI-012/levels.txt"
+  ],
+  "suspected_cause": "Guess: the bed was replaced and kept its old gain.",
+  "recommendation": "Lower the bed by 5 to 6 dB (LOOPS in js/audio.js) and take the file's true peak (+3.7 dBTP) down with it.",
+  "acceptance_criteria": [
+   "amb_washhouse within 4 dB of the next loudest room; speech at least 9 LU above it."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": null,
+  "build_first_seen": "live, Netlify deploy 6b2e88c5 (= commit f061a04e); measured in the working tree, same lines, recordings and sounds (sha1)",
+  "checked_26_december": "js/audio.js and the file unchanged since the measurement of 25 December."
+ },
+ {
+  "id": "VOI-013",
+  "title": "Peaks over full scale: 34 effects and 22 voice recordings",
+  "category": "audio",
+  "severity": "P4",
+  "classification": "confirmed defect",
+  "basis": "automated",
+  "location": {
+   "chapter": "all",
+   "place": "files",
+   "subject": "tile_shatter, amb_washhouse, rope_cut, sheet_slap...; alan_slip, narr_rom_ladder, alan_two_sentences, narr_look_ines..."
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "Measure the true peak of the files (tools/measure.py)."
+  ],
+  "expected": "No file above -1 dBTP.",
+  "actual": "34 effects above -1 dBTP (tile_shatter +4.1, amb_washhouse +3.7, rope_cut +3.3, sheet_slap +3.1) and 22 voice files (alan_slip +1.0, narr_rom_ladder +0.8, alan_two_sentences +0.1, narr_look_ines 0.0). The game's limiter catches them: at most -0.5 dB of limiting in the scenes measured.",
+  "frequency": "all",
+  "reproduced": true,
+  "impact": "None heard so far; a small loudspeaker or a louder mix may crackle.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_voice/evidence/VOI-013/peaks.txt",
+   "evidence/VOI-013/voices_26dec.txt"
+  ],
+  "suspected_cause": "Fact: files exported without a peak limit.",
+  "recommendation": "Limit the files to -1 dBTP in the export script (loudness unchanged).",
+  "acceptance_criteria": [
+   "tools/measure.py lists no file above -1.0 dBTP."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": "TDB-050",
+  "build_first_seen": "live, Netlify deploy 6b2e88c5 (= commit f061a04e); measured in the working tree, same lines, recordings and sounds (sha1)",
+  "checked_26_december": "Measured again: 34 effects unchanged; 26 voice files above -1 dBTP now, five of them new: ze_wet_4 +0.9, alan_hard_5 +0.4, narr_ad -0.6, ze_post_6 -0.8, alan_rui_same -0.9."
+ },
+ {
+  "id": "VOI-014",
+  "title": "Takes of the same effect differ by up to 11 dB",
+  "category": "audio",
+  "severity": "P4",
+  "classification": "confirmed defect",
+  "basis": "automated",
+  "location": {
+   "chapter": "all",
+   "place": "files",
+   "subject": "cabin_drip, step_wet, step_tile, step_stone, pigeons, step_cobble, trowel_scrape..."
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "Measure the takes of each effect against each other."
+  ],
+  "expected": "The takes of one footstep lie within about 3 dB, so that chance changes only the colour.",
+  "actual": "Spread between takes: step_wet 10.9 dB, cabin_drip 10.5, step_tile 9.3, step_stone 8.6, pigeons 8.3, step_cobble 8.2, trowel_scrape 8.1, quay_slap 7.8, drip_echo 7.5, step_deck 7.0, dial_click 6.8, step_wood 6.6, water_rise 6.4.",
+  "frequency": "all",
+  "reproduced": true,
+  "impact": "While he walks one step in four jumps out or disappears.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_voice/evidence/VOI-014/takes.txt"
+  ],
+  "suspected_cause": "Fact: takes are chosen at random (js/audio.js take) with one gain for all; the files were levelled by their peak (-6 dBTP each), not by their energy, so a take with one sharp tick is 10 dB weaker to the ear.",
+  "recommendation": "Bring the takes of each effect to one loudness (short-term, by the attack) in the export script.",
+  "acceptance_criteria": [
+   "Spread of the takes of each step_* under 3 dB."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": null,
+  "build_first_seen": "live, Netlify deploy 6b2e88c5 (= commit f061a04e); measured in the working tree, same lines, recordings and sounds (sha1)",
+  "checked_26_december": "Effect files unchanged."
+ },
+ {
+  "id": "VOI-015",
+  "title": "Strokes and movements that are told or painted but not heard",
+  "category": "audio",
+  "severity": "P4",
+  "classification": "subjective observation",
+  "basis": "observed",
+  "location": {
+   "chapter": "III, epilogue",
+   "place": "The museum's reserve",
+   "subject": "narr_store, alan_love_tie"
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "Play the scene in the reserve, or ?scene=vascolove."
+  ],
+  "expected": "\"Upstairs, the Sé struck ten\": ten strokes, far off, under or before the narrator; a rustle when the tie is pulled loose.",
+  "actual": "No bell, though the same scene's end on Thursday has its nine strokes (sound hour, nine times); no cloth when the tie comes loose (about 25 s).",
+  "frequency": "1/1",
+  "reproduced": true,
+  "impact": "The one bell the story lets ring for love is only told.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_voice/evidence/VOI-015/reserve.txt"
+  ],
+  "suspected_cause": "Fact: no sound call at js/story/se.js:1106-1127.",
+  "recommendation": "sfx('hour') at 0.12, far, ten times under the still picture; cloth_shirt 0.25 with alan_love_tie.",
+  "acceptance_criteria": [
+   "Trace of vascolove shows the strokes under narr_store and one cloth sound at the tie."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": null,
+  "build_first_seen": "live, Netlify deploy 6b2e88c5 (= commit f061a04e); measured in the working tree, same lines, recordings and sounds (sha1)",
+  "checked_26_december": "js/story/se.js: no strokes in narr_store, no cloth with alan_love_tie."
+ },
+ {
+  "id": "VOI-016",
+  "title": "Quiet lines without a reason, and a few hard starts and ends",
+  "category": "audio",
+  "severity": "P4",
+  "classification": "unverified hypothesis",
+  "basis": "automated",
+  "location": {
+   "chapter": "IV-V",
+   "place": "recordings",
+   "subject": "celeste_boat, celeste_after_ze, ines_hint_free, lacerda_velvet, lacerda_spared_2"
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "Listen to the files."
+  ],
+  "expected": "Each line within 2 LU of its speaker unless the script asks for a whisper, a shout or distance.",
+  "actual": "celeste_boat -4.0 LU and celeste_after_ze -4.8 LU under her median, narr_ch4_card -3.3, narr_turned_away -3.2, narr_look_keyboard_bastos -3.4; ines_hint_bastos +3.4, ze_card +3.5: no direction asks for it. ines_hint_free starts at full level within 20 ms; lacerda_velvet and lacerda_spared_2 are still loud in the last 30 ms (a cut end?).",
+  "frequency": "measured once",
+  "reproduced": false,
+  "impact": "A viewer turns the sound up for one sentence; a clipped word at worst.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_voice/evidence/VOI-016/levels.txt"
+  ],
+  "suspected_cause": "Guess: recorded in different sessions.",
+  "recommendation": "Listen; level the seven lines; re-cut the three with 40 ms of fade if a sound is missing.",
+  "acceptance_criteria": [
+   "All lines without a direction within 2 LU of the speaker's median."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": null,
+  "build_first_seen": "live, Netlify deploy 6b2e88c5 (= commit f061a04e); measured in the working tree, same lines, recordings and sounds (sha1)",
+  "checked_26_december": "Recordings unchanged, measured again with the same values."
+ },
+ {
+  "id": "VOI-017",
+  "title": "\"For the first time in two hundred years, it said no\": elsewhere two hundred and forty",
+  "category": "narrative",
+  "severity": "P4",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "V",
+   "place": "Painting after the bell",
+   "subject": "narr_tr5_1"
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "Win the finale."
+  ],
+  "expected": "One number: 240 years (1755 to 1995).",
+  "actual": "narr_turned_away \"two hundred and forty years\", two minutes later narr_tr5_1 \"two hundred years\".",
+  "frequency": "1/1",
+  "reproduced": true,
+  "impact": "The story's key number wavers at its peak.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_voice/evidence/VOI-017/lines.txt"
+  ],
+  "suspected_cause": "Fact: the line in js/lines.js.",
+  "recommendation": "Say \"two hundred and forty years\" (re-record).",
+  "acceptance_criteria": [
+   "No line says two hundred years for 1755."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": "TDB-048",
+  "build_first_seen": "live, Netlify deploy 6b2e88c5 (= commit f061a04e); measured in the working tree, same lines, recordings and sounds (sha1)",
+  "checked_26_december": "narr_tr5_1 unchanged."
+ },
+ {
+  "id": "VOI-018",
+  "title": "Two lines speak of things the player has not met",
+  "category": "narrative",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "I",
+   "place": "Casting pit; police",
+   "subject": "alan_stall_rule, rui_key_2"
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "Keep Vasco talking in the pit.",
+   "Charm Teixeira, then ask Rui about the victims."
+  ],
+  "expected": "Door and key are known before somebody refers to them.",
+  "actual": "alan_stall_rule: \"he still remembers that door\": which door, nobody has said. rui_key_2: \"I'll try to find a way to get you the key\": no key has been spoken of (the sentence that names Ferreira's sealed shop is in rui_key, which plays only on the other branch).",
+  "frequency": "1/1 each",
+  "reproduced": true,
+  "impact": "The player looks for a door and a key he has missed.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_voice/evidence/VOI-018/lines.txt"
+  ],
+  "suspected_cause": "Fact: js/story/ch1.js:631 swaps rui_key for rui_key_2; the scene the door belongs to was cut.",
+  "recommendation": "rui_key_2: \"Ferreira's shop is sealed. I'll find a way to get you the key.\" alan_stall_rule: end after \"don't look bored\".",
+  "acceptance_criteria": [
+   "Each reference has its object earlier in every branch."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": "TDB-068",
+  "build_first_seen": "live, Netlify deploy 6b2e88c5 (= commit f061a04e); measured in the working tree, same lines, recordings and sounds (sha1)",
+  "checked_26_december": "Half repaired: rui_key_2 is replaced by rui_key_shop, which names Ferreira's sealed shop. alan_stall_rule (\"he still remembers that door\") is unchanged and plays in every game."
+ },
+ {
+  "id": "VOI-019",
+  "title": "The death text blames directness for every death",
+  "category": "narrative",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "code",
+  "location": {
+   "chapter": "V",
+   "place": "Cistern",
+   "subject": "narr_death"
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "Strike the marks in the wrong order until the water wins, or wait."
+  ],
+  "expected": "The words fit what went wrong.",
+  "actual": "\"Perhaps try something a little less... direct\" for attacking Lacerda, for the wrong order and for being too slow.",
+  "frequency": "code; the last register saw it twice",
+  "reproduced": false,
+  "impact": "No help at the hardest puzzle.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_voice/evidence/VOI-017/lines.txt"
+  ],
+  "suspected_cause": "Fact: one line, js/story/ch5.js:909.",
+  "recommendation": "A second and third text: \"... Perhaps the order matters.\" and \"... The water does not wait for the undecided.\"",
+  "acceptance_criteria": [
+   "Three causes, three texts."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": "TDB-037",
+  "build_first_seen": "live, Netlify deploy 6b2e88c5 (= commit f061a04e); measured in the working tree, same lines, recordings and sounds (sha1)",
+  "checked_26_december": "One text for every death, unchanged."
+ },
+ {
+  "id": "VOI-020",
+  "title": "Credits of three lines, the songs and the score without a name",
+  "category": "narrative",
+  "severity": "P4",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "end",
+   "place": "Ending",
+   "subject": "#ending"
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "Finish the game."
+  ],
+  "expected": "Who wrote and sang the two songs, the score, the sources of the history.",
+  "actual": "Story and code, painted art and voices, a dedication.",
+  "frequency": "1/1",
+  "reproduced": true,
+  "impact": "The songs are among the best the game has.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_voice/evidence/VOI-017/lines.txt"
+  ],
+  "suspected_cause": "Fact: index.html #ending.",
+  "recommendation": "Add the songs by title, the score and a line of thanks for the history.",
+  "acceptance_criteria": [
+   "Both song titles stand in the credits."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": "TDB-049",
+  "build_first_seen": "live, Netlify deploy 6b2e88c5 (= commit f061a04e); measured in the working tree, same lines, recordings and sounds (sha1)",
+  "checked_26_december": "index.html #ending unchanged (three lines)."
+ },
+ {
+  "id": "VOI-021",
+  "title": "Lacerda's captions cover the things he is telling about",
+  "category": "ux",
+  "severity": "P4",
+  "classification": "design concern",
+  "basis": "observed",
+  "location": {
+   "chapter": "III",
+   "place": "Antiguidades Lacerda",
+   "subject": "captions of lacerda_hist_tiles, _wood, _river, _map"
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "Enter the shop, click the tile view, the palace, the river or the sea chart."
+  ],
+  "expected": "While he explains a small painting the player can look at it.",
+  "actual": "Alan goes to one spot, Lacerda stays behind the counter, and his caption (three to four rows, about x 20 to 680, y 80 to 185) lies over the tile view, both paintings, the chart and the tagged clocks.",
+  "frequency": "4/9 objects, every time",
+  "reproduced": true,
+  "impact": "The new facts lead the eye to pictures that then disappear under the text.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_voice/evidence/VOI-021/captions.jpg"
+  ],
+  "suspected_cause": "Fact: the caption follows the speaker's head, and the four objects hang round his head.",
+  "recommendation": "For these four lines show the caption in the box at the bottom (offscreen: true, label Lacerda), or move Lacerda to the right end of the counter.",
+  "acceptance_criteria": [
+   "No caption of a lacerda_hist line overlaps the rect of its own object."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": null,
+  "build_first_seen": "live, Netlify deploy 6b2e88c5 (= commit f061a04e); measured in the working tree, same lines, recordings and sounds (sha1)",
+  "checked_26_december": "Code unchanged."
+ },
+ {
+  "id": "VOI-022",
+  "title": "In the finale the water laps round Inês like a metronome, also through the silence",
+  "category": "audio",
+  "severity": "P4",
+  "classification": "subjective observation",
+  "basis": "observed",
+  "location": {
+   "chapter": "V",
+   "place": "Cistern",
+   "subject": "water_lick"
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "Finale: from the moment Inês is swept into the water, listen until Lacerda is gone."
+  ],
+  "expected": "Water laps unevenly, and stops for the few seconds where music and room go silent (cue silence, narr_silence).",
+  "actual": "water_lick starts every 3.5 s to the tenth, 31 times from 43.4 to 151.1 s, in four takes, also at the end of the silence.",
+  "frequency": "1/1 at real speed",
+  "reproduced": true,
+  "impact": "The one place in the game where everything holds its breath has a tick in it.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_voice/evidence/VOI-022/finale.txt"
+  ],
+  "suspected_cause": "Fact: js/story/ch5.js:796 `if (t - lapAt > 3.4)`.",
+  "recommendation": "Choose the next time at random between 2.5 and 6 s, and none while the silence cue is on.",
+  "acceptance_criteria": [
+   "Gaps between water_lick calls differ by more than 1 s; none between narr_silence and main_theme."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": null,
+  "build_first_seen": "live, Netlify deploy 6b2e88c5 (= commit f061a04e); measured in the working tree, same lines, recordings and sounds (sha1)",
+  "checked_26_december": "js/story/ch5.js:803-807 unchanged. Observed in the finale: 31 times from 42.3 to 146.8 s, twice after the silence begins."
+ },
+ {
+  "id": "VOI-023",
+  "title": "Captions over two people's heads, and nine captions of four or five rows",
+  "category": "ux",
+  "severity": "P4",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "I, II, V",
+   "place": "Tavern, cistern",
+   "subject": "captions of Dona Amália and Inês"
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "Talk to Dona Amália while Lino stands behind the bar.",
+   "Chapter V: the moment Inês warns Alan, tied to the pillar, with Lacerda between them."
+  ],
+  "expected": "A caption's letters lie over no face, and it has at most three rows.",
+  "actual": "Measured letter row by letter row for 614 captions in 45 states, then looked at: Amália's lines cover Lino's face (8 lines, wholly in amalia_after_song, and alan_time_2); Inês's shouted warnings run across Lacerda's face (ines_warn, ines_whisper). In the washhouse and on the professor's landing captions only touch a kerchief or hair. Four rows: ines_sketch_3, ines_plan_se_2, celeste_1955_2, ines_tenth, alan_vasco_sorry_2, abilio_twin, abilio_twin_where, tomas_ran; five: ines_bastos_1. People stood where the saved state had them, not in mid-scene.",
+  "frequency": "11 of 614 over a face, 9 over three rows",
+  "reproduced": true,
+  "impact": "Lino is a bystander; Lacerda is not: his face goes at the moment he should threaten.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_voice/evidence/VOI-023/captions.txt",
+   "../2026-12-25_drowned-bell_voice/evidence/VOI-023/tavern.jpg",
+   "../2026-12-25_drowned-bell_voice/evidence/VOI-023/cistern.jpg"
+  ],
+  "suspected_cause": "Fact: positionSpeech (js/engine/speech.js) knows only the speaker's head.",
+  "recommendation": "Lift a caption by one or two rows when its letters would meet another figure's head; split ines_bastos_1.",
+  "acceptance_criteria": [
+   "tools/capgeo.mjs: no caption over Lino or Lacerda, none over three rows."
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "",
+  "known_as": "TDB-028",
+  "build_first_seen": "live, Netlify deploy 6b2e88c5 (= commit f061a04e); measured in the working tree, same lines, recordings and sounds (sha1)",
+  "checked_26_december": "Caption places unchanged (scripts/tests/captions.mjs: 189 places, 0 moved). The new paintings' captions lie in the box at the bottom, under every face."
+ },
+ {
+  "id": "VOI-024",
+  "title": "The narrator describes waves on the bell that the new painting does not have",
+  "category": "narrative",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "V",
+   "place": "The cistern",
+   "subject": "narr_look_bell, narr_bell_lit against art cistern_bell.webp"
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "Reach the cistern (or continue from a save there) and look at the bell.",
+   "Give Inês the lantern and listen to the narrator."
+  ],
+  "expected": "The words fit the picture: since row 45 the bell is plain bronze with four letters.",
+  "actual": "narr_look_bell: \"Its bronze is carved with four great waves.\" narr_bell_lit: \"In the carved waves of the bronze, four foundry marks catch the light: four names, four families...\" The painting shows a smooth bell; what lights up is four letters (F, C, S, B), not names.",
+  "frequency": "1/1 at real speed (look), and narr_bell_lit in every game",
+  "reproduced": true,
+  "impact": "The bell is the most looked-at thing of the finale, and the second line is in every game, just before the last puzzle: a careful player looks for waves, or for names, that are not there.",
+  "evidence": [
+   "evidence/VOI-024/look_bell.jpg",
+   "evidence/VOI-024/lines.txt",
+   "evidence/VOI-024/lit.jpg"
+  ],
+  "suspected_cause": "Fact: the bell was repainted (log 179), the two recordings are from the old one; js/story/ch5.js:156 and :685.",
+  "recommendation": "Re-record two lines, for instance: \"The Drowned Bell, tongueless, hanging mute over the black water. Plain bronze, green with age. It has nothing to say about itself.\" and \"Inês lifts the lantern high. On the bare bronze four letters catch the light: four marks, four families, two hundred and forty years of patience.\"",
+  "acceptance_criteria": [
+   "No line spoken in the cistern names waves or carving on the bell."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": null
+ },
+ {
+  "id": "VOI-025",
+  "title": "\"He doesn't say how\": Inês denies what the ledger was read out to say",
+  "category": "narrative",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "III (end)",
+   "place": "Livraria Sanches",
+   "subject": "ines_salt_pages against alan_rite_1, narr_rite_2, alan_sino_3"
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "Read the ledger at the Carmo (cipher wheel), get the tongue, go back to the shop.",
+   "Listen to Inês, then to the talk about the song."
+  ],
+  "expected": "She says what is still missing, not that the rite is missing.",
+  "actual": "At the Carmo the ledger says it all: \"ring it backward... against the order the founders rang the city: last to first, at a turning of the tide, with his own blood on the bronze.\" In the shop Inês: \"Your grandfather says the bell has to be rung backward. He doesn't say how. He stops in the middle of a sentence.\" A few minutes later Alan: \"It's instructions. The ledger says it, Abílio shouted it, and now it rhymes.\"",
+  "frequency": "1/1 (every game: line 514 after 426 and before 533 of the traced play)",
+  "reproduced": true,
+  "impact": "The player doubts whether he has the rule of the last puzzle, which he has.",
+  "evidence": [
+   "evidence/VOI-025/order.txt"
+  ],
+  "suspected_cause": "Fact: the line was rewritten in the second list (log 170; js/story/ch3.js:557). The ledger's rite is complete in js/story/docs.js and in the recordings.",
+  "recommendation": "Re-record: \"Your grandfather tells you how to ring it. He doesn't tell you what it did to him: he stops in the middle of a sentence. [beat] But the book doesn't stop. Feel that. The last pages are stuck together with salt.\"",
+  "acceptance_criteria": [
+   "No line after the decoding says that the way to ring the bell is unknown."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": null
+ },
+ {
+  "id": "VOI-026",
+  "title": "Rui reveals twice, as news, that the washerwoman of 1955 is his mother",
+  "category": "narrative",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "II and V",
+   "place": "Police station; Largo do Carmo at midnight",
+   "subject": "rui_mae, then alan_sq_mother, rui_sq_mother_1, rui_sq_mother_2"
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "Chapter II: take the 1955 file out of the drawer (always: \"And the washerwoman who wouldn't sign?\" \"My mother.\").",
+   "Chapter V: speak to Rui by his car and choose the washerwoman."
+  ],
+  "expected": "At midnight he goes on from what both know.",
+  "actual": "Chapter II, in every game: \"My mother. She saw something in fifty-five, and she won't tell a policeman what.\" Chapter V: Alan asks again \"The washerwoman in the fifty-five file. The one who refused to sign.\" and Rui answers as if for the first time: \"I read it before I let you walk off with it. No name. And I thought, I know that woman.\"",
+  "frequency": "1/1 in the traced game (rui_mae at line 237; the same save at midnight, state 184, offers and plays the question); every game in which it is chosen",
+  "reproduced": true,
+  "impact": "A tender moment sounds like a mistake; Alan seems to have forgotten what he was told and whom he has met since.",
+  "evidence": [
+   "evidence/VOI-026/lines.txt",
+   "evidence/VOI-026/order.txt"
+  ],
+  "suspected_cause": "Fact: rui_mae is new in the second list (log 170, js/story/ch1.js:640, not optional); the talk of Chapter V (js/story/outside.js:223) is older and asks only for knows_1955_boy.",
+  "recommendation": "New question for Chapter V, e.g. alan_sq_mother: \"I met your mother, Rui. She told me about the boy.\" and rui_sq_mother_1: \"[pause] She told you. Forty years, and she told you.\", then rui_sq_mother_2 as it is without its first sentence. Or drop the topic.",
+  "acceptance_criteria": [
+   "In no order of play does Rui name his mother as the washerwoman twice."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": null
+ },
+ {
+  "id": "VOI-027",
+  "title": "The charter is dated 1754, the professor's tape now says 1755",
+  "category": "narrative",
+  "severity": "P4",
+  "classification": "confirmed defect",
+  "basis": "code",
+  "location": {
+   "chapter": "II-III",
+   "place": "Professor's flat; the Sé register and charter",
+   "subject": "bastos_tape_2; js/story/se.js:856"
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "Read the charter from the Sé.",
+   "Play the professor's first tape."
+  ],
+  "expected": "One year for the baptism.",
+  "actual": "Tape (new take, the year asked for by the user): \"in seventeen fifty-five a brotherhood of widows and shipowners had a bell baptised in the sea itself\". Charter: \"Lisbon, 1754 ... We have caused a bell to be made, and have baptised it ... in the font of the Sea\". The bell made in 1754 and rung in 1755 (register, alan_two_sentences, narr_1755) agree with each other.",
+  "frequency": "Every game",
+  "reproduced": true,
+  "impact": "Small: only who compares the paper with the tape sees it; but these are the clues of a puzzle about dates and names.",
+  "evidence": [
+   "evidence/VOI-027/lines.txt"
+  ],
+  "suspected_cause": "Fact: the tape changed with the second list, the document did not.",
+  "recommendation": "Head the charter \"Lisbon, 1755\". No recording needed.",
+  "acceptance_criteria": [
+   "Charter, tape and register name the baptism in the same year."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": null
+ },
+ {
+  "id": "VOI-028",
+  "title": "The fishwife counts \"five or six\", the scene now has three",
+  "category": "narrative",
+  "severity": "P4",
+  "classification": "design concern",
+  "basis": "code",
+  "location": {
+   "chapter": "IV",
+   "place": "Cais do Sodré, the fishwife, a further talk",
+   "subject": "fish_more_1b after alan_fish_more_1"
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "After Zé's scene speak to the fishwife three times."
+  ],
+  "expected": "Her joke fits what was heard.",
+  "actual": "\"I slipped. On the ladder.\" \"What, five or six times?\" It fitted the old scene with five slaps; the new one has three. As an exaggeration it can stand.",
+  "frequency": "Every game with the Full setting that speaks to her again",
+  "reproduced": true,
+  "impact": "Slight.",
+  "evidence": [
+   "evidence/VOI-028/lines.txt"
+  ],
+  "suspected_cause": "Fact: recorded for the scene before log 180.",
+  "recommendation": "Leave it as her exaggeration, or re-record \"What, three times?\"",
+  "acceptance_criteria": [
+   "The user has decided."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": null
+ },
+ {
+  "id": "VOI-029",
+  "title": "Five lines of the boat part end in the middle of a breath",
+  "category": "audio",
+  "severity": "P4",
+  "classification": "unverified hypothesis",
+  "basis": "automated",
+  "location": {
+   "chapter": "IV",
+   "place": "Zé's scene, the boat seen from outside",
+   "subject": "ze_night_27, alan_night_26, ze_night_28, alan_night_27, ze_night_29"
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "?scene=romance, from about 5:30.",
+   "Listen to the ends of these five lines."
+  ],
+  "expected": "The breath dies away.",
+  "actual": "100 ms before the file ends the voice is still only 11 to 22 dB under the line's loudest sound (alan_night_27 -12, ze_night_27 -13, ze_night_29 -11, alan_night_26 -20, ze_night_28 -22); it stops at -21 to -35 dB, and about 0.4 s without a voice follows. Three other lines measured the same way stand at -29 to -62 dB there and end at -56 to -80 dB. The clearest are alan_night_27, ze_night_27 and ze_night_29.",
+  "frequency": "5/5 files; heard by nobody yet",
+  "reproduced": true,
+  "impact": "If audible: groans that are switched off, in the one part of the scene that is told by sound alone.",
+  "evidence": [
+   "evidence/VOI-029/ends.txt"
+  ],
+  "suspected_cause": "Guess: the takes were trimmed to the word and the breath after it cut.",
+  "recommendation": "Listen; if it shows, fade 250 ms (from the original takes if they are longer).",
+  "acceptance_criteria": [
+   "A person hears no cut at the five ends."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": null
+ },
+ {
+  "id": "VOI-030",
+  "title": "\"sea monster\" and \"Sea Monster\" in the captions of one scene",
+  "category": "ux",
+  "severity": "P4",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "IV",
+   "place": "Zé's scene",
+   "subject": "captions of ze_night_18, ze_night_25 against ze_night_23"
+  },
+  "build": "live, Netlify deploy 6b2f4a261327ca8cbfcec378 (= commit 6c44bb1d); frozen copy, js and audio equal to the working tree",
+  "environment": "Linux, 4 shared cores (load 4 to 9), Chromium headless, 1280x720, sound on; speed noted per finding",
+  "preconditions": "None",
+  "steps": [
+   "?scene=romance."
+  ],
+  "expected": "One spelling for the name.",
+  "actual": "Small letters in ze_night_18 and ze_night_25, capitals in ze_night_23, within a minute.",
+  "frequency": "1/1",
+  "reproduced": true,
+  "impact": "Very slight.",
+  "evidence": [
+   "evidence/VOI-030/lines.txt"
+  ],
+  "suspected_cause": "Fact: js/lines.js.",
+  "recommendation": "Capitals in all three, or from ze_night_23 on.",
+  "acceptance_criteria": [
+   "One spelling."
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "",
+  "known_as": null
+ }
+]

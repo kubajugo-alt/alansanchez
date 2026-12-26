@@ -1,0 +1,1 @@
+{"fix":false,"scoop":"17","calls":2,"over_s":3.1,"before":-22.1,"during":-20.5,"limit":0,"errs":[],"lines":["celeste_twist","alan_bath_1","celeste_bath_1","alan_bath_2","narr_bath","celeste_bath_2"]}

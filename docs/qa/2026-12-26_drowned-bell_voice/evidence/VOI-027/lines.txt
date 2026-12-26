@@ -1,0 +1,4 @@
+bastos_tape_2 [bastos] But in seventeen fifty-five a brotherhood of widows and shipowners had a bell baptised in the sea itself. Not to keep the sea out. To call to it. They wanted their drowned back.
+alan_two_sentences [alan] Your family and mine made a bell in seventeen fifty-four, and somebody wants us both to pay for it. That's the ten seconds. The joke is that I'm the one who came to save you.
+narr_1755 [narr] On All Saints' morning, seventeen fifty-five, a Sanches hand rang a bell beneath the Carmo, believing it a blessing. The earth answered first. Then the fire. Then the sea.
+js/story/se.js:856 RULE OF THE BROTHERHOOD OF THE DROWNED BELL, Lisbon, 1754 ... II. We have caused a bell to be made, and have baptised it ... in the font of the Sea

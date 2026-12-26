@@ -1,0 +1,7 @@
+place in the traced full game (line number)
+ 425 alan_rite_1: 'Should the tongue be found, let the last of the bell-hand ring it backward...'
+ 426 narr_rite_2: '...against the order the founders rang the city: last to first, at a turning of the tide, with his own blood on the bronze.'
+ 428 tomas_order: Last to first. The founders cast their bells in an order. Abílio at the Sé knows it better than God does.
+ 514 ines_salt_pages: [thoughtful] Your grandfather says the bell has to be rung backward. He doesn't say how. He stops in the middle of a sentence. [beat] But the book doesn't stop. Feel that. The last pages are stuck together with salt.
+ 515 alan_pull: Can't we just pull?
+ 533 alan_sino_3: [pause] I took it for a love song. It's instructions. The ledger says it, Abílio shouted it, and now it rhymes.

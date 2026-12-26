@@ -1,0 +1,5 @@
+alan_ask_washer [alan] And the washerwoman who wouldn't sign?
+rui_mae [rui] [pause] My mother. [beat] She saw something in fifty-five, and she won't tell a policeman what. She might tell you. Go and see her, Alan. The lavadouro, in the Alfama. And don't say I sent you.
+alan_sq_mother [alan] The washerwoman in the fifty-five file. The one who refused to sign.
+rui_sq_mother_1 [rui] [pause] I read it before I let you walk off with it. No name. And I thought, I know that woman. She won't sign my birthday cards either.
+rui_sq_mother_2 [rui] [quietly] Forty years she's kept that from me, so I'd stay out of it. [beat] Look where I'm standing.
