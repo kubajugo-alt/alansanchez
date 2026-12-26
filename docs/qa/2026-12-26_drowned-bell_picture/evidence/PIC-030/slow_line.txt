@@ -1,0 +1,5 @@
+Teixeira's scene upstairs on a slow line (tools/ss2.mjs, real clock, cache off, Chromium, local server throttled)
+run 1..3, 2 to 4 Mbit/s: in one of three runs still_cop_train was black for 2.7 s after the cut; the other two runs were clean.
+forced, still_cop_salute.jpg held back 45 s: screen black for the whole painting, 7.8 s, both lines spoken over black.
+counter-test, Zé's night with still_ze_arm.jpg held back 60 s: never black; the painting before stays until the new one is there (zenight.js ensures each painting).
+Brightness of the picture (mean of all pixels) below 2 was counted as black.

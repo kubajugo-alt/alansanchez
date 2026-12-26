@@ -1,0 +1,25 @@
+import json
+S={
+'PIC-001':['open','unchanged. Frame visible in the drawn recording from 22 s (enlarged 5 times) and measured from the files: every mouth of both sets opens 189 to 225 clear pixels inside the faces (facehole.py). No other speaking painting in the game has it.',[]],
+'PIC-002':['open','unchanged: the fragment goes back into Vasco\'s pocket (sech3, 12171 to 12671 ms); the clapper leaves Vasco\'s arms between two pictures (vascostore, 50099 ms) and Alan stands empty-handed. Card: goes back too (pit, pictures 3845 to 3850 of the drawn recording, 258 to 260 s).',['evidence/PIC-002/card_goes_back.jpg','evidence/PIC-002/fragment_goes_back.jpg','evidence/PIC-002/clapper_vanishes.jpg']],
+'PIC-003':['open','unchanged: cups gone from 25.7 s, back in another colour at 29.0 s, Alan\'s gone again at 30.7 s.',['evidence/PIC-003/coffees.jpg']],
+'PIC-004':['open','unchanged: same paintings, same anchor points; slide.py finds the same runs.',[]],
+'PIC-005':['open','unchanged: same code; the hitch is in the new recordings (scan.py, HICCUP).',[]],
+'PIC-006':['open','unchanged: the key is in the air at 78.7 s while his arm is still behind him; the arm swings at 78.9 s.',['evidence/PIC-006/key_before_throw.jpg']],
+'PIC-007':['open','unchanged: his head drops in one picture at 256.0 s and comes back up at 260.3 s.',['evidence/PIC-007/drop_at_the_card.jpg']],
+'PIC-008':['open','unchanged: he walks through Lacerda (picture 554 of the finale recording), dry shoes on the flooded floor.',[]],
+'PIC-009':['open','Duarte\'s guitar case still blinks off for one picture (65452 ms). Teixeira\'s pile did not blink at the cut recorded this time (71647 ms).',['evidence/PIC-009/guitar_case_blinks.jpg']],
+'PIC-010':['open','unchanged: after the cut both are barefoot, Alan\'s shoes and Teixeira\'s trousers are nowhere.',[]],
+'PIC-011':['open','unchanged: he stands on the rug from 4.0 to 4.8 s and is gone when the door sounds; he comes in at 5.3 s.',['evidence/PIC-011/duarte_before_door.jpg']],
+'PIC-012':['open','unchanged: Lacerda goes from 348 to 330 px at his first step, Lino from 360 to 338 and back to 396 (scan.py).',[]],
+'PIC-014':['open','half fixed: alan_rom_sore and the new alan_sore_rough are spoken with mouths of their own (alan_sore50). alan_rom_3 is still spoken with shut lips (alan_bt_dress096, 1.8 s).',[]],
+'PIC-015':['open','unchanged with the new painting: Alan sits and stands at once in two pictures (62.55 to 62.65 s), cups gone, Vasco up with his hand out at 63.4 s.',['evidence/PIC-015/ladder_end.jpg']],
+'PIC-016':['open','partly fixed: still_quay_sweater now has one pair of hands and a moustache; the still_ze_cut_* and still_ze_clothes paintings are gone. Left: the lamp posts in still_1755, and still_shelf and still_tr3_case, which are on the list of repaints waiting for the user.',[]],
+'PIC-017':['open','unchanged file.',[]],
+'PIC-018':['open','unchanged: same code; seen again at the hand-overs, in the shop and on the ladder.',[]],
+'PIC-019':['open','unchanged: feet move 38 px in one picture at 19951 ms.',[]],
+'PIC-020':['open','unchanged files. The new sore run and the new ladder pair were checked too.',[]],
+'PIC-021':['open','unchanged: the same flips in the new recordings.',[]],
+'PIC-022':['open','unchanged in the washhouse at 4 Mbit/s: every picture of the wringing is drawn as nothing until it lands.',[]],
+}
+json.dump(S,open('oldstate.json','w'))

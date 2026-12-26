@@ -1,0 +1,1101 @@
+[
+ {
+  "id": "PIC-001",
+  "title": "A see-through frame runs across both faces in the close embrace before the kiss",
+  "category": "graphics",
+  "severity": "P2",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "V",
+   "place": "The reserve of the Sé (vascolove, Thursday)",
+   "subject": "pair_vasco_brow and pair_vasco_brow__vasco, mouth patches"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "Discreet off",
+  "steps": [
+   "Open ?scene=vascolove (or play Thursday with the twin on loan).",
+   "Watch the two faces, brow to brow, during alan_love_tie and vasco_love_tie."
+  ],
+  "expected": "The mouths move and the cheeks stay whole.",
+  "actual": "While Alan speaks, a thin dark rectangle with the shelf showing through stands round his mouth and over his cheek (patch box 144,78, 32x48 in the painting); while Vasco speaks, the same on his (173,78, 40x48). It is there in every mouth shape and goes when the line ends.",
+  "frequency": "Local 2/2, live 1/1; both lines, about 6 s together",
+  "reproduced": true,
+  "impact": "The most tender picture of the main romance shows its construction.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-001/live_mouth_frame.jpg",
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-001/kiss_mouth_frame.jpg",
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-001/from_files.jpg"
+  ],
+  "suspected_cause": "Fact: the engine clears the patch box before it draws the patch; the patches of these two sets have edges faded to transparent, so the outer 2 to 3 px are neither the old painting nor the new. from_files.jpg shows it from the files alone.",
+  "recommendation": "Cut the patches of the two sets again with opaque edges (or do not clear the box when the patch has a faded edge). Run facecomp.py over all 1301 speaking paintings: these two are the only ones with it.",
+  "acceptance_criteria": [
+   "facecomp.py reports no see-through pixel inside the body for either set",
+   "Enlarged 4 times, no line on either cheek during both lines, Full and Light"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Checked again on 26 December: unchanged. Frame visible in the drawn recording from 22 s (enlarged 5 times) and measured from the files: every mouth of both sets opens 189 to 225 clear pixels inside the faces (facehole.py). No other speaking painting in the game has it."
+ },
+ {
+  "id": "PIC-002",
+  "title": "What Vasco gives Alan goes back into Vasco's pocket, or vanishes from his arms",
+  "category": "animation",
+  "severity": "P2",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "II, III and V",
+   "place": "Casting pit, cloister, reserve of the Sé",
+   "subject": "S.pairOut after card, fragment and clapper"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "None",
+  "steps": [
+   "Pit: ?scene=sepit to the visiting card (pictures 6283 to 6293 of the recording, 209.4 to 209.8 s).",
+   "Chapter III: ?scene=sech3, the fragment of the bell (15.8 to 16.3 s).",
+   "Reserve: ?scene=vascostore, after \"alan_dust\" (47.4 to 47.7 s)."
+  ],
+  "expected": "Alan takes the thing, and it stays with him: in his hand, then in his pocket.",
+  "actual": "Card and fragment: the hand-over is played backwards, so Alan gives the thing back and Vasco puts it in his own pocket, while the bag says Alan has it. Clapper: the run ends with Vasco holding it alone for 0.27 s; then it is gone from the picture between two frames, and Alan, who now owns it, stands with empty hands.",
+  "frequency": "Card 2/2, fragment 2/2, clapper 2/2 locally; clapper 1/1 live",
+  "reproduced": true,
+  "impact": "Three of the story's key objects are seen going the wrong way. The clapper is the size of a man's arm.",
+  "evidence": [
+   "evidence/PIC-002/card_goes_back.jpg",
+   "evidence/PIC-002/fragment_goes_back.jpg",
+   "evidence/PIC-002/clapper_vanishes.jpg",
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-002/card_goes_back.jpg",
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-002/fragment_goes_back.jpg",
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-002/clapper_vanishes.jpg",
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-002/live_clapper.jpg"
+  ],
+  "suspected_cause": "Fact: S.pairOut (js/story/se.js) plays the \"in\" run in reverse (card se.js:736, fragment se.js:894); for the clapper v.set = null at se.js:1077 takes it away with no picture of Alan taking it.",
+  "recommendation": "Paint a short \"out\" run for each: card and fragment into Alan's jacket, Alan lowering the clapper into the crook of his arm and Vasco's hands coming away empty. Until then: cut on the painting where Alan already has it, to Alan with his hand at his pocket.",
+  "acceptance_criteria": [
+   "In no picture after the hand-over is the thing in Vasco's hands",
+   "The clapper is seen in Alan's arms for at least 0.5 s before it goes into the bag"
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Checked again on 26 December: unchanged: the fragment goes back into Vasco's pocket (sech3, 12171 to 12671 ms); the clapper leaves Vasco's arms between two pictures (vascostore, 50099 ms) and Alan stands empty-handed. Card: goes back too (pit, pictures 3845 to 3850 of the drawn recording, 258 to 260 s)."
+ },
+ {
+  "id": "PIC-003",
+  "title": "The two coffees vanish from Alan's hands and come back in another colour",
+  "category": "animation",
+  "severity": "P2",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "V (Thursday)",
+   "place": "Cloister of the Sé, at the pit",
+   "subject": "alan_coffees, pair_vasco_coffee"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "Thursday",
+  "steps": [
+   "Open ?scene=thursday.",
+   "Watch Alan's hands from the moment Vasco climbs out (25.1 s) to the hand-over (28.9 s)."
+  ],
+  "expected": "Alan holds the two cups until he gives one away, and keeps the other.",
+  "actual": "He lowers two white-lidded cups (25.15 to 25.68 s) and they are gone. For 3.2 s he waits with empty hands. Then he holds two brown cups and gives one away; after the hand-over his own cup is gone too.",
+  "frequency": "Local 3/3, live 1/1",
+  "reproduced": true,
+  "impact": "The coffees are the point of the scene (\"two coffees, one of them with a name on it\"), and the player is looking straight at them.",
+  "evidence": [
+   "evidence/PIC-003/coffees.jpg",
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-003/live_coffees.jpg",
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-003/coffees.jpg"
+  ],
+  "suspected_cause": "Fact: coffees(false) at se.js:936, before S.vascoOut; nothing holds a cup again until pair_vasco_coffee; pairOut returns to the plain standing set.",
+  "recommendation": "Call coffees(false) only when the pair painting begins; give the pair painting the same white-lidded cups; afterwards stand Alan with one cup (the painting alan_coffees with one hand, or one of the ib_coffee frames) until the fade.",
+  "acceptance_criteria": [
+   "Two cups of one colour in Alan's hands in every picture from his entrance to the hand-over",
+   "One cup with each man until the fade"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Checked again on 26 December: unchanged: cups gone from 25.7 s, back in another colour at 29.0 s, Alan's gone again at 30.7 s."
+ },
+ {
+  "id": "PIC-011",
+  "title": "Duarte stands in the room before he comes in by the door",
+  "category": "animation",
+  "severity": "P2",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "III (end) and preview",
+   "place": "Bookshop, Duarte's visit",
+   "subject": "npc_guitar, arrive()"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "Inês is not standing at her place (610) when the visit begins",
+  "steps": [
+   "Play to the end of Chapter III and choose Duarte, or open ?scene=visitguitar.",
+   "Watch the rug in front of the counter."
+  ],
+  "expected": "The bell rings, the door opens, he walks in.",
+  "actual": "He stands on the rug at (866,684) with his case while Inês walks to her place, disappears in one picture, and 0.6 s later the door opens and he walks in.",
+  "frequency": "Preview 3/3 (0.87 s), live 1/1 (0.75 s), story route S.ch3End 1/1 (0.27 s: 52020 to 52287 ms)",
+  "reproduced": true,
+  "impact": "The first sight of him in the evening scene is a man popping in and out.",
+  "evidence": [
+   "evidence/PIC-011/duarte_before_door.jpg",
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-011/live_duarte.jpg",
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-011/duarte_appears.jpg"
+  ],
+  "suspected_cause": "Fact: visits.js 326 to 335, arrive() sets the visitor and calls G.refreshNpcs() before it waits for Inês's walk; his standing place is the rug. Teixeira's visit runs through the same lines and is safe only because Inês happens to stand at 610 already.",
+  "recommendation": "Set the visitor and refresh only after her walk, or create him hidden (visible = false) until the door opens.",
+  "acceptance_criteria": [
+   "Scan of the actor list: npc_guitar and npc_phone are not visible before the door-open sound, with Inês at 610 and at 900"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Checked again on 26 December: unchanged: he stands on the rug from 4.0 to 4.8 s and is gone when the door sounds; he comes in at 5.3 s."
+ },
+ {
+  "id": "PIC-026",
+  "title": "The painting of the first kiss swaps the two men and their clothes against the kiss before it",
+  "category": "continuity",
+  "severity": "P2",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "V",
+   "place": "Reserve of the Sé, Thursday",
+   "subject": "still_store_kiss after pair_vasco_kiss"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "Discreet off",
+  "steps": [
+   "Open ?scene=vascolove (or play Thursday with the twin on loan).",
+   "Watch the kiss at 32.1 s fade into the painting at 32.2 s, and the room again at 37.1 s."
+  ],
+  "expected": "The large painting shows the same moment as the figures: same sides, same clothes.",
+  "actual": "The figures kiss with Alan on the left in his leather jacket and Vasco on the right in jacket and tie. In the painting that fades in over them Vasco is on the left, his jacket off his shoulders and no tie, and Alan is on the right in his T-shirt without a jacket. Five seconds later, on the floor, Alan sits on the left in his leather jacket again.",
+  "frequency": "2/2 (vascolove alone; thursday to its end)",
+  "reproduced": true,
+  "impact": "The emotional peak of the main romance reads as a different moment, and Alan takes his jacket off and on again within five seconds.",
+  "evidence": [
+   "../../../art/stills/still_store_kiss.jpg"
+  ],
+  "suspected_cause": "Fact: the painting was made new for row 45; the kiss run (row 34) has both men in their jackets on purpose. It is described here without a picture (public repository).",
+  "recommendation": "Repaint it mirrored (Alan left), both in their jackets, Vasco with loosened tie and open collar. A plain mirror of the file would settle the sides but not the clothes.",
+  "acceptance_criteria": [
+   "Alan on the left and in his leather jacket in the last figure picture, the painting and the first picture after it",
+   "Vasco jacketed, tie visible, in all three"
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "New in this run."
+ },
+ {
+  "id": "PIC-004",
+  "title": "Standing and sitting figures slide sideways from one painting to the next",
+  "category": "animation",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "All",
+   "place": "Shop, bedroom, washhouse, Lacerda's, cabin",
+   "subject": "Idle and gesture runs"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "None",
+  "steps": [
+   "Record any of the scenes listed and compare the feet of the two paintings (slide.py lists every case with frame and milliseconds)."
+  ],
+  "expected": "Planted feet stay where they are.",
+  "actual": "The whole figure moves over by several pixels in one step with the same leg pose: Duarte on the floor guitar_floor1/3 25 px, 2/3 16, 1/2 and 1/4 8 (about every 1.2 s for two minutes); Alan alan_lu_fluster_a03/a04 17, a07/a08 15, alan_lu_turn_back_a10/a09 11, alan_lu_turn_front_a07/a08 7 to 10, swoon_a05/a06 7, alan_bt_down005 to 007 6 to 7; Inês turn_front mirrored a09/a07/a05 12 to 14; laundry shirt_to_arm_a06/a07 10; Vasco kneel_down_run_b06/kneel_down 10, kneel_down_run_a01 8; Lacerda with idle3, talk, talk3, talk4 8 to 9; robe_lunge_a09/robe_grab 9; Ofélia peek/idle 9; Pessoa wake_sit 7 to 8; Teixeira at the door, shock and blush 5 to 7.",
+  "frequency": "63 joints of 2858 standing joints measured",
+  "reproduced": true,
+  "impact": "Alan's flustered gesture is one of his most used, and Duarte plays for two minutes: the figures seem to stand on ice.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-004/alan_fluster.jpg",
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-004/duarte_floor.jpg",
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-004/lacerda.jpg"
+  ],
+  "suspected_cause": "Fact: the paintings of one run have different anchor points (ax in the sprite table).",
+  "recommendation": "Set ax of each listed painting from the planted foot (slide.py gives the shift to subtract). No painting needed.",
+  "acceptance_criteria": [
+   "slide.py lists no joint of 5 px or more with the same leg pose"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Checked again on 26 December: unchanged: same paintings, same anchor points; slide.py finds the same runs."
+ },
+ {
+  "id": "PIC-006",
+  "title": "The key flies before Alan throws it",
+  "category": "animation",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "II",
+   "place": "Casting pit",
+   "subject": "alan_throw1 > alan_throw2, the key toss"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "None",
+  "steps": [
+   "?scene=sepit, throw the key (pictures 865 to 873 of the recording)."
+  ],
+  "expected": "The arm swings, and the key leaves the hand at the end of the swing.",
+  "actual": "The key is on its way for about 0.2 s while the arm is still drawn back; it also starts in front of his face, not at his hand.",
+  "frequency": "every throw, 5/5",
+  "reproduced": true,
+  "impact": "The player's own act in the main puzzle of the scene looks out of joint.",
+  "evidence": [
+   "evidence/PIC-006/key_before_throw.jpg",
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-006/key_before_arm.jpg"
+  ],
+  "suspected_cause": "Fact: alan_throw1 to alan_throw2 is a 0.34 s morph without guide points, which holds the old painting for its first half; the key's flight starts at once.",
+  "recommendation": "Make that change a cut (or 0.05 s) and start the key 0.03 s after it, at the hand of alan_throw2.",
+  "acceptance_criteria": [
+   "The first picture with the key in the air shows the arm forward",
+   "The key starts within 8 px of the hand"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Checked again on 26 December: unchanged: the key is in the air at 78.7 s while his arm is still behind him; the arm swings at 78.9 s."
+ },
+ {
+  "id": "PIC-007",
+  "title": "Alan drops and shrinks by a hand's breadth when he is handed the card",
+  "category": "animation",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "II",
+   "place": "Casting pit",
+   "subject": "alan_side > card_in_a01"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "None",
+  "steps": [
+   "?scene=sepit, the visiting card, pictures 6169 to 6170 and 6296 to 6297."
+  ],
+  "expected": "The same man at the same height before and after.",
+  "actual": "His head goes down 9.6 px (of 280) in one picture and up again at the end; the same with a slightly different head size.",
+  "frequency": "2/2",
+  "reproduced": true,
+  "impact": "Seen as a small bob at a moment when both men stand still.",
+  "evidence": [
+   "evidence/PIC-007/drop_at_the_card.jpg",
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-007/card_joint.jpg"
+  ],
+  "suspected_cause": "Guess: the pair painting was scaled to Vasco's height, not to Alan's.",
+  "recommendation": "Give the pair's entry in the sprite table the height that puts Alan's crown and soles where alan_side has them.",
+  "acceptance_criteria": [
+   "joints.py: top and bottom within 2 px at both ends"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Checked again on 26 December: unchanged: his head drops in one picture at 256.0 s and comes back up at 260.3 s."
+ },
+ {
+  "id": "PIC-008",
+  "title": "On the walkway Alan passes through Lacerda, and he walks on the flooded floor as if it were dry",
+  "category": "animation",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "V",
+   "place": "Cistern, finale",
+   "subject": "ALAN, lacerda, ines"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "None",
+  "steps": [
+   "?scene=finale, 17.7 to 20.1 s (pictures 530 to 602)."
+  ],
+  "expected": "He pushes past, is let past, or goes round; water moves at his feet.",
+  "actual": "He walks behind and out of Lacerda on a walkway one man wide, and neither reacts; his shoes stay dry on the flooded floor without a ripple. When he frees Inês the two figures lie over each other (TDB-025). The bell's tongue appears in alan_ring_ready without being taken out.",
+  "frequency": "2/2",
+  "reproduced": true,
+  "impact": "The climax has no friction at the one place where the two men are closest.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-008/past_lacerda.jpg"
+  ],
+  "suspected_cause": "Fact: his path to the bell goes over the point where Lacerda stands; no contact picture exists.",
+  "recommendation": "Have Lacerda give way or be shouldered aside (the painted pair_lacerda_grab is in the files, unused), and add the ripple ring used in the washhouse at each step.",
+  "acceptance_criteria": [
+   "No picture with the two outlines overlapping by more than an arm",
+   "A ripple at every step below the water line"
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Checked again on 26 December: unchanged: he walks through Lacerda (picture 554 of the finale recording), dry shoes on the flooded floor.",
+  "known_as": [
+   "TDB-066",
+   "TDB-034",
+   "TDB-025"
+  ]
+ },
+ {
+  "id": "PIC-012",
+  "title": "Lacerda and Lino shrink when they start to walk",
+  "category": "animation",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "III and V",
+   "place": "Lacerda's shop, tavern",
+   "subject": "lacerda_idle3 > lacerda_walk6_p1; npc_lino > lino_walk1"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "None",
+  "steps": [
+   "?scene=twinswap at 65.2 s; ?scene=fado at 14.2 s."
+  ],
+  "expected": "One size, one hand.",
+  "actual": "Lacerda goes from 348 to 330 px, Lino from 360 to 338 (5 to 6%) in one step and back at the end; Lino's walking figure is also drawn more simply, with harder outlines.",
+  "frequency": "2/2 each",
+  "reproduced": true,
+  "impact": "Noticeable for Lino, who walks in the middle of the picture.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-012/lacerda.jpg",
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-012/lino.jpg"
+  ],
+  "suspected_cause": "Fact: h of the walk paintings in the sprite table, measured to the crown, is smaller than that of the standing ones.",
+  "recommendation": "Raise h of lacerda_walk6_p1 to p15 by 5.5% and of lino_walk*/pass* and lino_carry* by 6.5%; repaint Lino's walk later.",
+  "acceptance_criteria": [
+   "Crown height at start and stop of a walk within 1%"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Checked again on 26 December: unchanged: Lacerda goes from 348 to 330 px at his first step, Lino from 360 to 338 and back to 396 (scan.py)."
+ },
+ {
+  "id": "PIC-014",
+  "title": "Two of Alan's lines after the cabin are spoken with closed lips",
+  "category": "animation",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "IV",
+   "place": "Zé's cabin, afterwards",
+   "subject": "alan_rom_3, alan_rom_sore (alan_bt_dress096)"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "Discreet off",
+  "steps": [
+   "?scene=romance at 120.4 and 122.6 s (pictures 604 to 650)."
+  ],
+  "expected": "Whoever speaks in the picture moves his lips.",
+  "actual": "Alan says both lines (up to 3.2 s) in one still painting, face in profile and lips shut. In the same scene celeste_bath_1 (washhouse) begins 0.4 s before her first painting with a mouth.",
+  "frequency": "3/3",
+  "reproduced": true,
+  "impact": "A held picture under a voice, in the scene where everything else moves.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-014/mouthless.jpg"
+  ],
+  "suspected_cause": "Fact: js/faces.js has no set for alan_bt_dress096.",
+  "recommendation": "Cut a mouth set for that painting, or let him finish dressing (alan_side) before the line.",
+  "acceptance_criteria": [
+   "scan.py lists no NOMOUTH line for it"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Checked again on 26 December: half fixed: alan_rom_sore and the new alan_sore_rough are spoken with mouths of their own (alan_sore50). alan_rom_3 is still spoken with shut lips (alan_bt_dress096, 1.8 s)."
+ },
+ {
+  "id": "PIC-015",
+  "title": "The quiet minute on the ladder ends in a jump",
+  "category": "animation",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "V (Thursday)",
+   "place": "Cloister of the Sé",
+   "subject": "pair_vasco_ladder > alan_side + vasco_stand_up > vasco_hand_out"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "Twin on loan",
+  "steps": [
+   "?scene=thursday with the twin on loan; pictures 466 to 481 (59.1 to 60.0 s)."
+  ],
+  "expected": "The two get up, one after the other.",
+  "actual": "For 0.1 s both men are half transparent; Alan, who sat, stands; both cups are gone; Vasco half sits and is on his feet with his hand held out one picture later (59.93 to 60.00 s, a cut).",
+  "frequency": "2/2 locally with the twin on loan (alone and at the end of the full ending)",
+  "reproduced": true,
+  "impact": "A hard break after the calmest picture of the chapter and right before the way down to the kiss.",
+  "evidence": [
+   "evidence/PIC-015/ladder_end.jpg",
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-015/ladder_end.jpg"
+  ],
+  "suspected_cause": "Fact: se.js:967 to 976; vasco_stand_up is one painting, not a run; the run vasco_lu_vasco_stand_hand_out_a01 to a09 exists and was not used in any recording (its frames a07 to a09 carry a white ghost of a stool: clean first).",
+  "recommendation": "Fade to black after vasco_thu_catalogue and come back with both standing; or play the cleaned run, with Alan rising behind it.",
+  "acceptance_criteria": [
+   "No picture of a sitting and a standing Alan together",
+   "No height change over 20% between two neighbouring pictures"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Checked again on 26 December: unchanged with the new painting: Alan sits and stands at once in two pictures (62.55 to 62.65 s), cups gone, Vasco up with his hand out at 63.4 s."
+ },
+ {
+  "id": "PIC-016",
+  "title": "Paintings that contradict the rooms beside them",
+  "category": "graphics",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "II to V",
+   "place": "Cutscene paintings",
+   "subject": "still_quay_sweater, still_shelf, still_ze_cut_women, still_ze_cut_gulls, still_ze_clothes, still_tr3_case, still_1755"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "None",
+  "steps": [
+   "Look at each painting at full size."
+  ],
+  "expected": "The same clock, man and shelf as in the room.",
+  "actual": "still_quay_sweater: the quay clock has four hands; Zé has no moustache (he has one everywhere else). still_ze_cut_women and _gulls: the quay clock stands at about ten to two, day or night, while the room's dial shows the story's hour. still_shelf: five tagged clocks on a cupboard; since row 30 the shop has four on a hanging shelf. still_ze_clothes / still_ze_bunk: the leather jacket lies in different places. still_tr3_case: old wall and another tongue (TDB-060). still_1755: the lamp posts of a later century are still there (TDB-042).",
+  "frequency": "each time shown",
+  "reproduced": true,
+  "impact": "Zé without his moustache in the farewell picture reads as another man.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-016/stills.jpg"
+  ],
+  "suspected_cause": "Fact for the pictures; the shelf was not repainted with row 30.",
+  "recommendation": "Repaint still_quay_sweater first (one pair of hands, moustache), then still_shelf after the new shop; blank the dial of the quay paintings and let the engine draw the hands, as in the room.",
+  "acceptance_criteria": [
+   "One pair of hands on every dial",
+   "Zé with moustache in every painting",
+   "Four clocks on the hanging shelf"
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Checked again on 26 December: partly fixed: still_quay_sweater now has one pair of hands and a moustache; the still_ze_cut_* and still_ze_clothes paintings are gone. Left: the lamp posts in still_1755, and still_shelf and still_tr3_case, which are on the list of repaints waiting for the user.",
+  "known_as": [
+   "TDB-021",
+   "TDB-042",
+   "TDB-060",
+   "TDB-062"
+  ]
+ },
+ {
+  "id": "PIC-018",
+  "title": "Bodies turn to glass where one pose becomes another in a single step",
+  "category": "animation",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "All",
+   "place": "All rooms",
+   "subject": "Dissolves between walk, turn, stand, gesture and pair paintings"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "None",
+  "steps": [
+   "?scene=visitguitar at 32.0 s, pictures 294 to 300 (the worst).",
+   "?scene=thursday, Vasco going down to work; Carmo, the nun and Tomás kneeling; cabin, Zé bracing himself."
+  ],
+  "expected": "One man, solid, in every picture, and a way from one pose to the next.",
+  "actual": "For two to four pictures (0.07 to 0.14 s; 0.25 s round Vasco's pair paintings) two half transparent figures lie over each other, up to 40 px apart, with the wall showing through. In 159 different joints the whole pose changes like this in one step. The worst: Alan in full stride becomes Alan with his hands in his pockets, and Duarte gets a book, in two pictures; vasco > vasco_kneel_down, act_trowel_b, act_brush_a (standing to kneeling); vasco_scandalised, delight, stepback, tender; npc_nun > npc_nun_b and tomas_night_empty > tomas_kneel (kneeling, though painted runs exist); ze > ze_brace; pessoa_sleep > pessoa_sit (the painted waking exists); alan_strike > alan_side; alan_reach and alan_pull into and out of standing; ines_teasing, eyeroll, act_read, act_kettle_put to standing.",
+  "frequency": "at nearly every stop, turn and pair painting; 159 joints listed in coverage.csv",
+  "reproduced": true,
+  "impact": "The commonest blemish left in the game; short, but the eye catches it in slow scenes.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-018/guitarv_9900.jpg",
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-018/one_step_poses.jpg"
+  ],
+  "suspected_cause": "Fact: fadeDur 0.14 to 0.34 with a plain cross-dissolve, and no in-between painting (frames.inbetween) for these pairs.",
+  "recommendation": "Draw the incoming painting solid from the first picture and fade only the outgoing one behind it. Finish the step before a pair painting starts. Play the painted runs that exist (nun_kneel, to_kneel_run, wake_sit, kneel_down_run) from every pose, not only from the plain standing one. Then paint in-betweens for the ten commonest others.",
+  "acceptance_criteria": [
+   "No picture in which the wall can be seen through both figures",
+   "No joint in onestep.json for Vasco, the nun, Tomás and Zé"
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "Checked again on 26 December: unchanged: same code; seen again at the hand-overs, in the shop and on the ladder.",
+  "known_as": [
+   "TDB-058"
+  ]
+ },
+ {
+  "id": "PIC-019",
+  "title": "Both men change stance in one picture as the embrace begins",
+  "category": "animation",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "V",
+   "place": "Reserve of the Sé",
+   "subject": "alan_side + vasco > alan_lu_vasco_brow_in_a01"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "Discreet off",
+  "steps": [
+   "?scene=vascolove at 19.9 s, pictures 579 to 580."
+  ],
+  "expected": "The first picture of the run continues the standing one.",
+  "actual": "In one picture Alan turns from profile to three quarters, his feet spread and shift by about 15 px, his jacket turns a shade redder, and Vasco takes his hand from his pocket and crosses his feet. The run after it is smooth.",
+  "frequency": "2/2",
+  "reproduced": true,
+  "impact": "The only visible joint in an otherwise well-joined love scene.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-019/kiss_cut_19931.jpg"
+  ],
+  "suspected_cause": "Fact: a cut (straight cuts are the choice of row 34) to a first frame that does not match the pose before it.",
+  "recommendation": "Start the run at the change of framing, or lead in with two in-betweens from alan_side; or cut away to a face for 0.5 s.",
+  "acceptance_criteria": [
+   "Feet within 4 px across the joint, or a change of shot"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Checked again on 26 December: unchanged: feet move 38 px in one picture at 19951 ms."
+ },
+ {
+  "id": "PIC-021",
+  "title": "People turn round by being mirrored",
+  "category": "animation",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "III, IV, V",
+   "place": "Carmo, cabin, cloister, cistern, police",
+   "subject": "npc_nun, tomas, ze, vasco_idle2, vasco_kneel_look, robe_idle, npc_phone_door1, ines_lantern, celeste wring"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "None",
+  "steps": [
+   "Carmo: talk to the nun and Tomás from the other side (recording ch3_convent at 75730, 80630 and 112564 ms)."
+  ],
+  "expected": "A turn, or at least a step.",
+  "actual": "The picture is mirrored between two frames: candle, broom, folded arms and hair parting change sides. Tomás's broom jumps by about 80 px.",
+  "frequency": "14 cases in 13 scenes",
+  "reproduced": true,
+  "impact": "Minor figures, but at the moment the player speaks to them.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-021/flips.jpg"
+  ],
+  "suspected_cause": "Fact: no turn painting for these; the engine flips with 0.045 s of fade.",
+  "recommendation": "Do not turn the nun, Tomás and the washerwoman at all (fixedDir, let Alan walk round), and give Vasco and Zé the front painting they already have as an in-between.",
+  "acceptance_criteria": [
+   "No mirrored neighbour frames without a front or three-quarter view between them"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Checked again on 26 December: unchanged: the same flips in the new recordings."
+ },
+ {
+  "id": "PIC-022",
+  "title": "On a slow line Celeste is not there when Alan comes in to talk to her",
+  "category": "graphics",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "II, IV, V",
+   "place": "Washhouse, quay, cistern",
+   "subject": "celeste_lu_celeste_wring_loop_a01.., celeste_basket, ines_tied"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "A line of 4 Mbit/s and a room whose pictures have not been fetched yet (or have been let go to save memory)",
+  "steps": [
+   "Throttle to 4 Mbit/s, cache off.",
+   "Enter the washhouse (Game.goRoom, the function the map uses)."
+  ],
+  "expected": "A movement whose pictures are late waits in the standing painting; nobody is missing.",
+  "actual": "The room lights up without Celeste: for 2.4 s and more nothing is drawn where she stands, then she flickers as each of the 14 pictures of her wringing arrives. The same for Celeste on the quay (0.6 s) and Inês at the pillar (up to 1.4 s; 9 s when the finale is opened directly).",
+  "frequency": "washhouse 3/3, quay 1/1, cistern 1/2",
+  "reproduced": true,
+  "impact": "The person the player came to see is missing, then blinks.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-022/washhouse_without_celeste.jpg"
+  ],
+  "suspected_cause": "Fact: roomAssets (js/engine.js) waits for the pictures a figure needs to stand, walk and talk, not for the loop or pose she starts in; and frameKey (js/engine/actor.js) returns a missing painting for up to 4 s when the one before is missing too, so nothing is drawn.",
+  "recommendation": "Add the starting loop, set and pose of each figure to roomAssets; and let frameKey fall back to the idle painting whenever the wanted one is not here.",
+  "acceptance_criteria": [
+   "slow2.mjs at 4 Mbit/s reports no DRAWN-NOTHING in any room"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Checked again on 26 December: unchanged in the washhouse at 4 Mbit/s: every picture of the wringing is drawn as nothing until it lands."
+ },
+ {
+  "id": "PIC-023",
+  "title": "Zé's cabin turns into an open deck and back between the new paintings",
+  "category": "continuity",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "IV",
+   "place": "Zé's cabin at night (row 46)",
+   "subject": "still_ze_shaking, still_ze_ready, still_ze_slap1, still_ze_please, still_ze_look"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "Discreet off",
+  "steps": [
+   "Open ?scene=romance and watch from the embrace to the boat, or look at the five files at full size."
+  ],
+  "expected": "One closed cabin: plank walls all round, one round window, one oil lantern, as in still_ze_wall and in the room itself.",
+  "actual": "still_ze_shaking: the right half is open deck with rigging, rail and night sky, under an enamelled electric lamp. still_ze_ready and still_ze_slap1: the round window hangs free in the night sky, with the ship's rail and the river behind and below it. still_ze_please: a white railing and the sea at the top left of the bunk, while the window is in the wall on the right. still_ze_look: the electric lamp again. Between them the lantern paintings show a closed cabin.",
+  "frequency": "every showing; 5 of 34 paintings",
+  "reproduced": true,
+  "impact": "They follow each other within seconds, so the place changes behind the two men; a window hanging in the sky is the one thing a viewer will point at.",
+  "evidence": [
+   "../../../art/stills/still_ze_shaking.jpg",
+   "../../../art/stills/still_ze_ready.jpg",
+   "../../../art/stills/still_ze_slap1.jpg",
+   "../../../art/stills/still_ze_please.jpg",
+   "../../../art/stills/still_ze_look.jpg"
+  ],
+  "suspected_cause": "Guess: the text for these five did not describe the wall behind them. No pictures kept here (public repository).",
+  "recommendation": "Repaint the background of these five from still_ze_wall as the pattern: planks, one brass window set in planks, the oil lantern. Faces and bodies can stay.",
+  "acceptance_criteria": [
+   "No sky, rail or rigging inside the cabin in any still_ze_* except boat",
+   "The same oil lantern in all of them"
+  ],
+  "effort": "M",
+  "status": "open",
+  "branch_note": "New in this run."
+ },
+ {
+  "id": "PIC-025",
+  "title": "The badge on Teixeira's cap and the key change from painting to painting",
+  "category": "continuity",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "III",
+   "place": "Alan's bedroom, Teixeira's visit (row 43)",
+   "subject": "still_cop_wall, _floor, _serve, _salute, _key, _cap, _bed, _dare"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "Discreet off",
+  "steps": [
+   "Open ?scene=visitcop2 and watch from the wall to the last line, or lay the files side by side."
+  ],
+  "expected": "One cap badge and one key throughout; the same badge as on the figure (silver star).",
+  "actual": "Badge: small dark oval (wall), large star (floor, salute), plain round disc (cap), disc (bed), bronze star (dare). Key: small, on a ring (serve); steel, on a ring (key); large brass key without ring (dare).",
+  "frequency": "every showing; 8 of 12 paintings",
+  "reproduced": true,
+  "impact": "The cap is the running joke of the scene and sits in the middle of the picture; salute and cap follow each other within a minute.",
+  "evidence": [
+   "../../../art/stills/still_cop_wall.jpg",
+   "../../../art/stills/still_cop_floor.jpg",
+   "../../../art/stills/still_cop_salute.jpg",
+   "../../../art/stills/still_cop_cap.jpg",
+   "../../../art/stills/still_cop_dare.jpg",
+   "../../../art/stills/still_cop_key.jpg"
+  ],
+  "suspected_cause": "Fact for the pictures. The face sheet has a star, the painting guide says \"small round badge\", the figure wears a silver star: three patterns were in use. No pictures kept here (public repository).",
+  "recommendation": "Settle one badge (the silver star of the figure), write it in the guide, retouch the badge only in the four that differ; retouch the key in still_cop_dare to steel on its ring.",
+  "acceptance_criteria": [
+   "The same badge shape and metal in all cap paintings and on the figure",
+   "The key of still_cop_key is the key in the cap"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "New in this run."
+ },
+ {
+  "id": "PIC-027",
+  "title": "The Chapter V title painting gives the tongueless bell a rod down to the floor",
+  "category": "continuity",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "V",
+   "place": "Opening of Chapter V",
+   "subject": "still_tr5_cistern"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "",
+  "steps": [
+   "Open ?scene=tr5 (the card of Chapter V), first painting.",
+   "Compare with the bell in the cistern (?scene=finale)."
+  ],
+  "expected": "An empty bell: the missing tongue is the plot of the chapter, and the cistern shows only the empty ring inside.",
+  "actual": "A turned metal rod comes out of the bell and stands on a plate on the platform, just where a tongue would hang. The room has a low bollard there and a clear gap under the bell. The painting also has a band of ornament on the shoulder of the bell; since row 45 the bell in the room is plain.",
+  "frequency": "every showing",
+  "reproduced": true,
+  "impact": "The first picture of the last chapter contradicts the riddle it opens.",
+  "evidence": [
+   "evidence/PIC-027/bell_painting_and_room.jpg"
+  ],
+  "suspected_cause": "Fact for the pictures; still_tr5_cistern was repainted in row 45, the bell layer in the same row without tongue.",
+  "recommendation": "Paint the rod out: dark arch and water between the rim and the platform, the low bollard as in the room.",
+  "acceptance_criteria": [
+   "Nothing between the rim of the bell and the platform in the painting"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "New in this run.",
+  "known_as": [
+   "TDB-060"
+  ]
+ },
+ {
+  "id": "PIC-030",
+  "title": "On a slow line a painting of Teixeira's scene can be black for as long as it lasts",
+  "category": "performance",
+  "severity": "P3",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "III",
+   "place": "Alan's bedroom, Teixeira's visit (row 43)",
+   "subject": "copHard() in js/story/visits.js"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "Discreet off; slow or shaky line",
+  "steps": [
+   "Throttle to 4 Mbit/s with the cache off and open ?scene=visitcop2 (happened in 1 of 3 runs at 2 to 4 Mbit/s: still_cop_train black for 2.7 s).",
+   "To force it: hold back still_cop_salute.jpg for 45 s (route delay). The screen is black for the whole painting, 7.8 s, while both lines are spoken."
+  ],
+  "expected": "A painting that is late holds the one before it, as in Zé's night.",
+  "actual": "The cut takes the old painting away at once and draws black until the new one lands.",
+  "frequency": "1/3 by itself at 2 to 4 Mbit/s; 1/1 with one file held back",
+  "reproduced": true,
+  "impact": "A black screen in the middle of the joke; on a phone on the move it will happen.",
+  "evidence": [
+   "evidence/PIC-030/slow_line.txt"
+  ],
+  "suspected_cause": "Fact: copHard ensures only its first painting (visits.js:265) and only \"wants\" the other eleven; G.stillTo never waits and drops the old painting when the new one has rate 1000 (stills.js:87 to 100). S.zeNight ensures every painting before the cut (zenight.js:95).",
+  "recommendation": "In shot(): await E.ensure(E.stillKeys(\"still_cop_\" + name)) before G.stillTo, as in zenight.js.",
+  "acceptance_criteria": [
+   "With still_cop_salute.jpg held back 45 s, still_cop_serve stays up until it lands and the line waits"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "New in this run."
+ },
+ {
+  "id": "PIC-005",
+  "title": "People stop dead at every corner of their path and start their step again",
+  "category": "animation",
+  "severity": "P4",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "II to V",
+   "place": "Shop, police, cabin, passages",
+   "subject": "Walks made of two or more straight legs"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "None",
+  "steps": [
+   "Open ?scene=visitcop and watch Teixeira come round the counter (13.15 to 13.35 s)."
+  ],
+  "expected": "He slows a little and goes on in step.",
+  "actual": "At each corner his speed drops to nought for about 0.1 s, the legs jump from the frame they were in back to the first of the step, and he picks up again. The two leg poses lie over each other, half transparent, for 0.14 s.",
+  "frequency": "Teixeira 4 corners a visit, Duarte 3 to 4, Rui, Zé, Inês and Lacerda 1 to 2, Alan going into depth",
+  "reproduced": true,
+  "impact": "A small hitch in the entrances of the two visitors.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-005/cop_13187.jpg"
+  ],
+  "suspected_cause": "Fact: walkTo ends and begins a new walk for each leg; easing and stepIdx start from nought.",
+  "recommendation": "Let walkTo take a list of points and keep speed and step index through the inner ones.",
+  "acceptance_criteria": [
+   "Speed at an inner point stays above 60% of full",
+   "stepIdx runs on through it"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Checked again on 26 December: unchanged: same code; the hitch is in the new recordings (scan.py, HICCUP)."
+ },
+ {
+  "id": "PIC-009",
+  "title": "Things on the bedroom floor blink off for one picture",
+  "category": "animation",
+  "severity": "P4",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "III",
+   "place": "Bedroom, both visits",
+   "subject": "S.copFloor, S.duarteFloor"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "Discreet off",
+  "steps": [
+   "?scene=visitcop at 69320 ms; ?scene=visitguitar at 63315 and 101715 ms."
+  ],
+  "expected": "They lie still.",
+  "actual": "Teixeira's visit: the pile of clothes is missing in the first picture after a cut. Duarte's visit: the guitar case, later the clothes, vanish for one picture and return.",
+  "frequency": "3 places, 2/2 each",
+  "reproduced": true,
+  "impact": "A flicker of 16 to 33 ms at the edge of the picture.",
+  "evidence": [
+   "evidence/PIC-009/guitar_case_blinks.jpg",
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-009/floor_1539_1542.jpg",
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-009/guitar_floor.jpg"
+  ],
+  "suspected_cause": "Guess: the floor drawing (visits.js 47 to 51) is switched when the next run is installed, one picture after the figures.",
+  "recommendation": "Set the floor state in the same call that sets the pose.",
+  "acceptance_criteria": [
+   "No picture without the pile between the first and the last with it"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Checked again on 26 December: Duarte's guitar case still blinks off for one picture (65452 ms). Teixeira's pile did not blink at the cut recorded this time (71647 ms).",
+  "known_as": [
+   "TDB-062"
+  ]
+ },
+ {
+  "id": "PIC-010",
+  "title": "Shoes that nobody takes off are gone after the cut",
+  "category": "animation",
+  "severity": "P4",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "III (Teixeira upstairs)",
+   "place": "Bedroom",
+   "subject": "pair_ck_jeans > pair_ck_trunks"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "Discreet off",
+  "steps": [
+   "?scene=visitcop, 110 to 117.7 s."
+  ],
+  "expected": "What comes off is seen coming off, or lies on the floor afterwards.",
+  "actual": "Until the close-up at the waist both men wear shoes; after it (116687 ms) both are barefoot. Teixeira's boots lie by his shirt, half hidden behind his foot, but his trousers and Alan's brown shoes are nowhere. At 117.6 s the handcuffs already spin on his finger without having been picked up.",
+  "frequency": "2/2",
+  "reproduced": true,
+  "impact": "Small: the close-up between them explains part of it.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-010/shoes.jpg"
+  ],
+  "suspected_cause": "Fact: cop_heap_jeans holds the jeans and belt only, cop_heap_uniform shirt and boots only.",
+  "recommendation": "Add Alan's shoes to cop_heap_jeans and the trousers to cop_heap_uniform; one close picture of the cuffs being taken from the belt.",
+  "acceptance_criteria": [
+   "After the cut every garment that has come off is on the floor or in a hand"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Checked again on 26 December: unchanged: after the cut both are barefoot, Alan's shoes and Teixeira's trousers are nowhere."
+ },
+ {
+  "id": "PIC-017",
+  "title": "The tide card in the bag shows other hours than the tide card read",
+  "category": "graphics",
+  "severity": "P4",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "II",
+   "place": "Bag",
+   "subject": "art/icons/tidecard.webp"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "None",
+  "steps": [
+   "Take the tide card and compare the bag with the reading."
+  ],
+  "expected": "06:03, 12:15, 18:25, 00:35.",
+  "actual": "The icon reads 06:15, 12:28, 18:47, 00:53, large enough to read when it is enlarged; one of the few clue objects whose numbers matter.",
+  "frequency": "1/1",
+  "reproduced": true,
+  "impact": "Could mislead somebody who solves the tide puzzle from the picture.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-017/tidecard.jpg"
+  ],
+  "suspected_cause": "Fact: docs.js:50 has the hours; the icon was painted earlier.",
+  "recommendation": "Repaint the figures, or make them unreadable strokes.",
+  "acceptance_criteria": [
+   "The same four hours, or none"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Checked again on 26 December: unchanged file."
+ },
+ {
+  "id": "PIC-020",
+  "title": "White specks in dark hair",
+  "category": "graphics",
+  "severity": "P4",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "All",
+   "place": "Figures on dark walls",
+   "subject": "alan_lu_walk_back_01, alan_lu_talk_a/c, alan_ib_*, alan_lu_coffees, ines_walk7_s4 and others"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "None",
+  "steps": [
+   "Look at Alan's curls in the passages or the cistern, enlarged."
+  ],
+  "expected": "Dark curls to the edge.",
+  "actual": "Small white points and slivers, 1 to 3 px, inside the curls at the back and over the brow, left from the white paper of the painting. 36 runs have them; 13 or more points in the six worst.",
+  "frequency": "constant",
+  "reproduced": true,
+  "impact": "Only on dark walls and large windows.",
+  "evidence": [
+   "../2026-12-25_drowned-bell_picture/evidence/PIC-020/specks.jpg"
+  ],
+  "suspected_cause": "Fact: enclosed white between curls was not cut out.",
+  "recommendation": "Run the hole cleaner over the listed paintings (specks.py lists them with counts): make near-white pixels enclosed by hair transparent.",
+  "acceptance_criteria": [
+   "specks.py: no painting with more than 2"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "Checked again on 26 December: unchanged files. The new sore run and the new ladder pair were checked too.",
+  "known_as": [
+   "TDB-071"
+  ]
+ },
+ {
+  "id": "PIC-024",
+  "title": "A white fleck in Zé's hair in ten of the new paintings",
+  "category": "graphics",
+  "severity": "P4",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "IV",
+   "place": "Zé's cabin at night (row 46)",
+   "subject": "still_ze_kiss, _wall, _arm, _shaking, _fine, _hand, _sting, _captain, _monster, _hurt"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "Discreet off",
+  "steps": [
+   "Look at the crown of Zé's head in any of the ten at full size."
+  ],
+  "expected": "Dark hair with a soft light on it.",
+  "actual": "The same small white mark sits on his crown in all ten; the others (boxers, proud, trousers, look, turn) do not have it. It is also on his face sheet, art/review/face_sheets/ze.jpg, so each new painting made from the sheet will copy it.",
+  "frequency": "10 of 19 paintings with his face",
+  "reproduced": true,
+  "impact": "Small; it reads as a hole in the picture when the screen is large.",
+  "evidence": [
+   "../../../art/stills/still_ze_kiss.jpg",
+   "../../../art/stills/still_ze_wall.jpg",
+   "../../../art/stills/still_ze_captain.jpg"
+  ],
+  "suspected_cause": "Fact: the mark is on the sheet the paintings are made from. No pictures kept here (public repository).",
+  "recommendation": "Retouch the sheet first, then the ten files (a few pixels each).",
+  "acceptance_criteria": [
+   "No near-white spot on his crown at full size, sheet included"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "New in this run.",
+  "known_as": [
+   "TDB-071"
+  ]
+ },
+ {
+  "id": "PIC-028",
+  "title": "The tile in the newspaper is another tile, and Maria's bed turns round between two paintings",
+  "category": "continuity",
+  "severity": "P4",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "I",
+   "place": "Opening of the game",
+   "subject": "still_newspaper; still_maria_dawn against still_maria_sleep and still_maria_tile"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "",
+  "steps": [
+   "Start a new game and watch the opening; compare the tile and the side of the bed head."
+  ],
+  "expected": "The tile of the case (bell under an arch, in the waves) in every picture; one room.",
+  "actual": "The newspaper photograph shows a small hand bell among scrolls. In still_maria_sleep and still_maria_tile the bed head is on the right; in the three paintings that follow (list, water, dawn) it is on the left, with the lamp on the left in all of them and the window on the right in the last. (still_maria_list and still_maria_water also show the old tile, but they are on the list of repaints that wait for the user.)",
+  "frequency": "every showing",
+  "reproduced": true,
+  "impact": "The tile is the first clue; the player sees two versions of it in the first two minutes.",
+  "evidence": [
+   "evidence/PIC-028/tile_and_room.jpg"
+  ],
+  "suspected_cause": "Fact for the pictures; the newspaper was repainted in row 45 with the old tile.",
+  "recommendation": "Retouch the photograph in the newspaper with the tile of still_maria_tile in grey. Settle one plan of the room before still_maria_list and still_maria_water are repainted; bed head left suits three of five, then only still_maria_sleep and still_maria_tile change.",
+  "acceptance_criteria": [
+   "The same tile in every painting",
+   "Bed head, lamp and window on the same sides in all of Maria's paintings"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "New in this run."
+ },
+ {
+  "id": "PIC-029",
+  "title": "The gold letters fall off Lacerda's glass the moment his door moves",
+  "category": "graphics",
+  "severity": "P4",
+  "classification": "confirmed defect",
+  "basis": "observed",
+  "location": {
+   "chapter": "III, V",
+   "place": "Outside Lacerda's shop",
+   "subject": "out_goldletters on the door of antiques_out"
+  },
+  "build": "build of 26 December 2026, commit 6c44bb1d (Netlify 6b2f4a261327ca8cbfcec378), frozen copy served locally",
+  "environment": "Linux, 4 shared cores, Chromium headless, 1280x720, virtual clock at 30 pictures a second (machine load plays no part); Visual effects Full unless said",
+  "preconditions": "",
+  "steps": [
+   "Stand outside the shop (?scene=outlacerda), read \"ESTATES BOUGHT / DISCRETION ASSURED\" on the two panes.",
+   "Go in and watch the panes as the door swings."
+  ],
+  "expected": "The letters turn with the glass they are painted on.",
+  "actual": "They are there while the door is shut and gone from the first picture of its swing to the last; they come back when it shuts.",
+  "frequency": "every opening",
+  "reproduced": true,
+  "impact": "Small, but it is the one door in the game with writing on it.",
+  "evidence": [
+   "evidence/PIC-029/door_letters.jpg",
+   "evidence/PIC-029/entering.jpg"
+  ],
+  "suspected_cause": "Fact: the swinging leaf is cut from the bare background (js/story/doors.js leaf()), the letters are drawn over the background by under() in js/story/outside.js, animBack. The tape on Bastos's door has code of its own and follows.",
+  "recommendation": "Paint the letters into antiques_out (background) and drop the layer; or draw the layer into the strip source before the leaf is cut.",
+  "acceptance_criteria": [
+   "Letters on the leaf in every picture of the swing"
+  ],
+  "effort": "S",
+  "status": "open",
+  "branch_note": "New in this run."
+ }
+]
