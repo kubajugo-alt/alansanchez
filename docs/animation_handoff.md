@@ -2735,6 +2735,7 @@ times in 9 s, a steady noise under the narrator. Now `"scoop":17` (the hands bre
      Each painting is a clean cut; the slaps `cabin_smack_a` and `_b` fall on the cut itself. The boat (`still_ze_boat`) is bent on the GPU through the still's `over` hook: it turns
      about its waterline, harder and harder, with rings on the water; no shared engine file changed. The next four paintings are fetched as it goes.
    - **Gone:** the clothes painting, the five cutaways, the six pictures after them and the old bunk, `ze_slap_*`, `alan_slap_*`, `ze_big_*`, `alan_big_*`, `narr_rom_2`, and eight sounds only they used.
+   - **The quay afterwards:** the fishwife quotes him as he now says it, "Thank you, Captain" (`fish_heard`, `fish_heard_first`, recorded again).
    - **Checked:** each take transcribed (right words); recorded from the running game: 85 lines in order, each over its own painting, no page errors; validator 0 errors, units 72/72 for both games. Deployed with logs 178 and 179 (entry 181).
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
