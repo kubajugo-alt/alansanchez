@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs `cb70c3ac` (Netlify `6b2f0294893a1d92171b89d3`, entry 177; before that entry 165;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-177; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-178; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2712,6 +2712,12 @@ times in 9 s, a steady noise under the narrator. Now `"scoop":17` (the hands bre
    scenes over paintings, the repairs PLA-001, 002, 005 and VOI-001). The first two uploads failed at Netlify (500, 503), the third went
    through. Before: full playthrough 201/201 on the version just before log 175's last pictures, smokes on the export. After: 323 live
    files compared, 0 different; `/.env` 404; live smokes `visitcop2`, `romance`, `start` pass.
+
+178. **Teixeira's scene: the user's chosen voice takes (2026-12-26).** The user chose a take for each of the 20 lines on a listening board. Ten lines got their second
+   take (`alan_hard_1, 3, 6, 7, 8`, `phone_hard_1, 2, 5, 6, 8`), eight kept the first, and two were recorded again to the user's notes and chosen as take 3:
+   `alan_hard_4` (slow, low, savouring; one extra "Oh yes" cut out at the pauses) and `phone_hard_9` (low, calm, relieved, a little tense).
+   - **Where:** `audio/voice/`, `lipsync/`, `js/lipsync.js`, and the directions in `js/lines.js`. The words are the same; the captions' punctuation follows the delivery in four lines.
+   - **Checked:** each new take transcribed (right words), validator 0 errors, units 72/72 for both games, smokes `visitcop` and `visitcop2` pass. In the tree, not deployed.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
