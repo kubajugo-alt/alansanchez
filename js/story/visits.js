@@ -190,7 +190,7 @@
   const wide = () => { if (window.Engine.still && window.Engine.still.rate === 1e-9) window.Engine.still = null; };
   // every movement in the scene's order, fetched from the moment he says yes in the shop; a phone, short of memory, takes two and the
   // rest as they come (copWant in the scene)
-  const copAhead = () => { const m = q => window.matchMedia && matchMedia(q).matches; copWant(...['cap', 'arm'].concat(m('(pointer: coarse)') || (navigator.deviceMemory || 8) <= 4 ? [] : ['jac', 'tee', 'tee2', 'but', 'cop_heap_drop', ...COP_LATE])); };
+  const copAhead = () => { const m = q => window.matchMedia && matchMedia(q).matches; copWant(...['cap', 'arm'].concat(m('(pointer: coarse)') || (navigator.deviceMemory || 8) <= 4 || S.COP_PAINTED ? [] : ['jac', 'tee', 'tee2', 'but', 'cop_heap_drop', ...COP_LATE])); };
   S.copRun = async function (k, to, at, heaps, snd) {
     const R = S.COP_RUNS, L = R[k], fps = R.fps[k], E = window.Engine, p = G.player, T = ms => G.wait(window.FAST ? 0 : Math.max(0, ms)), now = () => performance.now();
     if (E.ensure && !window.FAST) await E.ensure(L.concat(to || [], heaps || []).map(f => 'spr:' + f));
@@ -260,6 +260,7 @@
   // finds it there: alan_key_1). The user's own choice, order and words; the handcuffs close on the picture where they go on
   const HARD = ['wall', 'floor', 'serve', 'salute', 'train', 'cuffs', 'key', 'cap', 'wrist', 'bed', 'push', 'dare'].map(n => 'still_cop_' + n);
   const hardArt = () => { const E = window.Engine; if (E.want && !window.FAST) HARD.flatMap(E.stillKeys).reverse().forEach(k => E.want(k, true)); };
+  S.COP_PAINTED = !/[?&]teixeira=old\b/.test(location.search); // (?teixeira=old: the scene as it was, sprites to the handcuffs and then twelve paintings)
   const copHard = async () => {
     const E = window.Engine; hardArt();
     await G.fade(true);
@@ -362,8 +363,8 @@
 
   // in bed afterwards, cuffed to the headboard, while Alan dresses (also the ?scene=copbed preview)
   const copAfter = () => afterwards('cop_bed', [
-    [null, 'phone_key_1', 'alan_key_1'],           // the key turns up in his hat
-    ['jeans', 'teixeira_shift'], [null, 'alan_persuasive'], // (phone_key_2/3, alan_key_2/3 no longer play)
+    ['jeans', 'phone_key_1'], [null, 'alan_key_1'],           // Alan is dressing from the first word; the key turns up in his hat
+    [null, 'teixeira_shift', 'alan_persuasive'], // (phone_key_2/3, alan_key_2/3 no longer play)
     ['tee', 'teixeira_keep'],                     // ...and the key stays in Alan's pocket
     ['jacket', 'ines_cuff'], [null, 'alan_cuff_5'],     // the station is asking after its officer
     [null, 'alan_after_1', 'teixeira_ten'],          // "Ten minutes. Don't go anywhere, Officer." / "Then I'm calling for backup."
@@ -414,6 +415,11 @@
         sfx('cloth_jacket', 0.3); await p.walkTo(333.96, 645); copWant('jac');
         await S.copRun('cap', 'pair_cop_neck', null, null, [[24, 'cloth_shirt', 0.25], [44, 'cloth_jacket', 0.25], [50, 'v_cop_moan', 0.35]]);
       });
+      if (S.COP_PAINTED) { // his "Senhor...", and from there the user's paintings (js/story/zenight.js)
+        const E = window.Engine, art = E.ensure && !window.FAST ? E.ensure(E.stillKeys(S.COP_NIGHT[0])) : null;
+        await say('phone_room_2'); await art;
+        await G.showStill(S.COP_NIGHT[0], S.copNight, Object.assign({ keep: true, dur: 8 }, S.nightCam(0)));
+      } else {
       await say('phone_room_2', 'alan_room_cop_2'); // "Alan. It's Alan.", into his neck
       await along(['alan_room_cop_5'], 0, () => S.copRun('arm', 'pair_cop_shelf', [325.59, 645], null, [[30, 'cloth_shirt', 0.25], [62, 'v_cop_gasp', 0.35]])); // his wrists above his head on "Hands where I can see them"
       await T(250); copWant('cop_heap_tee');
@@ -432,6 +438,7 @@
       copWant(...COP_LATE);
       await copSecond();
       await copHard();
+      }
       }
       await G.fade(true); G.endStill(); S.copFloor = null; S.copLife(false);
       await copAfter();
@@ -552,12 +559,17 @@
       await G.showStill('still_guitar_bed', () => G.say('narr_room_guitar', { offscreen: true }), { zoom: [1.0, 1.12], pan: [[0.55, 0.5], [0.5, 0.45]], keep: true });
       }
       await G.fade(true); G.endStill();
+      if (!disc && S.DUARTE_SONG) { // his song was the scene: from the last painting straight to the stairs (user, 2026-12-26), the coffee called after him
+        G.player.visible = false; await T(500); sfx('stairs', 0.6); await T(700);
+        await G.say('guitar_after_1', { offscreen: true });
+        if (S.flingBeat) await S.flingBeat(2, true);
+        G.player.visible = true;
+        await downstairs(['ines_back_guitar', 'alan_back_guitar']);
+        return;
+      }
       await afterwards('guitar_floor', [
         ['jeans', S.DUARTE_NEW ? 'guitar_room_3r' : 'guitar_room_3'], [null, S.DUARTE_NEW ? 'alan_room_guitar_2r' : 'alan_room_guitar_2'], ['teeOn'], ['jacket'],
-        // at the door: the song, written out (a keepsake)
-        [async () => { await say('duarte_lyrics', 'alan_lyrics', 'duarte_lyrics2'); if (!G.has('lyrics_sheet')) { give('lyrics_sheet'); }
-          await say('duarte_sino_1', 'alan_sino_why', 'duarte_sino_2'); if (!G.has('sino_sheet')) { give('sino_sheet'); } }],
-      ], 'guitar_after_1', () => S.sinoTalk());
+      ], 'guitar_after_1');
     });
     Sound.cue(null);
   };
@@ -585,6 +597,13 @@
     await say('alan_duarte_ines_1');
     if (d) d.dir = 'e'; // his thanks are for the bookseller
     await say('guitar_ines_3');
+    // on his way out, to Alan's face: his own song written out, and Amália's (which the talk with Inês afterwards needs)
+    if (!G.has('sino_sheet')) {
+      if (d) { await d.walkTo(738, 690); d.dir = 'e'; }
+      p.pose = null;
+      await say('duarte_lyrics', 'alan_lyrics', 'duarte_lyrics2'); if (!G.has('lyrics_sheet')) give('lyrics_sheet');
+      await say('duarte_sino_1', 'alan_sino_why', 'duarte_sino_2'); give('sino_sheet');
+    }
     if (d && !window.FAST) { await goOut(d, [780, 702]); }
     visitor = null; G.refreshNpcs();
     await G.wait(window.FAST ? 20 : 900);
@@ -594,6 +613,7 @@
     await face('fond', () => say('ines_duarte_4'))();
     await say('alan_duarte_ines_3');
     await face('laugh', () => say('ines_duarte_5'))();
+    await T(500); await S.sinoTalk(); // Duarte gone, the other sheet
     });
   };
 

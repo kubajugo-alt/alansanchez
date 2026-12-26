@@ -30,7 +30,7 @@
   const COMBINED_STILLS = [
     { scene: 'visitcop', label: 'Bedroom visit: Teixeira', stills: ['still_cop_shelf', 'still_cop_wall', 'still_cop_floor', 'still_cop_serve', 'still_cop_salute', 'still_cop_train', 'still_cop_cuffs', 'still_cop_key', 'still_cop_cap', 'still_cop_wrist', 'still_cop_bed', 'still_cop_push', 'still_cop_dare', 'still_cop_cuffed', 'still_cop_smoke'] },
     { scene: 'visitguitar', label: 'Bedroom visit: Duarte', stills: ['still_guitar_bed'] },
-    { scene: 'romance', label: 'Ch. IV cabin: Zé', stills: ['still_ze_kiss', 'still_ze_wall', 'still_ze_ask', 'still_ze_arm', 'still_ze_sins', 'still_ze_handsup', 'still_ze_shaking', 'still_ze_boxers', 'still_ze_fine', 'still_ze_hand', 'still_ze_ready', 'still_ze_slap1', 'still_ze_sting', 'still_ze_mercy', 'still_ze_proud', 'still_ze_thanks', 'still_ze_slap3', 'still_ze_more', 'still_ze_captain', 'still_ze_chin', 'still_ze_lift', 'still_ze_carry', 'still_ze_monster', 'still_ze_hurt', 'still_ze_trousers', 'still_ze_aye', 'still_ze_look', 'still_ze_please', 'still_ze_turn', 'still_ze_yes', 'still_ze_nomercy', 'still_ze_hold', 'still_ze_boat', 'still_ze_after'] },
+    { scene: 'romance', label: 'Ch. IV cabin: Zé', stills: ['still_ze_01', 'still_ze_24', 'still_ze_55', 'still_ze_56'] },
     { scene: 'sepitgame', label: 'Sé pit: Vasco', stills: ['still_se_pit', 'still_se_kiss'] },
   ];
 

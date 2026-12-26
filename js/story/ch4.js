@@ -437,7 +437,7 @@
     if (!E.want || window.FAST) return;
     artT = performance.now();
     const runs = [].concat(...Object.keys(R).filter(k => ROMANCE.test(k)).map(k => R[k]), ...Object.keys(Q).filter(k => k.split('>').every(x => ROMANCE.test(x))).map(k => Q[k]));
-    const keys = Object.keys(window.SPRITES).filter(k => ROMANCE.test(k)).concat(runs).map(k => 'spr:' + k).concat(...S.ZE_NIGHT.slice(0, 5).concat('cais').map(E.stillKeys));
+    const keys = Object.keys(window.SPRITES).filter(k => ROMANCE.test(k)).concat(runs).map(k => 'spr:' + k).concat(...S.ZE_NIGHT.slice(0, 6).concat('cais').map(E.stillKeys));
     for (const k of keys.reverse()) if (E.IMG[k]) E.touchImg(k); else E.want(k, true);
   };
 
@@ -708,14 +708,15 @@
   // Zé and Alan: one quick, fierce moment in the lantern light, then back to the night's business
   // Zé out of his sweater ('un') or back into it ('dr'), one movement each (js/story/zeruns.js), its sounds on its frames;
   // the sweater he drops stays on the boards (S.zeHeap, drawn by the cabin) when he moves on
-  S.zeRun = async function (ze, k) {
-    const R = S.ZE_RUNS, T = ms => G.wait(window.FAST ? 20 : Math.max(0, ms)), now = () => performance.now(), fr = ze.c.frames, set = ze.set && fr.sets && fr.sets[ze.set], Fz = set && set.poses ? set : fr, id = 'zr_' + k;
-    if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(R[k].map(f => 'spr:' + f));
-    Fz.poses = Object.assign({}, Fz.poses, { [id]: { frames: R[k], fps: R.fps } });
+  // (upto: only the first so many frames, for a movement a painting cuts into)
+  S.zeRun = async function (ze, k, upto) {
+    const R = S.ZE_RUNS, run = upto ? R[k].slice(0, upto) : R[k], T = ms => G.wait(window.FAST ? 20 : Math.max(0, ms)), now = () => performance.now(), fr = ze.c.frames, set = ze.set && fr.sets && fr.sets[ze.set], Fz = set && set.poses ? set : fr, id = 'zr_' + k;
+    if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(run.map(f => 'spr:' + f));
+    Fz.poses = Object.assign({}, Fz.poses, { [id]: { frames: run, fps: R.fps } });
     const heap = new Image(); if (k === 'un') heap.src = 'art/sprites/ze_heap.webp';
     ze.pose = id; const t0 = now();
-    for (const [s, v, n] of R.snd[k]) { await T(t0 + n * 1000 / R.fps - now()); sfx(s, v); }
-    await T(t0 + R[k].length * 1000 / R.fps - now());
+    for (const [s, v, n] of R.snd[k]) if (n < run.length) { await T(t0 + n * 1000 / R.fps - now()); sfx(s, v); }
+    await T(t0 + run.length * 1000 / R.fps - now());
     if (k === 'un') { const H = R.heap, q = ze.height() / H.h; S.zeHeap = { im: heap, x: ze.x + H.dx * q, y: ze.y + H.dy * q, w: H.w * q, h: H.hh * q }; }
   };
   S.romance = async function () {
@@ -736,32 +737,36 @@
       await say('ze_wet_1'); await T(700);
       await say('alan_wet_1', 'ze_wet_2', 'alan_wet_2'); await T(300);
       await say('ze_wet_3', 'alan_wet_3');
-      // Alan is tempted and not convinced (he says nothing of anybody else down here), Zé leaves him the ladder, and Alan chooses
-      await say('ze_rom_admire', 'ze_wet_4');
+      await say('ze_rom_admire', 'ze_wet_4'); // the suggestion: out of those wet things
+      const zx = ze ? ze.x : p.x, full = !S.discreet(), KISS = 100; // (the embrace as far as the middle of the kiss)
+      const em = ze && full && E.ensure && !window.FAST ? E.ensure(S.ZE_RUNS.em.slice(0, KISS).map(k => 'spr:' + k).concat(E.stillKeys(S.ZE_NIGHT[0]))) : null; // (fetched while they talk)
       await say('alan_rom_tempted');
-      if (ze) { const zx = ze.x; for (let i = 0; i < 5 && !window.FAST; i++) { ze.x -= 6; await T(60); } ze.x = window.FAST ? zx - 30 : ze.x; }
-      await say('ze_rom_ladder');
-      await T(1400); S.dryOff(); // (the wet goes out of their clothes while the narrator talks, before the paintings that follow)
-      await G.say('narr_rom_ladder', { offscreen: true });
-      if (ze && E.ensure && !window.FAST && !S.discreet()) E.ensure(S.ZE_RUNS.em.map(k => 'spr:' + k)); // (the embrace, fetched while they talk)
-      if (ze) { await p.walkTo(ze.x + S.ZE_RUNS.dist * ze.height() / 720, ze.y); p.dir = 'w'; } // Alan closes the gap himself
-      await say('ze_rom_take'); // and from there Zé is in charge
-      await say('alan_rom_1', 'ze_rom_2');
-      const home = p.x;
-      if (!S.discreet()) { // Discreet: straight from the build-up to the afterwards
-      // Zé takes hold of him, the kiss, forehead to forehead: one movement with both men in every frame, on Zé's place (js/story/embrace.js)
-      if (ze) {
-        if (E.ensure && !window.FAST) await E.ensure(S.ZE_RUNS.em.map(k => 'spr:' + k));
-        const run = S.zeRun(ze, 'em'); await T(75); p.visible = false; await run; // (Alan goes once he is in the frames)
-        ze.pose = S.ZE_RUNS.em[S.ZE_RUNS.em.length - 1]; await T(1500);
+      let home = p.x;
+      if (full) {
+        // Alan closes the gap himself and goes for the kiss; both men in every frame, on Zé's place (js/story/embrace.js), and in
+        // the middle of it the paintings take over
+        let run = null;
+        if (ze) {
+          await p.walkTo(zx + S.ZE_RUNS.dist * ze.height() / 720, ze.y); p.dir = 'w'; home = p.x;
+          await em;
+          run = S.zeRun(ze, 'em', KISS); await T(75); p.visible = false; // (Alan goes once he is in the frames)
+          await T((KISS - 18) * 1000 / S.ZE_RUNS.fps - 75);
+        }
+        await G.showStill(S.ZE_NIGHT[0], async () => {
+          await run; if (ze) ze.pose = S.ZE_RUNS.em[KISS - 1];
+          S.dryOff();
+          F().quay_heard = true; // (and so does everybody on the quay: their lines afterwards)
+          await S.zeNight(); // the paintings, to the bunk (js/story/zenight.js)
+        }, Object.assign({ keep: true, dur: 8 }, S.nightCam(0)));
+        await G.fade(true); G.endStill();
+      } else { // Discreet: the ladder, his choice, and straight from there to the afterwards
+        await say('ze_rom_ladder');
+        await T(1400); S.dryOff();
+        await G.say('narr_rom_ladder', { offscreen: true });
+        if (ze) { await p.walkTo(ze.x + S.ZE_RUNS.dist * ze.height() / 720, ze.y); p.dir = 'w'; }
+        await say('ze_rom_take', 'alan_rom_1', 'ze_rom_2'); home = p.x;
+        await G.fade(true); if (ze) ze.visible = false; await T(900);
       }
-      await G.showStill('still_ze_kiss', async () => {
-        await G.say('narr_rom_1', { offscreen: true });
-        F().quay_heard = true; // (and so does everybody on the quay: their lines afterwards)
-        await S.zeNight(); // the paintings, to the bunk (js/story/zenight.js)
-      }, { zoom: [1.0, 1.1], pan: [[0.5, 0.5], [0.5, 0.4]], keep: true });
-      await G.fade(true); G.endStill();
-      } else { await G.fade(true); if (ze) ze.visible = false; await T(900); }
       if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(S.ZE_RUNS.dr.map(k => 'spr:' + k));
       // apart again, putting themselves back together: Alan as after the bath (js/story/dressing.js), Zé a little behind him
       const D = S.dressing('w');
@@ -769,18 +774,19 @@
       if (ze) { ze.visible = true; ze.pose = 'ze_dr00'; ze.x = home - 230; S.zeHeap = null; }  // (across the clothes on the floor from him, his sweater in his hand again)
       await T(500); await G.fade(false);
       if (!S.discreet()) { // the slaps, felt: the first thing. His hand goes to it, and stays
-        if (ze) ze.dir = 'e'; sfx('cloth_shirt', 0.2); await D.sore(); await say('alan_rom_sore', 'alan_sore_rough');
-        const reb = T(500).then(() => D.soreRub()); await say('ze_sore_red'); await reb; await T(200); await D.soreOff();
+        if (ze) ze.dir = 'e'; sfx('cloth_shirt', 0.2); await D.sore(); await say('alan_boat_35');
+        const reb = D.soreRub(); await say('ze_boat_36'); await reb; await D.soreOff();
+        await D.jeans(true);
+      } else {
+        await say('alan_rom_2');
+        await Promise.all([D.jeans(true), T(1700).then(() => say('ze_rom_3'))]);
+        await say('alan_rom_3');
       }
-      await say('alan_rom_2');
-      await Promise.all([D.jeans(true), T(1700).then(() => say('ze_rom_3'))]);
-      await say('alan_rom_3');
-      if (!S.discreet()) { await T(350); await say('ze_rom_bench'); }
       // his sweater while Alan does the T-shirt and the jacket: over the head, down, braces up
       const his = ze ? T(450).then(() => S.zeRun(ze, 'dr')) : null;
       await D.teeOn(); await D.jacket(); await his; D.done();
       if (ze) ze.pose = null;
-      await say('gag_ze', 'gag_alan_ze');
+      if (S.discreet()) await say('gag_ze', 'gag_alan_ze'); else await say('alan_boat_36');
     });
   };
   S.ch4End = async function () {

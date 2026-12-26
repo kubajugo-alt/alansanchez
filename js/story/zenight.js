@@ -1,49 +1,105 @@
-// Chapter IV, the night on the Maria Fé: the paintings between the embrace and getting dressed (played by S.romance, ch4.js).
-// The pictures, their order and the story are the user's (handoff 180). Zé stands on the left and Alan on the right all the
-// way through. The slaps are heard, never seen; the rest is the boat from outside, and what the quay can hear of it.
+// Two love scenes told in paintings, as the user cut them on the love scene board (handoff 188): the night on the Maria Fé
+// (56 paintings, played by S.romance in ch4.js from the middle of the kiss) and Teixeira upstairs (31, played by S.visitCop in
+// visits.js from "Senhor..."). The pictures, their order, crops and words are the user's. What a painting is doing is heard, never seen.
 (function () {
   const S = window.S;
-  // [painting, camera [zoom from, to, pan from, pan to], what happens: a line's id, a number (a pause, ms), [sound, volume],
-  //  or 'cut' (the next painting comes on this very moment: a slap)]
-  const mid = [0.5, 0.45], P = (z0, z1, a, b) => [z0, z1, a || mid, b || [0.5, 0.42]];
-  const NIGHT = [
-    ['wall', P(1, 1.06, [0.45, 0.5], [0.48, 0.42]), ['timber_creak', 0.3], 'ze_night_1'],
-    ['ask', P(1.06, 1), 'alan_night_1'],
-    ['arm', P(1, 1.05), 'ze_night_2', 'alan_night_2'],
-    ['sins', P(1.05, 1), 'ze_night_3', 'alan_night_3'],
-    ['handsup', P(1, 1.05), 'ze_night_4', 'alan_night_4'],
-    ['shaking', P(1, 1.07, mid, [0.5, 0.36]), 'ze_night_5', 'alan_night_5', ['boat_creak', 0.25], 'ze_night_6'],
-    ['boxers', P(1.05, 1), 'ze_night_7', 'alan_night_6'],
-    ['fine', P(1, 1.05), 'ze_night_8'],
-    ['hand', P(1, 1.08), 'ze_night_9', 'alan_night_7'],
-    ['ready', P(1.05, 1), 'alan_night_8', 350, 'cut'],
-    ['slap1', P(1.08, 1.02), ['cabin_smack_a', 0.95], 'alan_night_9', 'ze_night_10'],
-    ['sting', P(1, 1.05), 'narr_night_1'],
-    ['mercy', P(1.05, 1), 'alan_night_10'],
-    ['proud', P(1, 1.05), 'ze_night_11', 250, 'cut'],
-    ['thanks', P(1.08, 1.02), ['cabin_smack_b', 0.95], 250, 'alan_night_11'],
-    ['slap3', P(1, 1.05), 'ze_night_12', 250, ['cabin_smack_d', 0.95], 'alan_night_12'],
-    ['more', P(1.05, 1), 'alan_night_13'],
-    ['captain', P(1, 1.05), 'ze_night_13', 'alan_night_14'],
-    ['chin', P(1, 1.07, mid, [0.56, 0.4]), 'ze_night_14', 'alan_night_15'],
-    ['lift', P(1.04, 1), ['timber_creak_2', 0.4], 'ze_night_15', 'alan_night_16'],
-    ['carry', P(1, 1.05), 'ze_night_16', 'alan_night_17', ['floor_creak', 0.35], 'ze_night_17'],
-    ['monster', P(1, 1.08, mid, [0.5, 0.4]), 'ze_night_18', 'alan_night_18', 'ze_night_19'],
-    ['hurt', P(1.06, 1), 'ze_night_20', 'alan_night_19'],
-    ['trousers', P(1, 1.05), 'ze_night_21'],
-    ['aye', P(1, 1.08), 'alan_night_20'],
-    ['look', P(1.06, 1, [0.5, 0.4], mid), 'ze_night_22', 'alan_night_21', 'ze_night_23'],
-    ['please', P(1, 1.06), 'alan_night_22'],
-    ['turn', P(1.05, 1), 'ze_night_24'],
-    ['yes', P(1, 1.06), 'alan_night_23'],
-    ['nomercy', P(1, 1.08), 'ze_night_25', 'alan_night_24'],
-    ['hold', P(1, 1.06), 'ze_night_26', ['net_rope_creak', 0.5], 'alan_night_25'],
-    ['boat', P(1.05, 1.08, [0.52, 0.5], [0.52, 0.5]), ['cabin_cut_boat', 0.8], 900, 'ze_night_27', 'alan_night_26', ['timber_creak_4', 0.45], 'ze_night_28', 'alan_night_27',
-      ['net_rope_creak_4', 0.45], 'ze_night_29', 'alan_night_28', ['timber_creak_5', 0.5], 700, ['cabin_cut_gulls', 0.5], 'narr_night_2', 500],
-    ['after', P(1, 1.08, mid, [0.45, 0.42]), 1000, 'alan_night_29', 'ze_night_30', 1300],
+  // each painting: [its own effects (one file) and their volume, how long it stays at least (ms), then what happens in order:
+  //  a line's id, a number (a pause, ms), [sound, volume] (a slap)]
+  const BOAT = [
+    [['scene_ze_01', 1.0], 4841, 'narr_boat_1'],
+    [['scene_ze_02', 1.0], 2987, 'ze_boat_1'],
+    [['scene_ze_03', 1.0], 2523, 'alan_boat_1', 'ze_boat_2'],
+    [['scene_ze_04', 1.0], 2200, 'ze_boat_3'],
+    [null, 2373, 'alan_boat_2'],
+    [['scene_ze_06', 1.0], 2200, 'ze_boat_4'],
+    [null, 5052, 'ze_boat_5', 'ze_boat_6'],
+    [['scene_ze_08', 1.0], 4374, 'ze_boat_7'],
+    [['scene_ze_09', 1.0], 2879, 'ze_boat_8', 'alan_boat_3'],
+    [['scene_ze_10', 1.0], 2509, 'ze_boat_9'],
+    [null, 2200, 'alan_boat_4'],
+    [['scene_ze_12', 1.0], 2200, 'ze_boat_10'],
+    [null, 4774, 'ze_boat_11'],
+    [null, 2200, 'alan_boat_5'],
+    [['scene_ze_15', 1.0], 2200, 'ze_boat_12'],
+    [null, 2961, ['cabin_smack_b', 0.86], 'alan_boat_6'],
+    [null, 2200, 'narr_boat_2'],
+    [null, 2924, ['cabin_smack_a', 0.92], 'alan_boat_7'],
+    [null, 4397, 'alan_boat_8'],
+    [null, 3770, 'alan_boat_9'],
+    [null, 3091, 'ze_boat_13', 'alan_boat_10'],
+    [['scene_ze_22', 1.0], 3161, ['cabin_smack_b', 0.86], 'alan_boat_11'],
+    [null, 2200, 'alan_boat_12'],
+    [['scene_ze_24', 1.0], 3273, 'ze_boat_14'],
+    [null, 2926, 'alan_boat_13'],
+    [null, 2200, 'ze_boat_15'],
+    [null, 2548, 'ze_boat_16', 'alan_boat_14'],
+    [['scene_ze_28', 1.0], 2200, 'ze_boat_17'],
+    [['scene_ze_29', 1.0], 3253, 'alan_boat_15', 'ze_boat_18'],
+    [['scene_ze_30', 1.0], 2200, 'ze_boat_19'],
+    [['scene_ze_31', 1.0], 2200, 'alan_boat_16'],
+    [['scene_ze_32', 1.0], 2200, 'ze_boat_20'],
+    [['scene_ze_33', 1.0], 2585, 'alan_boat_17', 400],
+    [null, 2200, 'ze_boat_21'],
+    [null, 2226, 'alan_boat_18'],
+    [['scene_ze_36', 1.0], 2200, 'alan_boat_19'],
+    [['scene_ze_37', 1.0], 3302, 'ze_boat_22', 'alan_boat_20'],
+    [['scene_ze_38', 1.0], 2725, 'ze_boat_23'],
+    [['scene_ze_39', 1.0], 2200, 'ze_boat_24'],
+    [['scene_ze_40', 1.0], 3241, 'ze_boat_25'],
+    [null, 2200, 'ze_boat_26'],
+    [null, 2200, 'alan_boat_21'],
+    [['scene_ze_43', 1.0], 2200, 'ze_boat_27', 'alan_boat_22'],
+    [['scene_ze_44', 1.0], 2200, 'ze_boat_28'],
+    [['scene_ze_45', 1.0], 2200, 'ze_boat_29'],
+    [['scene_ze_46', 1.0], 2200, 'alan_boat_23'],
+    [null, 2663, 'ze_boat_30', 'alan_boat_24'],
+    [['scene_ze_48', 1.0], 4470, 'ze_boat_31', 'alan_boat_25'],
+    [['scene_ze_49', 1.0], 2200, 'alan_boat_26'],
+    [['scene_ze_50', 1.0], 8272, 400, 'alan_boat_27', 'ze_boat_32', 200],
+    [['scene_ze_51', 1.0], 3164, 'alan_boat_28'],
+    [['scene_ze_52', 1.0], 8588, 400, 'alan_boat_29', 'ze_boat_33', 200],
+    [['scene_ze_53', 1.0], 2200, 'alan_boat_30'],
+    [['scene_ze_54', 1.0], 2742, 'alan_boat_31'],
+    [['scene_ze_55', 1.0], 19352, 'narr_boat_3', 200, 'ze_boat_34', 100, 'alan_boat_32', 'alan_boat_33', 300],
+    [['scene_ze_56', 1.0], 3605, 'alan_boat_34', 'ze_boat_35'],
   ];
-  const still = n => 'still_ze_' + n;
-  S.ZE_NIGHT = ['kiss'].concat(NIGHT.map(n => n[0])).map(still);
+  const CUFFS = [
+    [['scene_cop_01', 1.01], 5851, 'narr_cuffs_1'],
+    [['scene_cop_02', 1.0], 2485, 'alan_cuffs_1'],
+    [['scene_cop_03', 1.0], 2757, 'alan_cuffs_2'],
+    [['scene_cop_04', 1.0], 4402, 'phone_cuffs_1', 'alan_cuffs_3'],
+    [['scene_cop_05', 1.0], 3822, 'phone_cuffs_2', 'alan_cuffs_4'],
+    [['scene_cop_06', 1.0], 3670, 'alan_cuffs_5'],
+    [['scene_cop_07', 1.01], 5042, 'phone_cuffs_3', 'alan_cuffs_6'],
+    [['scene_cop_08', 1.0], 2400, 'phone_cuffs_4'],
+    [['scene_cop_09', 1.06], 3615, 'alan_cuffs_7'],
+    [['scene_cop_10', 1.0], 4234, 'phone_cuffs_5', 'alan_cuffs_8'],
+    [['scene_cop_11', 1.0], 3856, 'alan_cuffs_9'],
+    [['scene_cop_12', 1.0], 4152, 'phone_cuffs_6'],
+    [['scene_cop_13', 1.0], 4333, 'narr_cuffs_2'],
+    [['scene_cop_14', 1.14], 3477, 'alan_cuffs_10'],
+    [['scene_cop_15', 1.22], 3968, 'alan_cuffs_11', 'phone_cuffs_7'],
+    [['scene_cop_16', 1.0], 3747, 'phone_cuffs_8'],
+    [['scene_cop_17', 1.0], 5209, 'alan_cuffs_12', 'phone_cuffs_9'],
+    [['scene_cop_18', 1.0], 4936, 'alan_cuffs_13'],
+    [['scene_cop_19', 1.0], 2400, 'alan_cuffs_14'],
+    [['scene_cop_20', 1.0], 5324, 'phone_cuffs_10', 'alan_cuffs_15'],
+    [['scene_cop_21', 1.0], 2895, 'phone_cuffs_11'],
+    [['scene_cop_22', 1.0], 6504, 'alan_cuffs_16'],
+    [['scene_cop_23', 1.0], 5632, 'phone_cuffs_12', 'alan_cuffs_17'],
+    [['scene_cop_24', 1.0], 8223, 'alan_cuffs_18', 'phone_cuffs_13'],
+    [['scene_cop_25', 1.0], 6313, 'alan_cuffs_19'],
+    [['scene_cop_26', 1.06], 8403, 'alan_cuffs_20', 'phone_cuffs_14'],
+    [['scene_cop_27', 1.0], 11745, 'alan_cuffs_21', 'phone_cuffs_15', 'alan_cuffs_22'],
+    [['scene_cop_28', 1.22], 5092, 'phone_cuffs_16', 'alan_cuffs_23'],
+    [['scene_cop_29', 1.0], 9704, 'alan_cuffs_24', 'phone_cuffs_17'],
+    [['scene_cop_30', 1.0], 4000, 'alan_cuffs_25'],
+    [['scene_cop_31', 1.0], 4682, 'phone_cuffs_18'],
+  ];
+  const names = (who, list) => list.map((_, i) => 'still_' + who + '_' + String(i + 1).padStart(2, '0'));
+  S.ZE_NIGHT = names('ze', BOAT); S.COP_NIGHT = names('cop', CUFFS);
+  window.EXTRA_STILLS = (window.EXTRA_STILLS || []).concat(S.ZE_NIGHT, S.COP_NIGHT);
+  const ROCKS = 'still_ze_55', SLOW = ['still_ze_55', 'still_ze_56']; // the boat from outside, and the two of them asleep: these come up slowly
 
   // ---------------------------------------------------------------- the boat rocking
   // The painting bent on the GPU: the boat turns about its waterline and bobs, harder and harder, and rings run out from it.
@@ -85,27 +141,32 @@
   }
   const rockEnd = () => { const x = R && R.gl && R.gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); R = null; };
 
-  // ---------------------------------------------------------------- the paintings, one after another (over the kiss, already up)
-  S.zeNight = async function () {
+  // ---------------------------------------------------------------- the paintings, one after another
+  // The next one comes on as the last word (or sound) of this one ends, and its own line starts with it. The first is already up.
+  const cam = i => ({ zoom: i % 2 ? [1.06, 1.01] : [1.01, 1.06], pan: [[0.5, 0.5], [0.5, 0.45]] });
+  async function play(names, list) {
     const { G, sfx } = S, E = window.Engine, T = ms => G.wait(window.FAST ? 20 : ms);
-    let cut = false;
-    for (let i = 0; i < NIGHT.length; i++) {
-      const [name, cam, ...what] = NIGHT[i];
-      if (E.want && !window.FAST) NIGHT.slice(i + 1, i + 5).reverse().forEach(n => E.stillKeys(still(n[0])).forEach(k => E.want(k, true)));
-      if (E.ensure && !window.FAST) await E.ensure(E.stillKeys(still(name)));
-      const lines = what.filter(w => typeof w === 'string' && w !== 'cut').length;
-      G.stillTo(still(name), { cross: true, rate: /boat|after/.test(name) ? 2.5 : 1000, dur: 4 + lines * 4, zoom: [cam[0], cam[1]], pan: [cam[2], cam[3]] });
-      if (name === 'boat') E.still.over = rock;
-      if (!cut) await T(/boat|after/.test(name) ? 900 : 350);
-      cut = false;
+    for (let i = 0; i < list.length; i++) {
+      const [own, least, ...what] = list[i], name = names[i];
+      if (!window.FAST) {
+        if (E.want) names.slice(i + 1, i + 6).reverse().forEach(n => E.stillKeys(n).forEach(k => E.want(k, true)));
+        if (E.ensure) await E.ensure(E.stillKeys(name));
+        if (Sound.preloadVoice) list.slice(i, i + 3).flatMap(l => l.slice(2)).filter(w => typeof w === 'string').forEach(w => Sound.preloadVoice(w));
+      }
+      if (i) G.stillTo(name, Object.assign({ cross: true, rate: SLOW.includes(name) ? 2.5 : 1000, dur: least / 1000 + 2 }, cam(i)));
+      if (name === ROCKS) E.still.over = rock;
+      const t0 = performance.now(), heard = own && sfx(own[0], own[1], 1);
       for (const w of what) {
-        if (w === 'cut') cut = true;
-        else if (typeof w === 'number') await T(w);
-        else if (Array.isArray(w)) { sfx(w[0], w[1]); if (/smack/.test(w[0])) await T(160); }
+        if (typeof w === 'number') await T(w);
+        else if (Array.isArray(w)) { sfx(w[0], w[1]); await T(450); }
         else await G.say(w, { offscreen: true });
       }
-      if (!cut) await T(280);
-      if (name === 'after') rockEnd();
+      if (!window.FAST) await T(Math.max(0, least - (performance.now() - t0)));
+      if (heard && heard.stop) heard.stop(0.2);
+      if (name === ROCKS) setTimeout(rockEnd, 1500); // (once the next painting covers it)
     }
-  };
+  }
+  S.zeNight = () => play(S.ZE_NIGHT, BOAT);
+  S.copNight = () => play(S.COP_NIGHT, CUFFS);
+  S.nightCam = cam;
 })();

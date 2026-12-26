@@ -1157,5 +1157,5 @@
     G.endStill();
   };
 
-  window.EXTRA_STILLS = ['still_se_reserve', 'still_store_kiss'];
+  window.EXTRA_STILLS = (window.EXTRA_STILLS || []).concat('still_se_reserve', 'still_store_kiss');
 })();
