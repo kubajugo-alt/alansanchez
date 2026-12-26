@@ -5,10 +5,10 @@
 Work on `master` (it carries everything; no PRs). Two sessions ran side by side on 22 October: the cut-out audit,
 bath, Duarte, sound and NPC work on branch `claude/zen-dijkstra-o7cgsv` (entries 23-48) and the code review, loading,
 line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53); both are merged into master. The
-live site, https://alan-sanchez-drowned-bell.netlify.app, runs `cb70c3ac` (Netlify `6b2f0294893a1d92171b89d3`, entry 177; before that entry 165;
+live site, https://alan-sanchez-drowned-bell.netlify.app, runs `6c44bb1d` (Netlify `6b2f4a261327ca8cbfcec378`, entry 181; before that entry 177;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-180; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-181; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2737,6 +2737,11 @@ times in 9 s, a steady noise under the narrator. Now `"scoop":17` (the hands bre
    - **Gone:** the clothes painting, the five cutaways, the six pictures after them and the old bunk, `ze_slap_*`, `alan_slap_*`, `ze_big_*`, `alan_big_*`, `narr_rom_2`, and eight sounds only they used.
    - **The quay afterwards:** the fishwife quotes him as he now says it, "Thank you, Captain" (`fish_heard`, `fish_heard_first`, recorded again).
    - **Checked:** each take transcribed (right words); recorded from the running game: 85 lines in order, each over its own painting, no page errors; validator 0 errors, units 72/72 for both games. Deployed with logs 178 and 179 (entry 181).
+
+181. **Game I deployed (2026-12-26).** Live = Netlify `6b2f4a261327ca8cbfcec378`, from commit `6c44bb1d` (logs up to 180): Teixeira's chosen voices (178), the accepted repaints, smoothed rooms,
+     plain bell, pit pair and tied Inês (179), Zé's new scene (180). Before it: the full playthrough on a clean export, 201 steps, won (on `c7257ffd`; the fishwife's two lines came after it and were
+     smoke-tested: quayafter, quayfish, romance). After it: the live files compared with the export, the same scenes loaded from the live address. Not in it: the twelve repaints sent back, Duarte's and
+     Vasco's new scenes, the two unmerged repair branches (90a0fda0, d6f2d8ad).
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
