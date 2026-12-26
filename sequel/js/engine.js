@@ -82,7 +82,8 @@
     else if (!j) total++;
     return want(key, true);
   }
-  // waits for these images (put at the front of the queue); past 0.4 s a small "Loading" note shows
+  // waits for these images (put at the front of the queue); past 0.4 s a small "Loading" note shows, past 2 s a
+  // larger one on a dark plate, with a turning ring: seen over a lit room too, where a scene stands still meanwhile
   const pinned = new Set();
   async function ensure(keys) {
     keys.forEach(k => pinned.add(k));
@@ -90,8 +91,8 @@
     if (!keys.length) return;
     urgent++; const t0 = performance.now();
     keys.slice().reverse().forEach(k => want(k, true));
-    const note = $('#loadnote'), t = setTimeout(() => note && note.classList.add('on'), 400);
-    try { await Promise.all(keys.map(k => pending.get(k).promise)); } finally { urgent--; waited += performance.now() - t0; clearTimeout(t); if (note) note.classList.remove('on'); pump(); }
+    const note = $('#loadnote'), t = setTimeout(() => note && note.classList.add('on'), 400), t2 = setTimeout(() => note && note.classList.add('long'), 2000);
+    try { await Promise.all(keys.map(k => pending.get(k).promise)); } finally { urgent--; waited += performance.now() - t0; clearTimeout(t); clearTimeout(t2); if (note && !urgent) note.classList.remove('on', 'long'); pump(); }
   }
   // the frames a character can show (every name in its frames table that is a painted sprite)
   const framesOf = id => {

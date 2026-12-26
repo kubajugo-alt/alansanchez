@@ -5,6 +5,15 @@
   // ================================================================ CONVENT (day)
   const CONVENT_WALK = [[230, 560], [1050, 560], [1280, 640], [1280, 716], [0, 716], [0, 640]];
   S.CONVENT_WALK = CONVENT_WALK;
+  // Father Tomás's sweep: one even stroke out and back (scripts/tomas_sweep.py, from his own paintings). Out of it by the run
+  // nearest to where the broom is.
+  {
+    const SW = Array.from({ length: 44 }, (_, i) => 'tomas_sweep_' + String(i).padStart(2, '0')), ib = {}, fps = {};
+    for (const k of SW) window.SPRITES[k] = { w: 460, hh: 672, h: 720, ax: 140, fy: 650, top: 12 };
+    const run = (n, l) => Array.from({ length: l }, (_, i) => 'tomas_lu_to_sweep_stop_' + n + '0' + (i + 1));
+    SW.forEach((k, i) => { const q = k + '>tomas'; ib[q] = (i > 10 && i < 32 ? run('a', 4) : []).concat(run('b', 5)); fps[q] = 16; });
+    (S.CAST_RUNS = S.CAST_RUNS || []).push({ run: 'tomas_sweep_even', char: 'tomas', wire: { loops: { sweep: { frames: SW, fps: 20 } }, inbetween: ib, ibFps: fps } });
+  }
   ROOMS.convent = {
     quietTo: ['convent_night'], // the sound between rooms (engine/rooms.js passSound)
     name: 'Convento do Carmo', bg: 'convent', music: () => F().dawn ? 'main_theme' : 'carmo_day', ambience: 'convent', floor: 'stone', skyMask: 'convent_sky',
@@ -38,12 +47,12 @@
       } else FX.wisps(g, t, 778, 470, { n: 3, rise: 50, spread: 40, rgb: '235,232,242', a: 0.05, size: 38, speed: 0.04 }); // mist at the far west door
     },
     npcs: [
-      { id: 'tomas', x: 640, y: 590, dir: 'w', loop: 'sweep', name: 'Father Tomás', look: 'narr_look_tomas', talk: () => S.talkTomas(),
+      { id: 'tomas', x: 640, y: 590, dir: 'e', fixedDir: true, at: [800, 600], face: 'w', /* (he never turns, or his broom changes hands: Alan comes round to him) */ loop: 'sweep', name: 'Father Tomás', look: 'narr_look_tomas', talk: () => S.talkTomas(),
         items: { file55: () => S.tomasOnce('1955', 'alan_ask_tomas_1955', 'tomas_notyet'), ledger: () => S.tomasOnce('stone', 'tomas_stone'), brotherhood_charter: () => S.tomasCharter(), any: 'alan_fail_07' } },
       { id: 'ines', x: 1000, y: 652, dir: 'w', name: 'Inês', look: 'narr_look_ines', when: () => !!F().dawn }, // the tenth morning: she came up with him
     ],
     ambient: [
-      { id: 'npc_nun', name: 'A nun', frames: ['npc_nun', 'npc_nun_b'], talkFrames: ['npc_nun_talk', 'npc_nun'], at: [1034, 566], face: 'e', talk: () => S.chat('chat_nun', ['nun_talk_1', 'alan_nun_1'], ['nun_talk_2'])(), /* he comes to the side of her candles: she never turns */  x: 1112, y: 548, h: 214, dir: 'w', look: 'alan_npc_nun', idleHold: [7, 14], variantHold: [4, 7] },
+      { id: 'npc_nun', name: 'A nun', frames: ['npc_nun', 'npc_nun_b'], talkFrames: ['npc_nun_talk', 'npc_nun'], at: [1200, 624], face: 'w', talk: () => S.chat('chat_nun', ['nun_talk_1', 'alan_nun_1'], ['nun_talk_2'])(), /* he comes round to where she looks: she never turns */  x: 1112, y: 548, h: 214, dir: 'w', look: 'alan_npc_nun', idleHold: [7, 14], variantHold: [4, 7] },
     ],
     hotspots: [
       { name: 'Ruined arches', rect: [320, 0, 330, 500], look: 'narr_look_arches' },
@@ -79,8 +88,7 @@
         } },
       { name: 'Iron grate', rect: [790, 588, 450, 108], at: [760, 650], face: 'e', look: 'narr_look_grate', use: async () => {
         await say('alan_grate');
-        const tm = G.npc('tomas'); // (he turns to Alan at the grate, and back to his sweeping)
-        if (tm) { tm.dir = G.player.x < tm.x ? 'w' : 'e'; await say('tomas_grate'); await G.wait(window.FAST ? 20 : 500); tm.dir = 'w'; }
+        if (G.npc('tomas')) await say('tomas_grate'); // (he faces the grate as he sweeps)
       } },
       { name: 'Way out', rect: [0, 590, 60, 126], at: [30, 672], exit: 'carmo_out', entry: 'convent' },
     ],

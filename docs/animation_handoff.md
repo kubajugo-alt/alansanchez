@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs `6c44bb1d` (Netlify `6b2f4a261327ca8cbfcec378`, entry 181; before that entry 177;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-183; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-184; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2763,10 +2763,18 @@ times in 9 s, a steady noise under the narrator. Now `"scoop":17` (the hands bre
      never for full-screen paintings, it adds grain; small sprites and objects are fine).
    - `still_cop_cap`: the star badge of `still_cop_salute`; `still_cop_dare`: the steel key of `still_cop_key`, the brass one gone (PIC-025); `still_tr5_cistern`: no rod under the bell (PIC-027); `still_newspaper`: the tile of
      `still_maria_tile` in grey (PIC-028, first half); two new heaps on the bedroom floor, `cop_heap_trousers` (from `pair_cop_trousers`) and `cop_heap_boots` (from `alan_bt_boots024`), with the others in `S.COP_RUNS.heaps` (PIC-010).
-   - `S.toPlatform` (ch5.js): with Lacerda on the walkway he shrinks to its far edge ('terror') and Alan goes by in front of him (PIC-008). The nun at the candles is no longer mirrored when spoken to: Alan comes to her side (PIC-021, in part;
-     Tomás waits for the unmerged branch 90a0fda0, which has his broom).
+   - `S.toPlatform` (ch5.js): with Lacerda on the walkway he shrinks to its far edge ('terror') and Alan goes by in front of him (PIC-008). The nun at the candles is no longer mirrored when spoken to: Alan comes round to where she looks (PIC-021, in part;
+     Tomás: see 184).
    - `alan_bt_dress096` has a mouth set (`alan_rom_3`, `alan_rom_sore` were spoken with closed lips, PIC-014): `mouth_carry.py`, then the gap it left under the chin filled.
    - **Checked:** the walkway filmed picture by picture; smokes visitcop, finale, sech3, romance; validator 0 errors, units 72/72.
+
+184. **Father Tomás's broom, the floor's flicker, the loading sign** (2026-12-26; user: "Do the still open with no painting needed"; not deployed).
+   - Tomás (PIC-021): his even sweep of 44 paintings and `scripts/tomas_sweep.py`, taken alone from the unmerged 90a0fda0 (the other nine repairs there still wait for a yes); he keeps facing the grate (`fixedDir`), Alan comes round to him, and
+     he doesn't turn at the grate any more.
+   - Things on the bedroom floor (PIC-009): with the parallax on, the painting goes to the GPU every second picture, so what was put down at a cut came one picture late. A room can now name what must show at once: `backKey()` (render.js; the
+     bedroom's names what lies on its floor).
+   - `#loadnote` (PLA-018): past 2 s a larger sign on a dark plate with a turning ring, over a lit room too; it stays while any other wait goes on. Shared engine: copied to Game II.
+   - **Checked:** the Carmo filmed, both talks and the grate; five changes of the floor, none late; the sign with pictures held back 5.5 s; smokes of both games, validators, units.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

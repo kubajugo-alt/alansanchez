@@ -42,6 +42,7 @@
     scale: [490, 400, 716, 500],
     light: { ambient: 'rgb(205,180,150)', base: 0.8, rim: 'rgba(255,210,160,0.25)', rimSide: 1 },
     lights: [{ x: 780, y: 268, rgb: '255,200,130', kind: 'gas', seed: 5, glow: 90, ga: 0.3, power: 0.55, reach: 800, floor: [780, 480], height: 260 }],
+    backKey: () => (S.duarteFloor || []).filter(o => !o.hide.includes(G.player.pose)).map(o => o.k).join() + '/' + (visitor === 'cop' ? (S.copFloor || []).map(o => o.k).join() : ''), // what lies on the floor: a change shows in the same picture as the figures' own
     animBack(g, t) {
       S.windowFog(g, t, [492, 55, 194, 257], '190,196,210', 0.14); // the fog past the window (the glass itself)
       for (const o of S.duarteFloor || []) if (!o.hide.includes(G.player.pose)) {
