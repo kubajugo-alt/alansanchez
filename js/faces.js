@@ -29587,5 +29587,6 @@ window.FACES = {
    "closed"
   ],
   "ok": true
- }
+ },
+"alan_bt_dress096": {"box": [203, 42, 48, 58], "mouths": ["A", "B", "C", "C_40", "C_70", "D", "D_40", "D_70", "E", "E_40", "E_70", "F", "F_40", "F_70"], "eyes": ["half", "closed"], "ok": true}
 };

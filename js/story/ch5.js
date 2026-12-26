@@ -694,7 +694,19 @@
   S.toPlatform = async function () {
     const p = G.player;
     if (p.y < 470) { p.dir = 'w'; return; } // (already up there: turned to the bell all the same)
-    await p.walkTo(272, 556); await p.walkTo(CAUSEWAY_END[0], CAUSEWAY_END[1]); await p.walkTo(PLATFORM[0], PLATFORM[1]);
+    await p.walkTo(272, 556);
+    // the old man is on the walkway already: he shrinks back to its far edge from the bronze in Alan's hand, and Alan goes by
+    // in front of him, on the near one
+    const lac = G.npc('lacerda'), [cx, cy] = CAUSEWAY_END, by = lac && lac.visible && !S.dead && lac.x > 285 && lac.x < cx - 20 && lac.y < 550;
+    if (by) {
+      const [x0, y0] = [lac.x, lac.y], aside = (from, to) => tween(window.FAST ? 20 : 420, k => { const u = from + (to - from) * k * k * (3 - 2 * k); lac.x = x0 - 12 * u; lac.y = y0 - 13 * u; });
+      if (!lac.pose) { lac.crossFade(0.15); lac.pose = 'terror'; }
+      const gave = aside(0, 1);
+      await p.walkTo(x0 + 10, y0 + 9); await gave; await p.walkTo(cx, cy);
+      if (lac.pose === 'terror') { lac.crossFade(0.2); lac.pose = null; }
+      aside(1, 0);
+    } else await p.walkTo(cx, cy);
+    await p.walkTo(PLATFORM[0], PLATFORM[1]);
     p.dir = 'w';
   };
   // the race: where Lacerda stands on his way to the hand on the bell (0 his step by the water;

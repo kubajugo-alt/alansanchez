@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs `6c44bb1d` (Netlify `6b2f4a261327ca8cbfcec378`, entry 181; before that entry 177;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-182; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-183; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2757,7 +2757,16 @@ times in 9 s, a steady noise under the narrator. Now `"scoop":17` (the hands bre
      did not change, so the lip-sync files were only stamped again (their `src`).
    - **Left:** PIC-007, 014, 016, 018, 019, 021, 023, 025 to 028 (painting), PIC-008, 009, 010, PLA-018; everything that needs new words (VOI-003, 008 to 011, 017 to 020, 024 to 026, 028, PLA-008, 009, 012, 015, 021) waits for the user.
    - **Checked:** units 72/72 for both games, validators 0 errors, smokes sepit, vascostore, thursday, visitguitar, visitcop2, vascolove, outlacerda, twinswap, sech3, quayafter, passgate, finale, Game II's start; browser checks of menu, M, fonts,
-     damaged save; Thursday and the pit filmed and looked through. Full playthrough: running when this was written, see below.
+     damaged save; Thursday and the pit filmed and looked through. full playthrough 201 steps, won, 1403 s, no failures.
+
+183. **Five small repairs in the paintings, and three in the movements** (2026-12-26; user saw the before-and-after sheet: "Yes please"; not deployed). All from the game's own art (Canva's credits are used up as well; the user: Canva
+     never for full-screen paintings, it adds grain; small sprites and objects are fine).
+   - `still_cop_cap`: the star badge of `still_cop_salute`; `still_cop_dare`: the steel key of `still_cop_key`, the brass one gone (PIC-025); `still_tr5_cistern`: no rod under the bell (PIC-027); `still_newspaper`: the tile of
+     `still_maria_tile` in grey (PIC-028, first half); two new heaps on the bedroom floor, `cop_heap_trousers` (from `pair_cop_trousers`) and `cop_heap_boots` (from `alan_bt_boots024`), with the others in `S.COP_RUNS.heaps` (PIC-010).
+   - `S.toPlatform` (ch5.js): with Lacerda on the walkway he shrinks to its far edge ('terror') and Alan goes by in front of him (PIC-008). The nun at the candles is no longer mirrored when spoken to: Alan comes to her side (PIC-021, in part;
+     Tomás waits for the unmerged branch 90a0fda0, which has his broom).
+   - `alan_bt_dress096` has a mouth set (`alan_rom_3`, `alan_rom_sore` were spoken with closed lips, PIC-014): `mouth_carry.py`, then the gap it left under the chin filled.
+   - **Checked:** the walkway filmed picture by picture; smokes visitcop, finale, sech3, romance; validator 0 errors, units 72/72.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

@@ -171,7 +171,7 @@
   // movement's last frame stays). heaps: the clothes on the floor from here on
   const copFloor = (...ks) => { const E = window.Engine, H = S.COP_RUNS.heaps; S.copFloor = ks.map(k => ({ k, im: E.IMG && E.IMG['spr:' + k], x: H[k][0], y: H[k][1], w: H[k][2], h: H[k][3] })).filter(o => o.im); };
   const copWant = (...ks) => { const E = window.Engine, R = S.COP_RUNS; if (E.want && !window.FAST) ks.flatMap(k => R[k] || [k]).reverse().forEach(f => E.want('spr:' + f, true)); }; // (each goes to the front of the queue: last first)
-  const COP_LATE = ['cop_heap_tee', 'sa', 'open', 'sb', 'bare', 'cop_heap_shirt', 'sc', 'tug', 'form', 'eyes', 'drop', 'cov', 'jeans', 'cop_heap_uniform', 'cop_heap_jeans', 'trunks', 'up', 'cuffs'];
+  const COP_LATE = ['cop_heap_tee', 'sa', 'open', 'sb', 'bare', 'cop_heap_shirt', 'sc', 'tug', 'form', 'eyes', 'drop', 'cov', 'jeans', 'cop_heap_uniform', 'cop_heap_trousers', 'cop_heap_jeans', 'cop_heap_boots', 'trunks', 'up', 'cuffs'];
   // The two of them close up, waist up, without a second painting: the room behind, soft, and the player drawn again at the painting's own
   // sharpness over it, so lips, blinks and breath go on. It is put up as a full-screen painting already on its way out (stills.js) that
   // never fades: a line said over a painting would move nobody's lips. (cx, cy: the middle of the frame, in the room.)
@@ -247,7 +247,7 @@
       // the rest comes off below the picture; his own handcuffs only on "I don't think I can"
       closeUp(335, 244); await along(['alan_cuff_1'], 0.25, () => cues([[0, 'cloth_shirt', 0.3], [300, () => look('pair_ck_jeans_006')], [700, 'cloth_jacket_2', 0.3], [1500, () => look('pair_ck_jeans_005')]]));
       if (E.ensure && !window.FAST) await E.ensure(R.cuffs.concat(R.up).map(k => 'spr:' + k));
-      await S.copRun('trunks', null, null, ['cop_heap_uniform', 'cop_heap_jeans', 'cop_heap_tee']); wide(); await T(900);
+      await S.copRun('trunks', null, null, ['cop_heap_uniform', 'cop_heap_trousers', 'cop_heap_jeans', 'cop_heap_tee', 'cop_heap_boots']); wide(); await T(900);
       // close: the handcuffs going round on his finger, slower, until they hang; his hands go up again; the click
       S.copMark('spin'); { const r = S.copRun('up'); closeUp(335, 244); await r; }
       await cues([[0, 'keys_ring', 0.3], [900, 'key_jingle', 0.22], [1750, 'key_jingle', 0.14], [2650, 'handcuff_click', 0.35], [3050, () => {}]]);

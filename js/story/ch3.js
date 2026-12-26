@@ -43,7 +43,7 @@
       { id: 'ines', x: 1000, y: 652, dir: 'w', name: 'Inês', look: 'narr_look_ines', when: () => !!F().dawn }, // the tenth morning: she came up with him
     ],
     ambient: [
-      { id: 'npc_nun', name: 'A nun', frames: ['npc_nun', 'npc_nun_b'], talkFrames: ['npc_nun_talk', 'npc_nun'], talk: async () => { const n = G.npc('npc_nun'); if (n) n.def.flip = true; try { await S.chat('chat_nun', ['nun_talk_1', 'alan_nun_1'], ['nun_talk_2'])(); } finally { if (n) n.def.flip = false; } }, /* she turns from the candles to Alan */ x: 1112, y: 548, h: 214, dir: 'w', look: 'alan_npc_nun', idleHold: [7, 14], variantHold: [4, 7] },
+      { id: 'npc_nun', name: 'A nun', frames: ['npc_nun', 'npc_nun_b'], talkFrames: ['npc_nun_talk', 'npc_nun'], at: [1034, 566], face: 'e', talk: () => S.chat('chat_nun', ['nun_talk_1', 'alan_nun_1'], ['nun_talk_2'])(), /* he comes to the side of her candles: she never turns */  x: 1112, y: 548, h: 214, dir: 'w', look: 'alan_npc_nun', idleHold: [7, 14], variantHold: [4, 7] },
     ],
     hotspots: [
       { name: 'Ruined arches', rect: [320, 0, 330, 500], look: 'narr_look_arches' },
