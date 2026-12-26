@@ -2793,6 +2793,13 @@ times in 9 s, a steady noise under the narrator. Now `"scoop":17` (the hands bre
    - **Checked (lines):** transcripts; levels; in the running game each in its place, once, and Inês back at his side when the tape is found.
    - **Checked:** a real mouse click with the tongue on the tile after the hatch has slammed (solved, lines in order), the bunk; the lessons with the box before and after (the hint once each); smoke cabin; validators, units.
 
+187. **Duarte's love scene is his song** (2026-12-26; user: "use this and implement it in the game as a song, with english subtitles over the paintings"; not deployed). Accept path of Duarte's visit, Content: Full: after "the river keeps a timetable" the room goes dark and "A Flauta de Pé" (the user's Suno take) plays over 22 paintings, one per sung line, the English line under each; then the afterwards as before, "Rima para Livreiro" included. It replaces the conversation upstairs and its sprite runs; `?duarte=talk` still plays those, and Discreet is unchanged.
+   - Paintings `art/stills/still_flauta_01..22.jpg`: the user's picks, order, crops and English words from the love scene board (https://claude.ai/artifact/1gcuJUS5bLrEzwV6UQwDo8, its Duarte tab), with the board's "Room light" colour baked in.
+   - Audio `audio/music/a_flauta_de_pe.*`: the user's file with 7.6 s cut off the intro and 9.4 s out of the middle guitar break (they had asked for very little instrumental), crossfaded, -23 LUFS; 145 s. The words as sung match the Portuguese (speech-to-text). Line times are in `js/story/duartesong.js`.
+   - `duartesong.js` loads after se.js on purpose: se.js assigns `window.EXTRA_STILLS` instead of adding to it (loaded earlier, the paintings were never registered and stayed black).
+   - Built on `claude/awesome-knuth-u7vrhe` (entries 186 and before; not yet in master), pushed to `claude/optimistic-mccarthy-ztcyu6`.
+   - **Checked:** validator; smoke visitguitar, visitcop, newgame; the scene in real time in Chromium with pictures at six points (painting and line in step). Not checked by ear.
+
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
 Much of this is out of date (Alan's and Inês's walks, the phases, the deploy steps' test scripts). Kept for the

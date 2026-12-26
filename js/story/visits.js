@@ -477,8 +477,9 @@
       // the floor, and from the push to the landing the movement itself covers the ground, so nobody is slid across the boards
       const BED = { x: 686.9, y: 618.6 }, PU = window.SPRITES.pair_duarte_push, BK = window.SPRITES.pair_duarte_book, k0 = PU ? 456.9 / PU.h : 1;
       const from = S.DUARTE_NEW && PU && BK ? { x: BED.x + (PU.px - PU.ax) * k0, y: BED.y + (BK.pfy - BK.fy) * k0 } : null;
-      const v = disc ? await upstairsDark('guitar') : from ? await upstairs('guitar', [from.x + 220, from.y, 'w'], from.x, from.y) : await upstairs('guitar', [660, 645, 'w']);
-      if (!disc && S.DUARTE_NEW) {
+      const v = disc || S.DUARTE_SONG ? await upstairsDark('guitar') : from ? await upstairs('guitar', [from.x + 220, from.y, 'w'], from.x, from.y) : await upstairs('guitar', [660, 645, 'w']);
+      if (!disc && S.DUARTE_SONG) await S.flauta();  // his song over the paintings instead of the conversation (duartesong.js)
+      else if (!disc && S.DUARTE_NEW) {
       // approved 2026-10-21 (?duarte=old for the first): no race and no horseplay. Duarte browses, sets the terms (no second acts; Alan has a
       // bell to stop, so neither of them is free for one), turns a chord lesson into an excuse, and they take their
       // time: kisses, jackets, shirts, then the bed (two paintings)

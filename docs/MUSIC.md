@@ -1,6 +1,6 @@
 # Music
 
-The score is 26 recorded tracks plus two recorded songs: Amália's fado "O Sino Afogado" (`audio/music/o_sino_afogado.mp3`) and Duarte's "Rima para Livreiro". The player is in `js/audio.js`. The rooms and story scenes choose what plays.
+The score is 26 recorded tracks plus three recorded songs: Amália's fado "O Sino Afogado" (`audio/music/o_sino_afogado.mp3`), Duarte's "Rima para Livreiro" and his "A Flauta de Pé". The player is in `js/audio.js`. The rooms and story scenes choose what plays.
 
 ## Files
 
@@ -43,6 +43,7 @@ Voice lines are about -21 LUFS and play at unity. The music bus runs at 0.5 × t
 | main_theme | Main Theme |
 | map_lisbon | Map of Lisbon |
 | rima_para_livreiro | Rima para Livreiro (Duarte's song) |
+| a_flauta_de_pe | A Flauta de Pé (Duarte's fado over the love scene; `duartesong.js`; the user's Suno take, intro cut 7.6 s and the middle guitar break 9.4 s, -23 LUFS) |
 | police_station | Police station |
 | quay_cais_do_sodre | Quay, Cais do Sodré |
 | se_bell_tower | Sé bell tower |
