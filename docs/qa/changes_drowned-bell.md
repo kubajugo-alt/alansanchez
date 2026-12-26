@@ -51,6 +51,13 @@ Then go through the 51 findings of the last register (`2026-12-23b_drowned-bell/
 
 ## The user's decisions (report a fault in the doing, not the choice)
 
+**Build for the run of 26 December 2026:** live Netlify `6b2f4a261327ca8cbfcec378`, commit `6c44bb1d` (handoff log up to 181), `offline.json` version `6dc3eb16b8`. The specialists' last registers are of 25 December: give each of their open entries a new status on this build (`open`, `fixed`, `regressed`).
+
+- The scene with Zé (row 46) is the user's own story, words and order of pictures: his "Captain", the three slaps heard and never seen, the boat rocking outside with groans and sighs, the Sea Monster without a name. Zé has short cropped hair and no cap in it. Alan is willing throughout.
+- Teixeira's visit: the words, the order of the paintings and the voice takes were chosen by the user one by one. Alan is in charge there; Zé is in charge in his scene; Duarte is an equal.
+- Hard cuts between paintings with people are meant; soft fades only to places.
+- Known and waiting, not to be counted as new: twelve repaints on the user's board (`1955_b`, `amalia_box`, `tavern_full`, `maria_list`, `maria_water`, `tr1_maria`, `shelf`, `tr3_case`, `tr3_tomas`, `drawer`); `still_ze_lift` (Zé's face cartoonish, stray cards); Zé's old face in `quay_sweater`, `cigarettes`; new scenes for Duarte and Vasco; repairs of walks, floors and water, and the coffees, on two unmerged branches; fog fading in the cistern, the bad ending, Tomás's explanation; the clock at 16:40 in Lacerda's shop.
+
 - The scene with Ze is not optional, on purpose. The love scenes show heat, not nudity; Discreet skips them.
 - Alan has no facial expressions of his own: poses, blinking and talking only. The light effects on the figures stay.
 - Still open by the user's choice, known: daylight against the hour (TDB-008), the last puzzle's answer (012), notebook goals (019), who is told what Alan learns (024), one autosave and one slot (036).
