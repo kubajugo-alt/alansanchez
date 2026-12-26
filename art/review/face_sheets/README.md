@@ -14,7 +14,7 @@ passers-by). The Higgsfield id can be used directly as an image reference; if it
 | vasco.jpg | Vasco, 38 | chosen by the user ("Vasco A") because the first sheet looked like Alan: long narrow face, short curly chestnut hair cropped above the ears, trimmed full beard, laughter lines, tweed; slim and wiry, leaner than Alan, narrow shoulders, a bit more chest hair than Alan (the user); never Alan's square jaw or long black waves | b743308e-5d27-469d-9da5-27f7cabf3f2f |
 | teixeira.jpg | Teixeira | clean-shaven; small round badge on the cap | cdf4a771-2e8f-49ca-9869-542f341a4317 |
 | duarte.jpg | Duarte | moustache in every view | 48faf74d-ac15-405d-a382-c48f9b2e44d5 |
-| ze.jpg | Ze | broad face, almost entirely black hair with only a few white hairs at the temples (the user), thick black moustache, thick chest hair (made last, from the approved cabin painting) | fb844cfa-2b7e-4257-9e87-c27950a59501 |
+| ze.jpg | Ze | broad face, almost entirely black hair with only a few white hairs at the temples (the user), thick black moustache, thick chest hair (made last, from the approved cabin painting) | 84ba709a-4f80-4340-a803-c3c2eff1b54e |
 | ines.jpg | Ines | an Afro-Brazilian woman, plainly mixed-race at a glance (the user): deeper warm brown skin, fuller lips, softer nose, thick tightly curled black hair, red sunglasses in it | 3fe2120f-3491-44c6-b6b0-6100e4ce53e5 |
 | amalia.jpg | Amalia | | 9d68273a-6b19-4de2-b765-a45fe96c4dcf |
 | tomas.jpg | Father Tomas | | 93f02ada-7798-40f1-8131-3738582b7a22 |

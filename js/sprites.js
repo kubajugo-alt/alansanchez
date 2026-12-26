@@ -3084,14 +3084,14 @@ window.SPRITES = {
   "rigid": true
  },
  "pair_vasco_ladder": {
-  "w": 395,
-  "hh": 582,
+  "w": 437,
+  "hh": 621,
   "h": 720,
-  "ax": 101.5,
-  "fy": 578.5,
+  "ax": 100.5,
+  "fy": 577.5,
   "top": 3.1,
-  "px": 305.5,
-  "pfy": 576.5,
+  "px": 324.5,
+  "pfy": 571.5,
   "rigid": true
  },
  "pair_vasco_shirt": {

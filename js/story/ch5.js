@@ -83,7 +83,9 @@
   // for the hand: each correct strike lets him gain a stage, dawdling or a wrong strike too, and if he
   // reaches the platform before the fourth note, the water has Alan. Six marks of water, as before.
   const ORDER = ['sanches', 'coutinho', 'bastos', 'ferreira'];
-  const MARKS = { ferreira: [604, 232], coutinho: [692, 226], sanches: [604, 316], bastos: [706, 322] };
+  // the four founders' letters on the bronze: their middles, and where each one's glow (art/layers/mark_<id>.webp, four times the size) lies
+  const MARKS = { ferreira: [608, 217], coutinho: [699, 217], sanches: [600, 273], bastos: [703, 270] };
+  const LETTERS = { ferreira: [595, 198.5], coutinho: [682.75, 196.75], sanches: [585.25, 251], bastos: [685, 247] };
   const PLATFORM = [690, 420], CAUSEWAY_END = [600, 428]; // on the platform's front band; the walkway's top, where it meets it
   ROOMS.cistern = {
     quiet: true, // the sound between rooms (engine/rooms.js passSound)
@@ -107,7 +109,9 @@
     entries: { default: [140, 640, 'e'], convent: [140, 640, 'e'] },
     layers: [
       { img: 'cistern_plate', x: 0, y: 0, full: true },
-      { img: 'cistern_bell', x: 524, y: 0, k: 0.5, pivot: [652, 0], swing: t => 0.4 * Math.sin(t * 0.6) + S.bellShudder(t) },
+      { img: 'cistern_bell', x: 524, y: 0, k: 0.25, pivot: [652, 0], swing: t => 0.4 * Math.sin(t * 0.6) + S.bellShudder(t), over: (g, t) => S.drawMarks(g, t) },
+      // (only to have the letters' glows loaded with the room: S.drawMarks lays them on the bell, so they swing with it)
+      ...Object.keys(LETTERS).map(id => ({ img: 'mark_' + id, x: 0, y: 0, when: () => false })),
     ],
     animBack(g, t) {
       S.filmLoad(); S.seaLoad('flood');
@@ -126,7 +130,7 @@
       if (F().sinkAt) FX.drips(g, t, [[F().sinkAt[0], F().sinkAt[1], F().sinkAt[1] - 1, 1.2]], '170,255,210', dropRing());
       if (S.seaFrame && S.film('arm')) S.drawFlood(g, t);
       S.drawPuddle(g, t);
-      S.drawMarks(g, t); S.drawMarkLabels(g);
+      S.drawTideMarks(g, t);
       S.drawBellHit(g, t);
       if (F().ringing) for (let i = 0; i < 3; i++) { // the fourth note drawn back in: rings close on the bell, brighter as they reach it
         const r = 480 - ((t * 220) + i * 160) % 480;
@@ -256,7 +260,7 @@
     g.translate(L.x, L.y + (L.sink || 0) * 40); g.rotate(L.rot); g.drawImage(LAMP, -w / 2, -h / 2, w, h); g.restore();
     if (!L.out) FX.glow(g, L.x, L.y, 60, '255,195,120', 0.45);
   };
-  S.drawMarks = function (g, t) {
+  S.drawTideMarks = function (g, t) {
     // six painted marks on the pillar; the ones under water glow
     // chiselled tide marks wrapping round the pillar, numbered in Roman; the
     // ones under water glow
@@ -278,26 +282,33 @@
       g.fillStyle = on ? 'rgba(200,255,225,0.95)' : 'rgba(18,12,6,0.8)'; g.fillText(NUM[k - 1], 1023, y + 4);
     }
     g.textAlign = 'left';
-    if (!F().bell_lit || F().won) return;
-    // the four foundry marks in the carved waves, catching the lantern light; with the lantern drowned, they glow by themselves, sea-green
-    const own = ownLight();
-    for (const id of Object.keys(MARKS)) {
-      const [x, y] = MARKS[id], done = (F().struck || []).includes(id);
-      const a = 0.32 + 0.1 * Math.sin(t * 3 + x);
-      if (done) { FX.glow(g, x, y, 34, '140,255,200', a); continue; }
-      if (own < 1) FX.glow(g, x, y, 34, '255,210,130', a * (1 - own));
-      if (own > 0) FX.glow(g, x, y, 40, '120,235,255', (a + 0.14) * own);
-    }
   };
-  // their names, on the bronze: behind whoever stands in front of the bell
-  S.drawMarkLabels = function (g) {
-    if (!F().bell_lit || F().won || document.querySelector('#marks.on')) return; // (H shows the same names)
-    g.font = "700 12px 'Cinzel', serif"; g.textAlign = 'center';
-    for (const id of Object.keys(MARKS)) {
-      const [x0, y] = MARKS[id], x = x0 + (id === 'ferreira' ? 13 : 0), done = (F().struck || []).includes(id); // (the longest name, on the bronze and not off its edge)
-      g.fillStyle = done ? 'rgba(200,255,225,0.95)' : ownLight() > 0.5 ? 'rgba(205,245,255,0.95)' : 'rgba(255,235,190,0.92)'; g.fillText(id.toUpperCase(), x, y + 4);
-    }
-    g.textAlign = 'left';
+  // the founders' four letters: nothing on the bronze until Inês brings the lantern near, then each comes up in the light, one
+  // after the other, amber; with the lantern drowned they shine by themselves, sea-blue; one that has been struck stays green.
+  // (Drawn with the bell, so they swing with it.) The glows are painted; a colour of their own is laid on once and kept.
+  const TINT = { own: '120,225,255', done: '120,255,180' }, tinted = {};
+  const letter = (id, tint) => {
+    const im = window.Engine.IMG['lay:mark_' + id]; if (!im || !tint) return im;
+    const k = id + tint; if (tinted[k] && tinted[k].of === im) return tinted[k];
+    const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.of = im;
+    const m = c.getContext('2d'); m.drawImage(im, 0, 0); m.globalCompositeOperation = 'source-atop'; m.fillStyle = `rgba(${TINT[tint]},0.8)`; m.fillRect(0, 0, c.width, c.height);
+    return tinted[k] = c;
+  };
+  let litAt = null;
+  S.drawMarks = function (g, t) {
+    if (!F().bell_lit || F().won) { litAt = null; return; }
+    if (litAt === null) litAt = t;
+    const own = ownLight();
+    Object.keys(MARKS).forEach((id, i) => {
+      const [x, y] = MARKS[id], [lx, ly] = LETTERS[id], done = (F().struck || []).includes(id), up = window.FAST ? 1 : Math.min(1, Math.max(0, (t - litAt - i * 0.45) / 1.1));
+      const lay = (tint, a) => {
+        const im = letter(id, tint); if (!im || a <= 0) return;
+        FX.glow(g, x, y, 40, tint ? TINT[tint] : '255,190,100', 0.3 * a);
+        g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = Math.min(1, a); g.drawImage(im, lx, ly, im.width / 4, im.height / 4); g.restore();
+      };
+      const a = up * (0.88 + 0.12 * Math.sin(t * 2.6 + x)); // (breathing, each in its own time)
+      if (done) lay('done', a); else { lay(null, a * (1 - own)); lay('own', a * own); }
+    });
   };
   // the black water closing over Lacerda: a churning pool at his feet, foam, bubbles
   let vortex = null;

@@ -67,3 +67,4 @@ Then go through the 51 findings of the last register (`2026-12-23b_drowned-bell/
 | 42 | 171, 172 | Six lines after the slaps, the picture cutting between Alan and Zé; new bunk painting | Cuts fall on the right speaker; nothing of it in Discreet |
 | 43 | 173–176 | Teixeira's visit upstairs: twelve paintings with 20 new lines, ending on "Don't you dare!" between "Wrists" and the lost key; two key lines re-recorded | Each line over its own picture; the key found in the hat; nothing of it in Discreet |
 | 44 | 178 | Teixeira's visit upstairs: new takes for twelve of the 20 lines | Voice, caption and mouth agree on each line; no line louder than its neighbours |
+| 45 | 179 | 47 cut-scene paintings and 18 rooms repainted; plain bell with four glowing letters; new pit pair; tied Inês angry and afraid | Paintings match the characters' faces; doors and signs sit exactly in the smoothed rooms; each letter can be struck by itself; mouths of the pit pair and Inês |

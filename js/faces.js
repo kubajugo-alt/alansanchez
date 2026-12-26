@@ -2201,20 +2201,29 @@ window.FACES = {
  },
  "pair_vasco_ladder": {
   "box": [
-   116,
-   46,
-   57,
-   56
+   118,
+   48,
+   63,
+   72
   ],
   "mouths": [
    "A",
    "B",
    "C",
+   "C_40",
+   "C_70",
    "D",
+   "D_40",
+   "D_70",
    "E",
-   "F"
+   "E_40",
+   "E_70",
+   "F",
+   "F_40",
+   "F_70"
   ],
   "eyes": [
+   "half",
    "closed"
   ],
   "ok": true
@@ -2958,10 +2967,10 @@ window.FACES = {
  },
  "pair_vasco_ladder__vasco": {
   "box": [
-   184,
-   62,
-   57,
-   75
+   267,
+   70,
+   46,
+   68
   ],
   "mouths": [
    "A",
@@ -4628,10 +4637,10 @@ window.FACES = {
  },
  "ines_tied": {
   "box": [
-   67,
-   52,
    60,
-   69
+   47,
+   59,
+   71
   ],
   "mouths": [
    "A",

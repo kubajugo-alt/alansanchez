@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs `cb70c3ac` (Netlify `6b2f0294893a1d92171b89d3`, entry 177; before that entry 165;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-178; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-179; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2718,6 +2718,15 @@ times in 9 s, a steady noise under the narrator. Now `"scoop":17` (the hands bre
    `alan_hard_4` (slow, low, savouring; one extra "Oh yes" cut out at the pauses) and `phone_hard_9` (low, calm, relieved, a little tense).
    - **Where:** `audio/voice/`, `lipsync/`, `js/lipsync.js`, and the directions in `js/lines.js`. The words are the same; the captions' punctuation follows the delivery in four lines.
    - **Checked:** each new take transcribed (right words), validator 0 errors, units 72/72 for both games, smokes `visitcop` and `visitcop2` pass. In the tree, not deployed.
+
+179. **The repainted pictures, the plain bell with its letters, the pit pair, tied Inês (2026-12-26).** The user went through a before/after board of 80
+     pictures and accepted all but twelve; those twelve were painted again and wait for the user's choice (not in the tree). In: 47 full-screen paintings
+     (`art/stills`), 18 rooms added in December smoothed of their grain (`art/bg`, `art/bg2x`; the user asked for it) with the door and sign layers cut again from them.
+     The cistern bell is plain, without its tongue (`cistern_bell`), and the founders' marks are four glowing letters, F C S B (`mark_*`, `MARKS`, `LETTERS`,
+     `S.drawMarks` in `js/story/ch5.js`): they come up one after another in the lamp's light, turn blue-green when the lamp drowns and green when struck, and swing
+     with the bell; the family names under them are gone. Alan and Vasco sit in the pit as mates, a coffee each (`pair_vasco_ladder`), and Inês at the pillar is
+     angry and afraid (`ines_tied`); faces cut again, breath boxes set by hand (`js/breath.js`). Checked: validate, units 72/72, smokes thursday, bastos, finale,
+     finalerace, outcarmonight, the three passages; looked at in the game: the bell in all its states, the pit, Inês, twelve of the rooms. Full playthrough still to run.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
