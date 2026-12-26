@@ -497,7 +497,67 @@ Lines marked † are not referenced by name in the story code: some are built fr
 - **Alan** (alan_rom_1): [nervous, talking fast] I should mention I bruise easily, and I talk when I'm nervous, and right now I am extremely—
 - **Zé** (ze_rom_2): [quiet, commanding] Stop talking, Sanches.
 - **Narrator** (narr_rom_1): For thirty-seven years, Alan Sanches had talked his way out of everything. Zé Coutinho did not leave him the room. For once in his life, Alan did not want it.
-- **Narrator** (narr_rom_2): The bunk complained, and the boat rocked, and nobody was counting. It was over almost as fast as it began.
+- **Zé** (ze_night_1): [husky, slow, very close] You saved my life, bookseller. [beat] I'll be thanking you all night. [beat] But first, a boat needs discipline.
+- **Alan** (alan_night_1): [breathless, husky whisper, nervous] What sort of discipline, Captain?
+- **Zé** (ze_night_2): [low, husky, slow command] Hands on the wall. [beat] Arse out. [beat] And wait for your lashes.
+- **Alan** (alan_night_2): [frightened, breath catching] Lashes? [beat] [small voice] How many?
+- **Zé** (ze_night_3): [murmuring into his ear, husky] You've plenty of sins to pay for, bookseller.
+- **Alan** (alan_night_3): [breathless whisper, frightened and wanting it] Then make me pay, Captain.
+- **Zé** (ze_night_4): Hands up. Flat on the wall.
+- **Alan** (alan_night_4): [whispering] ...Yes, Captain.
+- **Zé** (ze_night_5): [quiet, dry] You're shaking.
+- **Alan** (alan_night_5): [through his teeth] It's the boat.
+- **Zé** (ze_night_6): [murmuring, amused, very close] The boat isn't moving.
+- **Zé** (ze_night_7): [husky, slow, enjoying it] One more thing. [beat] Those wet boxers. [beat] Off. [beat] Slowly.
+- **Alan** (alan_night_6): [shy, shaky whisper] I've nothing else on, Captain.
+- **Zé** (ze_night_8): [deep appreciative growl, slow] Much better. [beat] Now that is a fine arse. Daddy Zé is going to have fun tonight.
+- **Zé** (ze_night_9): [low, husky, slow] See this hand? In a minute you'll have it on your arse, in red. [beat] Both cheeks.
+- **Alan** (alan_night_7): [breathless whisper, trembling] Not too hard, Captain. [beat] [quieter, daring] Not too soft.
+- **Alan** (alan_night_8): [trying to sound brave, voice unsteady, a hint of cheek] Go on, then. [beat] Captain.
+- **Alan** (alan_night_9): [yelps] Ow!
+- **Zé** (ze_night_10): [deadpan] That's for waking me up.
+- **Narrator** (narr_night_1): Thirty years of hauling nets had gone into that hand. Even the hand felt it.
+- **Alan** (alan_night_10): [pleading, trembling, desperate] Mercy, Captain. Please. I'm begging you.
+- **Zé** (ze_night_11): [cheerful] Not on my boat. And this one's for breaking into it.
+- **Alan** (alan_night_11): [a long groan, then very polite] Thank you, Captain.
+- **Zé** (ze_night_12): And one for untying my mooring line.
+- **Alan** (alan_night_12): [yelps in pain, then pleading fast, out of breath] Ow! Please! I'll tie it back! I swear!
+- **Alan** (alan_night_13): [breath shaking, hopeful and frightened] Is that... all of them?
+- **Zé** (ze_night_13): [stern] You want more? My boat. I decide. [beat] And it's Captain to you.
+- **Alan** (alan_night_14): [meek, very obedient] Yes, Captain. Sorry, Captain. [beat] [quiet, cheeky] Please, Captain.
+- **Zé** (ze_night_14): [husky, tender and dangerous] Don't look so sad. [beat] I've only just started with you.
+- **Alan** (alan_night_15): [whispering, vulnerable, pleading] Be gentle with me, Captain. Please.
+- **Zé** (ze_night_15): [lifting him] Up you come. Anchors aweigh.
+- **Alan** (alan_night_16): [no air left] Where are we going?
+- **Zé** (ze_night_16): Over there. The bunk.
+- **Alan** (alan_night_17): [resigned] That's three steps. I can walk.
+- **Zé** (ze_night_17): Cargo doesn't walk.
+- **Zé** (ze_night_18): [low, close] Now. [beat] Time you met my sea monster.
+- **Alan** (alan_night_18): [alarmed whisper] Your what?
+- **Zé** (ze_night_19): [low, slow, calm, certain] You'll see.
+- **Zé** (ze_night_20): [murmuring, slow, hungry] Trust me. [beat] This is going to hurt more than my hand.
+- **Alan** (alan_night_19): [nervous whisper, begging] Then go slowly, Captain. Please.
+- **Zé** (ze_night_21): [very proud] Go on, then. Pull the captain's trousers down.
+- **Alan** (alan_night_20): [swallows, obedient] Aye aye, Captain. [beat] [shocked, breathless whisper] Oh, my God.
+- **Zé** (ze_night_22): [looking down his nose] Like what you see?
+- **Alan** (alan_night_21): [awed whisper] It's magnificent. [beat] [panic rising] It's terrifying.
+- **Zé** (ze_night_23): [enormously proud] That is the Sea Monster.
+- **Alan** (alan_night_22): [small frightened voice, awed] Captain, please. [beat] I'll need a wheelchair after this.
+- **Zé** (ze_night_24): [low, husky command] We'll see. Turn round. [beat] Hands and knees, bookseller.
+- **Alan** (alan_night_23): [nervous, giving in, breathless] All right. Yes. [beat] Just... spare me a little, Captain.
+- **Zé** (ze_night_25): [whispering into his ear, slow, hungry] The sea monster has no mercy.
+- **Alan** (alan_night_24): [breath catching, a frightened whisper with a hint of a smile] Good.
+- **Zé** (ze_night_26): [husky, breathing hard] Then hold on to something, bookseller. It's going to get rough.
+- **Alan** (alan_night_25): [husky, breathless, eager] Holding on, Captain.
+- **Zé** (ze_night_27): [low, warm, pleased with himself] Easy now, bookseller.
+- **Alan** (alan_night_26): [strained groan through his teeth, breathing hard] Slowly, Captain. [beat] Slowly.
+- **Zé** (ze_night_28): [deep, satisfied groan, enjoying himself] That's it. Hold the line.
+- **Alan** (alan_night_27): [shaky breath, a low groan that melts into a sigh] Oh, that's better.
+- **Zé** (ze_night_29): [low contented rumble, teasing] Still want mercy?
+- **Alan** (alan_night_28): [breathless, pleading, melting] No. [beat] Don't stop, Captain.
+- **Narrator** (narr_night_2): [dry] The Maria Fé rocked at her moorings. There was no wind. [beat] The whole quay pretended not to notice.
+- **Alan** (alan_night_29): [exhausted, blissful] I can't feel my legs.
+- **Zé** (ze_night_30): [gruff, very content] I've no wheelchair. [beat] I've got a fish cart.
 - **Alan** (alan_rom_2): [sleepy, smiling] So. That happened.
 - **Zé** (ze_rom_3): [gruff, matter-of-fact] It did. Button your shirt, bookseller. You've still got a bell to ring.
 - **Alan** (alan_rom_3): [softly, happy] Yes, Captain.

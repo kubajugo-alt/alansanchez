@@ -62,6 +62,7 @@ sprites marked `cut` (straight cuts, no dissolve); interactive close-up pages (`
 | 24c | `js/story/dressing.js` | `S.dressing(side)`: Alan dressing the morning after, from the bath's runs (handoff 132). |
 | 24d | `js/story/zeruns.js` | Zé's two runs of frames, off and on: `S.ZE_RUNS` (generated; played by `S.zeRun` in ch4.js; handoff 132). |
 | 24e | `js/story/embrace.js` | The embrace in Zé's cabin, both men in every frame: adds `S.ZE_RUNS.em` (generated; played by `S.zeRun` in ch4.js; handoff 137). |
+| 24e2 | `js/story/zenight.js` | The night on the Maria Fé, 33 paintings with their lines, sounds and camera moves: `S.zeNight()` (played by `S.romance` in ch4.js, over the kiss), `S.ZE_NIGHT` (their names), and the boat rocking (the painting bent on the GPU; it stays still without WebGL or with calm motion). Handoff 180. |
 | 24f | `js/story/duarteruns.js` | Duarte upstairs, both men in every frame: `S.DUARTE_RUNS` (generated; played by `S.duarteRun` in visits.js; handoff 139). |
 | 24g | `js/story/copruns.js` | Teixeira upstairs, both men in every frame: `S.COP_RUNS` (generated; played by `S.copRun` in visits.js; handoff 162). |
 | 24h | `js/story/copmoves.js` | Small life in the held pictures of his second half: `S.copLife`, `S.copMark` (belt, cover, hop, spin), the handcuffs overlay. |

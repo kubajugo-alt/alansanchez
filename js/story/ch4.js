@@ -436,7 +436,7 @@
     if (!E.want || window.FAST) return;
     artT = performance.now();
     const runs = [].concat(...Object.keys(R).filter(k => ROMANCE.test(k)).map(k => R[k]), ...Object.keys(Q).filter(k => k.split('>').every(x => ROMANCE.test(x))).map(k => Q[k]));
-    const keys = Object.keys(window.SPRITES).filter(k => ROMANCE.test(k)).concat(runs).map(k => 'spr:' + k).concat(...['still_ze_kiss', 'still_ze_clothes', 'still_ze_cut_lantern', 'still_ze_cut_table', 'still_ze_cut_rings', 'still_ze_cut_women', 'still_ze_cut_gulls', 'still_ze_big', 'still_ze_proud', 'still_ze_mean', 'still_ze_look', 'still_ze_yes', 'still_ze_hold', 'still_ze_bunk', 'cais'].map(E.stillKeys));
+    const keys = Object.keys(window.SPRITES).filter(k => ROMANCE.test(k)).concat(runs).map(k => 'spr:' + k).concat(...S.ZE_NIGHT.slice(0, 5).concat('cais').map(E.stillKeys));
     for (const k of keys.reverse()) if (E.IMG[k]) E.touchImg(k); else E.want(k, true);
   };
 
@@ -749,42 +749,11 @@
         const run = S.zeRun(ze, 'em'); await T(75); p.visible = false; await run; // (Alan goes once he is in the frames)
         ze.pose = S.ZE_RUNS.em[S.ZE_RUNS.em.length - 1]; await T(1500);
       }
-      await G.showStill('still_ze_kiss', () => G.say('narr_rom_1', { offscreen: true }), { zoom: [1.02, 1.16], pan: [[0.5, 0.5], [0.46, 0.38]], keep: true });
-      F().quay_heard = true; // (and so does everybody on the quay: their lines afterwards)
-      // their clothes on the cabin floor, and what we hear meanwhile: Zé's thanks for saving his life. Hard slaps, each its own sound
-      await G.showStill('still_ze_clothes', async () => {
-        const off = async (...ids) => { for (const id of ids) await G.say(id, { offscreen: true }); };
-        // each slap cuts to another painting, on the slap itself: what it did to everything else
-        const slap = (snd, cut, pan, after, ms, vol) => { G.stillTo('still_ze_cut_' + cut, { cross: true, rate: 1000, dur: 16, zoom: [1.12, 1.03], pan: [pan, [0.5, 0.5]] }); sfx(snd, 1, 1); T(ms).then(() => sfx(after, vol, 1)); return T(110); }; // (then the sound of what we see)
-        await T(900);
-        await off('ze_slap_1', 'alan_slap_1', 'ze_slap_2', 'alan_slap_2', 'ze_slap_3'); await T(350);
-        await off('alan_slap_3', 'ze_slap_4', 'ze_slap_daddy'); await T(400);
-        await slap('cabin_smack_a', 'lantern', [0.56, 0.48], 'cabin_cut_lantern', 180, 0.6); await off('alan_slap_4', 'ze_slap_5'); await T(150);
-        await slap('cabin_smack_b', 'table', [0.45, 0.45], 'cabin_cut_tins', 380, 0.6); await off('alan_slap_5', 'ze_slap_6'); await T(200);
-        await slap('cabin_smack_c', 'rings', [0.62, 0.45], 'cabin_cut_boat', 160, 0.8); sfx('v_alan_ow', 0.8, 1); await T(1300);
-        await slap('cabin_smack_d', 'women', [0.42, 0.42], 'cabin_cut_women', 900, 0.9); sfx('v_alan_ouch', 0.8, 1); await T(4300);
-        await off('alan_slap_6', 'ze_slap_7'); await T(700);
-        await off('alan_slap_7'); await T(650);
-        await slap('cabin_smack_e', 'gulls', [0.4, 0.42], 'cabin_cut_gulls', 140, 0.75); sfx('v_alan_howl', 0.85, 1); await T(3000);
-        await off('alan_slap_sir'); await T(900);
-        // and then Alan turns round and looks: a picture for every line, all from the same side of the cabin (Alan left, Zé right)
-        const shot = (name, z0, z1, a, b, dur = 9) => G.stillTo('still_ze_' + name, { cross: true, rate: 1000, dur, zoom: [z0, z1], pan: [a, b] });
-        const said = async (id, wait) => { await T(250); await off(id); await T(wait); };
-        shot('big', 1, 1.07, [0.48, 0.45], [0.48, 0.4]); await said('alan_big_1', 150);
-        shot('proud', 1, 1.05, [0.5, 0.45], [0.5, 0.4]); await said('ze_big_1', 250);
-        shot('mean', 1, 1.04, [0.45, 0.5], [0.42, 0.48]); await said('alan_big_2', 150);
-        shot('look', 1, 1.06, [0.5, 0.45], [0.45, 0.45], 12); await said('ze_big_2', 250);
-        shot('yes', 1, 1.05, [0.4, 0.4], [0.35, 0.35]); await said('alan_big_3', 250);
-        // "Good man" on his face, and the hand finds the rope on "hold on"
-        shot('proud', 1.06, 1.1, [0.5, 0.4], [0.5, 0.38]); await T(200);
-        { const line = off('ze_big_3'); await Promise.race([T(1650), line]); shot('hold', 1.02, 1.12, [0.45, 0.5], [0.42, 0.5]); await line; } await T(1100);
-      }, { cross: true, dur: 52, zoom: [1.0, 1.16], pan: [[0.5, 0.5], [0.5, 0.58]], keep: true });
-      // afterwards, in the bunk: Alan finished, Zé with a cigarette and very pleased with himself
-      await G.fade(true); await T(600);
-      await G.showStill('still_ze_bunk', async () => {
-        await G.fade(false); sfx('v_alan_groan', 0.45); await T(1600);
-        await G.say('narr_rom_2', { offscreen: true });
-      }, { zoom: [1.0, 1.1], pan: [[0.55, 0.52], [0.43, 0.42]], keep: true });
+      await G.showStill('still_ze_kiss', async () => {
+        await G.say('narr_rom_1', { offscreen: true });
+        F().quay_heard = true; // (and so does everybody on the quay: their lines afterwards)
+        await S.zeNight(); // the paintings, to the bunk (js/story/zenight.js)
+      }, { zoom: [1.0, 1.1], pan: [[0.5, 0.5], [0.5, 0.4]], keep: true });
       await G.fade(true); G.endStill();
       } else { await G.fade(true); if (ze) ze.visible = false; await T(900); }
       if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(S.ZE_RUNS.dr.map(k => 'spr:' + k));

@@ -8,7 +8,7 @@ line clean-up and new lines on branch `claude/modest-cray-12ezwn` (entries 49-53
 live site, https://alan-sanchez-drowned-bell.netlify.app, runs `cb70c3ac` (Netlify `6b2f0294893a1d92171b89d3`, entry 177; before that entry 165;
 PRs kubajugo-alt/alansanchez#23, #25, #27 and #28): everything, both sessions' work. Below: what the game
 is now, what is open, the rules, and where the tools are. The numbered session log underneath has the detail of every
-change (entries 1-179; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
+change (entries 1-180; entry 85: Game II started in `sequel/`, see `sequel/docs/HANDOFF.md`; entry 86: the two games share one engine); the sections after it are an archive of the 20 October handoff, kept for history: don't act on
 them without checking the code and the user.
 
 ### What is in the game now
@@ -2727,6 +2727,15 @@ times in 9 s, a steady noise under the narrator. Now `"scoop":17` (the hands bre
      with the bell; the family names under them are gone. Alan and Vasco sit in the pit as mates, a coffee each (`pair_vasco_ladder`), and Inês at the pillar is
      angry and afraid (`ines_tied`); faces cut again, breath boxes set by hand (`js/breath.js`). Checked: validate, units 72/72, smokes thursday, bastos, finale,
      finalerace, outcarmonight, the three passages; looked at in the game: the bell in all its states, the pit, Inês, twelve of the rooms. Full playthrough still to run.
+
+180. **Zé's scene, the user's own story (2026-12-26).** Between the embrace and getting dressed the scene is new: 34 paintings (`art/stills/still_ze_*.jpg`) in the order
+     the user set on the board, with 61 lines written from the user's notes and passed as a film ("Build it into the game"). Zé keeps to the left and Alan to the right
+     (six paintings mirrored for it). Alan scared and a little cheeky, few jokes; the slaps heard, never seen; the Sea Monster has no other name.
+   - **Where:** `js/story/zenight.js` (new: `S.zeNight`, a table of painting, camera, lines and sounds), called by `S.romance` in `js/story/ch4.js` inside the kiss's `showStill`.
+     Each painting is a clean cut; the slaps `cabin_smack_a` and `_b` fall on the cut itself. The boat (`still_ze_boat`) is bent on the GPU through the still's `over` hook: it turns
+     about its waterline, harder and harder, with rings on the water; no shared engine file changed. The next four paintings are fetched as it goes.
+   - **Gone:** the clothes painting, the five cutaways, the six pictures after them and the old bunk, `ze_slap_*`, `alan_slap_*`, `ze_big_*`, `alan_big_*`, `narr_rom_2`, and eight sounds only they used.
+   - **Checked:** each take transcribed (right words); recorded from the running game: 85 lines in order, each over its own painting, no page errors; validator 0 errors, units 72/72 for both games. Deployed with logs 178 and 179 (entry 181).
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 
