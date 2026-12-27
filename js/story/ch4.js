@@ -770,8 +770,8 @@
       if (window.Engine.ensure && !window.FAST) await window.Engine.ensure(S.ZE_RUNS.dr.map(k => 'spr:' + k));
       // apart again, putting themselves back together: Alan as after the bath (js/story/dressing.js), Zé a little behind him
       const D = S.dressing('w');
-      p.visible = true; p.x = home + 60; p.dir = 'w'; p.pairWho = p.pairNpc = p.pairKey = null; if (!S.discreet()) await D.soreLoad(); await D.stand();
-      if (ze) { ze.visible = true; ze.pose = 'ze_dr00'; ze.x = home - 230; S.zeHeap = null; }  // (across the clothes on the floor from him, his sweater in his hand again)
+      p.visible = true; if (ze && !S.discreet()) { p.x = 735; p.y = 668; } else p.x = home + 60; p.dir = 'w'; p.pairWho = p.pairNpc = p.pairKey = null; if (!S.discreet()) await D.soreLoad(); await D.stand();
+      if (ze) { ze.visible = true; ze.pose = 'ze_dr00'; ze.x = p.x - 230; S.zeHeap = null; }  // (across the clothes on the floor from him, his sweater in his hand again; in the open floor where they stood before, not up against the bunk: user, 26 Dec)
       await T(500); await G.fade(false);
       if (!S.discreet()) { // the slaps, felt: the first thing. His hand goes to it, and stays
         if (ze) ze.dir = 'e'; sfx('cloth_shirt', 0.2); await D.sore(); await say('alan_boat_35');

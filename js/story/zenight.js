@@ -55,14 +55,18 @@
     [null, 2663, 'ze_boat_30', 'alan_boat_24'],
     [['scene_ze_48', 1.0], 4470, 'ze_boat_31', 'alan_boat_25'],
     [['scene_ze_49', 1.0], 2200, 'alan_boat_26'],
-    [['scene_ze_50', 1.0], 8272, 400, 'alan_boat_27', 'ze_boat_32', 200],
+    [null, 8272, 400, 'alan_boat_27', 'ze_boat_32', 200],
     [['scene_ze_51', 1.0], 3164, 'alan_boat_28'],
     [['scene_ze_52', 1.0], 8588, 400, 'alan_boat_29', 'ze_boat_33', 200],
-    [['scene_ze_53', 1.0], 2200, 'alan_boat_30'],
-    [['scene_ze_54', 1.0], 2742, 'alan_boat_31'],
+    [null, 2200, 'alan_boat_30'],
+    [null, 2742, 'alan_boat_31'],
     [['scene_ze_55', 1.0], 19352, 'narr_boat_3', 200, 'ze_boat_34', 100, 'alan_boat_32', 'alan_boat_33', 300],
     [['scene_ze_56', 1.0], 3605, 'alan_boat_34', 'ze_boat_35'],
   ];
+  // the bunk's rhythm, under the lines and across the paintings: [from painting, to painting, its file, volume]. It used to
+  // be part of each painting's own sound, so it broke off at every change, just as somebody spoke (user, 27 Dec). From outside it is
+  // the hull knocking on the quay, and it ends with the line named last: Zé's long groan over the boat
+  const BUNK = [[37, 42, 'scene_ze_beat_slow', 1], [49, 53, 'scene_ze_beat', 1], [54, 55, 'scene_ze_knock', 1, 'ze_boat_34']];
   const CUFFS = [
     [['scene_cop_01', 1.01], 5851, 'narr_cuffs_1'],
     [['scene_cop_02', 1.0], 2485, 'alan_cuffs_1'],
@@ -144,7 +148,8 @@
   // ---------------------------------------------------------------- the paintings, one after another
   // The next one comes on as the last word (or sound) of this one ends, and its own line starts with it. The first is already up.
   const cam = i => ({ zoom: i % 2 ? [1.06, 1.01] : [1.01, 1.06], pan: [[0.5, 0.5], [0.5, 0.45]] });
-  async function play(names, list) {
+  async function play(names, list, under) {
+    let beat = null;
     const { G, sfx } = S, E = window.Engine, T = ms => G.wait(window.FAST ? 20 : ms);
     for (let i = 0; i < list.length; i++) {
       const [own, least, ...what] = list[i], name = names[i];
@@ -155,18 +160,21 @@
       }
       if (i) G.stillTo(name, Object.assign({ cross: true, rate: SLOW.includes(name) ? 2.5 : 1000, dur: least / 1000 + 2 }, cam(i)));
       if (name === ROCKS) E.still.over = rock;
+      const now = (under || []).find(u => i + 1 >= u[0] && i + 1 <= u[1]);
+      if (beat && beat.of !== now) { if (beat.h) beat.h.stop(0.35); beat = null; }
+      if (now && !beat) beat = { of: now, h: sfx(now[2], now[3], 1) };
       const t0 = performance.now(), heard = own && sfx(own[0], own[1], 1);
       for (const w of what) {
         if (typeof w === 'number') await T(w);
         else if (Array.isArray(w)) { sfx(w[0], w[1]); await T(450); }
-        else await G.say(w, { offscreen: true });
+        else { if (beat && beat.of[4] === w && beat.h) { beat.h.stop(0.7); beat.h = null; } await G.say(w, { offscreen: true }); }
       }
       if (!window.FAST) await T(Math.max(0, least - (performance.now() - t0)));
       if (heard && heard.stop) heard.stop(0.2);
       if (name === ROCKS) setTimeout(rockEnd, 1500); // (once the next painting covers it)
     }
   }
-  S.zeNight = () => play(S.ZE_NIGHT, BOAT);
+  S.zeNight = () => play(S.ZE_NIGHT, BOAT, BUNK);
   S.copNight = () => play(S.COP_NIGHT, CUFFS);
   S.nightCam = cam;
 })();

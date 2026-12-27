@@ -40,6 +40,17 @@
   // ---------------------------------------------------------------- art the engine preloads
   // the room paintings with a 2x upscale (art/bg2x/: engine.js uses them on screens drawn above 1280 px)
   window.BG2X = ['antiques', 'bastos', 'bastos_out', 'bastos_stair_b', 'bastos_landing', 'bastos_landing_open', 'ferreira_out', 'bedroom', 'bedroom_after_cop', 'bedroom_after_guitar', 'boat', 'cabin', 'cais', 'cistern', 'cold_open', 'convent', 'convent_night', 'ferreira', 'ferreira_drawer', 'ferreira_drawer_empty', 'lavadouro', 'lavadouro_tall_smalltowel', 'lavadouro_tall_notowel', 'map', 'police', 'se_cloister', 'se_cloister_morning', 'se_museum', 'se_store', 'se_tower', 'shop', 'shop_drawer', 'shop_drawer_nomag', 'shop_night', 'shop_nomag', 'street', 'street_night', 'tavern', 'tavern_night', 'tavern_noguitar', 'antiques_out', 'carmo_out', 'carmo_out_night', 'lavadouro_out', 'lavadouro_out_dusk', 'pass_gallery', 'pass_gate', 'pass_stair', 'police_out', 'se_out', 'se_out_late', 'se_out_morning', 'map_night'];
+  // each chapter's art, fetched ahead of it (engine.js chapterAhead; S.chapter in core.js waits for it under the card):
+  // the rooms it opens, with everyone in them, and by name what its scenes draw on besides. A sprite named nowhere here is
+  // fetched when it is wanted; scripts/tests/chapters.mjs lists those.
+  window.CHAPTER_ART = {
+    1: { rooms: ['shop', 'street', 'map', 'police', 'police_out', 'cold_open'], art: /^(still:still_(intro|bookshop|madragoa|maria|newspaper|1755|1955|city|drawer|shop_after|phone|cigar|tr1)|close:|spr:(alan_(?!bt_|bn_|sore|lu_vasco|undress|dress|boat|wet)|ines|rui|npc_phone|npc_bench|pessoa|maria|pair_(?!ck_|dr\d|vasco|duarte|guitar|lacerda|wring|cop_(shelf|belt|buttons|cuffs|jacket|neck|trousers|tshirt))))/ },
+    2: { rooms: ['tavern', 'lavadouro', 'lavadouro_out', 'ferreira', 'ferreira_out', 'bedroom'], art: /^(still:still_(amalia|tavern|fado|shelf|cop_|tr2)|spr:(amalia|celeste|npc_(lino|cards|guitar|couple|washer|laundry)|lino|cop_|pair_(ck_|cop_)|alan_(bt_|bn_|sore|undress|dress)))/ },
+    3: { rooms: ['antiques', 'antiques_out', 'bastos', 'bastos_out', 'bastos_stair', 'bastos_landing', 'convent', 'se_out', 'se_museum', 'se_cloister', 'se_store', 'se_tower', 'pass_stair', 'pass_gallery', 'pass_gate'],
+      art: /^(still:(still_(flauta|guitar|abilio|se_|store|tr3)|.*duarte)|spr:(vasco|abilio|lacerda|tomas(?!_night)|ofelia|bastos|npc_(nun|guard|volunteer)|guitar_|duarte|pair_(dr\d|vasco|duarte|guitar|lacerda)|alan_lu_vasco))/ },
+    4: { rooms: ['cais', 'boat', 'cabin'], art: /^(still:still_(ze_|quay|tr4)|spr:(ze|npc_(mender|fish)|pair_wring|alan_(boat|wet)))/ },
+    5: { rooms: ['carmo_out', 'convent_night', 'cistern'], art: /^(still:still_tr5|spr:(tomas_night|lacerda|amalia))/ },
+  };
   window.STILLS = ['still_intro', 'still_bookshop', 'still_madragoa', 'still_maria_sleep', 'still_maria_tile', 'still_maria_list', 'still_maria_water', 'still_maria_dawn',
     'still_newspaper', 'still_1755', 'still_1955_a', 'still_1955_b', 'still_1955_c', 'still_city_morning', 'still_drawer', 'still_shop_after',
     'still_phone', 'still_amalia_box', 'still_tavern_full', 'still_quay_sweater', 'still_abilio_ring', 'still_shelf', 'still_cop_shelf', 'still_guitar_bed', 'still_cop_wall', 'still_cop_floor', 'still_cop_serve', 'still_cop_salute', 'still_cop_train', 'still_cop_cuffs', 'still_cop_key', 'still_cop_cap', 'still_cop_wrist', 'still_cop_bed', 'still_cop_push', 'still_cop_dare', 'still_cigarettes'].concat(window.EXTRA_STILLS || []);
@@ -123,7 +134,7 @@
     copbed: { flags: { ch: 2, heard_machine: true, flirted_cop: true, drawer_open: true, visit_cop: true, teixeira_scene: true }, room: 'bedroom', pos: [640, 650, 'e'], run: () => S.copAfter() },
     visitcop: { flags: { ch: 2, heard_machine: true, flirted_cop: true, drawer_open: true }, room: 'street', pos: [640, 660, 'e'], run: () => G.goRoom('shop', 'street') },
     visitcop2: { flags: { ch: 2, heard_machine: true, flirted_cop: true, drawer_open: true, visit_cop: true, teixeira_scene: true }, room: 'bedroom', pos: [640, 650, 'w'], run: () => S.copSecondOnly() }, // his second half alone
-    visitguitar: { flags: { ch: 3, heard_machine: true, heard_song: true, decoded: true, founder_order: true, heard_bells: true, flirted_guitar: true, visit_cop: true, ch3_done: true, steaming: true, pages_steaming: true }, room: 'shop', pos: [716, 618, 'w'], run: () => S.visitGuitar() },
+    visitguitar: { flags: { ch: 3, heard_machine: true, heard_song: true, decoded: true, founder_order: true, heard_bells: true, flirted_guitar: true, visit_cop: true, ch3_done: true, steaming: true, pages_steaming: true }, room: 'shop', pos: [716, 618, 'w'], run: async () => { await S.visitGuitar(); if (F().duarte_scene) { await G.fade(true); await S.duarteInes(); } } },
     // the Sé: the museum with Inês, and the cloister with the dig questions done (Vasco about to show Alan the pit)
     semuseum: { flags: { ch: 1, heard_machine: true, knows_brotherhood: true, ines_plan: true }, room: 'map', pos: [640, 660, 'e'], run: () => G.goRoom('se_museum', 'map') },
     sepit: { flags: { ch: 1, heard_machine: true, knows_brotherhood: true, ines_plan: true, se_visited: true, se_exhibits: 6, se_plan_on: true, saw_pit: true, saw_marks: true, saw_frags: true, met_vasco: true },
