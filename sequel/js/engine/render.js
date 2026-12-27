@@ -166,6 +166,7 @@
   }
   let last = performance.now(), last0 = performance.now(), slowT = 0, bgc = null, bgKey = '';
   let frameErr = 0;
+  E.fullQuality = () => { slowT = 0; window.RS_CAP = 0; };
   // ?fps: a small readout for checking speed on a real device (frames a second over the last second, the slowest
   // frame in it, and whether the effects are on); nothing else changes
   const fpsEl = new URLSearchParams(location.search).has('fps') ? document.createElement('div') : null, fpsT = []; let fpsShown = 0;
@@ -175,26 +176,29 @@
     if (fpsEl) {
       fpsT.push(now); while (fpsT[0] < now - 1000) fpsT.shift();
       if (now - fpsShown > 500) { fpsShown = now; let w = 0; for (let i = 1; i < fpsT.length; i++) w = Math.max(w, fpsT[i] - fpsT[i - 1]);
-        fpsEl.textContent = `${fpsT.length} fps · slowest ${w.toFixed(0)} ms · effects ${window.WARP === false ? 'off' : 'on'}${window.Parallax && Parallax.active ? ' + parallax' : ''}`; }
+        fpsEl.textContent = `${fpsT.length} fps · slowest ${w.toFixed(0)} ms · drawn at ${E.RS} x 1280 · effects ${window.WARP === false ? 'off' : 'on'}${window.Parallax && Parallax.active ? ' + parallax' : ''}`; }
     }
     if (window.HOLD) { if (!(window.ADVANCE > 0)) { last = now; return; } window.ADVANCE--; } // test recordings: step frame by frame
     // STEP_DT: fixed steps for test recordings; TIME_SCALE: the review screen's slow motion
     const dt = (window.STEP_DT || Math.min(0.05, (now - last) / 1000)) * (window.TIME_SCALE || 1);
     last = now;
     E.time += dt;
-    // a device that can't keep up with the mesh warp falls back to flat frames: about four seconds' worth of
-    // slow frames (over 45 ms), counted in time, not frames, so a very slow device gives up quickly; a single
-    // hitch (a room loading, a tab coming back) counts for at most a tenth of a second
-    if (window.WARP == null && !window.FAST && !document.hidden) { // (WARP = true forces it on, false off)
+    // a device that can't keep up: about four seconds' worth of slow frames (over 45 ms), counted in time, not frames,
+    // and only while nothing is loading (a picture landing makes a slow frame on any device, and used to cost the
+    // sharpness for the rest of the session). Sharpness goes last: a little less of it, then the effects, and 1280 px
+    // only if that is still too slow (WARP = true: the player asked for all of it). E.fullQuality (a new chapter) tries again from the top.
+    if (window.WARP !== true && !window.FAST && !document.hidden) {
       const ft = Math.min(0.1, (now - last0) / 1000); last0 = now;
-      slowT = ft > 0.045 ? slowT + ft : Math.max(0, slowT - 2 * ft);
-      if (slowT > 4 && E.RS > 1 && !window.RS_CAP) { // first: back to 1280 px (engine/base.js render scale), effects kept
-        window.RS_CAP = 1; slowT = 0; console.info('Drawn at 1280 px: frames too slow at the screen\'s resolution');
-      } else if (slowT > 4) {
-        window.WARP = false; slowT = 0; if (window.Parallax) Parallax.off();
-        console.info('Warp and parallax off: frames too slow on this device');
-        if (E.toast) E.toast('Effects lowered for this device (☰ to change)');
-        if (E.syncOptions) E.syncOptions();
+      if (!(E.loadingNow && E.loadingNow())) slowT = ft > 0.045 ? slowT + ft : Math.max(0, slowT - 2 * ft);
+      if (slowT > 4) {
+        slowT = 0; const less = [1.5, 1.25].find(r => r < E.RS - 0.01);
+        if (window.WARP !== false && less) { window.RS_CAP = less; console.info('Drawn at ' + less + ' x 1280 px: frames too slow at more'); }
+        else if (window.WARP !== false) {
+          window.WARP = false; window.RS_CAP = 0; if (window.Parallax) Parallax.off();
+          console.info('Warp and parallax off: frames too slow on this device');
+          if (E.toast) E.toast('Effects lowered for this device (☰ to change)');
+          if (E.syncOptions) E.syncOptions();
+        } else if (E.RS > 1) { window.RS_CAP = 1; console.info('Drawn at 1280 px: frames too slow at more'); }
       }
     } else last0 = now;
     try { drawFrame(dt); } catch (e) { if (frameErr++ < 5) console.error('frame', e); }

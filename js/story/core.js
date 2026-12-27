@@ -164,6 +164,8 @@
       npc.visible = false; npc.alpha = 1;
       return true;
     }
+    // no run, and pairCut: one frame to the next. A dissolve showed the partner twice, once standing and once in the painting
+    if ((S.CHARS.alan.frames.pairCut || {})[k] && !(into && into.length)) { p.dir = 'e'; npc.visible = false; npc.alpha = 1; cutFrom(p); p.pose = k; return true; }
     const ib = S.pairMode() === 'gemini' && (S.CHARS.alan.frames.pairIb || {})[k];
     const seq = (ib && ib.in) || [];
     p.dir = 'e'; p.crossFade(seq.length ? 0.12 : 0.25);
@@ -190,6 +192,11 @@
       return;
     }
     p.pairKey = null;
+    if ((S.CHARS.alan.frames.pairCut || {})[k] && !opts.kept && !(outOf && outOf.length)) { // (as in S.pairIn)
+      if (npc) { const at = S.pairPartnerAt(k); npc.x = at.x; npc.y = at.y; npc.alpha = 1; cutFrom(npc); npc.visible = true; }
+      cutFrom(p); p.pose = opts.pose || null; if (opts.dir) p.dir = opts.dir; else if (npc && Math.abs(npc.x - p.x) > 20) p.dir = npc.x > p.x ? 'e' : 'w';
+      return;
+    }
     const ib = S.pairMode() === 'gemini' && (S.CHARS.alan.frames.pairIb || {})[k];
     const seq = (ib && ib.out) || [];
     if (seq.length) await pairSteps(seq);
@@ -460,8 +467,11 @@
     4: ['CHAPTER IV', "The Founders' Blood", '17:15'], 5: ['CHAPTER V', 'The Drowned Bell', '19:00'],
   };
   S.chapter = async function (n, line) {
+    const E = window.Engine; if (E.chapterAhead) E.chapterAhead(n); // the chapter's art starts coming in while the paintings play
     // the paintings that close the chapter before (js/story/transitions.js); the last one stays up under the card
     const kept = n > 1 && S.transition ? await S.transition(n - 1) : false;
+    if (E.chapterReady) await E.chapterReady(n, 30000); // and the card waits for it (user, 26 Dec: nothing arrives in the middle of a chapter); normally it is in already
+    if (E.fullQuality) E.fullQuality();
     if (kept) G.wait(window.FAST ? 20 : 1100).then(() => G.endStill()); // gone while the card is fully up
     F().ch = n; F().clock = CH[n][2]; if (G.room) G.refreshNpcs(); // the cast changes with the chapter, even mid-room
     Sound.sfx('chapter_toll', 0.35); // a bell somewhere under the city, every chapter

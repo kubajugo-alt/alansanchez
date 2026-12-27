@@ -32,7 +32,50 @@
   let bytes = 0; const usedAt = new Map(); // decoded bytes held; key -> when it was last drawn or needed
   const sizeOf = im => (im.naturalWidth || im.width || 0) * (im.naturalHeight || im.height || 0) * 4;
   const touch = k => usedAt.set(k, performance.now());
+  // ---- a chapter's art, ahead of it (window.CHAPTER_ART, set by the story: chapter -> { rooms: [...], art: RegExp over
+  // the keys }). The files themselves are fetched and kept as they are (compressed: some tens of MB a chapter, where the
+  // same pictures decoded are gigabytes), so a room, a pose or a painting is only ever decoded, never waited for.
+  // The chapter being played comes first, then the next one. A game without the table loads as before.
+  const FILES = new Map(), ahead = [];   // key -> object URL of its file; the keys still to fetch, in order
+  let aheadN = 0, holding = 0, chapterOn = 0;
+  const small = MEM < 600e6;              // (a phone: only the chapter it is in, its rooms, people and paintings; the poses as they are wanted, the last chapter's files let go)
+  const chapterKeys = n => {
+    const c = (window.CHAPTER_ART || {})[n]; if (!c) return [];
+    const out = new Set(); for (const id of c.rooms || []) for (const k of roomAssets(id).concat(small ? [] : roomMore(id))) if (SRC[k]) out.add(k);
+    if (c.art) for (const k of Object.keys(SRC)) if (c.art.test(k) && !(small && k.startsWith('spr:'))) out.add(k);
+    return [...out];
+  };
+  const inHand = k => FILES.has(k);
+  async function fetchFile(k, again) {
+    const cut = new AbortController(), t = setTimeout(() => cut.abort(), TIMEOUT);
+    try { const r = await fetch(SRC[k], { signal: cut.signal }); if (!r.ok) throw new Error(r.status); FILES.set(k, URL.createObjectURL(await r.blob())); }
+    catch (e) { clearTimeout(t); if (!again) return fetchFile(k, true); FILES.set(k, null); } // (given up: the picture is asked for the old way when it is wanted)
+    finally { clearTimeout(t); }
+  }
+  function pumpAhead() {
+    while (ahead.length && aheadN < (holding ? CONC : urgent || queue.length ? 1 : CONC_BG)) {
+      const k = ahead.shift(); if (inHand(k)) continue;
+      aheadN++; fetchFile(k).then(() => { aheadN--; pumpAhead(); });
+    }
+  }
+  function chapterAhead(n) {
+    if (!window.CHAPTER_ART || !/^https?:$/.test(location.protocol) || (navigator.connection && navigator.connection.saveData)) return;
+    if (n === chapterOn) return; chapterOn = n;
+    const now = chapterKeys(n), list = now.concat(small ? [] : chapterKeys(n + 1));
+    if (small) { const keepK = new Set(now); for (const [k, u] of FILES) if (!keepK.has(k)) { if (u) URL.revokeObjectURL(u); FILES.delete(k); } }
+    ahead.length = 0; ahead.push(...list.filter(k => !inHand(k))); pumpAhead();
+  }
+  // resolves once everything chapter n needs is here (or after `max` ms: a very slow line plays on, and fetches as it goes)
+  async function chapterReady(n, max) {
+    chapterAhead(n); const keys = chapterKeys(n), left = () => keys.some(k => !inHand(k));
+    if (window.FAST || !window.CHAPTER_ART || !chapterOn || !left()) return;
+    holding++; pumpAhead(); const t0 = performance.now(), note = $('#loadnote');
+    const t = setTimeout(() => note && note.classList.add('on'), 400);
+    while (left() && performance.now() - t0 < (max || 30000)) await wait(100);
+    holding--; clearTimeout(t); if (note && !urgent) note.classList.remove('on', 'long');
+  }
   function fetchImage(key, src) {
+    src = FILES.get(key) || src;
     return new Promise(res => {
       const im = new Image();
       // a stalled request must not hold the queue forever: give up waiting (the image still lands in IMG if it comes)
@@ -78,7 +121,7 @@
     if (IMG[key]) return Promise.resolve(IMG[key]);
     // (a frame added at run time, or one whose file changed: a fresh request)
     const j = pending.get(key);
-    if (SRC[key] !== src || (j && j.finished)) { SRC[key] = src; if (!j || !j.started || j.finished) { pending.delete(key); total++; } }
+    if (SRC[key] !== src || (j && j.finished)) { SRC[key] = src; FILES.delete(key); if (!j || !j.started || j.finished) { pending.delete(key); total++; } }
     else if (!j) total++;
     return want(key, true);
   }
@@ -177,6 +220,9 @@
   function order() {
     const seq = [];
     seq.push(...roomAssets(firstRoom()), ...roomMore(firstRoom()), ...roomAssets(window.FIRST_ROOM), ...roomMore(window.FIRST_ROOM));
+    // (with the chapters' files fetched ahead only these are decoded in advance: the paintings alone, decoded, filled the
+    // whole budget, and nothing after them was ever loaded before it was wanted)
+    if (window.CHAPTER_ART && !/[?&]preload=all\b/.test(location.search)) { const l = [...new Set(seq)].filter(k => SRC[k]); total = l.length; return l; }
     for (const s of (window.STILLS || [])) seq.push(...stillKeys(s));
     for (const id in ROOMS) seq.push(...roomAssets(id), ...roomMore(id));
     seq.push(...Object.keys(SRC));
@@ -186,6 +232,8 @@
     register();
     onProg = onProgress;
     for (const k of order()) want(k);
+    let ch = 1; try { const j = JSON.parse(E.newestSave() || 'null'); ch = (j && j.flags && j.flags.ch) || 1; } catch (e) { /* no storage */ }
+    chapterAhead(ch);
     const all = /[?&]preload=all\b|[?&]review\b|[?&]scene=walklab\b/.test(location.search);
     // the title waits for nothing but the page itself (New game opens on paintings and asks a question first; Continue
     // waits for its room while the screen is black); everything streams in behind it
@@ -250,7 +298,7 @@
   }
   // and every so often while Alan stays in a room (a long scene draws on many poses)
   setInterval(() => { if (E.room && E.room.id) evict([E.room.id]); }, 15000);
-  Object.assign(E, { ensure, want, roomAssets, roomReady, stillKeys, srcOf: k => SRC[k], touchImg: touch, evict });
+  Object.assign(E, { ensure, want, roomAssets, roomReady, stillKeys, srcOf: k => SRC[k], touchImg: touch, evict, chapterAhead, chapterReady, chapterKeys, loadingNow: () => urgent > 0 || active > 0 });
 
   window.Game = {
     init, begin, sandbox, goRoom: E.goRoom,
@@ -275,7 +323,7 @@
     rooms: () => Object.keys(ROOMS), roomDef: id => ROOMS[id], chars: () => CHARS, Actor: (...a) => new E.Actor(...a),
     // add (or replace) a painted frame at run time (the review screen previews a frame before it's approved)
     addSprite(k, meta) { E.SPRITES[k] = meta; delete IMG['spr:' + k]; return loadImage('spr:' + k, meta.src || 'art/sprites/' + k + '.webp'); },
-    ensure: keys => ensure(keys), ensureStill: name => ensure(stillKeys(name)), loading: () => ({ done, total, queued: queue.length, waited: Math.round(waited), held: Math.round(bytes / 1e6), budget: Math.round(MEM / 1e6), images: Object.keys(IMG).length }),
+    ensure: keys => ensure(keys), ensureStill: name => ensure(stillKeys(name)), loading: () => ({ done, total, queued: queue.length, files: FILES.size, ahead: ahead.length + aheadN, waited: Math.round(waited), held: Math.round(bytes / 1e6), budget: Math.round(MEM / 1e6), images: Object.keys(IMG).length }),
     // test hook: act on a hotspot (by name) or an actor (by id), optionally with an item
     async act(target, verb, item) {
       E.noteInput(); // a scripted action counts as input (puts the cigarette away)

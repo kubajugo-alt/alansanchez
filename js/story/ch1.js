@@ -530,7 +530,7 @@
   S.copReact = k => (!COP_DOOR ? 'npc_phone_blush' : window.SPRITES[REACT[k]] ? REACT[k] : REACT.blush);
   S.copStationFrames = () => COP_DOOR
     ? { frames: ['npc_phone_door1', ['npc_phone_door2', 'npc_phone_door1', 'npc_phone_door3', 'npc_phone_door1', 'npc_phone_door4']], talkFrames: ['npc_phone_door_talk', 'npc_phone_door1', 'npc_phone_door_talk', 'npc_phone_door4'],
-        poses: { blush: 'npc_phone_door_blush', firm: 'npc_phone_proud' } }
+        poses: { blush: 'npc_phone_door_blush', firm: 'npc_phone_door4' } }
     : { frames: ['npc_phone', ['npc_phone_b', 'npc_phone_b2', 'npc_phone_b3', 'npc_phone_b2', 'npc_phone_b']], talkFrames: ['npc_phone_b_talk', 'npc_phone_b2', 'npc_phone_b_talk', 'npc_phone_b3', 'npc_phone_talk'], poses: { blush: 'npc_phone_blush', firm: 'npc_phone_proud' } };
   ROOMS.police = {
     door: 'door_police', // the sound between rooms (engine/rooms.js passSound)
@@ -918,6 +918,8 @@
     await say('rui_back_3'); // a friend's warning ('rui_back_2' no longer plays)
     F().teixeira_flirt = true; F().flirted_cop = true; S.copFace();
   };
+  // into and out of the two paintings with Alan in one frame: he is in them himself, and a dissolve showed two of him
+  { const AF = S.CHARS.alan.frames; AF.pairCut = Object.assign(AF.pairCut || {}, { pair_cop_chest: 1, pair_cop_arm: 1 }); }
   S.flirtCop = async () => { S.copTalk = true; try { await flirtCop(); } finally { S.copTalk = false; S.copFace(); } };
   // back at the station (Chapter II), his mother still on the line: something else each time, then round again
   const COP_AGAIN = [['teixeira_again_1', 'alan_teixeira_again_1'], ['teixeira_again_2'], ['teixeira_again_3', 'alan_teixeira_again_3'], ['teixeira_again_4'], ['teixeira_again_5']];
@@ -942,7 +944,7 @@
         await T(500); await unpair(); copPose(null); F().teixeira_step = 2;
       } },
       { line: 'alan_flirt_cop_3', silent: true, when: () => step() === 2, bye: true, run: async () => {
-        if (!await pairUp('pair_cop_arm')) { await close(); p.pose = 'flirt'; copPose('npc_phone_proud'); }
+        if (!await pairUp('pair_cop_arm')) { await close(); p.pose = 'flirt'; copPose(COP_DOOR ? 'npc_phone_door4' : 'npc_phone_proud'); } // (npc_phone_proud is another uniform: long sleeves, a tie, a notebook)
         await say('alan_flirt_cop_3'); // ...and to his arm on the bicep line
         await say('phone_flirt_3'); await say('alan_flirt_cop_4');
         await unpair(); copPose(S.copReact('blush'));

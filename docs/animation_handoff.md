@@ -2812,6 +2812,32 @@ times in 9 s, a steady noise under the narrator. Now `"scoop":17` (the hands bre
    - Checked on the way: no picture in the game equals an older version of itself in the history; every picture accepted on that board is in the game.
    - `still_shelf`: the raw file's clock stands at 12:25; the board's had its hands corrected to 12:35 ("twenty-five to one", narr_post), so its dial is pasted in. The other nine are the board's pictures unchanged.
    - **Deployed (2026-12-26):** commit `8c77eeac`, merged to master first (PR 37), Netlify `6b3049fac7b3412f4871eb89`. Validator 0 errors; all ten shown in the running game; smokes on the clean export: newgame, tr1, romance, finale. Live: the ten pictures, `index.html` and `offline.json` identical to the export, `/.env` and `/sequel/` 404, smokes newgame and tr1 pass. No full playthrough.
+191. **Ten points from the user's own playthrough** (2026-12-27; "the moment it's done, deploy").
+   - **Figures and rooms soft again, and later chapters not loaded ahead.** Two causes. (a) `render.js` took about four seconds of
+     slow frames, loading hitches included, as a slow device and drew at 1280 px for the rest of the session. Now frames count
+     only while nothing loads, and sharpness goes last: 1.5, 1.25, then the effects off (drawn at 1.5), then 1280 px; a new chapter
+     starts from the top (`E.fullQuality`). Light effects draw at up to 1.5 (they were 1280). `?fps` shows the scale. (b) The art
+     decoded is 7.7 GB and the loader holds 1.2: the 172 paintings, first in the queue, filled it, so nothing after them came in
+     before it was wanted. `engine.js` now fetches the *files* of the chapter being played, then of the next, and keeps them
+     compressed (`chapterAhead`, `chapterReady`); `window.CHAPTER_ART` (`js/story/main.js`) says what each chapter is (124, 80, 87,
+     29, 5 MB new). `S.chapter` waits for them before its card, at most 30 s, with the Loading note. Phones: rooms, people and
+     paintings of the one chapter only. A new sprite's name goes in the table if its chapter doesn't match it: `scripts/tests/chapters.mjs`.
+   - **Zé's end:** Alan dresses on the open floor (735, 668), Zé 230 to his left, not behind the bunk (`ch4.js`).
+   - **Skin:** Alan's undressed sets (`alan_bt_*`, `alan_sore*`, `alan_bn_*` and their in-betweens and face patches) and Duarte's were
+     yellower than he is dressed and than Teixeira beside him. `scripts/tone_match.py` (run on the files of `8c77eeac`, never on
+     its own output) takes the yellow of the skin down, nothing else.
+   - **Teixeira at the station:** uniform of the pair paintings, their runs and his reactions matched to `npc_phone_door1` (same script);
+     `npc_phone_proud` (long sleeves, tie) no longer used by the door set; the pair is entered and left in one frame (`pairCut`), as
+     the dissolve showed two of him. Logged every frame of copguard and copreturn: always exactly one.
+   - **Squeaks:** the generated "kiss" in `scene_ze_01`, `scene_cop_01`, `scene_cop_13` slid through 3 to 5 kHz; those files rebuilt without it.
+   - **Duarte's song:** the title over black, the first painting only after it (`duartesong.js`). He does come down in the game, after the
+     café that ends Chapter III (`S.duarteInes`); the `visitguitar` preview now goes on into it.
+   - **The rhythm in Zé's scene** broke off at each painting, just as a line began: it is one sound across paintings 37 to 42 and 49
+     to 53 now (`BUNK` in `zenight.js`), about 3 dB louder. Over the outside of the boat (54, 55) it is the hull
+     knocking on the quay, under the narrator too, and it ends as Zé's long groan (`ze_boat_34`) begins (the user's word).
+   - Checked: both validators 0 errors, unit tests 72 of 72, smoke newgame, tr1, tr2, romance, visitcop, visitcop2, copbed, visitguitar,
+     duarteines, copguard, copreturn, bath, finale; `loading.mjs rooms` 33 rooms, no gaps; `memory.mjs`, `robustness.mjs`; the endings, the
+     title and the rhythm logged or filmed in real time. Not checked by ear, nor on a real phone; no full playthrough.
 
 ## Archive: the handoff of 2026-10-20 (superseded by "Start here"; history only)
 

@@ -50,18 +50,20 @@
     fetch(1);
     if (E.ensure && !window.FAST) await E.ensure(E.stillKeys(still(0)));
     Sound.cue(null); // the song is the only music
-    G.stillTo(still(0), Object.assign({ dur: len(0) + 1 }, cam(0)));
-    await G.fade(false);
+    // the title over black, on the guitar; the first painting rises from the black once the title has gone (he sings at
+    // 6.14 s). The painting used to be up already, and showed through the title as it came and went (user, 26 Dec).
+    await G.fade(true);
     const song = Sound.playSong(Sound.trackUrl('a_flauta_de_pe'), 1.5);
-    G.card('A Flauta de Pé', 'Duarte', 4200); // (not awaited: the guitar has started)
+    const title = G.card('A Flauta de Pé', 'Duarte', 4200).then(() => { G.stillTo(still(0), Object.assign({ dur: len(0) - 3 }, cam(0))); return G.fade(false); });
     let on = 0;
     const turn = setInterval(() => {
+      if (!E.still) return; // (the title is still up)
       const t = song.el.currentTime; let k = 0;
       LINES_EN.forEach(([at], i) => { if (t >= at - 0.35) k = i; });
       if (k !== on) { on = k; G.stillTo(still(k), Object.assign({ cross: true, dur: len(k) + 1 }, cam(k))); fetch(k + 1); }
     }, 80);
     try { await G.lyrics(song, LINES_EN, 'guitar'); }
-    finally { clearInterval(turn); }
+    finally { clearInterval(turn); await title; }
     await G.wait(window.FAST ? 20 : 900);
   };
 })();
